@@ -1,0 +1,102 @@
+/** Ordinary fresh guest, original platform stairs, real wall clock and keyboard.
+ * No injected foot, server grants, artificial timetable or direct action call. */
+import {test,expect} from '@playwright/test';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
+test('ordinary plaza spawn to original station, real train and next-stop exit',async({page})=>{
+ test.setTimeout(220000);
+ const out=resolve(process.env.JA02_EVIDENCE_DIR!),source=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
+ await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[]};
+ const save=()=>writeFile(resolve(out,'d-original-tour-play.json'),JSON.stringify(evidence,null,2));
+ page.on('pageerror',e=>evidence.errors.push(String(e)));
+ page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
+ page.on('websocket',ws=>{
+  ws.on('framesent',f=>{if(typeof f.payload==='string'&&f.payload.includes('"tour-rail-action"'))evidence.actions.push(JSON.parse(f.payload));});
+  ws.on('framereceived',f=>{if(typeof f.payload==='string'&&f.payload.includes('"tour-rail-runtime"'))evidence.runtime.push(JSON.parse(f.payload));});
+ });
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s?.presence)return null;const p=s.sim.pose,d=s.presence.currentDomain;
+  return {pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
+    restored:s.presence.restoredWorldFoot,locked:s.presence.legacyTransportLocked,offer:s.presence.tourOffer??null,seat:s.presence.occupiedTourSeat??null,
+    clock:s.presence.cableServerNow(),blocked:s.sim.blockedCount,ready:!!s.support.query({east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24,domainId:d})&&s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,log:s.log};
+ });
+ const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
+ async function face(yaw:number){
+  for(let i=0;i<10;i++){
+   const p=(await read())!.pose,d=angle(yaw-p.yaw);if(Math.abs(d)<.012)return;
+   const dx=Math.max(-490,Math.min(490,Math.round(-d/.002)));
+   await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+dx,400,{steps:4});await page.mouse.up();await page.waitForTimeout(65);
+  }
+ }
+ async function walk(east:number,north:number,tolerance=.20){
+  for(let i=0;i<35;i++){
+   const p=(await read())!.pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
+   await face(Math.atan2(east-p.east,north-p.north));
+   await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2000,d/7.5*850)));await page.keyboard.up('w');await page.waitForTimeout(70);
+   const q=(await read())!;evidence.legs.push({target:[east,north],at:q.pose,blocked:q.blocked});
+   if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001)throw Error('ordinary station approach blocked '+JSON.stringify(q.pose));
+  }throw Error('ordinary station approach exhausted');
+ }
+ try{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('/?name=F7-Original-Rail-Guest',{waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&!p.cover&&p.status==='connected'&&p.guestMode==='persistent');},{timeout:50000}).toBe(true);
+  evidence.start=await read();expect(evidence.start.restored).toMatchObject({east:223,north:180,height:12});expect(evidence.start.revision).toBe(0);
+  await page.locator('#app-canvas').click({position:{x:640,y:400}});
+  // Search actual mounted S, not authored target guesses. Fine sampling
+  // respects individual platform treads and capsule clearance.
+  const plan=await page.evaluate(()=>{
+   const s=(window as any).__uw4Slice,start=s.sim.pose,goal={east:271.5,north:180,height:15.91};
+   type P={east:number;north:number;height:number};const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
+   function seg(a:P,b:P):P|undefined{
+    let h=a.height;const count=Math.max(1,Math.ceil(dist(a,b)/.20));
+    for(let i=1;i<=count;i++){
+     const e=a.east+(b.east-a.east)*i/count,n=a.north+(b.north-a.north)*i/count;
+     const hit=s.support.query({east:e,north:n,heightH:h+.43,maxDrop:.86,domainId:'town'});
+     if(!hit||s.support.bodyBlocked({east:e,north:n,standH:hit.topH,supportHeight:hit.topH,radius:.32,domainId:'town'}))return;
+     h=hit.topH;
+    }return {...b,height:h};
+   }
+   const step=1.5,origin={...start},key=(i:number,j:number,h:number)=>i+','+j+','+Math.round(h*2);
+   const initial={i:0,j:0,p:origin as P,g:0,f:dist(origin,goal),prev:null as string|null};
+   const id=key(0,0,origin.height),nodes=new Map([[id,initial]]),open=new Set([id]),closed=new Set<string>();
+   let finish:P|undefined,end:string|undefined;
+   while(open.size&&closed.size<10000){
+    let best='',cost=Infinity;for(const k of open){const v=nodes.get(k)!;if(v.f<cost){cost=v.f;best=k;}}
+    const cur=nodes.get(best)!;open.delete(best);closed.add(best);
+    if(dist(cur.p,goal)<6){const p=seg(cur.p,goal);if(p&&Math.abs(p.height-goal.height)<.06){finish=p;end=best;break;}}
+    for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+     const i=cur.i+di,j=cur.j+dj,east=origin.east+i*step,north=origin.north+j*step;
+     if(east<208||east>285||north<155||north>205)continue;
+     const p=seg(cur.p,{east,north,height:cur.p.height});if(!p)continue;
+     const k=key(i,j,p.height),g=cur.g+step*Math.hypot(di,dj);
+     if(closed.has(k)||g>=(nodes.get(k)?.g??Infinity))continue;
+     nodes.set(k,{i,j,p,g,f:g+dist(p,goal)*1.1+Math.abs(p.height-goal.height),prev:best});open.add(k);
+    }
+   }
+   if(!end||!finish)return {expanded:closed.size,route:[],goal};
+   const rev:P[]=[finish];for(let k:string|null=end;k!==null;k=nodes.get(k)!.prev)rev.push(nodes.get(k)!.p);
+   const full=rev.reverse(),route:P[]=[full[0]!];let i=0;
+   while(i<full.length-1){let j=Math.min(full.length-1,i+6);while(j>i+1){const p=seg(full[i]!,full[j]!);if(p&&Math.abs(p.height-full[j]!.height)<.05)break;j--;}route.push(full[j]!);i=j;}
+   return {expanded:closed.size,route,goal};
+  });
+  evidence.plan=plan;await save();expect(plan.route.length,'native station support route').toBeGreaterThan(1);
+  for(const p of plan.route.slice(1))await walk(p.east,p.north);
+  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<.5&&Math.abs(p.pose.height-15.91)<.06);},{timeout:5000}).toBe(true);
+  evidence.atStation=await read();await save();
+  const next=source.clockAt(Date.now()).timetable('plaza');evidence.waitSeconds=next.seconds;
+  // Keep natural wall time. Do not alter the shared timetable to hide a failure.
+  if(next.seconds>120)throw Error('station reached, natural timetable wait exceeds isolated test budget: '+next.seconds);
+  await expect.poll(async()=>(await read())?.offer,{timeout:Math.min(132000,(next.seconds+13)*1000),intervals:[150,250,500]}).toBe('board');
+  await page.keyboard.press('e');
+  await expect.poll(async()=>!!(await read())?.seat,{timeout:6000}).toBe(true);evidence.board=await read();await save();
+  const startSeat=evidence.board.seat;
+  await expect.poll(async()=>{const p=await read();return !!(p?.locked&&p.seat&&Math.hypot(p.seat.east-startSeat.east,p.seat.north-startSeat.north)>8);},{timeout:30000}).toBe(true);
+  evidence.moving=await read();await save();
+  await expect.poll(async()=>(await read())?.offer,{timeout:35000,intervals:[150,250]}).toBe('exit');
+  await page.keyboard.press('e');
+  await expect.poll(async()=>{const p=await read();return !!(p?.status==='connected'&&!p.locked&&p.ready&&p.pose.grounded&&Math.hypot(p.pose.east-336,p.pose.north-242.5)<3&&Math.abs(p.pose.height-25.76)<.06);},{timeout:15000}).toBe(true);
+  evidence.landed=await read();expect(evidence.actions.map((x:any)=>x.action)).toEqual(['board','exit']);
+  expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+ }finally{await page.keyboard.up('w').catch(()=>{});evidence.final=await read().catch(()=>null);await save();console.log('F7_ORIGINAL_TOUR_PLAY '+JSON.stringify({start:evidence.start,plan:evidence.plan,atStation:evidence.atStation,waitSeconds:evidence.waitSeconds,board:evidence.board,moving:evidence.moving,landed:evidence.landed,final:evidence.final,errors:evidence.errors,http:evidence.http,legs:evidence.legs.slice(-8)}));}
+});
