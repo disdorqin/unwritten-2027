@@ -1780,14 +1780,14 @@ async function main(): Promise<void> {
       state.mobileQuality=render.installMobileQuality(sampler,{
         facts:currentMobileFacts(host.device),
         cacheRegistry:containers,
-        lodPlanner:streamPlanner,
+        // Only verified coarsenable middle-tier visuals may downgrade.
+        // Keep canonical residency/physics tiers; do not also scale the planner.
+        lodPlanner:{setVisualDistanceScale:scale=>{loader.visualLodDistanceScale=scale;},visualDistanceScale:()=>loader.visualLodDistanceScale},
         active:()=>pageVisible&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending&&!disposed,
         // No frame-paired GPU completion evidence yet. Do not use async
         // profiler readings or CPU-only time to falsely prove 60Hz headroom.
       });
-      // This is the streamed visual distance bias only, not a global HLOD/SSE
-      // or draw-distance claim. The desktop/preparation loader stays at 1.
-      loader.visualLodDistanceScale=state.mobileQuality.controller?.budget.lod.distanceScale??1;
+      // LOD budget readback and teardown are owned by the same render port.
     }
     host.app.start();
     const preparationId = closedPreparationId(params.get('prepare'));

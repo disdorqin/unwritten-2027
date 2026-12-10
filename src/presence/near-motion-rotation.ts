@@ -3,6 +3,7 @@
  * rotate the remaining capacity through other dirty, visible actors. */
 export function planNearMotion<T extends {id:number;rank:number}>(dirty:readonly T[],cursor:number|undefined,limit:number){
  if(!Number.isInteger(limit)||limit<1)throw Error('invalid near limit');
+ if(dirty.length<2)return {selected:dirty.slice(),nextCursor:cursor};
  const byRank=[...dirty].sort((a,b)=>a.rank-b.rank||a.id-b.id);
  const priority=byRank.slice(0,Math.min(2,limit));
  const others=byRank.slice(priority.length).sort((a,b)=>a.id-b.id);

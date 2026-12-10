@@ -117,3 +117,9 @@ node --import tsx --test tests/world-v4/q2/release-qa.test.ts
 仅本机可从 `https://localhost:18443/` 进入。用单独信任的测试 CA 检查根页实际为 4.0、`/releasez` 与 `/healthz` 同 SHA、Cookie/缓存与 WS/POLL。
 不挂生产卷、不接正式入口；临时账本与测试 CA 会随容器销毁。测试结束仅对该独立 Compose 文件 `down`。
 旧的 `compose.town-mounted-release.yaml` 仍生成 3.x 双镜像，旧轮询成功和单个 healthz 均不能作为 4.0 上线凭证。
+
+F6 同泵实测（2026-12-10）：在独立、可丢弃的 d542aae7005 工作树上
+`git apply tools/q2-release-qa/patches/f6-frequency-ab.patch`（补丁从 F6 分支取，不应用到发布树）。
+按 10、15、20 顺序，分别指定 `D_A05_WS_HZ`；各臂使用 `D_A05_PUMP_MS=20 D_A05_CANDIDATE_MOTION=on D_A05_LOAD_64_MS=60000`，
+为每臂指定独立的 `DEVSPACE_MANAGED_TEMP`，运行 `node --import tsx --test tests/server/d-a05-real-connection-load.test.ts`。
+未达到 64 人全时段门的臂须记录失败，不从短时/空房结果补出延时。

@@ -14,9 +14,10 @@ export type RailHost = {
 };
 /** The caller must advance the original timetable from the accepted server clock before each call. */
 export function originalRailPassenger(clock:Clock, host:RailHost){
-  let riding=false;
-  function clear(){riding=false;clock.cancelRide();}
+  let riding=false,resumed=false;
+  function clear(){riding=false;resumed=false;clock.cancelRide();}
   return {
+    resume(){if(riding||!host.owns())return false;riding=true;resumed=true;return true;},
     board(){
       if(riding||host.owns())return false;
       const p=host.foot();
@@ -31,7 +32,8 @@ export function originalRailPassenger(clock:Clock, host:RailHost){
       if(!riding)return false;
       if(!host.owns()){clear();return false;}
       const stop=clock.currentStop;if(!stop)return false;
-      const ground=clock.disembark(host.canStand);if(!ground)return false;
+      if(resumed){if(!clock.board(stop.id))return false;resumed=false;}
+      const ground=clock.disembark((e,n,h)=>host.canStand(e,n,h));if(!ground)return false;
       let ok=false;
       try {ok=host.leave(ground);return ok;} finally {
         if(ok)clear();else if(!clock.board(stop.id))throw Error('tour rail passenger/clock diverged');
