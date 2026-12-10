@@ -1,0 +1,308 @@
+{
+  "candidate": "f06f14c30c8edb74c873325085efb972ef3572f8",
+  "entry": "ordinary clean-ledger town; single Chromium, SwiftShader WebGL2",
+  "result": "failed before west entry; no mine or gate completion",
+  "reason": "existing walker stops after one unchanged sample once iteration>4; not proof of collision",
+  "start": {
+    "east": 223,
+    "north": 180,
+    "height": 12,
+    "yaw": 0,
+    "pitch": 0,
+    "grounded": true
+  },
+  "floorTarget": {
+    "east": -135.8617581591962,
+    "north": 193.5090909090909,
+    "height": -24.222694396972656
+  },
+  "samples": [
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 222.25000023780112,
+        "north": 180.00059724503305,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 221.50000047560223,
+        "north": 180.0011944900661,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 220.00000095120447,
+        "north": 180.0023889801322,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 219.2500011890056,
+        "north": 180.00298622516524,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 217.75000166460782,
+        "north": 180.00418071523134,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 216.25000214021006,
+        "north": 180.00537520529744,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 214.37500273471287,
+        "north": 180.00686831788005,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 212.75050324979009,
+        "north": 180.00816195062163,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 212.0005034875912,
+        "north": 180.00875919565468,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 211.25050372539232,
+        "north": 180.00935644068772,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 210.50050396319344,
+        "north": 180.00995368572077,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 209.75050420099456,
+        "north": 180.01055093075382,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 209.00050443879567,
+        "north": 180.01114817578687,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    },
+    {
+      "target": [
+        199,
+        180
+      ],
+      "at": {
+        "east": 209.00050443879567,
+        "north": 180.01114817578687,
+        "height": 12,
+        "yaw": 4.713185307179582,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0,
+      "domain": "town"
+    }
+  ],
+  "final": {
+    "pose": {
+      "east": 209.00050443879567,
+      "north": 180.01114817578687,
+      "height": 12,
+      "yaw": 4.713185307179582,
+      "pitch": 0,
+      "grounded": true
+    },
+    "status": "connected",
+    "active": true,
+    "ready": true,
+    "cover": false,
+    "revision": 0,
+    "blocked": 0
+  },
+  "errors": [],
+  "httpErrors": [],
+  "displayCadence": {
+    "rendered": 80,
+    "skipped": 0,
+    "unknown": 0,
+    "intervalSamples": 79,
+    "fps": 1.3747642018362674,
+    "p95Ms": 2083.399999999998,
+    "p99Ms": 2866.6000000000004,
+    "maxMs": 2866.6000000000004
+  },
+  "cpuUpdateMs": {
+    "p50": 1.400000000023283,
+    "p95": 4.699999999953434,
+    "p99": 8.5,
+    "max": 8.5
+  },
+  "cpuRenderMs": {
+    "p50": 2.5,
+    "p95": 7.300000000046566,
+    "p99": 15.900000000023283,
+    "max": 15.900000000023283
+  },
+  "gpuMs": {
+    "p50": 860.0993699999999,
+    "p95": 1141.898302,
+    "p99": 1350.832255,
+    "max": 1350.832255
+  },
+  "hardwareSignoff": false
+}

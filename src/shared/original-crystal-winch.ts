@@ -13,3 +13,9 @@ export function readMineGate(raw:unknown,acceptedDomain:string='underground/mine
 export function nearMineWinch(p:{east:number;north:number;height:number;yaw:number}){
  const a=aim.east-p.east,b=aim.north-p.north,d=Math.hypot(a,b);return Math.hypot(site.east-p.east,site.north-p.north)<=.7&&Math.abs(site.height-p.height)<=.3&&(d<=.05||(a*Math.sin(p.yaw)+b*Math.cos(p.yaw))/d>=Math.cos(.35));
 }
+// This is a UI offer only. The sole transfer router still checks the source and landing.
+export function readCrystalCrossing(raw:unknown,acceptedDomain:string){
+ if(readMineGate(raw,acceptedDomain)!=='open'||!obj(raw)||!obj(raw.crystal))return;
+ const to=acceptedDomain==='underground/mine'?'underground/crystal':'underground/mine';
+ return raw.crystal.crossingTo===to?to:undefined;
+}
