@@ -1,0 +1,29 @@
+import {test,expect} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+test('saved front gate visitor naturally crosses to rear and returns with continuous desktop control',async({page,context})=>{
+ test.setTimeout(180000);
+ const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
+ const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
+ await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
+ const ev:any={scope:'isolated saved N665, ordinary keyboard movement, real transfers; not fresh-spawn whole mountain',errors:[],http:[],legs:[]};
+ page.on('pageerror',e=>ev.errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))ev.http.push(r.status()+' '+r.url())});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {p,domain:d,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),floor:s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24})?.topH,blocked:s.sim.blockedCount,escape:s.sim.needsEscape,active:s.input.state.active,locked:s.input.pointerLocked,cover:!document.getElementById('loading-cover')!.hidden,pending:s.domainWorksets.pending,log:s.log,perf:(window as any).__uw4Perf.summary()};});
+ const ready=async(d:string,rev:number)=>{await expect.poll(async()=>{const s=await read();return !!(s?.domain===d&&s.rev===rev&&s.ready&&s.p.grounded&&!s.escape&&!s.cover&&!s.pending&&s.status==='connected'&&Math.abs(s.floor-347)<.025);},{timeout:65000}).toBe(true);return (await read())!};
+ const go=async(key:string,d:string,rev:number,n:number,sign:number)=>{
+  await page.keyboard.down(key);
+  try{await expect.poll(async()=>{const s=await read();return !!(s?.domain===d&&s.rev===rev&&s.p.grounded&&(s.p.north-n)*sign>=0);},{timeout:35000,intervals:[50,100,200]}).toBe(true);}
+  finally{await page.keyboard.up(key);}
+  const s=await ready(d,rev);expect(s.locked).toBe(true);expect(s.active).toBe(true);expect(Math.abs(s.p.east-300)).toBeLessThan(.25);ev.legs.push(s);
+ };
+ try{
+  await page.setViewportSize({width:1280,height:800});await page.goto('/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
+  ev.start=await ready('mountain',1);expect(Math.abs(ev.start.p.north-665)).toBeLessThan(.1);
+  await page.locator('#desktop-enter').click();await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id)).toBe('app-canvas');
+  await go('w','summit',2,672,1);
+  await go('w','summit',2,710,1);
+  await page.screenshot({path:resolve(dir,'rear-entry.png')});
+  await go('s','mountain',3,665,-1);
+  expect(ev.legs.at(-1).blocked).toBe(ev.start.blocked);expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);
+ }catch(e){ev.failure=String(e);throw e;}finally{ev.final=await read().catch(()=>null);await writeFile(resolve(dir,'rear-seam-restored.json'),JSON.stringify(ev,null,2));await page.screenshot({path:resolve(dir,'rear-seam-final.png')}).catch(()=>{});console.log('F7_REAR_SEAM '+JSON.stringify({start:ev.start?.p,legs:ev.legs.map((s:any)=>({p:s.p,domain:s.domain,rev:s.rev,locked:s.locked,blocked:s.blocked})),failure:ev.failure,final:ev.final?.p,log:ev.final?.log,errors:ev.errors,http:ev.http}));}
+});
