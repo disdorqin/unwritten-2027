@@ -1,0 +1,7 @@
+sha: 1de2ef6d6902e70d090313c8d7ca1195f49e660d
+
+F6: Chromium headless swiftshader 1280x800; single foreground page not explicitly raised, default prewarm; /?diag=1, two moves (130,110), (210,135) in six steps immediately after lock; yaw-only compared to pre-click ground.
+
+D-A02 checked-in spec: two clients; desktop browser.newContext() defaults 1280x720; its other touch context is 1000x700, not desktop. No prewarm=off in its source URL. Launch mode/backend of a previous successful run cannot be inferred from spec. Desktop brought to front; 200ms settle after lock, baseline then one (720,360) move; checks yaw OR pitch. Hence historical pass is not evidence that same-build default TLS/free-look passed.
+
+Run existing f6-beta-preview spec on independently provisioned isolated TLS/ledger and pre-existing mandatory QA settings. First unset UW4_F6_INPUT_DIAGNOSTIC (two strict arms); set just one of foreground, settle, mouse-path, viewport, headed or prewarm-off to compare a single variable with strict yaw unchanged. release-stack is optional instance-only diagnostic, preserving original release and capturing only bundle positions; never ship it. No cookies/text or full stack/URLs logged. Keep other command, SHA, hardware, load, headless config and browser build identical. For headed require actual display. Each diagnostic uses its own disposable directory/ledger; none can emit pass. Case discovery is not a successful run.
