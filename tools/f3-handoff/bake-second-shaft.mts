@@ -25,7 +25,7 @@ lift.present({id:1,linkId:'mine1-mine2-lift',riderId:'offline-art-only',fromDoma
 parent.updateMatrixWorld(true);capture(lift.cage,inv,false,true);
 const pin=(name:string,bytes:Buffer)=>({uri:dir+name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
 const pins:any={};for(const [id,group] of Object.entries(captures)){group.updateMatrixWorld(true);const b=Buffer.from(await new GLTFExporter().parseAsync(group,{binary:true}) as ArrayBuffer);writeFileSync(out+'/'+id+'.glb',b);pins[id]=pin(id+'.glb',b)}
-// Conservative local cells require original standing capsule in both roof states and rays hitting the captured physical floor.
+// Conservative local cells require standing clearance below the closed roof, docked cage blockers and visible physical floor.
 const rays=new Raycaster(),g=captures.station;const corners=[[-.05,-.05],[.05,-.05],[-.05,.05],[.05,.05],[0,0]];
 function ray(e:number,n:number){rays.set(new Vector3(e,.25,-n),new Vector3(0,-1,0));return rays.intersectObjects(g.children,true).some(h=>Math.abs(h.point.y)<.026)}
 const grid={step:.1,x0:-1.8,n0:.05,nx:36,nz:55,rows:[] as number[][]};for(let j=0;j<grid.nz;j++){const row:number[]=[];for(let i=0;i<grid.nx;i++){
