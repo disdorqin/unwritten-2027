@@ -98,6 +98,7 @@ import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } fr
 import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
 import {createTownEnvironmentHost} from './world/town-environment-host';
+import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
@@ -369,6 +370,7 @@ async function main(): Promise<void> {
     host.app.root.addChild(secondShaftLamp);host.deferCleanup(()=>secondShaftLamp.destroy());
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
     host.deferCleanup(townEnvironmentHost.destroy);
+    const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
 
     const streamPlanner=new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 });
     const loader = new DomainLoader({
@@ -1902,6 +1904,8 @@ async function main(): Promise<void> {
       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
       if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
+      const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+      lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
         const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
