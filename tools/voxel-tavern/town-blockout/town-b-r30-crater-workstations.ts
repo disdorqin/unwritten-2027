@@ -1,3 +1,4 @@
+import {createWorkshopAim} from '../../../src/shared/crater-workshop-aim';
 import {
   BoxGeometry, CanvasTexture, CylinderGeometry, DataTexture, DodecahedronGeometry, Group, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, NearestFilter, PlaneGeometry, Ray, SRGBColorSpace, Vector3, type Object3D,
@@ -374,33 +375,7 @@ export function mountCraterWorkstations(owner:Object3D,road:Road,rail:Rails){
   const stateParts=instanceWorkshopStateParts([{leaves:pressureSteps,materials:[pressureStepOff,pressureStepMaterial]},{leaves:tallyPegs.flat(),materials:[tallyOff,tallyOn]},...orePiles.map((leaves,i)=>({leaves,materials:[ores[i]]}))],compare);
   root.userData.p3StateSources=stateParts.sourceCount;
   const ray=new Ray(),point=new Vector3(),delta=new Vector3();
-  type ControlTarget={station:CraterWorkstationId;index?:0|1|2;point:Point;radius:number};
-  const targets:ControlTarget[]=sites.flatMap<ControlTarget>(s=>{
-    if(s.id!=='calibration'&&s.id!=='sorting')return [{station:s.id,point:s.target,radius:.36}];
-    const xStep=s.id==='calibration'?.43:.61;
-    return ([0,1,2] as const).map(index=>{
-      const x=(index-1)*xStep;
-      return {station:s.id,index,point:{east:s.target.east+x*Math.cos(s.yaw),north:s.target.north+x*Math.sin(s.yaw),height:s.target.height},radius:s.id==='calibration'?.16:.22};
-    });
-  });
-  function aimControl(feet:Point,heading:number,pitch:number,eyeHeight:number):ControlTarget|null{
-    if(![feet.east,feet.north,feet.height,heading,pitch,eyeHeight].every(Number.isFinite))return null;
-    ray.origin.set(feet.east,feet.height+eyeHeight,-feet.north);
-    ray.direction.set(Math.sin(heading)*Math.cos(pitch),Math.sin(pitch),-Math.cos(heading)*Math.cos(pitch));
-    let best:ControlTarget|null=null,score=Infinity;
-    for(const t of targets){
-      const s=sites.find(s=>s.id===t.station)!;
-      const dx=feet.east-s.center.east,dn=feet.north-s.center.north;
-      if(dx*Math.sin(s.yaw)-dn*Math.cos(s.yaw)<.38||
-        Math.hypot(feet.east-s.foot.east,feet.north-s.foot.north)>1.2||
-        Math.abs(feet.height-s.foot.height)>.45)continue;
-      point.set(t.point.east,t.point.height,-t.point.north);delta.subVectors(point,ray.origin);
-      if(delta.dot(ray.direction)<=0||delta.length()>2.5)continue;
-      const miss=ray.distanceSqToPoint(point);
-      if(miss<=t.radius*t.radius&&miss<score){best=t;score=miss;}
-    }
-    return best;
-  }
+  const {targets,aimControl}=createWorkshopAim(sites);
   function aim(feet:Point,heading:number,pitch:number,eyeHeight:number):CraterWorkstationId|null{
     if(![feet.east,feet.north,feet.height,heading,pitch,eyeHeight].every(Number.isFinite))return null;
     ray.origin.set(feet.east,feet.height+eyeHeight,-feet.north);
