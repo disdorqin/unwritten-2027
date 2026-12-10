@@ -16,6 +16,7 @@ const skyDreamVisit = cablePolicy?.sky?.dreamVisitFor;
 `sky` 的结构类型为 `ReturnType<typeof createMountedPresenceSky>`，服务端已有 `Options.skyDreamVisit` 消费点。
 - **仍未授权启动**：当前 F7 接线仅把回调送至 server，实际 `setDreamActive` 尚无原有全服一次性事件 owner 调用点。只有总控提供此 owner 并在真实事件启闭时驱动它，才产生步行收据；不得以客户端状态或测试开关触发。
 - 当前 `createSkyDreamDialogue` 仍是纯服务模块；搜索确认生产宿主未消费该模块。真实居民交互、服务端最终台词送达回执、居民/剧情播放端场景状态及轨道门对同一权威事件的正式消费尚未接入普通游玩纵切片；S1仍未完成。
+- U 最新远端 `v4-final-underground-play` (`013295da6`) handoff 明确：本轮尚未取得任何自然助推器、导航芯或矿核持久回执。现有 S 星港起飞测试只证明回收旧收据时的局部规则，不得当作此轮跨线真实收据验收。
 
 ## S2 X01 / F7 必需的第二个宿主入口
 
