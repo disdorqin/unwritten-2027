@@ -1,0 +1,148 @@
+{
+  "tested": "1de2ef6d6902e70d090313c8d7ca1195f49e660d",
+  "harness": "252a9d6ffeeb39b87c379af43c375ae2c1cbb044",
+  "result": "FAIL: first ordinary guide overshot with 0 obstacles; no rail admission, no boarding certified",
+  "start": {
+    "east": 223,
+    "north": 180,
+    "height": 12,
+    "yaw": 0,
+    "pitch": 0,
+    "grounded": true
+  },
+  "last": {
+    "east": 231.50049779129466,
+    "north": 180.0067691690686,
+    "height": 12,
+    "yaw": 4.726000000000013,
+    "pitch": 0,
+    "grounded": true
+  },
+  "guideSamples": [
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 227.7504984937677,
+        "north": 180.00378295003932,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 229.25049801816547,
+        "north": 180.00497744010542,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 230.75049754256324,
+        "north": 180.00617193017152,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 231.50049730476212,
+        "north": 180.00676917520457,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 232.2504319293421,
+        "north": 179.9968667080343,
+        "height": 12,
+        "yaw": 1.5839999999999996,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 231.50048248469034,
+        "north": 180.00557477707855,
+        "height": 12,
+        "yaw": 4.724000000000014,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 232.25042831992158,
+        "north": 179.99656121955113,
+        "height": 12,
+        "yaw": 1.582814692820433,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 231.50049779129466,
+        "north": 180.0067691690686,
+        "height": 12,
+        "yaw": 4.726000000000013,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    }
+  ],
+  "http": [],
+  "errors": [],
+  "resourceEntries": 56,
+  "assetStages": 53,
+  "rawSha256": "c4d64f73cc7c5e2f386f45226811d4341e46ddf3d79cba89b6606ec2e63fdedd"
+}
