@@ -11,9 +11,12 @@ import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondSha
 import {originalSecondShaftPins} from '../../src/shared/original-second-shaft-pins';
 import {exactPinnedJson} from '../../src/server/c-p01-pinned-json.mjs';
 test('second shaft original V/S stage atomically, require every root, release support and fail closed if a visual fails',async()=>{
- const pin=originalSecondShaftPins.support;
+ const pin=originalSecondShaftPins.exitSupport;
  const source=exactPinnedJson(await readFile('public'+pin.uri),pin.sha256,pin.bytes);
- const f=JSON.parse(source.toString()).lower;
+ const original=JSON.parse((await readFile('public'+originalSecondShaftPins.support.uri)).toString());
+ const extended=JSON.parse(source.toString());assert.deepEqual(extended.grid.rows.slice(0,original.grid.nz),original.grid.rows);
+ assert.equal(extended.grid.rows.flat().length,3012);
+ const f=extended.lower;
  const selection=await loadOriginalSecondShaft(new AbortController().signal,async()=>Uint8Array.from(source).buffer);
  const root=new Entity('second-shaft-root');
  // Mimic the live Application root's hierarchy activation, without a GPU.
@@ -35,6 +38,10 @@ test('second shaft original V/S stage atomically, require every root, release su
   assert(roots);assert(secondShaftArrivalMounted(lease.chunkIds,roots));
   assert.equal(support.query({...foot,heightH:foot.height+.05,maxDrop:.1})?.topH,foot.height);
   assert.equal(loaded.size,5);
+  const frame=extended.frame,c=Math.cos(frame.yaw),s=Math.sin(frame.yaw);
+  const at=(n:number)=>({east:frame.east-s*n,north:frame.north+c*n,height:frame.height,domainId:secondShaftDomain});
+  for(let n=2;n<=24;n+=.1){const p=at(n);assert.equal(support.query({...p,heightH:p.height+.05,maxDrop:.1})?.topH,p.height,`station exit ${n}`)}
+  const end=at(24.5);assert.equal(support.query({...end,heightH:end.height+.05,maxDrop:.1}),null);
   const top=JSON.parse(source.toString()).upper;
   assert(nearOriginalSecondShaft('underground/mine',top));assert(nearOriginalSecondShaft(secondShaftDomain,f));assert(!nearOriginalSecondShaft('town',top));assert(!nearOriginalSecondShaft('underground/mine',{...top,east:top.east+8.01}));assert(!nearOriginalSecondShaft('underground/mine',f));
   const t={kind:'lift',tripId:3,sourceDomain:'underground/mine',sourceRevision:2,targetDomain:secondShaftDomain,elapsedMs:12500,travelMs:25000} as const;
