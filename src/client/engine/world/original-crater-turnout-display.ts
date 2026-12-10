@@ -1,5 +1,6 @@
 import {Color,GraphNode,Mat4,Mesh,MeshInstance,Quat,StandardMaterial,Texture,FILTER_NEAREST,PIXELFORMAT_SRGBA8,type GraphicsDevice,type Layer} from 'playcanvas';
-export const originalTurnoutPin={uri:'/models/world-v4/legacy/original-crater-workshops-r1/turnout.json',bytes:24250,sha256:'9ffe7f60b53a8010314e20fb6003710f66e5baa54293eb56621980caf30ca2f3'} as const;
+import {originalCraterStationPins} from '../../../shared/original-crater-workshop-pins';
+export const originalTurnoutPin=originalCraterStationPins.turnout;
 type Triple=[number,number,number];
 type Data={site:{center:{east:number;north:number;height:number};footprint:{min:number[];max:number[]}},quaternion:[number,number,number,number],
  textures:{w:number;h:number;rgba:string}[],geometries:{p:string;n:string;uv:string;i:string|null}[],

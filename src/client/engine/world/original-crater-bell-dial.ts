@@ -1,8 +1,7 @@
 import {Color,GraphNode,Mat4,Quat,Vec3,type GraphicsDevice} from 'playcanvas';
 import {allocateStation,decodePinned,type DisplayLayer,type StationData,type BasePart} from './original-crater-mesh.js';
-export const bellDialPins={
- bellows:{uri:'/models/world-v4/legacy/original-crater-workshops-r1/bellows.json',bytes:57217,sha256:'9126d0f162739312ba5657c445110713526a4da18ea9f4917d6815fcbbcdced6'},
- calibration:{uri:'/models/world-v4/legacy/original-crater-workshops-r1/calibration.json',bytes:40159,sha256:'01dc547e99778979420cf7eee549886a606c1dcd6ae914572998362e1996509f'}} as const;
+import {originalCraterStationPins} from '../../../shared/original-crater-workshop-pins';
+export const bellDialPins={bellows:originalCraterStationPins.bellows,calibration:originalCraterStationPins.calibration} as const;
 type RGB=[number,number,number];
 type P=BasePart&{node:number;local:number[];visible:boolean;states?:Record<string,{mat:number;rgb:RGB}>};
 type N={parent:number;m:number[];poses?:Record<string,number[]>};

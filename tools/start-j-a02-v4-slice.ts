@@ -18,6 +18,7 @@ import {createRearArtStatic} from '../src/server/rear-art-static.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
+import {originalCraterStationPins} from '../src/shared/original-crater-workshop-pins.js';
 import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
 import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mount.js';
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
@@ -118,7 +119,7 @@ const media: Record<string, string> = {
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins];
+const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins)];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';

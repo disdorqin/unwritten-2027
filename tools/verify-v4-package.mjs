@@ -109,6 +109,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   workfaceFiles.push(...['snake','skeleton-miner','zombie-miner','snow-clump'].flatMap(name=>['json','glb'].map(ext=>'/models/world-v4/legacy/original-mine-encounter-r1/'+name+'.'+ext)));
   workfaceFiles.push(...['snow-sites.glb','mine-winch.glb'].map(f=>'/models/world-v4/legacy/original-mine-encounter-r1/'+f));
   workfaceFiles.push(...['lower','middle','upper'].map(f=>'/models/world-v4/weiyang/original-ring-v1/'+f+'.glb'));
+  workfaceFiles.push(...['turnout','weighing','sorting','bellows','calibration'].map(f=>'/models/world-v4/legacy/original-crater-workshops-r1/'+f+'.json'));
   for(const uri of workfaceFiles){
     await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
   }
