@@ -31,7 +31,8 @@ type Host = {
 };
 
 export const za22StationApproach = { east: 536.8, north: 317.15, height: 26.14 };
-export const za22CloudRunway = { start: 310.5, end: 351.5, north: 662, width: 4.4 };
+import {za22CloudRunway} from '../../../src/shared/original-cloud-runway';
+export {za22CloudRunway};
 const cloudApron = { west: 286.5, east: 352, south: 654, north: 664.65 };
 const terminalDwell = 8_000;
 const roofClearance = 3.5;
