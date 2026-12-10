@@ -15,15 +15,17 @@ export function buildLegacyTownGroundTile(samples:TerrainGridSamples,rect:Rect,d
  const {west,east,south,north}=rect;
  if(gridStep!==1||samples.elevation.length!==width*depth||samples.surfaces.length!==width*depth||
  ![west,east,south,north].every(Number.isInteger)||west<0||south<0||east>worldBounds.width||north>worldBounds.depth||east<=west||north<=south||east-west>span||north-south>span)throw Error('invalid original terrain tile');
- const positions:number[]=[],normals:number[]=[],colors:number[]=[],indices:number[]=[],map=new Map<number,number>();
+ const columns=east-west+1,rows=north-south+1;
+ const dense=detailed?new Uint16Array(columns*rows):undefined,map=detailed?undefined:new Map<number,number>();
+ const positions:number[]=[],normals:number[]=[],colors:number[]=[],indices:number[]=[];
  const id=(e:number,n:number)=>n*width+e;
  const h=(e:number,n:number)=>samples.elevation[id(Math.max(0,Math.min(worldBounds.width,e)),Math.max(0,Math.min(worldBounds.depth,n)))]!;
  function vertex(e:number,n:number){
-  const k=id(e,n),old=map.get(k);if(old!==undefined)return old;
+  const k=id(e,n),slot=(n-south)*columns+(e-west);if(dense){const cached=dense[slot]!;if(cached)return cached-1}else{const old=map!.get(k);if(old!==undefined)return old;}
   const i=positions.length/3,level=h(e,n),dx=(h(e+1,n)-h(e-1,n))/2,dn=(h(e,n+1)-h(e,n-1))/2,l=Math.hypot(dx,1,dn),rgb=palette[samples.surfaces[k]!]??palette[0]!;
   positions.push(e-west,level,-(n-south));normals.push(-dx/l,1/l,dn/l);
   const shade=1-.025*(1+Math.sin(e*83.01+n*39.17));
-  colors.push(Math.round(rgb[0]!*shade),Math.round(rgb[1]!*shade),Math.round(rgb[2]!*shade),255);map.set(k,i);return i;
+  colors.push(Math.round(rgb[0]!*shade),Math.round(rgb[1]!*shade),Math.round(rgb[2]!*shade),255);if(dense)dense[slot]=i+1;else map!.set(k,i);return i;
  }
  function cell(e:number,n:number){if(excluded?.(e,n))return;const a=vertex(e,n),b=vertex(e+1,n),c=vertex(e,n+1),d=vertex(e+1,n+1);indices.push(a,b,c,b,d,c);}
  if(detailed){for(let n=south;n<north;n++)for(let e=west;e<east;e++)cell(e,n);}
@@ -62,14 +64,18 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
  function step(e:number,n:number,domain:string){
   if(!enabled||disposed)return;
   const focus=domain==='town';
-  const ranked=tiles.map(t=>{
-   const d=distance(t.rect,e,n),selected=owners.filter(x=>overlap(x.scope,t.rect)),key=selected.map(x=>x.id).sort().join('|'),old=live.get(t.id);
-   const detailed=focus&&(d<72||(old?.detailed===true&&d<104));
-   return {t,d,selected,key,old,detailed};
-  }).filter(x=>!x.old||x.old.detailed!==x.detailed||x.old.ownerKey!==x.key)
-    .sort((a,b)=>(a.d===0?-10000:a.detailed?-1000:0)+a.d-((b.d===0?-10000:b.detailed?-1000:0)+b.d));
-  // One bounded tile per host frame, prioritize the actual player foot.
-  const next=ranked[0];if(!next)return;const {t,selected,key,detailed}=next;
+  // Select the same stable minimum as the former map/filter/sort without
+  // allocating or sorting 110 per-tile rows on each render tick.
+  let t:Tile|undefined,detailed=false,key='',selected:Owner[]=[],best=Infinity;
+  for(const tile of tiles){
+   const old=live.get(tile.id),d=distance(tile.rect,e,n),detail=focus&&(d<72||(old?.detailed===true&&d<104));
+   const touched=owners.length?owners.filter(x=>overlap(x.scope,tile.rect)):undefined;
+   const ownerKey=touched?.length?touched.map(x=>x.id).sort().join('|'):'';
+   if(old&&old.detailed===detail&&old.ownerKey===ownerKey)continue;
+   const rank=(d===0?-10000:detail?-1000:0)+d;if(rank>=best)continue;
+   best=rank;t=tile;key=ownerKey;detailed=detail;selected=touched??[];
+  }
+  if(!t)return;
   const mask=ridgeOwns&&selected.length?(x:number,z:number)=>ridgeOwns!(x,z)&&selected.some(o=>x>=o.scope.west&&x<o.scope.east&&z>=o.scope.south&&z<o.scope.north):undefined;
   const data=buildLegacyTownGroundTile(samples,t.rect,detailed,mask),entity=new Entity('canonical-town-terrain:'+t.id);let mesh:Mesh|undefined;
   try{entity.setLocalPosition(t.rect.west,0,-t.rect.south);if(data.indices.length){
