@@ -1,0 +1,113 @@
+{
+  "source": "f44fd33a307f10e22c94526415a1cef7c0062789",
+  "kind": "component survey, not ordinary travel",
+  "checks": [
+    {
+      "site": {
+        "id": "mine1-mine2-lift",
+        "upper": {
+          "domainId": "underground/mine",
+          "foot": {
+            "east": 7.485619423135674,
+            "north": 149.0702106298357,
+            "height": -91
+          },
+          "local": [
+            -13,
+            -91,
+            134
+          ]
+        },
+        "lower": {
+          "domainId": "underground/mine-2",
+          "foot": {
+            "east": 7.485619423135674,
+            "north": 149.0702106298357,
+            "height": -140
+          },
+          "local": {
+            "east": 0,
+            "north": 2,
+            "height": 0
+          }
+        },
+        "depth": 49,
+        "yaw": 4.504772120660682,
+        "aperture": {
+          "upper": {
+            "minX": -14.1,
+            "maxX": -11.9,
+            "minZ": 132.9,
+            "maxZ": 135.1,
+            "height": -91
+          },
+          "lower": {
+            "minE": -1.1,
+            "maxE": 1.1,
+            "minN": 0.9,
+            "maxN": 3.1,
+            "ceiling": 5
+          }
+        },
+        "approach": {
+          "upper": {
+            "east": 5.235012093002559,
+            "north": 149.54430623786334,
+            "height": -91
+          },
+          "lower": {
+            "east": 9.736226753268788,
+            "north": 148.5961150218081,
+            "height": -140
+          }
+        }
+      },
+      "standing": 197,
+      "total": 197,
+      "domains": [
+        [
+          "original-lower-return-mine-cut",
+          "underground/mine"
+        ],
+        [
+          "original-lower-return-receiving-room",
+          "underground/mine"
+        ],
+        [
+          "original-mine-camp-recovery-r1",
+          "underground/mine"
+        ]
+      ],
+      "center": -91
+    },
+    {
+      "certifiedRegionForOldRiverOnly": {
+        "min": [
+          52,
+          136,
+          -0.5
+        ],
+        "max": [
+          58,
+          144,
+          5
+        ]
+      },
+      "remoteRiverFoot": [
+        131.3911188687347,
+        67.7841281363568,
+        -140
+      ],
+      "liftLower": {
+        "east": 7.485619423135674,
+        "north": 149.0702106298357,
+        "height": -140
+      },
+      "distance": 148.18906842274166,
+      "lowerSupportedByOldRiverAperture": false,
+      "entryAllowed": false
+    }
+  ],
+  "transport": "Same guest, origin revision, actual departure foot and 25s trip required. Empty call is a separate trip. Only router commits receiving checkpoint. Navigation pickup follows authentic guardian yielded confirmation, then socket line-of-sight in palace; it is not a return ticket.",
+  "handoff": "F7: ordinary admission must remain closed until domain underground/mine-2 has an actual registered V/S chunk at the lower lift landing, including loaded footprint and correct aperture state. Do not substitute the river aperture 148m away or preparation-only resources. The guarded client tests both admittedDomains and spatial scope before target/arrival."
+}
