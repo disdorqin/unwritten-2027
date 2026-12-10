@@ -19,7 +19,7 @@ node tools/q2-release-qa/beta-first-screen.mjs "$SOURCE_REPO" "$TOWN_RELEASE" "$
 
 **真实浏览器门：** 对专用空账本，浏览器本次健康检查使用普通访问路径和真实输入；不发物资/绕过门。测试进程需有项目依赖和已安装的 Chromium，请在已分配的 GPU/浏览器队列中运行，不用 npx 请勿下载新依赖：
 ```sh
-UW4_REVIEWED_PREVIEW_ORIGIN="$PREVIEW_ORIGIN" UW4_REVIEWED_PREVIEW_SHA="$TOWN_RELEASE" UW4_PREVIEW_DISPOSABLE_LEDGER=confirmed \
+UW4_BROWSER_EVIDENCE_DIR="$DURABLE_BROWSER_DIR" UW4_REVIEWED_PREVIEW_ORIGIN="$PREVIEW_ORIGIN" UW4_REVIEWED_PREVIEW_SHA="$TOWN_RELEASE" UW4_PREVIEW_DISPOSABLE_LEDGER=confirmed \
  node node_modules/@playwright/test/cli.js test tests/browser/f6-beta-preview.spec.ts --workers=1
 ```
 两臂验证正常冷启、三个首屏请求首次失败后恢复；核对两个 SHA 标志、两块场景实体真正挂载、脚下碰撞、实际桌面点击/锁鼠/转向和可通行方向WASD、刷新同访客且服务器恢复移动后的脚位。保存前后截屏和测量结果；审核者还须看图，不能把天空背景判成地面。两臂都通过才签；测试不替代正式公网延迟、手机、持久卷重启及3.x回退门。
@@ -36,3 +36,5 @@ node tools/q2-release-qa/beta-first-screen-journal.mjs "$SOURCE_REPO" "$TOWN_REL
 node tools/q2-release-qa/beta-first-screen-journal.mjs "$SOURCE_REPO" "$TOWN_RELEASE" --assess "$DURABLE_NEW_JSONL"
 ```
 运行先写 begin，清单生成单列 manifestMs。每项分别记录请求、HTTP状态/MIME/等首包时间、每4 MiB接收进度、最终字节/实际SHA及总耗时；每条都 fsync 并镜像到 stdout，不记录凭据。可经两个不同的可信存储保存，不把日志发给无关服务。中断后 assess 显示最后路径与完成数；缺 complete、截尾、混运行/混SHA及缺失资源不得签。另开一个全新路径重验全部项目，不能从旧统计跳过项。
+
+浏览器证据要求 `$DURABLE_BROWSER_DIR` 为已存在、仅审核者可读、位于执行器外的持久挂载。每个新运行按独立UUID立刻落盘并向标准输出镜像地面/鼠标转向/WASD移动/同访客重新连接阶段；截屏单独写入并校验 SHA。缺任一臂最后的 pass 均不得签收。该门从不打印 Cookie 值。
