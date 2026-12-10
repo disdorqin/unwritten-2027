@@ -49,6 +49,8 @@ export type MountedCablePolicy=Readonly<{
  craterWorkshop?:Readonly<{sites:Parameters<typeof import('../shared/crater-workshop-aim.js').createWorkshopAim>[0];supports:(foot:Foot)=>boolean}>;
  createFlightRuntime?:MountedFlightFactory;
  createGoalBTransport?:MountedGoalBTransportFactory;
+ /** Original dream owner must be active; never grant from a client flag. */
+ skyDreamVisit?: (id:string,owner:object,foot:NonNullable<import('./anonymous-guest-ledger.js').GuestCheckpoint['foot']>)=>0|1|2|4;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;
  supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
  undergroundRuntime?:MountedUndergroundRuntime;

@@ -7,6 +7,7 @@ import {originalTourPackagePins,originalTourTrackAsset,originalTourTrackChunk} f
 import {tourRailBodyBlocks} from '../../shared/world-v4/tour-rail-body';
 import type {TourRailRide} from './world/tour-rail-ride';
 import {nearMineWinch} from '../../shared/original-crystal-winch';
+import {originalDeepInteraction} from './world/original-deep-interaction';
 import {originalOrbitalDoor} from './world/original-orbital-door';
 import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
@@ -1150,6 +1151,19 @@ async function main(): Promise<void> {
         return d<=(snow?9:2.2)&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
       });
     };
+    const deepOffer=(dispatch=false)=>{
+      if(sim.needsEscape||!worldGroundReady||presence.legacyTransportLocked)return;
+      const domain=presence.currentDomain,p=sim.pose,d=camera.forward;
+      return originalDeepInteraction({domain,pose:p,view:presence.undergroundDeepGameplay,
+        certified:()=>certifiedPortalFoot(domain,p)!==undefined,
+        cameraDirection:{east:d.x,north:-d.z,height:d.y},
+        requestId:()=>dispatch?crypto.randomUUID():'display-only',
+        mounted:(node,at)=>loader.getChunkStatesAt(domain,at.east,at.north,at.height).some(c=>
+          c.state==='mounted'&&loader.getSlot(c.chunkId)?.mounted?.roots.some(r=>{
+            const e=r.findByName(node);return r.enabled&&!!e&&e.enabled;
+          })===true)
+      });
+    };
     const crystalWinchOffer=()=>{
       const stage=presence.originalCrystalGate,p=sim.pose;
       if(!stage||presence.currentDomain!=='underground/mine'||!p.grounded||!nearMineWinch(p)||!certifiedPortalFoot('underground/mine',p)||!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-crystal-gate-winch.scene'))return;
@@ -1204,6 +1218,7 @@ async function main(): Promise<void> {
         if(!presence.sendEvent(JSON.stringify({type:'event',kind:'fireworks',seed,theme:'ice-blue'})))say(state,'烟花请求未发出：连接未就绪。');
         return true;
       }
+      const deep=deepOffer(true);if(deep){if(!presence.requestUndergroundDeepGameplay(deep.intent))say(state,'地下操作未受理。');return true;}
       const lever=crystalWinchOffer();if(lever?.stage==='closed'&&lever.cleared){presence.requestOriginalCrystalWinch();return true;}
       const site=snowSiteOffer();if(site){presence.requestMineSnow({action:'snow-combat',operation:'gather',siteId:site});return true;}
       const snake=snakeOffer();if(snake){const f=camera.forward;const sent=meleeSpecies(snake)==='snow-clump'?presence.requestMineSnow({action:'snow-combat',operation:'throw',direction:{east:f.x,north:-f.z,height:f.y}}):presence.requestOriginalSnake(snake);if(!sent)say(state,"原矿井攻击未发送。");return true;}
@@ -1863,6 +1878,7 @@ async function main(): Promise<void> {
           mineCreatureArtActive=false;
           for(const v of snakeArt.values())v.show(undefined);
         }
+        const deep=canInteract?deepOffer():undefined;
         const lever=canInteract&&crystalWinchOffer(),snowSite=canInteract&&snowSiteOffer(),creature=canInteract&&snakeOffer();
         const mineral = canInteract?mineOreOffer():undefined;
         const starportAction=canInteract?departureFromStarport():undefined;
@@ -1870,6 +1886,7 @@ async function main(): Promise<void> {
         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
         const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
+          deep?deep.label:
           lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
