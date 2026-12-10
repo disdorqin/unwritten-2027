@@ -30,5 +30,5 @@ diff --git a/tools/verify-v4-package.mjs b/tools/verify-v4-package.mjs
 @@ -114,3 +114,4 @@
    const splitBase='/models/world-v4/legacy/original-crater-workshop-split-r1/';
    const split=JSON.parse(source('public'+splitBase+'manifest.json'));
-+  workfaceFiles.push(...['gallery.glb','support.json'].map(f=>'/models/world-v4/legacy/original-second-mine-gallery-r1/'+f));
++  workfaceFiles.push(...['gallery.glb','support.json','headroom.json'].map(f=>'/models/world-v4/legacy/original-second-mine-gallery-r1/'+f));
    workfaceFiles.push(splitBase+'manifest.json',...split.cells.flatMap(c=>c.pins.map(p=>p.uri)));

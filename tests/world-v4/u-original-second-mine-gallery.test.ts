@@ -35,6 +35,7 @@ test('original station and iron gallery stage together with a continuous disjoin
   for(let i=0;i<=1876;i++){const p=at(2+i*.05);assert.equal(support.query({...p,heightH:p.height+.05,maxDrop:.1})?.topH,p.height,'N '+(2+i*.05));assert(!(station.sample(p.east,p.north)&&surface.sample(p.east,p.north)));}
   const sim=new LocalWalkSim(at(2),support);sim.setDomainId(secondShaftDomain);
   for(const n of [95.8,2]){const target=at(n);for(let i=0;i<1500;i++){const p=sim.pose,de=target.east-p.east,dn=target.north-p.north,d=Math.hypot(de,dn);if(d<.001)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));const q=sim.update(1/60,{forward:dn/d*m,right:de/d*m,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});assert(q.grounded);assert.equal(sim.blockedCount,0,'blocked near '+JSON.stringify(sim.pose));}assert(Math.hypot(sim.pose.east-target.east,sim.pose.north-target.north)<.001);}
+  const j=at(50);assert.equal(surface.blocksBody?.({...j,standH:j.height+1,radius:.27,bodyHeight:1.8}),false);assert.equal(surface.blocksBody?.({...j,standH:j.height+5,radius:.27,bodyHeight:1.8}),true);
   assert(!surface.sample(at(98).east,at(98).north));console.log('U original station + gallery: 187.6m walking round trip, '+sim.blockedCount+' blocks, 1877 center samples');
  }finally{lease.release();}
  assert.equal(support.diagnostics.analyticSurfaces,0);
