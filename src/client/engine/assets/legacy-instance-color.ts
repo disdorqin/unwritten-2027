@@ -35,7 +35,14 @@ export function createLegacyInstanceColorPort(device:GraphicsDevice){
     if(ci===undefined)continue;
     const a=g.accessors?.[ci],v=a?.bufferView===undefined?undefined:g.bufferViews?.[a.bufferView],b=v&&views.get(v);
     if(!a||!v||!b||!result.nodes[i])throw Error('missing legacy instance color data');
-    const rgb=readInstanceRgb(a,b,v.byteStride);decoded+=rgb.byteLength;
+    // Three GLTFExporter writes TRS for mesh.count, but serializes the
+    // entire preallocated instanceColor BufferAttribute. Only the active
+    // prefix is paired with TRS; verify all present TRS counts agree.
+    const counts=['TRANSLATION','ROTATION','SCALE'].filter(k=>attrs?.[k]!==undefined).map(k=>g.accessors?.[attrs![k]]?.count);
+    const active=counts[0];
+    if(active===undefined||!Number.isSafeInteger(active)||active<1||counts.some(n=>n!==active)||a.count<active)throw Error('legacy color/TRS source count mismatch');
+    const source=readInstanceRgb(a,b,v.byteStride);
+    const rgb=source.length===active*3?source:source.slice(0,active*3);decoded+=rgb.byteLength;
     if(decoded>16*1024*1024)throw Error('legacy color decoded budget');
     const tag=prefix+i;colors.set(tag,rgb);result.nodes[i].tags.add(tag);
    }
