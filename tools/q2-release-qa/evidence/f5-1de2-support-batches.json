@@ -1,0 +1,70 @@
+{
+  "scope": "Node CPU cooperative yield groups incl. validation; width 4 is stress only, not game evidence",
+  "node": "v22.22.0",
+  "runs": [
+    {
+      "width": 1,
+      "assets": 50,
+      "outputs": 38,
+      "boundaries": 485,
+      "maxConcurrent": 1,
+      "p95": 1.4441349999999602,
+      "over100": 0,
+      "slowest": [
+        {
+          "n": 1,
+          "validateMs": 0.4716329999999971,
+          "totalMs": 2.8356850000000122,
+          "batch": 3,
+          "phase": 0
+        },
+        {
+          "n": 1,
+          "validateMs": 1.2532759999999712,
+          "totalMs": 4.136757999999986,
+          "batch": 1,
+          "phase": 0
+        },
+        {
+          "n": 1,
+          "validateMs": 3.1476729999999975,
+          "totalMs": 10.229449999999986,
+          "batch": 0,
+          "phase": 0
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "assets": 50,
+      "outputs": 38,
+      "boundaries": 230,
+      "maxConcurrent": 4,
+      "p95": 3.7076319999999896,
+      "over100": 0,
+      "slowest": [
+        {
+          "n": 4,
+          "validateMs": 0.9270549999998821,
+          "totalMs": 7.244195999999874,
+          "batch": 36,
+          "phase": 0
+        },
+        {
+          "n": 4,
+          "validateMs": 0.4561119999998482,
+          "totalMs": 9.248781999999892,
+          "batch": 12,
+          "phase": 0
+        },
+        {
+          "n": 4,
+          "validateMs": 1.107200000000148,
+          "totalMs": 13.945060999999896,
+          "batch": 0,
+          "phase": 0
+        }
+      ]
+    }
+  ]
+}
