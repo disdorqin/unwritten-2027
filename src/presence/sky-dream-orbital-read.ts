@@ -1,4 +1,4 @@
-import type {GoalBStoredAssembly} from '../shared/goal-b-starport-assembly';
+import type {GoalBStoredAssembly} from '../shared/goal-b-starport-assembly.js';
 /** A reader over one existing writer; no clock sample or socket list from the
  * client. inventory.readAssembly().ignited is earned at the ignition footprint
  * with the authoritative first key + shared overlap minute, in its original CAS. */

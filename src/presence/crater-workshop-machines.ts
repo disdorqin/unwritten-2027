@@ -1,4 +1,4 @@
-import {createCalibration,createBellows,createTrackSwitch,bellowsBand} from '../../tools/voxel-tavern/town-blockout/town-crater-surface-play.js';
+import {createCalibration,createBellows,createTrackSwitch,bellowsBand} from '../shared/crater-surface-play.js';
 export type MachineIntent={kind:'pull-track-switch'|'pump-bellows'}|{kind:'turn-dial';index:0|1|2;direction:-1|1};
 type Angles=[number,number,number];
 export type CraterMachines={day:number;at:number;angles:Angles;thrown:boolean;pressure:number;heldMs:number;cast:boolean};

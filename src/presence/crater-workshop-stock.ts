@@ -1,7 +1,7 @@
 import {stepCraterMachines,validCraterMachines,type CraterMachines,type MachineIntent} from './crater-workshop-machines.js';
 // Same anonymous-ledger single-writer transaction as mining reward and the player's
 // pack. The caller must provide a cloned draft and persist only an accepted change.
-import {createScale,createSorting,sortBasketCapacity,type OreKind} from '../../tools/voxel-tavern/town-blockout/town-crater-surface-play.js';
+import {createScale,createSorting,sortBasketCapacity,type OreKind} from '../shared/crater-surface-play.js';
 const kinds=['stardust','scrap','rubble'] as const;
 type Lump={id:number;kind:OreKind};
 export type CraterStock={machines?:CraterMachines;revision:number;lastId:number;hands:Record<string,Lump>;bins:Record<OreKind,number>;scaleKg:number};

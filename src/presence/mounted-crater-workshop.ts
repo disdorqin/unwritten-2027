@@ -1,7 +1,7 @@
 import {createWorkshopAim} from '../shared/crater-workshop-aim.js';
 import {createCraterWorkshopRequest} from './crater-workshop-request.js';
 import {createCraterWorkshopView} from './crater-workshop-view.js';
-import {createCalibration,bellowsBand} from '../../tools/voxel-tavern/town-blockout/town-crater-surface-play.js';
+import {createCalibration,bellowsBand} from '../shared/crater-surface-play.js';
 import type {MachineIntent,CraterMachines} from './crater-workshop-machines.js';
 import type {StockIntent,readCraterStock} from './crater-workshop-stock.js';
 type View=ReturnType<typeof createCraterWorkshopView>;
