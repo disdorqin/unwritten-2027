@@ -389,3 +389,10 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 
 ## 2026-12-09 坑底、天空城、前山与真实联机
 详见《D-12月9日坑底天空城前山与联机实游收件.md》。功能候选69ecccf7e已推送：普通游客真实下坑281段抵达H-24.22；原sky核心普通Host实挂及隔离授权游客宿舍往返/刷新恢复；普通出生到前山原站H26实走90段并刷新恢复；64在线60秒全31566输入接受，echo P95 13.82ms、近距端到端113.18ms。保留原地形、原权限、原存档及失败证据。坑底返程/工坊/铁路、主峰后山往返、地下/天空完整合法入口/未央/宇宙完整玩法、全域100ms与最终发布验收仍未通过。NOT_READY。
+
+## 2026-12-10 S线（v4-final-space-play）
+- 开工核到 origin/town-blockout-integration=03332a306314ccec77551c892989378066159dc8。原 `.worktrees/window-d` 为 `v4-sky-space` 且含未提交源码/证据，未改动；在登记 `.worktrees/window-s` 建独立 `v4-final-space-play`，复用现有 `node_modules`，不新建引擎/地图/舰船。
+- F4 安装状态：`sky-dream-ledger.1de2ef6d.patch` 已在基线；轨道门接线已在 `vertical-slice-main.ts`，`f4-original-orbital-door.test.ts` 通过，原门 patch 与当前实现已发生上下文演进；`sky-dream-accepted-walk.f79e776fa.patch` 未安装，本分支作为 F7 review 候选应用，并新增 `tests/server/f4-sky-dream-walk-ledger.test.ts` 覆盖 owner-bound CAS、三居民独立位、防重放、断线后磁盘恢复。候选改动触及公共 Presence/sky host 文件，须由 F7 按最小差分接线，不直接入主干。
+- 验证：相关 S1/S2/Weiyang 和剧情回归 13/13；整仓 `tsc --noEmit` 通过；`git diff --check` 通过。F4 的 X01 与 X02 只读 preflight 在原 D 树资源集上通过：X01 926 poses；X02 594 samples。两份证据仍明确 `candidateOnly=true`、`mountAllowed=false`（X01 `liveSeat=false`），不是正式授权。
+- 实际浏览器：系统 Chrome WebGL2/SwiftShader 重放 X02 原山脊步道 371.6193m/2976 frames、9305 probes、0 blocked、最大步差0.07741m；渲染三视角可见、撤租后资源归零。报告 `authority=none`、输入被拒绝，故只证明闭选几何/控制器候选，不是正式出港/登舰/落地。
+- 当前 S1/S2/S3 仍未通过正式实玩硬门：S1等U线真实助推器/导航核心持久收据及原梦境自然全程；S2缺普通泊位耐久登舰/真实X01持有与同一owner/lease的出航、驾驶、战斗、返航；S3的X02–X04与原星球/落区仍保持未授权/未挂载，未改任何 `mountAllowed`、原存档或公共生产配置。下一步先将本包固定SHA交F7接线审核；并行等待U线合法收据后跑普通访客完整切片，再逐船验证净空/重连/返航。

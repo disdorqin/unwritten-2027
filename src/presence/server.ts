@@ -168,6 +168,8 @@ type Options = {
   resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
+  /** Must return zero outside this visitor's authoritative dream. */
+  skyDreamVisit?:(id:string,owner:object,foot:NonNullable<GuestCheckpoint['foot']>)=>0|1|2|4;
   /** Opt-in relaxed locomotion for a cooperative visitor build. */
   clientLedGuestMotion?:boolean;
   undergroundRuntime?:MountedUndergroundRuntime;
@@ -2870,8 +2872,16 @@ export async function createPresenceServer(options: Options = {}) {
         :undefined;
       peer.guestMotionAt=time;
     }
+    const priorSkyFoot=peer.record;
     peer.record = record;
     peer.recordAt=time;
+    const walkLedger=options.anonymousGuest,walkId=peer.guestPrincipal,wc=peer.guestCheckpoint;
+    if(peer.worldDomain==='sky'&&domain&&options.mountedGuestMotion&&options.skyDreamVisit&&walkLedger&&walkId&&wc?.domain==='sky'&&wc.revision===peer.worldRevision&&
+      priorSkyFoot&&(record.east!==priorSkyFoot.east||record.north!==priorSkyFoot.north)&&!wc.ride&&!wc.tourRail&&!peer.guestAir&&!pendingPresentation(peer)&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)){
+      try{if(walkLedger.skyWalkFor(peer,walkId)!==7){const w=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+        if(w){const foot={...w,yaw:record.yaw*Math.PI*2/65536},bit=options.skyDreamVisit(walkId,peer,foot);
+         if(bit&&walkLedger.commitSkyWalk(peer,walkId,wc,foot,bit))peer.guestCheckpoint={...wc,foot};}}}catch{/* leave visit unearned */}
+    }
     if(options.craterWorkshop&&options.mountedGuestMotion&&peer.worldDomain==='west'&&domain&&!peer.guestAir&&!pendingPresentation(peer)){
       const foot=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
       if(foot)craterAnchors.set(peer,{record,revision:peer.worldRevision,at:wallNow(),foot,sequence:record.seq,yaw:record.yaw*Math.PI*2/65536});
