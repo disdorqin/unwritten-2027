@@ -3,75 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>未写镇 4.0 · G1 纵切候选 · 正式协议（非线上入口）</title>
+  <title>未写镇 · UNWRITTEN 2027</title>
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #10131a; color: #d7dce5; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
-    #app-canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; outline: none; }
-    #app-canvas:focus-visible { outline: 2px solid #7fd1ff; outline-offset: -2px; }
-    #diag { position: fixed; left: 8px; top: 8px; z-index: 10; background: rgba(8,10,14,.86); border: 1px solid #2b3242; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.55; white-space: pre; pointer-events: none; max-width: 94vw; }
-    #diag b { color: #7fd1ff; } .warn { color: #ffcf6b; } .err { color: #ff7b7b; } .ok { color: #8fe28f; }
-    #announce { position: fixed; left: 8px; bottom: 96px; z-index: 10; font-size: 12px; line-height: 1.6; white-space: pre; color: #cfe3d2; text-shadow: 0 1px 2px #000; pointer-events: none; max-width: 70vw; }
-    #touch-jump { position: fixed; right: 18px; bottom: 24px; z-index: 11; width: 72px; height: 72px; border-radius: 50%; border: 1px solid #3a4458; background: rgba(24,30,42,.75); color: #d7dce5; font-size: 14px; touch-action: none; user-select: none; }
-    #scene-interact { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; border: 1px solid #7fd1ff; border-radius: 8px; padding: 12px 18px; background: rgba(8,10,14,.9); color: #fff; font: 600 15px system-ui, sans-serif; touch-action: manipulation; }
-    #game-fullscreen { position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 20; min-height: 44px; padding: 0 12px; border: 1px solid #87a3b9; border-radius: 8px; background: #181e2a; color: #fff; font: 600 13px system-ui, sans-serif; touch-action: manipulation; }
-    #game-fullscreen-status { position: fixed; top: calc(58px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 20; width: min(230px, 80vw); padding: 8px; border-radius: 6px; background: #181e2a; color: #fff; font: 13px system-ui,sans-serif; pointer-events: none; }
-    #town-chat-toggle { position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:13;min-height:44px;padding:0 14px;background:#181e2a;color:#fff;border:1px solid #87a3b9;border-radius:8px;font:600 14px system-ui,sans-serif;touch-action:manipulation; }
-    #town-chat:not([hidden]) { position:fixed;z-index:22;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));box-sizing:border-box;background:rgba(12,18,28,.96);border:1px solid #87a3b9;border-radius:12px;padding:12px;color:#f0f4fa;font:14px system-ui,sans-serif; }
-    #town-chat header { display:flex;justify-content:space-between;align-items:center;margin-bottom:8px; }
-    #town-chat-log { height:min(140px,24dvh);overflow:auto;overflow-wrap:anywhere;line-height:1.6; }
-    #town-chat-form { display:flex;flex-wrap:wrap;gap:6px;align-items:center; }
-    #town-chat :is(button,select,input) { box-sizing:border-box;min-height:44px;background:#253044;color:white;border:1px solid #879ab3;border-radius:6px;padding:6px 8px;font:14px system-ui,sans-serif; }
-    #town-chat-text { flex:1;min-width:90px;font-size:16px!important; }
-    #town-chat-status { min-height:1.3em;font-size:12px;color:#ffd18c; }
-    @media(pointer:coarse){#town-chat-toggle{left:calc(12px + env(safe-area-inset-left,0px));right:auto;top:calc(114px + env(safe-area-inset-top,0px));bottom:auto;} #town-chat:not([hidden]){bottom:calc(28px + env(safe-area-inset-bottom,0px));}}
-    #help { position: fixed; right: 18px; top: 58px; z-index: 10; font-size: 11px; color: #8b95a7; text-align: right; pointer-events: none; }
-    .touch-hint, #touch-stick-feedback, #touch-reticle { display: none; }
-    #touch-stick-feedback, #touch-reticle { position: fixed; pointer-events: none; z-index: 9; }
-    @media (pointer: coarse) {
-      #game-fullscreen, #game-fullscreen-status { z-index: 31; }
-      #diag { max-width: calc(100vw - 125px); max-height: 6em; overflow: hidden; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); }
-      #touch-jump { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-      #scene-interact { box-sizing: border-box; max-inline-size: calc(100vw - 200px); max-inline-size: calc(100vw - 200px - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-block-size: 44px; padding-inline: 10px; overflow-wrap: anywhere; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
-      #help { top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); right: auto; text-align: left; }
-      .desktop-hint { display: none; }
-      .touch-hint { display: inline; }
-      #touch-stick-feedback:not([hidden]), #touch-reticle:not([hidden]) { display: block; }
-      #touch-stick-feedback { top: 0; left: 0; width: 1px; height: 1px; }
-      #touch-stick-feedback::before, #touch-stick-feedback::after { content: ''; position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
-      #touch-stick-feedback::before { width: 112px; height: 112px; border: 1px solid #d7f7ff88; background: #131c2a40; }
-      #touch-stick-feedback::after { left: var(--stick-x, 0); top: var(--stick-y, 0); width: 28px; height: 28px; background: #d7f7ffb8; }
-      #touch-reticle { top: 50%; left: 50%; width: 13px; height: 13px; transform: translate(-50%, -50%); border: 2px solid #edfbff; border-radius: 50%; box-shadow: 0 0 0 1px #1c2336a6; }
+    :root {
+      color-scheme: light;
+      --ink: #35473e; --muted: #637467; --cream: #fff9eb;
+      --paper: #fffdf4; --leaf: #48745a; --leaf-deep: #315a43;
+      --line: #ded5bd; --gold: #d1a34f; --shadow: 0 3px 0 #564e3833, 0 6px 18px #263a2920;
+      --body: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+      --heading: "STSong", "Songti SC", SimSun, "Noto Serif CJK SC", Georgia, serif;
+      --safe-top: env(safe-area-inset-top, 0px); --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px);
     }
-    #underground-trip { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 12; width: min(360px, 84vw); padding: 12px 16px; box-sizing: border-box; background: rgba(8,10,14,.92); border: 1px solid #87a3b9; border-radius: 8px; color: #fff; font: 500 14px system-ui, sans-serif; pointer-events: none; }
-    #underground-trip progress { width: 100%; height: 7px; accent-color: #7fd1ff; margin-top: 8px; }
-    #shaft-winch { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 12; border: 1px solid #ceaa68; border-radius: 8px; padding: 12px 18px; background: rgba(8,10,14,.9); color: #fff; font: 600 15px system-ui, sans-serif; touch-action: none; user-select: none; }
-    @media (pointer: coarse) {
-      #shaft-winch { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; width: 74px; height: 74px; padding: 9px; border: 3px solid transparent; border-radius: 50%; background: linear-gradient(#122032,#122032) padding-box, conic-gradient(#ffe4a7 var(--hold-progress, 0%), #625337 0) border-box; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin:0; padding:0; height:100%; background:#e7ecdc; color:var(--ink); font-family:var(--body); overflow:hidden; }
+    #app-canvas { display:block; width:100vw; height:100vh; height:100dvh; touch-action:none; outline:none; }
+    button, input, select { font-family:var(--body); }
+    button { cursor:pointer; font-size:14px; font-weight:600; touch-action:manipulation; user-select:none; color:var(--ink); }
+    button:disabled { cursor:default; opacity:.55; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #d5a042; outline-offset:3px; }
+    #town-brand { position:fixed; top:calc(18px + var(--safe-top)); left:calc(18px + var(--safe-left)); z-index:10; display:flex; gap:11px; align-items:center; pointer-events:none; }
+    .town-seal { display:grid; place-items:center; width:47px; height:47px; flex:none; background:var(--cream); border:2px solid #e2c58b; border-radius:16px; box-shadow:var(--shadow); color:var(--leaf-deep); }
+    .town-seal svg { width:31px; height:31px; }
+    .brand-copy { padding:8px 15px 9px 13px; border:1px solid #e6d9b9; border-radius:15px; background:#fff9ebf5; box-shadow:var(--shadow); }
+    .brand-copy strong { font:700 23px/1.05 var(--heading); letter-spacing:.10em; display:block; }
+    .brand-copy small { display:block; font-size:9px; letter-spacing:.19em; margin-top:5px; color:var(--muted); }
+    #diag { position:fixed; top:calc(90px + var(--safe-top)); left:calc(18px + var(--safe-left)); z-index:10; background:#fff9ebed; border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:12px; line-height:1.35; white-space:pre-wrap; pointer-events:none; max-width:90vw; box-shadow:0 2px 8px #263a291a; }
+    #diag[data-connected="true"]::before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#65a36b; margin-right:7px; }
+    #diag.diagnostic { top:calc(90px + var(--safe-top)); background:#fffdf5f5; border-radius:12px; font:11px/1.5 ui-monospace, Menlo, Consolas, monospace; max-width:calc(100vw - 36px); max-height:58dvh; overflow:hidden; }
+    #diag b { color:var(--leaf-deep); } .warn { color:#936216; } .err { color:#a74337; } .ok { color:#347249; }
+    #announce { position:fixed; left:calc(18px + var(--safe-left)); bottom:calc(93px + var(--safe-bottom)); z-index:10; font-size:13px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); pointer-events:none; max-width:min(340px,55vw); max-height:6.3em; overflow:hidden; }
+    #announce:not(:empty) { background:#fff9ebed; border:1px solid var(--line); border-radius:14px; padding:10px 13px; box-shadow:var(--shadow); }
+    #touch-jump, #scene-interact, #shaft-winch, #game-fullscreen, #town-chat-toggle, #desktop-enter { border:1px solid #d8cfb6; background:#fff9ebf5; border-radius:16px; box-shadow:var(--shadow); }
+    #touch-jump, #scene-interact, #shaft-winch { touch-action:none; }
+    #touch-jump { display:none; position:fixed; right:calc(24px + var(--safe-right)); bottom:calc(28px + var(--safe-bottom)); z-index:11; width:76px; height:76px; border-radius:50%; border:2px solid #f9edd4; background:#fff9ebf2; font-size:13px; }
+    #touch-jump svg { pointer-events:none; display:block; margin:0 auto 4px; width:25px; height:25px; color:var(--leaf-deep); }
+    #scene-interact { position:fixed; left:50%; bottom:calc(28px + var(--safe-bottom)); transform:translateX(-50%); z-index:12; border-color:#759b77; padding:13px 20px; background:#f4f9e7f5; color:var(--leaf-deep); min-height:48px; font-size:15px; }
+    #game-fullscreen { position:fixed; top:calc(18px + var(--safe-top)); right:calc(18px + var(--safe-right)); z-index:20; min-height:44px; padding:0 14px; display:flex; gap:8px; align-items:center; }
+    #game-fullscreen::before { content:''; width:17px; height:17px; background:currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+    #game-fullscreen-status { position:fixed; top:calc(71px + var(--safe-top)); right:calc(18px + var(--safe-right)); z-index:20; width:min(240px,80vw); padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--cream); font-size:13px; pointer-events:none; }
+    #town-chat-toggle { position:fixed; left:calc(18px + var(--safe-left)); bottom:calc(30px + var(--safe-bottom)); z-index:13; min-height:48px; padding:0 15px; display:flex; gap:8px; align-items:center; }
+    #town-chat-toggle svg { width:20px; height:20px; color:var(--leaf-deep); }
+    #town-chat:not([hidden]) { position:fixed; z-index:22; left:calc(18px + var(--safe-left)); bottom:calc(90px + var(--safe-bottom)); width:min(385px,calc(100vw - 36px - var(--safe-left) - var(--safe-right))); background:#fffdf5fa; border:1px solid #dfd2b3; border-radius:22px; padding:16px; box-shadow:0 6px 0 #514d3630, 0 16px 36px #243a2a30; font-size:14px; }
+    #town-chat header { display:flex; justify-content:space-between; align-items:center; padding-bottom:11px; margin-bottom:8px; border-bottom:1px solid var(--line); }
+    #town-chat header strong { font:700 21px var(--heading); letter-spacing:.07em; }
+    #town-chat-log { height:min(150px,24dvh); overflow:auto; overflow-wrap:anywhere; line-height:1.65; padding:4px 2px; }
+    #town-chat-log:empty::before { content:'和路过的旅人打声招呼吧。'; color:var(--muted); }
+    #town-chat-log bdi { color:var(--leaf-deep); font-weight:600; }
+    #town-chat-form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    #town-chat :is(button,select,input) { min-height:44px; background:#f7f1e1; color:var(--ink); border:1px solid var(--line); border-radius:11px; padding:7px 9px; font-size:14px; }
+    #town-chat button[type=submit] { background:var(--leaf); border-color:var(--leaf); color:#fffdf5; }
+    #town-chat-text { flex:1; min-width:90px; font-size:16px!important; background:white!important; }
+    #town-chat-status { min-height:1.3em; margin-top:4px; font-size:12px; color:#9a6322; }
+    #help { position:fixed; right:calc(18px + var(--safe-right)); bottom:calc(27px + var(--safe-bottom)); z-index:10; font-size:12px; line-height:1.7; color:var(--ink); text-align:right; pointer-events:none; padding:9px 13px; background:#fff9ebe8; border:1px solid var(--line); border-radius:13px; }
+    #help kbd { font:600 11px var(--body); display:inline-block; padding:0 4px; min-width:19px; text-align:center; border:1px solid #cec6ac; background:white; border-radius:4px; }
+    .touch-hint, #touch-stick-feedback, #touch-reticle { display:none; }
+    #touch-stick-feedback, #touch-reticle { position:fixed; pointer-events:none; z-index:9; }
+    #underground-trip, #space-mission-status { position:fixed; left:50%; bottom:calc(90px + var(--safe-bottom)); transform:translateX(-50%); z-index:12; width:max-content; max-width:min(360px,84vw); padding:13px 17px; background:#fff9ebf5; border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); color:var(--ink); font-size:14px; line-height:1.55; pointer-events:none; white-space:pre-line; }
+    #underground-trip progress { width:100%; height:8px; accent-color:var(--leaf); margin-top:8px; }
+    #shaft-winch { position:fixed; left:50%; bottom:calc(90px + var(--safe-bottom)); transform:translateX(-50%); z-index:12; border-color:#d0a45e; padding:13px 18px; font-size:15px; }
+    #legacy-pilot-controls { position:fixed; right:calc(18px + var(--safe-right)); bottom:calc(112px + var(--safe-bottom)); z-index:12; border:1px solid var(--line); border-radius:17px; padding:11px; background:#fff9ebf5; color:var(--ink); font-size:13px; box-shadow:var(--shadow); }
+    #legacy-pilot-controls button { margin:3px; padding:8px 10px; background:#f4eedb; border:1px solid var(--line); border-radius:10px; min-height:44px; }
+    #desktop-enter:not([hidden]) { position:fixed; z-index:21; left:50%; bottom:calc(28px + var(--safe-bottom)); transform:translateX(-50%); padding:14px 25px; min-height:52px; border:1px solid #315a43; border-radius:18px; background:#48745afc; color:#fffdf4; font-size:15px; letter-spacing:.04em; box-shadow:0 4px 0 #31543d,0 7px 18px #263a2940; }
+    #desktop-enter::before { content:'▸'; margin-right:8px; color:#f7dd9d; }
+    #desktop-enter:disabled { opacity:.65; cursor:wait; }
+    @media(pointer:fine) { body:has(#desktop-enter:not([hidden])) #scene-interact { bottom:calc(98px + var(--safe-bottom)); } body:has(#desktop-enter:not([hidden])) #shaft-winch { bottom:calc(156px + var(--safe-bottom)); } }
+    #loading-cover:not([hidden]) { position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:22px; background:radial-gradient(ellipse at 50% 15%,#fdf4db,#e5ebd9 75%); color:var(--ink); touch-action:none; }
+    .loading-card { width:min(360px,100%); padding:35px 28px 28px; text-align:center; border:1px solid #e3d5b3; border-radius:28px; background:#fffdf4; box-shadow:0 6px 0 #c3bd9b66,0 18px 48px #4a654222; }
+    .loading-card .town-seal { margin:0 auto 18px; width:76px; height:76px; border-radius:24px; }
+    .loading-card .town-seal svg { width:50px; height:50px; }
+    .loading-card h1 { margin:0; font:700 36px var(--heading); letter-spacing:.18em; }
+    .loading-card p { font-size:11px; letter-spacing:.23em; color:var(--muted); margin:8px 0 28px; }
+    #loading-cover [role=status] { max-width:100%; text-align:center; font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+    .loading-track { margin:20px 0 15px; height:6px; border-radius:10px; background:#e8e9d9; overflow:hidden; }
+    .loading-track::after { content:''; display:block; width:38%; height:100%; background:var(--leaf); border-radius:10px; animation:loading 2s ease-in-out infinite alternate; }
+    @keyframes loading { from { transform:translateX(-95%); } to { transform:translateX(255%); } }
+    #startup-recovery-actions { text-align:center; padding-top:8px; }
+    #startup-recovery-actions a { color:var(--leaf-deep); display:inline-block; padding:12px; font-size:13px; font-weight:600; }
+    @media(prefers-reduced-motion:reduce) { .loading-track::after { animation:none; } }
+    @media(pointer:coarse) {
+      #town-brand { top:calc(12px + var(--safe-top)); left:calc(12px + var(--safe-left)); gap:6px; }
+      #town-brand .town-seal { width:37px; height:37px; border-radius:12px; }
+      #town-brand .town-seal svg { width:25px; height:25px; }
+      .brand-copy { padding:7px 10px; border-radius:11px; }
+      .brand-copy strong { font-size:19px; } .brand-copy small { font-size:8px; letter-spacing:.1em; }
+      #diag { left:calc(12px + var(--safe-left)); top:calc(67px + var(--safe-top)); font-size:11px; max-width:calc(100vw - 24px); }
+      #diag.diagnostic { max-height:32dvh; max-width:calc(100vw - 24px); }
+      #game-fullscreen { z-index:31; top:calc(12px + var(--safe-top)); right:calc(12px + var(--safe-right)); min-height:48px; padding:0 13px; }
+      #game-fullscreen-status { z-index:31; top:calc(68px + var(--safe-top)); right:calc(12px + var(--safe-right)); }
+      #town-chat-toggle { top:calc(68px + var(--safe-top)); right:calc(12px + var(--safe-right)); left:auto; bottom:auto; min-height:48px; }
+      #town-chat:not([hidden]) { top:calc(124px + var(--safe-top)); bottom:auto; left:50%; transform:translateX(-50%); width:min(370px,calc(100vw - 24px - var(--safe-left) - var(--safe-right))); padding:14px; }
+      #town-chat :is(button,select,input) { min-height:48px; }
+      #announce { left:calc(12px + var(--safe-left)); bottom:calc(152px + var(--safe-bottom)); max-width:68vw; max-height:4.5em; font-size:12px; }
+      #touch-jump { display:block; }
+      #scene-interact { max-inline-size:calc(100vw - 220px - var(--safe-left) - var(--safe-right)); min-block-size:48px; padding-inline:13px; overflow-wrap:anywhere; bottom:calc(28px + var(--safe-bottom)); font-size:13px; }
+      #shaft-winch { bottom:calc(30px + var(--safe-bottom)); width:78px; height:78px; padding:9px; border:3px solid transparent; border-radius:50%; background:linear-gradient(#fff9eb,#fff9eb) padding-box,conic-gradient(#659471 var(--hold-progress,0%),#d8caa9 0) border-box; }
+      #help { right:auto; bottom:calc(8px + var(--safe-bottom)); left:calc(12px + var(--safe-left)); font-size:11px; padding:5px 9px; }
+      .desktop-hint { display:none; } .touch-hint { display:inline; }
+      #desktop-enter { display:none!important; }
+      #touch-stick-feedback:not([hidden]), #touch-reticle:not([hidden]) { display:block; }
+      #touch-stick-feedback { top:0; left:0; width:1px; height:1px; }
+      #touch-stick-feedback::before, #touch-stick-feedback::after { content:''; position:absolute; border-radius:50%; transform:translate(-50%,-50%); }
+      #touch-stick-feedback::before { width:112px; height:112px; border:2px solid #fff8e8c0; background:#fff9eb2c; }
+      #touch-stick-feedback::after { left:var(--stick-x,0); top:var(--stick-y,0); width:32px; height:32px; background:#fff9ebdf; border:2px solid #d3bc86; }
+      #touch-reticle { top:50%; left:50%; width:13px; height:13px; transform:translate(-50%,-50%); border:2px solid #fff9eb; border-radius:50%; box-shadow:0 0 0 1px #315a4370; }
+      #legacy-pilot-controls { right:calc(18px + var(--safe-right)); bottom:calc(120px + var(--safe-bottom)); }
+      #legacy-pilot-controls button { min-width:48px; min-height:48px; }
     }
-    #legacy-pilot-controls { position: fixed; right: 18px; bottom: 112px; z-index: 12; border: 1px solid #56637a; border-radius: 8px; padding: 8px; background: rgba(8,10,14,.9); color: #fff; font: 13px system-ui, sans-serif; }
-    #legacy-pilot-controls button { margin: 3px; padding: 8px; background: #26354a; color: #fff; border: 1px solid #8295ac; border-radius: 5px; touch-action: manipulation; }
-    @media (pointer: coarse) {
-      #legacy-pilot-controls { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
-      #legacy-pilot-controls button { min-width: 44px; min-height: 44px; }
+    @media(pointer:coarse) and (orientation:landscape) and (max-height:480px) {
+      #town-brand { top:calc(8px + var(--safe-top)); }
+      #diag { top:calc(59px + var(--safe-top)); }
+      #town-chat-toggle { top:calc(66px + var(--safe-top)); }
+      #town-chat:not([hidden]) { top:auto; bottom:calc(12px + var(--safe-bottom)); max-height:85dvh; overflow:auto; }
+      #help { font-size:10px; padding:3px 6px; }
+      #announce { bottom:calc(92px + var(--safe-bottom)); }
     }
-    #space-mission-status { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; max-width: 90vw; padding: 12px 18px; border: 1px solid #87a3b9; border-radius: 8px; background: rgba(8,10,14,.92); color: #fff; font: 14px/1.6 system-ui,sans-serif; white-space: pre-line; pointer-events: none; }
-    #desktop-enter:not([hidden]) { position:fixed;z-index:21;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border:1px solid #87a3b9;border-radius:8px;background:#182333;color:white;font:600 15px system-ui,sans-serif;cursor:pointer; }
-    #desktop-enter:disabled { opacity:.6;cursor:wait; }
-    @media(pointer:coarse){#desktop-enter{display:none!important;}}
-    #loading-cover:not([hidden]) { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #10131a; color: #e8edf5; font: 16px system-ui,sans-serif; touch-action: none; }
-    #loading-cover [role=status] { max-width: 80vw; text-align: center; }
-    #startup-recovery-actions { text-align:center; padding:16px; }
-    #startup-recovery-actions a { color:#9fddff; display:inline-block; margin:12px; }
+    @media(pointer:fine) and (max-width:800px) { #help { max-width:240px; } #desktop-enter:not([hidden]) { bottom:110px; } }
   </style>
 </head>
 <body>
   <canvas id="app-canvas" tabindex="0" aria-label="未写镇游戏场景"></canvas>
+  <header id="town-brand" aria-label="未写镇"><span class="town-seal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18 13 7l6 8 4-5 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 22c6-4 15 4 22 0M7 26c7-3 12 3 18 0" stroke="#b88b43" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="6" r="2.5" fill="#d5aa5d"/></svg></span><span class="brand-copy"><strong>未写镇</strong><small>UNWRITTEN 2027</small></span></header>
   <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
   <div id="touch-reticle" hidden aria-hidden="true"></div>
-  <aside id="loading-cover" aria-label="场景准备"><div><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div><div id="startup-recovery-actions" hidden><a href="/?diag=1">重新连接</a><a href="/?backend=webgl2&amp;diag=1">兼容渲染模式</a></div></div></aside>
-  <div id="diag">G1 纵切候选（正式协议）启动中…</div>
+  <aside id="loading-cover" aria-label="场景准备"><div class="loading-card"><span class="town-seal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18 13 7l6 8 4-5 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 22c6-4 15 4 22 0M7 26c7-3 12 3 18 0" stroke="#b88b43" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="6" r="2.5" fill="#d5aa5d"/></svg></span><h1>未写镇</h1><p>UNWRITTEN 2027</p><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div><div class="loading-track" aria-hidden="true"></div><div id="startup-recovery-actions" hidden><a href="/?diag=1">重新连接</a><a href="/?backend=webgl2&amp;diag=1">兼容渲染模式</a></div></div></aside>
+  <div id="diag" role="status">正在连接小镇…</div>
   <div id="announce"></div>
-  <button id="town-chat-toggle" type="button" aria-controls="town-chat" aria-expanded="false" disabled>聊天<span class="desktop-hint"> ↵</span></button>
+  <button id="town-chat-toggle" type="button" aria-controls="town-chat" aria-expanded="false" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>聊天<span class="desktop-hint">↵</span></button>
   <section id="town-chat" hidden aria-label="小镇聊天">
     <header><strong>小镇聊天</strong><button id="town-chat-close" type="button" aria-label="关闭聊天">关闭</button></header>
     <div id="town-chat-log" role="log" aria-live="polite"></div>
@@ -82,7 +141,7 @@
     </form>
     <div id="town-chat-status" role="status"></div>
   </section>
-  <button id="touch-jump" type="button" aria-label="跳跃">跳跃</button>
+  <button id="touch-jump" type="button" aria-label="跳跃"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V4m-6 6 6-6 6 6M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>跳跃</button>
   <button id="scene-interact" type="button" aria-label="与场景对象交互" hidden></button>
   <aside id="underground-trip" hidden><div id="underground-trip-label" role="status" aria-live="polite"></div><progress id="underground-trip-progress" max="100" value="0" aria-label="地下运输进度"></progress></aside>
   <button id="shaft-winch" type="button" aria-label="长按转动首井绞盘" hidden></button>
@@ -91,7 +150,7 @@
   <button id="desktop-enter" type="button" disabled>正在准备游戏…</button>
   <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
   <div id="game-fullscreen-status" role="status" hidden></div>
-  <div id="help"><span class="desktop-hint">WASD / 方向键移动 · 空格跳跃 · Shift 疾跑 · E 交互<br />点击进入游戏后鼠标自由转向 · Enter 聊天 · Esc 释放控制</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
+  <div id="help"><span class="desktop-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>Space</kbd> 跳跃 · <kbd>Shift</kbd> 疾跑<br /><kbd>E</kbd> 交互 · <kbd>Enter</kbd> 聊天 · <kbd>Esc</kbd> 释放鼠标</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
   <script type="module" src="/src/client/engine/player/game-fullscreen.ts"></script>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>

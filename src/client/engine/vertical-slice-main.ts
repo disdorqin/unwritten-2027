@@ -106,6 +106,7 @@ const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
 const diagnosticsQuery=new URLSearchParams(location.search);
 const detailedDiagnostics=diagnosticsQuery.get('diag')==='1'||diagnosticsQuery.has('prepare');
+diag.classList.toggle('diagnostic',detailedDiagnostics);
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
 const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
 const tripHud=document.getElementById('underground-trip');
@@ -164,13 +165,15 @@ function fmt(r: DomainLoadReport | null): string {
 function say(s: SliceState, text: string): void {
   s.log.push(text);
   if (s.log.length > 5) s.log.shift();
-  if (announce) {const next=s.log.join('\n');if(announce.textContent!==next)announce.textContent=next;}
+  if (announce) {const next=detailedDiagnostics?s.log.join('\n'):s.log.filter(t=>!t.startsWith('event: ')&&!t.startsWith('已入镇 #')).slice(-2).join('\n');if(announce.textContent!==next)announce.textContent=next;}
 }
 
 function renderDiag(s: SliceState): void {
   const p = s.presence;
   if(!detailedDiagnostics){
-    const next=`未写镇 4.0 · ${p.currentStatus==='connected'||p.currentStatus==='polling'?'已连接':'连接中'} · 在线 ${p.onlineCount}`;
+    const connected=p.currentStatus==='connected'||p.currentStatus==='polling';
+    const next=connected?`在线 ${p.onlineCount} 人 · 已连接`:'正在连接小镇…';
+    if(diag.dataset.connected!==String(connected))diag.dataset.connected=String(connected);
     if(diag.textContent!==next)diag.textContent=next;
     return;
   }
@@ -1690,7 +1693,8 @@ async function main(): Promise<void> {
       const canInteract = !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
-      desktopEnter.textContent=canInteract?'点击进入游戏 · 鼠标自由转向':'正在准备游戏…';
+      const enterLabel=canInteract?'进入小镇 · 自由转向':'正在准备游戏…';
+      if(desktopEnter.textContent!==enterLabel)desktopEnter.textContent=enterLabel;
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
