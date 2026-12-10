@@ -1,3 +1,4 @@
+import {minerArt} from '../src/shared/original-mine-encounter-pins.js';
 import {originalSnakeVisual,originalSnakePose} from '../src/shared/original-workface-pins.js';
 import { createReadStream } from 'node:fs';
 import { mkdir, stat, realpath, readFile } from 'node:fs/promises';
@@ -111,6 +112,7 @@ const media: Record<string, string> = {
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
+const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,originalSnakeVisual,originalSnakePose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose])];
 const server = await startPresence((req, res) => {
   // Error/denied routes and health/HTML must never be cached as a shell
   // or as a missing asset across a candidate upgrade. Success overrides below.
@@ -169,7 +171,7 @@ const server = await startPresence((req, res) => {
   if(townOriginal){res.writeHead(200,{'content-type':townOriginal.mime,'content-length':townOriginal.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:townOriginal.bytes);return;}
   // Serve only the declared exact Cosmos and mine assets for the ordinary host.
   // A static pin grants neither movement nor entry.
-  const exactPackagePin=!preparationOnly&&[cosmosArtifacts.worker,cosmosArtifacts.wasm,originalSnakeVisual,originalSnakePose].find(asset=>asset.uri===pathname);
+  const exactPackagePin=!preparationOnly&&mountPins.find(asset=>asset.uri===pathname);
   if(exactPackagePin&&modelsRoot){
     // The runtime image keeps reviewed models separate from bundled web JS.
     void realpath(resolve(modelsRoot,pathname.slice('/models/'.length))).then(async file=>{

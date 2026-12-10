@@ -25,6 +25,7 @@ import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
   type LoadedContainer, type LoadKey } from '../assets/registry';
 import type { DomainPortalBinding } from './domain-portal-transfer';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
+import {decodeBase64Bytes} from '../assets/decode-base64-bytes';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
 import {bindPinnedQ2Clusters,withPinnedQ2Verification,type PinnedQ2Lease} from '../rendering/q2-pinned-clusters';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
@@ -1202,8 +1203,7 @@ export class DomainLoader {
       const max=8*1024*1024,n=raw.decodedBytes;
       if(!Number.isSafeInteger(n)||n<=0||n>max||typeof raw.data!=='string'||raw.data.length>max*2)throw Error('invalid compressed S envelope');
       // Uint8Array.from(string, fn) materializes every character before mapping.
-      const binary=atob(raw.data),compressed=new Uint8Array(binary.length);
-      for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
+      const compressed=decodeBase64Bytes(raw.data);
       const reader=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
       const output=new Uint8Array(n);let offset=0;
       const cancel=()=>{void reader.cancel().catch(()=>{});};

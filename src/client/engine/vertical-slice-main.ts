@@ -1,5 +1,5 @@
 import actorFloor from './world/original-mine-actor-floor.preview.json';
-import {createOriginalSnakeArt,originalSnakeIds,type OriginalSnakeId} from './world/original-r30-snake';
+import {createOriginalSnakeArt,originalMeleeIds,meleeSpecies,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
 import {starportDepartureOffer} from './player/starport-departure-offer';
@@ -1032,7 +1032,7 @@ async function main(): Promise<void> {
         waterlineVisible()?originalOreIntent(presence.waterlineOreView,p,lateOreArt.shown,originalWaterlineSite):undefined;
       return offer&&certifiedPortalFoot('underground/mine',p)!==undefined?offer:undefined;
     };
-    const snakeArt=new Map(originalSnakeIds.map(id=>[id,createOriginalSnakeArt(id,host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)))]));
+    const snakeArt=new Map(originalMeleeIds.map(id=>[id,createOriginalSnakeArt(id,host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)))]));
     host.deferCleanup(()=>{for(const v of snakeArt.values())v.dispose();});
     const nearbySnake=(id:OriginalSnakeId)=>{
       const a=presence.originalSnakeViews.find(v=>v.id===id),p=sim.pose;
@@ -1050,7 +1050,7 @@ async function main(): Promise<void> {
       if(presence.currentDomain!=='underground/mine'||!presence.originalSnakeViews.length)return;
       const p=sim.pose;
       if(!p.grounded||certifiedPortalFoot('underground/mine',p)===undefined)return;
-      return originalSnakeIds.find(id=>{
+      return originalMeleeIds.find(id=>{
         const {a,h}=nearbySnake(id);if(!a?.pickaxe||!a.hits||h===undefined||!snakeArt.get(id)?.visible())return false;
         const de=a.east-p.east,dn=a.north-p.north,d=Math.hypot(de,dn);
         return d<=2.2&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
@@ -1696,7 +1696,7 @@ async function main(): Promise<void> {
         const part = canInteract?starportPart():undefined;
         const label = repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
-          creature?'E · 挥镐击退岩蛇':
+          creature?'E · 挥镐击退'+({'rock-snake':'岩蛇','skeleton-miner':'骷髅矿工','zombie-miner':'僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
           starportAction==='ignite'?'E · 点火':

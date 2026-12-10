@@ -1,4 +1,4 @@
-import {readOriginalSnake,originalSnakeIds,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
+import {readOriginalSnake,originalMeleeIds,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
 /**
  * J-A01: FORMAL town Presence client for the 4.0 PlayCanvas candidate host.
  *
@@ -666,7 +666,7 @@ export class FormalPresenceClient {
     if(message.type==='event'&&message.kind==='underground-runtime'){
       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
       const update=this.undergroundMotion.receive(message.state);
-      if(update.accepted)this.snakes=originalSnakeIds.map(id=>readOriginalSnake(message.state,id)).filter((a):a is SnakeView=>!!a);
+      if(update.accepted)this.snakes=originalMeleeIds.map(id=>readOriginalSnake(message.state,id)).filter((a):a is SnakeView=>!!a);
       if(update.accepted&&this.undergroundMotion.locked()&&this.poll)this.poll.pendingState=undefined;
       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
       this.options.onEvent?.(message);return;
