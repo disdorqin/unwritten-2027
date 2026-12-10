@@ -15,7 +15,12 @@ test('three pinned GLBs preserve deck heights; original mounted guest physics in
    assert.ok(floor);assert.equal(floor.translation?.[1]??0,h);assert.deepEqual(chunk.instances[0]!.transform.position,[256,256,0]);
    const s=sourceGridSurfaces.get(chunk.chunkId)!,step=(east:number,north:number)=>s.walkSupport!({east,north,radius:.28,maxStep:.3,standH:h});
    for(let k=0;k<720;k++){const a=2*Math.PI*k/720,e=256+38*Math.cos(a),n=256+38*Math.sin(a);assert.equal(step(e,n),h);assert.ok(ship.canStand('weiyang-hub',{east:e,north:n,height:h}));}
-   assert.equal(step(256,256),null);assert.equal(step(256,296),null);assert.equal(step(256,295.2),h);
+   for(const [dx,dn] of [[1,0],[-1,0],[0,1],[0,-1]] as const){
+    let prev={east:256+38*dx,north:256+38*dn,height:h};
+    for(let k=1;k<=174;k++){const r=38-k*.2,east=256+dx*r,north=256+dn*r;
+     assert.equal(step(east,north),h);assert.ok(ship.step('weiyang-hub',prev,east,north));prev={east,north,height:h};}
+   }
+   assert.equal(step(258.6,260.9),null);assert.equal(step(256,256),null);assert.equal(step(256,296),null);assert.equal(step(256,295.2),h);
   }
  }finally{ship.dispose();}
 });
