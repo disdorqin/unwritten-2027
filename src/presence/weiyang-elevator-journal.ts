@@ -1,3 +1,4 @@
+import {isDeepStrictEqual as same} from 'node:util';
 import {existsSync,readFileSync,writeFileSync,renameSync,rmSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
@@ -14,7 +15,6 @@ const deck=(x:unknown):x is ElevatorDeck=>x==='lower'||x==='middle'||x==='upper'
 const heights={lower:-6,middle:0,upper:6};
 const principal=(x:unknown)=>typeof x==='string'&&/^[a-f0-9]{32}$/.test(x);
 const revision=(x:unknown)=>Number.isSafeInteger(x)&&Number(x)>=0;
-const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const foot=(p:ElevatorFoot|undefined)=>!!p&&[p.east,p.north,p.height,p.yaw].every(Number.isFinite);
 const atCar=(p:ElevatorFoot|undefined,d:ElevatorDeck)=>foot(p)&&Math.abs(p!.east-256)<=1.22&&Math.abs(p!.north-256)<=1.22&&Math.abs(p!.height-heights[d])<=.025;
 const duration=(t:Trip)=>1500+Math.abs(heights[t.to]-heights[t.from])/1.5*1000;

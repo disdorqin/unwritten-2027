@@ -22,6 +22,25 @@ test('HUD reads fixed metadata only; current readiness, ambiguity and diagnostic
  // No cache applied outside the original fixed registry's domain set.
  assert.equal(fixed('new').length,2);
 });
+test('ordinary HUD observes late indexed portals once per domain revision, never grants entry',()=>{
+ const app={root:new Entity('late-metadata-test')} as unknown as Application;
+ const loader=new DomainLoader({app,planner:new ChunkStreamPlanner(),support:new SupportIndex(),containers:{} as never,assetBaseUrl:'/'});
+ const chunk=(id:string,domainId:string,portalId:string)=>({chunkId:id,domainId,bounds:{min:[0,0,0],max:[32,32,10]},assets:[],instances:[],portals:[{id:portalId,toDomain:'sky',radius:1,source:{position:[1,2,3]},target:{position:[4,5,6]}}]}) as CompiledRegistry['chunks'][number];
+ let reads=0;const hud=createPortalHudLookup(d=>{reads++;return loader.getPortals(d)},undefined,d=>loader.portalMetadataRevision(d));
+ assert.equal(hud('town').length,0);assert.equal(hud('sky').length,0);assert.equal(reads,2);
+ const a:CompiledRegistry={schemaVersion:1,domainId:'town',chunks:[chunk('a','town','a-to-sky')]};
+ loader.index(a);assert.equal(hud('town').length,1);assert.equal(reads,3);
+ assert.equal(hud('sky').length,0);assert.equal(reads,3);
+ for(let i=0;i<1000;i++)assert.equal(hud('town').length,1);
+ loader.index(a);assert.equal(hud('town').length,1);assert.equal(reads,3);
+ loader.index({schemaVersion:1,domainId:'town',chunks:[chunk('b','town','b-to-sky')]});
+ assert.equal(hud('town').length,2);assert.equal(reads,4);
+ assert.equal(findReadyDomainPortal(hud('town'),'town',()=>true),undefined);
+ assert.equal(findReadyDomainPortal(hud('town'),'town',()=>false),undefined);
+ assert.equal(loader.report().runtime.chunks,0);
+ app.root.destroy();
+});
+
 test('HUD metadata lookup uses actual 704-chunk frozen D registry without scanning it every frame',()=>{
  const raw=JSON.parse(readFileSync('assets-source/world-v4/review-d6-pre/registry-candidate.json','utf8'));
  const registry=raw.registryPayload as CompiledRegistry;

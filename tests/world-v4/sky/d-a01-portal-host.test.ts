@@ -88,6 +88,26 @@ test('late preparation after hide, reconnect or device loss never overwrites a c
   assert.throws(() => retainCurrentPortalLease({ release: () => { staleReleased++; } }, () => { throw Error('source validation failed'); }), /source validation failed/);
   assert.equal(staleReleased, 2);
 });
+test('reconnect supersedes a pending preparation even when the source and target are unchanged',async()=>{
+ const worksets=new DomainTransitionWorksets();let complete!:(v:boolean)=>void,release=0,requests=0;
+ const old=requestPreparedPortalTransfer({worksets,currentDomain:'summit',currentFoot:portal.sourceAnchor,sourceReady:true,portal,
+  prepareTarget:()=>new Promise<boolean>(r=>{complete=r}),validateSource:()=>true,
+  releasePreparedTarget:()=>{release++},request:async()=>{requests++;return {kind:'rejected',requestId:'old',reason:'unexpected'};}});
+ const oldId=worksets.preparedTargetIdentity;worksets.clear();
+ assert(worksets.prepareTarget('summit',{targetDomain:'sky',targetFoot:portal.targetFoot}));
+ const newId=worksets.preparedTargetIdentity;assert.notEqual(oldId,newId);
+ complete(true);const reply=await old;
+ assert.equal(reply.kind,'rejected');assert.equal(reply.kind==='rejected'&&reply.reason,'target-preflight-superseded');
+ assert.equal(requests,0);assert.equal(release,0);assert.equal(worksets.preparedTargetIdentity,newId);
+});
+test('late server denial cannot cancel the newer same-target preflight',async()=>{
+ const worksets=new DomainTransitionWorksets();let reply!:(v:{kind:'rejected';requestId:string;reason:string})=>void,release=0;
+ const old=requestPreparedPortalTransfer({worksets,currentDomain:'summit',currentFoot:portal.sourceAnchor,sourceReady:true,portal,
+  releasePreparedTarget:()=>{release++},request:()=>new Promise(r=>{reply=r})});
+ worksets.clear();assert(worksets.prepareTarget('summit',{targetDomain:'sky',targetFoot:portal.targetFoot}));
+ const newId=worksets.preparedTargetIdentity;reply({kind:'rejected',requestId:'old',reason:'disconnected'});
+ assert.equal((await old).kind,'rejected');assert.equal(release,0);assert.equal(worksets.preparedTargetIdentity,newId);
+});
 test('actual accepted footprint retains source until exact target readiness', async () => {
   const worksets = new DomainTransitionWorksets();
   const reply = await requestPreparedPortalTransfer({

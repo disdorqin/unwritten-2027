@@ -107,6 +107,7 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
   const fresh=current.filter(i=>i.visible&&!scheduled.has(i)&&!covered.has(i));
   if(fresh.length===0)return 0;
   const delta=planFirstTurnPrewarm(fresh);
+  if(delta.totalInstances===0)return 0;
   for(const g of delta.groups)for(const i of g.instances)scheduled.add(i);
   absorbedGroups+=extendPrewarmSession(session,delta).groups;
   return delta.groups.length;

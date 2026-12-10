@@ -64,7 +64,10 @@ export function createMobileQuality(facts:MobileCapabilityFactsInput,port:Mobile
     lastObservation=now;
     const interval=frameIntervalMs(pacing.target);
     nextDrawAt=nextDrawAt===null||now-nextDrawAt>interval?now+interval:Math.max(nextDrawAt+interval,now+1);
-    if(elapsed===null||elapsed<=0||elapsed>250){samples=[];return;}
+    if(elapsed===null||elapsed<=0){samples=[];return;}
+    // A single active stall is excluded from adaptation, not the valid draws
+    // preceding it. Hidden/loading transitions already reset the whole window.
+    if(elapsed>250)return;
     samples.push({frameMs:elapsed,workMs:o.workMs,phase:'active',t:now});
     // Non-overlapping windows avoid counting one slow frame repeatedly.
     if(samples.length<30)return;

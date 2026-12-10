@@ -46,7 +46,7 @@ export function isAncestor(repoRoot: string, ancestor: string, descendant: strin
 }
 
 export function changedPathsBetween(repoRoot: string, from: string, to: string): ChangedPath[] {
-  const diff = gitReadOnly(repoRoot, ["diff", "--name-status", from, to]);
+  const diff = gitReadOnly(repoRoot, ["diff", "--name-status", "-z", "--no-renames", from, to, "--"]);
   if (diff.status !== 0) throw new Error(`git diff failed: ${diff.stderr.trim()}`);
   return parseNameStatus(diff.stdout);
 }

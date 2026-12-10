@@ -167,3 +167,28 @@ for(const late of ['last-draw','gpu-fence'] as const)test('streamed chunk mounte
  assert.equal(r.steps.reduce((n,s)=>n+s.groups,0),3);assert.equal(r.drain.status,'drained');assert(fences>=(late==='gpu-fence'?2:1));
  assert.equal(events.listenerCount('frameend'),0);assert.equal(host.autoRender,true);
 });
+
+test('arrivals during the final fence submit a real covered draw or abort cleanly',async(t)=>{
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ t.after(()=>{Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ for(const cancel of [false,true]){
+  const {app,host,instances,queue,events,draws}=fixture(),ac=new AbortController();
+  let fences=0;
+  queue.onSubmittedWorkDone=()=>{
+   if(++fences===1){
+    const late={...instances[0],material:{id:99}};
+    instances.push(late);host.scene.layers.layerList[0].meshInstancesSet.add(late);
+    if(cancel)setTimeout(()=>ac.abort(),2);
+   }
+   return Promise.resolve();
+  };
+  const timer=setInterval(()=>{if(!cancel||!fences)host.tick()},1);
+  try{
+   const p=runCoveredPrewarm(app,{signal:ac.signal,isLoadingCovered:()=>true,timeoutMs:500});
+   if(cancel)await assert.rejects(p,(e:Error)=>e.name==='AbortError');
+   else{const r=await p;assert.equal(r.instances,3);assert.ok(draws.some(row=>row.includes(3)));assert.equal(r.uncoveredAtEnd,0);assert.ok(fences>=2);}
+   assert.equal(events.listenerCount('frameend'),0);assert.equal(host.autoRender,true);
+  }finally{clearInterval(timer)}
+ }
+});
