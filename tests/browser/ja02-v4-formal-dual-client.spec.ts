@@ -37,6 +37,13 @@ type WsRoute = { close(): void };
 // Move by trusted key events until the original distance is reached, within
 // a strict limit, so a software-rendered run isn't graded on its frame rate.
 async function walkEastTo(page: Page, key: 'a' | 'd', target: number, timeout = 12000) {
+  // Taking the observer screenshot can change which real browser tab owns focus.
+  // Refocus like a player; never alter simulation state or bypass the shade.
+  await page.bringToFront();
+  await expect(page.locator('#loading-cover')).toBeHidden({timeout:35000});
+  if (!await page.evaluate(() => !!(window as any).__uw4Slice?.input.state.active)) {
+    await page.locator('canvas').first().click();
+  }
   await page.keyboard.down(key);
   try {
     await page.waitForFunction(({ key, target }) => {
@@ -205,7 +212,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   // --- Blur releases input; an explicit gesture resumes it. ---
   await pageA.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(false);
-  await pageA.mouse.click(720, 450);
+  await pageA.locator('canvas').first().click();
   await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(true);
   const resumed = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   await walkEastTo(pageA, 'd', resumed.east + 2);

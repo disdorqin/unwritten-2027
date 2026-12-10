@@ -2,11 +2,13 @@ import {readFile,realpath} from 'node:fs/promises';
 import {resolve,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {exactPinnedJson} from './c-p01-pinned-json.mjs';
-import {waterlineVisual,waterlineSupport,waterlineOrePins,workfaceOrePins,workfaceSupport,workfaceVisual} from '../shared/original-workface-pins.js';
+import {waterlineVisual,waterlineSupport,waterlineOrePins,workfaceOrePins,workfaceSupport,workfaceVisual,originalSnakeVisual,originalSnakePose} from '../shared/original-workface-pins.js';
+import {minerArt,snowArt,snowSiteVisual} from '../shared/original-mine-encounter-pins.js';
 type Pin={uri:string;sha256:string;bytes?:number};
 const base='/models/world-v4/legacy/';
 const prefixes=[base+'c/crater-r1/',base+'q1/crater/',base+'original-town-west-seam-r1/',base+'original-first-shaft-r1/',base+'original-return-r1/',base+'original-upper-tile-r1/',base+'original-mine-camp-recovery-r1/'];
-export const isWestCraterUri=(uri:string)=>uri===waterlineVisual.uri||uri===waterlineSupport.uri||waterlineOrePins.some(p=>p.uri===uri)||uri===workfaceSupport.uri||uri===workfaceVisual.uri||workfaceOrePins.some(p=>p.uri===uri)||prefixes.some(p=>uri.startsWith(p));
+const encounterPins=[originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose])];
+export const isWestCraterUri=(uri:string)=>encounterPins.some(p=>p.uri===uri)||uri===waterlineVisual.uri||uri===waterlineSupport.uri||waterlineOrePins.some(p=>p.uri===uri)||uri===workfaceSupport.uri||uri===workfaceVisual.uri||workfaceOrePins.some(p=>p.uri===uri)||prefixes.some(p=>uri.startsWith(p));
 export async function createWestCraterStatic(root:string){
  root=await realpath(root);
  const pins=new Map<string,Pin>();
@@ -42,6 +44,7 @@ export async function createWestCraterStatic(root:string){
  add({uri:prefixes[6]+'support.json',sha256:'dddd36b390f31ff7838d5ab64fb90d92d592438cf5686278adbc3b2479253238',bytes:5151});
  add(waterlineSupport);add(waterlineVisual);for(const p of waterlineOrePins)add(p);
  add(workfaceSupport);add(workfaceVisual);for(const p of workfaceOrePins)add(p);
+ for(const p of encounterPins)add(p);
  add(envelope);add(manifest);add({uri:data.registryUri,sha256:data.registrySha256,bytes:data.registryBytes});
  for(const p of data.resources)add(p);add(seam.visual);add(seam.collision);
  // Async reads preserve the Node authority event loop and do not retain all GLBs.
