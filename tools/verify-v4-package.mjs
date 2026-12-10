@@ -81,7 +81,8 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   }
   const workfaceFiles=[['original-first-mine-workface-r1','original-workface-1'],['original-mine-waterline-r1','original-waterline']].flatMap(([dir,ore])=>
     ['support.json','props.glb',...[0,1,2,3,'core'].map(i=>ore+'-'+i+'.glb')].map(file=>'/models/world-v4/legacy/'+dir+'/'+file));
-  workfaceFiles.push(...['snake','skeleton-miner','zombie-miner'].flatMap(name=>['json','glb'].map(ext=>'/models/world-v4/legacy/original-mine-encounter-r1/'+name+'.'+ext)));
+  workfaceFiles.push(...['snake','skeleton-miner','zombie-miner','snow-clump'].flatMap(name=>['json','glb'].map(ext=>'/models/world-v4/legacy/original-mine-encounter-r1/'+name+'.'+ext)));
+  workfaceFiles.push('/models/world-v4/legacy/original-mine-encounter-r1/snow-sites.glb');
   for(const uri of workfaceFiles){
     await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
   }

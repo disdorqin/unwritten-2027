@@ -1,13 +1,15 @@
 import type {Entity} from 'playcanvas';
 import type {ContainerRegistry} from '../assets/registry';
 import {originalSnakePose,originalSnakeVisual} from '../../../shared/original-workface-pins';
+import {snowResourceLimit} from '../../../shared/snow-stock';
 import {mineBestiary} from '../../../shared/mine-bestiary';
-import {minerArt,minerSpawns} from '../../../shared/original-mine-encounter-pins';
+import {minerArt,minerSpawns,snowGroupSpawns,snowArt,snowSites} from '../../../shared/original-mine-encounter-pins';
 export const originalSnakeSpawns={'mine1/90-D-01/1':[12.7874,166.9616],
  'mine1/90-D-02/1':[11.0659,155.8784],'mine1/90-D-03/1':[15.0960,177.9211]} as const;
-const allSpawns={...originalSnakeSpawns,...minerSpawns};
+const allSpawns={...originalSnakeSpawns,...minerSpawns,...snowGroupSpawns};
 export type OriginalSnakeId=keyof typeof allSpawns;
-export const originalMeleeIds=Object.keys(allSpawns) as OriginalSnakeId[];
+export const originalCreatureIds=Object.keys(allSpawns) as OriginalSnakeId[];
+export const originalMeleeIds=originalCreatureIds.filter(id=>!(id in snowGroupSpawns));
 export function meleeSpecies(id:OriginalSnakeId){return allSpawns[id][2]??'rock-snake';}
 export const originalSnakeIds=Object.keys(originalSnakeSpawns) as (keyof typeof originalSnakeSpawns)[];
 const phases=new Set(['rest','peek','chase','orbit','windup','recover','retreat','rebuild','defeated']);
@@ -16,15 +18,29 @@ export type SnakeView={id:OriginalSnakeId;east:number;north:number;phase:string;
 export function readOriginalSnake(raw:unknown,id:OriginalSnakeId=originalSnakeIds[0]):SnakeView|undefined{
  if(!rec(raw)||!rec(raw.encounters)||!Array.isArray(raw.encounters.actors))return;
  const picks=raw.encounters.actors.filter(a=>rec(a)&&a.id===id),a=picks[0];
+ return picks.length===1?readActor(a,id,raw.held==='pickaxe'):undefined;
+}
+function readActor(a:Record<string,any>,id:OriginalSnakeId,pickaxe:boolean):SnakeView|undefined{
  const species=meleeSpecies(id);
- if(picks.length!==1||a.species!==species||!phases.has(a.phase)||!rec(a.at)||!Number.isFinite(a.at.east)||!Number.isFinite(a.at.north)||
+ if(a.species!==species||!phases.has(a.phase)||!rec(a.at)||!Number.isFinite(a.at.east)||!Number.isFinite(a.at.north)||
  !Number.isSafeInteger(a.remainingHits)||a.remainingHits<0||a.remainingHits>mineBestiary[species].hits||(a.phase==='defeated')!==(a.remainingHits===0)||Math.hypot(a.at.east-allSpawns[id][0],a.at.north-allSpawns[id][1])>18.5)return;
- return {id,east:a.at.east,north:a.at.north,phase:a.phase,hits:a.remainingHits,pickaxe:raw.held==='pickaxe'};
+ return {id,east:a.at.east,north:a.at.north,phase:a.phase,hits:a.remainingHits,pickaxe};
+}
+/** One pass, fail closed per duplicate identity. No N×N snapshot scan. */
+export function readOriginalCreatures(raw:unknown){
+ const views=new Map<OriginalSnakeId,SnakeView>(),seen=new Set<OriginalSnakeId>();
+ if(!rec(raw)||!rec(raw.encounters)||!Array.isArray(raw.encounters.actors))return views;
+ for(const a of raw.encounters.actors){
+  if(!rec(a)||typeof a.id!=='string'||!Object.hasOwn(allSpawns,a.id))continue;
+  const id=a.id as OriginalSnakeId;if(seen.has(id)){views.delete(id);continue;}seen.add(id);
+  const v=readActor(a,id,raw.held==='pickaxe');if(v)views.set(id,v);
+ }
+ return views;
 }
 type PoseRow=[string,[number,number,number],[number,number,number,number],[number,number,number],boolean];
 type Species=ReturnType<typeof meleeSpecies>;
 const poseCache=new Map<Species,Promise<Record<string,PoseRow[]>>>();
-function assets(species:Species){return species==='rock-snake'?{visual:originalSnakeVisual,pose:originalSnakePose}:minerArt[species];}
+function assets(species:Species){return species==='rock-snake'?{visual:originalSnakeVisual,pose:originalSnakePose}:species==='snow-clump'?snowArt:minerArt[species];}
 function poseTable(species:Species){
  const cached=poseCache.get(species);if(cached)return cached;
  const {visual,pose}=assets(species);
@@ -60,4 +76,18 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
   phase=s.phase;
  }
  return {show,visible:()=>!!entity?.enabled&&phase!=='',dispose(){show(undefined);release?.();release=undefined;entity=undefined;}};
+}
+
+export type MineSnowState=Readonly<{ammo:number;gatherSiteIds:ReadonlySet<string>}>;
+export function readMineSnowState(v:unknown):MineSnowState|undefined{
+ if(!rec(v)||!rec(v.snowCombat))return;
+ const a=v.snowCombat,ids=a.gatherSiteIds;if(!Number.isSafeInteger(a.ammo)||a.ammo<0||a.ammo>snowResourceLimit||!Array.isArray(ids)||ids.length>6||ids.some(i=>typeof i!=='string'||!Object.hasOwn(snowSites,i))||new Set(ids).size!==ids.length)return;
+ return {ammo:a.ammo,gatherSiteIds:new Set(ids)};
+}
+export function offeredSnowSite(state:MineSnowState|undefined,p:{east:number;north:number;height:number;yaw:number}){
+ if(!state||state.ammo>=snowResourceLimit)return;
+ for(const id of state.gatherSiteIds){
+  const [e,n,h]=snowSites[id as keyof typeof snowSites],de=e-p.east,dn=n-p.north,d=Math.hypot(de,dn);
+  if(d<=1.8&&Math.abs(h-p.height)<.15&&(d<=.2||(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.35)))return id;
+ }
 }
