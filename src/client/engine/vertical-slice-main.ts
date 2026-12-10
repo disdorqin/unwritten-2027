@@ -174,12 +174,13 @@ function renderDiag(s: SliceState): void {
     return;
   }
   const pose = s.sim.pose;
+  const currentReport=s.loader.report();
   const supportAtFoot = s.support.query({ east: pose.east, north: pose.north, heightH: pose.height + 0.5, maxDrop: 1 });
   let html =
     `<b>未写镇 4.0 · G1 纵切候选（正式协议）</b> <span class="warn">NON-PRODUCTION</span>\n`
     + `PlayCanvas 2.24.3 | backend: ${s.host.backend}\n`
     + `source: B compiled legacy-world registry\n`
-    + `loader: ${fmt(s.report)}\n`
+    + `loader: ${fmt(currentReport)} · loading=${currentReport.chunks.filter(c=>c.state==='loading').map(c=>c.chunkId).join(',')||'-'} · pending-assets=${s.containers.pendingCount}\n`
     + `presence: ${p.currentStatus} transport=${p.transportKind} self=${p.id ?? '-'} `
     + `online=${p.onlineCount} clientLed=${p.clientLedGuestMotion} rev=${p.domainRevisionValue}\n`
     + `guest=${p.guestMode ?? '…'} resume=${p.resumeToken ? 'held' : '-'} `
@@ -207,6 +208,8 @@ function renderDiag(s: SliceState): void {
   // Preserve every diagnostic field and cadence while parsing/replacing the
   // DOM at most once, instead of reparsing the growing panel four/five times.
   diag.innerHTML=html;
+  const failures=currentReport.chunks.filter(c=>c.error||c.blocked.length).slice(0,4);
+  if(failures.length){const detail=document.createElement('div');detail.textContent=failures.map(c=>c.chunkId+': '+(c.error??c.blocked[0])).join('\n');diag.appendChild(detail);}
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -272,8 +275,9 @@ async function main(): Promise<void> {
     let coverActive=coveredPrewarmEnabled||!!loadingCover&&!params.has('prepare')&&params.get('prewarm')!=='off'&&browserAllowsNewSpaceResources();
     // Mobile keeps its original engine, frame budget, input and authority gates.
     // The only extra owner is a visible HTML message, not a rendering activity.
-    const passiveDisplay=!!loadingCover&&!coverActive&&!params.has('prepare')&&params.get('prewarm')!=='off';
+    const passiveDisplay=!!loadingCover&&!coverActive&&!params.has('prepare');
     if(loadingCover)loadingCover.hidden=!(coverActive||passiveDisplay);
+    let startupRecovery=false;
     let coveredWarmAbort:AbortController|undefined;
     const host = await bootstrap({ canvas,preferred:params.get('backend')==='webgl2'?'webgl2':'auto' });
     disposeHost = host.destroy;
@@ -357,6 +361,7 @@ async function main(): Promise<void> {
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
+      requireCompleteChunks: new Set(['town-core','town-street']),criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -470,7 +475,7 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>desktopEnter.removeEventListener('click',enterDesktop));
     const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
     if(coverActive)input.release();
-    const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=true;endCoverLoading();input.release();};
+    const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=!startupRecovery;endCoverLoading();input.release();};
     host.deferCleanup(()=>{if(coverActive){coveredWarmAbort?.abort();closeCover();}});
     host.deferCleanup(() => input.destroy());
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
@@ -553,7 +558,8 @@ async function main(): Promise<void> {
     host.deferCleanup(normalWarmup.cancel);
     // Bound the initial waiting phase. Failure reveals the original host UI,
     // never creates a false ready state or changes the grounding/authority gate.
-    const coverWait=coverActive?setTimeout(()=>{if(!coverActive||coveredWarmAbort)return;state.startupPrewarm={status:'failed',steps:0,error:'initial world readiness timed out'};closeCover();},30_000):undefined;
+    const showStartupRecovery=()=>{startupRecovery=true;if(loadingCover)loadingCover.hidden=false;if(loadingCoverStatus)loadingCoverStatus.textContent='地形资源尚未准备完成，正在重新加载…';document.getElementById('startup-recovery-actions')?.removeAttribute('hidden');input.release();};
+    const coverWait=coverActive?setTimeout(()=>{if(!coverActive||coveredWarmAbort)return;state.startupPrewarm={status:'failed',steps:0,error:'initial world readiness timed out'};showStartupRecovery();closeCover();},30_000):undefined;
     host.deferCleanup(()=>clearTimeout(coverWait));
     const onDeviceLost = () => {
       if(disposed)return;
@@ -1566,7 +1572,7 @@ async function main(): Promise<void> {
       // A rejected departure or an empty call has no passenger owner.
       // An accepted board retains the independently pinned target until arrival.
       if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
-      if(touchJump)touchJump.disabled=coverActive||deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
+      if(touchJump)touchJump.disabled=coverActive||startupRecovery||deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
       if (transportLocked !== previousTransportLocked) {
         input.release();
         previousTransportLocked = transportLocked;
@@ -1611,7 +1617,7 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
-      const pose = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      const pose = !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
       if(seam&&pose.grounded&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
@@ -1663,7 +1669,7 @@ async function main(): Promise<void> {
                 state.startupPrewarm={status:'ready',steps:result.prewarm.steps.length,wallMs:performance.now()-started,result};
               }).catch(error=>{
                 state.startupPrewarm={status:'failed',steps:state.startupPrewarm?.steps??0,wallMs:performance.now()-started,error:String(error)};
-                if(!disposed)say(state,'图形预热候选未通过，恢复原入口：'+String(error));
+                if(!disposed){showStartupRecovery();say(state,'图形预热候选未通过，等待实际世界画面：'+String(error));}
               }).finally(()=>{
                 clearTimeout(timer);coveredWarmAbort=undefined;end();closeCover();
                 if(!disposed){adaptiveBudget.resetWindow();sampler.reset();renderDiag(state);}
@@ -1681,9 +1687,9 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
-      const canInteract = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const canInteract = !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
-      desktopEnter.disabled=!canInteract;
+      desktopEnter.disabled=!canInteract||startupRecovery;
       desktopEnter.textContent=canInteract?'点击进入游戏 · 鼠标自由转向':'正在准备游戏…';
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
@@ -1772,12 +1778,12 @@ async function main(): Promise<void> {
       sampler.setPhase(deviceWasLost||recoveringAuthority?'recovering':coverActive||!worldGroundReady||pendingTransferDomain||state.domainWorksets.pending?'loading':'active');
       if (++frame % 30 === 0) renderDiag(state);
     };
-    if(coverActive||passiveDisplay){
+    if(coverActive||passiveDisplay||!!loadingCover&&!params.has('prepare')){
       let finished=false;
       // Error fallback restores the unmodified mobile UI; no gameplay-ready claim is made.
       const release=()=>{if(finished)return;finished=true;if(passiveDisplay&&loadingCover)loadingCover.hidden=true;host.app.off('frameend',show);clearTimeout(fallback);};
       const show=()=>{
-        if(!passiveDisplay&&!coverActive)return release();
+        if(!passiveDisplay&&!coverActive&&!startupRecovery)return worldGroundReady?release():undefined;
         if(document.hidden||disposed||deviceWasLost||recoveringAuthority||coveredWarmAbort||
            !activeGameplayLink(presence.currentStatus)||pendingTransferDomain||state.domainWorksets.pending)return;
         const car=presence.occupiedCableCabin,domain=presence.currentDomain;
@@ -1785,7 +1791,7 @@ async function main(): Promise<void> {
         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
            (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation))return release();
-        if(!rider&&(!passiveDisplay||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded))return;
+        if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded))return;
         // Ground is intentionally NOT a prerequisite for an accepted protected rider.
         if(!passiveDisplay&&!host.app.autoRender){host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;}
         const frame=sampler.latestFrame;
@@ -1793,9 +1799,10 @@ async function main(): Promise<void> {
         const roots=(state.report?.chunks??[]).filter(c=>c.domainId===domain&&c.state==='mounted'&&c.runtime.sceneEntities>0).flatMap(c=>loader.getSlot(c.chunkId)?.mounted?.roots??[]);
         const carRoot=rider&&occupiedCabin.drawRoot(car);if(carRoot)roots.push(carRoot);
         if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots))return;
+        if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');}
         if(!passiveDisplay){clearTimeout(coverWait);state.startupPrewarm=undefined;closeCover();}release();
       };
-      const fallback=passiveDisplay?setTimeout(()=>{say(state,'等待世界画面超时，已恢复原入口');release();},30000):undefined;
+      const fallback=passiveDisplay?setTimeout(()=>{say(state,'等待真实世界画面超时，继续恢复资源');showStartupRecovery();},30000):undefined;
       host.app.on('frameend',show);host.deferCleanup(release);
     }
     host.app.on('update', onUpdate);

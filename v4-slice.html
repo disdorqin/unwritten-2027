@@ -60,13 +60,15 @@
     @media(pointer:coarse){#desktop-enter{display:none!important;}}
     #loading-cover:not([hidden]) { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #10131a; color: #e8edf5; font: 16px system-ui,sans-serif; touch-action: none; }
     #loading-cover [role=status] { max-width: 80vw; text-align: center; }
+    #startup-recovery-actions { text-align:center; padding:16px; }
+    #startup-recovery-actions a { color:#9fddff; display:inline-block; margin:12px; }
   </style>
 </head>
 <body>
   <canvas id="app-canvas" tabindex="0" aria-label="未写镇游戏场景"></canvas>
   <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
   <div id="touch-reticle" hidden aria-hidden="true"></div>
-  <aside id="loading-cover" aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
+  <aside id="loading-cover" aria-label="场景准备"><div><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div><div id="startup-recovery-actions" hidden><a href="/?diag=1">重新连接</a><a href="/?backend=webgl2&amp;diag=1">兼容渲染模式</a></div></div></aside>
   <div id="diag">G1 纵切候选（正式协议）启动中…</div>
   <div id="announce"></div>
   <button id="town-chat-toggle" type="button" aria-controls="town-chat" aria-expanded="false" disabled>聊天<span class="desktop-hint"> ↵</span></button>
