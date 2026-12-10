@@ -26,7 +26,7 @@ function makeFireworksRandom(seed: number) {
 }
 
 export function makePlayerFireworksTable(seed: number, theme: FireworksTheme) {
-  const shapePattern = patterns[seed % patterns.length];
+  const shapePattern = patterns[seed % patterns.length]!;
   const palette = themeColors[theme];
   const random = makeFireworksRandom(seed);
   const [x, y, z] = publicFireworksStand.launch;
@@ -34,12 +34,12 @@ export function makePlayerFireworksTable(seed: number, theme: FireworksTheme) {
     duration: fireworksShowMs / 1_000,
     launchPoints: [{ id: 'plaza-stand', x, y, z }],
     bursts: playerBeatTimes.map((time, index) => {
-      const [outer, inner] = palette[Math.floor(random() * palette.length)];
+      const [outer, inner] = palette[Math.floor(random() * palette.length)]!;
       const offset = (index % 2 === 0 ? -1 : 1) * (3 + random() * 9);
       return {
         time: time + (index === 0 ? 0 : random() * .14 - .07), x: x + offset,
         y: 38 + random() * 17, z: z - 10 + random() * 9, radius: 10 + random() * 5,
-        shape: shapePattern[index], outer, inner, launchId: 'plaza-stand',
+        shape: shapePattern[index]!, outer, inner, launchId: 'plaza-stand',
       };
     }),
   };
