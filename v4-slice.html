@@ -55,6 +55,9 @@
       #legacy-pilot-controls button { min-width: 44px; min-height: 44px; }
     }
     #space-mission-status { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; max-width: 90vw; padding: 12px 18px; border: 1px solid #87a3b9; border-radius: 8px; background: rgba(8,10,14,.92); color: #fff; font: 14px/1.6 system-ui,sans-serif; white-space: pre-line; pointer-events: none; }
+    #desktop-enter:not([hidden]) { position:fixed;z-index:21;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border:1px solid #87a3b9;border-radius:8px;background:#182333;color:white;font:600 15px system-ui,sans-serif;cursor:pointer; }
+    #desktop-enter:disabled { opacity:.6;cursor:wait; }
+    @media(pointer:coarse){#desktop-enter{display:none!important;}}
     #loading-cover:not([hidden]) { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #10131a; color: #e8edf5; font: 16px system-ui,sans-serif; touch-action: none; }
     #loading-cover [role=status] { max-width: 80vw; text-align: center; }
   </style>
@@ -83,9 +86,10 @@
   <button id="shaft-winch" type="button" aria-label="长按转动首井绞盘" hidden></button>
   <div id="legacy-pilot-controls" hidden><span class="desktop-hint">W/S 俯仰 · A/D 转向</span><span class="touch-hint">左摇杆操控飞行</span><br /><button type="button" data-throttle="off"><span class="desktop-hint">1 </span>滑翔</button><button type="button" data-throttle="cruise"><span class="desktop-hint">2 </span>巡航</button><button type="button" data-throttle="full"><span class="desktop-hint">3 </span>全功率</button></div>
   <aside id="space-mission-status" role="status" hidden></aside>
+  <button id="desktop-enter" type="button" disabled>正在准备游戏…</button>
   <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
   <div id="game-fullscreen-status" role="status" hidden></div>
-  <div id="help"><span class="desktop-hint">WASD / 方向键移动 · 空格跳跃 · Shift 疾跑 · E 交互<br />拖动转向 · Enter 聊天 · Esc 释放控制</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
+  <div id="help"><span class="desktop-hint">WASD / 方向键移动 · 空格跳跃 · Shift 疾跑 · E 交互<br />点击进入游戏后鼠标自由转向 · Enter 聊天 · Esc 释放控制</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
   <script type="module" src="/src/client/engine/player/game-fullscreen.ts"></script>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>

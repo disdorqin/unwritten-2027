@@ -66,7 +66,16 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
    return null;
   });
   expect(direction).not.toBeNull();
-  await pa.bringToFront();await pa.keyboard.down(direction!);await pa.waitForTimeout(650);await pa.keyboard.up(direction!);
+  await pa.bringToFront();await expect(pa.locator('#desktop-enter')).toBeEnabled();await pa.locator('#desktop-enter').click();
+  await expect.poll(()=>pa.evaluate(()=>document.pointerLockElement?.id??''),{timeout:5000}).toBe('app-canvas');
+  const beforeLook=(await info(pa))!.pose.yaw;
+  await pa.mouse.move(640,360);await pa.mouse.move(720,360,{steps:4});
+  await expect.poll(async()=>Math.abs(Math.atan2(Math.sin((await info(pa))!.pose.yaw-beforeLook),Math.cos((await info(pa))!.pose.yaw-beforeLook))),{timeout:5000}).toBeGreaterThan(.02);
+  // Restore old heading before following the certified test segment.
+  await pa.mouse.move(640,360,{steps:4});
+  await pa.keyboard.press('Escape');await expect.poll(()=>pa.evaluate(()=>!!document.pointerLockElement)).toBe(false);
+  await pa.locator('#app-canvas').click({position:{x:600,y:300}});
+  await pa.keyboard.down(direction!);await pa.waitForTimeout(650);await pa.keyboard.up(direction!);
   const walked=(await info(pa))!;evidence.walked=walked;
   expect(Math.hypot(walked.pose.east-aa.pose.east,walked.pose.north-aa.pose.north)).toBeGreaterThan(.6);
   await expect.poll(async()=>{const x=await info(pb);const r=x?.remotes.find((r:any)=>r.id===aa.id);return !!r&&Math.hypot(r.east-aa.pose.east,r.north-aa.pose.north)>.3},{timeout:12000}).toBe(true);

@@ -3,8 +3,8 @@
  *
  * The walk simulation (walk-sim.ts) owns movement; this bridge only captures
  * desktop/touch input into an explicit state object. Desktop input-safety
- * contract (2026-12-01 令, preserved): pointer lock is DISABLED; Esc / blur /
- * visibilitychange / pointerleave release input and never auto re-lock; no
+ * contract: pointer lock is available only from an explicit desktop entry
+ * gesture; Esc / blur / visibilitychange release and never auto re-lock; no
  * automatic fullscreen.
  *
  * The host admits fresh physical keyboard events. Do not replay PlayCanvas
@@ -109,6 +109,16 @@ export class InputBridge {
   private touchJumpHeld = false;
   private jumpLatch = 0;
   private keyboardJumpLatch = false;
+  private lockedLook = [0,0];
+  private hadPointerLock = false;
+  get pointerLocked(){return document.pointerLockElement===this.canvas;}
+  /** User-selected FPS mode; retain ordinary drag as the fallback. */
+  enterDesktop(event:Event):void{
+    if(!event.isTrusted||this.disposed||document.hidden||!this.canvas.requestPointerLock||this.panels.some(p=>!p.hidden&&p.getClientRects().length>0))return;
+    this.canvas.focus({preventScroll:true});this.resumeFromUserGesture();
+    if(!this.state.active||this.pointerLocked)return;
+    try{const request=this.canvas.requestPointerLock();if(request&&typeof request.catch==='function')void request.catch(()=>{});}catch{/* drag remains available */}
+  }
 
   constructor(options: InputBridgeOptions) {
     this.canvas = options.canvas;
@@ -133,7 +143,8 @@ export class InputBridge {
     // About a quarter turn across a third of the viewport. Only touch
     // drags scale; desktop mouse deltas and release semantics stay intact.
     const touchGain = touchX || touchY ? Math.min(8, Math.max(2, 2400 / (window.innerWidth || 480))) : 1;
-    this.state.mouse = [(d.mouse?.[0] ?? 0) + touchX * touchGain, (d.mouse?.[1] ?? 0) + touchY * touchGain];
+    this.state.mouse = this.pointerLocked?[...this.lockedLook]:[(d.mouse?.[0] ?? 0) + touchX * touchGain, (d.mouse?.[1] ?? 0) + touchY * touchGain];
+    this.lockedLook=[0,0];
     // CSS pixels point down; world-forward expects positive Y.
     this.state.leftStick = [t.leftInput?.[0] ?? 0, -(t.leftInput?.[1] ?? 0)];
     this.state.keys.fill(0);
@@ -190,6 +201,8 @@ export class InputBridge {
 
   release(): void {
     this.state.active = false;
+    this.lockedLook=[0,0];
+    if(this.pointerLocked)document.exitPointerLock();
     this.heldKeys.clear();
     // The engine source retains mouse pointer identity and unread deltas.
     // Dispose this attachment before releasing captures; a fresh gesture
@@ -229,7 +242,11 @@ export class InputBridge {
     const onBlur = () => this.release();
     const onVisibility = () => { if (document.hidden) this.release(); };
     const onFocus = (event:FocusEvent) => {if(event.target!==this.canvas&&event.target!==document.body)this.release();};
-    const onLeave = (event:PointerEvent) => {if(event.pointerType!=='touch'&&event.pointerType!=='pen')this.release();};
+    const onLeave = (event:PointerEvent) => {if(!this.pointerLocked&&event.pointerType!=='touch'&&event.pointerType!=='pen')this.release();};
+    const onLockChange=()=>{const locked=this.pointerLocked;this.lockedLook=[0,0];if(locked&&!this.state.active){document.exitPointerLock();return;}if(this.hadPointerLock&&!locked){this.hadPointerLock=false;this.release();}else this.hadPointerLock=locked;};
+    const onLockedMouse=(event:MouseEvent)=>{if(event.isTrusted&&this.state.active&&this.pointerLocked){this.lockedLook[0]+=event.movementX;this.lockedLook[1]+=event.movementY;}};
+    document.addEventListener('pointerlockchange',onLockChange);
+    document.addEventListener('mousemove',onLockedMouse);
     const onKeyUp=(event:KeyboardEvent)=>this.keyboardUp(event.code);
     const onMouseDown=(event:PointerEvent)=>{if(this.state.active&&event.pointerType==='mouse')this.mousePointers.add(event.pointerId);};
     const onMouseEnd=(event:PointerEvent)=>this.mousePointers.delete(event.pointerId);
@@ -242,6 +259,8 @@ export class InputBridge {
     document.addEventListener('focusin',onFocus);
     this.canvas.addEventListener('pointerleave', onLeave);
     this.cleanups.push(() => {
+      document.removeEventListener('pointerlockchange',onLockChange);
+      document.removeEventListener('mousemove',onLockedMouse);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup',onKeyUp);
       this.canvas.removeEventListener('pointerdown',onMouseDown);

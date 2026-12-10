@@ -187,7 +187,7 @@ function renderDiag(s: SliceState): void {
     + `local: E${pose.east.toFixed(2)} N${pose.north.toFixed(2)} H${pose.height.toFixed(2)} `
     + `yaw=${(pose.yaw * 180 / Math.PI).toFixed(1)}° grounded=${pose.grounded} blocked=${s.sim.blockedCount}\n`
     + `support@foot: ${supportAtFoot ? `topH=${supportAtFoot.topH.toFixed(2)}` : 'none'}\n`
-    + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=OFF)`;
+    + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=${s.input.pointerLocked?'ON':'OFF'})`;
   const queue = s.streaming.lastFrameBudgetResult;
   const budget = s.streaming.frameBudgetSummary;
   html += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
@@ -461,9 +461,13 @@ async function main(): Promise<void> {
     window.addEventListener('pagehide', onPageHide, { once: true });
     host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
 
-    // Real input (keyboard + touch; no pointer lock, no desktop takeover).
+    // Real input: explicit desktop entry or touch; no automatic pointer lock.
     const input = new InputBridge({ canvas, panels:[document.getElementById('town-chat')!], stickFeedback:document.getElementById('touch-stick-feedback') });
     const coarsePointer=matchMedia('(pointer: coarse)');
+    const desktopEnter=document.querySelector<HTMLButtonElement>('#desktop-enter')!;
+    const enterDesktop=(event:MouseEvent)=>{if(!desktopEnter.disabled&&!coarsePointer.matches)input.enterDesktop(event);};
+    desktopEnter.addEventListener('click',enterDesktop);
+    host.deferCleanup(()=>desktopEnter.removeEventListener('click',enterDesktop));
     const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
     if(coverActive)input.release();
     const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=true;endCoverLoading();input.release();};
@@ -1678,6 +1682,9 @@ async function main(): Promise<void> {
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       const canInteract = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
+      desktopEnter.disabled=!canInteract;
+      desktopEnter.textContent=canInteract?'点击进入游戏 · 鼠标自由转向':'正在准备游戏…';
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
