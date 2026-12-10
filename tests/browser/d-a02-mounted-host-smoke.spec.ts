@@ -78,11 +78,34 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
    return null;
   });
   expect(direction).not.toBeNull();
-  await pa.bringToFront();await pa.keyboard.down(direction!);await pa.waitForTimeout(650);await pa.keyboard.up(direction!);
+  await pa.bringToFront();await expect(pa.locator('#desktop-enter')).toBeEnabled();await pa.locator('#desktop-enter').click();
+  await expect.poll(()=>pa.evaluate(()=>document.pointerLockElement?.id??''),{timeout:5000}).toBe('app-canvas');
+  // Chromium may emit a recenter movement when acquiring lock. Sample
+  // each trusted mouse movement separately, with no held mouse button.
+  await pa.waitForTimeout(200);
+  const beforeLook=(await info(pa))!.pose;
+  await pa.mouse.move(720,360);
+  await expect.poll(async()=>{const p=(await info(pa))!.pose;return Math.hypot(Math.atan2(Math.sin(p.yaw-beforeLook.yaw),Math.cos(p.yaw-beforeLook.yaw)),p.pitch-beforeLook.pitch);},{timeout:5000}).toBeGreaterThan(.02);
+  evidence.lockedLook={before:beforeLook,after:(await info(pa))!.pose};
+  // Real movement while locked. Recalculate an unobstructed direction
+  // after the mouse has changed the view, not from the old heading.
+  const lockedDirection=await pa.evaluate(()=>{
+   const s=(window as any).__uw4Slice,p=s.sim.pose;
+   for(const [key,offset] of [['d',Math.PI/2],['a',-Math.PI/2],['w',0],['s',Math.PI]] as const){
+    const yaw=p.yaw+offset;let ok=true;
+    for(let t=.15;t<=3;t+=.15){const east=p.east+Math.sin(yaw)*t,north=p.north+Math.cos(yaw)*t;
+     const hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:'town'});
+     if(!hit||s.support.bodyBlocked({east,north,standH:hit.topH,supportHeight:hit.topH,radius:.27,domainId:'town'})){ok=false;break;}}
+    if(ok)return key;
+   }return null;
+  });expect(lockedDirection).not.toBeNull();
+  await pa.keyboard.down(lockedDirection!);await pa.waitForTimeout(650);await pa.keyboard.up(lockedDirection!);
+  expect(await pa.evaluate(()=>document.pointerLockElement?.id)).toBe('app-canvas');
   const walked=(await info(pa))!;evidence.walked=walked;
   expect(Math.hypot(walked.pose.east-aa.pose.east,walked.pose.north-aa.pose.north)).toBeGreaterThan(.6);
   await expect.poll(async()=>{const x=await info(pb);const r=x?.remotes.find((r:any)=>r.id===aa.id);return !!r&&Math.hypot(r.east-aa.pose.east,r.north-aa.pose.north)>.3},{timeout:12000}).toBe(true);
   await pa.keyboard.press('Escape');await expect.poll(async()=>(await info(pa))?.active).toBe(false);
+  await expect.poll(()=>pa.evaluate(()=>!!document.pointerLockElement)).toBe(false);
   // Escape must not be immediately reactivated by the global resume handler.
   await pa.keyboard.press('Shift');await expect.poll(async()=>(await info(pa))?.active).toBe(false);
   await pa.locator('#app-canvas').click({position:{x:600,y:300}});await expect.poll(async()=>(await info(pa))?.active).toBe(true);

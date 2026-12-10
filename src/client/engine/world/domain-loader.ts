@@ -105,6 +105,10 @@ export interface DomainLoaderDeps {
   support: SupportIndex;
   containers: ContainerRegistry;
   assetBaseUrl: string;
+  /** Startup-critical chunks must commit all V/S or roll back and retry. */
+  requireCompleteChunks?: ReadonlySet<string>;
+  /** Maximum wall time of a complete critical V/S attempt. */
+  criticalMountTimeoutMs?:number;
   /** Pinned decoded front grid. Lease and retire its S atomically with its original V. */
   sourceGridSurfaces?:ReadonlyMap<string,SupportSurfaceProvider>;
   /** Optional independent relative URI base for collision/S resources. */
@@ -610,6 +614,8 @@ export class DomainLoader {
     slot.state = 'loading';
     slot.blocked = slot.mounted ? [...previousBlocked] : [];
     slot.error = undefined;
+    let timedOut=false;
+    const criticalTimeout=this.deps.requireCompleteChunks?.has(chunkId)&&this.deps.criticalMountTimeoutMs!==undefined?setTimeout(()=>{timedOut=true;controller.abort();},this.deps.criticalMountTimeoutMs):undefined;
     const externalSignal = options.signal;
     const forwardAbort = () => controller.abort();
     if (externalSignal) {
@@ -642,7 +648,7 @@ export class DomainLoader {
       // `blocked`, never `mounted`/traversable (走不了). Only assets with real
       // sidecars contribute support colliders. This is the honest split the
       // 续建令 requires: unresolved must not masquerade as walkable ground.
-      if ((options.requireReady || slot.chunk.assets.some(a => a.collision.sha256)) && slot.blocked.length) {
+      if ((options.requireReady || this.deps.requireCompleteChunks?.has(chunkId) || slot.chunk.assets.some(a => a.collision.sha256)) && slot.blocked.length) {
         throw new Error(`strict V/S preparation failed: ${slot.blocked.join('; ')}`);
       }
       this.atomicSwap(slot, staged, generation);
@@ -656,11 +662,12 @@ export class DomainLoader {
       // A rejected replacement must not invalidate the still-mounted safe tier.
       slot.state = slot.mounted ? previousState : 'failed';
       if (slot.mounted) slot.blocked = previousBlocked;
-      slot.error = controller.signal.aborted ? undefined : String(err);
-      if (controller.signal.aborted) slot.state = slot.mounted ? previousState : 'unloaded';
+      slot.error = timedOut ? `critical V/S load timed out: ${chunkId}` : controller.signal.aborted ? undefined : String(err);
+      if (controller.signal.aborted&&!timedOut) slot.state = slot.mounted ? previousState : 'unloaded';
       else if (!slot.mounted) slot.retryAfterMs = Date.now() + 3_000;
       return this.reportChunk(slot);
     } finally {
+      clearTimeout(criticalTimeout);
       externalSignal?.removeEventListener('abort', forwardAbort);
       if (slot.inFlight === controller) {
         slot.inFlight = undefined;

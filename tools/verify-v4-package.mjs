@@ -46,6 +46,31 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   for (const p of new Set(modules)) await exact(p, /^(?:application|text)\/(?:javascript|ecmascript)\b/i, await readFile(resolve(dist,p.slice(1))),/^public, max-age=31536000, immutable$/);
   const registry = 'assets-source/world-v4/legacy/legacy-world.registry.json';
   await exact('/vertical-slice/legacy-world.registry.json', /^application\/json\b/i, source(registry),/^no-cache$/);
+  // The ordinary spawn must have its complete V/S closure, not just the
+  // registry and optional destination packages. Legacy JSON may differ only
+  // by checkout CRLF; parse-equivalence is not accepted in lieu of byte identity.
+  const rootRegistry=JSON.parse(source(registry));
+  const coreAssets=[...new Set(rootRegistry.chunks.filter(c=>['town-core','town-street'].includes(c.chunkId)).flatMap(c=>c.assetIds??[]))];
+  let coreChecks=0;
+  for(const id of coreAssets){
+    const a=rootRegistry.sharedAssets[id];assert(a,id);
+    for(const lod of a.visual.lods){
+      assert.match(lod.uri,/^(?:glb|runtime)\/[a-z0-9_.-]+\.glb$/i);
+      const bytes=source('assets-source/world-v4/legacy/'+lod.uri);
+      assert.equal(bytes.length,lod.byteLength,lod.uri);assert.equal(sha256(bytes),lod.sha256,lod.uri);
+      await exact('/vertical-slice/'+lod.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);coreChecks++;
+    }
+    const uri=a.collision.uri;assert.match(uri,/^collision\/[a-z0-9.-]+\.collision\.json$/i);
+    const expected=source('assets-source/world-v4/legacy/'+uri);
+    const h=await fetch(new URL('/vertical-slice/'+uri,url),{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(10000)});
+    assert.equal(h.status,200,uri);assert.match(h.headers.get('content-type')??'',/^application\/json\b/i);
+    const r=await fetch(new URL('/vertical-slice/'+uri,url),{headers:{'Cache-Control':'no-cache'},redirect:'error',signal:AbortSignal.timeout(10000)});
+    assert.equal(r.status,200,uri);assert.match(r.headers.get('content-type')??'',/^application\/json\b/i);assert.equal(r.headers.get('cache-control'),'no-cache',uri);
+    const raw=Buffer.from(await r.arrayBuffer());
+    const canonical=Buffer.from(raw.toString('utf8').replace(/\r\n/g,'\n'));
+    assert.equal(sha256(canonical),sha256(expected),uri+' original collision bytes');coreChecks++;
+  }
+  assert.ok(coreChecks>=32,'full ordinary town V/S closure');
   const pins = JSON.parse(source('src/client/engine/world/original-upper-cabin-visual-pins.json')).cabins;
   assert.ok(pins.length > 0);
   for(const pin of pins){
@@ -99,7 +124,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:14+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:14+coreChecks+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
