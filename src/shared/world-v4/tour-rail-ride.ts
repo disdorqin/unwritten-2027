@@ -8,6 +8,7 @@
  * authority (the mount is owned by Q2).
  */
 import { createRailTimetable, railDwellSeconds } from './tour-rail-timetable.js';
+import {tourRailBodyBlocks} from './tour-rail-body.js';
 
 export type TourRailRoutePoint = Readonly<{ east: number; north: number; height: number }>;
 export type TourRailStop = Readonly<{
@@ -68,6 +69,7 @@ export function createTourRailRide(
     const {east,north,height} = vehicleAt(distance), rear=poseAt(distance-5), ahead=poseAt(distance+12);
     return { east,north,height:height+2.46,yaw:tourRailYaw(ahead.east-rear.east,ahead.north-rear.north) };
   }
+  function vehiclesAt(distance:number){return [6.15,0,-6.15].map(offset=>vehicleAt(distance+offset));}
   function currentStop() {
     return phase.stopped ? timetable.legs[phase.leg].from : undefined;
   }
@@ -75,7 +77,8 @@ export function createTourRailRide(
   function canBoard(east: number, north: number, ground: number) {
     const stop = currentStop();
     return stop && Math.abs(ground - stop.ground) < BOARD_HEIGHT
-      && Math.hypot(east - stop.east, north - stop.north) < BOARD_RADIUS ? stop : undefined;
+      && Math.hypot(east - stop.east, north - stop.north) < BOARD_RADIUS
+      && !tourRailBodyBlocks(vehiclesAt(phase.distance),east,north,ground,1.8,.27) ? stop : undefined;
   }
 
   return {
@@ -87,7 +90,8 @@ export function createTourRailRide(
     get atPlatform() { return phase.stopped; },
     get currentStop() { return currentStop(); },
     get seat() { return seatAt(phase.distance); },
-    get vehicles() { return [6.15,0,-6.15].map(offset => vehicleAt(phase.distance+offset)); },
+    get vehicles() { return vehiclesAt(phase.distance); },
+    vehiclesAt,
     canBoard,
     board(stopId: string) {
       if (riding || currentStop()?.id !== stopId) return false;
@@ -100,7 +104,8 @@ export function createTourRailRide(
       if (!stop) return undefined;
       const seats = [[2.25, 0], [-2.25, 0], [0, 2.25], [0, -2.25]]
         .map(([de, dn]) => ({ east: stop.east + de, north: stop.north + dn, ground: stop.ground }));
-      const exit = seats.find((seat) => !canStand || canStand(seat.east, seat.north, seat.ground));
+      const cars=vehiclesAt(phase.distance);
+      const exit = seats.find(seat=>!tourRailBodyBlocks(cars,seat.east,seat.north,seat.ground,1.8,.27)&&(!canStand||canStand(seat.east,seat.north,seat.ground)));
       if (!exit) return undefined;
       riding = false;
       return exit;

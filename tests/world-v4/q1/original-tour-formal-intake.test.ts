@@ -10,6 +10,8 @@ import {loadKeyOf,type LoadKey} from '../../../src/client/engine/assets/registry
 import {loadOriginalTourSelection,retireMisplacedTourStation} from '../../../src/client/engine/world/original-tour-intake';
 import {originalTourRoutePin,originalTourPackagePins,originalTourStationChunk,originalTourTrackChunk,originalTourStationAsset} from '../../../src/shared/world-v4/original-tour-package';
 import {originalTourStationSupport} from '../../../src/presence/policy/original-tour-station-support';
+import {certifyOriginalTourMount} from '../../../src/presence/policy/original-tour-mount';
+import {tourRailBodyBlocks} from '../../../src/shared/world-v4/tour-rail-body';
 import {exactPinnedJson} from '../../../src/server/c-p01-pinned-json.mjs';
 const get=async(uri:string)=>{
  const path=uri.split('?')[0],pin=[...originalTourPackagePins,originalTourRoutePin].find(p=>p.uri===path);
@@ -42,6 +44,18 @@ test('original station replaces misplaced owner without deleting other town asse
   }
   assert(!stand(477.6,224,19.18),'rail gap must remain unsupported');
   const clock=s.clockAt(Date.UTC(2026,0,1));assert.equal(clock.stops.length,11);assert(clock.vehicles.every(p=>Number.isFinite(p.height)));
+  const mount=certifyOriginalTourMount(s,stand);
+  const results=[];let blockedCandidates=0;
+  for(let t=0;t<=clock.cycleSeconds+1;t+=.1){
+   const stop=clock.currentStop;if(stop&&!results.includes(stop.id)){
+    assert(mount.exitable?.(stop.id));assert(clock.board(stop.id));
+    const obstructed=[[2.25,0],[-2.25,0],[0,2.25],[0,-2.25]].map(([e,n])=>({east:stop.east+e,north:stop.north+n})).filter(p=>tourRailBodyBlocks(clock.vehicles,p.east,p.north,stop.ground,1.8,.27));
+    blockedCandidates+=obstructed.length;
+    if(obstructed.length){assert.equal(clock.disembark((e,n)=>obstructed.some(p=>p.east===e&&p.north===n)),undefined);assert(clock.riding);}
+    const landing=clock.disembark(stand);assert(landing,stop.id);assert(!tourRailBodyBlocks(clock.vehicles,landing.east,landing.north,landing.ground,1.8,.27));results.push(stop.id);
+   }clock.update(.1);
+  }assert.equal(results.length,11);assert.equal(blockedCandidates,10);
+  console.log(JSON.stringify({certifiedStops:results.length,blockedExitCandidates:blockedCandidates,safeExitEveryStop:true}));
  }finally{lease.release();}
  assert.equal(loader.getSlot(originalTourTrackChunk)?.state,'unloaded');
  assert.equal(loader.getSlot(originalTourStationChunk)?.state,'unloaded');
