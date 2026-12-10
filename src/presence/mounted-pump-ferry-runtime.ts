@@ -60,6 +60,7 @@ export function createMountedPumpFerryRuntime(o:{
   return {revision:row.revision,state:arrived?opposite(d)+'-boarded':r.stage==='traveling'?'traveling-to-'+opposite(d):d+'-'+r.stage,
     progress:arrived?1:r.stage==='traveling'?Math.max(0,Math.min(1,(o.now()-r.departedAt!)/travelMs)):0,riderId:r.principal};
  }
+ function landing(c:UndergroundContext,t:string){sync();const r=own(c);if(t!==domain||r?.stage!=='exit'||distance(r.foot,c.foot)>.04)return;const p=o.piers(c)?.[opposite(row.dock)];if(p&&o.supports(p))return {...p,yaw:c.foot.yaw};}
  const runtime:MountedUndergroundRuntime={
   tick:sync,
   action(c,input){
@@ -90,7 +91,8 @@ export function createMountedPumpFerryRuntime(o:{
   snapshot(c){if(c.domainId!==domain)return {};sync();return {pump:pumpView(),ferry:ferryView(),ferryExitReady:own(c)?.stage==='exit',ferryDepartedAt:row.rider?.stage==='traveling'?row.rider.departedAt:undefined,undergroundStamina:o.inventory.undergroundStamina(c.principalId,o.now())};},
   blocksMotion(c){return !!own(c);},
   allowsTransfer(c,t){const r=own(c);return !r||t===domain&&r.stage==='exit';},
-  transportLanding(c,t){sync();const r=own(c);if(t!==domain||r?.stage!=='exit'||distance(r.foot,c.foot)>.04)return;const p=o.piers(c)?.[opposite(row.dock)];if(p&&o.supports(p))return {...p,yaw:c.foot.yaw};}
+  transportLanding:landing,
+  protectedArrival(c){const foot=landing(c,domain);if(foot&&row.revision>0)return {kind:'ferry',tripId:row.revision,targetDomain:domain,foot};}
  };
  return {runtime,pumpView,ferryView};
 }

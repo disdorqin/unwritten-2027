@@ -56,6 +56,8 @@ test('actual C2 pump action feet and ferry docks, durable water/stamina and ferr
  assert.equal(await act('disembark'),false);assert.equal(r.allowsTransfer(ctx(),domainId),false);
  now+=6000;r.tick?.();assert.equal(s().ferry.progress,1);assert.equal(await act('disembark'),true);
  const landing=r.transportLanding?.(ctx(),domainId);assert.deepEqual(landing,{...far,yaw:0});
+ assert.deepEqual(r.protectedArrival?.(ctx()),{kind:'ferry',tripId:s().ferry.revision,targetDomain:domainId,foot:landing});
+ assert.equal(r.protectedArrival?.({...ctx(),principalId:'f'.repeat(32)}),undefined);
  revision++;foot=landing!;checkpoint={domain:domainId,revision,foot};r.tick?.();assert.equal(s().ferry.state,'far-docked');
  assert.equal(createUndergroundInventoryStore(dir).ferrySnapshot()?.dock,'far');
  for(const role of ['open-cover','strike-blockage','strike-blockage','strike-blockage','reset-lever'] as const){
@@ -86,7 +88,8 @@ test('actual C2 pump action feet and ferry docks, durable water/stamina and ferr
   assert.equal((await action('board')).ferry.state,'far-boarded');assert.equal((await action('pole')).ferry.state,'far-ready');assert.equal((await action('travel')).ferry.state,'traveling-to-near');
   assert.equal((await transfer('ferry-early-01')).kind,'rejected');
   now+=6000;await wait(()=>state()?.ferry.progress===1?state():undefined);
-  assert.equal((await action('disembark')).ferryExitReady,true);
+  const exit=await action('disembark');assert.equal(exit.ferryExitReady,true);
+  assert.deepEqual(exit.protectedMotion.arrival,{kind:'ferry',tripId:exit.ferry.revision,targetDomain:domainId,foot:{...near,yaw:0}});
   const arrived=await transfer('ferry-arrive-01');assert.equal(arrived.kind,'accepted',JSON.stringify(arrived));assert.deepEqual(arrived.landing,{...near,yaw:0});
   assert.equal(ledger.checkpointForPrincipal(principalId)?.revision,revision+1);
   assert.equal(inv.ferrySnapshot()?.dock,'near');
