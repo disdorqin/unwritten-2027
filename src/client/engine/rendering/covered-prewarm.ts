@@ -79,7 +79,7 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  let adaptiveGroups=budget.maxGroups;
  const guard=()=>{signal.throwIfAborted();if(owner.covered!==covered||!isLoadingCovered()||app.graphicsDevice.contextLost||performance.now()>=deadline)throw Error('covered prewarm guard lost or timed out')};
  guard();
- const started=performance.now(),instances=collectSceneDrawInstances(app),initialInstances=new Set(instances);
+ const started=performance.now(),instances=collectSceneDrawInstances(app);
  const previous=options.mountedDelta?instances.filter(i=>covered.has(i)):[];
  const plan=options.mountedDelta?planMountedDelta(instances,covered):planFirstTurnPrewarm(instances),session=createPrewarmSession(plan);
  // Do not submit the already-warm scene once per delta group. Restore immediately after each synchronous draw.
@@ -104,10 +104,10 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
   for(const i of scheduled)if(!live.has(i))throw Error('prewarm draw set changed; retry with current workset');
   // An instance already covered by an earlier successful warm is not new work. Without this a
   // mounted-delta run would re-warm every resident instance instead of just the arrival.
-  const fresh=current.filter(i=>!scheduled.has(i)&&!covered.has(i));
+  const fresh=current.filter(i=>i.visible&&!scheduled.has(i)&&!covered.has(i));
   if(fresh.length===0)return 0;
-  if(verifyOnly)return fresh.length;
   const delta=planFirstTurnPrewarm(fresh);
+  if(verifyOnly||delta.totalInstances===0)return delta.totalInstances;
   for(const g of delta.groups)for(const i of g.instances)scheduled.add(i);
   absorbedGroups+=extendPrewarmSession(session,delta).groups;
   return delta.groups.length;
@@ -116,6 +116,8 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  try{
   // Use the existing no-render host ticks. Q2's locked-engine Texture.upload
   // calls the real immediate backend upload; already-settled textures skip.
+  let completion:Awaited<ReturnType<typeof drainCoveredGpu>>,uncovered=0;
+  for(let pass=0;;pass++){
   while(!session.texturesDone){
    guard();absorb();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
    const row=await new Promise<(typeof textureSteps)[number]>((resolve,reject)=>{
@@ -167,24 +169,14 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
    if(options.drainEachStep)row.stepDrainMs=await drainStep();
   }
   guard();
-  // Settling passes: the last mounts can arrive while the final drain runs. Up to three rounds
-  // absorb what appeared and warm it. This is topping up, not the main warm, so running out of
-  // deadline here stops the top-up and reports the remainder instead of failing the whole warm —
-  // the groups already covered are valid and the rest is picked up as a later mount delta.
-  const liveGuard=()=>!signal.aborted&&owner.covered===covered&&isLoadingCovered()&&!app.graphicsDevice.contextLost&&performance.now()<deadline;
-  let uncovered=absorb(true);
-  for(let pass=0;uncovered>0&&pass<3&&liveGuard();pass++){
-   absorb();
-   while((!session.texturesDone||!session.done)&&liveGuard()){
-    absorb();
-    if(textureSteps.length+steps.length>=maxSteps)break;
-    await new Promise<void>(resolve=>{const done=()=>{app.off('frameend',done);resolve()};app.on('frameend',done);app.renderNextFrame=true});
-   }
-   uncovered=absorb(true);
+  completion=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});
+  guard();
+  uncovered=absorb(true);
+  if(!uncovered||pass>=3||textureSteps.length+steps.length>=maxSteps)break;
+  // Submit late arrivals through the same timed, abortable budgeted steps.
+  // Never award fenced membership to a group only added to the plan.
+  absorb();
   }
-  guard();
-  const completion=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});
-  guard();
   for(const i of plannedInstances(session.plan))covered.add(i);
   return {groups:session.plan.groups.length,instances:session.plan.totalInstances,skipped:session.plan.skipped,geometryBytes:session.plan.geometryBytes,textureBytes:session.plan.textureBytes,textureSteps,steps,drain:completion,wallMs:performance.now()-started,absorbedGroups,uncoveredAtEnd:uncovered};
  }finally{app.autoRender=beforeAuto;app.renderNextFrame=beforeNext}
