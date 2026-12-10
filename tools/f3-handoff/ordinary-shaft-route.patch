@@ -46,12 +46,13 @@
    }
    throw Error('route timeout');
   }
-@@ -106,7 +119,12 @@
+@@ -106,7 +119,13 @@
        evidence.floor=await read();expect(evidence.floor.pose.height).toBeLessThan(-24.1);
        expect(Math.hypot(evidence.floor.pose.east-route.floor.east,evidence.floor.pose.north-route.floor.north)).toBeLessThan(.15);
        expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
 -      await save();if(downOnly)return;
 +      await save();if(downOnly&&process.env.UW4_F3_SHAFT==='1'){
++        await walkTo(-134.8617581591962,190.2290909090909,.12);
 +        await walkTo(-121.08785699689096,181.73906618028857,.3);
 +        await expect.poll(()=>page.locator('#shaft-winch').isVisible(),{timeout:6000}).toBe(true);
 +        await page.keyboard.down('e');try{await expect.poll(()=>page.evaluate(()=>(window as any).__uw4Slice?.presence?.firstShaftPresentation?.coverOpen),{timeout:14000}).toBe(true)}finally{await page.keyboard.up('e')}
