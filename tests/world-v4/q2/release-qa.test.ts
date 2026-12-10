@@ -417,13 +417,14 @@ test("analyseStaticPolicy reads a fixture tree plus synthetic deployment sources
 
 /* ------------------------------------------------------------------ rollback */
 
-test("parseNameStatus handles renames and skips blank lines", () => {
-  const parsed = parseNameStatus("M\tsrc/server/index.ts\nA\tnew\\file.ts\nR100\told.ts\tnew.ts\n\n");
-  assert.deepEqual(parsed, [
-    { status: "M", path: "src/server/index.ts" },
-    { status: "A", path: "new/file.ts" },
-    { status: "R100", path: "new.ts" },
-  ]);
+test("rollback keeps both sides of a move, raw UTF-8, tabs and newlines", () => {
+  const oldPath = "数据/migrations/版本\t变更\n.sql", newPath = "文档/完成.txt";
+  const paths = parseNameStatus(["D", oldPath, "A", newPath, ""].join("\0"));
+  assert.deepEqual(paths, [{status:"D",path:oldPath},{status:"A",path:newPath}]);
+  assert(detectSignals(paths).some(s => s.path === oldPath && s.irreversible));
+  assert.throws(() => parseNameStatus("M\0truncated"));
+  assert.throws(() => parseNameStatus("R100\0unexpected\0"));
+  assert.deepEqual(parseNameStatus(""), []);
 });
 
 test("areaOf and summariseAreas bucket changed paths", () => {
