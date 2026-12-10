@@ -179,7 +179,9 @@ const server = await startPresence((req, res) => {
     // The runtime image keeps reviewed models separate from bundled web JS.
     void realpath(resolve(modelsRoot,pathname.slice('/models/'.length))).then(async file=>{
       if(!file.startsWith(modelsRoot+sep))throw Error('outside package');
-      const bytes=await readFile(file);
+      const raw=await readFile(file);
+      // Text worker may have checkout CRLF; only the exact frozen byte pin is accepted.
+      const bytes=pathname===cosmosArtifacts.worker.uri?exactPinnedJson(raw,exactPackagePin.sha256,exactPackagePin.bytes):raw;
       if(bytes.length!==exactPackagePin.bytes||createHash('sha256').update(bytes).digest('hex')!==exactPackagePin.sha256)throw Error('exact package pin mismatch');
       res.writeHead(200,{'content-type':media[extname(file)]!, 'content-length':bytes.length,'cache-control':staticCacheControl(pathname)})
         .end(req.method==='HEAD'?undefined:bytes);
