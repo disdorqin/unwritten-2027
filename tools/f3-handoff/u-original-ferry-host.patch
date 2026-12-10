@@ -1,0 +1,107 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -21,5 +21,6 @@
+ import {readSummitPassportReply,type SummitPassportProgress} from '../../shared/summit-passport';
+ import {campRecoveryChunk} from './world/original-mine-camp-recovery';
+ import {prepareOriginalMineRecovery} from './world/prepare-original-mine-recovery';
++import {originalFerryOffer,originalFerryChunk,originalFerryRoot,originalFerryVisualFoot,prepareOriginalFerryArrival,originalFerryCommitMatches} from './world/original-ferry-interaction';
+ import {originalReturnPassengerCameraFoot} from './world/original-return-shaft';
+ import {createReturnCageDraw,returnShaftInstance,originalReturnWestChunk} from './world/original-upper-tile';
+@@ -892,7 +893,13 @@
+       onWorldDomainTransferAccepted: reply => {
++        if(originalFerryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply)&&portalLease?.ready()&&portalLease.commit({domainId:reply.domain,...reply.landing})){
++          normalWarmup.cancel();joinedRevision=reply.revision;groundingMode='authoritative';input.release('ferry-landing');
++          sim.setDomainId(reply.domain);sim.teleport(reply.landing);sim.restoreHeading(reply.landing.yaw);
++          previousStreamPose={east:reply.landing.east,north:reply.landing.north,height:reply.landing.height};
++          streamElapsedSeconds=0;lastStreamFrame=-12;worldGroundReady=false;releasePortalLease();return;
++        }
+         // Server acceptance is the only source of this transition. Keep the
+         // source foot/workset resident while the target landing obtains real S.
+         const sourceScope = loader.getSpatialScopeAt(streamedDomain, sim.pose.east, sim.pose.north, sim.pose.height);
+         const targetScope = loader.getSpatialScopeAt(reply.domain, reply.landing.east,
+           reply.landing.north, reply.landing.height);
+         const accepted = state.domainWorksets.accept({
+@@ -1167,5 +1174,24 @@
++    const ferryArt=()=>loader.getSlot(originalFerryChunk)?.mounted?.roots.find(r=>r.name===originalFerryRoot);
++    const ferryOffer=()=>{
++      if(coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
++      const domain=presence.currentDomain,p=sim.pose,view=presence.undergroundFerry;
++      return originalFerryOffer({domain,view,locked:presence.legacyTransportLocked,foot:p,
++        certified:()=>worldGroundReady&&!sim.needsEscape&&certifiedPortalFoot(domain,p)!==undefined,
++        artReady:()=>!!ferryArt()?.enabled});
++    };
++    const operateFerry=async(offer:NonNullable<ReturnType<typeof ferryOffer>>)=>{
++      if(!offer.target)return presence.requestUndergroundFerry(offer.intent);
++      const domain=presence.currentDomain,revision=presence.domainRevisionValue;
++      const current=()=>!disposed&&!recoveringAuthority&&!document.hidden&&!deviceWasLost&&presence.currentDomain===domain&&presence.domainRevisionValue===revision&&presence.undergroundFerry?.revision===offer.intent.expectedRevision&&!presence.legacyTransportLocked&&!!ferryArt()?.enabled;
++      pendingTransferDomain=domain;input.release();let sent=false;
++      try{
++        const ready=await prepareDomainTarget(domain,offer.target,current,'ferry');
++        if(!ready||!current()||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||certifiedPortalFoot(domain,sim.pose)===undefined)return false;
++        sent=presence.requestUndergroundFerry(offer.intent);return sent;
++      }finally{pendingTransferDomain=undefined;if(!sent)releasePortalLease();}
++    };
+     const crystalWinchOffer=()=>{
+       const stage=presence.originalCrystalGate,p=sim.pose;
+       if(!stage||presence.currentDomain!=='underground/mine'||!p.grounded||!nearMineWinch(p)||!certifiedPortalFoot('underground/mine',p)||!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-crystal-gate-winch.scene'))return;
+       return {stage,cleared:presence.originalSnakeViews.length===28&&presence.originalSnakeViews.every(v=>v.hits===0)};
+     };
+@@ -1201,7 +1227,8 @@
+           if(r.kind!=='accepted')say(state,'缆车未受理：请在站台等候下一班。');
+         }).catch(e=>say(state,'缆车请求异常：'+String(e)));
+         return true;
+       }
++      const ferry=ferryOffer();if(ferry){void operateFerry(ferry).then(sent=>{if(!sent)say(state,'渡船请求未受理。');}).catch(e=>say(state,'渡船请求异常：'+String(e)));return true;}
+       if(presence.legacyTransportLocked){
+         const a=eligibleProtectedArrival();
+         if(!a)return false;
+@@ -1510,6 +1537,16 @@
+       pendingTransferDomain=a.targetDomain;input.release();
+       const current=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.protectedArrival:undefined;
++      if(a.receipt?.kind==='ferry')return prepareOriginalFerryArrival(a,{
++        readCurrent:current,
++        prepare:async()=>{
++          let ready=portalLease?.ready()===true&&protectedTargetReady('ferry',a.targetDomain,a.foot,portalLease)&&sameProtectedArrival(a,current());
++          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()),'ferry');}
++          if(ready)preparedProtectedArrival=a;return ready;
++        },
++        release:()=>{if(!recoveringAuthority)releasePortalLease();},
++        request:()=>presence.requestProtectedArrival(a),
++      }).finally(()=>{preparedProtectedArrival=undefined;pendingTransferDomain=undefined;});
+       if(a.receipt?.kind==='reconnect-fire')return prepareOriginalMineRecovery(a,{
+         readCurrent:current,
+         prepare:async()=>{
+           releasePortalLease();
+@@ -1885,4 +1922,6 @@
+         const part = canInteract?starportPart():undefined;
+         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
++        const ferry=ferryOffer();
+         const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
++          ferry?ferry.label:
+           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
+@@ -1917,6 +1956,9 @@
+       }
+       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
+       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
+-      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
++      const fv=presence.undergroundFerry,boat=ferryArt(),bf=originalFerryVisualFoot(fv);
++      if(boat){boat.enabled=!!bf;if(bf)boat.setLocalPosition(bf.east,bf.height,-bf.north);}
++      const ferryEye=fv?.owned&&presence.legacyTransportLocked&&boat?.enabled?bf:undefined;
++      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
+       if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
+diff --git a/src/client/engine/network/formal-presence.ts b/src/client/engine/network/formal-presence.ts
+--- a/src/client/engine/network/formal-presence.ts
++++ b/src/client/engine/network/formal-presence.ts
+@@ -456,3 +456,10 @@
++  get undergroundFerry(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.legacyTransport.locked()?this.undergroundMotion.ferryView():undefined;}
++  requestUndergroundFerry(intent:unknown):boolean{
++    const v=this.undergroundFerry;if(!v)return false;
++    if(v.owned){if(!this.undergroundMotion.locked())return false;}
++    else if(this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true))return false;
++    return this.undergroundMotion.requestFerry(intent,m=>this.sendEvent(m));
++  }
+   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
+   requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
+     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
