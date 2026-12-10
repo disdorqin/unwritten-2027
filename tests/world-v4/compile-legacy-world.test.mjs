@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildCompiledRegistry } from '../../tools/asset-pipeline/export-legacy/compile-legacy-world.mjs';
 
-const sourceRoot = 'D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy';
-const baseChunk = JSON.parse(readFileSync(`${sourceRoot}/town-landmark.chunk.json`, 'utf8'));
+const sourceRoot = new URL('../../assets-source/world-v4/legacy/', import.meta.url);
+const baseChunk = JSON.parse(readFileSync(new URL('town-landmark.chunk.json', sourceRoot), 'utf8'));
 
 function fixture(tweak = () => {}) {
   const temp = mkdtempSync(join(tmpdir(), 'uw4-compiler-'));

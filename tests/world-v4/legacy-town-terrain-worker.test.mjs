@@ -17,7 +17,7 @@ test('actual Vite module worker transfers identical canonical town terrain; IDB 
       vite.middlewares(req, res);
     });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
-    browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu'] });
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined), headless: true, args: ['--disable-gpu'] });
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
@@ -98,7 +98,7 @@ test('production Vite output emits a working canonical terrain module Worker', {
       res.setHeader('Content-Type', 'text/javascript'); res.end(typeof data === 'string' ? data : Buffer.from(data));
     });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
-    browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu'] });
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined), headless: true, args: ['--disable-gpu'] });
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));

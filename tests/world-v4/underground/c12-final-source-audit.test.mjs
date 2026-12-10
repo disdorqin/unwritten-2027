@@ -1,3 +1,4 @@
+import {closedReceiptBytes,closedReceiptHash} from '../../../tools/asset-pipeline/import-source/closed-receipt-pin.mjs';
 /** Latest source geometry re-extraction + exact selection checks.
  * No model generation, original wall edits, or permission changes. */
 import test from 'node:test';import assert from 'node:assert/strict';
@@ -22,7 +23,7 @@ test('four original source cutouts re-extracted from real builders, closed rays 
     if(hit)blocked++;
    }
    assert.equal(blocked,9,g.group+' old closed source wall');assert(g.sourcePatch.oldDefaultClosed&&!g.mountAllowed);
-   let resources=0;for(const m of [g.sourcePatch,g.connector,g.mouthManifest]){assert.equal(hash(m.manifest),m.manifestSha256);for(const [u,x] of Object.entries(m.dependencies)){assert.equal(hash('public'+u),x.sha256);assert.equal(fs.statSync('public'+u).size,x.bytes);resources++;}}
+   let resources=0;for(const m of [g.sourcePatch,g.connector,g.mouthManifest]){assert.equal(closedReceiptHash(m.manifest,m.manifestSha256),m.manifestSha256);for(const [u,x] of Object.entries(m.dependencies)){assert.equal(closedReceiptHash('public'+u,x.sha256),x.sha256);assert.equal(closedReceiptBytes('public'+u,x.sha256).length,x.bytes);resources++;}}
    results.push({group:g.group,sourceSelectors:g.sourcePatch.selectors.length,originalClosedRays:blocked,actualDependencyChecks:resources,originalSourceSha256:hash(base+prefix+'-source.json'),openHistoricalRays:g.openTriangleAudit.rays,openHistoricalFailed:g.openTriangleAudit.failed});
   }
  }

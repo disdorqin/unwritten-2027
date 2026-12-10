@@ -29,7 +29,7 @@ test('actual RTX crater V/S decode, first-piece road walk and whole region rende
   const native=spiral?buildBR30NativeRoute():undefined;
   const points=native?[...native.points,native.floor]:[[-.5,159],...rimPublicAccessFootway,[-71.53,159]].map(([east,north])=>({east,north,height:road.heightAt(east,north)}));
   const route=[...points,...points.slice(0,-1).reverse()];
-  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-gpu','--use-angle=d3d11','--force_high_performance_gpu']});
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined),headless:true,args:['--enable-gpu',...(process.platform==='win32'?['--use-angle=d3d11']:[]),'--force_high_performance_gpu']});
   const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
   page.on('pageerror',e=>console.error('pageerror',String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/');

@@ -74,7 +74,9 @@ test('the original pickaxe and ore authorities execute only through one authenti
  const sendAction=async(intent:Record<string,unknown>)=>{const v=frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.version??0;
   socket!.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent}));
   return eventually(()=>frames.filter(x=>x.kind==='underground-runtime').map(x=>x.state).find(s=>s.version>v));};
- await sendPose();const picked=await sendAction({action:'pickaxe',operation:'claim',siteId:'mine-camp-old-pickaxe'});assert.equal(picked.held,'pickaxe');assert.equal(picked.pickaxe.claimed,true);
+ await sendPose();const offer=await eventually(()=>frames.find(x=>x.kind==='underground-runtime'&&x.state?.pickaxeOffer)?.state);
+ assert.deepEqual(offer.pickaxeOffer,{east:target.east,north:target.north,height:target.height});assert.equal(offer.held,null);
+ const picked=await sendAction({action:'pickaxe',operation:'claim',siteId:'mine-camp-old-pickaxe'});assert.equal(picked.held,'pickaxe');assert.equal(picked.pickaxe.claimed,true);assert.equal(picked.pickaxeOffer,undefined);
  assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
  await sendAction({action:'pickaxe',operation:'claim',siteId:'mine-camp-old-pickaxe'});assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
  await sendAction({action:'snow-combat',operation:'gather',siteId:'mine1/snow/90-A-01',count:999});

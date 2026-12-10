@@ -1,3 +1,4 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,7 +25,7 @@ test('24 closed real ship terminal swept envelopes, actual integrator and fail-c
   for(const [uri,h] of Object.entries(corridor.resourceHashes)){if(!sources.has(uri)){assert.equal(sha('public'+uri),h);sources.add(uri);}}
   for(const r of p.rows)if(r.rampCertified){
    const h=hull.rows.find((x:any)=>x.role===r.role),ship=read(B+'d10-stable-station-'+r.role+'.json');
-   for(const [f,d] of Object.entries(ship.near.resourceHashes)){if(!sources.has(f)){assert.equal(sha(f),d);sources.add(f);}}
+   for(const [f,d] of Object.entries(ship.near.resourceHashes)){if(!sources.has(f)){assert(typeof d==='string');assertPinned(f,d);sources.add(f);}}
    const gear=v.assetDefinitions.find((a:any)=>a.assetId===r.gearAsset),ramp=v.assetDefinitions.find((a:any)=>a.assetId===r.rampAsset);
    for(const a of [gear,ramp])assert.equal(sha('public'+a.uri),a.sha256);
    const stance={site:p.site,role:r.role,rootENH:r.gearPlacementENH,yawRadians:r.yawRadians??0,terrainDigest:terrain.sourceDigest,terrainMeshHash:terrain.meshHash,gearSha256:r.gearSha256,rampSha256:r.rampSha256,geometryDigest:sha(file),gearSupportSha256:sha(gear.sidecar),rampSupportSha256:sha(ramp.sidecar)};

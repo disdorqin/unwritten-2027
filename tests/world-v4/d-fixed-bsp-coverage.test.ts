@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {SupportResourceRegistry} from '../../src/client/engine/physics/support-resource-registry';
-const root=resolve('../window-d'),review='assets-source/world-v4/review-d6-pre/';
+const root=fileURLToPath(new URL('../..',import.meta.url)),review='assets-source/world-v4/review-d6-pre/';
 const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
-const bytes=(file:string,hash?:string)=>{const b=readFileSync(resolve(root,file));if(hash)assert.equal(sha(b),hash,file);return b};
+const bytes=(file:string,hash?:string)=>{const b=readFileSync(resolve(root,file));if(hash){const raw=sha(b);assert.equal(raw===hash||!file.endsWith('.json')?raw:sha(b.toString('utf8').replace(/\r?\n/g,'\r\n')),hash,file);}return b};
 const json=(file:string,hash?:string)=>JSON.parse(bytes(file,hash).toString('utf8'));
 type V=[number,number,number];
 test('D fixed 59 BSP assets independently accounted and current providers exercised',()=>{

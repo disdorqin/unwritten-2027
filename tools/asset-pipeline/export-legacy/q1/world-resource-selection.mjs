@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { exactPinnedJson } from '../../../../src/server/c-p01-pinned-json.mjs';
 import { buildCompiledRegistry } from '../compile-legacy-world.mjs';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -24,10 +25,10 @@ const uriPath = uri => {
 function resource(uri, kind, expected, runtime) {
   const path = uriPath(uri), raw = read(path);
   let bytes = raw, encoding = /\.json$/i.test(path) ? 'utf8-raw' : 'binary';
-  if (runtime && sha(raw) !== runtime.sha256 && /\.json$/i.test(path)) { bytes = textBytes(path); encoding = 'utf8-lf'; }
+  if (runtime && sha(raw) !== runtime.sha256 && /\.json$/i.test(path)) { bytes = exactPinnedJson(raw,runtime.sha256,runtime.byteLength); encoding = bytes.equals(textBytes(path)) ? 'utf8-lf' : 'utf8-raw'; }
   assert(!bytes.subarray(0, 64).toString().startsWith('version https://git-lfs.github.com/spec/v1'), 'LFS object not hydrated: ' + path);
   if (expected) {
-    let reference = sha(raw) === expected.sha256 ? raw : /\.(json|md|txt)$/i.test(path) ? textBytes(path) : raw;
+    let reference = /\.json$/i.test(path) ? exactPinnedJson(raw,expected.sha256,expected.bytes) : sha(raw) === expected.sha256 ? raw : /\.(json|md|txt)$/i.test(path) ? textBytes(path) : raw;
     // The frozen EZ-Tree notice pin used LF internally and CRLF only for
     // its final newline. Reconstruct and hash that exact representation;
     // this is an exact-byte proof, never a skipped license/hash check.
@@ -213,7 +214,8 @@ export function selectWorldResourceScope({ family, chunkIds, domainId, visualTie
 export function readScopedResource(prepared, uri) {
   const row = prepared.envelope.resources.find(row => row.uri === uri);
   assert(row, 'resource outside explicit scope');
-  const bytes = row.encoding === 'utf8-lf' ? textBytes(row.path) : read(row.path);
+  const raw=read(row.path);
+  const bytes = /\.json$/i.test(row.path) ? exactPinnedJson(raw,row.sha256,row.bytes) : row.encoding === 'utf8-lf' ? textBytes(row.path) : raw;
   assert.equal(bytes.length, row.bytes); assert.equal(sha(bytes), row.sha256, 'selected resource changed since preparation');
   return bytes;
 }

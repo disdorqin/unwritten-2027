@@ -6,6 +6,7 @@ import {WorldPartitionIndex,type PartitionManifest,type PartitionRoom} from '../
 import type {CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar';
+import {createCFullPinnedJson} from '../../../src/server/c-p01-pinned-json.mjs';
 import {LocalWalkSim} from '../../../src/client/engine/player/walk-sim';
 const root='public/models/world-v4/underground/runtime/';
 const read=<T>(name:string):T=>JSON.parse(readFileSync(root+name,'utf8'));
@@ -81,10 +82,12 @@ test('UW-WP v3 recovers exact selected S zones and physical seams, not authoriza
  assert.deepEqual((v3.unresolved as {id:string}[]).map(x=>x.id),['mine/portal-26','city/portal-38','city/portal-39','palace/portal-2']);
  const added=v3.portals.slice(v2.portals.length);assert.ok(added.every(p=>p.prefetchOnly&&!p.transferAllowed&&p.authority==='none'&&p.a.domainId===p.b.domainId));
  const index=make();index.attach(v3);
+ const canonicalS=createCFullPinnedJson('public/models');
  const makeS=(ids:string[])=>{
   const support=new SupportIndex();
   for(const c of reg.chunks.filter(c=>ids.includes(c.chunkId)))for(const i of c.instances){
-   const a=reg.sharedAssets![i.assetId],bytes=readFileSync('public'+a.collision.uri);
+   const a=reg.sharedAssets![i.assetId],bytes=canonicalS.get(a.collision.uri);
+   assert(bytes,'server-proven exact collision bytes '+a.collision.uri);
    assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);
    const s=toSupportColliders(parseCollisionSidecar(JSON.parse(bytes.toString('utf8')),a.assetId),i.instanceId,i.transform,{domainId:c.domainId,roomId:i.roomId,layerId:i.layerId});
    for(const item of [...s.floors,...s.blockers])support.insert({...item,chunkId:c.chunkId,instanceId:i.instanceId});

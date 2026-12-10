@@ -6,7 +6,7 @@ import {loadJoinedUndergroundPartition} from '../../src/client/engine/world/join
 import {WorldPartitionIndex} from '../../src/client/engine/world/world-partition';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
 import {SupportIndex} from '../../src/client/engine/physics/support';
-const get=async(uri:string,s?:AbortSignal)=>{s?.throwIfAborted();return new Uint8Array(readFileSync('public'+uri.split('?')[0])).buffer};
+import {getJoinedHostBytes as get} from './joined-host-bytes.mjs';
 const groups=['mine','river','city','palace'] as const;
 const base=await loadJoinedUndergroundSelection([],{fetchBytes:get});
 const closed=await loadJoinedUndergroundPartition(base,{fetchBytes:get});

@@ -1,3 +1,4 @@
+import {closedReceiptHash} from './closed-receipt-pin.mjs';
 /** C12: compose only previously verified source aperture candidates.
  * Pure data composition; default selection untouched. No host authorization. */
 import fs from 'node:fs';import crypto from 'node:crypto';import assert from 'node:assert/strict';
@@ -8,11 +9,11 @@ export function seamDelta(closedChunks,reg,includeMine=false){
  const canonical=new Map(reg.registryPayload.chunks.flatMap(c=>c.assets.map(a=>[a.assetId,a]))),parent=read(base+'c12-closed-aggregate-light-r2.json'),out=[];
  assert.equal(closedChunks.length,94);for(const c of closedChunks)assert.equal(digest(c),parent.chunkDigests.find(x=>x.id===c.chunkId).sha256,'parent '+c.chunkId);
  for(const prefix of ['c08-seam','c08-palace-seam',...(includeMine?['c08-mine-seam']:[])]){
-  const r=read(base+prefix+'-revision.json'),s=read(base+prefix+'-selection.json');assert.equal(hash(base+prefix+'-revision.json'),s.revisionSha256);assert(!r.mountAllowed&&!s.mountAllowed);
-  for(const g of r.groups){const a=read(root+'r4/legacy-bridge/'+g.group+'/adapter.json'),e=s.results.find(x=>x.group===g.group),old=closedChunks.find(c=>c.chunkId===e.ownerChunk);assert(old&&e.closed.default&&!e.closed.route.pass&&e.open.route.pass&&e.open.route.blocked===0);assert.equal(digest(old),e.closed.originalChunkHash);assert.equal(hash(root+'r4/legacy-bridge/'+g.group+'/adapter.json'),g.existingAdapterSha256);
+  const r=read(base+prefix+'-revision.json'),s=read(base+prefix+'-selection.json');assert.equal(closedReceiptHash(base+prefix+'-revision.json',s.revisionSha256),s.revisionSha256);assert(!r.mountAllowed&&!s.mountAllowed);
+  for(const g of r.groups){const a=read(root+'r4/legacy-bridge/'+g.group+'/adapter.json'),e=s.results.find(x=>x.group===g.group),old=closedChunks.find(c=>c.chunkId===e.ownerChunk);assert(old&&e.closed.default&&!e.closed.route.pass&&e.open.route.pass&&e.open.route.blocked===0);assert.equal(digest(old),e.closed.originalChunkHash);assert.equal(closedReceiptHash(root+'r4/legacy-bridge/'+g.group+'/adapter.json',g.existingAdapterSha256),g.existingAdapterSha256);
    const c=structuredClone(old);c.assets=[];c.instances=[];c.bounds=null;const rooms=[],portals=[],sources=[];
    function append(m,t,semantic){
-    assert.equal(hash(m.manifest),m.manifestSha256);sources.push({path:m.manifest,sha256:m.manifestSha256});
+    assert.equal(closedReceiptHash(m.manifest,m.manifestSha256),m.manifestSha256);sources.push({path:m.manifest,sha256:m.manifestSha256});
     const v=read(m.manifest),assets=v.assets.map(a=>{const p=canonical.get(a.assetId);if(p){assert.deepEqual(p,a);return p;}const raw=read('public'+a.collision.uri);assert.equal(raw.schemaVersion,2);assert.deepEqual(raw.frame,{space:'instance-local',axes:'THREE'});return a;});
     for(const x of assets){const exists=c.assets.find(a=>a.assetId===x.assetId);if(exists)assert.deepEqual(exists,x);else c.assets.push(x);}
     c.instances.push(...v.instances.map(i=>({...i,instanceId:c.chunkId+'.'+i.instanceId,chunkId:c.chunkId,domainId:c.domainId,transform:compose(t,i.transform)})));
@@ -33,12 +34,12 @@ export function seamDelta(closedChunks,reg,includeMine=false){
    append(g.connector,g.connector.reuse?pose(a.segments[0].world):pose(g.oldFrame,g.connector.oldOrigin),true);
    assert.equal(digest(c),e.open.chunkSha256,'exact prior isolated owner '+g.group);
    assert.equal(c.instances.length,e.open.instances);assert.equal(c.assets.length,e.open.assets);
-   for(const x of e.open.resources)assert.equal(hash('public'+x.uri),x.sha256);
+   for(const x of e.open.resources)assert.equal(closedReceiptHash('public'+x.uri,x.sha256),x.sha256);
    const mouth=portals.find(p=>p.b.endsWith('/legacy-connector')),end=portals.find(p=>p.b===c.chunkId+'/'+g.connector.pack+'/'+(g.connector.reuse?'out':'new')),start=portals.find(p=>p.a===c.chunkId+'/'+g.connector.pack+'/'+(g.connector.reuse?'in':'old'));
    assert(mouth&&end&&start);const gap=Math.hypot(...mouth.point.map((v,i)=>v-end.point[i]));assert(gap<1e-8);
    const links=[{a:mouth.a,b:end.a,point:mouth.point,gapM:gap,width:Math.min(mouth.width,end.width),height:Math.min(mouth.height,end.height),replacesStubs:[mouth.b,end.b],enabled:false,authority:'unbound'},{a:'original/'+g.group+'/approved-source-aperture',b:start.b,point:start.point,oldSafeFoot:g.worldRoute[0],width:start.width,height:start.height,enabled:false,authority:'unbound',requiresExactSourceSelectors:true}];
    assert(links.every(l=>rooms.some(r=>r.id===l.b)));assert(rooms.some(r=>r.id===links[0].a));
-   out.push({group:g.group,ownerChunk:c.chunkId,links,oldHash:digest(old),newHash:digest(c),oldInstances:old.instances.length,newInstances:c.instances.length,oldAssets:old.assets.length,newAssets:c.assets.length,sourceReplacement:g.sourcePatch.sourceReplacement,sourceSelectors:g.sourcePatch.selectors,sourceRevisionSha256:hash(base+prefix+'-revision.json'),selectionSha256:hash(base+prefix+'-selection.json'),sources,rooms,portals,worldRoute:g.worldRoute,resourceRefs:e.open.resources,chunk:c,requiresAtomicOldVAndSReplacement:true,defaultClosed:true,mountAllowed:false});
+   out.push({group:g.group,ownerChunk:c.chunkId,links,oldHash:digest(old),newHash:digest(c),oldInstances:old.instances.length,newInstances:c.instances.length,oldAssets:old.assets.length,newAssets:c.assets.length,sourceReplacement:g.sourcePatch.sourceReplacement,sourceSelectors:g.sourcePatch.selectors,sourceRevisionSha256:s.revisionSha256,selectionSha256:hash(base+prefix+'-selection.json'),sources,rooms,portals,worldRoute:g.worldRoute,resourceRefs:e.open.resources,chunk:c,requiresAtomicOldVAndSReplacement:true,defaultClosed:true,mountAllowed:false});
   }
  }
  assert.equal(out.length,includeMine?4:3);assert.equal(new Set(out.map(o=>o.ownerChunk)).size,out.length);

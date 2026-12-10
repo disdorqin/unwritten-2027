@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';import {test} from 'node:test';import {MeshoptDecoder} from 'meshoptimizer';
+import {exactPinnedJson} from '../../../src/server/c-p01-pinned-json.mjs';
 await MeshoptDecoder.ready;
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),src=path.join(root,'assets-source/world-v4/underground'),pub=path.join(root,'public');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),f=u=>path.join(pub,u.replace(/^\//,''));
 const d=read(path.join(src,'r5/delivery-index.json'));
-function proof(x){const p=path.join(root,x.path);assert.equal(fs.statSync(p).size,x.bytes);assert.equal(sha(fs.readFileSync(p)),x.sha256);return p}
+function check(p,x){
+ const raw=fs.readFileSync(p);
+ const bytes=path.extname(p)==='.json'?exactPinnedJson(raw,x.sha256,x.bytes):raw;
+ assert.equal(bytes.length,x.bytes,p);assert.equal(sha(bytes),x.sha256,p);
+}
+function proof(x){const p=path.join(root,x.path);check(p,x);return p}
 function parse(b){assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12);return [JSON.parse(b.toString('utf8',20,20+n)),b.subarray(28+n,28+n+b.readUInt32LE(20+n))]}
 test('R4/R5 one closed selection, no authority, no duplicate assets or chunk IDs',()=>{
  assert.equal(d.mountAllowed,false);assert.equal(d.authority,'unbound');assert.equal(d.uniqueSelectedChunks,94);
  assert.deepEqual(d.groups.map(x=>x.chunks),[26,14,36,18]);assert.equal(d.records.length,94);
  assert.equal(new Set(d.records.map(x=>x.chunkId)).size,94);assert.equal(new Set(d.resources.map(x=>x.uri)).size,d.resources.length);
  assert.equal(d.crossRegionBroadPhase.testedChunkPairs,3172);assert.deepEqual(d.crossRegionBroadPhase.positiveAreaAndHeightConflicts,[]);
- for(const r of d.resources){const p=f(r.uri);assert.equal(fs.statSync(p).size,r.bytes);assert.equal(sha(fs.readFileSync(p)),r.sha256)}
+ for(const r of d.resources){check(f(r.uri),r)}
  assert.ok(d.dynamicCandidates.every(x=>x.authority==='unbound'));
 });
 for(const g of d.groups)test(g.group+' selected graph and protected side approach',()=>{

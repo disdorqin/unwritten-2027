@@ -1,3 +1,4 @@
+import {cacheMountedWinchRays} from './mounted-winch-probe-cache';
 import {Group,Box3,Raycaster,Vector3,type Object3D} from 'three';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
 import type {UndergroundWaterState} from '../../../src/presence/underground-water-state';
@@ -30,6 +31,14 @@ type Foot=R30Point&Readonly<{domainId:string}>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const distance=(a:R30Point,b:R30Point)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height);
 const walkingLinks=undergroundTransferConnections.filter(c=>c.id.includes('/ramp-'));
+/** Keep solid geometry and projectile/water contact as before. Only the two
+ * authored render-only high-water meshes are non-occluding for pickaxe use. */
+export function isVisibleMineRayOccluder(object:Object3D,pickaxe=false){
+ const overlay=pickaxe&&(object.name==='water90-high-surface'||object.name==='water90-high-volume-sides');
+ for(let o:Object3D|null=object;o;o=o.parent)if(!o.visible||(overlay&&o.name==='town-c2-underground-water-minus90'&&o.userData.visualOnly===true))return false;
+ return true;
+}
+
 /** Single physical C/C2 host, queried synchronously only with the Presence
  * server's accepted foot. No per-player world simulation or client authority.
  * Exact existing registry + C frame + real mouth checks enable only walking
@@ -165,7 +174,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  };
  const clock=options.interlayer?.now;
  const firstShaftPolicy=firstShaft&&options.firstShaft&&options.interlayer&&clock?createUndergroundFirstShaftRuntime({
-  port:firstShaft,store:options.firstShaft.store,now:clock,nightWindowOpen:options.firstShaft.nightWindowOpen,checkpoint:options.interlayer.checkpoint,
+  port:{...firstShaft,supportsWinch:cacheMountedWinchRays(options.road.group.getObjectByName('meteor-crater-walk-mesh'),firstShaft.supportsWinch)},store:options.firstShaft.store,now:clock,nightWindowOpen:options.firstShaft.nightWindowOpen,checkpoint:options.interlayer.checkpoint,
   isFirstFallPool:p=>{
    if(distance(p,firstShaft.pool)>.025)return false;
    const q=host.passageAt(p.east,p.north);
@@ -335,12 +344,9 @@ export function createMountedPresenceUnderground(options:Readonly<{
      if(!next||Math.abs(next.floor-prior.floor)>.5)return false;prior=next;
     }return true;
    }
-   function firstRay(c:UndergroundContext,d:Vector3,range:number){
+   function firstRay(c:UndergroundContext,d:Vector3,range:number,pickaxe=false){
     const origin=new Vector3(c.foot.east,c.foot.height+1.65,-c.foot.north);
-    return new Raycaster(origin,d.normalize(),0,range).intersectObject(parent,true).find(h=>{
-     for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;
-     return true;
-    });
+    return new Raycaster(origin,d.normalize(),0,range).intersectObject(parent,true).find(h=>isVisibleMineRayOccluder(h.object,pickaxe));
    }
    function actorId(object:Object3D|undefined){
     for(let o:Object3D|null|undefined=object;o;o=o.parent)if(host.encounterArt?.models.has(o.name))return o.name;
@@ -365,7 +371,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
       const box=new Box3().setFromObject(model),center=box.getCenter(new Vector3());
       for(const y of [center.y,box.min.y+(box.max.y-box.min.y)*.25,box.min.y+(box.max.y-box.min.y)*.75]){
        const d=new Vector3(center.x-c.foot.east,y-c.foot.height-1.65,center.z+c.foot.north),r=d.length(),flat=Math.hypot(d.x,d.z);
-       if(r>.01&&r<=2.6&&(flat<.1||(d.x*Math.sin(c.foot.yaw)-d.z*Math.cos(c.foot.yaw))/flat>=Math.cos(.35))&&actorId(firstRay(c,d,r+.2)?.object)===actor.id)return true;
+       if(r>.01&&r<=2.6&&(flat<.1||(d.x*Math.sin(c.foot.yaw)-d.z*Math.cos(c.foot.yaw))/flat>=Math.cos(.35))&&actorId(firstRay(c,d,r+.2,true)?.object)===actor.id)return true;
       }return false;
      })===true;
     },

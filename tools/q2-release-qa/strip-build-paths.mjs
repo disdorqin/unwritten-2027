@@ -22,7 +22,7 @@ const checkOnly = args.includes('--check');
 
 // Equal-length for binary, shorter for text. The text ones are plain JS strings.
 const RULES = [
-  { match: '/Users/steipete/Projects/libopus-wasm/.cache/opus-1.6.1', replace: 'libopus-src/opus-1.6.1', binary: false, why: 'codec.worker assertion strings' },
+  { match: '/Users/steipete/Projects/libopus-wasm/.cache/opus-1.6.1', replace: 'libopus-src/opus-1.6.1'.padEnd(55, '_'), binary: false, why: 'codec.worker assertion strings' },
   // One prefix covers both wasm hits (rustup and cargo panic paths) and stays the same length.
   { match: '/home/barth', replace: '/q2buildsrc', binary: true, why: 'cosmos.wasm panic paths' },
 ];
@@ -55,6 +55,11 @@ for (const file of files) {
   for (const rule of RULES) {
     const hits = text.split(rule.match).length - 1;
     if (!hits) continue;
+    if (binary && /^cosmos-.*\.wasm$/.test(file.split(/[\\/]/).at(-1))) {
+      console.error('Refusing to rewrite a digest-pinned Cosmos binary; rebuild with compile-cosmos-runtime.mjs.');
+      process.exitCode = 1;
+      continue;
+    }
     report.rewrites.push({ file: file.slice(root.length + 1), rule: rule.why, hits });
     text = text.split(rule.match).join(rule.replace);
     changed = true;

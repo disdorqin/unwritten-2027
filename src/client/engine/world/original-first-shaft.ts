@@ -7,7 +7,7 @@ type Point={east:number;north:number;height:number};
 export interface OriginalFirstShaftManifest{
  schemaVersion:1;candidateOnly:true;mountAllowed:false;entryAllowed:false;authority:'none';
  geometry:{shaft:Point&{domainId:string};winch:Point&{domainId:string;horizontalReach:number;verticalReach:number};pool:Point&{domainId:string};depthLine:number;ringRadius:number;approaches:(Point&{domainId:string})[];roofY:number;bed:{zone:string;floor:number;waterDepth:number}};
- assets:(VerifiedVisualPin&{id:string})[];sourceClock:{uri:string;sha256:string;bytes:number;count:number};
+ assets:(VerifiedVisualPin&{id:string;bounds:import('../../../shared/world-v4/schema').Bounds})[];sourceClock:{uri:string;sha256:string;bytes:number;count:number};
 }
 export async function verifyOriginalFirstShaftManifest(bytes:ArrayBuffer):Promise<OriginalFirstShaftManifest>{
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -27,7 +27,7 @@ export function originalFirstShaftPose(g:OriginalFirstShaftManifest['geometry'],
  return {position,sway,ropeVisible:physicalRope&&(!first||t<.68),ropePosition:lower.clone().add(delta.clone().mulScalar(.5)),ropeRotation:q,ropeScale:new Vec3(.075,length,.075),visible:t<1,blackout:first&&t>=.88,lampIntensity:first&&t>.66?9*(.35+.65*Math.abs(Math.sin(t*145))):9,eye:{east:position.x,north:-position.z,height:position.y+1.59}};
 }
 /** Caller owns an accepted snapshot. No timer, no teleport and no grant. */
-export function bindOriginalFirstShaftVisual(entity:Entity,g:OriginalFirstShaftManifest['geometry']){
+export function bindOriginalFirstShaftVisual(entity:Pick<Entity,'findByName'>,g:OriginalFirstShaftManifest['geometry']){
  const need=(name:string)=>{const e=entity.findByName(name) as Entity|null;if(!e)throw Error('original first shaft node absent '+name);return e};
  const cover=need('meteor-crater-sealed-well'),root=need('r30-registered-lift-presentation'),lining=need('r30-bore-rock-timber'),cage=need('r30-moving-wood-iron-cage'),rope=need('r30-cage-suspension-rope'),lampNode=need('r30-cage-emergency-lamp'),doors=[need('r30-cage-door/left'),need('r30-cage-door/right')];
  const lamps=lampNode.findComponents('light');if(lamps.length!==1)throw Error('original first shaft light absent or ambiguous');const lamp=lamps[0].entity as Entity;

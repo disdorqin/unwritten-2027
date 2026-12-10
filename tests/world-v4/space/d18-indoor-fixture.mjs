@@ -1,7 +1,8 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 /** Offline fixture: reuse source-bound D12 V2 indoor S on the same AB index.
  * Never acquires a second movement owner or mutates a production registry. */
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
-const AB='a04409488f9677871e7025a0762c879e7c9d75cb',ab=path.resolve('../window-b'),B='assets-source/world-v4/review-d6-pre/',D='assets-source/world-v4/space/d12-facility-aperture-v1/';
+const AB='a04409488f9677871e7025a0762c879e7c9d75cb',ab=path.resolve(process.env.UW_B_WORKTREE??'../window-b'),B='assets-source/world-v4/review-d6-pre/',D='assets-source/world-v4/space/d12-facility-aperture-v1/';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const files=['src/client/engine/physics/support.ts','src/client/engine/physics/collision-sidecar.ts','src/client/engine/physics/support-resource-registry.ts','src/client/engine/player/walk-sim.ts','src/client/engine/physics/source-bsp.ts','src/shared/world-v4/schema.ts','src/shared/world-v4/coordinates.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const abHashes={};
@@ -21,7 +22,7 @@ export async function acquireIndoor(ix,site,sitePackage){
  const d=act.candidateLandings.find(x=>x.candidateDomain===site);assert(d&&d.package===sitePackage);
  const idx=read('assets-source/world-v4/'+d.package+'/index.json'),points=idx.routes.find(r=>r.id==='facility-interior').pointsENH,leafName=Object.keys(idx.openLeafPoses).find(k=>k.startsWith('facility-'));
  const reg=new SupportResourceRegistry(ix,async u=>read(u)),leases=[],release=[],sources={},surfaceRows=[],furniture=[];
- const checked=(p,h)=>{assert.equal(sha(p),h,p);sources[p]=h;};
+ const checked=(p,h)=>{assertPinned(p,h);sources[p]=h;};
  const near=(t)=>{const n=cross(sub(t[1],t[0]),sub(t[2],t[0])),l=Math.hypot(...n);return l>1e-10&&Math.abs(n[2])/l>=Math.cos(Math.PI/6);};
  function add(id,triangles){if(!triangles.length)return;release.push(ix.registerSurface(createWorldTriangleSurfaceProvider({id,domainId:site,meshes:[{name:id,trianglesWorldENH:triangles}],surfaceMeshNames:[id]})));surfaceRows.push({id,triangles:triangles.length});}
  let leaf,leafSpec,basePose,movingLease,movingSpec;

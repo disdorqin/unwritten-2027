@@ -1,3 +1,4 @@
+import {originalSnakeVisual,originalSnakePose} from '../src/shared/original-workface-pins.js';
 import { createReadStream } from 'node:fs';
 import { mkdir, stat, realpath, readFile } from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -11,7 +12,9 @@ import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs'
 import { createLegacyBudgetPreparation } from '../src/server/d-legacy-budget-preparation.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
+import { v4HealthMarker } from '../src/server/v4-mounted-release-mode.js';
 import { staticCacheControl } from '../src/server/static-cache-policy.js';
+import cosmosArtifacts from '../src/client/engine/world/cosmos-runtime-artifacts.generated.json';
 import {createRearArtStatic} from '../src/server/rear-art-static.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
@@ -22,6 +25,7 @@ import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mo
  * automation. Mirrors tools/start-d-j01-mounted-local.ts semantics. */
 if (process.env.PRESENCE_PERSISTENT_GUESTS !== 'on' || process.env.PRESENCE_UNIFIED_DOMAINS !== 'on' || process.env.PRESENCE_HOST !== '127.0.0.1')
   throw Error('Explicit local unified persistent configuration required.');
+const healthMarker = v4HealthMarker(process.env);
 const supplied = process.env.PRESENCE_LOCAL_WEB_DIR;
 if (!supplied) throw Error('PRESENCE_LOCAL_WEB_DIR must identify the built dist/client directory.');
 const root = await realpath(supplied);
@@ -89,6 +93,8 @@ if(exactStationEnabled&&(!prepareEnabled||!preparationOnly))throw Error('Exact s
 const dP02Exact=exactStationEnabled?createDP02ExactMeshPreparation(projectRoot,ledger):undefined;
 const cP01Json = prepareEnabled&&modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
+const lowerPolicyUri='/models/world-v4/legacy/original-return-r1/room-policy.json';
+const lowerPolicy=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-return-room-policy-r1.json')),'6b609fc68c0ebffd8e23349134c9f1094d6024d5370ccf69b2ad2a6bf8c16ce8',15245):undefined;
 const originalSkySupport=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-sky-core-policy-r1.json')),'b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5',39958):undefined;
 const originalSkyUri='/models/world-v4/sky/original-core-r1/';
 const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
@@ -114,7 +120,7 @@ const server = await startPresence((req, res) => {
   try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname); } catch { res.writeHead(400).end(); return; }
   if (pathname === '/healthz') {
     res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
-    res.end(req.method === 'HEAD' ? undefined : 'v4-slice ja02 ' + process.env.JA02_TAG);
+    res.end(req.method === 'HEAD' ? undefined : healthMarker);
     return;
   }
   if (pathname === '/__uw4/prepare/d-p01-sky' && dP01) {
@@ -126,7 +132,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
-  const canonical = (pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
+  const canonical = (pathname===lowerPolicyUri?lowerPolicy:undefined)??(pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
     res.end(req.method === 'HEAD' ? undefined : canonical);
@@ -161,6 +167,20 @@ const server = await startPresence((req, res) => {
   }
   const townOriginal=mirrorFiles.get(pathname)??officeFiles.get(pathname);
   if(townOriginal){res.writeHead(200,{'content-type':townOriginal.mime,'content-length':townOriginal.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:townOriginal.bytes);return;}
+  // Serve only the declared exact Cosmos and mine assets for the ordinary host.
+  // A static pin grants neither movement nor entry.
+  const exactPackagePin=!preparationOnly&&[cosmosArtifacts.worker,cosmosArtifacts.wasm,originalSnakeVisual,originalSnakePose].find(asset=>asset.uri===pathname);
+  if(exactPackagePin&&modelsRoot){
+    // The runtime image keeps reviewed models separate from bundled web JS.
+    void realpath(resolve(modelsRoot,pathname.slice('/models/'.length))).then(async file=>{
+      if(!file.startsWith(modelsRoot+sep))throw Error('outside package');
+      const bytes=await readFile(file);
+      if(bytes.length!==exactPackagePin.bytes||createHash('sha256').update(bytes).digest('hex')!==exactPackagePin.sha256)throw Error('exact package pin mismatch');
+      res.writeHead(200,{'content-type':media[extname(file)]!, 'content-length':bytes.length,'cache-control':staticCacheControl(pathname)})
+        .end(req.method==='HEAD'?undefined:bytes);
+    }).catch(()=>res.writeHead(404).end());
+    return;
+  }
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');
   const isModel = pathname.startsWith('/models/');
   const isDP01Source = pathname.startsWith('/d-p01-source/');
@@ -168,7 +188,7 @@ const server = await startPresence((req, res) => {
   const source = dP01?.sourceFiles.get(pathname) ?? dP02?.sourceFiles.get(pathname);
   // Only reviewed mountain assets are available on the isolated ordinary entry.
   // This static allowlist is separate from animation, collision and original Node authority.
-  const mountainAsset=!preparationOnly&&(pathname==='/models/world-v4/legacy/original-front-cabin-r1/cabin.glb'||pathname==='/models/world-v4/legacy/original-front-fixed-frame-r1/frame.glb'||pathname==='/models/world-v4/legacy/original-rear-gate-frame-r1/gate.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-0.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-1.glb'||/^\/models\/world-v4\/legacy\/(?:original-front-ridge-(?:r1|connector-r2)|original-railway-hall-r1|original-rear-(?:ground-r1|entry-northwall-r1|northwall-r2))\/[a-z0-9.-]+\.(?:json|bin|glb|png)$/.test(pathname));
+  const mountainAsset=!preparationOnly&&(/^\/models\/world-v4\/legacy\/original-upper-workshop-r1\/(?:static\.glb|repair-parts\.glb|source-collision\.json)$/.test(pathname)||pathname==='/models/world-v4/legacy/original-front-cabin-r1/cabin.glb'||pathname==='/models/world-v4/legacy/original-front-fixed-frame-r1/frame.glb'||pathname==='/models/world-v4/legacy/original-rear-gate-frame-r1/gate.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-0.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-1.glb'||/^\/models\/world-v4\/legacy\/(?:original-front-ridge-(?:r1|connector-r2)|original-railway-hall-r1|original-rear-(?:ground-r1|entry-northwall-r1|northwall-r2))\/[a-z0-9.-]+\.(?:json|bin|glb|png)$/.test(pathname));
   if ((isModel && (!modelsRoot||!prepareEnabled&&!mountainAsset)) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
   const routeRoot = isDP01Source || isDP02Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
   const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
@@ -186,6 +206,7 @@ const server = await startPresence((req, res) => {
     else createReadStream(file).on('error', () => res.destroy()).pipe(res);
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
+  secureGuestCookie: process.env.PRESENCE_SECURE_GUEST_COOKIE === 'on',
   // The original front line ships dormant; the operator release wakes it to
   // one-station so the real repair quest can run. Explicit `off` is a rollback.
   wakeFrontOnStart: process.env.PRESENCE_WAKE_FRONT_ON_START !== 'off',
@@ -193,6 +214,9 @@ const server = await startPresence((req, res) => {
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
     const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true});
+    if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
+      mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
+    }
     console.log('Mounted cable geometry certification:', JSON.stringify(mounted.certification));
     return mounted;
   }}),

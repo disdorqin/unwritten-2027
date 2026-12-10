@@ -799,6 +799,19 @@ export class FrameSampler {
     if (this.gpuProfiler) this.gpuProfiler.enabled = this.previousProfilerEnabled;
   }
 
+  /** HUD and full diagnostics share Q2 evidence; HUD does not need exact-rank sorts. */
+  q2Summary(software: boolean | null): PerfSummary['q2'] {
+    // Budget percentiles are exact on diagnostic demand, never on each frame.
+    if(this.readStreamingBudget)this.stageWindow.ingestBudgetSummary(this.readStreamingBudget());
+    const frameWindow = this.frameWindow.summary();
+    const stageWindow = this.stageWindow.summary();
+    const capabilities = detectTimingCapabilities({ device: this.app.graphicsDevice as unknown as Record<string, unknown>,
+      windowLike: globalThis as unknown as Record<string, unknown> });
+    const reportInput = { frame: frameWindow, stage: stageWindow, capabilities, software, buildId: 'uw4-playcanvas-2.24.3' };
+    return { frame: frameWindow, stage: stageWindow, capabilities,
+      assessment: assessBottleneck(reportInput), report: formatLocalReport(reportInput) };
+  }
+
   /** Summarise real tick, update, render and asynchronous GPU measurements. */
   summarize(backend: string, software: boolean | null): PerfSummary {
     const frames = this.samples.map((s) => s.frameMs).sort((a, b) => a - b);
@@ -824,14 +837,6 @@ export class FrameSampler {
       fps:span>0?1000*intervals.length/span:null,
       p95Ms:intervals.length?percentile(intervals,.95):null,p99Ms:intervals.length?percentile(intervals,.99):null,
       maxMs:intervals.length?intervals[intervals.length-1]:null};
-    // Exact rolling scheduler percentiles are needed only by a consumer
-    // of this report, not by every rendered frame's histogram update.
-    if(this.readStreamingBudget)this.stageWindow.ingestBudgetSummary(this.readStreamingBudget());
-    const frameWindow = this.frameWindow.summary();
-    const stageWindow = this.stageWindow.summary();
-    const capabilities = detectTimingCapabilities({ device: this.app.graphicsDevice as unknown as Record<string, unknown>,
-      windowLike: globalThis as unknown as Record<string, unknown> });
-    const reportInput = { frame: frameWindow, stage: stageWindow, capabilities, software, buildId: 'uw4-playcanvas-2.24.3' };
     return {
       backend, software,
       frames: this.samples.length,
@@ -848,8 +853,7 @@ export class FrameSampler {
       },
       vramBytes: last?.vramEstimatedBytes ?? null,
       targetEvaluable: software === false,
-      q2: { frame: frameWindow, stage: stageWindow, capabilities,
-        assessment: assessBottleneck(reportInput), report: formatLocalReport(reportInput) },
+      q2: this.q2Summary(software),
     };
   }
 }

@@ -1,3 +1,4 @@
+import {withClosedReceiptResources} from '../../../tools/asset-pipeline/import-source/closed-receipt-pin.mjs';
 /** Independent C asset intake against exact latest AB source. No AB files
  * edited; the ephemeral pinned copy is in the existing C evidence directory. */
 import test from 'node:test';import assert from 'node:assert/strict';
@@ -37,7 +38,7 @@ test('latest AB compiler actual fixed C resources: owner, dependency and resourc
  const positive=structuredClone(tiny);for(const ch of positive){ch.assets.push(structuredClone(other));ch.assets[0].dependencies=[depId];}const first=compile(positive,opts);for(const ch of positive)ch.assets[1].revision+='-changed';const changed=compile(positive,opts);assert.notEqual(first.sharedAssetDigests[id],changed.sharedAssetDigests[id]);
  console.log('C_AB_INTAKE '+JSON.stringify({referenceAB:AB,sources:sources.map(p=>({path:p,sha256:sha(blob(AB,p))})),sharedAsset:id,dependency:depId,negative,dependencyClosureChanged:true,candidateOnly:true,mountAllowed:false}));
 });
-test('latest AB compiler fixed nine chunk first item',()=>{const f=freeze.selectionModes[0],p=packet(f.script,f.mode),c=compile(p.chunks,opts);assert.equal(digest(c),f.ABCompiledSha256);assert.equal(digest(c),digest(compile([...p.chunks].reverse(),opts)));console.log('C_AB_FIRST_ITEM '+JSON.stringify({referenceAB:AB,mode:f.mode,sha256:digest(c),counts:f.counts,mountAllowed:false}));});
+test('latest AB compiler fixed nine chunk first item',()=>{const f=freeze.selectionModes[0],p=packet(f.script,f.mode),digestForOrder=withClosedReceiptResources(p.resources,roots=>{const a=digest(compile(p.chunks,roots));assert.equal(a,digest(compile([...p.chunks].reverse(),roots)));return a;});assert.equal(digestForOrder,f.ABCompiledSha256);console.log('C_AB_FIRST_ITEM '+JSON.stringify({referenceAB:AB,mode:f.mode,sha256:digestForOrder,counts:f.counts,mountAllowed:false}));});
 test('actual latest AB wire codec on five-domain old feet, wrong-frame decode and rollback',async()=>{
  const R=await import(pathToFileURL(path.join(root,sources[4])).href),W=await import(pathToFileURL(path.join(root,sources[5])).href),data=read(base+'domain-admission-final.json'),point=p=>({east:p[0],north:p[1],height:p[2]}),vec=p=>[p.east,p.north,p.height];
  const make=old=>{const m=R.validatePresenceWorldDomains(R.defaultPresenceWorldDomains);for(const f of freeze.choices){const z=old?f.old.size:f.extent;m.set(f.id,{id:f.id,origin:point(old?f.old.origin:f.origin),width:z[0],depth:z[1],height:z[2]});}return m;};

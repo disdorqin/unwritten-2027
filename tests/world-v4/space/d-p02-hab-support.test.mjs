@@ -1,3 +1,4 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -19,7 +20,7 @@ const triangles=low.triangles.filter(ids=>{
 const raw={schemaVersion:2,assetId:row.assetId,source:row.sidecar,frame:{space:'instance-local',axes:'ENH'},floors:[],colliders:[],surfaces:[{id:'verified-low-support-only',vertices,triangles}]};
 test('eight hab_bay placements use real low triangles and scoped S-only leases; not body clearance',async()=>{
  assert.equal(sha(folder+'/selection.json'),receipt.selectionSha256);
- assert.equal(sha(row.sidecar),row.sidecarSha256);
+ assertPinned(row.sidecar,row.sidecarSha256);
  assert.equal(sha('public'+row.geometryUri),row.geometrySha256);
  assert.equal(low.triangles.length,5054);assert.equal(triangles.length,1273);
  assert.equal(row.placements.length,8);assert.equal(receipt.entryAllowed,false);

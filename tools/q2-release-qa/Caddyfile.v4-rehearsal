@@ -1,0 +1,11 @@
+# NOT referenced by live Compose. Override site/address for a local TLS rehearsal.
+{$TOWN_PREVIEW_SITE:localhost} {
+    encode zstd gzip
+    handle /releasez {
+        header Cache-Control no-store
+        respond "town-preview {$TOWN_RELEASE}" 200
+    }
+    handle {
+        reverse_proxy {$TOWN_V4_UPSTREAM:127.0.0.1:8090}
+    }
+}

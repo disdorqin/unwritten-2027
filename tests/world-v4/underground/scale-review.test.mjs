@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
-import {test} from 'node:test';import {MeshoptDecoder} from 'meshoptimizer';
+import {test} from 'node:test';import {assertPinned} from './pinned-file.mjs';import {MeshoptDecoder} from 'meshoptimizer';
 await MeshoptDecoder.ready;
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),pub=path.join(root,'public'),src=path.join(root,'assets-source/world-v4/underground'),scale=path.join(src,'scale-r2');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -8,14 +8,12 @@ const file=u=>{const p=path.resolve(pub,u.replace(/^\//,''));assert.ok(p.startsW
 const groups=['mine-r3-reviewed','river-r3','city-r3','palace-r3'];
 const expected=[23,11,34,15],seams=[20,16,24,18];
 function parse(b){assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12);return [JSON.parse(b.toString('utf8',20,20+n)),b.subarray(28+n,28+n+b.readUInt32LE(20+n))]}
-const hashed=new Map();
-function hashFile(p){if(!hashed.has(p))hashed.set(p,sha(fs.readFileSync(p)));return hashed.get(p)}
 for(let g=0;g<groups.length;g++)test('R3 selected '+groups[g]+' complete asset refs, composed physical edges and V/S/P/N sets',()=>{
  const d=path.join(scale,groups[g]),m=read(path.join(d,'assembly.json')),r=read(path.join(d,'review-index.json'));
  assert.equal(m.candidateOnly,true);assert.equal(m.authority,'unbound');assert.equal(r.records.length,expected[g]);assert.equal(r.reachableChunks,expected[g]);assert.equal(m.chunks.length,expected[g]);
  const chunks=new Map(m.chunks.map(c=>[c.chunkId,c])),records=new Map(r.records.map(c=>[c.chunkId,c])),resources=new Map(r.resources.map(a=>[a.uri,a]));
  assert.equal(records.size,expected[g]);assert.equal(resources.size,r.resources.length);
- for(const q of resources.values()){assert.equal(fs.statSync(file(q.uri)).size,q.bytes);assert.equal(hashFile(file(q.uri)),q.sha256)}
+ for(const q of resources.values()){assertPinned(file(q.uri),q.sha256,q.bytes)}
  const adj=new Map([...chunks.keys()].map(k=>[k,new Set()]));
  const actual=r.edges.filter(e=>e.kind==='actual-tested-seam');assert.equal(actual.length,seams[g]);
  for(const e of r.edges){

@@ -1,5 +1,7 @@
 /** Exact original B/C return shaft presentation. The sole Host chooses
  * source replacement owners; this module never grants transport or entry. */
+import type {UndergroundTripPresentation,ReturnCabinPresentation} from '../../../shared/underground-trip-presentation';
+import {EYE_HEIGHT} from '../player/walk-sim';
 import {Entity,type Application} from 'playcanvas';
 import {ContainerRegistry,type LoadKey,type LoadedContainer} from '../assets/registry';
 import {originalReturnRoomPin,verifyOriginalReturnRoom,leaseOriginalReturnRoom} from '../physics/original-return-room';
@@ -22,6 +24,20 @@ export function originalReturnShaftPose(span:number,bottomH:number,direction:'up
  if(!Number.isFinite(span)||span<=0||!Number.isFinite(bottomH)||!Number.isFinite(progress)||progress<0||progress>1||!['up','down'].includes(direction))throw Error('invalid shaft clock');
  const t=Math.max(0,Math.min(1,(progress*25000-650)/23700)),ease=t*t*(3-2*t),y=span*(direction==='up'?ease:1-ease);
  return {y,height:bottomH+y,hatch:y<span-2.6,guard:y<span-.025,gates:progress*25000>650&&progress*25000<24350,arrived:progress===1};
+}
+/** Exact original rider-eye choreography. Both the private trip and matching
+ * public cage clock must be fresh; empty calls and observers have no eye path.
+ * The result is display-only: no walking pose, streaming foot, or transfer. */
+export function originalReturnPassengerCameraFoot(g:Manifest['geometry'],t:UndergroundTripPresentation|undefined,c:ReturnCabinPresentation|undefined){
+ const r=c?.ride;
+ if(!t||!c||!r||t.kind!=='return-shaft'||t.tripId!==r.id||t.sourceRevision!==c.domainRevision||t.sourceDomain!==c.domainId||
+   t.sourceDomain!==r.fromDomain||t.targetDomain!==r.toDomain||c.dock!==r.fromDomain||!Number.isFinite(c.elapsedMs)||c.elapsedMs<0||c.elapsedMs>25000)return;
+ const up=r.toDomain==='west',a=up?g.lower:g.upper,b=up?g.upper:g.lower,
+  entry=Math.min(1,c.elapsedMs/650),exit=Math.max(0,(c.elapsedMs-24350)/650),
+  deck=originalReturnShaftPose(g.span,g.bottom.height,up?'up':'down',c.elapsedMs/25000);
+ return {east:g.axis.east+(a.east-g.axis.east)*(1-entry)+(b.east-g.axis.east)*exit,
+  north:g.axis.north+(a.north-g.axis.north)*(1-entry)+(b.north-g.axis.north)*exit,
+  height:deck.height+(1.65-EYE_HEIGHT)+(a.height-(up?g.bottom.height:g.axis.height))*(1-entry)+(b.height-(up?g.axis.height:g.bottom.height))*exit};
 }
 /** Bind only the exact moving nodes. No independently advancing clock. */
 export function bindOriginalReturnShaftVisual(entity:Entity,geometry:Manifest['geometry']){

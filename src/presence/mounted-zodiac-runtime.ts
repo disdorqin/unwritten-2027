@@ -8,7 +8,8 @@ export type MountedStoneSiteView=Omit<MountedStoneSite,'preparation'>&Readonly<{
 export type XiaoweiStoryGeometry=Readonly<{route:readonly StarStoneLocation[];nightAt:(time:number)=>boolean}>;
 export type XiaoweiStoryView=Readonly<{phase:'approach'|'resonance'|'return'|'witness'|'complete';point:StarStoneLocation;yaw:number;speed:number;canHandoff:boolean}>;
 export type MountedZodiacGeometry=Readonly<{story?:XiaoweiStoryGeometry;sites:readonly MountedStoneSite[];ring:StarStoneLocation;supports:(p:StarStoneLocation)=>boolean;approach?:(from:StarStoneLocation,to:StarStoneLocation)=>boolean;available?:(id:ScatteredStarStoneId)=>boolean;canAcquire?:(id:ScatteredStarStoneId,c:UndergroundContext)=>boolean}>;
-type Contact=Readonly<{peerId:number;context:UndergroundContext;available:boolean;down:boolean;motionVersion?:number}>;
+export const zodiacOrbitIdleMs=3000;
+type Contact=Readonly<{peerId:number;context:UndergroundContext;available:boolean;down:boolean;motionVersion?:number;orbitHold?:boolean}>;
 const near=(a:StarStoneLocation,b:StarStoneLocation,r:number)=>a.layer===b.layer&&Math.abs(a.height-b.height)<=.55&&Math.hypot(a.east-b.east,a.north-b.north)<=r;
 const position=(c:UndergroundContext):StarStoneLocation=>({layer:c.domainId,east:c.foot.east,north:c.foot.north,height:c.foot.height});
 export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;store:ZodiacStarStoneStore;now:()=>number;nightOpen:()=>boolean;ceremonyStartAt?:number}){
@@ -22,12 +23,15 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
   const s=sites.get('tiger'),q=s?.preparation,r=orbits.get(c.peerId);
   if(!s||q?.kind!=='orbit'||!r)return;
   const p=position(c.context),now=o.now(),radius=Math.hypot(p.east-q.center.east,p.north-q.center.north);
-  if(!c.available||c.down||p.layer!==q.center.layer||Math.abs(p.height-q.center.height)>.12||radius<q.minRadius||radius>q.maxRadius||!o.geometry.supports(p)||now-r.at>3000||now<r.at){clear(c.peerId);return;}
+  // A delayed heartbeat may hold the same accepted foot through the
+  // orbit's existing idle budget. It never advances an angle or grants an action.
+  const repeat=c.motionVersion!==undefined&&r.motionVersion===c.motionVersion;
+  if((!c.available&&!(repeat&&c.orbitHold))||c.down||p.layer!==q.center.layer||Math.abs(p.height-q.center.height)>.12||radius<q.minRadius||radius>q.maxRadius||!o.geometry.supports(p)||now-r.at>zodiacOrbitIdleMs||now<r.at){clear(c.peerId);return;}
   // The same accepted pose may appear in both the packet path and the
   // periodic AOI observer. It must not shorten the next legal sample's
   // elapsed interval or count the same angle again. Validity checks above
   // still run for stale/down/unsupported contact.
-  if(c.motionVersion!==undefined&&r.motionVersion===c.motionVersion)return;
+  if(repeat)return;
   const angle=Math.atan2(p.east-q.center.east,p.north-q.center.north);
   const delta=Math.atan2(Math.sin(angle-r.angle),Math.cos(angle-r.angle)),distance=Math.hypot(p.east-r.last.east,p.north-r.last.north);
   if(Math.abs(delta)>.55||distance>1.5||distance>Math.max(.08,6*(now-r.at)/1000)||!(o.geometry.approach?.(r.last,p)??false)){clear(c.peerId);return;}

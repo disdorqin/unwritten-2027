@@ -1,3 +1,4 @@
+import {closedReceiptHash,withClosedReceiptResources,printClosedReceipt} from './closed-receipt-pin.mjs';
 /** C02 explicit OFFLINE closed/open selection. Reuse pinned R4 GLBs, old wall remains
  * untouched. The 12m bridge belongs to the SAME nine-chunk selection owner.
  * This does not perform the old source-wall cut or provide a real entrance. */
@@ -11,7 +12,7 @@ if(r2)paths.push('src/client/engine/physics/source-bsp.ts');
 const sources=paths.map(p=>{const b=execFileSync('git',['show',ref+':'+p]),f=path.join(pin,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b);return {path:p,sha256:sha(b)}});
 fs.writeFileSync(path.join(pin,'package.json'),'{"type":"module"}');
 const imp=i=>import(pathToFileURL(path.join(pin,paths[i])).href),{buildCompiledRegistry}=await imp(0),{SupportResourceRegistry}=await imp(4),{SupportIndex}=await imp(5),{LocalWalkSim,WALK_METRES_PER_SECOND,STEP_HEIGHT}=await imp(8);
-assert.equal(hash(base+'registry-candidate.json'),first.registryRef.sha256);
+assert.equal(closedReceiptHash(base+'registry-candidate.json',first.registryRef.sha256),first.registryRef.sha256);
 const domainId='underground/mine',ownerId=adapter.replacement.chunkId,old=adapter.replacement.oldPack,mouth=adapter.replacement.newPack,bridge=adapter.segments[0].pack;
 const originalAssets=new Map(reg.registryPayload.chunks.flatMap(c=>c.assets.map(a=>[a.assetId,a])));
 const coords=(frame,p)=>frame.rotation.map((row,i)=>row.reduce((s,v,j)=>s+v*p[j],frame.translation[i]));
@@ -37,10 +38,10 @@ function choose(mode,ids=first.selection.chunkIds){
  assert(['closed-isolated','open-review-only'].includes(mode),'unknown selection mode');assert.deepEqual([...ids].sort(),[...first.selection.chunkIds].sort());
  const chunks=structuredClone(reg.registryPayload.chunks.filter(c=>ids.includes(c.chunkId))),owner=chunks.find(c=>c.chunkId===ownerId);assert(owner);
  if(mode==='open-review-only'){owner.assets=[];owner.instances=[];owner.bounds=null;
-  if(r2){for(const [m,t] of [[seam.mouthManifest,pose(adapter.localToWorld,adapter.replacement.localOffset)],[seam.sourcePatch,pose(seam.oldFrame,seam.sourcePatch.oldOrigin)],[seam.connector,pose(adapter.segments[0].world)]]){assert.equal(hash(m.manifest),m.manifestSha256);append(owner,read(m.manifest),t,'verified-v2');}assert.equal(sha(JSON.stringify(owner)),seamSelection.open.chunkSha256);}
+  if(r2){for(const [m,t] of [[seam.mouthManifest,pose(adapter.localToWorld,adapter.replacement.localOffset)],[seam.sourcePatch,pose(seam.oldFrame,seam.sourcePatch.oldOrigin)],[seam.connector,pose(adapter.segments[0].world)]]){assert.equal(closedReceiptHash(m.manifest,m.manifestSha256),m.manifestSha256);append(owner,read(m.manifest),t,'verified-v2');}assert.equal(sha(JSON.stringify(owner)),seamSelection.open.chunkSha256);}
   else{append(owner,read(packPath(mouth)),pose(adapter.localToWorld,adapter.replacement.localOffset),true);append(owner,read(packPath(bridge)),pose(adapter.segments[0].world),true);}}
  assert.equal(owner.assets.some(a=>a.assetId.includes('c08-mine-source-jamb-r2')),r2&&mode==='open-review-only');
- for(let j=0;j<caps.caps.length;j++){const c=caps.caps[j];assert(!ids.includes(c.omittedNeighbour));assert.equal(hash(c.manifest),c.manifestSha256);append(chunks.find(x=>x.chunkId===(j===0?'uw.c.connected.mine-m1':ownerId)),read(c.manifest),{position:c.worldOrigin,rotation:c.rotation,scale:[1,1,1]});}
+ for(let j=0;j<caps.caps.length;j++){const c=caps.caps[j];assert(!ids.includes(c.omittedNeighbour));assert.equal(closedReceiptHash(c.manifest,c.manifestSha256),c.manifestSha256);append(chunks.find(x=>x.chunkId===(j===0?'uw.c.connected.mine-m1':ownerId)),read(c.manifest),{position:c.worldOrigin,rotation:c.rotation,scale:[1,1,1]});}
  assert.equal(chunks.length,9);const oldPresent=owner.assets.some(a=>a.assetId.includes('.'+old+'.')),newPresent=owner.assets.some(a=>a.assetId.includes('.'+mouth+'.')),bridgePresent=owner.assets.some(a=>a.assetId.includes('.'+bridge+'.'));
  assert.deepEqual([oldPresent,newPresent,bridgePresent],mode==='closed-isolated'?[true,false,false]:[false,true,true]);return chunks;
 }
@@ -54,16 +55,17 @@ function walk(ix,pts){const [e,n,h]=pts[0],sim=new LocalWalkSim({east:e,north:n,
  }for(let i=0;i<20;i++){sim.update(dt,blank);frames++;}
  return {pass:dist(sim.pose,pts.at(-1))<.005&&Math.abs(sim.pose.height-pts.at(-1)[2])<.05&&sim.pose.grounded,frames,final:sim.pose,...(r2?{blocked:sim.blockedCount}:{})};
 }
-function resources(comp){const map=new Map();function add(uri,kind){const f=path.resolve('public'+uri);assert(f.startsWith(path.resolve('public/models')+path.sep));const b=fs.readFileSync(f);map.set(uri,{uri,kind,sha256:sha(b),bytes:b.length});return b;}
+function resources(comp,root=opts.publicRoot){const map=new Map();function add(uri,kind){assert(uri.startsWith('/models/'));const f=path.resolve(root,uri.slice('/models/'.length));assert(f.startsWith(root+path.sep));const b=fs.readFileSync(f);map.set(uri,{uri,kind,sha256:sha(b),bytes:b.length});return b;}
  for(const a of Object.values(comp.sharedAssets)){add(a.collision.uri,'S');for(const l of a.visual.lods){const b=add(l.uri,'V');if(!l.uri.endsWith('.glb'))continue;const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));for(const im of j.images??[]){if(im.uri&&!im.uri.startsWith('data:'))add(path.posix.resolve(path.posix.dirname(l.uri),im.uri),'V');}}}
  return [...map.values()].sort((a,b)=>a.uri.localeCompare(b.uri));
 }
 // Pure handoff: reconstruct exact already-tested selection without replaying.
 if(packetArg){
  const mode=packetArg.split('=')[1];assert(['closed-isolated','open-review-only'].includes(mode));
- const frozen=read(base+'c02-selection-source-aperture-r2.json').results.find(x=>x.mode===mode),chunks=choose(mode),comp=buildCompiledRegistry(chunks,opts),rs=resources(comp);
+ const frozen=read(base+'c02-selection-source-aperture-r2.json').results.find(x=>x.mode===mode),chunks=choose(mode);
+ const {comp,rs}=withClosedReceiptResources(frozen.resourceManifest,roots=>{const comp=buildCompiledRegistry(chunks,roots);return {comp,rs:resources(comp,roots.publicRoot)};});
  assert.equal(sha(JSON.stringify(comp)),frozen.compiledSha256);assert.deepEqual(chunks.map(c=>({id:c.chunkId,sha256:sha(JSON.stringify(c))})),frozen.chunkDigests);assert.equal(sha(JSON.stringify(rs)),frozen.resourceDigest);
- console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,mode,referenceAB:ref,receiptSha256:hash(base+'c02-selection-source-aperture-r2.json'),compiledSha256:frozen.compiledSha256,resourceDigest:frozen.resourceDigest,chunks,resources:rs}));process.exit(0);
+ await printClosedReceipt({candidateOnly:true,mountAllowed:false,mode,referenceAB:ref,receiptSha256:hash(base+'c02-selection-source-aperture-r2.json'),compiledSha256:frozen.compiledSha256,resourceDigest:frozen.resourceDigest,chunks,resources:rs});process.exit(0);
 }
 const results=[];
 for(const mode of ['closed-isolated','open-review-only']){

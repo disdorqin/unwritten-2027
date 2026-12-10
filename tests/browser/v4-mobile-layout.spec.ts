@@ -4,13 +4,26 @@ import ts from 'typescript';
 
 const haveNoGameCode=(html:string)=>html.replace(/<script type="module"[^<]*<\/script>/g, '');
 
+// A layout fixture strips the game modules, so explicitly select its life-cycle
+// state. Releasing it here tests hit targets, not the host's admission gate.
+async function showLayout(page:Page,phase:'before-boot'|'after-release'){
+  await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+  const cover=page.locator('#loading-cover');
+  await expect(cover).toBeVisible();
+  if(phase==='after-release')await cover.evaluate(el=>(el as HTMLElement).hidden=true);
+}
+
 for (const [width, height] of [[320, 568], [360, 780], [390, 844], [844, 390]] as const) {
   test(`4.0 touch controls do not overlap at ${width}×${height}`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: {width,height}, hasTouch: true, isMobile: true });
     try {
       const page = await context.newPage();
-      const html = haveNoGameCode(await readFile('v4-slice.html', 'utf8'));
-      await page.setContent(html);
+      await showLayout(page,'before-boot');
+      const cover=page.locator('#loading-cover');
+      const hit=(id:string)=>page.locator('#'+id).evaluate(el=>{const b=el.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.id;});
+      expect(await hit('game-fullscreen')).toBe('game-fullscreen');
+      expect(await hit('touch-jump')).toBe('loading-cover');
+      await cover.evaluate(el=>(el as HTMLElement).hidden=true); // emulate the host's completed release
       await page.locator('#scene-interact').evaluate(button => {
         (button as HTMLButtonElement).hidden = false;
         button.textContent = 'E · 确认受理抵达 underground/mine-2';
@@ -45,7 +58,7 @@ async function installFullscreenControl(page:Page){
 }
 
 test('fullscreen keeps the canvas and touch controls, and exits on the next click',async ({page})=>{
-  await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+  await showLayout(page,'after-release');
   await installFullscreenControl(page);
   const button=page.locator('#game-fullscreen');
   await expect(button).toHaveAttribute('aria-pressed','false');
@@ -59,7 +72,7 @@ test('fullscreen keeps the canvas and touch controls, and exits on the next clic
 });
 
 test('unsupported mobile fullscreen leaves the game playable and shows an explanation',async ({page})=>{
-  await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+  await showLayout(page,'after-release');
   await page.evaluate(()=>{
     Object.defineProperty(document,'fullscreenEnabled',{value:false});
     Object.defineProperty(document,'webkitFullscreenEnabled',{value:false});
@@ -74,7 +87,7 @@ test('mobile presents one contextual action and the real hold progress without d
   const context=await browser.newContext({viewport:{width:320,height:568},hasTouch:true,isMobile:true});
   try {
     const page=await context.newPage();
-    await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+    await showLayout(page,'after-release');
     const source=await readFile('src/client/engine/player/scene-interaction-hud.ts','utf8');
     const js=ts.transpileModule(source+`
       window.paintInteraction=createSceneInteractionHud(
@@ -106,7 +119,7 @@ test('real touch moves forward, looks without drift, and discards old fingers on
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   try {
     const page=await context.newPage();
-    await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+    await showLayout(page,'after-release');
     const {build}=await import('esbuild');
     const bundled=await build({stdin:{contents:`
       import {InputBridge,releaseOnTouchRotation} from './src/client/engine/player/input';
@@ -133,7 +146,9 @@ test('real touch moves forward, looks without drift, and discards old fingers on
     await page.waitForFunction(()=>(window as any).uxTrace.some((row:any[])=>row[0]==='pointermove'&&row[2]>310),{},{timeout:3500});
     const moved=await read();
     expect(moved.leftStick[1]).toBeGreaterThan(.4);
-    expect(moved.mouse[0],JSON.stringify(await page.evaluate(()=>(window as any).uxTrace))).toBeGreaterThan(20);
+    const nativeTrace=JSON.stringify(await page.evaluate(()=>(window as any).uxTrace));
+    expect(moved.mouse[0],nativeTrace).toBeGreaterThan(235);
+    expect(moved.mouse[0],nativeTrace).toBeLessThan(270);
     expect((await read()).mouse[0]).toBe(0);
     await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
     expect((await read()).active).toBe(false);
@@ -176,7 +191,7 @@ test('rotating a notched viewport keeps fullscreen, jump, actions and flight but
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   try {
     const page=await context.newPage();
-    await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+    await showLayout(page,'after-release');
     await page.evaluate(()=>{
       document.getElementById('legacy-pilot-controls')!.hidden=false;
       document.getElementById('scene-interact')!.hidden=false;
@@ -204,7 +219,7 @@ test('rotating a notched viewport keeps fullscreen, jump, actions and flight but
 });
 
 test('idle pilot HUD creates no DOM mutations across 600 frames and still follows each lease change',async({page})=>{
-  await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+  await showLayout(page,'after-release');
   const source=await readFile('src/client/engine/player/scene-interaction-hud.ts','utf8');
   await page.addScriptTag({type:'module',content:ts.transpileModule(source+
     "\nwindow.makePilotHud=createPilotHud;",{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText});
@@ -232,4 +247,58 @@ test('idle pilot HUD creates no DOM mutations across 600 frames and still follow
   console.log('MOBILE_PILOT_HUD_IDLE',r.before,r.after);
   expect(r.before).toBeGreaterThan(0);expect(r.after).toBe(0);
   expect(r.states).toEqual([[false,false,false,false],[false,true,true,true],[true,true,true,true],[false,false,false,false]]);
+});
+
+// Unlike the stripped layout fixtures, this one must use the ordinary built
+// Presence host. No test toggles hidden, accepts a mock pose, or injects input.
+test('ordinary touch entrance releases its own cover on a grounded rendered town frame', async({browser})=>{
+  test.skip(!process.env.JA02_BASE_URL,'requires an isolated normal Presence host');
+  const userAgent=browser.browserType().name()==='webkit'
+    ?'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'
+    :'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/134.0.0.0 Mobile Safari/537.36';
+  const ctx=await browser.newContext({viewport:{width:854,height:393},isMobile:true,hasTouch:true,deviceScaleFactor:1,userAgent});
+  try{
+    const page=await ctx.newPage();
+    await page.addInitScript(()=>{
+      let seen=false;
+      const observer=new MutationObserver(()=>{
+        const c=document.getElementById('loading-cover');if(!c)return;
+        if(!c.hidden){seen=true;return;}
+        const s=(window as any).__uw4Slice;if(!seen||!s)return;
+        const f=s.sampler.latestFrame,domain=s.presence.currentDomain,pose=s.sim.pose;
+        const chunks=(s.report?.chunks??[]).filter((r:any)=>r.domainId===domain&&r.state==='mounted'&&r.runtime.sceneEntities>0);
+        const roots=new Set(chunks.flatMap((r:any)=>s.loader.getSlot(r.chunkId)?.mounted?.roots??[]));
+        const culled=s.host.app.scene.layers.getLayerById(0)?.getCulledInstances(s.camera.camera.camera);
+        const visible=!!culled&&[culled.opaque,culled.transparent].some(b=>b.some((mesh:any)=>{for(let n=mesh.node;n;n=n.parent)if(roots.has(n))return true;return false;}));
+        (window as any).__townFirstRelease={link:s.presence.currentStatus,domain,grounded:pose.grounded,rendered:f?.rendered,draws:f?.draws,visible,coveredWarm:s.startupPrewarm!==undefined};observer.disconnect();
+      });
+      observer.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+    });
+    await page.goto(new URL('/?name=FirstTouch',process.env.JA02_BASE_URL!).href);
+    await page.waitForFunction(()=>(window as any).__townFirstRelease);
+    const actual=await page.evaluate(()=>(window as any).__townFirstRelease);
+    expect(actual).toMatchObject({domain:'town',grounded:true,rendered:true,visible:true,coveredWarm:false});
+    expect(['connected','polling']).toContain(actual.link);expect(actual.draws).toBeGreaterThan(0);
+    for(const id of ['touch-jump','game-fullscreen']){
+      expect(await page.locator('#'+id).evaluate(el=>{const b=el.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.id;})).toBe(id);
+    }
+    const start=await page.evaluate(()=>(window as any).__uw4Slice.sim.pose.height);
+    await page.evaluate(()=>{
+      (window as any).__webKitJump={max:(window as any).__uw4Slice.sim.pose.height,air:false};
+      const collect=()=>{const q=(window as any).__uw4Slice.sim.pose,j=(window as any).__webKitJump;
+        j.max=Math.max(j.max,q.height);j.air||=!q.grounded;requestAnimationFrame(collect);};requestAnimationFrame(collect);
+    });
+    await page.locator('#touch-jump').tap();
+    await expect.poll(()=>page.evaluate(()=>(window as any).__webKitJump.air)).toBe(true);
+    await page.waitForFunction(h=>{const p=(window as any).__uw4Slice.sim.pose;return p.grounded&&Math.abs(p.height-h)<.08;},start);
+    const jump=await page.evaluate(()=>(window as any).__webKitJump);
+    expect(jump.max-start).toBeGreaterThan(.18);
+    await page.locator('#game-fullscreen').tap();
+    await page.waitForFunction(()=>!!(document.fullscreenElement||(document as any).webkitFullscreenElement)
+      ||!(document.getElementById('game-fullscreen-status') as HTMLElement).hidden);
+    const screen=await page.evaluate(()=>({native:!!(document.fullscreenElement||(document as any).webkitFullscreenElement), explanation:!(document.getElementById('game-fullscreen-status') as HTMLElement).hidden}));
+    expect(screen.native||screen.explanation).toBe(true);
+    await expect(page.locator('#touch-jump')).toBeVisible();
+    console.log('ORDINARY_MOBILE_TAP '+JSON.stringify({start,max:jump.max,landed:true,screen}));
+  }finally{await ctx.close();}
 });

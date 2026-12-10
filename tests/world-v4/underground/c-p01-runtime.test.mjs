@@ -5,12 +5,18 @@ import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
+import {createCP01PinnedJson,createCFullPinnedJson} from '../../../src/server/c-p01-pinned-json.mjs';
 const root=path.resolve('public');
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 test('C-P01 actual browser PlayCanvas asset decode, DomainLoader V/S, walk, caps, exit',{timeout:220000},async()=>{
  const code=(await build({entryPoints:['tests/world-v4/underground/c-p01-runtime.browser.ts'],bundle:true,write:false,platform:'browser',format:'iife',logLevel:'warning'})).outputFiles[0].text;
  const audit=await read('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json');
  const envelope=await read('public/models/world-v4/underground/runtime/c-p01-closed.envelope.json');
+ const canonical=createCFullPinnedJson(path.join(root,'models'));
+ for(const [uri,bytes] of createCP01PinnedJson(path.join(root,'models'))){
+  if(canonical.has(uri))assert.deepEqual(canonical.get(uri),bytes,uri);
+  canonical.set(uri,bytes);
+ }
  const fetched=new Set(), missing=[];
  const server=createServer(async(req,res)=>{
   try{
@@ -21,13 +27,13 @@ test('C-P01 actual browser PlayCanvas asset decode, DomainLoader V/S, walk, caps
    const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
    if(!file.startsWith(root+path.sep)||!(await stat(file)).isFile())throw Error('no file');
    res.setHeader('Content-Type',({'.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.glb':'model/gltf-binary'})[path.extname(file)]??'application/octet-stream');
-   fetched.add(url.pathname);res.end(await readFile(file));
+   fetched.add(url.pathname);res.end(canonical.get(url.pathname)??await readFile(file));
   }catch{missing.push(req.url);res.statusCode=404;res.end('not found')}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
  try{
-  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined),headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});
   const page=await browser.newPage();page.on('pageerror',e=>console.error('browser page error',e));page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   const result=await page.evaluate(({routes,caps})=>window.runCP01(routes,caps),{routes:audit.offline.routes,caps:envelope.closedFrontiers});

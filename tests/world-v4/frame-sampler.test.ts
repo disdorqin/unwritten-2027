@@ -25,6 +25,7 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   assert.equal(profiler.enabled, true);
   listeners.get('frameend')?.();
   const first = sampler.summarize('webgpu', false);
+  assert.deepEqual(sampler.q2Summary(false), first.q2);
   assert.equal(first.frames, 1);
   assert.equal(first.frameMs.p50, 16.75);
   assert.equal(first.cpuUpdateMs.p50, 4.25);

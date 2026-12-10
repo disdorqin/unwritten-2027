@@ -48,3 +48,19 @@ test('same accepted-foot path still rejects fast movement, jumps, absent contact
  const stale=fixture();stale.set(3100);stale.runtime.observe([stale.contact(0)]);assert(!stale.runtime.hasActiveOrbit(1));
  const foreign=fixture();foreign.set(100);foreign.runtime.observeOrbitContact(1,{...foreign.contact(1),peerId:2});assert(!foreign.runtime.hasActiveOrbit(1));
 });
+
+test('an unchanged certified contact can hold a live orbit between the action and idle deadlines',()=>{
+ const f=fixture();f.set(100);f.runtime.observeOrbitContact(1,f.contact(1));
+ f.set(2144);const slow={...f.contact(1,1,false),orbitHold:true};
+ f.runtime.observe([slow]);
+ assert(f.runtime.hasActiveOrbit(1),'2044ms stationary/duplicate observation does not discard an otherwise valid orbit');
+ assert.equal(f.view(1).prepared,0,'a stale repeat never adds orbit credit');
+ assert(!f.runtime.action(slow,{action:'pickup',id:'tiger',revision:0}),'stale contact cannot trigger an action');
+ f.set(2200);f.runtime.observeOrbitContact(1,f.contact(2));
+ assert(f.runtime.hasActiveOrbit(1),'new ordinary accepted step resumes the sequence');
+ f.set(5201);f.runtime.observe([{...f.contact(2,2,false),orbitHold:true}]);
+ assert(!f.runtime.hasActiveOrbit(1),'the original three-second idle deadline still applies');
+ const unaccepted=fixture();unaccepted.set(2100);
+ unaccepted.runtime.observe([{...unaccepted.contact(1,1,false),orbitHold:true}]);
+ assert(!unaccepted.runtime.hasActiveOrbit(1),'a new stale/uncertified version cannot advance or hold');
+});

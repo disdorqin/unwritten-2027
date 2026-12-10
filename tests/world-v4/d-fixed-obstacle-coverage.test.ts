@@ -3,12 +3,13 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {beginTriangleObstacleProvider,SupportIndex} from '../../src/client/engine/physics/support';
 import {SupportResourceRegistry} from '../../src/client/engine/physics/support-resource-registry';
 import type {Transform} from '../../src/shared/world-v4/schema';
 type V=[number,number,number];
-const root=resolve('../window-d'),review='assets-source/world-v4/review-d6-pre/';
+const root=fileURLToPath(new URL('../..',import.meta.url)),review='assets-source/world-v4/review-d6-pre/';
 const read=(file:string)=>readFileSync(resolve(root,file));
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 const json=(file:string)=>JSON.parse(read(file).toString('utf8'));
@@ -47,7 +48,7 @@ test('50 fixed D obstacle source identities, all 1184 placements classified and 
  const meshById=new Map<string,{vertices:V[];triangles:V[]}>(decoded.map((m:any)=>[m.assetId,m]));
  const rows:any[]=[];let totalPlacements=0,checks=0,providerPlacements=0,faces=0;
  for(const a of packet.assets){
-  const source=read(a.source),v=read('public'+a.geometry.uri);assert.equal(sha(source),a.sourceSha256);assert.equal(sha(v),a.geometry.sha256);
+  const source=read(a.source),v=read('public'+a.geometry.uri);assert.equal(sha(Buffer.from(source.toString('utf8').replace(/\r?\n/g,'\r\n'))),a.sourceSha256);assert.equal(sha(v),a.geometry.sha256);
   const placements=Object.entries(registry.placements).filter(([,p]:[string,any])=>p.assetId===a.assetId) as [string,any][];
   assert.equal(placements.length,a.placementCount);totalPlacements+=placements.length;
   assert.equal(a.mountAllowed,false);assert.equal(a.obstacleInput.support,false);

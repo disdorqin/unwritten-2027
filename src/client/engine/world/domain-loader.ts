@@ -18,6 +18,7 @@ import { Entity, type Application } from 'playcanvas';
 import { chunkBoundsToFootprint, enToRender, quatToRender } from '../../../shared/world-v4/coordinates';
 import type { Bounds, DomainPortalSpec, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
+import {westLipGroundStep} from './west-lip-fence';
 import { SupportIndex, type SupportCollider, type SupportSurfaceProvider } from '../physics/support';
 import { isUnresolvedUri, parseCollisionSidecar, toSupportCollidersCooperative, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
@@ -259,6 +260,13 @@ export class DomainLoader {
   get lightmapDecodedTextureBytes(){return this.lightmapTextureBytes}
   private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
+  private visualScale=1;
+  private readonly mobileCoarseable=new WeakSet<ChunkSlot>();
+  get visualLodDistanceScale(){return this.visualScale}
+  set visualLodDistanceScale(scale:number){
+    if(!Number.isFinite(scale)||scale<=0||scale>1)throw RangeError('invalid visual LOD distance scale');
+    this.visualScale=scale;
+  }
   private readonly maxInstancesPerFrame: number;
   private readonly fetchSidecar: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<unknown>;
   private readonly sidecarCache = new Map<string, SidecarCacheEntry>();
@@ -377,6 +385,15 @@ export class DomainLoader {
     this.indexInternal(registry,variants);
     for(const [uri,pins] of visual)this.admittedVisualPins.set(uri,pins);
     for(const [id,s] of grids)this.admittedSourceGrids.set(id,s);
+    // Only verified, cheaper static geometry. Unpinned/mixed/dynamic chunks and
+    // semantically distinct near/far instance sets retain their original policy.
+    for(const c of registry.chunks){
+      const slot=this.slots.get(c.chunkId)!;
+      if(!slot.visualVariants&&slot.chunk.assets.length&&slot.chunk.assets.every(a=>{
+        const mid=a.visual.lods.find(l=>l.level===1),far=a.visual.lods.find(l=>l.level===2);
+        return a.kind==='static'&&mid&&far&&far.sha256!==mid.sha256&&far.byteLength!<mid.byteLength!;
+      }))this.mobileCoarseable.add(slot);
+    }
   }
   private visualPins(uri:string){return this.admittedVisualPins.get(uri)??this.deps.visualDependencies?.get(uri)}
   private sourceGrid(id:string){return this.admittedSourceGrids.get(id)??this.deps.sourceGridSurfaces?.get(id)}
@@ -986,6 +1003,7 @@ export class DomainLoader {
           }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl, signal);
           staged.supportSurfaces.push(...support.surfaces.map(surface => ({
             ...surface, chunkId: chunk.chunkId, instanceId: inst.instanceId,
+            ...westLipGroundStep(chunk.chunkId,chunk.domainId,asset.collision.sha256,surface),
           })));
           staged.colliders.push(...[...support.floors, ...support.blockers].map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
@@ -1183,7 +1201,9 @@ export class DomainLoader {
       // actual decompressed bytes; a cancellation retires the stream.
       const max=8*1024*1024,n=raw.decodedBytes;
       if(!Number.isSafeInteger(n)||n<=0||n>max||typeof raw.data!=='string'||raw.data.length>max*2)throw Error('invalid compressed S envelope');
-      const compressed=Uint8Array.from(atob(raw.data),c=>c.charCodeAt(0));
+      // Uint8Array.from(string, fn) materializes every character before mapping.
+      const binary=atob(raw.data),compressed=new Uint8Array(binary.length);
+      for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
       const reader=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
       const output=new Uint8Array(n);let offset=0;
       const cancel=()=>{void reader.cancel().catch(()=>{});};
@@ -1452,12 +1472,21 @@ export class DomainLoader {
     const predictedOnly=(id:string)=>!currentDesired.has(id)&&!protectedIds.has(id);
     // One transition per pump; current coverage and local room hints precede predicted work.
     const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || Number(!!this.slots.get(a.chunkId)?.visualVariants)-Number(!!this.slots.get(b.chunkId)?.visualVariants) || a.distance-b.distance;
+    // Mobile moves only the visual middle→far boundary; residency, near detail,
+    // collision, actor simulation, and traversal protection remain canonical.
+    const visualLod=(p:ResidencyPlan)=>{
+      const base=tierToLod(p.tier,this.maxLod);
+      if(this.visualScale===1||p.tier!=='middle'||this.maxLod<2||protectedIds.has(p.chunkId))return base;
+      const slot=this.slots.get(p.chunkId)!;
+      const {middle,hysteresis}=this.deps.planner.policy;
+      return this.mobileCoarseable.has(slot)&&p.distance>middle*this.visualScale+(slot.mounted?.lod===1?hysteresis:0)?2:base;
+    };
     const candidates = [...desired.values()]
       .filter((p) => p.tier !== 'unloaded' && !this.preparingChunks.has(p.chunkId))
       .filter((p) => {
         const slot = this.slots.get(p.chunkId)!;
         if (!slot.mounted && slot.state === 'failed' && Date.now() < slot.retryAfterMs) return false;
-        return !slot.mounted || slot.mounted.lod !== tierToLod(p.tier, this.maxLod);
+        return !slot.mounted || slot.mounted.lod !== visualLod(p);
       })
       .sort(rankPlan);
     let retired=false;
@@ -1469,7 +1498,7 @@ export class DomainLoader {
         this.unmountChunk(id);retired=true;break;
       }
     }
-    const fits=(p:ResidencyPlan)=>!this.worksetBudget||this.worksetBudget.canReserve(p.chunkId,this.worksetResources(this.slots.get(p.chunkId)!,tierToLod(p.tier,this.maxLod)),predictedOnly(p.chunkId));
+    const fits=(p:ResidencyPlan)=>!this.worksetBudget||this.worksetBudget.canReserve(p.chunkId,this.worksetResources(this.slots.get(p.chunkId)!,visualLod(p)),predictedOnly(p.chunkId));
     const first=candidates[0];
     if(!retired&&first&&!predictedOnly(first.chunkId)&&!fits(first)){
       // Prefer current coverage over obsolete or lower-priority resident
@@ -1481,7 +1510,7 @@ export class DomainLoader {
     }
     const mount=retired?undefined:candidates.find(fits);
     if (mount) {
-      await this.mountChunk(mount.chunkId,{lod:tierToLod(mount.tier,this.maxLod),predicted:predictedOnly(mount.chunkId)});
+      await this.mountChunk(mount.chunkId,{lod:visualLod(mount),predicted:predictedOnly(mount.chunkId)});
     } else if(!retired) {
       const evict = [...this.slots.values()].find((slot) =>
         (!activeDomains.has(slot.chunk.domainId) || !desired.has(slot.chunk.chunkId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')

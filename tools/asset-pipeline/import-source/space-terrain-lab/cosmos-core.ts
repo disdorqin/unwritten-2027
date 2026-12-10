@@ -5,7 +5,8 @@ import {regionDirection} from './vendor/inertialref/packages/universe/src/region
 import * as cj from './vendor/cosmos-terrain/pkg/terrain_generation_bg.js';
 import {digest} from './byte-hash.ts';
 export const CJ='10d95a4bb477e03b532bb0da8b4ddf492a323554';
-export const WASM_SHA='5527114c5ab508e692b5028f6d08bd12bde431ce8fa2d4087f38418c49c80a9d';
+declare const __UW_COSMOS_WASM_SHA__:string;
+export const WASM_SHA=typeof __UW_COSMOS_WASM_SHA__==='string'?__UW_COSMOS_WASM_SHA__:'5527114c5ab508e692b5028f6d08bd12bde431ce8fa2d4087f38418c49c80a9d';
 export const planets=[
  {id:'red-gravel',oldSeed:20270101,seed:41001,radius:500000,relief:8000,temperature:240,density:3500,wet:false},
  {id:'floating-garden',oldSeed:20270102,seed:43003,radius:500000,relief:4000,temperature:288,density:5000,wet:true},

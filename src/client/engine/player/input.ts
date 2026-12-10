@@ -66,6 +66,14 @@ export interface InputBridgeOptions {
   stickFeedback?: HTMLElement | null;
 }
 
+/** A cached mobile document resumes its old JS heap, but its game host was destroyed on pagehide.
+ * Re-enter through the ordinary boot/guest flow; a non-cached navigation already does so. */
+export function reloadCachedTouchHost(event: PageTransitionEvent): void {
+  if (event.persisted && window.matchMedia('(any-pointer: coarse)').matches) {
+    window.addEventListener('pageshow', e => { if (e.persisted) window.location.reload(); }, { once: true });
+  }
+}
+
 /** A live thumb belongs to the previous screen's coordinates. Never treat a desktop resize as rotation. */
 export function releaseOnTouchRotation(release: () => void): () => void {
   const orient = window.screen?.orientation;
@@ -121,7 +129,11 @@ export class InputBridge {
     if (this.disposed || !this.state.active) return;
     const d = this.desktop.read();
     const t = this.touch.read();
-    this.state.mouse = [(d.mouse?.[0] ?? 0) + (t.rightInput?.[0] ?? 0), (d.mouse?.[1] ?? 0) + (t.rightInput?.[1] ?? 0)];
+    const [touchX = 0, touchY = 0] = t.rightInput ?? [];
+    // About a quarter turn across a third of the viewport. Only touch
+    // drags scale; desktop mouse deltas and release semantics stay intact.
+    const touchGain = touchX || touchY ? Math.min(8, Math.max(2, 2400 / (window.innerWidth || 480))) : 1;
+    this.state.mouse = [(d.mouse?.[0] ?? 0) + touchX * touchGain, (d.mouse?.[1] ?? 0) + touchY * touchGain];
     // CSS pixels point down; world-forward expects positive Y.
     this.state.leftStick = [t.leftInput?.[0] ?? 0, -(t.leftInput?.[1] ?? 0)];
     this.state.keys.fill(0);

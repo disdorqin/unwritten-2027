@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadJoinedUndergroundSelection,type UndergroundApertureGroup} from '../../src/client/engine/world/joined-underground-selection';
 import {SupportIndex} from '../../src/client/engine/physics/support';
-const get=async(uri:string,signal?:AbortSignal)=>{signal?.throwIfAborted();return new Uint8Array(readFileSync('public'+uri.split('?')[0])).buffer};
+import {getJoinedHostBytes as get} from './joined-host-bytes.mjs';
 const groups=['mine','river','city','palace'] as const;
 test('all 16 explicit underground owner compositions preserve 94 unique chunks and exact resource closures',async()=>{
  const base=await loadJoinedUndergroundSelection([],{fetchBytes:get});

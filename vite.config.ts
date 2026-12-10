@@ -1,5 +1,16 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+const redactOpusDebugPaths=():Plugin=>({
+  name:'unwritten-redact-opus-debug-paths',
+  enforce:'pre',
+  transform(code,id){
+    if(!id.replaceAll('\\','/').split('?')[0]?.endsWith('/libopus-wasm/dist/generated/libopus.generated.mjs'))return;
+    const prefix='/Users/steipete/Projects/libopus-wasm/.cache/opus-1.6.1';
+    // The generated JS embeds binary data; retain byte length inside WASM.
+    return code.replaceAll(prefix,'libopus-src/opus-1.6.1'.padEnd(prefix.length,'_'));
+  }
+});
 export default defineConfig({
+  plugins:[redactOpusDebugPaths()],
   optimizeDeps: { include: ["libopus-wasm"] },
   build: {
     target: "es2022",
@@ -15,5 +26,5 @@ export default defineConfig({
       },
     },
   },
-  worker: { format: "es" },
+  worker: { format: "es", plugins:()=>[redactOpusDebugPaths()] },
 });

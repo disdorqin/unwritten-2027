@@ -542,3 +542,68 @@ test('J-A01 render mapping: remote entity frame is X=E, Y=H, Z=-N', async () => 
   assert.ok(Math.abs(p.x - 24) < 1e-6 && Math.abs(p.y - 6.45) < 1e-6 && Math.abs(p.z + 47) < 1e-6);
   h.client.close();
 });
+
+
+test('cable repair refreshes a stationary persistent guest foot before the action', async () => {
+  const h = await joinedHarness();
+  try {
+    h.client.sample(true, 524.6, 326.6, 26.14, 0);
+    h.client.update(.12);
+    for (let i = 0; i < 25; i++) h.tick();
+    const before = h.socket.sent.length;
+    assert.equal(h.client.sendCableRepair(1, {kind:'strike-rust'}), true);
+    const [foot, action] = h.socket.sent.slice(before);
+    assert(foot instanceof ArrayBuffer);
+    assert.equal(foot.byteLength, presenceRecordBytes);
+    assert.ok(typeof action === 'string');
+    assert.equal(JSON.parse(action).kind, 'cable-repair');
+    // Do not enqueue a second position-dependent action while not ready.
+    h.client.sample(true, 524.6, 326.6, 26.14, 0, false);
+    const notReady = h.socket.sent.length;
+    assert.equal(h.client.sendCableRepair(1, {kind:'strike-rust'}), false);
+    assert.equal(h.socket.sent.length, notReady);
+  } finally { h.client.close(); }
+});
+
+test('only a summit positional release uses the summit wire event; repairs cannot wake line 2',async()=>{
+ const h=harness({knownDomains:new Set(["town","summit"])});h.client.connect();await new Promise(r=>setTimeout(r,0));
+ try{
+  assert.equal(h.client.sendSummitCableRelease(),false);
+  h.socket.deliver(selfJoin({worldDomain:'summit'}));
+  assert.equal(h.client.currentDomain,'summit');
+  h.client.sample(true,326.77,1669.45,800,0);
+  const before=h.socket.sent.length;
+  assert.equal(h.client.sendCableRepair(2,{kind:'wake',impact:'night-window'}),false);
+  assert.equal(h.client.sendSummitCableRelease(),true);
+  assert.equal(h.socket.sent.length,before+2);
+  assert.ok(h.socket.sent[before] instanceof ArrayBuffer);
+  assert.deepEqual(JSON.parse(h.socket.sent[before+1] as string),{type:'event',kind:'cable-release-summit'});
+  h.client.sample(true,276.72,696.75,347.065,0);
+  assert.equal(h.client.sendCableRepair(2,{kind:'strike-rust'}),true);
+  assert.deepEqual(JSON.parse(h.socket.sent.at(-1) as string),{type:'event',kind:'cable-repair',line:2,event:{kind:'strike-rust'}});
+  h.client.sample(true,276.72,696.75,347.065,0,false);
+  assert.equal(h.client.sendSummitCableRelease(),false);
+ }finally{h.client.close()}
+});
+
+test('workshop receives only joined upper-line snapshots and clears its visual state on disconnect',async()=>{
+ const h=harness(),msg=JSON.stringify({type:'cable-line',line:2,stage:'dormant',version:0,state:{impacts:0}});
+ h.client.connect();await new Promise(r=>setTimeout(r,0));
+ h.socket.deliver(msg);assert.equal(h.client.getCableLineState(2),undefined);
+ h.socket.deliver(selfJoin());h.socket.deliver(msg);assert.equal(h.client.getCableLineState(2)?.impacts,0);
+ h.client.close();assert.equal(h.client.getCableLineState(2),undefined);
+});
+
+test('reusing a certified foot for four reliable repair actions does not defer the next WS movement',async()=>{
+  const h=await joinedHarness();
+  try {
+    const poses=()=>h.socket.sent.filter(x=>x instanceof ArrayBuffer).length;
+    h.client.sample(true,40,40,0,0);h.client.update(0);
+    assert.equal(poses(),1);
+    for(let i=0;i<4;i++)assert.equal(h.client.sendCableRepair(1,{kind:'strike-rust'}),true);
+    assert.equal(poses(),1,'fresh, unchanged foot is not resent for a reliable action');
+    assert.equal(h.socket.sent.filter(s=>typeof s==='string'&&JSON.parse(s).kind==='cable-repair').length,4);
+    h.client.sample(true,40.2,40,0,0);h.client.update(.05);assert.equal(poses(),1);
+    h.tick();h.client.update(.05);assert.equal(poses(),2,'motion publishes at its original 100 ms deadline');
+  } finally { h.client.close(); }
+});

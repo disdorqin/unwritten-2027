@@ -66,3 +66,12 @@ test('FormalPresence gates winch on host admission and releases the original int
   assert(!client.releaseFirstShaftWinch());
  }finally{client.close()}
 });
+
+test('held heartbeat is independent of renders and cannot catch up or survive lost eligibility',()=>{
+ let t=0,send=0,releases=0,cb:(()=>void)|undefined;let cur:WinchOffer|undefined=offer;
+ const input=createFirstShaftWinchInput({offer:()=>cur,send:()=>{send++;return true},release:()=>{releases++;return true},now:()=>t,
+  schedule:f=>{cb=f;return ()=>{cb=undefined;}}});
+ assert(input.begin());assert.equal(send,1);
+ t=100;cb!();assert.equal(send,2);t=1200;cb!();assert.equal(send,3);cur=undefined;t=1300;cb!();
+ assert.equal(releases,1);assert.equal(cb,undefined);assert(!input.active());
+});

@@ -1,3 +1,4 @@
+import {exactPinnedJson} from '../../../src/server/c-p01-pinned-json.mjs';
 /** The existing AB controller consumes the actual C17 provider, not a
  * sampled surrogate grid. The source-certified exterior/terrain corridor
  * is an offline test envelope only, not a new runtime movement owner. */
@@ -10,9 +11,9 @@ import assert from 'node:assert/strict';
 import type {bindSelectedTerrain,SelectedSiteRef} from '../../../tools/asset-pipeline/import-source/sky-space-core/selected-terrain-bridge.ts';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 type XY=[number,number];
-const AB='b70200cb6d65540d70b9381c9a07fc1f5405dd3b',B='assets-source/world-v4/review-d6-pre/',ab=resolve('../window-b');
+const AB='b70200cb6d65540d70b9381c9a07fc1f5405dd3b',B='assets-source/world-v4/review-d6-pre/',ab=resolve(process.env.UW_B_WORKTREE??'../window-b');
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex'),read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
-const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','src/shared/world-v4/collision-index.ts'];
+const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const dot2=(a:XY,b:XY)=>a[0]*b[0]+a[1]*b[1];
 function distance(p:XY,a:XY,b:XY){const v:XY=[b[0]-a[0],b[1]-a[1]],q:XY=[p[0]-a[0],p[1]-a[1]],t=Math.max(0,Math.min(1,dot2(q,v)/dot2(v,v)));return Math.hypot(q[0]-t*v[0],q[1]-t*v[1]);}
 export async function walkFacilitySpur(bridge:ReturnType<typeof bindSelectedTerrain<SelectedSiteRef>>,ring:ENH[],revoke:(b:boolean)=>void,site:string,sitePackage:string){
@@ -42,7 +43,7 @@ export async function walkFacilitySpur(bridge:ReturnType<typeof bindSelectedTerr
  // Preserve the physical authored entry platform above chart, as an
  // independently named S lease; do not bake it into C's terrain.
  const p=R.placements[sitePackage+':facility-9-entry-landing'],a=R.assetDefinitions[p.assetId],side=read(a.collision.uri),s=side.lowSupport;
- assert.equal(sha(fs.readFileSync(a.collision.uri)),R.sidecarIndex[p.assetId].source.sha256);assert.equal(sha(fs.readFileSync('public'+side.geometryUri)),s.sourceSha256);
+ exactPinnedJson(fs.readFileSync(a.collision.uri),R.sidecarIndex[p.assetId].source.sha256,R.sidecarIndex[p.assetId].source.bytes);assert.equal(sha(fs.readFileSync('public'+side.geometryUri)),s.sourceSha256);
  assert.deepEqual(p.compiledTransform.rotation,[0,0,0,1]);assert.deepEqual(p.compiledTransform.scale,[1,1,1]);
  const triangles=s.triangles.map((f:number[])=>f.map(i=>s.verticesENH[i].map((x:number,j:number)=>x+p.compiledTransform.position[j])));
  const releasePlatform=ix.registerSurface(createWorldTriangleSurfaceProvider({id:'d18-authored-entry-platform',domainId,meshes:[{name:'entry',trianglesWorldENH:triangles}],surfaceMeshNames:['entry']}));

@@ -1198,8 +1198,14 @@
     },
     "tourRailRide": {
       "path": "src/client/engine/world/tour-rail-ride.ts",
-      "sha256": "567c1a55be18fef18dbe584adb84d91b9a9b425233645c993f499bacb3ecbf85",
-      "bytes": 5286,
+      "sha256": "3e2c792295f11b6d6b38e39608552ee78d0ac1bf37a5f4bdbf9e27e613fda66c",
+      "bytes": 5713,
+      "encoding": "utf8-lf"
+    },
+    "tourRailVisual": {
+      "path": "src/client/engine/world/tour-rail-visual.ts",
+      "sha256": "83f7cae206eb7844007898b15163a535de76ae2311136737c567153cfcd43bf1",
+      "bytes": 1531,
       "encoding": "utf8-lf"
     },
     "tourRailChunk": {

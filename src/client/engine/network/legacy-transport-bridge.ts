@@ -9,7 +9,7 @@ export type LegacyTransportKind = 'flight' | 'sky-wing' | 'weiyang-elevator';
 export type LegacyPilotOwner = Readonly<{kind:'flight'|'sky-wing';domainId:string;revision:number}>;
 export type ProtectedArrival = Readonly<{
   sourceDomain:string; sourceRevision:number; targetDomain:string;
-  receipt?:Readonly<{kind:'first-shaft'|'return-shaft'|'lift';tripId:number}>;
+  receipt?:Readonly<{kind:'first-shaft'|'return-shaft'|'lift'|'reconnect-fire';tripId:number}>;
   foot:Readonly<{east:number;north:number;height:number;yaw:number}>;
 }>;
 export function sameProtectedArrival(a:ProtectedArrival|undefined,b:ProtectedArrival|undefined):boolean {
