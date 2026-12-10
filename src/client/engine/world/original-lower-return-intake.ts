@@ -1,3 +1,4 @@
+import {originalMineFrontier} from '../physics/original-mine-frontier';
 import {snowSiteVisual} from '../../../shared/original-mine-encounter-pins';
 import {waterlineSupport,waterlineVisual} from '../../../shared/original-workface-pins';
 import type {VerifiedVisualPin} from "../assets/verified-texture-pool";
@@ -26,7 +27,7 @@ export async function loadOriginalLowerReturn(signal:AbortSignal,bed:SupportSurf
  if(late.authority!=='none'||late.schemaVersion!==1||late.visual.sha256!==waterlineVisual.sha256||late.visual.bytes!==waterlineVisual.bytes)throw Error('late mine V/S pair mismatch');
  const g=late.grid,scope=(x:number,z:number)=>{const col=Math.floor((x-g.x0)/g.step),row=g.rows[Math.floor((z-g.z0)/g.step)];
    if(!row||col<0||col>=g.nx)return false;for(let i=0;i<row.length;i+=2)if(col>=row[i]&&col<=row[i+1])return true;return false;};
- const domainId=firstFallBed.domainId,link=createOriginalMineReturnLink(p,lowerReturnChunks[0],props,scope),room=createOriginalReturnRoom(p);
+ const domainId=firstFallBed.domainId,link=createOriginalMineReturnLink(p,lowerReturnChunks[0],props,scope,originalMineFrontier(m.assets.find(a=>a.id==='mine-cut')?.sha256)),room=createOriginalReturnRoom(p);
  const land=room.provider(lowerReturnChunks[1]),sourceGridSurfaces=new Map<string,SupportSurfaceProvider>();
  const registry:CompiledRegistry={schemaVersion:1,domainId,chunks:[]};
  const assets=['mine-cut','receiving-room'].map(id=>{const v=m.assets.find(a=>a.id===id);if(!v)throw Error('missing original '+id);return v;});
