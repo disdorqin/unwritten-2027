@@ -25,8 +25,21 @@ export function patchSouthSupport(source) {
   assert(before.includes('if (pkg.coversCut)') && before.includes('surfaces.push(cut)'));
   return { before, after, source: source.slice(0, start) + after + source.slice(end) };
 }
+/** After formal intake the old donor can still be reconstructed exactly
+ * from its frozen patch, without reverting the production implementation. */
+export function readReviewedSouthSupportDonor(current = readFileSync(new URL(sourcePath, root), 'utf8').replaceAll('\r\n','\n')) {
+  if(createHash('sha256').update(current).digest('hex')===sourceSha256LF)return current;
+  const patch=readFileSync(new URL('q1-south-support.patch',import.meta.url),'utf8').replaceAll('\r\n','\n');
+  const before=patch.split('\n').filter(l=>l.startsWith('-')&&!l.startsWith('---')).map(l=>l.slice(1)).join('\n');
+  const after=patch.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).map(l=>l.slice(1)).join('\n');
+  assert(after&&current.includes(after),'reviewed Q1 patch not present');
+  const donor=current.replace(after,before);
+  assert.equal(createHash('sha256').update(donor).digest('hex'),sourceSha256LF,'review donor drift');
+  assert.equal(patchSouthSupport(donor).source,current,'not the exact applied Q1 patch');
+  return donor;
+}
 export function buildSouthSupportPatch() {
-  const source = readFileSync(new URL(sourcePath, root), 'utf8').replaceAll('\r\n', '\n');
+  const source = readReviewedSouthSupportDonor();
   const { before, after } = patchSouthSupport(source);
   const line = source.slice(0, source.indexOf(before)).split('\n').length;
   const previous = source.slice(0, source.indexOf(before)).trimEnd().split('\n').at(-1);

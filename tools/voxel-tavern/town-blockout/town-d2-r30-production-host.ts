@@ -271,18 +271,12 @@ export function createTownD2R30ProductionHost(options: TownD2ProductionHostOptio
     }
     const STEP_UP = .45, STEP_DOWN = 1.2;
     const surfaces: number[] = [];
-    const ground = collision.surfaceAt(east, north);
+    // Resolve the final cut ground once; never restore the pre-cut raster.
+    const ground = surfaceAt(east, north);
     if (ground !== undefined) surfaces.push(ground);
     for (const pkg of installed.values()) {
       if (!ownsPoint(pkg.sector, east, north)) continue;
-      if (pkg.coversCut) {
-        if (!pkg.coversCut(east, north)) continue;
-        const cut = pkg.cutGroundAt?.(east, north);
-        if (cut !== undefined) surfaces.push(cut);
-        continue;
-      }
-      const groundAt = pkg.groundAt?.(east, north);
-      if (groundAt !== undefined) surfaces.push(groundAt);
+      // Decks are independent of cut coverage, including a tread over a cut.
       const deck = pkg.deckAt ? pkg.deckAt(east, north) : pkg.supportAt?.(east, north, radius);
       if (deck !== undefined) surfaces.push(deck);
     }

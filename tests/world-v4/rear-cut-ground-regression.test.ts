@@ -34,14 +34,14 @@ test('original southern cut has no phantom raster support in the pinned 4.0 exac
    maxError=Math.max(maxError,Math.abs(q.topH-actual));samples++;
    assert(Math.abs(q.topH-actual)<.005,'source-exact road support drift '+[e,n,actual,q.topH]);
    if(raw>actual+.06&&raw<actual+.45){
-    const old=host.supportNearFeet(e,n,raw);assert(old!==undefined);
-    assert(Math.abs(old-raw)<1e-7);ghost++;maxOldGhost=Math.max(maxOldGhost,old-actual);
+    const live=host.supportNearFeet(e,n,raw);assert(live!==undefined);
+    assert(Math.abs(live-actual)<.005,'live server must not restore the removed raster');ghost++;maxOldGhost=Math.max(maxOldGhost,raw-actual);
     const newFoot=index.query({east:e+300,north:n+676,heightH:raw+.43,maxDrop:1.2,domainId:'summit'});
     assert(newFoot&&Math.abs(newFoot.topH-actual)<.005);
    }
   }
   assert(ghost>0&&missing===0);
-  console.log('C_REAR_NO_GHOST '+JSON.stringify({samples,ghost,maxError,maxOldGhost,missing,originalOldHostStillNeedsQ1Patch:true}));
+  console.log('C_REAR_NO_GHOST '+JSON.stringify({samples,ghost,maxError,maxOldGhost,missing,productionQ1PatchConsumed:true}));
  }finally{for(const release of releases.reverse())release();host.dispose()}
  assert.equal(index.diagnostics.analyticSurfaces,0);
 });

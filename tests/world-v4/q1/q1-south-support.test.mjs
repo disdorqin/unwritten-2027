@@ -3,13 +3,15 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { register, tsImport } from 'tsx/esm/api';
-import { patchSouthSupport, sourcePath, buildSouthSupportPatch } from '../../../tools/asset-pipeline/export-legacy/q1/q1-south-support-patch.mjs';
+import { patchSouthSupport, sourcePath, buildSouthSupportPatch, readReviewedSouthSupportDonor } from '../../../tools/asset-pipeline/export-legacy/q1/q1-south-support-patch.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const sourceURL = new URL(sourcePath, root);
-const source = readFileSync(sourceURL, 'utf8').replaceAll('\r\n', '\n');
+const productionSource = readFileSync(sourceURL, 'utf8').replaceAll('\r\n', '\n');
+const source = readReviewedSouthSupportDonor(productionSource);
 async function originalHostWithPatch(apply = true) {
-  const patched = apply ? patchSouthSupport(source).source : source;
+  const patched = apply ? productionSource : source;
+  if(apply)assert.equal(patched,patchSouthSupport(source).source,'production must consume reviewed Q1 patch');
   const rewritten = patched.replace(/from '(\.\/[^']+)'/g, (_all, path) => 'from ' + JSON.stringify(new URL(path + '.ts', sourceURL).href))
     .replace("from 'three'", 'from ' + JSON.stringify(import.meta.resolve('three')));
   const js = ts.transpileModule(rewritten, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -63,7 +65,7 @@ test('C minimal patch selects actual southern tread and cut, never resurrects ex
     host.uninstall('A');
     assert.equal(host.supportNearFeet(0, 0, host.surfaceAt(0, 0)), host.surfaceAt(0, 0));
   } finally { host.dispose(); }
-  assert.equal(readFileSync(sourceURL, 'utf8').replaceAll('\r\n', '\n'), source, 'shared source remains untouched');
+  assert.equal(readFileSync(sourceURL, 'utf8').replaceAll('\r\n', '\n'), productionSource, 'shared source remains untouched during test');
   assert.equal(readFileSync(new URL('../../../tools/asset-pipeline/export-legacy/q1/q1-south-support.patch', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), buildSouthSupportPatch());
   } finally { await unregister(); }
 });
