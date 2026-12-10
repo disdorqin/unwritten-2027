@@ -38,6 +38,7 @@ export type PresenceCableRideResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveCableRideRequest']
 >;
 export type PresenceStartOptions = Readonly<{
+  originalTourRail?:import("./policy/original-tour-mount.js").OriginalTourMount;
   /** Explicit 3.5 operator release exception. Never accepted from clients. */
   wakeFrontOnStart?:boolean;
   /** Explicit HTTPS reverse-proxy entry, still bound to loopback. */
@@ -111,6 +112,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const host = process.env.PRESENCE_HOST ?? '0.0.0.0';
   const durableGuests=process.env.PRESENCE_PERSISTENT_GUESTS==='on';
   if(durableGuests&&(!unifiedDomains||!['127.0.0.1','::1'].includes(host)))throw Error('Persistent guests require explicit unified local-loopback authority.');
+  if(options.originalTourRail&&(!durableGuests||!unifiedDomains))throw Error('Original train requires unified durable guest authority');
   if(options.createCablePolicy&&!durableGuests)throw Error('Mounted cable policy requires persistent guest authority.');
   if(durableGuests&&options.resolveCableRideRequest)throw Error('Persistent rides require a certified mounted cable policy factory.');
   if(durableGuests&&options.resolveWorldDomainTransfer)throw Error('Persistent guests must use the authenticated policy router, not a raw transfer callback.');
@@ -178,6 +180,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
+    ...(options.originalTourRail?{originalTourRail:options.originalTourRail}:{}),
     ...(mountedZodiac?{mountedZodiac}:{}),
     ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
