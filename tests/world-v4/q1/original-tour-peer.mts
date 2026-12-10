@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {originalTourPeer} from '../../../src/shared/world-v4/original-tour-peer.ts';
+let revision=4,ok=true,entered=0,left=0;
+const action=originalTourPeer({revision:()=>revision,allowed:()=>ok,board:()=>++entered>0,exit:()=>++left>0});
+const b={kind:'tour-rail-action',sequence:1,revision,action:'board'};
+for(const bad of [null,{}, {...b,foot:{east:100,north:3}},{...b,action:'resume'},{...b,revision:3},{...b,sequence:1.2}])assert.equal(action(bad),undefined);
+ok=false;assert(!action(b));ok=true;assert(action(b)?.accepted);
+assert(action(b)?.accepted);assert.equal(entered,1);assert(!action({...b,action:'exit'}));assert(!action({...b,sequence:0}));
+assert(action({...b,sequence:2,action:'exit'})?.accepted);assert.equal(left,1);
+revision=5;assert(!action(b));assert(action({...b,revision})?.accepted);assert.equal(entered,2);
+console.log('tour intent: no client coordinates/grants/destination; same WS/POLL request idempotent; stale revision/sequence refused');
