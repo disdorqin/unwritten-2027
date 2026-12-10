@@ -92,6 +92,10 @@ if(exactStationEnabled&&(!prepareEnabled||!preparationOnly))throw Error('Exact s
 const dP02Exact=exactStationEnabled?createDP02ExactMeshPreparation(projectRoot,ledger):undefined;
 const cP01Json = prepareEnabled&&modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
+// The ordinary root registry is immutable for this reviewed resource selection.
+// Restore checkout line endings only when the exact Git source pin matches.
+const legacyRegistryUri='/vertical-slice/legacy-world.registry.json';
+const legacyRegistry=exactPinnedJson(await readFile(resolve(assetRoot,'legacy-world.registry.json')),'84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a',83076);
 const lowerPolicyUri='/models/world-v4/legacy/original-return-r1/room-policy.json';
 const lowerPolicy=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-return-room-policy-r1.json')),'6b609fc68c0ebffd8e23349134c9f1094d6024d5370ccf69b2ad2a6bf8c16ce8',15245):undefined;
 const originalSkySupport=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-sky-core-policy-r1.json')),'b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5',39958):undefined;
@@ -132,6 +136,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
+  if(pathname===legacyRegistryUri){res.writeHead(200,{'content-type':'application/json','cache-control':'no-cache','content-length':legacyRegistry.length}).end(req.method==='HEAD'?undefined:legacyRegistry);return;}
   const canonical = (pathname===lowerPolicyUri?lowerPolicy:undefined)??(pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
