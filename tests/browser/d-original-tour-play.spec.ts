@@ -7,13 +7,13 @@ import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-p
 test('ordinary plaza spawn to original station, real train and next-stop exit',async({page})=>{
  test.setTimeout(220000);
  const out=resolve(process.env.JA02_EVIDENCE_DIR!),source=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
- await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[]};
+ await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[],authority:[]};
  const save=()=>writeFile(resolve(out,'d-original-tour-play.json'),JSON.stringify(evidence,null,2));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
  page.on('websocket',ws=>{
   ws.on('framesent',f=>{if(typeof f.payload==='string'&&f.payload.includes('"tour-rail-action"'))evidence.actions.push(JSON.parse(f.payload));});
-  ws.on('framereceived',f=>{if(typeof f.payload==='string'&&f.payload.includes('"tour-rail-runtime"'))evidence.runtime.push(JSON.parse(f.payload));});
+  ws.on('framereceived',f=>{if(typeof f.payload!=='string')return;try{const m=JSON.parse(f.payload);if(m.type==='tour-rail-runtime')evidence.runtime.push(m);if(['tour-rail-result','tour-rail-dock','world-domain-motion-status','world-domain-foot','world-domain-motion-correction'].includes(m.type))evidence.authority.push(m);}catch{}});
  });
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s?.presence)return null;const p=s.sim.pose,d=s.presence.currentDomain;
   return {pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
