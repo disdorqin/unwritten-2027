@@ -5,6 +5,7 @@ import {mountSkyCityHost} from './sky-city-host';
 import {ridgeCloudHandoff} from './town-d-r30-cloud-terrace';
 import type {mountProductionRidge} from './town-d-r30-production-ridge';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
+import {createSkyDreamVisitPort} from '../../../src/presence/sky-dream-visit-port';
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const distance=(a:AircraftPoint,b:AircraftPoint)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height);
 /** Real existing forward-ridge runway. The assembly rack and strip are in
@@ -41,11 +42,14 @@ export function surveyMountedStarport(front:ReturnType<typeof mountProductionRid
 export function createMountedPresenceSky(){
  const root=new Group();
  let host:ReturnType<typeof mountSkyCityHost>|undefined,disposed=false;
+ // Closed by default. Only the durable one-time story authority may toggle
+ // this presentation; reaching the island or a local UI event never does.
+ let dreamActive=false;
  function ready(){
   if(disposed)return;
   if(!host){
    const candidate=mountSkyCityHost(root,skyCityApproachSite);
-   try{candidate.update({kind:'city'},0);host=candidate;}catch(error){candidate.dispose();throw error;}
+   try{candidate.update({kind:'city'},0);candidate.dreamPresentation(dreamActive);host=candidate;}catch(error){candidate.dispose();throw error;}
   }
   return host;
  }
@@ -99,5 +103,7 @@ export function createMountedPresenceSky(){
    p=next;
   }
  }
- return {dreamVisit:(f:AircraftPoint)=>ready()?.dreamVisit(f)??0,prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
+ const dreamVisitFor=createSkyDreamVisitPort({active:()=>dreamActive&&!disposed,visit:(_id,_owner,foot)=>ready()?.dreamVisit({east:foot.east,north:foot.north,height:foot.height})??0});
+ return {setDreamActive(active:boolean){if(disposed)return false;dreamActive=active;if(active)ready()?.dreamPresentation(true);else host?.dreamPresentation(false);return true;},dreamActive:()=>dreamActive,dreamVisitFor,
+  dreamVisit:(f:AircraftPoint)=>dreamActive?ready()?.dreamVisit(f)??0:0,prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;dreamActive=false;host?.dreamPresentation(false);host?.dispose();host=undefined;root.clear();}};
 }
