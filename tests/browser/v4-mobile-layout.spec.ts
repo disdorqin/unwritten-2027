@@ -32,15 +32,17 @@ for (const [width, height] of [[320, 568], [360, 780], [390, 844], [844, 390]] a
       const action = await page.locator('#scene-interact').boundingBox();
       expect(jump).not.toBeNull();
       expect(action).not.toBeNull();
-      expect(action!.height).toBeGreaterThanOrEqual(44);
+      expect(action!.height).toBeGreaterThanOrEqual(48);
       expect(action!.x + action!.width).toBeLessThanOrEqual(jump!.x - 8);
       const target = await page.evaluate(b => document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.id, jump!);
       expect(target).toBe('touch-jump');
       const full = await page.locator('#game-fullscreen').boundingBox();
       expect(full).not.toBeNull();
-      expect(full!.height).toBeGreaterThanOrEqual(44);
+      expect(full!.height).toBeGreaterThanOrEqual(48);
       const fullscreenHit = await page.evaluate(b => document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.id, full!);
       expect(fullscreenHit).toBe('game-fullscreen');
+      await expect(page.locator('#town-brand')).toBeVisible();
+      await expect(page.locator('#desktop-enter')).toBeHidden();
       await expect(page.locator('#help .desktop-hint')).toBeHidden();
       await expect(page.locator('#help .touch-hint')).toBeVisible();
     } finally {
@@ -57,7 +59,7 @@ async function installFullscreenControl(page:Page){
   await page.addScriptTag({type:'module',content});
 }
 
-test('fullscreen keeps the canvas and touch controls, and exits on the next click',async ({page})=>{
+test('fullscreen keeps the canvas and desktop UI, and exits on the next click',async ({page})=>{
   await showLayout(page,'after-release');
   await installFullscreenControl(page);
   const button=page.locator('#game-fullscreen');
@@ -65,7 +67,8 @@ test('fullscreen keeps the canvas and touch controls, and exits on the next clic
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed','true');
   expect(await page.evaluate(()=>document.fullscreenElement===document.documentElement)).toBe(true);
-  await expect(page.locator('#touch-jump')).toBeVisible();
+  await expect(page.locator('#touch-jump')).toBeHidden();
+  await expect(page.locator('#app-canvas')).toBeVisible();
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed','false');
   expect(await page.evaluate(()=>document.fullscreenElement)).toBeNull();
@@ -80,7 +83,7 @@ test('unsupported mobile fullscreen leaves the game playable and shows an explan
   await installFullscreenControl(page);
   await page.locator('#game-fullscreen').click();
   await expect(page.locator('#game-fullscreen-status')).toContainText('可以继续在浏览器内玩');
-  await expect(page.locator('#touch-jump')).toBeVisible();
+  await expect(page.locator('#app-canvas')).toBeVisible();
 });
 
 test('mobile presents one contextual action and the real hold progress without desktop key labels',async ({browser})=>{
