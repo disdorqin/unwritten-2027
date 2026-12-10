@@ -406,7 +406,10 @@ export async function createPresenceServer(options: Options = {}) {
     const s=p.guestPresentation;
     return s&&s.anchor===p.record&&s.domain===p.worldDomain&&s.revision===p.worldRevision?s:undefined;
   }
-  function displayedRecord(p:Peer){return pendingPresentation(p)?.record??p.record;}
+  // Rail seat is a server-generated display record only. Keep the last
+  // accepted walking foot and durable boarding checkpoint untouched.
+  const tourDisplay=new WeakMap<Peer,PresenceRecord>();
+  function displayedRecord(p:Peer){return p.guestCheckpoint?.tourRail?(tourDisplay.get(p)??p.record):pendingPresentation(p)?.record??p.record;}
   const nightConfig = options.townNight;
   if (nightConfig && options.townNightFeed) throw new Error('A presence room cannot author and follow the same night clock.');
   const nightListeners = new Set<(frame: string) => void>();
@@ -701,7 +704,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(f&&(trainLocked(p)||mount.nearStation(f.east,f.north,f.height))&&tourPort(p,true)){
       const clk=tourPeers.get(p)!.clock,stop=clk.currentStop;
       if(trainLocked(p)){if(stop&&mount.exitable?.(stop.id))offer='exit';}
-      else if(!p.guestAir&&!pendingPresentation(p)&&p.recordAt!==undefined&&time>=p.recordAt&&time-p.recordAt<=cableRidePoseMaxAgeMs&&!c.ride&&clk.canBoard(f.east,f.north,f.height)&&mount.stand(f.east,f.north,f.height))offer='board';
+      else if(!p.guestAir&&!pendingPresentation(p)&&p.recordAt!==undefined&&!c.ride&&clk.canBoard(f.east,f.north,f.height)&&mount.stand(f.east,f.north,f.height))offer='board';
     }
     if(offer||lastDock.has(p)){send(p,JSON.stringify({type:'tour-rail-dock',revision:p.worldRevision,serverMs:wallNow(),action:offer}));if(offer)lastDock.set(p,offer);else lastDock.delete(p);}
   }
@@ -726,7 +729,15 @@ export async function createPresenceServer(options: Options = {}) {
       commitWalk:(from,to)=>p.guestCheckpoint===from&&persistGuest(p,to),
       commitTicket:(from,to,guard)=>{if(p.guestCheckpoint!==from||!ledger.commitTourRail(id,p,from,to,guard))return false;p.guestCheckpoint=to;return true;},
     });
-    const wire=originalTourPresence(session,{revision:()=>p.worldRevision,ticket:()=>p.guestCheckpoint?.tourRail?.id,allowed:()=>allowEvent(p,now()),now:wallNow,send:m=>send(p,JSON.stringify(m)),land:()=>{const foot=p.guestCheckpoint?.foot;if(foot)goalBCorrection(p,foot);}});
+    const wire=originalTourPresence(session,{revision:()=>p.worldRevision,ticket:()=>p.guestCheckpoint?.tourRail?.id,allowed:()=>allowEvent(p,now()),now:wallNow,send:m=>send(p,JSON.stringify(m)),
+      present:seat=>{
+        if(!seat||!trainLocked(p)){tourDisplay.delete(p);return;}
+        const local=worldFootToPresenceLocal(domain,seat);if(!local)return;
+        const old=tourDisplay.get(p)??p.record;
+        const next={id:p.id,east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100),
+          yaw:Math.round(((seat.yaw%(2*Math.PI)+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*65536)&65535,seq:((old?.seq??0)+1)&65535};
+        if(!old||old.east!==next.east||old.north!==next.north||old.height!==next.height||old.yaw!==next.yaw){tourDisplay.set(p,next);p.version++;}
+      },land:()=>{tourDisplay.delete(p);const foot=p.guestCheckpoint?.foot;if(foot)goalBCorrection(p,foot);}});
     tourPeers.set(p,{rev:p.worldRevision,at:t,clock,wire});if(trainLocked(p))wire.resume();return wire;
   }
   function goalBContext(id:string):GoalBContact|undefined{
@@ -1366,12 +1377,12 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function relevantPeers(peer: Peer, radius: number, limit: number, heightGate = false) {
-    const state = peer.record;
+    const state = displayedRecord(peer);
     if (!state) return [];
     const radiusSquared = (radius * 100 / horizontalWireScale) ** 2;
     const nearby: { peer: Peer; distance: number }[] = [];
     for (const candidate of peers.values()) {
-      const candidateState = candidate.record;
+      const candidateState = displayedRecord(candidate);
       if (candidate === peer || !candidateState || candidate.worldDomain !== peer.worldDomain) continue;
       if (heightGate && Math.abs(state.height - candidateState.height) > 1000/verticalWireScale) continue;
       const distance = horizontalDistanceSquared(state, candidateState);
@@ -1392,6 +1403,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function receiveSnowball(peer: Peer, bytes: Uint8Array) {
+    if(trainLocked(peer))return;
     if (!peer.name) { failPeer(peer); return; }
     const time = now();
     if (!allowEvent(peer, time)) return;
@@ -1536,6 +1548,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function receiveSnowfight(peer: Peer, bytes: Uint8Array) {
+    if(trainLocked(peer))return;
     if (!peer.name) { failPeer(peer); return; }
     const time = now();
     if (!allowEvent(peer, time)) return;
@@ -1947,7 +1960,7 @@ export async function createPresenceServer(options: Options = {}) {
     return authenticatedContact(peer);
   }
   function authenticatedContact(peer:Peer,lockCheckOnly=false):UndergroundContext|undefined{
-    if(peer.guestAir||(!lockCheckOnly&&pendingPresentation(peer))||!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
+    if(trainLocked(peer)||peer.guestAir||(!lockCheckOnly&&pendingPresentation(peer))||!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
     const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot)return;
@@ -2494,7 +2507,7 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if (message.type === 'pose' && peer.name) {
-      if (allowEvent(peer, now())) receivePose(peer, 'pose' in message ? message.pose : undefined);
+      if (!trainLocked(peer)&&allowEvent(peer, now())) receivePose(peer, 'pose' in message ? message.pose : undefined);
       return;
     }
     if (message.type !== 'join' || peer.name || !('name' in message)) {

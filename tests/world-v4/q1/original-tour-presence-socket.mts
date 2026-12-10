@@ -23,10 +23,15 @@ const server=await createPresenceServer({worldDomains:defaultPresenceWorldDomain
 const url='http://127.0.0.1:'+server.address().port;
 const post=(path:string,cookie?:string,body:unknown={},session?:string)=>fetch(url+path,{method:'POST',headers:{'content-type':'application/json','x-unwritten-guest':'1',...(cookie?{cookie}:{}),...(session?{'x-presence-session':session}:{})},body:JSON.stringify(body)});
 const delay=(n:number)=>new Promise(r=>setTimeout(r,n));
-let sock:any;
+let sock:any,observer:any;
 try{
  const response=await post('/presence/guest');assert.equal(response.status,204);const cookie=response.headers.get('set-cookie')!.split(';')[0],owner={},b=ledger.bind({headers:{cookie}},owner);assert(b);
  const c={...b.checkpoint,foot:source};assert(ledger.commit(b.principal,owner,b.checkpoint,c));ledger.release(b.principal,owner);
+ const obsResponse=await post('/presence/guest'),obsCookie=obsResponse.headers.get('set-cookie')!.split(';')[0],obsOwner={},obsBinding=ledger.bind({headers:{cookie:obsCookie}},obsOwner);assert(obsBinding);
+ assert(ledger.commit(obsBinding.principal,obsOwner,obsBinding.checkpoint,{...obsBinding.checkpoint,foot:source}));ledger.release(obsBinding.principal,obsOwner);
+ const snapshots:any[]=[];observer=new WebSocket(url.replace('http:','ws:')+'/presence',{headers:{cookie:obsCookie}});
+ observer.on('message',(m:any,binary:boolean)=>{if(binary){const data=Buffer.from(m);if(data.length===1+12*data[0])for(let i=0;i<data[0];i++){const o=1+i*12;snapshots.push({id:data.readUInt16LE(o),east:data.readUInt16LE(o+2)/100,north:data.readUInt16LE(o+4)/100,height:data.readUInt16LE(o+6)/100});}}});
+ await once(observer,'open');observer.send(JSON.stringify({type:'join',name:'rail-observer'}));
  sock=new WebSocket(url.replace('http:','ws:')+'/presence',{headers:{cookie}});let frames:any[]=[];
  sock.on('message',(m:any,binary:boolean)=>{if(!binary)frames.push(JSON.parse(m.toString()))});await once(sock,'open');
  const wait=async(fn:()=>any,label:string)=>{for(let i=0;i<100;i++){let v=fn();if(v)return v;await delay(20);}throw Error(label+'; received '+frames.slice(-10).map(f=>f.type+':'+(f.accepted??'')).join(','));};
@@ -37,8 +42,14 @@ try{
  const revision=hello.worldRevision,evt=(action:string,sequence:number)=>({type:'event',kind:'tour-rail-action',action,revision,sequence});
  sock.send(JSON.stringify({...evt('board',1),foot:source}));await delay(45);assert(!frames.some(f=>f.type==='tour-rail-result'));
  sock.send(JSON.stringify(evt('board',1)));assert((await wait(()=>frames.find(f=>f.type==='tour-rail-result'),'board response')).accepted);
- const acquired=await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.rideId),'seat cabin');ms+=16000;
- await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.serverMs===ms),'moving seat');
+ const acquired=await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.rideId),'seat cabin');
+ const near=(a:any,b:any)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<.025;
+ await wait(()=>snapshots.find(s=>s.id===hello.id&&near(s,acquired.seat)),'observer sees authoritative boarding seat');
+ ms+=16000;
+ const moving=await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.serverMs===ms),'moving seat');
+ await wait(()=>snapshots.find(s=>s.id===hello.id&&near(s,moving.seat)),'observer sees same moving seat');
+ assert(Math.hypot(moving.seat.east-acquired.seat.east,moving.seat.north-acquired.seat.north)>5);
+ assert.deepEqual(ledger.checkpointForPrincipal(b.principal)?.foot,source,'seat display never mutates durable boarding foot');
  sock.send(JSON.stringify(evt('exit',2)));assert(!(await wait(()=>frames.find(f=>f.type==='tour-rail-result'&&f.sequence===2),'in-motion refusal')).accepted);
  sock.close();await once(sock,'close');await delay(150);
  const joined=await (await post('/presence/poll/join',cookie,{name:'rail-return'})).json() as any;assert(joined.session);
@@ -52,4 +63,4 @@ try{
  assert(seen.some((f:any)=>f.type==='world-domain-foot'&&Math.hypot(f.foot.east-second.east,f.foot.north-second.north)<2.3));
  await post('/presence/poll/leave',cookie,{},joined.session);
  console.log('mounted real Presence socket: WS board→moving runtime→mid-ride exit refusal→disconnect→POLL same ticket→next-stop atomic landing; real original station support; synthetic saved start and stepped clock, not browser play');
-}finally{sock?.terminate();await server.close();ledger.close();}
+}finally{sock?.terminate();observer?.terminate();await server.close();ledger.close();}
