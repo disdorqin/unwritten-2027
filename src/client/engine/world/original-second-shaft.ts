@@ -2,6 +2,7 @@ import type {CompiledRegistry} from './domain-loader';
 import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
+import {firstMineDownFoot,secondMineRegisteredFeet,secondMineWorldFrame} from '../../../shared/underground-second-mine-presence-domain';
 import {originalSecondShaftPins as pins} from '../../../shared/original-second-shaft-pins';
 export const secondShaftChunk='original-second-shaft-arrival-r1',secondShaftDomain='underground/mine-2';
 type Root={name:string;enabled:boolean};
@@ -14,6 +15,25 @@ export function syncSecondShaftRoots(roots:readonly Root[],trip:UndergroundTripP
   if(r.name===secondShaftChunk+'.cage')r.enabled=!!(arrived&&lift&&down&&trip!.elapsedMs>=trip!.travelMs);
  }
 }
+/** Both art and camera read ONLY the accepted private lift clock.
+ * A prepared lower workset is not a ride grant. The camera is display-only;
+ * the authoritative walk foot and its S remain at the source until commit. */
+type TravelRoot=Root&{setLocalPosition(x:number,y:number,z:number):unknown};
+type Foot={east:number;north:number;height:number};
+export function syncSecondShaftTravel(roots:readonly TravelRoot[],trip:UndergroundTripPresentation|undefined,domain:string,revision:number,foot:Foot,allowed:boolean){
+ const upper='underground/mine',lower=secondShaftDomain,down=domain===upper&&trip?.targetDomain===lower,up=domain===lower&&trip?.targetDomain===upper;
+ const source=down?firstMineDownFoot:secondMineRegisteredFeet.entry,bottom=secondMineRegisteredFeet.entry,top=firstMineDownFoot;
+ const bore=roots.find(r=>r.name===secondShaftChunk+'.bore'),cage=roots.find(r=>r.name===secondShaftChunk+'.travel-cage');
+ const ok=!!(allowed&&bore&&cage&&trip?.kind==='lift'&&trip.sourceDomain===domain&&trip.sourceRevision===revision&&(down||up)&&
+  trip.travelMs===25000&&Number.isFinite(trip.elapsedMs)&&trip.elapsedMs>=0&&trip.elapsedMs<=25000&&
+  Math.hypot(foot.east-source.east,foot.north-source.north)<=.4&&Math.abs(foot.height-source.height)<=.025);
+ if(bore)bore.enabled=ok;if(cage)cage.enabled=ok&&!(down&&trip!.elapsedMs===25000);
+ if(!ok||!trip||!cage)return;
+ const t=Math.min(1,Math.max(0,(trip.elapsedMs-650)/23700)),smooth=t*t*(3-2*t);
+ const h=down?top.height+(bottom.height-top.height)*smooth:bottom.height+(top.height-bottom.height)*smooth;
+ const f=secondMineWorldFrame;cage.setLocalPosition(f.east,h,-f.north);
+ return {east:source.east,north:source.north,height:h};
+}
 export async function loadOriginalSecondShaft(signal:AbortSignal,get=async(u:string,s:AbortSignal)=>{const r=await fetch(u,{signal:s});if(!r.ok)throw Error('lower shaft '+r.status);return r.arrayBuffer()}){
  const bytes=await get(pins.support.uri+'?v='+pins.support.sha256,signal);signal.throwIfAborted();
  if(bytes.byteLength!==pins.support.bytes||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')!==pins.support.sha256)throw Error('lower shaft S pin');
@@ -25,8 +45,8 @@ export async function loadOriginalSecondShaft(signal:AbortSignal,get=async(u:str
  const west=Math.min(...corners.map(q=>q[0])),east=Math.max(...corners.map(q=>q[0])),south=Math.min(...corners.map(q=>q[1])),north=Math.max(...corners.map(q=>q[1]));
  const registry:CompiledRegistry={schemaVersion:1,domainId,chunks:[]},visualDependencies=new Map<string,VerifiedVisualPin[]>(),sourceGridSurfaces=new Map<string,SupportSurfaceProvider>();
  const chunk:CompiledRegistry['chunks'][number]={domainId,chunkId,bounds:{min:[west,south,h-.3],max:[east,north,h+6]},assets:[],instances:[]};
- for(const k of ['station','plate','cage'] as const){const pin=pins[k],assetId=chunkId+'.'+k;
-  if(p.visuals[k]?.sha256!==pin.sha256||p.visuals[k]?.bytes!==pin.bytes)throw Error('lower shaft V/S mismatch');
+ for(const k of ['station','plate','cage','bore','travel-cage'] as const){const pin=pins[k],assetId=chunkId+'.'+k;
+  if(k!=='bore'&&k!=='travel-cage'&&(p.visuals[k]?.sha256!==pin.sha256||p.visuals[k]?.bytes!==pin.bytes))throw Error('lower shaft V/S mismatch');
   visualDependencies.set(pin.uri,[pin]);chunk.assets!.push({assetId,kind:'fixed-static',revision:pin.sha256,visual:{materialFamily:'original-lower-lift',lods:[{level:0,uri:pin.uri,sha256:pin.sha256,byteLength:pin.bytes}]},collision:{uri:k==='station'?'source-grid://'+chunkId:'',supportRequired:k==='station'}});
   chunk.instances.push({assetId,instanceId:assetId,chunkId,domainId,transform:{position:[f.east,f.north,h],rotation:[0,0,Math.sin(f.yaw/2),Math.cos(f.yaw/2)],scale:[1,1,1]}});
  }
@@ -36,5 +56,5 @@ export async function loadOriginalSecondShaft(signal:AbortSignal,get=async(u:str
 }
 /** Additional lower-lift guard. Never constitutes a transfer grant; the host still requires its live lease and certified foot. */
 export function secondShaftArrivalMounted(lease:readonly string[],roots:readonly Root[]|undefined){
- return lease.includes(secondShaftChunk)&&!!roots&&['station','plate','cage'].every(k=>roots.some(r=>r.name===secondShaftChunk+'.'+k&&(k!=='station'||r.enabled)));
+ return lease.includes(secondShaftChunk)&&!!roots&&['station','plate','cage','bore','travel-cage'].every(k=>roots.some(r=>r.name===secondShaftChunk+'.'+k&&(k!=='station'||r.enabled)));
 }

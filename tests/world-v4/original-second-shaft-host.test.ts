@@ -7,7 +7,7 @@ import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
-import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,secondShaftArrivalMounted} from '../../src/client/engine/world/original-second-shaft';
+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted} from '../../src/client/engine/world/original-second-shaft';
 import {originalSecondShaftPins} from '../../src/shared/original-second-shaft-pins';
 import {exactPinnedJson} from '../../src/server/c-p01-pinned-json.mjs';
 test('second shaft original V/S stage atomically, require every root, release support and fail closed if a visual fails',async()=>{
@@ -34,7 +34,13 @@ test('second shaft original V/S stage atomically, require every root, release su
   const roots=loader.getSlot(secondShaftChunk)?.mounted?.roots;
   assert(roots);assert(secondShaftArrivalMounted(lease.chunkIds,roots));
   assert.equal(support.query({...foot,heightH:foot.height+.05,maxDrop:.1})?.topH,foot.height);
-  assert.equal(loaded.size,3);
+  assert.equal(loaded.size,5);
+  const top=JSON.parse(source.toString()).upper;
+  const t={kind:'lift',tripId:3,sourceDomain:'underground/mine',sourceRevision:2,targetDomain:secondShaftDomain,elapsedMs:12500,travelMs:25000} as const;
+  const cam=syncSecondShaftTravel(roots,t,'underground/mine',2,top,true);
+  assert.equal(cam?.height,-115.5);assert.equal(roots.find(r=>r.name.endsWith('.travel-cage'))?.getLocalPosition().y,-115.5);
+  assert(roots.find(r=>r.name.endsWith('.bore'))?.enabled);assert.equal(syncSecondShaftTravel(roots,t,'underground/mine',3,top,true),undefined);
+  assert(!roots.find(r=>r.name.endsWith('.bore'))?.enabled);assert(!roots.find(r=>r.name.endsWith('.travel-cage'))?.enabled);
   syncSecondShaftRoots(roots,undefined,false);
   assert.equal(roots.find(r=>r.name.endsWith('.cage'))?.enabled,false);
   assert(secondShaftArrivalMounted(lease.chunkIds,roots));

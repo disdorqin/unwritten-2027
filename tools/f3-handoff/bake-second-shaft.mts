@@ -8,7 +8,9 @@ const require=createRequire(import.meta.url),{PNG}=require(join(dirname(require.
 class Canvas{width=1;height=1;data:Uint8Array;getContext(){return {putImageData:(im:any)=>{this.data=im.data},translate(){},scale(){}}} async convertToBlob(){return new Blob([PNG.sync.write({width:this.width,height:this.height,data:Buffer.from(this.data)})],{type:'image/png'})}}
 class Reader{result:any;onloadend?:()=>void;readAsArrayBuffer(b:Blob){b.arrayBuffer().then(v=>{this.result=v;this.onloadend?.()})}}
 Object.assign(globalThis,{FileReader:Reader,OffscreenCanvas:Canvas,ImageData:class{constructor(public data:Uint8Array,public width:number,public height:number){}}});
-const out='public/models/world-v4/legacy/original-second-shaft-arrival-r1';mkdirSync(out,{recursive:true});const dir='/models/world-v4/legacy/original-second-shaft-arrival-r1/';
+const travelReview=process.argv.includes('--travel-review');
+const scratch=process.env.DEVSPACE_MANAGED_TEMP;if(travelReview&&!scratch)throw Error('travel review requires managed scratch');
+const out=travelReview?join(scratch!,'evidence'):'public/models/world-v4/legacy/original-second-shaft-arrival-r1';mkdirSync(out,{recursive:true});const dir='/models/world-v4/legacy/original-second-shaft-arrival-r1/';
 let opened=false;const room=createSecondMineScene({liftAperture:{site:{lower:site.aperture.lower,height:0,ceiling:5},readOpen:()=>opened,split:(rect,hole)=>splitR30LiftAperture({minX:rect.minE,maxX:rect.maxE,minZ:rect.minN,maxZ:rect.maxN},{minX:hole.minE,maxX:hole.maxE,minZ:hole.minN,maxZ:hole.maxN}).map(v=>({minE:v.minX,maxE:v.maxX,minN:v.minZ,maxN:v.maxZ}))}});
 if(!room.liftPlate)throw Error('native aperture unavailable');const parent=new Group(),lift=mountR30InterlayerLift(parent);lift.showDomain(site.lower.domainId);parent.updateMatrixWorld(true);room.group.updateMatrixWorld(true);
 const inv=new Matrix4().compose(new Vector3(f.east,f.height,-f.north),new Quaternion().setFromAxisAngle(new Vector3(0,1,0),f.yaw),new Vector3(1,1,1)).invert();
@@ -19,7 +21,23 @@ function capture(g:any,basis:Matrix4,filter:boolean,cage=false){g.traverse((m:an
  const c=cs[i].clone();if(orig)c.multiply(new Color(orig.getX(v),orig.getY(v),orig.getZ(v)));col.set(c.toArray().map(n=>Math.round(Math.max(0,Math.min(1,n))*255)),v*3)}g.setAttribute('color',new BufferAttribute(col,3,true));return g});
  const mat=m.material.isMeshLambertMaterial?new MeshStandardMaterial({color:m.material.color,map:m.material.map,roughness:1,metalness:0,side:m.material.side}):m.material.clone();mat.vertexColors=true;
  const merged=mergeGeometries(parts,false);if(!merged)throw Error('incompatible native vertices');const mesh=new Mesh(merged,mat);mesh.name=m.name||'original-entry-chamber';dst.add(mesh);parts.forEach(x=>x.dispose());count+=ms.length;
-})}capture(room.group,new Matrix4(),true);capture(lift.lower,inv,false);
+})}
+if(travelReview){
+ const cue=lift.present({id:1,linkId:'mine1-mine2-lift',riderId:'offline-art-only',fromDomain:site.upper.domainId,toDomain:site.lower.domainId,departedAt:0,travelMs:25000},12500,true);
+ if(!cue||cue.arrived||!lift.bore.visible||!lift.cage.visible||lift.doors.some(d=>Math.abs(d.rotation.y)>1e-8))throw Error('original closed travel art unavailable');
+ parent.updateMatrixWorld(true);
+ capture(lift.bore,inv,false);
+ capture(lift.cage,new Matrix4().makeTranslation(0,site.lower.foot.height-cue.height,0).multiply(inv),false,true);
+ const rows=[];
+ for(const [id,g] of [['bore',captures.station],['travel-cage',captures.cage]] as const){
+  g.updateMatrixWorld(true);const b=Buffer.from(await new GLTFExporter().parseAsync(g,{binary:true}) as ArrayBuffer);
+  const json=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());if(!json.meshes?.length||b.length>512*1024)throw Error('travel V budget');
+  writeFileSync(join(out,id+'.glb'),b);rows.push({id,uri:dir+id+'.glb',bytes:b.length,sha256:createHash('sha256').update(b).digest('hex'),meshes:json.meshes.length});
+ }
+ const manifest={schema:1,authority:'none',source:'original mountR30InterlayerLift',depth:site.depth,clockMs:25000,frame:f,upper:site.upper.foot,lower:site.lower.foot,pins:rows,capturedParts:count};
+ writeFileSync(join(out,'travel-review.json'),JSON.stringify(manifest)+'\n');console.log(JSON.stringify(manifest));lift.dispose();room.dispose();process.exit(0);
+}
+capture(room.group,new Matrix4(),true);capture(lift.lower,inv,false);
 // Export the original stationary DOWN arrival pose; this offline geometry sample has no ledger or gameplay authority.
 lift.present({id:1,linkId:'mine1-mine2-lift',riderId:'offline-art-only',fromDomain:site.upper.domainId,toDomain:site.lower.domainId,departedAt:0,travelMs:25000},25000,true);
 parent.updateMatrixWorld(true);capture(lift.cage,inv,false,true);

@@ -13,7 +13,8 @@ test('original second shaft lower dock restored guest mounts actual ground and r
  const ready=async()=>{await expect.poll(async()=>{const s=await read();return !!(s?.domain==='underground/mine-2'&&s.rev===1&&s.owner==='mounted'&&s.ready&&s.pose.grounded&&!s.cover&&s.floor===-140&&s.status==='connected');},{timeout:45000}).toBe(true);return (await read())!;};
  try{
   await page.goto('/?backend=webgl2&prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
-  evidence.start=await ready();expect(evidence.start.roots.length).toBe(3);
+  evidence.start=await ready();expect(evidence.start.roots.length).toBe(5);
+  expect(evidence.start.roots.filter((r:any)=>r.name.endsWith('.bore')||r.name.endsWith('.travel-cage')).every((r:any)=>!r.enabled)).toBe(true);
   expect(evidence.start.roots.some((r:any)=>r.name.endsWith('.station')&&r.enabled&&r.draws>0)).toBe(true);
   expect(Math.hypot(evidence.start.pose.east-7.485619423,evidence.start.pose.north-149.07021063)).toBeLessThan(.05);
   expect(Math.abs(Math.sin((evidence.start.pose.yaw-4.504772120660682)/2))).toBeLessThan(.002);

@@ -1,4 +1,4 @@
-import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,secondShaftArrivalMounted} from './world/original-second-shaft';
+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted} from './world/original-second-shaft';
 import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
@@ -1686,8 +1686,10 @@ async function main(): Promise<void> {
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
+      let secondLiftEye:ReturnType<typeof syncSecondShaftTravel>;
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
-        syncSecondShaftRoots(lowerStation.roots,t,a?.targetDomain===secondShaftDomain&&a.receipt?.kind==='lift'&&a.receipt.tripId===t?.tripId);}
+        syncSecondShaftRoots(lowerStation.roots,t,a?.targetDomain===secondShaftDomain&&a.receipt?.kind==='lift'&&a.receipt.tripId===t?.tripId);
+        secondLiftEye=syncSecondShaftTravel(lowerStation.roots,t,presence.currentDomain,presence.domainRevisionValue,sim.pose,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.legacyTransportLocked);}
       if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
       if(prepareWell&&presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32){
         const prep=prepareWell;prepareWell=undefined;
@@ -1856,7 +1858,7 @@ async function main(): Promise<void> {
       }
       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
-      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
         const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
