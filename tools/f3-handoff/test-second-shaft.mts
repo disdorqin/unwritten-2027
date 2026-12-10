@@ -3,6 +3,7 @@ import {loadOriginalSecondShaft,secondShaftChunk,syncSecondShaftRoots} from '../
 import {originalSecondShaftPins as p} from '../../src/shared/original-second-shaft-pins';
 const bytes=async(uri:string)=>new Uint8Array(await readFile('public'+uri.split('?')[0])).buffer;
 const load=await loadOriginalSecondShaft(new AbortController().signal,bytes),sur=load.sourceGridSurfaces.get(secondShaftChunk)!,s=JSON.parse(new TextDecoder().decode(await bytes(p.support.uri))),lo=s.lower,hi=s.upper;
+const {DomainLoader}=await import("../../src/client/engine/world/domain-loader");const {ChunkStreamPlanner}=await import("../../src/client/engine/world/streaming");const dl=new DomainLoader({app:{root:{}},planner:new ChunkStreamPlanner()} as any);dl.indexVerifiedSelection(load);assert.ok(dl.getSpatialScopeAt(s.frame.domainId,lo.east,lo.north,lo.height));
 assert.equal(lo.east,hi.east);assert.equal(lo.north,hi.north);assert.equal(hi.height-lo.height,49);
 assert.equal(sur.walkSupport!({east:lo.east,north:lo.north,radius:.4,standH:-140,maxStep:.25}),-140);
 assert.equal(sur.sample(lo.east+148,lo.north),null);await assert.rejects(loadOriginalSecondShaft(new AbortController().signal,async()=>new Uint8Array(4).buffer),/pin/);
