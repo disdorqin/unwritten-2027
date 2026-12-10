@@ -49,12 +49,18 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
    const s=(window as any).__uw4Slice,start=s.sim.pose,goal={east:271.5,north:180,height:15.91};
    type P={east:number;north:number;height:number};const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
    function seg(a:P,b:P):P|undefined{
-    let h=a.height;const count=Math.max(1,Math.ceil(dist(a,b)/.20));
+    let h=a.height,last=a;const count=Math.max(1,Math.ceil(dist(a,b)/.125));
     for(let i=1;i<=count;i++){
      const e=a.east+(b.east-a.east)*i/count,n=a.north+(b.north-a.north)*i/count;
-     const hit=s.support.query({east:e,north:n,heightH:h+.43,maxDrop:.86,domainId:'town'});
-     if(!hit||s.support.bodyBlocked({east:e,north:n,standH:hit.topH,supportHeight:hit.topH,radius:.32,domainId:'town'}))return;
-     h=hit.topH;
+     const authored=s.support.queryAuthoredWalk({east:e,north:n,standH:h,radius:.27,maxStep:.43,domainId:'town'});
+     let top=authored;
+     if(authored===undefined){
+      const hits=[[0,0],[-.27,0],[.27,0],[0,-.27],[0,.27]].map(([de,dn],k)=>s.support.query({east:e+de,north:n+dn,heightH:h+.43,maxDrop:.89,domainId:'town',rim:k!==0}));
+      hits.push(s.support.queryWalkableContact({east:e,north:n,heightH:h+.43,maxDrop:.89,radius:.27,domainId:'town'}));
+      top=Math.max(-Infinity,...hits.filter(Boolean).map(v=>v.topH));
+     }
+     if(top===null||!Number.isFinite(top)||s.support.bodyBlocked({east:e,north:n,standH:top,supportHeight:top,radius:.27,domainId:'town'})||!s.support.allowsGroundStep('town',last,{east:e,north:n,height:top}))return;
+     h=top;last={east:e,north:n,height:h};
     }return {...b,height:h};
    }
    const step=1.5,origin={...start},key=(i:number,j:number,h:number)=>i+','+j+','+Math.round(h*2);
@@ -74,7 +80,15 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
      nodes.set(k,{i,j,p,g,f:g+dist(p,goal)*1.1+Math.abs(p.height-goal.height),prev:best});open.add(k);
     }
    }
-   if(!end||!finish)return {expanded:closed.size,route:[],goal};
+   if(!end||!finish){
+    const stairs=Array.from({length:42},(_,i)=>{
+      const east=262+i*.25,north=172.25,h=10.0985+Math.max(0,east-262.5)*.755;
+      const q={east,north,domainId:'town',heightH:h+.43,maxDrop:.89};
+      const hit=s.support.query(q),body={east,north,domainId:'town',standH:hit?.topH??h,radius:.27,supportHeight:hit?.topH};
+      return {east,hit,blocked:s.support.bodyBlockingColliders(body).map((c:any)=>({id:c.id,top:c.topH,bottom:c.bottomH})).slice(0,5),gate:s.support.bodyBlockingTraversalGates(body).map((c:any)=>c.id)};
+    });
+    return {expanded:closed.size,route:[],goal,stairs,closest:[...nodes.values()].sort((a,b)=>dist(a.p,goal)-dist(b.p,goal)).slice(0,8).map(x=>x.p)};
+   }
    const rev:P[]=[finish];for(let k:string|null=end;k!==null;k=nodes.get(k)!.prev)rev.push(nodes.get(k)!.p);
    const full=rev.reverse(),route:P[]=[full[0]!];let i=0;
    while(i<full.length-1){let j=Math.min(full.length-1,i+6);while(j>i+1){const p=seg(full[i]!,full[j]!);if(p&&Math.abs(p.height-full[j]!.height)<.05)break;j--;}route.push(full[j]!);i=j;}
