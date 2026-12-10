@@ -17,7 +17,7 @@ const reviewPin='37fba5c5a76f8a4f5515e92d8b9c89b96afaf3134194a481cd4757cd31f08e8
 const selectionPin='c707efa7a079479461e1999d422fe861214012bc7417b57fe508c827a78b9856';
 export const dP02ExactRegistryPin='8b961ce4600aa9f6231216cbb0f28184d653121e20690640b0246cec10ae501c';
 const invariant=(v,m)=>{if(!v)throw Error(m)};
-const readPin=(root,path,hash)=>{const b=readFileSync(resolve(root,path));invariant(sha(b)===hash,'D-P02 exact source pin mismatch '+path);return b};
+const readPin=(root,path,hash)=>{const raw=readFileSync(resolve(root,path));if(path.endsWith('.json'))return exactPinnedJson(raw,hash);invariant(sha(raw)===hash,'D-P02 exact source pin mismatch '+path);return raw};
 function primitiveData(j,bin,i,type,component,width){
  const a=j.accessors[i],v=j.bufferViews[a?.bufferView];
  invariant(a&&v&&a.type===type&&a.componentType===component&&!a.normalized&&!a.sparse&&v.buffer===0&&!v.byteStride&&!v.extensions&&Number.isSafeInteger(a.count)&&a.count>0,'D-P02 unsupported accessor');
@@ -64,7 +64,7 @@ export function createDP02ExactMeshPreparation(root,scratchRoot){
  invariant(reviewed.entryAllowed===false&&reviewed.authority==='none'&&reviewed.rows.length===4,'D-P02 review scope changed');
  const chunks=structuredClone(historical.chunks),sourceBytes=new Map(),generated=[];
  for(const a of Object.values(previous.registry.sharedAssets)){
-  const raw=readPin(root,a.collision.uri,a.collision.sha256);invariant(raw.length===a.collision.byteLength,'D-P02 retained sidecar length');sourceBytes.set(a.collision.uri,raw);
+  const raw=previous.sourceBytes.get('/d-p02-source/'+a.collision.uri);invariant(raw&&raw.length===a.collision.byteLength&&sha(raw)===a.collision.sha256,'D-P02 retained sidecar identity');sourceBytes.set(a.collision.uri,raw);
  }
  const omitted=new Set(historical.missingPlacements);
  for(const row of reviewed.rows){

@@ -27,3 +27,8 @@ assets-source/world-v4/legacy/q1/**/*.json text eol=lf
 public/models/world-v4/legacy/q1/**/*.json text eol=lf
 assets-source/world-v4/legacy/legacy-world.registry.json text eol=lf
 public/models/world-v4/terrain/cosmos-worker-*.js text eol=lf
+# D-P02 frozen source sidecars must retain exact reviewed bytes.
+assets-source/world-v4/space/d07-joint-leaves/*-collision.json text eol=lf
+assets-source/world-v4/space/d07-pressure-leaves/*-collision.json text eol=lf
+assets-source/world-v4/space/d09-hatch-mount/*-collision.json text eol=lf
+assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json text eol=lf

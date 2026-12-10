@@ -210,6 +210,8 @@ const server = await startPresence((req, res) => {
   const isModel = pathname.startsWith('/models/');
   const isDP01Source = pathname.startsWith('/d-p01-source/');
   const isDP02Source = pathname.startsWith('/d-p02-source/');
+  const dp02Canonical=dP02?.sourceBytes.get(pathname);
+  if(dp02Canonical){res.writeHead(200,{'content-type':'application/json','content-length':dp02Canonical.length,'cache-control':'no-store'}).end(req.method==='HEAD'?undefined:dp02Canonical);return;}
   const source = dP01?.sourceFiles.get(pathname) ?? dP02?.sourceFiles.get(pathname);
   // Only reviewed mountain assets are available on the isolated ordinary entry.
   // This static allowlist is separate from animation, collision and original Node authority.

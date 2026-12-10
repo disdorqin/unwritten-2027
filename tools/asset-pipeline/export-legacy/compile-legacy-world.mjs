@@ -50,7 +50,10 @@ export function buildCompiledRegistry(chunksIn, options) {
     const path=resourceFile(uri,kind,options,label);
     let result=files.get(path);
     if(!result){
-      const bytes=readFileSync(path);
+      // Only explicitly opted-in historical pinned selections may supply
+      // canonical collision bytes. The caller must verify the frozen aggregate
+      // registry, and reviewed per-resource pins still apply below.
+      const bytes=kind==='sidecar'&&options.readCollisionBytes?options.readCollisionBytes(path,uri):readFileSync(path);
       result={bytes:bytes.byteLength,sha256:createHash('sha256').update(bytes).digest('hex')};
       files.set(path,result);
     }
