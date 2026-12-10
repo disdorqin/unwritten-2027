@@ -56,6 +56,18 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   assert.equal(sampler.summarize('webgpu', false).frames, 0);
 });
 
+test('production scheduler summary is computed on demand, not every recorded frame',()=>{
+ const app={graphicsDevice:{},on(){},off(){}} as unknown as Application;
+ let reads=0;
+ const sampler=new FrameSampler(app,()=>({samples:120,completed:7,failed:0,p95DrainMs:1.25,p95OvershootMs:.25+(++reads-1)}));
+ for(let i=0;i<600;i++)sampler.recordStreamingFrame({elapsedMs:0,overshootMs:0,completed:0,failed:0,pending:0});
+ assert.equal(reads,0);
+ const first=sampler.summarize('webgl2',false);assert.equal(reads,1);assert.equal(first.q2.stage.stages.staging?.count,600);
+ assert.deepEqual(first.q2.stage.budget,{samples:120,completed:7,failed:0,p95DrainMs:1.25,p95OvershootMs:.25});
+ const second=sampler.summarize('webgl2',false);assert.equal(reads,2);assert.equal(second.q2.stage.budget?.p95OvershootMs,1.25);
+ sampler.destroy();
+});
+
 test('A41 locked PC frameend samples current device draws and zero CPU render on skipped render ticks',()=>{
  const listeners=new Map<string,()=>void>();
  const device={gpuProfiler:{enabled:false},_drawCallsPerFrame:3};

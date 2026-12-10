@@ -80,6 +80,8 @@ import { ActivityRegistry, findInteractable } from './interaction/activities';
 const canvas = document.getElementById('app-canvas') as HTMLCanvasElement;
 const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
+const diagnosticsQuery=new URLSearchParams(location.search);
+const detailedDiagnostics=diagnosticsQuery.get('diag')==='1'||diagnosticsQuery.has('prepare');
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
 const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
 const tripHud=document.getElementById('underground-trip');
@@ -143,6 +145,11 @@ function say(s: SliceState, text: string): void {
 
 function renderDiag(s: SliceState): void {
   const p = s.presence;
+  if(!detailedDiagnostics){
+    const next=`未写镇 4.0 · ${p.currentStatus==='connected'||p.currentStatus==='polling'?'已连接':'连接中'} · 在线 ${p.onlineCount}`;
+    if(diag.textContent!==next)diag.textContent=next;
+    return;
+  }
   const pose = s.sim.pose;
   const supportAtFoot = s.support.query({ east: pose.east, north: pose.north, heightH: pose.height + 0.5, maxDrop: 1 });
   let html =
@@ -303,7 +310,7 @@ async function main(): Promise<void> {
     host.deferCleanup(() => streaming.clear());
     host.deferCleanup(() => materials.clear());
     host.deferCleanup(() => render.destroy());
-    const sampler = new FrameSampler(host.app);
+    const sampler = new FrameSampler(host.app,()=>streaming.frameBudgetSummary);
     const endCoverLoading=coverActive?sampler.beginLoading():()=>{};
     host.deferCleanup(() => sampler.destroy());
     const camera = setupCamera(host);
@@ -1266,8 +1273,7 @@ async function main(): Promise<void> {
       if (pageVisible&&!coverActive) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
       const drain = state.streaming.drainFrame();
       if (pageVisible) sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
-        completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending,
-        budget: state.streaming.frameBudgetSummary });
+        completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending });
       if(!coverActive)input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
@@ -1595,7 +1601,7 @@ async function main(): Promise<void> {
   } catch (err) {
     disposeHost?.();
     if(loadingCover)loadingCover.hidden=true;
-    diag.innerHTML = `<b>G1 纵切候选启动失败</b>\n<span class="err">${String(err)}</span>`;
+    diag.textContent = '未写镇 4.0 启动失败：'+String(err);
     console.error(err);
   }
 }

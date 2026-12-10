@@ -20,7 +20,7 @@ import {
 } from 'playcanvas';
 import { decideCompile, type CompileDecision } from './materials';
 import { FrameWindow, type SamplePhase } from '../diagnostics/q2/frame-window';
-import { StageWindow } from '../diagnostics/q2/stage-window';
+import { StageWindow, type BudgetSummaryInput } from '../diagnostics/q2/stage-window';
 import { detectTimingCapabilities, type TimingCapabilities } from '../diagnostics/q2/capabilities';
 import { assessBottleneck, formatLocalReport, type BottleneckAssessment } from '../diagnostics/q2/report';
 import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglProgramProbe, readPcCapabilities, observePcShaderFrame,
@@ -690,7 +690,7 @@ export class FrameSampler {
   private readonly onPostRender=()=>{this.renderedThisTick=true};
   private readonly onFrameEnd = () => {this.record(this.renderedThisTick);this.renderedThisTick=false};
 
-  constructor(private readonly app: Application) {
+  constructor(private readonly app: Application, private readonly readStreamingBudget?:()=>BudgetSummaryInput) {
     const gp = (app.graphicsDevice as unknown as { gpuProfiler?: { enabled: boolean } }).gpuProfiler;
     this.gpuProfiler = gp ?? null;
     this.previousProfilerEnabled = this.gpuProfiler?.enabled ?? false;
@@ -782,11 +782,11 @@ export class FrameSampler {
   }
 
   recordStreamingFrame(input: { elapsedMs: number; overshootMs: number; completed: number; failed: number;
-    pending: number; budget: { samples: number; completed: number; failed: number; p95DrainMs: number; p95OvershootMs: number } }): void {
+    pending: number; budget?: BudgetSummaryInput }): void {
     this.stageWindow.recordStage({ stage: 'staging', ms: Math.max(0, input.elapsedMs) });
     this.stageWindow.recordQueueDepth(input.pending);
     this.stageWindow.recordOvershoot(input.overshootMs);
-    this.stageWindow.ingestBudgetSummary(input.budget);
+    if(input.budget)this.stageWindow.ingestBudgetSummary(input.budget);
   }
 
   reset(): void { this.samples.length = 0; this.frame = 0; this.frameWindow.reset(); this.stageWindow.reset(); }
@@ -824,6 +824,9 @@ export class FrameSampler {
       fps:span>0?1000*intervals.length/span:null,
       p95Ms:intervals.length?percentile(intervals,.95):null,p99Ms:intervals.length?percentile(intervals,.99):null,
       maxMs:intervals.length?intervals[intervals.length-1]:null};
+    // Exact rolling scheduler percentiles are needed only by a consumer
+    // of this report, not by every rendered frame's histogram update.
+    if(this.readStreamingBudget)this.stageWindow.ingestBudgetSummary(this.readStreamingBudget());
     const frameWindow = this.frameWindow.summary();
     const stageWindow = this.stageWindow.summary();
     const capabilities = detectTimingCapabilities({ device: this.app.graphicsDevice as unknown as Record<string, unknown>,
