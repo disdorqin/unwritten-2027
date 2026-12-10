@@ -73,6 +73,7 @@ import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
 import {loadOriginalTownOffice} from './world/original-town-office';
+import {startupBytes} from './world/startup-resource';
 import {selectOriginalMirrorTown} from './world/original-mirror-town';
 import {createPlazaFireworks,plazaFireworksOffer} from './interaction/plaza-fireworks';
 import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
@@ -298,7 +299,7 @@ async function main(): Promise<void> {
     // ordinary town, not to a new permission-bearing world. Keep closed
     // preparation isolated and retain the old office-only regression route.
     const legacyFinal=!params.has('prepare')&&params.get('runtime')!=='office';
-    const officeSelection=!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
+    const officeSelection=!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000),fetchBytes:startupBytes}):undefined;
     const normalMountain=!params.has('prepare');
     const mountainAbort=new AbortController();
     host.deferCleanup(()=>mountainAbort.abort());
@@ -368,9 +369,8 @@ async function main(): Promise<void> {
     // One PlayCanvas host indexes every currently manifested captured domain.
     // Authority remains per-domain/server; this only unifies legacy rendering.
     let registry:CompiledRegistry=joinedIntake?.town??await (async()=>{
-      const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
-      if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
-      return await regRes.json() as CompiledRegistry;
+      const uri = `${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`;
+      return JSON.parse(new TextDecoder().decode(await startupBytes(uri))) as CompiledRegistry;
     })();
     // Candidate metadata is not a permission. On a mobile viewer never index
     // new PC-only space chunks or their V/S resource dependencies.
@@ -1897,7 +1897,9 @@ async function main(): Promise<void> {
     }
   } catch (err) {
     disposeHost?.();
-    if(loadingCover)loadingCover.hidden=true;
+    if(loadingCover)loadingCover.hidden=false;
+    if(loadingCoverStatus)loadingCoverStatus.textContent='进入失败：'+(err instanceof Error?err.message:'初始化未完成');
+    document.getElementById('startup-recovery-actions')?.removeAttribute('hidden');
     diag.textContent = '未写镇 4.0 启动失败：'+String(err);
     console.error(err);
   }
