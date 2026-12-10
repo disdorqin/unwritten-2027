@@ -1,0 +1,95 @@
+--- a/tools/voxel-tavern/town-blockout/sky-city-host.ts
++++ b/tools/voxel-tavern/town-blockout/sky-city-host.ts
+@@ -1,4 +1,5 @@
+ import { Group, type Object3D } from 'three';
++import {skyDreamVisitAt} from './sky-dream-visit';
+ import type { AircraftPoint, AircraftWorld, createAircraftFlight } from '../../../src/shared/aircraft-flight';
+ import { createSkyCityLanding } from './sky-city-approach';
+ import type { SkyCitySite } from './sky-city-site';
+@@ -104,7 +105,7 @@
+     const approach=orbitalApproach(),supported=step(feet,feet.east,feet.north);
+     return !!approach&&!!supported&&Math.hypot(feet.east-approach.east,feet.north-approach.north,feet.height-approach.height)<=1.2&&Math.abs(feet.height-supported.height)<=.025;
+   }
+-  return { frame, attach, stageArt, artReady:()=>!!visual, update, surfaceAt, blocked: landing.blocked, disembark, step, orbitalApproach,atOrbitalApproach,tier: city.current,
++  return { dreamVisit(f:AircraftPoint){const m=city.footModel();return kind==='city'&&m?skyDreamVisitAt(m,site.toLocal(f)):0;},frame, attach, stageArt, artReady:()=>!!visual, update, surfaceAt, blocked: landing.blocked, disembark, step, orbitalApproach,atOrbitalApproach,tier: city.current,
+     dispose() {
+       if(disposed)return;
+       disposed=true;
+--- a/tools/voxel-tavern/town-blockout/mounted-presence-sky.ts
++++ b/tools/voxel-tavern/town-blockout/mounted-presence-sky.ts
+@@ -99,5 +99,5 @@
+    p=next;
+   }
+  }
+- return {prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
++ return {dreamVisit:(f:AircraftPoint)=>ready()?.dreamVisit(f)??0,prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
+ }
+--- a/src/presence/anonymous-guest-ledger.ts
++++ b/src/presence/anonymous-guest-ledger.ts
+@@ -17,7 +17,7 @@
+ export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot;tourRail?:OriginalTourTicket}>;
+ export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
+ type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
+- skyDream?:number;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
++ skyWalk?:number;skyDream?:number;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
+ const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
+ const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
+ type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
+@@ -53,7 +53,7 @@
+  function readDisk(hash:string):GuestRow|undefined{
+   if(closed||!existsSync(path(hash)))return;
+   const r=JSON.parse(readFileSync(path(hash),'utf8')) as GuestRow;
+-  if(r.version!==1||(r.skyDream!==undefined&&!validSkyDreamMask(r.skyDream))||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
++  if(r.version!==1||(r.skyWalk!==undefined&&(!Number.isInteger(r.skyWalk)||r.skyWalk<0||r.skyWalk>7))||(r.skyDream!==undefined&&!validSkyDreamMask(r.skyDream))||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
+    r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
+    (r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))||
+    (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision)))throw Error('Invalid guest ledger record');
+@@ -172,6 +172,11 @@
+   if(!row||row.principal!==principal||row.revoked||row.expiresAt<=now())return;
+   return structuredClone(row.checkpoint);
+  }
++ function skyWalkFor(owner:object,id:string){const a=current(id,owner);return a?(a.row.skyWalk??0):undefined;}
++ function commitSkyWalk(owner:object,id:string,prior:GuestCheckpoint,foot:NonNullable<GuestCheckpoint['foot']>,bit:number){
++  const a=current(id,owner),next={...prior,foot};if(!a||prior.domain!=='sky'||prior.ride||prior.tourRail||![1,2,4].includes(bit)||!validCheckpoint(next)||JSON.stringify(a.row.checkpoint)!==JSON.stringify(prior)||((a.row.skyWalk??0)&bit))return false;
++  write(a.entry.hash,{...a.row,skyWalk:(a.row.skyWalk??0)|bit,checkpoint:structuredClone(next)});return true;
++ }
+  function skyDreamFor(owner:object,id:string){const a=current(id,owner);return a?(a.row.skyDream??0):undefined;}
+  function commitSkyDream(owner:object,id:string,before:number,after:number,guard:()=>boolean){
+   const a=current(id,owner),c=a?.row.checkpoint,bit=after^before;
+@@ -213,7 +218,7 @@
+   }
+   return ids;
+  }
+- return {bind,commit,skyDreamFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
++ return {skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
+   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
+   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
+   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
+--- a/src/presence/server.ts
++++ b/src/presence/server.ts
+@@ -166,6 +166,8 @@
+   resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
+   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
+   mountedGuestMotion?:MountedGuestMotion;
++  /** Must return zero outside this visitor's authoritative dream. */
++  skyDreamVisit?:(id:string,owner:object,foot:NonNullable<GuestCheckpoint['foot']>)=>0|1|2|4;
+   /** Opt-in relaxed locomotion for a cooperative visitor build. */
+   clientLedGuestMotion?:boolean;
+   undergroundRuntime?:MountedUndergroundRuntime;
+@@ -2833,8 +2835,16 @@
+         :undefined;
+       peer.guestMotionAt=time;
+     }
++    const priorSkyFoot=peer.record;
+     peer.record = record;
+     peer.recordAt=time;
++    const walkLedger=options.anonymousGuest,walkId=peer.guestPrincipal,wc=peer.guestCheckpoint;
++    if(peer.worldDomain==='sky'&&domain&&options.mountedGuestMotion&&options.skyDreamVisit&&walkLedger&&walkId&&wc?.domain==='sky'&&wc.revision===peer.worldRevision&&
++      priorSkyFoot&&(record.east!==priorSkyFoot.east||record.north!==priorSkyFoot.north)&&!wc.ride&&!wc.tourRail&&!peer.guestAir&&!pendingPresentation(peer)&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)){
++      try{if(walkLedger.skyWalkFor(peer,walkId)!==7){const w=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
++        if(w){const foot={...w,yaw:record.yaw*Math.PI*2/65536},bit=options.skyDreamVisit(walkId,peer,foot);
++         if(bit&&walkLedger.commitSkyWalk(peer,walkId,wc,foot,bit))peer.guestCheckpoint={...wc,foot};}}}catch{/* leave visit unearned */}
++    }
+     if(options.craterWorkshop&&options.mountedGuestMotion&&peer.worldDomain==='west'&&domain&&!peer.guestAir&&!pendingPresentation(peer)){
+       const foot=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+       if(foot)craterAnchors.set(peer,{record,revision:peer.worldRevision,at:wallNow(),foot,sequence:record.seq,yaw:record.yaw*Math.PI*2/65536});
