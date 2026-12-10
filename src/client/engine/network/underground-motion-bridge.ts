@@ -141,9 +141,9 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if((!sameOriginalOreIntent(intent,oreView())&&!sameOriginalOreIntent(intent,oreView(true),originalWaterlineSite))||sequence===Number.MAX_SAFE_INTEGER)return false;
   return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent}));
  }
- function strikeSnake(send:(message:string)=>boolean){
+ function strikeSnake(targetId:string,send:(message:string)=>boolean){
   if(!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
-  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent:{action:'combat',operation:'strike',targetId:'mine1/90-D-01/1'}}));
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent:{action:'combat',operation:'strike',targetId}}));
  }
  return {strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
   presentation():UndergroundTripPresentation|undefined{

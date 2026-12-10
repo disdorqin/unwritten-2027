@@ -1,4 +1,4 @@
-import {readOriginalSnake,type SnakeView} from '../world/original-r30-snake';
+import {readOriginalSnake,originalSnakeIds,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
 /**
  * J-A01: FORMAL town Presence client for the 4.0 PlayCanvas candidate host.
  *
@@ -393,11 +393,11 @@ export class FormalPresenceClient {
       !this.undergroundPickaxeOffer||!this.sendPose(0,true))return false;
     return this.undergroundMotion.claimPickaxe(message=>this.sendEvent(message));
   }
-  private snake?:SnakeView;
-  get originalSnakeView(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snake:undefined;}
-  requestOriginalSnake(){
-   if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.originalSnakeView?.pickaxe||!this.originalSnakeView.hits||!this.sendPose(0,true))return false;
-   return this.undergroundMotion.strikeSnake(message=>this.sendEvent(message));
+  private snakes:SnakeView[]=[];
+  get originalSnakeViews(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snakes:[];}
+  requestOriginalSnake(id:OriginalSnakeId){
+   if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.originalSnakeViews.some(a=>a.id===id&&a.pickaxe&&a.hits)||!this.sendPose(0,true))return false;
+   return this.undergroundMotion.strikeSnake(id,message=>this.sendEvent(message));
   }
   get originalOreView(){return this.legacyTransportLocked?undefined:this.undergroundMotion.oreView();}
   get waterlineOreView(){return this.legacyTransportLocked?undefined:this.undergroundMotion.oreView(true);}
@@ -666,7 +666,7 @@ export class FormalPresenceClient {
     if(message.type==='event'&&message.kind==='underground-runtime'){
       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
       const update=this.undergroundMotion.receive(message.state);
-      if(update.accepted)this.snake=readOriginalSnake(message.state);
+      if(update.accepted)this.snakes=originalSnakeIds.map(id=>readOriginalSnake(message.state,id)).filter((a):a is SnakeView=>!!a);
       if(update.accepted&&this.undergroundMotion.locked()&&this.poll)this.poll.pendingState=undefined;
       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
       this.options.onEvent?.(message);return;
