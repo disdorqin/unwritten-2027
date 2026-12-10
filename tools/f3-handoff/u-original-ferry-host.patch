@@ -1,14 +1,21 @@
 diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
 --- a/src/client/engine/vertical-slice-main.ts
 +++ b/src/client/engine/vertical-slice-main.ts
-@@ -21,5 +21,6 @@
+@@ -21,5 +21,7 @@
  import {readSummitPassportReply,type SummitPassportProgress} from '../../shared/summit-passport';
  import {campRecoveryChunk} from './world/original-mine-camp-recovery';
  import {prepareOriginalMineRecovery} from './world/prepare-original-mine-recovery';
-+import {originalFerryOffer,originalFerryChunk,originalFerryRoot,originalFerryVisualFoot,prepareOriginalFerryArrival,originalFerryCommitMatches} from './world/original-ferry-interaction';
++import {originalFerryOffer,originalFerryChunk,originalFerryRoot,prepareOriginalFerryArrival,originalFerryCommitMatches} from './world/original-ferry-interaction';
++import {originalFerrySelection,syncOriginalFerryArt} from './world/original-ferry-selection';
  import {originalReturnPassengerCameraFoot} from './world/original-return-shaft';
  import {createReturnCageDraw,returnShaftInstance,originalReturnWestChunk} from './world/original-upper-tile';
-@@ -892,7 +893,13 @@
+@@ -725,4 +727,5 @@
+     // Admit verified geometry metadata only; server still owns story/transfer authorization.
+     if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
++    if(normalMountain)loader.indexVerifiedSelection(originalFerrySelection());
+     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
+       if(mountainAbort.signal.aborted)return;
+@@ -892,7 +895,13 @@
        onWorldDomainTransferAccepted: reply => {
 +        if(originalFerryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply)&&portalLease?.ready()&&portalLease.commit({domainId:reply.domain,...reply.landing})){
 +          normalWarmup.cancel();joinedRevision=reply.revision;groundingMode='authoritative';input.release('ferry-landing');
@@ -85,12 +92,20 @@ diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertic
        cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
        const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
 -      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
-+      const fv=presence.undergroundFerry,boat=ferryArt(),bf=originalFerryVisualFoot(fv);
-+      if(boat){boat.enabled=!!bf;if(bf)boat.setLocalPosition(bf.east,bf.height,-bf.north);}
-+      const ferryEye=fv?.owned&&presence.legacyTransportLocked&&boat?.enabled?bf:undefined;
++      const fv=presence.undergroundFerry;
++      const bf=syncOriginalFerryArt(loader.getSlot(originalFerryChunk)?.mounted?.roots,fv);
++      const ferryEye=presence.legacyTransportLocked?bf:undefined;
 +      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
        const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
        if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
+@@ -1953,6 +1994,6 @@
+         const rider=car&&confirmedCabinView(presence.cableRideState,car,domain,presence.domainRevisionValue);
+         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
+         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
+-           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation))return release();
++           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
+         // A locked survival reconnect is not a walking grant. Reveal its
+         // confirmation UI only after the real source is visible and the
 diff --git a/src/client/engine/network/formal-presence.ts b/src/client/engine/network/formal-presence.ts
 --- a/src/client/engine/network/formal-presence.ts
 +++ b/src/client/engine/network/formal-presence.ts
