@@ -15,7 +15,8 @@ import {createPresenceServer} from '../../src/presence/server';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 import {createUndergroundInventoryStore} from '../../src/presence/underground-inventory-store';
 import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../../src/presence/world-domain-registry';
-test('native west workshop: real WS and POLL accept exact view, commit once and reload durable machine',{timeout:90000},async()=>{
+import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
+test('native west workshop: real WS and POLL accept exact view, commit once and reload durable machine',{timeout:120000},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'f7-native-workshop-')),ledger=createAnonymousGuestLedger(dir,{secureCookie:false}),inventory=createUndergroundInventoryStore(dir);
  let host:Awaited<ReturnType<typeof createMountedPresenceCablePolicy>>|undefined,server:Awaited<ReturnType<typeof createPresenceServer>>|undefined,ws:WebSocket|undefined;
  try{
@@ -54,6 +55,24 @@ test('native west workshop: real WS and POLL accept exact view, commit once and 
   assert.equal(inventory.craterStock(binding.principal)?.revision,2);
   const disk=createUndergroundInventoryStore(dir);assert.equal(disk.craterStock(binding.principal)?.revision,2);assert.equal(disk.craterMachines(0,Date.now())?.thrown,false);
   await post('/presence/poll/leave',cookie,{},joined.session);
-  console.log('Native west turnout: exact mounted geometry + accepted WS/POLL eye + durable transaction; fixture saved foot, not ordinary walk');
+  // Reuse the same mounted native geometry and same guest with the actual
+  // ordinary production client, not merely hand-written protocol frames.
+  for(const pollOnly of [false,true]){
+   const events:Record<string,unknown>[]=[];let joined=false;const sockets:WebSocket[]=[];
+   const client=new FormalPresenceClient({name:'F7-formal-workshop',origin,knownDomains:new Set(['town','west']),visibility:()=> 'visible',
+    fetchImpl:async(input,init)=>{const headers=new Headers(init?.headers);headers.set('cookie',cookie);return fetch(typeof input==='string'?new URL(input,origin):input,{...init,headers});},
+    socketFactory:url=>{if(pollOnly)throw Error('force existing poll');const socket=new WebSocket(url,{headers:{cookie}});sockets.push(socket);return socket as unknown as WebSocketLike;},
+    onSelfJoin:()=>{joined=true;},onEvent:m=>events.push(m)});
+   try{
+    client.connect();await wait(()=>joined);assert.equal(client.transportKind,pollOnly?'poll':'ws');
+    client.sample(true,foot.east,foot.north,foot.height,foot.yaw,true);
+    assert(client.craterWorkshopAvailable);
+    assert(client.requestCraterWorkshop({kind:'operate',station:'turnout'},pitch));
+    const end=Date.now()+3500;while(!events.some(e=>e.type==='crater-workshop-receipt')&&Date.now()<end){client.sample(true,foot.east,foot.north,foot.height,foot.yaw,true);client.update(.1);await delay(35);}
+    const receipt=events.find(e=>e.type==='crater-workshop-receipt');assert(receipt?.accepted,JSON.stringify(events.slice(-5)));
+    assert.equal(inventory.craterStock(binding.principal)?.revision,pollOnly?4:3);
+   }finally{client.close();for(const socket of sockets)socket.terminate();await delay(180);}
+  }
+  console.log('Native west turnout: actual FormalPresence WS/POLL and direct duplicate receipt verification, four durable commits, fixture saved foot, not ordinary walk');
  }finally{ws?.terminate();await server?.close();ledger.close();host?.dispose();await rm(dir,{recursive:true,force:true});}
 });

@@ -2612,6 +2612,7 @@ export async function createPresenceServer(options: Options = {}) {
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
       originalTourSupported:!!(peer.guestPrincipal&&options.originalTourRail),originalTourRiding:trainLocked(peer),
+      craterWorkshopSupported:!!(peer.guestPrincipal&&options.craterWorkshop),
       undergroundMotionSupported:!!(peer.guestPrincipal&&options.undergroundRuntime),
       cableRideSupported:!!options.resolveCableRideRequest,
       cableRide:restoredCableRide,

@@ -111,6 +111,9 @@ export class InputBridge {
   private keyboardJumpLatch = false;
   private lockedLook = [0,0];
   private hadPointerLock = false;
+  private lastRelease?:Readonly<{reason:string;at:number;locked:boolean}>;
+  /** Bounded last actual release, no key text, identity or pointer data. */
+  get releaseDiagnostic(){return this.lastRelease;}
   get pointerLocked(){return document.pointerLockElement===this.canvas;}
   /** User-selected FPS mode; retain ordinary drag as the fallback. */
   enterDesktop(event:Event):void{
@@ -199,7 +202,8 @@ export class InputBridge {
 
   keyHeld(code: number): number { return this.state.keys[code] ?? 0; }
 
-  release(): void {
+  release(reason='host'): void {
+    if(this.state.active||this.pointerLocked)this.lastRelease={reason,at:performance.now(),locked:this.pointerLocked};
     this.state.active = false;
     this.lockedLook=[0,0];
     if(this.pointerLocked)document.exitPointerLock();
@@ -238,12 +242,12 @@ export class InputBridge {
   }
 
   private installSafetyHandlers(): void {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') this.release(); };
-    const onBlur = () => this.release();
-    const onVisibility = () => { if (document.hidden) this.release(); };
-    const onFocus = (event:FocusEvent) => {if(event.target!==this.canvas&&event.target!==document.body)this.release();};
-    const onLeave = (event:PointerEvent) => {if(!this.pointerLocked&&event.pointerType!=='touch'&&event.pointerType!=='pen')this.release();};
-    const onLockChange=()=>{const locked=this.pointerLocked;this.lockedLook=[0,0];if(locked&&!this.state.active){document.exitPointerLock();return;}if(this.hadPointerLock&&!locked){this.hadPointerLock=false;this.release();}else this.hadPointerLock=locked;};
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') this.release('escape'); };
+    const onBlur = () => this.release('window-blur');
+    const onVisibility = () => { if (document.hidden) this.release('hidden'); };
+    const onFocus = (event:FocusEvent) => {if(event.target!==this.canvas&&event.target!==document.body)this.release('ui-focus');};
+    const onLeave = (event:PointerEvent) => {if(!this.pointerLocked&&event.pointerType!=='touch'&&event.pointerType!=='pen')this.release('pointer-leave');};
+    const onLockChange=()=>{const locked=this.pointerLocked;this.lockedLook=[0,0];if(locked&&!this.state.active){document.exitPointerLock();return;}if(this.hadPointerLock&&!locked){this.hadPointerLock=false;this.release('pointer-unlocked');}else this.hadPointerLock=locked;};
     const onLockedMouse=(event:MouseEvent)=>{if(event.isTrusted&&this.state.active&&this.pointerLocked){this.lockedLook[0]+=event.movementX;this.lockedLook[1]+=event.movementY;}};
     document.addEventListener('pointerlockchange',onLockChange);
     document.addEventListener('mousemove',onLockedMouse);
@@ -274,7 +278,7 @@ export class InputBridge {
 
   destroy(): void {
     if (this.disposed) return;
-    this.release();
+    this.release('destroy');
     this.desktop.detach();
     this.touch.off('joystick:position:left', this.showLeftStick);
     this.touch.detach();

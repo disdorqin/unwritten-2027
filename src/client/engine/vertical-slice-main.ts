@@ -507,7 +507,7 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>desktopEnter.removeEventListener('click',enterDesktop));
     const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
     if(coverActive)input.release();
-    const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=!startupRecovery;endCoverLoading();input.release();};
+    const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=!startupRecovery;endCoverLoading();input.release('startup-cover-closed');};
     host.deferCleanup(()=>{if(coverActive){coveredWarmAbort?.abort();closeCover();}});
     host.deferCleanup(() => input.destroy());
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
@@ -590,7 +590,7 @@ async function main(): Promise<void> {
     host.deferCleanup(normalWarmup.cancel);
     // Bound the initial waiting phase. Failure reveals the original host UI,
     // never creates a false ready state or changes the grounding/authority gate.
-    const showStartupRecovery=()=>{startupRecovery=true;if(loadingCover)loadingCover.hidden=false;if(loadingCoverStatus)loadingCoverStatus.textContent='地形资源尚未准备完成，正在重新加载…';document.getElementById('startup-recovery-actions')?.removeAttribute('hidden');input.release();};
+    const showStartupRecovery=()=>{startupRecovery=true;if(loadingCover)loadingCover.hidden=false;if(loadingCoverStatus)loadingCoverStatus.textContent='地形资源尚未准备完成，正在重新加载…';document.getElementById('startup-recovery-actions')?.removeAttribute('hidden');input.release('startup-recovery');};
     const coverWait=coverActive?setTimeout(()=>{if(!coverActive||coveredWarmAbort)return;state.startupPrewarm={status:'failed',steps:0,error:'initial world readiness timed out'};showStartupRecovery();closeCover();},30_000):undefined;
     host.deferCleanup(()=>clearTimeout(coverWait));
     const onDeviceLost = () => {
@@ -605,7 +605,7 @@ async function main(): Promise<void> {
       for(const id of cancelledFresh)loader.unmountChunk(id);
       releasePortalLease();state.domainWorksets.cancelPreparedTarget();
       preparedProtectedArrival=undefined;closedPreparationAbort?.abort();
-      streaming.setPaused(true);input.release();releaseProtectedControls();
+      streaming.setPaused(true);input.release('device-lost');releaseProtectedControls();
       presence.sample(true,sim.pose.east,sim.pose.north,sim.pose.height,sim.pose.yaw,false);
       say(state,'GPU设备丢失：暂停移动、交互及新资源准备。');
     };
@@ -796,7 +796,7 @@ async function main(): Promise<void> {
           recoveringAuthority = true;
           coveredWarmAbort?.abort();normalWarmup.cancel();
           portalAbort?.abort();
-          input.release();
+          input.release('presence-disconnected');
         }
       },
       onSelfJoin: info => {
@@ -1618,7 +1618,7 @@ async function main(): Promise<void> {
       if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
       if(touchJump)touchJump.disabled=coverActive||startupRecovery||deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
       if (transportLocked !== previousTransportLocked) {
-        input.release();
+        input.release('transport-owner-changed');
         previousTransportLocked = transportLocked;
       }
       const activePilot=pilotInput.sync();
@@ -1698,7 +1698,7 @@ async function main(): Promise<void> {
               state.startupPrewarm={status:'failed',steps:0,error:'protected motion owns input'};closeCover();
             }else{
               const controller=new AbortController(),epoch=deviceGeneration,revision=presence.domainRevisionValue,domain=presence.currentDomain;
-              coveredWarmAbort=controller;clearTimeout(coverWait);input.release();
+              coveredWarmAbort=controller;clearTimeout(coverWait);input.release('covered-warmup');
               state.startupPrewarm={status:'preparing',steps:0};
               if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源…';
               const end=sampler.beginLoading(),started=performance.now(),timer=setTimeout(()=>controller.abort(),30_000);

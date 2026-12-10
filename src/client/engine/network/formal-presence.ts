@@ -1,4 +1,5 @@
 import {originalTourTransport} from './original-tour-transport';
+import {createCraterWorkshopBridge,isCraterWorkshopEvent,type CraterWorkshopAction} from './crater-workshop-bridge';
 import {readMineGate,type MineGateStage} from '../../../shared/original-crystal-winch';
 import {readOriginalCreatures,readMineSnowState,type MineSnowState,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
 /**
@@ -182,6 +183,8 @@ export class FormalPresenceClient {
     const h=this.dockHint;
     return h&&h.until>=this.now()&&h.value.domain===this.domain&&h.value.revision===this.domainRevision?h.value:undefined;
   }
+  private readonly workshop:ReturnType<typeof createCraterWorkshopBridge>;
+  private workshopSupported=false;
   private readonly tour:ReturnType<typeof originalTourTransport>;
   private tourSupported=false;
   private readonly cable: ReturnType<typeof createCableTransportBridge>;
@@ -287,6 +290,9 @@ export class FormalPresenceClient {
     // "Illegal invocation" in real browsers (works only in test doubles).
     this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);
     this.now = options.now ?? (() => performance.now());
+    this.workshop=createCraterWorkshopBridge({now:this.now,context:()=>({domain:this.domain,revision:this.domainRevision,pose:this.local,allowed:this.craterWorkshopAvailable}),
+      id:()=>crypto.randomUUID(),send:m=>this.sendEvent(m),clearQueued:id=>{if(this.poll)this.poll.outEvents=this.poll.outEvents.filter(e=>{if(!isCraterWorkshopEvent(e))return true;return JSON.parse(e as string).requestId!==id;});},
+      result:m=>this.options.onEvent?.(m)});
     this.environment=createTownEnvironmentBridge(this.now,message=>this.sendEvent(message));
     this.zodiac=createZodiacActivityBridge(this.now);
     this.spaceMission=createSpaceMissionBridge(this.now);
@@ -423,6 +429,11 @@ export class FormalPresenceClient {
    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.originalSnakeViews.some(a=>a.id===id&&a.pickaxe&&a.hits)||!this.sendPose(0,true))return false;
    return this.undergroundMotion.strikeSnake(id,message=>this.sendEvent(message));
   }
+  get craterWorkshopAvailable(){return this.workshopSupported&&this.haveId&&this.domain==='west'&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&this.publishReady&&!this.legacyTransportLocked&&!this.transfer.pending();}
+  requestCraterWorkshop(action:CraterWorkshopAction,pitch:number){
+    if(!this.craterWorkshopAvailable||this.workshop.busy()||!this.sendPose(0,true,true))return false;
+    return this.workshop.request(action,(this.seq+65535)&65535,this.local.yaw,pitch);
+  }
   get originalOreView(){return this.legacyTransportLocked?undefined:this.undergroundMotion.oreView();}
   get waterlineOreView(){return this.legacyTransportLocked?undefined:this.undergroundMotion.oreView(true);}
   requestOriginalOre(intent:OriginalOreIntent):boolean{
@@ -555,6 +566,7 @@ export class FormalPresenceClient {
   }
 
   private teardown(graceful: boolean): void {
+    this.workshop.clear();this.workshopSupported=false;
     if(this.cableLines.delete(2))this.options.onCableLineChanged?.(2);
     this.environment.disconnect();
     this.zodiac.disconnect();
@@ -627,6 +639,13 @@ export class FormalPresenceClient {
       this.options.onCableLineChanged?.(message.line);
       return;
     }
+    if(message.type==='crater-workshop-view'||message.type==='crater-workshop-receipt'||message.type==='crater-workshop-state'){
+      if(this.haveId&&this.workshopSupported&&this.domain==='west'&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)){
+        if(message.type!=='crater-workshop-state')this.workshop.receive(message);
+        else if(message.domainRevision===this.domainRevision)this.options.onEvent?.(message);
+      }
+      return;
+    }
     if (message.type === 'world-domain-transfer-result') {
       const result = this.transfer.receive(message, reply => {
         const registration = wireDomains.get(reply.domain);
@@ -639,6 +658,7 @@ export class FormalPresenceClient {
         // commit boundary. Never reinterpret a source sample in a target frame.
         if (reply.domain !== this.domain) this.clearRemoteState();
         if (this.poll) this.poll.pendingState = undefined;
+        this.workshop.clear();
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
         this.zodiac.join(this.domain,this.domainRevision);
@@ -844,6 +864,7 @@ export class FormalPresenceClient {
     }
     this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
     this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;
+    this.workshop.clear();this.workshopSupported=message.persistentGuest===true&&message.craterWorkshopSupported===true;
     this.tourSupported=message.persistentGuest===true&&message.originalTourSupported===true;
     this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',message.persistentGuest===true&&this.domain==='town'&&message.originalTourRiding===true);
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
@@ -960,7 +981,8 @@ export class FormalPresenceClient {
     this.sendPose(dt);
   }
 
-  private sendPose(dt: number, force = false): boolean {
+  private sendPose(dt: number, force = false, fresh = false): boolean {
+    if(this.workshop.busy()){if(!force)return false;this.workshop.clear();}
     const active = this.socket;
     if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
@@ -977,7 +999,7 @@ export class FormalPresenceClient {
     const position = this.outgoing.getUint32(2, true);
     const heightYaw = this.outgoing.getUint32(6, true);
     const changed = position !== this.lastPosition || heightYaw !== this.lastHeightYaw;
-    if (force && !changed && this.now() - this.lastPoseSentAt < 500) return true;
+    if (force && !fresh && !changed && this.now() - this.lastPoseSentAt < 500) return true;
     // Overnight/orbit preparation requires a fresh certified foot at the server.
     // Preserve stationary dedupe elsewhere, including ordinary guide/pickup.
     const activePreparationHeartbeat = !force && !changed && !this.moving &&
@@ -1164,7 +1186,7 @@ export class FormalPresenceClient {
         // Session recycled: replay safe events and re-join the room.
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
-        this.spaceMission.disconnect();
+        this.workshop.clear();this.spaceMission.disconnect();
         this.transfer.disconnect();
         channel.session = '';
         this.haveId = false;
@@ -1184,6 +1206,7 @@ export class FormalPresenceClient {
       if (this.poll === channel && !this.feedPollMessages(payload)) throw new Error('invalid poll messages');
     } catch {
       if (this.poll === channel) {
+        this.workshop.clear();
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
       }
