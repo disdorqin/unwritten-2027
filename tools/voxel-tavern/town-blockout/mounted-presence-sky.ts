@@ -104,6 +104,6 @@ export function createMountedPresenceSky(){
   }
  }
  const dreamVisitFor=createSkyDreamVisitPort({active:()=>dreamActive&&!disposed,visit:(_id,_owner,foot)=>ready()?.dreamVisit({east:foot.east,north:foot.north,height:foot.height})??0});
- return {setDreamActive(active:boolean){if(disposed)return false;dreamActive=active;ready()?.dreamPresentation(active);return true;},dreamActive:()=>dreamActive,dreamVisitFor,
+ return {setDreamActive(active:boolean){if(disposed)return false;dreamActive=active;if(active)ready()?.dreamPresentation(true);else host?.dreamPresentation(false);return true;},dreamActive:()=>dreamActive,dreamVisitFor,
   dreamVisit:(f:AircraftPoint)=>dreamActive?ready()?.dreamVisit(f)??0:0,prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;dreamActive=false;host?.dreamPresentation(false);host?.dispose();host=undefined;root.clear();}};
 }
