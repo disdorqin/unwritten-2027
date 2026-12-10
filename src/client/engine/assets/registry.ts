@@ -31,6 +31,7 @@ import {
 } from 'playcanvas';
 import {inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
 import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
+import {createLegacyInstanceColorPort} from './legacy-instance-color';
 
 export interface DecoderConfig {
   draco?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
@@ -416,7 +417,8 @@ export class ContainerRegistry {
       const ownedSubassets=new Set<Asset>();let abandoned=false;
       // The pinned GLB parser consumes image.preprocess; Asset's public
       // declaration narrows its options to crossOrigin despite this hook.
-      const parserOptions = { image: {preprocess:(image:{uri?:string})=>{
+      const instanceColors=createLegacyInstanceColorPort(this.app.graphicsDevice);
+      const parserOptions = { ...instanceColors.hooks, image: {preprocess:(image:{uri?:string})=>{
         if(verifiedInputs){if(image.uri&&!image.uri.startsWith('data:'))image.uri=verifiedInputs.imageUrl(image.uri)}
         else if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
       }}};
@@ -441,7 +443,8 @@ export class ContainerRegistry {
         }
         loadStartedAt = undefined;
       };
-      const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
+      const disposeAsset = () => { instanceColors.destroy();this.app.assets.remove(asset); asset.unload(); };
+      asset.on('unload',()=>instanceColors.destroy());
       const trackSubasset=(sub:Asset)=>{
         if(sub.type!=='texture'||!verifiedInputs?.hashes.has((sub.file as {url?:string}|null)?.url??''))return;
         ownedSubassets.add(sub);
@@ -502,7 +505,7 @@ export class ContainerRegistry {
             if(this.loaded.get(id)!==entry)throw new LoadCancelledError('container retired before instantiate');
             const startedAt = performance.now();
             let entity: Entity;
-            try { entity = resource.instantiateRenderEntity({ name }); }
+            try { entity = resource.instantiateRenderEntity({ name });try{instanceColors.apply(entity);}catch(e){entity.destroy();throw e;} }
             finally { this.recordStage(key.assetId, 'instantiate', startedAt); }
             let set = this.instances.get(id);
             if (!set) { set = new Set(); this.instances.set(id, set); }

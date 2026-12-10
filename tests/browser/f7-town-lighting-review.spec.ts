@@ -7,12 +7,12 @@ test('ordinary production entry renders original town at the authoritative revie
  const ev:any={errors:[],http:[]};
  page.on('pageerror',e=>ev.errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))ev.http.push(r.status()+' '+r.url());});
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const app=s.host.app,p=s.sim.pose,sun=app.root.findByName('original-town-directional-key'),a=app.scene.ambientLight,ground=app.root.findByName('original-town-ground-visual');
- return {pose:p,phase:s.townEnvironment?.phase,ambient:[a.r,a.g,a.b],sun:sun&&{enabled:sun.enabled,intensity:sun.light.intensity,shadows:sun.light.castShadows,direction:[sun.up.x,sun.up.y,sun.up.z]},ground:ground?.children.length,ready:s.loader.hasTraversableChunkAt('town',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,perf:(window as any).__uw4Perf.summary()};});
+ return {pose:p,phase:s.townEnvironment?.phase,ambient:[a.r,a.g,a.b],sun:sun&&{enabled:sun.enabled,intensity:sun.light.intensity,shadows:sun.light.castShadows,direction:[sun.up.x,sun.up.y,sun.up.z]},ground:ground?.children.length,colors:app.root.findComponents('render').flatMap((c:any)=>c.meshInstances??[]).filter((m:any)=>m.instancingData?.vertexBuffer?.format.hasColor).reduce((r:any,m:any)=>({groups:r.groups+1,instances:r.instances+m.instancingData.count}),{groups:0,instances:0}),ready:s.loader.hasTraversableChunkAt('town',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,perf:(window as any).__uw4Perf.summary()};});
  try{
   await page.setViewportSize({width:1280,height:800});await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const s=await read();return !!(s?.ready&&s.pose.grounded&&!s.cover&&s.sun?.enabled&&s.ground>0&&s.ambient[0]>.24);},{timeout:65000}).toBe(true);
   await page.waitForTimeout(800);
-  ev.start=await read();expect(ev.start.sun.shadows).toBe(false);expect(ev.start.sun.direction[1]).toBeGreaterThan(.05);
+  ev.start=await read();expect(ev.start.colors.groups).toBeGreaterThan(40);expect(ev.start.colors.instances).toBeGreaterThan(50000);expect(ev.start.sun.shadows).toBe(false);expect(ev.start.sun.direction[1]).toBeGreaterThan(.05);
   await page.screenshot({path:resolve(out,'lighting-front.png')});
   await page.locator('#desktop-enter').click();await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id)).toBe('app-canvas');
   await page.mouse.move(640,400);await page.mouse.move(880,400,{steps:6});await page.waitForTimeout(350);
