@@ -1,0 +1,20 @@
+/** Isolated restart regression only; never modifies production data. */
+import {createServer} from 'node:http';
+import {resolve,sep} from 'node:path';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
+const scratch=process.env.DEVSPACE_MANAGED_TEMP;
+assert(scratch&&resolve(process.argv[2]!).startsWith(resolve(scratch)+sep),'isolated ledger required');
+const ledger=createAnonymousGuestLedger(resolve(process.argv[2]!),{secureCookie:false});
+const server=createServer((req,res)=>ledger.respond(req,res));
+try{
+ await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
+ const address=server.address();assert(address&&typeof address==='object');
+ const response=await fetch('http://127.0.0.1:'+address.port+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+ assert.equal(response.status,204);
+ const cookie=response.headers.get('set-cookie')!.split(';')[0]!,owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
+ const source=JSON.parse(readFileSync('public/models/world-v4/legacy/original-second-shaft-arrival-r1/support.json','utf8'));
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:'underground/mine-2',revision:2,foot:{...source.lower,yaw:source.frame.yaw}}));
+ ledger.release(binding.principal,owner);console.log(cookie);
+}finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}

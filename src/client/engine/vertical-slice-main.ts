@@ -696,7 +696,7 @@ async function main(): Promise<void> {
     const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),undefined,domain=>loader.portalMetadataRevision(domain));
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
-    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);}
+    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);admittedDomains.add(secondShaftDomain);}
     // Admit verified geometry metadata only; server still owns story/transfer authorization.
     if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
