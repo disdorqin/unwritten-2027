@@ -15,8 +15,9 @@ const outDir = join(scratch, 'client');
 const ledger = join(scratch, 'guest-ledger');
 await mkdir(ledger, { recursive: true });
 const packageOnly=process.argv.includes('--package-only');
-const candidateSha=packageOnly?execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim():undefined;
-if(packageOnly&&execFileSync('git',['status','--porcelain','--untracked-files=no'],{encoding:'utf8'}).trim())throw Error('Package verification requires a clean tracked candidate');
+const packageVerify=packageOnly||process.argv.includes('--verify-package');
+const candidateSha=packageVerify?execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim():undefined;
+if(packageVerify&&execFileSync('git',['status','--porcelain','--untracked-files=no'],{encoding:'utf8'}).trim())throw Error('Package verification requires a clean tracked candidate');
 const skyRestored=process.argv.includes('--sky-restored');
 const floorDown=process.argv.includes('--west-crater-floor-down');
 const floorRoute=(floorDown||process.argv.includes('--west-crater-floor'))?execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',"import {buildBR30NativeRoute} from './tools/verify-b-r30-native-route.ts';const {points,floor}=buildBR30NativeRoute();console.log(JSON.stringify({points,floor}));"],{encoding:'utf8'}).trim():undefined;
@@ -54,12 +55,13 @@ server.stderr.on('data',d=>process.stderr.write(d));
 try {
   for(let i=0;i<900&&!origin;i++){if(server.exitCode!==null)throw Error('candidate server exited');await new Promise(r=>setTimeout(r,100));}
   if(!origin)throw Error('candidate server did not listen');
-  if(packageOnly){
+  if(packageVerify){
     const receipt=await verifyV4Package(origin,outDir,candidateSha,p=>execFileSync('git',['show',candidateSha+':'+p],{maxBuffer:32*1024*1024}));
     await mkdir(join(scratch,'evidence'),{recursive:true});
     await writeFile(join(scratch,'evidence','exact-v4-package.json'),JSON.stringify(receipt,null,2));
     console.log(JSON.stringify(receipt));
-  }else{
+  }
+  if(!packageOnly){
   const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(process.argv.includes('--mountain-approach')?['tests/browser/d-mountain-approach.spec.ts']:skyRestored?['tests/browser/d-sky-restored.spec.ts']:(process.argv.includes('--west-crater-walk')||process.argv.includes('--west-crater-rim')||process.argv.includes('--west-crater-floor')||floorDown)?['tests/browser/d-west-crater-walk.spec.ts']:process.argv.includes('--covered-prewarm')?['tests/browser/d-covered-prewarm-host.spec.ts']:mirrorRuntime?['tests/browser/d-mirror-runtime.spec.ts']:officeRuntime?['tests/browser/d-office-runtime.spec.ts']:joinedHost?['tests/browser/d-joined-underground-host.spec.ts']:coreVisual?['tests/browser/d-p01-original-core-visual.spec.ts']:both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:fullHlod?['tests/browser/c-full-hlod-single-host.spec.ts']:full?['tests/browser/c-full-closed-single-host.spec.ts']:textures?['tests/browser/c-p01-texture-single-host.spec.ts']:meshopt?['tests/browser/c-p01-meshopt-single-host.spec.ts']:hlod?['tests/browser/c-p01-hlod-single-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--device-recovery')?['tests/browser/d-device-recovery.spec.ts']:(process.argv.includes('--zodiac-ox-play')||process.argv.includes('--zodiac-ox-recover'))?['tests/browser/d-zodiac-ox-play.spec.ts']:process.argv.includes('--zodiac-source-survey')?['tests/browser/d-zodiac-source-survey.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
     {env:{...env,JA02_BASE_URL:origin,JA02_EVIDENCE_DIR:join(scratch,'evidence'),UW4_ZODIAC_RECOVER:process.argv.includes('--zodiac-ox-recover')?'1':'0',UW4_WEST_RIM:process.argv.includes('--west-crater-rim')?'1':'0',UW4_WEST_FLOOR:floorRoute?'1':'0',UW4_WEST_FLOOR_DOWN:floorDown?'1':'0',...(skyCookie?{UW4_SKY_TEST_COOKIE:skyCookie}:{}),...(floorRoute?{UW4_WEST_FLOOR_ROUTE:floorRoute}:{}),...(fullHlod?{UW4_FULL_HLOD_KIND:fullHlod}:{})},stdio:'inherit'});
   const [code]=await once(test,'exit');
