@@ -4,6 +4,7 @@ import {townOutdoorWeatherFieldAt} from '../../../../tools/voxel-tavern/town-blo
 import {townWeatherAreaAt,townWeatherExposureFor} from '../../../../tools/voxel-tavern/town-blockout/town-weather-exposure';
 import {ceremonyStateAt} from '../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 import type {createTownEnvironmentBridge} from '../network/town-environment-bridge';
+import {townGroundVisualFor} from './legacy-town-ground-visual';
 
 type Environment=ReturnType<ReturnType<typeof createTownEnvironmentBridge>['snapshot']>;
 type Foot={east:number;north:number;height:number};
@@ -28,6 +29,7 @@ export function sampleTownEnvironment(env:Environment,domain:string,foot:Foot,so
  const fogFar=Math.max(.1,weather.fogFar*sky.fogFarScale);
  return {weather:env.weather.weather,phase:sky.phaseName,skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,blend),
   fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,blend),
+  snowCover:weather.targetCover,snowPilingRate:weather.pilingRate,daylight:sky.daylight,
   fogNear:Math.min(fogFar-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar,
   ambientColor:sky.ambientColor,ambientIntensity:sky.ambientIntensity*sky.exposure,
   sunColor:sky.sunColor,sunDirection:sky.sunDirection,sunIntensity:sky.sunIntensity*sky.exposure,
@@ -61,6 +63,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
    app.scene.fog.start=original.fogStart;app.scene.fog.end=original.fogEnd;
   }
   sun.enabled=false;applied=false;last=undefined;
+  townGroundVisualFor(app)?.setSnowWeather(undefined,false);
  }
  function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string){
   const next=sampleTownEnvironment(env,domain,foot,ready,roomId);
@@ -73,6 +76,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   const [x,y,z]=next.sunDirection;sun.setPosition(x*300,y*300,z*300);sun.lookAt(0,0,0);
   // PlayCanvas directional light emits along local -Y (not camera -Z).
   sun.rotateLocal(90,0,0);sun.enabled=true;
+  townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
   applied=true;last=next;
  }
  return {apply,reset,destroy(){reset();sun.destroy();},current:()=>last};

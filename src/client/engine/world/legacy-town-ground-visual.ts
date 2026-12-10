@@ -6,9 +6,22 @@
 import {Entity,Mesh,MeshInstance,StandardMaterial,type Application} from 'playcanvas';
 import {createTerrainGrid,layout,waterHeight,worldBounds,gridStep,type TerrainGridSamples} from '../../../../tools/voxel-tavern/town-blockout/terrain';
 import {createTownWater} from '../../../../tools/voxel-tavern/town-blockout/town-water';
+import {advanceWeatherCover} from '../../../../tools/voxel-tavern/town-blockout/town-weather';
 const span=64;
 const width=worldBounds.width/gridStep+1,depth=worldBounds.depth/gridStep+1;
 const palette=[[216,225,239],[154,136,124],[188,172,151],[199,183,149],[120,184,217]];
+const snowPalette=[Math.round(.93*255),Math.round(.96*255),255];
+/** Same linear mix as the original 3.x terrain shader: vColor.rgb is mixed
+ * toward vec3(.93,.96,1.0) by snowRetention * townSnowCover. */
+export function blendTerrainSnowColors(colors:Uint8Array,snow:Uint8Array,cover:number){
+ if(colors.length%4||snow.length*4!==colors.length)throw Error('invalid original snow retention mask');
+ const amount=Math.max(0,Math.min(1,Number.isFinite(cover)?cover:0)),out=new Uint8Array(colors.length);
+ for(let i=0;i<snow.length;i++){const t=snow[i]!/255*amount,j=i*4;
+  for(let c=0;c<3;c++)out[j+c]=Math.round(colors[j+c]!*(1-t)+snowPalette[c]!*t);
+  out[j+3]=colors[j+3]!;
+ }
+ return out;
+}
 type Rect={west:number;east:number;south:number;north:number};
 type Tile={id:string;rect:Rect};
 type Owner={id:string;scope:Rect};
@@ -18,15 +31,21 @@ export function buildLegacyTownGroundTile(samples:TerrainGridSamples,rect:Rect,d
  ![west,east,south,north].every(Number.isInteger)||west<0||south<0||east>worldBounds.width||north>worldBounds.depth||east<=west||north<=south||east-west>span||north-south>span)throw Error('invalid original terrain tile');
  const columns=east-west+1,rows=north-south+1;
  const dense=detailed?new Uint16Array(columns*rows):undefined,map=detailed?undefined:new Map<number,number>();
- const positions:number[]=[],normals:number[]=[],colors:number[]=[],indices:number[]=[];
+ const positions:number[]=[],normals:number[]=[],colors:number[]=[],snow:number[]=[],indices:number[]=[];
  const id=(e:number,n:number)=>n*width+e;
  const h=(e:number,n:number)=>samples.elevation[id(Math.max(0,Math.min(worldBounds.width,e)),Math.max(0,Math.min(worldBounds.depth,n)))]!;
  function vertex(e:number,n:number){
   const k=id(e,n),slot=(n-south)*columns+(e-west);if(dense){const cached=dense[slot]!;if(cached)return cached-1}else{const old=map!.get(k);if(old!==undefined)return old;}
   const i=positions.length/3,level=h(e,n),dx=(h(e+1,n)-h(e-1,n))/2,dn=(h(e,n+1)-h(e,n-1))/2,l=Math.hypot(dx,1,dn),rgb=palette[samples.surfaces[k]!]??palette[0]!;
   positions.push(e-west,level,-(n-south));normals.push(-dx/l,1/l,dn/l);
-  const shade=1-.025*(1+Math.sin(e*83.01+n*39.17));
-  colors.push(Math.round(rgb[0]!*shade),Math.round(rgb[1]!*shade),Math.round(rgb[2]!*shade),255);if(dense)dense[slot]=i+1;else map!.set(k,i);return i;
+  const variation=.025*(1+Math.sin(e*83.01+n*39.17)),shade=1-variation;
+  colors.push(Math.round(rgb[0]!*shade),Math.round(rgb[1]!*shade),Math.round(rgb[2]!*shade),255);
+  // Baked per-vertex equivalent of the original triangle snowRetention mask:
+  // natural snow gathers most, packed surface half, water/roads stay clear.
+  const surface=samples.surfaces[k]!;
+  const retention=surface===0?Math.round(211+17*variation):surface===1?Math.round(43+12*variation):surface===2?27:surface===3?18:0;
+  snow.push(level>waterHeight+.08?retention:0);
+  if(dense)dense[slot]=i+1;else map!.set(k,i);return i;
  }
  function cell(e:number,n:number){if(excluded?.(e,n))return;const a=vertex(e,n),b=vertex(e+1,n),c=vertex(e,n+1),d=vertex(e+1,n+1);indices.push(a,b,c,b,d,c);}
  if(detailed){for(let n=south;n<north;n++)for(let e=west;e<east;e++)cell(e,n);}
@@ -40,7 +59,7 @@ export function buildLegacyTownGroundTile(samples:TerrainGridSamples,rect:Rect,d
   const center=vertex(Math.floor((e+r)/2),Math.floor((n+t)/2));
   for(let i=0;i<edge.length;i++)indices.push(center,edge[i]!,edge[(i+1)%edge.length]!);
  }
- return {positions:new Float32Array(positions),normals:new Float32Array(normals),colors:new Uint8Array(colors),indices:new Uint16Array(indices)};
+ return {positions:new Float32Array(positions),normals:new Float32Array(normals),colors:new Uint8Array(colors),snow:new Uint8Array(snow),indices:new Uint16Array(indices)};
 }
 /** Restore the original 3.x water surface, which 4.0 only carried as a
  * terrain colour. Same river shoreline source, same inlet segment, same
@@ -67,6 +86,10 @@ export function buildOriginalTownWaterVisual(samples:TerrainGridSamples){
  for(let i=1;i<normals.length;i+=3)normals[i]=1;
  return {positions:new Float32Array(positions),normals,triangles:positions.length/9};
 }
+const visuals=new WeakMap<Application,{setSnowWeather:(weather:{targetCover:number;pilingRate:number}|undefined,active:boolean)=>void}>();
+/** Read-only presentation hook for the already-owned town ground. The
+ * environment host drives it; no second snow authority or gameplay field. */
+export function townGroundVisualFor(app:Application){return visuals.get(app)}
 const overlap=(a:Rect,b:Rect)=>a.west<b.east&&a.east>b.west&&a.south<b.north&&a.north>b.south;
 const distance=(a:Rect,e:number,n:number)=>Math.hypot(Math.max(a.west-e,0,e-a.east),Math.max(a.south-n,0,n-a.north));
 /** One shared material, bounded near precision, incremental far presentation.
@@ -90,8 +113,9 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
  const tiles:Tile[]=[];
  for(let n=Math.max(0,Math.floor(bounds.south/span)*span);n<Math.min(worldBounds.depth,bounds.north);n+=span)for(let e=Math.max(0,Math.floor(bounds.west/span)*span);e<Math.min(worldBounds.width,bounds.east);e+=span)
   tiles.push({id:e+','+n,rect:{west:e,east:Math.min(e+span,worldBounds.width,Math.ceil(bounds.east)),south:n,north:Math.min(n+span,worldBounds.depth,Math.ceil(bounds.north))}});
- const live=new Map<string,{entity:Entity;mesh?:Mesh;detailed:boolean;ownerKey:string}>();
+ const live=new Map<string,{entity:Entity;mesh?:Mesh;rawColors?:Uint8Array;snow?:Uint8Array;detailed:boolean;ownerKey:string}>();
  let owners:Owner[]=[],ridgeOwns:((e:number,n:number)=>boolean)|undefined,enabled=false,disposed=false;
+ let snowCover=0,lastAppliedSnow=0,lastWeatherAt=Date.now();
  function remove(id:string){const old=live.get(id);if(!old)return;live.delete(id);old.entity.destroy();old.mesh?.destroy();}
  function setOwners(mask:typeof ridgeOwns,active:Owner[]){ridgeOwns=mask;owners=active;}
  function setMounted(value:boolean){
@@ -119,12 +143,25 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
   const mask=ridgeOwns&&selected.length?(x:number,z:number)=>ridgeOwns!(x,z)&&selected.some(o=>x>=o.scope.west&&x<o.scope.east&&z>=o.scope.south&&z<o.scope.north):undefined;
   const data=buildLegacyTownGroundTile(samples,t.rect,detailed,mask),entity=new Entity('canonical-town-terrain:'+t.id);let mesh:Mesh|undefined;
   try{entity.setLocalPosition(t.rect.west,0,-t.rect.south);if(data.indices.length){
-    mesh=new Mesh(app.graphicsDevice);mesh.setPositions(data.positions);mesh.setNormals(data.normals);mesh.setColors32(data.colors);mesh.setIndices(data.indices);mesh.update();
+    mesh=new Mesh(app.graphicsDevice);mesh.setPositions(data.positions);mesh.setNormals(data.normals);
+    mesh.setColors32(blendTerrainSnowColors(data.colors,data.snow,snowCover));mesh.setIndices(data.indices);mesh.update();
     entity.addComponent('render',{meshInstances:[new MeshInstance(mesh,material,entity)],castShadows:false,receiveShadows:true});
    }
-   root.addChild(entity);remove(t.id);live.set(t.id,{entity,mesh,detailed,ownerKey:key});
+   root.addChild(entity);remove(t.id);live.set(t.id,{entity,mesh,rawColors:data.colors,snow:data.snow,detailed,ownerKey:key});
   }catch(e){entity.destroy();mesh?.destroy();throw e;}
  }
- function destroy(){if(disposed)return;disposed=true;for(const id of [...live.keys()])remove(id);root.destroy();material.destroy();waterMesh.destroy();water.destroy();}
- return {root,setMounted,setOwners,coversAt,readyAt,step,destroy,count:()=>live.size,waterTriangles:()=>waterData.triangles};
+ function setSnowWeather(weather:{targetCover:number;pilingRate:number}|undefined,_active:boolean){
+  if(disposed)return;
+  const now=Date.now(),dt=Math.max(0,Math.min(1,(now-lastWeatherAt)/1000));lastWeatherAt=now;
+  snowCover=advanceWeatherCover(snowCover,dt,weather??{targetCover:0,pilingRate:0});
+  if(Math.abs(snowCover-lastAppliedSnow)<.02)return;
+  lastAppliedSnow=snowCover;
+  for(const tile of live.values())if(tile.mesh&&tile.rawColors&&tile.snow){
+   tile.mesh.setColors32(blendTerrainSnowColors(tile.rawColors,tile.snow,snowCover));tile.mesh.update();
+  }
+ }
+ const controller={setSnowWeather};
+ visuals.set(app,controller);
+ function destroy(){if(disposed)return;disposed=true;if(visuals.get(app)===controller)visuals.delete(app);for(const id of [...live.keys()])remove(id);root.destroy();material.destroy();waterMesh.destroy();water.destroy();}
+ return {root,setMounted,setOwners,coversAt,readyAt,step,setSnowWeather,destroy,count:()=>live.size,waterTriangles:()=>waterData.triangles};
 }

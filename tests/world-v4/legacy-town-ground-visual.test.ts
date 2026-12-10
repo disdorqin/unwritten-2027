@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {buildLegacyTownGroundTile,buildOriginalTownWaterVisual} from '../../src/client/engine/world/legacy-town-ground-visual';
+import {buildLegacyTownGroundTile,buildOriginalTownWaterVisual,blendTerrainSnowColors} from '../../src/client/engine/world/legacy-town-ground-visual';
 import {worldBounds,createTerrainGrid,layout,waterHeight} from '../../tools/voxel-tavern/town-blockout/terrain';
 import {createTownWater} from '../../tools/voxel-tavern/town-blockout/town-water';
 const W=worldBounds.width+1,D=worldBounds.depth+1;
@@ -31,4 +31,20 @@ test('original river and lake inlet water surface survives migration at the same
  const corner=(su:number,sw:number)=>[cx+su*halfLength*ux+sw*halfWidth*wx,waterHeight,cz+su*halfLength*uz+sw*halfWidth*wz];
  const expected=[corner(-1,-1),corner(-1,1),corner(1,-1),corner(1,-1),corner(-1,1),corner(1,1)].flat();
  for(let i=0;i<expected.length;i++)assert.ok(Math.abs(water.positions[first+i]!-expected[i]!)<1e-3);
+});
+test('original terrain snow retention is baked per vertex and blends like the 3.x shader',()=>{
+ const rect={west:192,east:200,south:128,north:136};
+ const natural={elevation:new Float32Array(W*D).fill(12),surfaces:new Uint8Array(W*D)};
+ const tile=buildLegacyTownGroundTile(natural,rect,true);
+ assert.equal(tile.snow.length*4,tile.colors.length);
+ assert(tile.snow.every(v=>v>=211&&v<=228));
+ const submerged={elevation:new Float32Array(W*D).fill(4),surfaces:new Uint8Array(W*D)};
+ assert(buildLegacyTownGroundTile(submerged,rect,true).snow.every(v=>v===0));
+ const road={elevation:new Float32Array(W*D).fill(12),surfaces:new Uint8Array(W*D).fill(4)};
+ assert(buildLegacyTownGroundTile(road,rect,true).snow.every(v=>v===0));
+ const raw=new Uint8Array([100,100,100,255,0,0,0,255]),mask=new Uint8Array([255,0]);
+ const half=blendTerrainSnowColors(raw,mask,.5);
+ assert.deepEqual([...half.subarray(0,4)],[169,173,178,255]);
+ assert.deepEqual([...half.subarray(4,8)],[0,0,0,255]);
+ assert.throws(()=>blendTerrainSnowColors(raw,new Uint8Array([1]),.5));
 });
