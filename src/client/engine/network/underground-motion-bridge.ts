@@ -152,7 +152,11 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if(intent?.action!=='snow-combat'||domain!=='underground/mine'||!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
   return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent}));
  }
- return {snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
+ function crystalWinch(send:(message:string)=>boolean){
+  if(domain!=='underground/mine'||!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent:{action:'crystal-gate',operation:'open-mine',expectedRevision:0}}));
+ }
+ return {crystalWinch,snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
   presentation():UndergroundTripPresentation|undefined{
    const age=now()-tripAt;
    if(!connected||!owned||pending||recovering||!trip||!Number.isFinite(age)||age<0||age>5000)return;

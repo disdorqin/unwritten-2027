@@ -1,3 +1,4 @@
+import {mineWinchArt} from '../../../shared/original-crystal-winch';
 import {originalMineFrontier} from '../physics/original-mine-frontier';
 import {snowSiteVisual} from '../../../shared/original-mine-encounter-pins';
 import {waterlineSupport,waterlineVisual} from '../../../shared/original-workface-pins';
@@ -45,7 +46,7 @@ export async function loadOriginalLowerReturn(signal:AbortSignal,bed:SupportSurf
    const propsId='original-first-mine-workface-props';
    c.assets!.push({assetId:propsId,kind:'fixed-static',revision:workfaceVisual.sha256,visual:{materialFamily:'original-mine-props',lods:[{level:0,uri:workfaceVisual.uri,sha256:workfaceVisual.sha256,byteLength:workfaceVisual.bytes}]},collision:{uri:'',supportRequired:false}});
    c.instances.push({instanceId:propsId+'.scene',assetId:propsId,chunkId,domainId,transform:{position:[0,0,0],rotation:[0,0,0,1],scale:[1,1,1]}});
-   for(const [lateId,visual] of [['original-mine-waterline-props',waterlineVisual],['original-mine-snow-sources',snowSiteVisual]] as const){
+   for(const [lateId,visual] of [['original-mine-waterline-props',waterlineVisual],['original-mine-snow-sources',snowSiteVisual],['original-crystal-gate-winch',mineWinchArt]] as const){
    c.assets!.push({assetId:lateId,kind:'fixed-static',revision:visual.sha256,visual:{materialFamily:'original-mine-props',lods:[{level:0,uri:visual.uri,sha256:visual.sha256,byteLength:visual.bytes}]},collision:{uri:'',supportRequired:false}});
    c.instances.push({instanceId:lateId+'.scene',assetId:lateId,chunkId,domainId,transform:{position:[0,0,0],rotation:[0,0,0,1],scale:[1,1,1]}});
    }
@@ -55,5 +56,5 @@ export async function loadOriginalLowerReturn(signal:AbortSignal,bed:SupportSurf
  const camp=await loadOriginalCampRecovery(p,read);signal.throwIfAborted();
  registry.chunks.push(...camp.registry.chunks);
  for(const [id,s] of camp.sourceGridSurfaces)sourceGridSurfaces.set(id,s);
- return {registry,sourceGridSurfaces,visualDependencies:new Map([...assets.map(a=>[a.uri,[a]] as [string,VerifiedVisualPin[]]),...camp.visualDependencies,[workfaceVisual.uri,[workfaceVisual]],[waterlineVisual.uri,[waterlineVisual]],[snowSiteVisual.uri,[snowSiteVisual]]]),waypoints:link.waypoints,camp};
+ return {registry,sourceGridSurfaces,visualDependencies:new Map([...assets.map(a=>[a.uri,[a]] as [string,VerifiedVisualPin[]]),...camp.visualDependencies,[workfaceVisual.uri,[workfaceVisual]],[waterlineVisual.uri,[waterlineVisual]],[snowSiteVisual.uri,[snowSiteVisual]],[mineWinchArt.uri,[mineWinchArt]]]),waypoints:link.waypoints,camp};
 }
