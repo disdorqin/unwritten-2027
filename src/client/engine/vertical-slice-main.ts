@@ -513,7 +513,7 @@ async function main(): Promise<void> {
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
     // it (never auto: the player must click/tap back in).
     const resumeInput = (event:PointerEvent) => {
-      if(coverActive||!event.isTrusted)return;
+      if(coverActive||startupRecovery||!event.isTrusted)return;
       if(event.pointerType==='mouse')canvas.focus({preventScroll:true});
       input.resumeFromUserGesture();
     };
@@ -521,7 +521,7 @@ async function main(): Promise<void> {
     canvas.addEventListener('pointerdown', resumeInput, true);
     host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput, true));
     const resumeFromKey = (e: KeyboardEvent) => {
-      admitWalkKey(e,canvas,input,!coverActive);
+      admitWalkKey(e,canvas,input,!coverActive&&!startupRecovery);
     };
     window.addEventListener('keydown', resumeFromKey);
     host.deferCleanup(() => window.removeEventListener('keydown', resumeFromKey));
@@ -1121,7 +1121,7 @@ async function main(): Promise<void> {
     };
     const atPlazaStand=()=>plazaFireworksOffer(presence.currentDomain,sim.pose,()=>certifiedPortalFoot('town',sim.pose)!==undefined);
     const triggerInteraction = () => {
-      if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.tourOffer&&(presence.tourOffer==='exit'||worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('town',sim.pose)!==undefined)&&presence.requestTourRide())return true;
       if (cableRepairAction()) return true;
       const cable=eligibleCableDock();
@@ -1524,11 +1524,11 @@ async function main(): Promise<void> {
         visibilityResumed = false;
       }
       if (pageVisible) streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
-      if (pageVisible&&!coverActive) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
+      if (pageVisible&&!coverActive&&!startupRecovery) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
       const drain = state.streaming.drainFrame();
       if (pageVisible) sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
         completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending });
-      if(!coverActive)input.update();
+      if(!coverActive&&!startupRecovery)input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       // The original authority requires <=6m/s while circling. Keep both
@@ -1813,14 +1813,14 @@ async function main(): Promise<void> {
         state.townEnvironment=townEnvironmentHost.current();
       }
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
-        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
 
       presence.update(dt);originalTourArtFor(host.app.root)?.render(performance.now());
       // No per-frame roster copy or entity walk while the published
       // remote actor view is unchanged. Removal/transfer/reconnect changes
       // the revision too; do not leave stale avatars behind.
       if(remoteActorsRevision!==presence.remoteActorsRevision){remotes.sync(presence.remoteActors());remoteActorsRevision=presence.remoteActorsRevision;}
-      sampler.setPhase(deviceWasLost||recoveringAuthority?'recovering':coverActive||!worldGroundReady||pendingTransferDomain||state.domainWorksets.pending?'loading':'active');
+      sampler.setPhase(deviceWasLost||recoveringAuthority?'recovering':coverActive||startupRecovery||!worldGroundReady||pendingTransferDomain||state.domainWorksets.pending?'loading':'active');
       if (++frame % 30 === 0) renderDiag(state);
     };
     if(coverActive||passiveDisplay||!!loadingCover&&!params.has('prepare')){

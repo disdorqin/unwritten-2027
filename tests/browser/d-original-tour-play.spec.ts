@@ -4,16 +4,17 @@ import {test,expect} from '@playwright/test';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
+import {readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 test('ordinary plaza spawn to original station, real train and next-stop exit',async({page})=>{
  test.setTimeout(220000);
  const out=resolve(process.env.JA02_EVIDENCE_DIR!),source=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
- await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[],authority:[]};
+ await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[],authority:[],acceptedFeet:[]};
  const save=()=>writeFile(resolve(out,'d-original-tour-play.json'),JSON.stringify(evidence,null,2));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
  page.on('websocket',ws=>{
   ws.on('framesent',f=>{if(typeof f.payload==='string'&&f.payload.includes('"tour-rail-action"'))evidence.actions.push(JSON.parse(f.payload));});
-  ws.on('framereceived',f=>{if(typeof f.payload!=='string')return;try{const m=JSON.parse(f.payload);if(m.type==='tour-rail-runtime')evidence.runtime.push(m);if(['tour-rail-result','tour-rail-dock','world-domain-motion-status','world-domain-foot','world-domain-motion-correction'].includes(m.type))evidence.authority.push(m);}catch{}});
+  ws.on('framereceived',f=>{if(typeof f.payload!=='string'){const p=readCandidateFoot(f.payload);if(p)evidence.acceptedFeet.push({revision:p.revision,seq:p.record.seq,east:p.record.east/100,north:p.record.north/100,height:p.record.height/100});return;}try{const m=JSON.parse(f.payload);if(m.type==='tour-rail-runtime')evidence.runtime.push(m);if(['tour-rail-result','tour-rail-dock','world-domain-motion-status','world-domain-foot','world-domain-motion-correction'].includes(m.type))evidence.authority.push(m);}catch{}});
  });
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s?.presence)return null;const p=s.sim.pose,d=s.presence.currentDomain;
   return {pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
@@ -98,6 +99,14 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
   for(const p of plan.route.slice(1))await walk(p.east,p.north);
   await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<.5&&Math.abs(p.pose.height-15.91)<.06);},{timeout:5000}).toBe(true);
   evidence.atStation=await read();await save();
+  await expect.poll(()=>evidence.acceptedFeet.some((p:any)=>p.revision===0&&Math.hypot(p.east-evidence.atStation.pose.east,p.north-evidence.atStation.pose.north)<.28&&Math.abs(p.height-15.91)<.06),{timeout:5000}).toBe(true);
+  evidence.acceptedStation=evidence.acceptedFeet.filter((p:any)=>Math.hypot(p.east-271.5,p.north-180)<.5&&Math.abs(p.height-15.91)<.06).at(-1);
+  await save();
+  if(process.env.UW4_RAIL_APPROACH_ONLY==='1'){
+    await page.reload({waitUntil:'domcontentloaded'});
+    await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.cover&&p.status==='connected'&&p.restored&&Math.hypot(p.restored.east-271.5,p.restored.north-180)<.5&&Math.abs(p.restored.height-15.91)<.06);},{timeout:50000}).toBe(true);
+    evidence.restoredStation=await read();expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);return;
+  }
   const next=source.clockAt(Date.now()).timetable('plaza');evidence.waitSeconds=next.seconds;
   // Keep natural wall time. Do not alter the shared timetable to hide a failure.
   if(next.seconds>120)throw Error('station reached, natural timetable wait exceeds isolated test budget: '+next.seconds);
