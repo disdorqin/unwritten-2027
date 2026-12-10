@@ -1,7 +1,7 @@
 --- a/src/client/engine/vertical-slice-main.ts
 +++ b/src/client/engine/vertical-slice-main.ts
 @@ -1,3 +1,4 @@
-+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots} from './world/original-second-shaft';
++import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,secondShaftArrivalMounted} from './world/original-second-shaft';
  import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
  import {loadOriginalTourSelection,retireMisplacedTourStation} from './world/original-tour-intake';
  import {originalTourPackagePins,originalTourTrackAsset,originalTourTrackChunk} from '../../shared/world-v4/original-tour-package';
@@ -16,7 +16,15 @@
      const tryFirstBed=mountainIntakeGate(()=>loadOriginalFirstBed(mountainAbort.signal),selection=>{
        if(mountainAbort.signal.aborted)return;
        loader.indexVerifiedSelection(selection);firstFallOwner=originalFirstBedChunk;installedBed=selection.sourceGridSurfaces.get(originalFirstBedChunk);if(!winchAnchors.length)prepareWell=selection.prepareWinch;
-@@ -1641,6 +1646,10 @@
+@@ -1305,6 +1310,7 @@
+     };
+     const poolBedReady=(lease?:PreparedWorkset)=>certifyFirstFallBed(firstFallOwner,support,f=>certifiedPortalFoot(f.domainId,f)!==undefined,lease);
+     const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
++      if(kind==='lift'&&domain===secondShaftDomain&&!secondShaftArrivalMounted(lease.chunkIds,loader.getSlot(secondShaftChunk)?.mounted?.roots))return false;
+       if(kind==='reconnect-fire'&&(domain!=='underground/mine'||!lease.chunkIds.includes(campRecoveryChunk)))return false;
+       if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&poolBedReady(lease);
+       return foot.height!==undefined&&lease.query({domainId:domain,...foot,height:foot.height})&&certifiedPortalFoot(domain,foot)!==undefined;
+@@ -1641,6 +1647,10 @@
        const restoreOriginalCamp=groundingMode==='authoritative'&&!recoveringAuthority&&!deviceWasLost;
        if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&presence.currentDomain===firstFallBed.domainId&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
        if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());

@@ -19,3 +19,7 @@ assert.ok(cast(station,false).some(y=>Math.abs(y)<.026));assert.ok(!cast(station
 const roots=['plate','cage'].map(k=>({name:secondShaftChunk+'.'+k,enabled:true})),t={kind:'lift',tripId:1,sourceRevision:4,sourceDomain:'underground/mine',targetDomain:'underground/mine-2',travelMs:25000,elapsedMs:123} as const;
 for(const [trip,receipt,want] of [[undefined,false,[true,false]],[t,false,[false,false]],[{...t,elapsedMs:25000},false,[true,false]],[{...t,elapsedMs:25000},true,[true,true]]] as const){syncSecondShaftRoots(roots,trip,receipt);assert.deepEqual(roots.map(r=>r.enabled),want)}
 console.log('PASS: four pins; source grid/docks; serialized station floor, aperture and plate rays; guarded docked lift presentation');
+const {secondShaftArrivalMounted}=await import('../../src/client/engine/world/original-second-shaft');
+const entities=['station','plate','cage'].map(k=>({name:secondShaftChunk+'.'+k,enabled:k==='station'}));
+assert.equal(secondShaftArrivalMounted([],entities),false);assert.equal(secondShaftArrivalMounted([secondShaftChunk],undefined),false);
+assert.equal(secondShaftArrivalMounted([secondShaftChunk],entities.slice(1)),false);assert.equal(secondShaftArrivalMounted([secondShaftChunk],entities),true);

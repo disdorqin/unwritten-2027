@@ -34,3 +34,7 @@ export async function loadOriginalSecondShaft(signal:AbortSignal,get=async(u:str
  sample:(e,n)=>valid(e,n)?{heightH:h,normal:[0,0,1]}:null,walkSupport:({east,north,standH,maxStep,radius})=>!valid(east,north)?undefined:radius<=.4&&Math.abs(standH-h)<=maxStep?h:null});
  registry.chunks.push(chunk);return {registry,visualDependencies,sourceGridSurfaces};
 }
+/** Additional lower-lift guard. Never constitutes a transfer grant; the host still requires its live lease and certified foot. */
+export function secondShaftArrivalMounted(lease:readonly string[],roots:readonly Root[]|undefined){
+ return lease.includes(secondShaftChunk)&&!!roots&&['station','plate','cage'].every(k=>roots.some(r=>r.name===secondShaftChunk+'.'+k&&(k!=='station'||r.enabled)));
+}
