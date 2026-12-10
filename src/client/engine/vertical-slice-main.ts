@@ -1,3 +1,4 @@
+import {originalTourArtFor} from './world/original-tour-host-art';
 import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalOrbitalDoor} from './world/original-orbital-door';
 import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
@@ -733,6 +734,8 @@ async function main(): Promise<void> {
         const exact=domain==='sky'?originalSkyWireFoot(foot,support):domain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(foot,support):undefined;
         return exact?.original?(exact.foot?{...exact.foot,yaw:foot.yaw}:undefined):{...foot};
       },
+      originalTourArtReady:()=>!!originalTourArtFor(host.app.root),
+      observeOriginalTourClock:(ms,receipt)=>{originalTourArtFor(host.app.root)?.observe(ms,receipt);},
       allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
@@ -1080,6 +1083,7 @@ async function main(): Promise<void> {
     const atPlazaStand=()=>plazaFireworksOffer(presence.currentDomain,sim.pose,()=>certifiedPortalFoot('town',sim.pose)!==undefined);
     const triggerInteraction = () => {
       if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if(presence.tourOffer&&(presence.tourOffer==='exit'||worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('town',sim.pose)!==undefined)&&presence.requestTourRide())return true;
       if (cableRepairAction()) return true;
       const cable=eligibleCableDock();
       if(cable){
@@ -1633,7 +1637,7 @@ async function main(): Promise<void> {
         const domain=presence.currentDomain,transportPrediction=presence.legacyTransportStreamPoint;
         // While the accepted upper cabin owns movement, follow it for residency
         // only. Keep the old walking foot as a prediction, never as the active deck.
-        const followsCabin=presence.cableRideState.ride?.line===2&&transportPrediction?.domainId===domain;
+        const followsCabin=(!!presence.cableRideState.ride||!!presence.occupiedTourSeat)&&transportPrediction?.domainId===domain;
         const streamFoot=followsCabin&&transportPrediction?transportPrediction:pose;
         const predicted = predictStreamFoot(streamFoot, previousStreamPose, elapsed, 1.5);
         previousStreamPose = { east: streamFoot.east, north: streamFoot.north, height: streamFoot.height };
@@ -1725,7 +1729,8 @@ async function main(): Promise<void> {
         const mineral = canInteract?mineOreOffer():undefined;
         const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
-        const label = repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
+        const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
+        const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
@@ -1768,7 +1773,7 @@ async function main(): Promise<void> {
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
 
-      presence.update(dt);
+      presence.update(dt);originalTourArtFor(host.app.root)?.render(performance.now());
       // No per-frame roster copy or entity walk while the published
       // remote actor view is unchanged. Removal/transfer/reconnect changes
       // the revision too; do not leave stale avatars behind.

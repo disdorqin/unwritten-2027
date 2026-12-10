@@ -1,3 +1,4 @@
+import {originalTourTransport} from './original-tour-transport';
 import {readMineGate,type MineGateStage} from '../../../shared/original-crystal-winch';
 import {readOriginalCreatures,readMineSnowState,type MineSnowState,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
 /**
@@ -125,6 +126,8 @@ export interface FormalPresenceOptions {
   onRosterChange?(): void;
   /** Host scene/route admission. Absent means all new protected actions denied. */
   allowLegacyTransport?(action: LegacyTransportIntent | 'controls'): boolean;
+  originalTourArtReady?:()=>boolean;
+  observeOriginalTourClock?:(ms:number,receipt:number)=>void;
   allowCableRide?(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin):boolean;
   /** True only for the exact staged target V/S lease owned by the host. */
   allowProtectedArrival?(arrival: ProtectedArrival): boolean;
@@ -179,6 +182,8 @@ export class FormalPresenceClient {
     const h=this.dockHint;
     return h&&h.until>=this.now()&&h.value.domain===this.domain&&h.value.revision===this.domainRevision?h.value:undefined;
   }
+  private readonly tour:ReturnType<typeof originalTourTransport>;
+  private tourSupported=false;
   private readonly cable: ReturnType<typeof createCableTransportBridge>;
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
@@ -291,6 +296,7 @@ export class FormalPresenceClient {
     this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
     this.legacyTransport = createLegacyTransportBridge(message => this.sendEvent(message), this.now);
     this.undergroundMotion=createUndergroundMotionBridge((d,f)=>{const registration=wireDomains.get(d);return !!registration&&!!worldFootToPresenceLocal(registration,f);},this.now);
+    this.tour=originalTourTransport(()=>this.now(),foot=>{const d=wireDomains.get(this.domain);return this.domain==='town'&&!!d&&!!worldFootToPresenceLocal(d,foot);});
     this.cable=createCableTransportBridge(message=>this.sendEvent(message),()=>this.recoverAuthority(),foot=>{const d=wireDomains.get(this.domain);return !!d&&!!worldFootToPresenceLocal(d,foot);});
   }
 
@@ -348,7 +354,11 @@ export class FormalPresenceClient {
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
   get occupiedCableCabin(){return this.cable.cabinView();}
   get cableRideState(){return this.cable.snapshot();}
-  get legacyTransportLocked(): boolean { return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
+  get occupiedTourSeat(){return this.tour.seat();}
+  get tourOffer(){const a=this.tour.offer();return a==='board'&&!this.options.originalTourArtReady?.()?undefined:a;}
+  requestTourRide(){const a=this.tourOffer;if(!a||!this.haveId||this.domain!=='town'||this.visibility()!=='visible'||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
+    if(a==='board'&&!this.sendPose(0,true))return false;return this.tour.request(a,msg=>this.sendEvent(msg));}
+  get legacyTransportLocked(): boolean { return this.tour.locked()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
   get spaceMissionPresentation(){return this.spaceMission.read();}
   get spaceMissionLocked(){return this.spaceMission.locked();}
   controlSpaceMission(pilot:SpaceMissionPilot):boolean{
@@ -362,11 +372,11 @@ export class FormalPresenceClient {
     const sent=this.spaceMission.send(undefined,m=>this.sendEvent(m),false);
     if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);return sent;
   }
-  get legacyTransportPresentation() { return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.presentation():this.legacyTransport.presentation(); }
-  get legacyTransportControlOwner() { return this.spaceMission.locked()||this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
-  get legacyTransportStreamPoint() { return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
-  get protectedArrival() { return this.spaceMission.locked()||this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
-  get undergroundProtectedTrip(){return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()?undefined:this.undergroundMotion.presentation();}
+  get legacyTransportPresentation() { if(this.tour.locked())return this.tour.seat();return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.presentation():this.legacyTransport.presentation(); }
+  get legacyTransportControlOwner() { return this.tour.locked()||this.spaceMission.locked()||this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
+  get legacyTransportStreamPoint() { if(this.tour.locked())return this.tour.stream();return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
+  get protectedArrival() { return this.tour.locked()||this.spaceMission.locked()||this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
+  get undergroundProtectedTrip(){return this.tour.locked()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()?undefined:this.undergroundMotion.presentation();}
   get returnCabinPresentation(){return this.undergroundMotion.returnCabinPresentation();}
   get firstShaftPresentation(){return this.undergroundMotion.firstShaftPresentation();}
   get firstShaftWinchOffer(){return this.legacyTransportLocked?undefined:this.undergroundMotion.winchOffer();}
@@ -551,7 +561,7 @@ export class FormalPresenceClient {
     this.spaceMission.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
-    this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;this.cable.disconnect();
+    this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;this.tourSupported=false;this.tour.disconnect();this.cable.disconnect();
     this.transfer.disconnect();
     if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
     this.wsTimeout = undefined;
@@ -633,6 +643,7 @@ export class FormalPresenceClient {
         this.domainRevision = reply.revision;
         this.zodiac.join(this.domain,this.domainRevision);
         this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
+        this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',false);
         this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
         this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported);
         this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
@@ -670,6 +681,11 @@ export class FormalPresenceClient {
         const x=message.state;
         this.dockHint=isCableDockOffer(x)&&x.domain===this.domain&&x.revision===this.domainRevision?{value:x,until:this.now()+2800}:undefined;
       }return;
+    }
+    if(message.type==='tour-rail-dock'||message.type==='tour-rail-runtime'||message.type==='tour-rail-result'){
+      if(!this.haveId||this.domain!=='town'||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      if(this.tour.receive(message)&&typeof message.serverMs==='number')this.options.observeOriginalTourClock?.(message.serverMs,this.now());
+      if(this.tour.locked()&&this.poll)this.poll.pendingState=undefined;return;
     }
     if(message.type==='cable-ride-result'||(message.type==='event'&&message.kind==='cable-ride-runtime')){
       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
@@ -821,6 +837,8 @@ export class FormalPresenceClient {
     }
     this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
     this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;
+    this.tourSupported=message.persistentGuest===true&&message.originalTourSupported===true;
+    this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',message.persistentGuest===true&&this.domain==='town'&&message.originalTourRiding===true);
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
@@ -924,6 +942,7 @@ export class FormalPresenceClient {
   }
 
   update(dt: number): void {
+    if(this.tour.stale()){this.tour.disconnect();this.recoverAuthority();return;}
     if (!this.socket && !this.poll) return;
     if(this.haveId && (this.legacyTransport.needsRecovery()||this.undergroundMotion.needsRecovery())) {
       this.publishReady=false;
