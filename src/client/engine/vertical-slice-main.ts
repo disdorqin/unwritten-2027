@@ -1,3 +1,4 @@
+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,secondShaftArrivalMounted} from './world/original-second-shaft';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
 import {loadOriginalTourSelection,retireMisplacedTourStation} from './world/original-tour-intake';
@@ -373,7 +374,7 @@ async function main(): Promise<void> {
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
-      requireCompleteChunks: new Set(['town-core','town-street']),criticalMountTimeoutMs:90_000,
+      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk]),criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -703,6 +704,10 @@ async function main(): Promise<void> {
       loader.indexVerifiedSelection(m);originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
     let installedBed:import('./physics/support').SupportSurfaceProvider|undefined;
+    const trySecondShaft=mountainIntakeGate(()=>loadOriginalSecondShaft(mountainAbort.signal),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);admittedDomains.add(secondShaftDomain);
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二井下口未就绪：'+String(e));});
     const tryFirstBed=mountainIntakeGate(()=>loadOriginalFirstBed(mountainAbort.signal),selection=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);firstFallOwner=originalFirstBedChunk;installedBed=selection.sourceGridSurfaces.get(originalFirstBedChunk);if(!winchAnchors.length)prepareWell=selection.prepareWinch;
@@ -1316,6 +1321,7 @@ async function main(): Promise<void> {
     };
     const poolBedReady=(lease?:PreparedWorkset)=>certifyFirstFallBed(firstFallOwner,support,f=>certifiedPortalFoot(f.domainId,f)!==undefined,lease);
     const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
+      if(kind==='lift'&&domain===secondShaftDomain&&!secondShaftArrivalMounted(lease.chunkIds,loader.getSlot(secondShaftChunk)?.mounted?.roots))return false;
       if(kind==='reconnect-fire'&&(domain!=='underground/mine'||!lease.chunkIds.includes(campRecoveryChunk)))return false;
       if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&poolBedReady(lease);
       return foot.height!==undefined&&lease.query({domainId:domain,...foot,height:foot.height})&&certifiedPortalFoot(domain,foot)!==undefined;
@@ -1654,6 +1660,10 @@ async function main(): Promise<void> {
       const restoreOriginalCamp=groundingMode==='authoritative'&&!recoveringAuthority&&!deviceWasLost;
       if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&presence.currentDomain===firstFallBed.domainId&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
+      const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
+      if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
+        syncSecondShaftRoots(lowerStation.roots,t,a?.targetDomain===secondShaftDomain&&a.receipt?.kind==='lift'&&a.receipt.tripId===t?.tripId);}
       if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
       if(prepareWell&&presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32){
         const prep=prepareWell;prepareWell=undefined;

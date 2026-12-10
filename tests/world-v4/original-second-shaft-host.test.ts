@@ -1,0 +1,48 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {Entity,type Application} from 'playcanvas';
+import {DomainLoader} from '../../src/client/engine/world/domain-loader';
+import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
+import {SupportIndex} from '../../src/client/engine/physics/support';
+import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,secondShaftArrivalMounted} from '../../src/client/engine/world/original-second-shaft';
+import {originalSecondShaftPins} from '../../src/shared/original-second-shaft-pins';
+import {exactPinnedJson} from '../../src/server/c-p01-pinned-json.mjs';
+test('second shaft original V/S stage atomically, require every root, release support and fail closed if a visual fails',async()=>{
+ const pin=originalSecondShaftPins.support;
+ const source=exactPinnedJson(await readFile('public'+pin.uri),pin.sha256,pin.bytes);
+ const f=JSON.parse(source.toString()).lower;
+ const selection=await loadOriginalSecondShaft(new AbortController().signal,async()=>Uint8Array.from(source).buffer);
+ const root=new Entity('second-shaft-root');
+ // Mimic the live Application root's hierarchy activation, without a GPU.
+ (root as unknown as {_enabledInHierarchy:boolean})._enabledInHierarchy=true;
+ const app={root} as unknown as Application,support=new SupportIndex();
+ let fail=false;const loaded=new Set<string>();
+ const containers={currentGeneration:0,async load(k:LoadKey){
+  const uri=k.uri.split('?')[0];if(fail&&uri.endsWith('/cage.glb'))throw Error('injected cage failure');
+  const b=await readFile('public'+uri);assert.equal(b.length,k.byteLength);assert.equal(createHash('sha256').update(b).digest('hex'),k.contentHash);loaded.add(uri);
+  return {key:loadKeyOf(k),instantiate:(name:string)=>new Entity(name)};
+ },acquire:()=>true,release:()=>{},disposeInstance:(_k:LoadKey,e:Entity)=>e.destroy()};
+ const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',yieldFrame:async()=>{}});
+ loader.indexVerifiedSelection(selection);
+ const foot={...f,domainId:secondShaftDomain};
+ const lease=await loader.stageWorkset([secondShaftChunk]);
+ try{
+  assert(lease.ready());assert(lease.query(foot));
+  const roots=loader.getSlot(secondShaftChunk)?.mounted?.roots;
+  assert(roots);assert(secondShaftArrivalMounted(lease.chunkIds,roots));
+  assert.equal(support.query({...foot,heightH:foot.height+.05,maxDrop:.1})?.topH,foot.height);
+  assert.equal(loaded.size,3);
+  syncSecondShaftRoots(roots,undefined,false);
+  assert.equal(roots.find(r=>r.name.endsWith('.cage'))?.enabled,false);
+  assert(secondShaftArrivalMounted(lease.chunkIds,roots));
+  assert(!secondShaftArrivalMounted(lease.chunkIds,roots.filter(r=>!r.name.endsWith('.cage'))));
+ }finally{lease.release();}
+ assert.equal(support.diagnostics.analyticSurfaces,0);
+ fail=true;
+ const refused=await loader.stageWorkset([secondShaftChunk]).catch(()=>undefined);
+ if(refused){try{assert(!refused.ready());assert(!refused.query(foot));}finally{refused.release();}}
+ assert.equal(support.diagnostics.analyticSurfaces,0);
+});
