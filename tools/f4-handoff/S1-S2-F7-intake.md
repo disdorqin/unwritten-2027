@@ -1,6 +1,6 @@
 # F4 S1/S2 收件：原梦境门禁到 Presence 的最小接线
 
-施工分支：`v4-final-space-play`，当前 S HEAD `e3a95185fc52bd10f85c36b8bd9b8bf0376235bc`。2026-12-10 fetch 核验到集成分支已前进至 `189adcb7004d0ccb620f476ae60d31aaac98dbb4`。S 分支只交付 S-owned host/API/test；`src/presence/start.ts`、`mounted-cable-policy.ts` 及客户端公共宿主由 F7 单写。
+施工分支：`v4-final-space-play`，当前 S HEAD `a3fa1c543515759f797b65a820d27e75dd81eac0`。2026-12-10 最新 fetch 核验集成分支 `9591fa21d6a68c6f5a70bd5a92abb2b90099a661`，其交接记录已收 S `e3a95185f` 与 F7 `189adcb70` 的 dream callback，不包含 S 后续 handoff/mission-port 补丁提交 `be4fe10a6` / `a3fa1c543`。S 分支只交付 S-owned host/API/test；`src/presence/start.ts`、`mounted-cable-policy.ts` 及客户端公共宿主由 F7 单写。
 
 - 已安装：`createMountedPresenceSky().setDreamActive(active)`、`dreamActive()`、`dreamVisitFor(id, owner, acceptedFoot)`。新 host 默认关闭，关闭时不调用几何探测；真实站台脚点才返回既有 visit bit。dispose 强制熄灭。
 - 已回归：`tests/world-v4/space/f4-sky-dream-visit-host.test.ts`；服务器 ledger、CAS、resident dialogue、orbital read、星港/电梯/X01候选定向测试 10 项通过。
@@ -22,6 +22,7 @@ const skyDreamVisit = cablePolicy?.sky?.dreamVisitFor;
 - `src/presence/server.ts` 已消费 `Options.mountedSpaceMission`；同一 server loop 50ms 调用 tick，要求 `blocksMotion()` 来自真实 accepted mission journal。最新 F7 接线在 `src/presence/start.ts` 尚未向 `createPresenceServer` 转发该 runtime，`MountedCablePolicy` 也没有此字段。
 - D22 `tools/asset-pipeline/import-source/sky-space-core/mounted-space-mission-runtime.ts` 是 adapter，不是生产 owner。它要求真实 `read(principal)` / 原子 `commit(prior,next,eventFacts)` / `hullClear`，不得使用 `bindAcceptedSpaceMission` 测试夹具的 `offline-candidate` permit，也不能凭客户端启动 mission。
 - F7 最小接线补丁：`mounted-space-mission-start-wiring.189adcb.patch`，只加 `MountedCablePolicy.mountedSpaceMission?: MountedSpaceMissionRuntime` 和向既有 `createPresenceServer` 转发。此补丁仅打通端口，不创建 mission，不授权或伪造 departure；必须由原 D22 durable host 持供真实 accepted departure journal runtime。无真实 owner 时不挂载，服务端维持拒绝。
+- 该补丁已作语法/统计检查（`git apply --numstat`：两个文件分别新增 2 行、1 行），并人工核对最新 F7 基线 `189adcb70` 所需上下文；尚未在公共工作树应用，也未做挂载回归，需 F7 串行接收后测试。
 - 该接线目前不存在真实 owner/ship selection、depart persistence、正式战斗场景 admission 或 re-dock 的玩家闭环。故 S2 尚未达到登舰—出港—驾驶—落地—战斗—回航实游验收。
 
 ## S3 当前预检
