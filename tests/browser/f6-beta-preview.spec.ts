@@ -27,8 +27,17 @@ for(const recovery of [false,true])test('F6 isolated real entry '+(recovery?'aft
  for(const p of matchers){expect(served.has(p),p).toBe(true);if(recovery)expect(failedLoads.get(p),p).toBe(1);}
  const start=(await state(page))!;receipt.note('ground-ready',{backend:start.backend,pose:start.pose,verifiedResources:matchers,faults:[...failedLoads]});const screen=await page.screenshot();receipt.photo('grounded',screen);await info.attach('first-real-frame',{body:screen,contentType:'image/png'});
  const cookie=(await context.cookies(site.origin)).find(c=>c.name===key);expect(cookie?.httpOnly&&cookie.secure).toBe(true);
+ // Read-only, bounded native-event trace. No event is dispatched; no text, URL or key is recorded.
+ await page.evaluate(()=>{
+   const rows:any[]=[];let seq=0;(window as any).__f6InputTimeline=rows;
+   const record=(e:Event)=>{if(!e.isTrusted)return;const m=e as MouseEvent;
+     rows.push({seq:++seq,ms:Math.round(performance.now()),kind:e.type,lock:document.pointerLockElement?.id==='app-canvas',focus:document.activeElement?.id==='app-canvas',visible:!document.hidden,...(e.type==='mousemove'?{dx:m.movementX,dy:m.movementY}:{})});if(rows.length>128)rows.shift();};
+   for(const name of ['pointerlockchange','visibilitychange','focus','blur','focusin','focusout','pointerleave','mousemove'])window.addEventListener(name,record,true);
+ });
+ try{
  await page.locator('#desktop-enter').click();await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id)).toBe('app-canvas');
  await page.mouse.move(130,110);await page.mouse.move(210,135,{steps:6});await expect.poll(async()=>Math.abs(Math.sin(((await state(page))!.pose.yaw-start.pose.yaw)/2))).toBeGreaterThan(.005);
+ }finally{const timeline=await page.evaluate(()=>(window as any).__f6InputTimeline??[]).catch(()=>null);receipt.note('native-input-timeline',{timeline});}
  receipt.note('mouse-turn',{yawBefore:start.pose.yaw,yawAfter:(await state(page))!.pose.yaw});
  const walk=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose;for(const [k,a] of [['w',0],['d',Math.PI/2],['s',Math.PI],['a',-Math.PI/2]] as const){let h=p.height,ok=true;for(let t=.15;t<3.5;t+=.15){const east=p.east+Math.sin(p.yaw+a)*t,north=p.north+Math.cos(p.yaw+a)*t;const hit=s.support.query({east,north,heightH:h+.43,maxDrop:.89,domainId:'town'});if(!hit||s.support.bodyBlocked({east,north,standH:hit.topH,supportHeight:hit.topH,radius:.27,domainId:'town'})){ok=false;break;}h=hit.topH;}if(ok)return k;}return null;});expect(walk).not.toBeNull();
  await page.keyboard.down(walk!);try{await expect.poll(async()=>distance((await state(page))!.pose,start.pose),{timeout:5000,intervals:[100]}).toBeGreaterThan(2);}finally{await page.keyboard.up(walk!);}
