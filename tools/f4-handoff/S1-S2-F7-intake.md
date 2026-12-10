@@ -31,4 +31,4 @@ const skyDreamVisit = cablePolicy?.sky?.dreamVisitFor;
 - C 当前活跃 SHA 已更新为 `d9d414a99ff5a163c4503da708d50c51596e7d09`，且有多个未跟踪文件；本线保持只读。2026-12-10 在 C 树只读重跑 `node --import tsx --test tests/world-v4/space-terrain-lab/browser-worker-selection.test.ts` 未进入断言，因 `@inertialref/shared` workspace 包缺失 (`ERR_MODULE_NOT_FOUND`)。旧桥接固定 SHA `c8531bf1c1537cbef12c19dbd521e3327c1fca2d` 仍不可代表当前 provider；须由 C 线修正 pinned review 并补齐该仓库依赖/回归，不能由 S 线改其活动树。
 - 在 C provider 重新固定并独立审核、F7给出真实 selected terrain/域 owner lease、正式X01同一owner的舰体/着陆/舷梯双向净空/重连/返航均接入之前，S3仍是离线条件候选，不启用任何 `mountAllowed`。
 
-精确最小接线补丁：`sky-dream-start-wiring.dd5c1a8.patch`；`git apply --cached --check` 对本分支 HEAD 所含的 dd5c1a8 公共基线验证通过。该补丁仅把现有 host visit callback 传到已有 Presence option；不会自行打开 dream。由于 Windows worktree autocrlf，F7 应用时使用其当前 index 检查/应用。
+历史精确最小接线补丁：`sky-dream-start-wiring.dd5c1a8.patch`（按 dd5c1a8 基线构造，已由 F7 的 189adcb 等价实现取代；不要重复应用）。当时仅验证 callback 接线，不会自行打开 dream。Windows worktree autocrlf 下须按目标 index 检查补丁。
