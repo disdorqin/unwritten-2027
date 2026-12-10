@@ -169,8 +169,12 @@ async function requestPreparedTarget(input:{
   if (!worksets.prepareTarget(currentDomain, { targetDomain, targetFoot })) {
     return reject('portal-preflight-busy-or-invalid');
   }
+  const identity=worksets.preparedTargetIdentity!;
+  const current=()=>worksets.preparedTargetIdentity===identity;
   const discardPreflight = () => {
-    worksets.cancelPreparedTarget(targetDomain);
+    // A late denial may arrive after reconnect and a new attempt to the
+    // same domain. Only the owner may cancel or release its preparation.
+    if(!worksets.cancelPreparedTarget(targetDomain,identity))return;
     try { input.releasePreparedTarget?.(); } catch { /* source residency and authority remain unchanged */ }
   };
   if (input.prepareTarget) {
@@ -184,6 +188,7 @@ async function requestPreparedTarget(input:{
       return reject('target-prepare-failed');
     }
   }
+  if(!current())return reject('target-preflight-superseded');
   if (input.validateSource) {
     try {
       if (!input.validateSource()) {
@@ -195,6 +200,7 @@ async function requestPreparedTarget(input:{
       return reject('source-validation-failed');
     }
   }
+  if(!current())return reject('target-preflight-superseded');
   try {
     const reply = await input.request(targetDomain);
     if (reply.kind !== 'accepted') discardPreflight();

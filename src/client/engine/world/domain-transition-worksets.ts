@@ -35,6 +35,9 @@ function isFiniteFoot(foot: DomainFoot2D): boolean {
 export class DomainTransitionWorksets {
   private transition?: AcceptedDomainTransition;
   private preflight?: DomainTransferPreflight;
+  private preflightIdentity?: symbol;
+  /** An asynchronous preparation must still own this exact transaction. */
+  get preparedTargetIdentity():symbol|undefined{return this.preflightIdentity;}
 
   get pending(): AcceptedDomainTransition | undefined {
     return this.transition && {
@@ -53,13 +56,15 @@ export class DomainTransitionWorksets {
     if (this.transition || this.preflight || !currentDomain || !value.targetDomain || value.targetDomain === currentDomain
       || !isFiniteFoot(value.targetFoot)) return false;
     this.preflight = { ...value, targetFoot: { ...value.targetFoot } };
+    this.preflightIdentity=Symbol('domain-preflight');
     return true;
   }
 
   /** Clear speculative work immediately on transfer rejection/cancel. */
-  cancelPreparedTarget(targetDomain?: string): boolean {
-    if (!this.preflight || (targetDomain && this.preflight.targetDomain !== targetDomain)) return false;
+  cancelPreparedTarget(targetDomain?: string, identity?:symbol): boolean {
+    if (!this.preflight || (targetDomain && this.preflight.targetDomain !== targetDomain)||identity!==undefined&&identity!==this.preflightIdentity) return false;
     this.preflight = undefined;
+    this.preflightIdentity=undefined;
     return true;
   }
 
@@ -72,6 +77,7 @@ export class DomainTransitionWorksets {
     // Server landing is now authoritative. Drop the speculative portal pose;
     // the caller's next stream pump uses the accepted target foot instead.
     this.preflight = undefined;
+    this.preflightIdentity=undefined;
     return true;
   }
 
@@ -108,5 +114,6 @@ export class DomainTransitionWorksets {
   clear(): void {
     this.transition = undefined;
     this.preflight = undefined;
+    this.preflightIdentity=undefined;
   }
 }
