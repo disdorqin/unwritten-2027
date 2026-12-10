@@ -1,6 +1,8 @@
 import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
 
+import {originalWaterlineSite,readOriginalOre,sameOriginalOreIntent,type OriginalOreIntent,type OriginalOreView} from '../world/original-workface-ore';
+import {undergroundCampPickaxe} from '../../../shared/underground-camp-pickaxe';
 import {parseWinchOffer,sameWinchOffer,type WinchOffer} from './underground-winch-wire';
 import {parseUndergroundTripPresentation,sameUndergroundTrip,parseReturnCabinPresentation,sameReturnCabinState,parseFirstShaftPresentation,sameFirstShaftState,type FirstShaftPresentation,type ReturnCabinPresentation,type UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
 
@@ -19,13 +21,15 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
  // durable trip identity; never feed it into authority or arrival gates.
  let tripDisplayed=0,cabinDisplayed=0,firstDisplayed=0;
  let offers:UndergroundDepartureOffer[]=[],sequence=0;
+ let pickaxeSite:Readonly<{east:number;north:number;height:number}>|undefined;
+ let ore:OriginalOreView|undefined,waterline:OriginalOreView|undefined;
  let winch:WinchOffer|undefined,heldWinchRevision:number|undefined;
  let pending:{sequence:number;until:number;mode:UndergroundDepartureOffer['mode']}|undefined;
  function join(d:string,r:number,supported:boolean,resetSequence=false){
   domain=d;revision=r;version=0;enabled=supported&&underground(d);connected=true;
   awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;offers=[];pending=undefined;winch=undefined;heldWinchRevision=undefined;
   trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;
-  tripDisplayed=cabinDisplayed=firstDisplayed=0;
+  tripDisplayed=cabinDisplayed=firstDisplayed=0;pickaxeSite=undefined;ore=waterline=undefined;
   if(resetSequence)sequence=0;
  }
  function disconnect(){connected=false;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;tripDisplayed=cabinDisplayed=firstDisplayed=0;}
@@ -48,6 +52,20 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
    next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:a.targetDomain,foot:Object.freeze(foot),
      receipt:Object.freeze({kind:a.kind as 'first-shaft'|'return-shaft'|'lift',tripId:Number(a.tripId)})});
   }
+  // Recovery is a receipt from the authenticated underground channel, not
+  // a local teleport or a generic same-domain portal. The host still has
+  // to prepare the original camp S and commit through the accepted server.
+  if(!next&&motion.locked&&domain==='underground/mine'&&raw.protectedTrip==null&&object(raw.survival)){
+   const spawn=raw.survival.spawn;
+   if(object(spawn)&&spawn.kind==='reconnect-fire'&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)&&spawn.point.layer===domain){
+    const {east,north,height}=spawn.point;
+    if(Number.isFinite(east)&&Number.isFinite(north)&&Number.isFinite(height)){
+     const foot={east:Number(east),north:Number(north),height:Number(height),yaw:0};
+     if(validFoot(domain,foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:domain,
+      foot:Object.freeze(foot),receipt:Object.freeze({kind:'reconnect-fire',tripId:Number(spawn.ticket)})});
+    }
+   }
+  }
   let recover=owned&&!motion.locked&&!awaiting&&!recovering;
   const ack=raw.departureAck;
   if(pending&&object(ack)&&ack.sequence===pending.sequence&&ack.domainRevision===revision&&typeof ack.accepted==='boolean'){
@@ -58,6 +76,11 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   }
   if(recover)recovering=true;
   owned=motion.locked;awaiting=false;version=Number(raw.version);target=next;receivedAt=now();
+  ore=domain==='underground/mine'&&!owned?readOriginalOre(raw):undefined;
+  waterline=domain==='underground/mine'&&!owned?readOriginalOre(raw,originalWaterlineSite):undefined;
+  const t=raw.pickaxeOffer;
+  pickaxeSite=domain==='underground/mine'&&!owned&&object(raw.pickaxe)&&raw.pickaxe.siteId===undergroundCampPickaxe.siteId&&raw.pickaxe.claimed===false&&object(t)&&
+    typeof t.east==='number'&&typeof t.north==='number'&&typeof t.height==='number'&&validFoot(domain,{east:t.east,north:t.north,height:t.height,yaw:0})?{east:t.east,north:t.north,height:t.height}:undefined;
   const projected=owned&&!pending&&!recovering?parseUndergroundTripPresentation(raw.protectedTrip,domain,revision):undefined;
   const consistent=projected&&(!next||(next.receipt?.kind===projected.kind&&next.receipt.tripId===projected.tripId&&next.targetDomain===projected.targetDomain&&projected.elapsedMs===projected.travelMs));
   // A bad presentation packet cannot change motion ownership or the real arrival.
@@ -107,7 +130,22 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,
    intent:{action:'first-shaft',operation:'release',expectedRevision}}));
  }
- return {join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,
+ const pickaxeOffer=()=>connected&&!locked()&&now()-receivedAt<=5000?pickaxeSite:undefined;
+ function claimPickaxe(send:(message:string)=>boolean){
+  if(!pickaxeOffer()||sequence===Number.MAX_SAFE_INTEGER)return false;
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,
+   intent:{action:'pickaxe',operation:'claim',siteId:undergroundCampPickaxe.siteId}}));
+ }
+ const oreView=(later=false)=>connected&&!locked()&&now()-receivedAt<=5000?(later?waterline:ore):undefined;
+ function useOre(intent:OriginalOreIntent,send:(message:string)=>boolean){
+  if((!sameOriginalOreIntent(intent,oreView())&&!sameOriginalOreIntent(intent,oreView(true),originalWaterlineSite))||sequence===Number.MAX_SAFE_INTEGER)return false;
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent}));
+ }
+ function strikeSnake(send:(message:string)=>boolean){
+  if(!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent:{action:'combat',operation:'strike',targetId:'mine1/90-D-01/1'}}));
+ }
+ return {strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
   presentation():UndergroundTripPresentation|undefined{
    const age=now()-tripAt;
    if(!connected||!owned||pending||recovering||!trip||!Number.isFinite(age)||age<0||age>5000)return;

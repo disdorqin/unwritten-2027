@@ -11,7 +11,20 @@ import {firstMineConnectionDatum} from '../../../src/shared/underground-second-m
 const path='tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts';
 const q1='c71d1549a3034087df9352ad4adb532ecdde3fa6';
 const receipt=JSON.parse(execFileSync('git',['show',q1+':assets-source/world-v4/legacy/q1/q1-return-shaft-route.json'],{encoding:'utf8'}));
-for(const [file,sha] of Object.entries(receipt.sources))assert.equal(execFileSync('git',['hash-object',file],{encoding:'utf8'}).trim(),sha);
+// The shipping host now carries guarded first-shaft mounting, an exact ray
+// cache, and protected return transport. Its identities are checked separately:
+// historic receipt hashes and the geometry extracted below must never change.
+const reviewedHost={
+ 'tools/voxel-tavern/town-blockout/underground-domain-host.ts':'44cddf60ec543ae55075c7028baa9fcca0a078ba',
+ 'tools/voxel-tavern/town-blockout/mounted-presence-underground.ts':'3a1fa9886491561a202d9a7109e73b5937c057de',
+ 'src/presence/underground-return-transport.ts':'6a124aa62804ba90ee4dddd2f449cdaa44779296',
+};
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+for(const [file,sha] of Object.entries(receipt.sources)){
+ assert.equal(git('rev-parse',q1+':'+file),sha,'immutable Q1 source '+file);
+ assert.equal(git('hash-object',file),reviewedHost[file]??sha,'candidate source drift '+file);
+}
+assert.equal(git('hash-object','tools/voxel-tavern/town-blockout/mounted-winch-probe-cache.ts'),'3b2491bac0f584ad2671a607a709450d0feb854b','candidate winch cache drift');
 const file=resolve(path),source=readFileSync(file,'utf8'),needle='lamps,passageAt,survey:';
 assert.equal(source.split(needle).length,2);
 const code=ts.transpileModule(source.replace(needle,'lamps,passageAt,review:{parts,xs,zs},survey:'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;

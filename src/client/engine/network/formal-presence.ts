@@ -1,3 +1,4 @@
+import {readOriginalSnake,type SnakeView} from '../world/original-r30-snake';
 /**
  * J-A01: FORMAL town Presence client for the 4.0 PlayCanvas candidate host.
  *
@@ -50,6 +51,7 @@ import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-br
 import {createSpaceMissionBridge,isSpaceMissionAction,type SpaceMissionPresentation} from './space-mission-bridge';
 import type {SpaceMissionPilot} from '../../../presence/mounted-space-mission';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
+import {originalWaterlineSite,sameOriginalOreIntent,type OriginalOreIntent} from '../world/original-workface-ore';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
 import { sameWinchOffer,type WinchOffer } from './underground-winch-wire';
 import type { CableRideAction,CableRideLine,CableRideCabin } from '../../../shared/cable-ride';
@@ -114,6 +116,7 @@ export interface FormalPresenceOptions {
   onChat?(event: ChatEvent): void;
   onRejection?(event: RejectionEvent): void;
   /** Any formal frame not consumed by this client (snowfight/bell/weather/...). */
+  onCableLineChanged?(line:1|2):void;
   onEvent?(message: Record<string, unknown>): void;
   /** A server-accepted world domain transfer (host owns the scene switch). */
   onWorldDomainTransferAccepted?(reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>): void;
@@ -201,11 +204,24 @@ export class FormalPresenceClient {
       : this.serverEpochMs + (this.now() - (this.joinedAtMonotonic ?? this.now()));
   }
   sendCableRepair(line: 1 | 2, event: Readonly<Record<string, unknown>>) {
-    // The original mounted authority rejects stale contact. A player may
-    // stand still while reading the repair prompt; publish the fresh exact
-    // foot before the action, with WS ordering / POLL pendingState preserved.
-    if (!this.active || this.disposed || this.legacyTransportLocked || this.transfer.pending() || !this.sendPose(0,true)) return false;
-    return this.sendEvent(JSON.stringify({ type: 'event', kind: 'cable-repair', line, event }));
+    if(line===2&&(this.domain!=='summit'||event.kind==='wake'))return false;
+    return this.sendPositionalCableEvent({type:'event',kind:'cable-repair',line,event});
+  }
+  sendSummitPassport(action:'cloud-stamp'|'summit-stamp'|'register-summit'|'claim-wing'){
+    const domain=action==='cloud-stamp'?'mountain':'summit';
+    return this.domain===domain&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.legacyTransportLocked&&
+      this.sendPositionalCableEvent({type:'event',kind:'summit-passport',
+        ...(action==='claim-wing'?{action:'status',claimWing:true}:{action})});
+  }
+  sendSummitCableRelease(){
+    return this.domain==='summit'&&this.sendPositionalCableEvent({type:'event',kind:'cable-release-summit'});
+  }
+  private sendPositionalCableEvent(payload: Record<string, unknown>){
+    if (!this.active || this.disposed || this.legacyTransportLocked || this.transfer.pending()) return false;
+    // Standing still deduplicates pose traffic. Refresh the authoritative foot
+    // before a positional repair, just as boarding and the winch do.
+    if (!this.sendPose(0,true)) return false;
+    return this.sendEvent(JSON.stringify(payload));
   }
 
   private status: PresenceStatus = 'idle';
@@ -371,6 +387,25 @@ export class FormalPresenceClient {
     if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);
     return sent;
   }
+  get undergroundPickaxeOffer(){return this.legacyTransportLocked?undefined:this.undergroundMotion.pickaxeOffer();}
+  requestUndergroundPickaxe():boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||
+      !this.undergroundPickaxeOffer||!this.sendPose(0,true))return false;
+    return this.undergroundMotion.claimPickaxe(message=>this.sendEvent(message));
+  }
+  private snake?:SnakeView;
+  get originalSnakeView(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snake:undefined;}
+  requestOriginalSnake(){
+   if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.originalSnakeView?.pickaxe||!this.originalSnakeView.hits||!this.sendPose(0,true))return false;
+   return this.undergroundMotion.strikeSnake(message=>this.sendEvent(message));
+  }
+  get originalOreView(){return this.legacyTransportLocked?undefined:this.undergroundMotion.oreView();}
+  get waterlineOreView(){return this.legacyTransportLocked?undefined:this.undergroundMotion.oreView(true);}
+  requestOriginalOre(intent:OriginalOreIntent):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||
+      (!sameOriginalOreIntent(intent,this.originalOreView)&&!sameOriginalOreIntent(intent,this.waterlineOreView,originalWaterlineSite))||!this.sendPose(0,true))return false;
+    return this.undergroundMotion.useOre(intent,message=>this.sendEvent(message));
+  }
   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
   requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
@@ -496,6 +531,7 @@ export class FormalPresenceClient {
   }
 
   private teardown(graceful: boolean): void {
+    if(this.cableLines.delete(2))this.options.onCableLineChanged?.(2);
     this.environment.disconnect();
     this.zodiac.disconnect();
     this.spaceMission.disconnect();
@@ -555,6 +591,7 @@ export class FormalPresenceClient {
   private receiveMessage(message: Record<string, unknown>): void {
     if(this.haveId&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.environment.receive(message);
     if (message.type === 'cable-line' && (message.line === 1 || message.line === 2)) {
+      if(message.line===2&&(!this.haveId||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined)))return;
       const state = message.state && typeof message.state === 'object' ? message.state as Record<string, unknown> : {};
       this.cableLines.set(message.line, {
         line: message.line, stage: typeof message.stage === 'string' ? message.stage : 'dormant',
@@ -563,6 +600,7 @@ export class FormalPresenceClient {
         wokeAt: typeof message.wokeAt === 'number' ? message.wokeAt : null,
         state,
       });
+      this.options.onCableLineChanged?.(message.line);
       return;
     }
     if (message.type === 'world-domain-transfer-result') {
@@ -628,6 +666,7 @@ export class FormalPresenceClient {
     if(message.type==='event'&&message.kind==='underground-runtime'){
       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
       const update=this.undergroundMotion.receive(message.state);
+      if(update.accepted)this.snake=readOriginalSnake(message.state);
       if(update.accepted&&this.undergroundMotion.locked()&&this.poll)this.poll.pendingState=undefined;
       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
       this.options.onEvent?.(message);return;
@@ -887,7 +926,7 @@ export class FormalPresenceClient {
     this.remaining -= dt;
     const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
     if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
-    this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
+    if (!force) this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
     const registration = wireDomains.get(this.domain);
     // No collision work for render frames that cannot send. Forced actions
     // always certify again, before the stationary dedupe or event dispatch.
@@ -910,6 +949,8 @@ export class FormalPresenceClient {
       try { active!.send(this.outgoing.buffer.slice(0) as ArrayBuffer); }
       catch { this.connectionLost(); return false; }
     }
+    // Only an actual forced publication starts a new sampling interval.
+    if (force) this.remaining = interval;
     this.seq = (this.seq + 1) & 65535;
     this.moving = changed && this.lastPosition !== -1;
     this.lastPosition = position;

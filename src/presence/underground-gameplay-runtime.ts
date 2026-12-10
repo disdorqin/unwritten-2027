@@ -96,7 +96,10 @@ export function createUndergroundGameplayRuntime(host:UndergroundGameplayHost) {
         ...(arrived&&context.domainId==='underground/mine'?{pickaxe:{siteId:undergroundCampPickaxe.siteId,claimed:bag?.pickaxe===true}}:{}),
         ...(arrived&&host.snowballSites&&['underground/mine','underground/crystal'].includes(context.domainId)?{snowCombat:{
           ammo:host.readSnowballCount!(context.principalId),gatherSiteIds:context.domainId==='underground/mine'?host.snowballSites.filter(s=>!host.snowballCollected?.(context.principalId,s.id)).map(s=>s.id):[]}}:{})};
-      return {...inventory,mining:mining.readLayer(context.domainId)};
+      const site=host.pickaxeSite;
+      const pickaxeOffer=inventory.pickaxe?.claimed===false&&site.domainId===context.domainId?
+        {east:site.east,north:site.north,height:site.height}:undefined;
+      return {...inventory,...(pickaxeOffer?{pickaxeOffer}:{}),mining:mining.readLayer(context.domainId)};
     },
     blocksMotion:()=>false,
     allowsTransfer:()=>true,

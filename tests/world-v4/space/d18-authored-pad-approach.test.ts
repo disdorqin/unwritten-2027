@@ -1,3 +1,4 @@
+import {exactPinnedJson} from '../../../src/server/c-p01-pinned-json.mjs';
 /** One physical six-site graph, real C17 composed chart origins, actual
  * D GLB-verified central pad columns. Point flight from a 30m hover fixture,
  * capture, walking and lift-off. Not full orbit, hull or live authority. */
@@ -24,7 +25,7 @@ test('D18 real authored pad final approach and lift-off for all six sites on one
   assert(c&&r&&m&&c.conservativeOverlappingTriangles===0&&c.actualPad.topRayCount===81&&c.actualPad.maxTopErrorM<.002);
   assert.deepEqual(c.padENH,s.entry);
   for(const q of c.actualNearMeshes){const p=R.placements[q.placement],a=R.assetDefinitions[p.assetId];assert.equal(sha('public'+a.visual.lods[0].uri),q.sha256);}
-  const p=R.placements[c.actualPad.placement],a=R.assetDefinitions[p.assetId];assert.equal(sha(a.collision.uri),c.actualPad.supportSha256);
+  const p=R.placements[c.actualPad.placement],a=R.assetDefinitions[p.assetId];exactPinnedJson(fs.readFileSync(a.collision.uri),c.actualPad.supportSha256,R.sidecarIndex[p.assetId].source.bytes);
   assert.equal(dot(r.rigidAnchor,r.basis.up),m.bodyFixedAnchorRadius);
   return {s,c,r,m,site:{id:s.id,planet:s.planet,entry:s.entry,return:s.return,lat:s.lat,lon:s.lon,bodyFixedAnchorRadius:m.bodyFixedAnchorRadius} as FlightSite};
  });

@@ -14,7 +14,10 @@ test('old tavern source door and original stair sidecars, actual public walk con
  const anchor=json('q1/tavern/tavern-anchors.json');
  const asset=registry.sharedAssets![anchor.asset.assetId];
  assert.equal(hash(asset.visual.lods[0].uri),asset.visual.lods[0].sha256);
- assert.equal(hash(asset.collision.uri).slice(0,16),anchor.asset.collisionSha256_16);
+ const collision=readFileSync(root+asset.collision.uri);
+ const historic=Buffer.from(collision.toString('utf8').replace(/\r?\n/g,'\r\n'));
+ assert([collision,historic].some(bytes=>bytes.length===anchor.asset.collisionBytes
+  &&createHash('sha256').update(bytes).digest('hex').slice(0,16)===anchor.asset.collisionSha256_16),'exact original tavern collision pin and byte count');
  const support=new SupportIndex();
  for(const chunk of registry.chunks.filter(c=>c.domainId==='town'))for(const i of chunk.instances){
  const a=registry.sharedAssets![i.assetId],r=toSupportColliders(parseCollisionSidecar(json(a.collision.uri),a.assetId),i.instanceId,i.transform,{domainId:'town'});

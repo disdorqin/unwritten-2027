@@ -1,3 +1,4 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 /** One real stowed expedition hull: orbit standoff -> X01 -> orbit
  * standoff, no virtual dock latch or gameplay authorization. */
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
@@ -14,7 +15,7 @@ test('one real closed expedition assembly, X01 stowed hull transit and same orbi
  assert.equal(c.sourceDigest,a.sourceDigest);assert.equal(c.meshHash,a.meshHash);
  assert.equal(env.rows.find((x:any)=>x.site===c.site).meshHash,c.meshHash);
  let sourceFiles=0;for(const [uri,hash] of Object.entries(a.resourceHashes)){assert.equal(sha('public'+uri),hash);sourceFiles++;}
- for(const [p,h] of Object.entries(ship.near.resourceHashes)){assert.equal(sha(p),h);sourceFiles++;}
+ for(const [p,h] of Object.entries(ship.near.resourceHashes)){assert(typeof h==='string');assertPinned(p,h);sourceFiles++;}
  const kit=read('assets-source/world-v4/space/d19-landing-kit/variant.json');for(const r of kit.assetDefinitions.filter((x:any)=>x.assetId.endsWith('.expedition')||x.assetId.endsWith('.ramp'))){assert.equal(sha('public'+r.uri),r.sha256);sourceFiles++;}
  let transit:ReturnType<typeof createStowedTransit>;
  const sites=SITES.filter(s=>s.kind==='candidate').map(s=>({...s,bodyFixedAnchorRadius:m.rows.find((x:any)=>x.site===s.id).bodyFixedAnchorRadius}));

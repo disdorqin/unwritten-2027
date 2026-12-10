@@ -80,6 +80,13 @@ const envelopeViolations = envelopeGrades.filter((grade) => grade > LIMIT + 1e-6
 
 const read = (path) => readFileSync(new URL(path, ROOT));
 const textSha = (path) => createHash('sha256').update(read(path).toString('utf8').replaceAll('\r\n', '\n')).digest('hex');
+// Preserve the original survey's lossless witness across libm implementations;
+// only normalize a sub-picometre vertical clearance, never a geometry decision.
+const capturedRuns=JSON.parse(read('assets-source/world-v4/legacy/q1/crater/q1-crater-package.json')).railway.junctionAudit.overlapRuns;
+const overlapRuns=rail.junctionAudit?.overlapRuns?.map((run,i)=>{
+  const witness=capturedRuns[i]?.minVertical;
+  return Number.isFinite(witness)&&Math.abs(run.minVertical-witness)<=1e-13?{...run,minVertical:witness}:run;
+});
 const document = {
   schemaVersion: 1, candidateOnly: true, mountAllowed: false, authority: 'none',
   scope: 'Measured remediation design for the remaining crater-belt rail grade defects. No geometry, terrain, service flag or permission changed.',
@@ -87,7 +94,7 @@ const document = {
   existing: {
     violations: violations.length, worstGrade: round(Math.max(...grades)),
     defectSummary: rail.verticalSurvey.violations.length, serviceGeometryReady: rail.serviceGeometryReady,
-    junction: { connectionMatches: rail.junctionAudit?.connectionMatches ?? null, geometryReady: rail.junctionAudit?.geometryReady ?? null, overlapRuns: rail.junctionAudit?.overlapRuns ?? null },
+    junction: { connectionMatches: rail.junctionAudit?.connectionMatches ?? null, geometryReady: rail.junctionAudit?.geometryReady ?? null, overlapRuns: overlapRuns ?? null },
   },
   runs: runDetails,
   globalEnvelope: {

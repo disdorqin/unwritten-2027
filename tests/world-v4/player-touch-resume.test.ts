@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {createFirstShaftWinchInput} from '../../src/client/engine/player/first-shaft-winch-input';
-import { InputBridge, releaseOnTouchRotation } from '../../src/client/engine/player/input';
+import { InputBridge, releaseOnTouchRotation, reloadCachedTouchHost } from '../../src/client/engine/player/input';
 import { KeyboardMouseSource } from 'playcanvas';
 
 // Real PlayCanvas 2.24.3 input sources; no renderer or simulated character pose.
@@ -19,7 +19,9 @@ test('a hidden page discards both live touch identities, pending drag and jump; 
     touch('pointerdown',2,250,300); touch('pointermove',2,280,300);
     input.update();
     assert.ok(input.state.leftStick[1] > .5);
-    assert.equal(input.state.mouse[0],30);
+    assert.ok(Math.abs(input.state.mouse[0]! - 30 * 2400 / 390) < 1e-6);
+    input.update();
+    assert.deepEqual(input.state.mouse,[0,0],'a stationary touch must not keep turning');
     input.setTouchJump(true);
     doc.hidden=true; doc.dispatchEvent(new Event('visibilitychange'));
     assert.equal(input.state.active,false);
@@ -35,7 +37,11 @@ test('a hidden page discards both live touch identities, pending drag and jump; 
     touch('pointerdown',3,90,510); touch('pointermove',3,90,440);
     touch('pointerdown',4,290,290); touch('pointermove',4,310,290);
     input.update();
-    assert.equal(input.state.leftStick[1],1); assert.equal(input.state.mouse[0],20);
+    assert.equal(input.state.leftStick[1],1); assert.ok(Math.abs(input.state.mouse[0]! - 20 * 2400 / 390) < 1e-6);
+    win.innerWidth=780;
+    touch('pointermove',4,330,290);input.update();
+    assert.ok(Math.abs(input.state.mouse[0]! - 20 * 2400 / 780) < 1e-6);
+    input.update();assert.deepEqual(input.state.mouse,[0,0]);
   } finally {
     input.destroy(); Reflect.deleteProperty(globalThis,'document'); Reflect.deleteProperty(globalThis,'window');
   }
@@ -78,4 +84,22 @@ test('legacy touch orientation releases a held winch once; resizing or rotating 
     coarse=false;win.orientation=180;win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
     off();coarse=true;win.orientation=0;win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
   } finally {off();Reflect.deleteProperty(globalThis,'window')}
+});
+
+
+test('a destroyed cached touch host reboots exactly once on history restore, never on simple focus or fresh navigation', () => {
+  let reloads=0, coarse=true;
+  const win=Object.assign(new EventTarget(),{matchMedia:()=>({matches:coarse}),location:{reload:()=>{++reloads}}});
+  Object.assign(globalThis,{window:win});
+  const transition=(name:string,persisted:boolean)=>Object.assign(new Event(name),{persisted}) as PageTransitionEvent;
+  try {
+    for(const [cached,pointer,restored] of [[false,true,true],[true,false,true],[true,true,false]]) {
+      coarse=pointer; reloadCachedTouchHost(transition('pagehide',cached));
+      win.dispatchEvent(transition('pageshow',restored)); assert.equal(reloads,0);
+    }
+    coarse=true; reloadCachedTouchHost(transition('pagehide',true));
+    win.dispatchEvent(new Event('focus')); assert.equal(reloads,0);
+    win.dispatchEvent(transition('pageshow',true)); win.dispatchEvent(transition('pageshow',true));
+    assert.equal(reloads,1);
+  } finally { Reflect.deleteProperty(globalThis,'window'); }
 });

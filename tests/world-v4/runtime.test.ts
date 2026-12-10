@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Entity, type Application, type Asset } from 'playcanvas';
 import {
   chunkBoundsToFootprint,
@@ -42,7 +43,7 @@ import { CleanupScope } from '../../src/client/engine/lifecycle';
 import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort } from '../../src/client/engine/rendering/q2/pc-shader-adapter';
 import { createWarmupSession, planWarmup, stepWarmup } from '../../src/client/engine/rendering/q2/shader-warmup';
 
-const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
+const B_LEGACY = fileURLToPath(new URL('../../assets-source/world-v4/legacy',import.meta.url));
 const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
 const rawLegacyWorldRegistry = JSON.parse(readFileSync(`${B_LEGACY}/legacy-world.registry.json`, 'utf8')) as CompiledRegistry;
 const realLegacyWorldRegistry = {
@@ -1341,13 +1342,14 @@ function makeDeps(opts: {
   fetchSidecar?: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<unknown>;
   fetchSidecarBytes?: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<ArrayBuffer>;
   containers?: FakeContainers;
+  plannerPolicy?: ConstructorParameters<typeof ChunkStreamPlanner>[0];
   maxLod?: number;
   maxInstancesPerFrame?: number;
   yieldFrame?: () => Promise<void>;
   resourceIdentity?: () => { decoderGeneration?: string; backendGeneration?: string; deviceGeneration?: number };
 } = {}) {
   const { app } = makeFakeApp();
-  const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 });
+  const planner = new ChunkStreamPlanner(opts.plannerPolicy??{ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 });
   const support = new SupportIndex();
   const containers = opts.containers ?? new FakeContainers();
   const resources = new StreamingResources<unknown>({ cacheBytes: 1024 * 1024, frameBudget: { ms: 4, bytes: 1024 } });
@@ -1365,6 +1367,32 @@ function makeDeps(opts: {
   });
   return { loader, planner, support, containers, resources };
 }
+
+test('mobile distance bias selects the smaller signed crater GLB only at middle distance, without changing S or the near/desktop tier',async()=>{
+  const {loadCraterIntake}=await import('../../src/client/engine/world/crater-intake');
+  const bytes=async(uri:string)=>Uint8Array.from(readFileSync(resolve('public'+uri.split('?')[0]))).buffer;
+  const sel=await loadCraterIntake({fetchBytes:bytes}),chunk=sel.registry.chunks[0]!;
+  const asset=sel.registry.sharedAssets![chunk.assetIds![0]!]!;
+  const selection={registry:{...sel.registry,chunks:[chunk]},visualDependencies:new Map(asset.visual.lods.map(l=>[l.uri,sel.visualDependencies.get(l.uri)!]))};
+  const cfg={fetchSidecarBytes:bytes,yieldFrame:async()=>{},plannerPolicy:{...initialPerfPolicy,near:128,middle:320,far:768,hysteresis:48}};
+  const run=async(d:ReturnType<typeof makeDeps>,distance:number,protect=false)=>{
+    const a=chunk.bounds;await d.loader.updateFromFoot({east:a.max[0]+distance,north:(a.min[1]+a.max[1])/2},
+      protect?{protectedChunkIds:new Set([chunk.chunkId])}:{});
+    return d.loader.getSlot(chunk.chunkId)!.mounted!;
+  };
+  const d=makeDeps(cfg);d.loader.indexVerifiedSelection(selection);
+  const mid=await run(d,280);assert.equal(mid.lod,1);
+  assert.throws(()=>{d.loader.visualLodDistanceScale=NaN});assert.throws(()=>{d.loader.visualLodDistanceScale=0});
+  d.loader.visualLodDistanceScale=.7;
+  const far=await run(d,280);assert.equal(far.lod,2);assert.equal(far.colliders,mid.colliders);
+  const lod2=asset.visual.lods.find(x=>x.level===2)!;assert.ok(d.containers.calls.at(-1)!.includes(lod2.sha256!));
+  assert.ok(lod2.byteLength!<asset.visual.lods.find(x=>x.level===1)!.byteLength!);
+  assert.equal((await run(d,225)).lod,2);assert.equal((await run(d,223)).lod,1);assert.equal((await run(d,250)).lod,1);
+  assert.equal((await run(d,280,true)).lod,1);assert.equal((await run(d,20)).lod,0);
+  d.loader.visualLodDistanceScale=1;assert.equal((await run(d,280)).lod,1);
+  const unverified=makeDeps(cfg);unverified.loader.index(selection.registry);unverified.loader.visualLodDistanceScale=.7;
+  assert.equal((await run(unverified,280)).lod,1,'no cheaper tier change on a plain/unverified intake');
+});
 
 test('C crater compiler mounts all fifty pinned V/S tiles with original world ground and oriented boxes',async()=>{
   const {loadCraterIntake}=await import('../../src/client/engine/world/crater-intake');

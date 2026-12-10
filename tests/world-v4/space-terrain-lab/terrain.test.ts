@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Worker} from 'node:worker_threads';
 import {once} from 'node:events';
+import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {initCosmos,makeCJ,makeIR,planets,direction} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/engines.ts';
 import {build,PatchCache,meshHeightAt,hashPatch,stitchEdge,edgeIndex,vertex,canReplaceParent,RES} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/patch.ts';
@@ -30,7 +31,10 @@ test('six old domains remain in exact original local triangle provider; new sphe
 });
 test('actual separate worker returns transfer arrays and retains cache on second request',async()=>{
  const url=new URL('../../../tools/asset-pipeline/import-source/space-terrain-lab/worker.mjs',import.meta.url);
- const w=new Worker(url,{execArgv:['--import','tsx'],env:{...process.env,TSX_TSCONFIG_PATH:'tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json'}});
+ // The Worker needs this lab's aliases and TS transform, not Node's default strip-only loader.
+ const tsconfig=fileURLToPath(new URL('./tsconfig.json',url));
+ const entry=`import {workerData as d} from 'node:worker_threads'; const {tsImport}=await import(d.loader); await tsImport(d.target,{parentURL:d.target,tsconfig:d.tsconfig});`;
+ const w=new Worker(new URL('data:text/javascript,'+encodeURIComponent(entry)),{execArgv:[],workerData:{loader:import.meta.resolve('tsx/esm/api'),target:url.href,tsconfig}});
  try{await initCosmos();const gate=new GenerationGate();let expectedHits=0;
  for(const p of planets)for(const name of ['cosmos','inertialref']){
   const domainId='lab-new-'+p.id,stream=name,gen=gate.begin(domainId,stream),request={domainId,stream,engine:name,profile:'authored',planetId:p.id,region:r,res:65,generation:gen};

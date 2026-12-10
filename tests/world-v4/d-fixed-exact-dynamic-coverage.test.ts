@@ -3,12 +3,13 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {SupportResourceRegistry} from '../../src/client/engine/physics/support-resource-registry';
 import type {Transform} from '../../src/shared/world-v4/schema';
 type V=[number,number,number];
-const root=resolve('../window-d'),review='assets-source/world-v4/review-d6-pre/';
+const root=fileURLToPath(new URL('../..', import.meta.url)),review='assets-source/world-v4/review-d6-pre/';
 const read=(file:string)=>readFileSync(resolve(root,file));
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 const json=(file:string)=>JSON.parse(read(file).toString('utf8'));
@@ -32,7 +33,7 @@ function packet(name:string){
  const p=json(review+'r6-provider-'+name+'.json');assert.equal(sha(registryBytes),p.sourceRegistrySha256);return p.assets as any[];
 }
 function source(a:any){
- const bytes=read(a.source);assert.equal(sha(bytes),a.sourceSha256);assert.equal(sha(read('public'+a.geometry.uri)),a.geometry.sha256);
+ const bytes=read(a.source);assert.equal(sha(Buffer.from(bytes.toString('utf8').replace(/\r?\n/g,'\r\n'))),a.sourceSha256);assert.equal(sha(read('public'+a.geometry.uri)),a.geometry.sha256);
  assert.equal(a.mountAllowed,false);return JSON.parse(bytes.toString('utf8'));
 }
 function placements(a:any){

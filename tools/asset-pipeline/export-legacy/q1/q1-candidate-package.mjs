@@ -40,6 +40,7 @@ const files = {
   craterRepin: 'assets-source/world-v4/legacy/q1/crater/q1-crater-repin.json',
   tourRailPackage: 'assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json',
   tourRailRide: 'src/client/engine/world/tour-rail-ride.ts',
+  tourRailVisual: 'src/client/engine/world/tour-rail-visual.ts',
   tourRailChunk: 'assets-source/world-v4/legacy/q1/railway/town-rail.chunk.json',
   tourRailGlb: 'public/models/world-v4/legacy/q1/railway/glb/uw.town.town-rail.town-tour-railway.01.glb',
   tourRailCollision: 'public/models/world-v4/legacy/q1/railway/collision/uw.town.town-rail.town-tour-railway.01.collision.json',

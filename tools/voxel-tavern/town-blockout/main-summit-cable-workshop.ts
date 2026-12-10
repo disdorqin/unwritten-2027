@@ -221,9 +221,13 @@ export function mountMainSummitCableWorkshop(owner: Group, groundAt: GroundAt, a
     const {x,z}=coordinates(feet.east,feet.north);
     return Math.abs(x)<=4.85&&Math.abs(z)<=4.1&&!solids.some(w=>Math.abs(x-w.x)<w.w/2+.27&&Math.abs(z-w.z)<w.d/2+.27&&w.low<1.8&&w.high>.065);
   }
+  // A detached export reads the same stationary room and authored wall solids.
+  // The access apron delegates to the separately owned canonical terrain.
+  const roomFloor={halfAcross:4.95,halfAlong:4.2,topH:anchor.floor+.065};
   let disposed = false;
   return {
     group, lights, repairAnchors, repairFootClear, sync, anchor,
+    captureStaticCollision:()=>({roomFloor:{...roomFloor},solids:solids.map(w=>({...w}))}),
     repairActions(feet:{east:number;north:number;height:number}){
       if(!state||!repairFootClear(feet))return [];
       return repair.actions(state,feet);
@@ -233,7 +237,7 @@ export function mountMainSummitCableWorkshop(owner: Group, groundAt: GroundAt, a
     surfaceAt(east: number, north: number, radius = .27) {
       if (![east, north, radius].every(Number.isFinite) || radius < 0 || radius > .5) return;
       const { x, z } = coordinates(east, north);
-      if (Math.abs(x) <= 4.95 - radius && Math.abs(z) <= 4.2 - radius) return anchor.floor + .065;
+      if (Math.abs(x) <= roomFloor.halfAcross - radius && Math.abs(z) <= roomFloor.halfAlong - radius) return roomFloor.topH;
       if (Math.abs(x) <= 1.17 - radius && z >= 4.62 && z <= 10.70) {
         return groundAt(east, north);
       }

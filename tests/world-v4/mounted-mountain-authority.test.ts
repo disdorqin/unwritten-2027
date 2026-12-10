@@ -8,13 +8,15 @@ import {readA31FrontCable} from '../../tools/voxel-tavern/town-blockout/town-a31
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createMountedPresenceCablePolicy} from '../../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
-import {createCableLineAuthority} from '../../src/presence/cable-line-authority';
+import {createCableLineAuthority,releaseWakeFront} from '../../src/presence/cable-line-authority';
+import type {MountedRepairRequest} from '../../src/presence/mounted-cable-policy';
 import {loadOriginalFrontRidgeConnector} from '../../src/client/engine/world/original-front-ridge-connector';
 import {certifyOriginalRidgeGroundStep} from '../../src/client/engine/physics/legacy-front-ridge';
 
 test('real mounted Node policy admits the same original candidate foot both directions, rejects wrong gate and wrong height',{timeout:240000},async()=>{
  const now=()=>Date.now(),front=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(await readFile('public'+uri.split('?')[0])).buffer});
- const scene=await createMountedPresenceCablePolicy({authority:createCableLineAuthority(now),now,dawnEpoch:now()-1000,candidateRearConnector:true});
+ const authority=createCableLineAuthority(now);
+ const scene=await createMountedPresenceCablePolicy({authority,now,dawnEpoch:now()-1000,candidateRearConnector:true});
  const source=(s:string,t:string,p:{east:number;north:number;height:number})=>scene.worldTransferPolicies!.find(x=>x.accepts(s,t))!.resolve({
    sourceDomain:s,targetDomain:t,playerId:'offline-geometry-probe',sourceRevision:0,requestId:'same-foot-geometry-probe',acceptedPose:{...p,yaw:0}
  },'not-a-network-guest');
@@ -48,6 +50,55 @@ test('real mounted Node policy admits the same original candidate foot both dire
   assert(index.bodyBlocked({east:wall.east,north:wall.north,standH:wall.height,radius:.27,domainId:'town'}));
   assert.equal(scene.mountedGuestMotion.supportsStep('town',wall,wall,0),false);
   assert.equal(index.query({east:560,north:329,heightH:26.3,maxDrop:.4,domainId:'town'}),null);
+  // Match the ordinary production release: wake only after original geometry
+  // certification, then let the mounted policy authorize every game event.
+  assert.equal(releaseWakeFront(authority,scene.frontReleaseReady),true);
+  const request=(foot:typeof brake,event:MountedRepairRequest['event'],domainId='town'):MountedRepairRequest=>({
+    principalId:'offline-real-hall-regression',domainId,domainRevision:0,
+    acceptedFoot:{...foot,yaw:0},line:1,event,now:now(),
+  });
+  const strike={kind:'strike-rust'} as const;
+  assert.equal(scene.authorizeMountedCableRepair(request(stale,strike)),false);
+  assert.equal(scene.authorizeMountedCableRepair(request(wall,strike)),false);
+  assert.equal(scene.authorizeMountedCableRepair(request(brake,strike,'west')),false);
+  const pull={kind:'pull-brake'} as const;
+  assert.equal(authority.applyEvent(1,pull),undefined);
+  for(let i=1;i<=9;i++){
+    assert.equal(scene.authorizeMountedCableRepair(request(brake,strike)),true);
+    assert(authority.applyEvent(1,strike));
+    assert.equal(authority.snapshot(1).impacts,i);
+  }
+  assert.equal(scene.authorizeMountedCableRepair(request(brake,pull)),true);
+  assert(authority.applyEvent(1,pull));
+  assert.equal(authority.snapshot(1).brakePulled,true);
+  assert.equal(authority.flags().cableLine1Open,false);
+  function findStance(anchor: {east:number;north:number}) {
+    for(let ring=0;ring<=8;ring++)for(let x=-ring;x<=ring;x++)for(let z=-ring;z<=ring;z++){
+      if(Math.max(Math.abs(x),Math.abs(z))!==ring||Math.hypot(x,z)*.25>2.20)continue;
+      const east=anchor.east+x*.25,north=anchor.north+z*.25,height=actual.surfaceAt(east,north);
+      if(height===undefined)continue;
+      const p={east:Math.round(east*100)/100,north:Math.round(north*100)/100,height:Math.round(height*100)/100};
+      if(scene.mountedGuestMotion.supportsStep('town',p,p,0)&&scene.lines[1]?.supported(p))return p;
+    }
+    throw Error('No server movement and repair stance near '+JSON.stringify(anchor));
+  }
+  const wheel=findStance(actual.anchors.cableWheel),tower=findStance(actual.anchors.weightTower),frame=findStance(actual.anchors.weightFrame);
+  const startPry=now();
+  function operate(foot:typeof brake,event:MountedRepairRequest['event'],t=now()){
+    assert.equal(scene.authorizeMountedCableRepair({...request(foot,event),now:t}),true,JSON.stringify({foot,event}));
+    assert(authority.applyEvent(1,event),JSON.stringify(event));
+  }
+  for(let i=0;i<8;i++)operate(wheel,{kind:'pry-cable',effort:.125},startPry+300*i);
+  for(let i=0;i<3;i++)operate(wheel,{kind:'tighten-cable'});
+  for(let index=0;index<4;index++){
+    operate(tower,{kind:'take-weight',index});
+    operate(frame,{kind:'hang-weight',index});
+  }
+  assert.equal(authority.snapshot(1).stage,'full-line');
+  assert.equal(authority.flags().cableLine2Open,false);
+  console.log('ORIGINAL_LOWER_CABLE_REPAIR '+JSON.stringify({wheel,tower,frame,stage:authority.snapshot(1).stage,scope:'Node mounted route; independent stances, not a continuous walk or ride'}));
+
+
   console.log('FINAL_RAILWAY_HALL_AUTHORITY '+JSON.stringify({floors:4,blockers:31,brake,anchor:actual.anchors.brake,staleHeightRejected:true,wallRejected:true,scope:'actual builder/client S + mounted server policy; not browser ride'}));
   for(const radiusOnly of [true,false]){
    const ground=new SupportIndex();

@@ -15,11 +15,11 @@ test('station-to-rider handoff reuses the same physical car even while its GLB i
  const v={rideId:'station:1:5',line:1 as const,cabin:0 as const,east:223,north:180,height:12,heading:0,doorOpen:false};
  host.update(v);host.update({...v,rideId:'actual-ride',east:224});
  assert.equal(loads.length,1);assert(!loads[0].signal.aborted);
- loads[0].finish();await new Promise(r=>setImmediate(r));
- assert.deepEqual(positions.at(-1),[224,12,-180]);assert.equal(instantiated,1);
+ assert.equal(host.drawRoot('actual-ride'),undefined);loads[0].finish();await new Promise(r=>setImmediate(r));
+ assert.equal(host.drawRoot('station:1:5'),undefined);assert.equal(host.drawRoot('actual-ride'),entity);assert.deepEqual(positions.at(-1),[224,12,-180]);assert.equal(instantiated,1);
  for(let i=0;i<1000;i++)host.update({...v,rideId:i%2?'actual-ride':'station:1:5',east:224+i/100});
  assert.equal(loads.length,1);assert.equal(acquired,1);assert.equal(disposed,0);
- host.clear();assert.equal(released,1);assert.equal(disposed,1);assert.equal(entity.enabled,false);
+ host.clear();assert.equal(host.drawRoot('actual-ride'),undefined);assert.equal(released,1);assert.equal(disposed,1);assert.equal(entity.enabled,false);
 });
 test('normal host requests no car without a confirmed rider, cancels late arrivals, and never grants a floor',async()=>{
  let acquires=0,errors=0;const loads:{signal:AbortSignal;finish:()=>void}[]=[];

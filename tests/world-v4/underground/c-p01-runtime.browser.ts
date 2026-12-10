@@ -26,7 +26,7 @@ async function run(routes:{id:string;points:number[][]}[],frontiers:{worldOrigin
   const at=foot(routes[0].points[0]);
   const activeDomains=new Set(['underground/mine']);
   const first=await loader.updateFromFoot(at,{activeDomains,domainFeet:new Map([['underground/mine',at]])});
-  assert(first.runtime.chunks===1,'one real stream transition');
+  assert(first.runtime.chunks===1,'one real stream transition '+JSON.stringify(first.chunks.map(c=>({id:c.chunkId,state:c.state,runtime:c.runtime}))));
   const start=performance.now();
   const lease=await loader.stageWorkset(envelope.chunkIds);
   const elapsedMs=performance.now()-start,report=loader.report();

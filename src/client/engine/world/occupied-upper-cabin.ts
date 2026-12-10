@@ -10,9 +10,9 @@ const bindFront=(entity:Entity)=>({present(p:UpperCabinPose|undefined){entity.en
 /** Read-only vehicle renderer; never owns clocks, permission, occupancy, or camera.
  * Late downloads must not display another ride after a reconnect/exit. */
 export function createOccupiedUpperCabin(world:Entity,pool:Pick<ContainerRegistry,'load'|'acquire'|'release'|'disposeInstance'>,error:(e:unknown)=>void){
- let latest:View|undefined,night=false,active:AbortController|undefined,releaseMesh:(()=>void)|undefined,
+ let currentRoot:Entity|undefined,latest:View|undefined,night=false,active:AbortController|undefined,releaseMesh:(()=>void)|undefined,
    binding:ReturnType<typeof bindOriginalUpperCabin>|undefined,retryAt=0;
- const clear=()=>{active?.abort();active=undefined;releaseMesh?.();releaseMesh=undefined;binding=undefined;latest=undefined;retryAt=0;};
+ const clear=()=>{active?.abort();active=undefined;releaseMesh?.();releaseMesh=undefined;binding=undefined;currentRoot=undefined;latest=undefined;retryAt=0;};
  const update=(v:View|undefined,dark=false,changedPose=false)=>{
    if(!v){if(latest)clear();return;}
    // The station observer and rider refer to the same physical car. Only
@@ -30,11 +30,11 @@ export function createOccupiedUpperCabin(world:Entity,pool:Pick<ContainerRegistr
      let entity:Entity|undefined;
      releaseMesh=()=>{binding?.release();if(entity)pool.disposeInstance(entry,entity);pool.release(key);};
      entity=entry.instantiate(key.assetId);binding=v.line===1?bindFront(entity):bindOriginalUpperCabin(entity,v.cabin);
-     world.addChild(entity);binding.present(latest,night);
-   }).catch(e=>{if(!controller.signal.aborted){releaseMesh?.();releaseMesh=undefined;binding=undefined;retryAt=performance.now()+5000;error(e);}})
+     world.addChild(entity);binding.present(latest,night);currentRoot=entity;
+   }).catch(e=>{if(!controller.signal.aborted){releaseMesh?.();releaseMesh=undefined;binding=undefined;currentRoot=undefined;retryAt=performance.now()+5000;error(e);}})
     .finally(()=>{if(active===controller)active=undefined;});
  };
- return {update,clear};
+ return {update,clear,drawRoot:(rideId:string)=>latest?.rideId===rideId&&binding?currentRoot:undefined};
 }
 
 /** Exactly one visual per physical cabin. Rider poses take precedence over
@@ -51,7 +51,7 @@ export function createCableSceneVisual(world:Entity,pool:Pick<ContainerRegistry,
   p.heading=f.heading+Math.atan2(Math.sin(t.heading-f.heading),Math.cos(t.heading-f.heading))*a;
   return p;
  };
- return {clear(){slots.forEach(s=>s.clear());prior=undefined;tracks=[];receivedAt=0;},
+ return {drawRoot:(car:{rideId:string;cabin:0|1})=>slots[car.cabin].drawRoot(car.rideId),clear(){slots.forEach(s=>s.clear());prior=undefined;tracks=[];receivedAt=0;},
   update(ride:View|undefined,scene:typeof prior,night:boolean){
    const now=performance.now();
    if(scene!==prior){

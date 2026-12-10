@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { exactPinnedJson } from '../../../src/server/c-p01-pinned-json.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test, after } from 'node:test';
@@ -71,7 +72,7 @@ test('all emitted per-domain registries provide complete unique V/S streams, dep
       }
     }
     for (const row of resources.values()) {
-      const raw = read(row.path), bytes = row.encoding === 'utf8-lf' ? Buffer.from(raw.toString('utf8').replaceAll('\r\n', '\n')) : raw;
+      const raw = read(row.path), bytes = /\.json$/i.test(row.path) ? exactPinnedJson(raw,row.sha256,row.bytes) : row.encoding === 'utf8-lf' ? Buffer.from(raw.toString('utf8').replaceAll('\r\n', '\n')) : raw;
       assert.equal(sha(bytes), row.sha256, row.path); assert.equal(bytes.length, row.bytes);
       assert(!bytes.subarray(0, 64).toString().startsWith('version https://git-lfs.github.com/spec/v1'));
     }

@@ -10,7 +10,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-export async function verifyV4Package(base, dist, sha, source) {
+export async function verifyV4Package(base, dist, sha, source, mounted = false) {
   assert.match(sha, /^[a-f0-9]{40}$/, 'expected exact source SHA');
   const url = new URL(base);
   assert.ok(url.protocol === 'http:' && ['127.0.0.1','[::1]'].includes(url.hostname)
@@ -36,7 +36,7 @@ export async function verifyV4Package(base, dist, sha, source) {
     const bytes = await request(path, mime, expected.length, cache);
     assert.equal(sha256(bytes), sha256(expected), path+' differs from candidate build/source');
   };
-  const health = Buffer.from('v4-slice ja02 '+sha);
+  const health = Buffer.from((mounted?'town-preview ':'v4-slice ja02 ')+sha);
   await exact('/healthz', /^text\/plain\b/i, health,/^no-store$/);
   const html = await readFile(resolve(dist,'v4-slice.html'));
   await exact('/', /^text\/html\b/i, html,/^no-store$/);
@@ -53,17 +53,49 @@ export async function verifyV4Package(base, dist, sha, source) {
     const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes,/^no-cache$/);
     assert.equal(bytes.length,pin.bytes,pin.uri); assert.equal(sha256(bytes),pin.sha256,pin.uri);
   }
+  const upperBase='/models/world-v4/legacy/original-upper-tile-r1/',upper=upperBase+'manifest.json';
+  const upperBytes=source('public'+upper),cut=JSON.parse(upperBytes);
+  const cutNames=['0.-1.collision.json',...[0,1,2].map(i=>'q1-crater.0.-1.lod'+i+'.glb')];
+  assert.deepEqual(cut.dependencies.map(p=>p.uri).sort(),cutNames.map(n=>upperBase+n).sort());
+  await exact(upper,/^application\/json\b/i,upperBytes,/^no-cache$/);
+  for(const pin of cut.dependencies){
+    const resource=source('public'+pin.uri);
+    assert.equal(resource.length,pin.bytes,pin.uri);
+    assert.equal(sha256(resource),pin.sha256,pin.uri);
+    await exact(pin.uri,pin.uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,resource,/^no-cache$/);
+  }
+  const shaft='/models/world-v4/legacy/original-return-r1/shaft-headframe.glb';
+  await exact(shaft,/^model\/gltf-binary\b/i,source('public'+shaft),/^no-cache$/);
+  for(const file of ['camp.glb','support.json']){
+    const uri='/models/world-v4/legacy/original-mine-camp-recovery-r1/'+file;
+    await exact(uri,file.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
+  }
+  const cosmos=JSON.parse(source('src/client/engine/world/cosmos-runtime-artifacts.generated.json'));
+  for(const [pin,leaf,mime] of [[cosmos.wasm,/^cosmos-[a-f0-9]{16}\.wasm$/,/^application\/wasm\b/i],
+    [cosmos.worker,/^cosmos-worker-[a-f0-9]{16}\.js$/,/^(?:application|text)\/javascript\b/i]]){
+    const base='/models/world-v4/terrain/';
+    assert.ok(pin.uri.startsWith(base)&&leaf.test(pin.uri.slice(base.length))&&pin.uri.includes(pin.sha256.slice(0,16)), 'expected exact content-addressed original Cosmos asset');
+    const bytes=source('public'+pin.uri);
+    assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
+    await exact(pin.uri,mime,bytes,/^no-cache$/);
+  }
+  const workfaceFiles=[['original-first-mine-workface-r1','original-workface-1'],['original-mine-waterline-r1','original-waterline']].flatMap(([dir,ore])=>
+    ['support.json','props.glb',...[0,1,2,3,'core'].map(i=>ore+'-'+i+'.glb')].map(file=>'/models/world-v4/legacy/'+dir+'/'+file));
+  workfaceFiles.push(...['snake.json','snake.glb'].map(file=>'/models/world-v4/legacy/original-mine-encounter-r1/'+file));
+  for(const uri of workfaceFiles){
+    await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
+  }
   const missing=await fetch(new URL('/__uw4_preflight_missing__/'+sha,url),{redirect:'error',signal:AbortSignal.timeout(10000)});
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:5+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin bytes and cache policy; not gameplay or deployment'};
+  return {sha,checks:11+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
   // In the smoke image compare with its packaged closure. Outside it, use the independent Git tree.
   const image=process.argv.length===3 && process.argv[2]==='--image';
   const [base,dist,sha]=image ? ['http://127.0.0.1:'+process.env.PRESENCE_PORT,process.env.PRESENCE_LOCAL_WEB_DIR,process.env.JA02_TAG] : process.argv.slice(2);
-  const result=await verifyV4Package(base,dist,sha,p=>image ? readFileSync(resolve(root,p)) : execFileSync('git',['show',sha+':'+p],{cwd:root}));
+  const result=await verifyV4Package(base,dist,sha,p=>image ? readFileSync(resolve(root,p)) : execFileSync('git',['show',sha+':'+p],{cwd:root,maxBuffer:32*1024*1024}),image&&process.env.UW4_MOUNTED_RELEASE==='on');
   console.log(JSON.stringify(result));
 }

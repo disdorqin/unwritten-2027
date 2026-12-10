@@ -72,6 +72,10 @@ export class LocalWalkSim {
   /** Diagnostics: frames the horizontal probe blocked movement. */
   private blockedFrames = 0;
   private domainId?: string;
+  private crouched=false;
+  get crouching(){return this.crouched;}
+  private lowCapsule?: (source:WalkPose, target:{east:number;north:number})=>boolean;
+  bindMinePosture(probe:(source:WalkPose,target:{east:number;north:number})=>boolean){this.lowCapsule=probe;}
 
   constructor(spawn: { east: number; north: number; height: number }, private readonly support: SupportIndex,private readonly clipGroundStep?:(from:WalkPose,to:{east:number;north:number})=>{east:number;north:number}|undefined) {
     this.east = spawn.east;
@@ -87,7 +91,7 @@ export class LocalWalkSim {
   }
   get blockedCount(): number { return this.blockedFrames; }
 
-  setDomainId(domainId: string | undefined): void { this.domainId = domainId; }
+  setDomainId(domainId: string | undefined): void { if(this.domainId!==domainId)this.crouched=false;this.domainId = domainId; }
 
   teleport(foot: { east: number; north: number; height: number }): void {
     // Only for server-accepted landings (restored checkpoints / transfers),
@@ -96,6 +100,7 @@ export class LocalWalkSim {
     this.north = foot.north;
     this.height = foot.height;
     this.riseSpeed = 0;
+    this.crouched=false;
     this.grounded = true;
   }
 
@@ -131,6 +136,8 @@ export class LocalWalkSim {
 
     // Movement intent in the ENH plane; facing = (sin yaw, cos yaw).
     const magnitude = Math.min(1, Math.hypot(input.forward, input.right));
+    const low=this.grounded&&this.domainId==='underground/mine'?this.lowCapsule:undefined;
+    this.crouched=low?.(this.pose,this.pose)===true;
     const speed = input.sprintHeld && input.forward > 0.12 ? SPRINT_METRES_PER_SECOND : WALK_METRES_PER_SECOND;
     if (magnitude > 1e-4) {
       const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
@@ -139,6 +146,11 @@ export class LocalWalkSim {
       const dirN = (cos * input.forward - sin * input.right) / Math.max(1, Math.hypot(input.forward, input.right));
       let candidateE = this.east + dirE * speed * magnitude * dt;
       let candidateN = this.north + dirN * speed * magnitude * dt;
+      if(low&&!this.crouched&&low(this.pose,{east:candidateE,north:candidateN}))this.crouched=true;
+      if(this.crouched){
+        candidateE=this.east+dirE*Math.min(speed,2.4)*magnitude*dt;
+        candidateN=this.north+dirN*Math.min(speed,2.4)*magnitude*dt;
+      }
       if(this.grounded&&this.clipGroundStep){const clip=this.clipGroundStep(this.pose,{east:candidateE,north:candidateN});if(clip){candidateE=clip.east;candidateN=clip.north;}}
       // Viewer rule: (1) candidate must have walkable support within the
       // 0.43 m step allowance; (2) no collider AABB may intersect the body
@@ -148,10 +160,10 @@ export class LocalWalkSim {
         ? this.surfaceAt(candidateE, candidateN, MAX_WALK_OFF_DROP + STEP_HEIGHT)
         : surface;
       const blockedAtCurrentHeight = this.support.bodyBlocked({
-        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height, supportHeight: landing, domainId: this.domainId,
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height, supportHeight: landing, ...(this.crouched?{bodyHeight:1.1}:{}), domainId: this.domainId,
       });
       const blockedAtLanding = landing !== undefined && this.support.bodyBlocked({
-        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing, supportHeight: landing, domainId: this.domainId,
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing, supportHeight: landing, ...(this.crouched?{bodyHeight:1.1}:{}), domainId: this.domainId,
       });
       const slopeDenied=this.grounded&&surface!==undefined&&!this.support.allowsGroundStep(this.domainId,this.pose,{east:candidateE,north:candidateN,height:surface});
       if (slopeDenied || (!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
@@ -173,7 +185,7 @@ export class LocalWalkSim {
     // Vertical: real gravity + 1.255 m jump impulse. Trapezoid integration
     // keeps the 1.255 m apex exact for linear velocity (semi-implicit Euler
     // loses ~5% at 60 Hz).
-    if (this.grounded && input.jumpPressed && !this.jumpWasPressed) {
+    if (this.grounded && !this.crouched && input.jumpPressed && !this.jumpWasPressed) {
       this.riseSpeed = JUMP_VELOCITY;
       this.grounded = false;
     }

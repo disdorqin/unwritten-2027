@@ -1,3 +1,4 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 /** D-only consumption proof of C17's committed canonical site composition.
  * No second seam algorithm, no production registry or authority.
  * Verify real D routes/POIs in the unchanged chart and disjoint two-site
@@ -30,7 +31,7 @@ function blobs(paths:string[]){
 }
 function inputFor(s:typeof SITES[number]){
  const dir=root+s.package+'/',ib=fs.readFileSync(dir+'index.json'),index=JSON.parse(ib.toString('utf8')),r=receipt.rows.find((r:any)=>r.candidate===s.id),dr=routeReceipt.rows.find((r:any)=>r.candidateDomain===s.id);
- assert.equal(sha(ib),dr.sourceIndexSha256);assert.equal(sha(fs.readFileSync(dir+index.heightGrid.file)),dr.gridSha256);
+ assertPinned(dir+'index.json',dr.sourceIndexSha256);assertPinned(dir+index.heightGrid.file,dr.gridSha256);
  const grid=new Float32Array(257*257).fill(NaN),refs=[],tiles:Array<{i:any;a:any}>=[];
  for(const name of index.chunks){const ch:{instances:any[];assets:any[]}=read(dir+name);for(const i of ch.instances){if(!i.instanceId.startsWith('terrain-'))continue;const a=ch.assets.find((a:any)=>a.assetId===i.assetId);tiles.push({i,a});}}
  const [canonicalIndex,...canonicalSidecars]=blobs([dir+'index.json',...tiles.map(({a})=>a.collision.uri)]);

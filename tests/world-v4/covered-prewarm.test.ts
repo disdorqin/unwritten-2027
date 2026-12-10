@@ -151,3 +151,19 @@ test('mounted delta skips fenced instances, retries cancellation, and invalidate
  events.emit('devicelost');assert.equal((await run(true)).instances,3);
  assert.deepEqual(instances.map(i=>i.visible),[true,true,false,true]);
 });
+
+for(const late of ['last-draw','gpu-fence'] as const)test('streamed chunk mounted at '+late+' is drawn and fenced before startup returns',async t=>{
+ const {host,app,instances,events,queue,draws}=fixture();
+ let added=false,fences=0;
+ const mount=()=>{if(added)return;added=true;const m={...instances[0]!,material:{id:91}};
+  instances.push(m);host.scene.layers.layerList[0]!.meshInstancesSet.add(m);};
+ queue.onSubmittedWorkDone=()=>{fences++;if(late==='gpu-fence')mount();return Promise.resolve();};
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ const timer=setInterval(()=>host.tick(),2);
+ t.after(()=>{clearInterval(timer);Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const r=await runCoveredPrewarm(app,{signal:new AbortController().signal,isLoadingCovered:()=>true,budget:{maxGroups:4},timeoutMs:300,onStep:()=>{if(late==='last-draw')mount();}});
+ assert.deepEqual(draws,[[0,1],[3]]);assert.equal(r.groups,3);assert.equal(r.instances,3);assert.equal(r.uncoveredAtEnd,0);
+ assert.equal(r.steps.reduce((n,s)=>n+s.groups,0),3);assert.equal(r.drain.status,'drained');assert(fences>=(late==='gpu-fence'?2:1));
+ assert.equal(events.listenerCount('frameend'),0);assert.equal(host.autoRender,true);
+});

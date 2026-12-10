@@ -1,3 +1,4 @@
+import { zodiacOrbitIdleMs } from './mounted-zodiac-runtime.js';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type RequestListener, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -1908,8 +1909,11 @@ export async function createPresenceServer(options: Options = {}) {
     const context=authenticatedContact(peer);if(!context)return;
     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
     const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
-    const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
-    return {peerId:peer.id,context,available:fresh&&!blocked&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn),motionVersion:peer.version};
+    const age=now()-(peer.recordAt??Infinity),fresh=age>=0&&age<=cableRidePoseMaxAgeMs;
+    const canHold=!fresh&&age>=0&&age<=zodiacOrbitIdleMs&&options.mountedZodiac?.hasActiveOrbit(peer.id)===true;
+    const eligible=(fresh||canHold)&&!blocked&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id));
+    return {peerId:peer.id,context,available:fresh&&eligible,orbitHold:canHold&&eligible,
+      down:!!(life?.down||life?.spawn),motionVersion:peer.version};
   }
   function publishZodiac(peer:Peer,force=false){
     if(!options.mountedZodiac)return;

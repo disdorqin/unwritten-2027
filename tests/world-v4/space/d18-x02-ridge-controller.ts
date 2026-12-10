@@ -1,3 +1,4 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 /** The existing AB controller consumes the actual C17 provider, not a
  * sampled surrogate grid. The source-certified exterior/terrain corridor
  * is an offline test envelope only, not a new runtime movement owner. */
@@ -11,9 +12,9 @@ import type {bindSelectedTerrain,SelectedSiteRef} from '../../../tools/asset-pip
 import {acquireIndoor} from './d18-indoor-fixture.mjs';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 type XY=[number,number];
-const AB='a04409488f9677871e7025a0762c879e7c9d75cb',B='assets-source/world-v4/review-d6-pre/',ab=resolve('../window-b');
+const AB='a04409488f9677871e7025a0762c879e7c9d75cb',B='assets-source/world-v4/review-d6-pre/',ab=resolve(process.env.UW_B_WORKTREE??'../window-b');
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex'),read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
-const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','src/shared/world-v4/collision-index.ts'];
+const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const dot2=(a:XY,b:XY)=>a[0]*b[0]+a[1]*b[1];
 function distance(p:XY,a:XY,b:XY){const v:XY=[b[0]-a[0],b[1]-a[1]],q:XY=[p[0]-a[0],p[1]-a[1]],t=Math.max(0,Math.min(1,dot2(q,v)/dot2(v,v)));return Math.hypot(q[0]-t*v[0],q[1]-t*v[1]);}
 export async function walkX02Ridge(bridge:ReturnType<typeof bindSelectedTerrain<SelectedSiteRef>>,ring:ENH[],revoke:(b:boolean)=>void,site:string,sitePackage:string){
@@ -44,7 +45,7 @@ export async function walkX02Ridge(bridge:ReturnType<typeof bindSelectedTerrain<
  // All indoor leases and exact open leaf/hinge blockers share this index.
  const variant=read('assets-source/world-v4/space/d18-x02-ridge-walkway-v1/variant.json');
  assert(variant.candidateOnly&&!variant.mountAllowed&&variant.defaultSelection===null);
- assert.equal(sha(fs.readFileSync('public'+variant.uri)),variant.sha256);assert.equal(sha(fs.readFileSync(variant.sidecar)),variant.sidecarSha256);
+ assert.equal(sha(fs.readFileSync('public'+variant.uri)),variant.sha256);assertPinned(variant.sidecar,variant.sidecarSha256);
  const {SupportResourceRegistry}=await imp('src/client/engine/physics/support-resource-registry.ts');
  const reg=new SupportResourceRegistry(ix,async (u:string)=>read(u));
  const ridge=await reg.acquire({assetId:variant.assetId,revision:variant.sha256.slice(0,16),uri:variant.sidecar,domainId,chunkId:'x02-offline-ridge',instanceId:'ridge-walkway',transform:variant.transform});

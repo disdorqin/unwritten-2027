@@ -16,6 +16,17 @@ import {FormalPresenceClient,type SelfJoinInfo,type WebSocketLike} from '../../s
 import {MAX_SESSIONS,MAX_VISIBLE,RECORD_BYTES} from '../../src/presence/protocol';
 import {candidateFootPrefix,readCandidateFoot,candidateNearMask,candidateNearLimit} from '../../src/presence/candidate-motion-wire';
 const percentile=(a:number[],p:number)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))]!:null;
+/** Capacity checks alone do not certify the user-facing 100 ms near-record gate. */
+function assertNearReleaseGate(s:{online:number;durationMs:number;matchedNearWsRecords:number;wsToNearObserverP95Ms:number|null}){
+ assert(s.online===64&&s.durationMs>=60000,'near release gate requires the 64-guest 60 s stage');
+ assert(s.matchedNearWsRecords>0&&s.wsToNearObserverP95Ms!==null&&Number.isFinite(s.wsToNearObserverP95Ms)&&s.wsToNearObserverP95Ms>=0,'near release gate requires matched WS records');
+ assert(s.wsToNearObserverP95Ms<=100,'sent-to-near P95 '+s.wsToNearObserverP95Ms.toFixed(2)+' ms exceeds 100 ms');
+}
+test('near release gate refuses missing samples, short stages and excessive latency',()=>{
+ const ok={online:64,durationMs:60000,matchedNearWsRecords:100,wsToNearObserverP95Ms:100};
+ assertNearReleaseGate(ok);
+ for(const bad of [{online:16},{durationMs:59999},{matchedNearWsRecords:0},{wsToNearObserverP95Ms:null},{wsToNearObserverP95Ms:NaN},{wsToNearObserverP95Ms:100.01}])assert.throws(()=>assertNearReleaseGate({...ok,...bad}));
+});
 async function until<T>(f:()=>T|undefined|Promise<T|undefined>,ms=20000):Promise<T>{
  const end=performance.now()+ms;
  while(performance.now()<end){const v=await f();if(v!==undefined)return v;await delay(30);}
@@ -199,6 +210,7 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
     localhost:true,actualMountedPolicy:true,syntheticClients:true,realBrowsers:0,serverOnlyCpu:remote?stages.at(-1).serverProcess.cpuOneCorePercent:null,errors};
   if(evidenceDir)await writeFile(join(evidenceDir,'d-a05-real-connection-load.json'),JSON.stringify(report,null,2));
   console.log('D_A05_REAL_LOAD '+JSON.stringify(report));
+  if(process.env.D_A05_RELEASE_GATE==='on')assertNearReleaseGate(stages.at(-1));
  }finally{
   if(pump)clearInterval(pump);loop.disable();for(const g of guests)g.client.close();
   for(const s of sockets)s.terminate();await local?.close();await remote?.close();

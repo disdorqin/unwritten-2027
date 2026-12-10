@@ -28,6 +28,7 @@
     .touch-hint, #touch-stick-feedback, #touch-reticle { display: none; }
     #touch-stick-feedback, #touch-reticle { position: fixed; pointer-events: none; z-index: 9; }
     @media (pointer: coarse) {
+      #game-fullscreen, #game-fullscreen-status { z-index: 31; }
       #diag { max-width: calc(100vw - 125px); max-height: 6em; overflow: hidden; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); }
       #touch-jump { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
       #scene-interact { box-sizing: border-box; max-inline-size: calc(100vw - 200px); max-inline-size: calc(100vw - 200px - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-block-size: 44px; padding-inline: 10px; overflow-wrap: anywhere; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
@@ -62,7 +63,7 @@
   <canvas id="app-canvas" tabindex="0" aria-label="未写镇游戏场景"></canvas>
   <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
   <div id="touch-reticle" hidden aria-hidden="true"></div>
-  <aside id="loading-cover" hidden aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
+  <aside id="loading-cover" aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
   <div id="diag">G1 纵切候选（正式协议）启动中…</div>
   <div id="announce"></div>
   <button id="town-chat-toggle" type="button" aria-controls="town-chat" aria-expanded="false" disabled>聊天<span class="desktop-hint"> ↵</span></button>

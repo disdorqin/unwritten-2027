@@ -1,3 +1,4 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 /** New single real berth/planet/return trajectory, using all existing
  * collision and fixed-datum proofs. No live host or permission. */
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
@@ -43,7 +44,7 @@ test('threshold-v2 exact accepted controller foot replay on real berth/X01 full 
  assert(controller.out.pass&&controller.back.pass&&controller.out.blocked===0&&controller.back.blocked===0);
  files.set('public'+threshold.uri,threshold.sha256);files.set(threshold.sidecar,threshold.sidecarSha256);
  for(const [p,h] of Object.entries(controller.sourceHashes))files.set(p,h as string);
- for(const [p,h] of files)assert.equal(sha(p),h,p);
+ for(const [p,h] of files)assertPinned(p,h);
  let transit:ReturnType<typeof createStowedTransit>,station:ReturnType<typeof createBerthTransit>,freeChecks=0;
  const sites=SITES.filter(s=>s.kind==='candidate').map(s=>({...s,bodyFixedAnchorRadius:m.rows.find((x:any)=>x.site===s.id).bodyFixedAnchorRadius}));
  const model:SystemModel={revision:'d19-real-berth-x01-threshold-v2',starMu:2e12,starRadius:100000,dockOrbit:2800000,planets:PHYSICAL_PLANETS,sites,physical:{planeY:1600000,cruiseSpeed:6000,approachSpeed:1800,landingPolicy:'hull-required',segmentClear:(...x)=>transit.pointClear(...x),hullSegmentClear:x=>{freeChecks++;return station.freeClear(x)&&transit.clear(x);}}};

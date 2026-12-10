@@ -20,7 +20,7 @@ async function withBrowser(run,fixtures=new Map(),hardware=false){
  });await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
  try{
-  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:hardware?['--enable-gpu','--enable-unsafe-webgpu','--use-angle=d3d11','--force_high_performance_gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined),headless:true,args:hardware?['--enable-gpu','--enable-unsafe-webgpu',...(process.platform==='win32'?['--use-angle=d3d11']:[]),'--force_high_performance_gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const page=await browser.newPage(hardware?{viewport:{width:1920,height:1080},deviceScaleFactor:1}:{});page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await run(page,missing);

@@ -9,7 +9,7 @@ import {bindSelectedTerrain} from '../../../tools/asset-pipeline/import-source/s
 import {verifyRadialMesh} from '../../../tools/asset-pipeline/import-source/sky-space-core/planet-envelope.ts';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import {walkFacilitySpur} from './d18-x01-spur-controller.ts';
-const C='c8531bf1c1537cbef12c19dbd521e3327c1fca2d',D='262cf899895266e726eea5d9a34136a9751b0cae',P='tools/asset-pipeline/import-source/space-terrain-lab',B='assets-source/world-v4/',root=resolve('../window-c');
+const C='c8531bf1c1537cbef12c19dbd521e3327c1fca2d',D='262cf899895266e726eea5d9a34136a9751b0cae',P='tools/asset-pipeline/import-source/space-terrain-lab',B='assets-source/world-v4/',root=resolve(process.env.UW_C_WORKTREE??'../window-c');
 const sha=(b:Buffer|Uint8Array)=>createHash('sha256').update(b).digest('hex'),git=(r:string,p:string)=>execFileSync('git',['show',r+':'+p],{maxBuffer:32*1024*1024}),json=(b:Buffer)=>JSON.parse(b.toString('utf8'));
 function blobs(paths:string[]){const raw=execFileSync('git',['cat-file','--batch'],{input:paths.map(p=>D+':'+p).join('\n')+'\n',maxBuffer:64*1024*1024});let at=0;return paths.map(p=>{const end=raw.indexOf(10,at),h=raw.toString('ascii',at,end).split(' ');assert.equal(h[1],'blob',p);const n=Number(h[2]),b=raw.subarray(end+1,end+1+n);at=end+2+n;return b;});}
 const cases=[['candidate-x01','alien/x01-red-canyon-mining','red','red-gravel'],['candidate-x03','alien/x03-garden-lakeside-ecology','garden','floating-garden'],['candidate-x04','alien/x04-garden-pillar-sanctuary','garden','floating-garden'],['candidate-x05','alien/x05-silent-rift-antenna','silent','silent-signal'],['candidate-x06','alien/x06-silent-crater-archive','silent','silent-signal']] as const;

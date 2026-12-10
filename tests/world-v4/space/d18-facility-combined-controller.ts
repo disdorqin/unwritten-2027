@@ -11,9 +11,9 @@ import type {bindSelectedTerrain,SelectedSiteRef} from '../../../tools/asset-pip
 import {acquireIndoor} from './d18-indoor-fixture.mjs';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 type XY=[number,number];
-const AB='a04409488f9677871e7025a0762c879e7c9d75cb',B='assets-source/world-v4/review-d6-pre/',ab=resolve('../window-b');
+const AB='a04409488f9677871e7025a0762c879e7c9d75cb',B='assets-source/world-v4/review-d6-pre/',ab=resolve(process.env.UW_B_WORKTREE??'../window-b');
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex'),read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
-const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','src/shared/world-v4/collision-index.ts'];
+const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const dot2=(a:XY,b:XY)=>a[0]*b[0]+a[1]*b[1];
 function distance(p:XY,a:XY,b:XY){const v:XY=[b[0]-a[0],b[1]-a[1]],q:XY=[p[0]-a[0],p[1]-a[1]],t=Math.max(0,Math.min(1,dot2(q,v)/dot2(v,v)));return Math.hypot(q[0]-t*v[0],q[1]-t*v[1]);}
 export async function walkFacilityCombined(bridge:ReturnType<typeof bindSelectedTerrain<SelectedSiteRef>>,ring:ENH[],revoke:(b:boolean)=>void,site:string,sitePackage:string){

@@ -49,7 +49,7 @@ export interface SupportSurfaceProvider {
   polygon?: readonly Point2[];
   sample(east: number, north: number): SurfaceSample | null;
   /** Optional reviewed source-specific grounded step selection. Undefined = outside its ownership; null = owned but no legal step. Used only for scoped grounded locomotion, never to grant a landing or authority. */
-  walkSupport?(q: { east: number; north: number; standH: number; radius: number }): number | null | undefined;
+  walkSupport?(q: { east: number; north: number; standH: number; radius: number; maxStep: number }): number | null | undefined;
   /** Optional source-specific veto on a grounded step. Never grants S or authority. */
   allowsGroundStep?(from:GroundStepFoot,to:GroundStepFoot):boolean | undefined;
   /** Optional exact source-backed convex-volume test, evaluated by the same
@@ -127,7 +127,7 @@ export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): S
  * frame-budget queue. A partial index is never published as a support provider. */
 export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition,referenceCellSize?:number) {
   type Triangle = { id: string; footprint: Footprint; vertices: [typeof def.vertices[number], typeof def.vertices[number], typeof def.vertices[number]];
-    bounds: SurfaceBounds; normal: readonly [number, number, number] };
+    normal: readonly [number, number, number] };
   const all = def.vertices;
   if (!def.id || !def.domainId || all.length < 3) throw new Error('invalid triangle surface definition');
   // One validation/bounds pass, without six full-size arrays or spread
@@ -176,8 +176,7 @@ export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition,refe
       south: Math.min(a[1], b[1], c[1]), north: Math.max(a[1], b[1], c[1]),
     };
     if (footprint.east - footprint.west < 1e-9 || footprint.north - footprint.south < 1e-9) continue;
-    const t: Triangle = { id: `${def.id}:triangle:${triangleNo++}`, footprint, vertices: vs,
-      bounds: { ...footprint, bottomH: Math.min(a[2], b[2], c[2]), topH: Math.max(a[2], b[2], c[2]) }, normal };
+    const t: Triangle = { id: `${def.id}:triangle:${triangleNo++}`, footprint, vertices: vs, normal };
     const cells=(Math.ceil((footprint.east-footprint.west)/cellSize)+1)*(Math.ceil((footprint.north-footprint.south)/cellSize)+1);
     if(referenceCellSize!==undefined)index.insert(t.id,footprint,t);
     else if(cells>64)coarse.insert(t.id,footprint,t);

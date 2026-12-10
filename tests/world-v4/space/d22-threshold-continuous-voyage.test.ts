@@ -1,13 +1,12 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
+import {loadX01StaticHull} from '../../../tools/asset-pipeline/import-source/sky-space-core/x01-static-hull.ts';
 /** New single real berth/planet/return trajectory, using all existing
  * collision and fixed-datum proofs. No live host or permission. */
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
-import {createSystem,SITES,SYSTEM,DOCK,siteFrame,enhToLocal} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
-import type {SystemModel} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
-import {PHYSICAL_PLANETS} from '../../../tools/asset-pipeline/import-source/sky-space-core/physical-expedition.ts';
+import {SYSTEM,DOCK,siteFrame,enhToLocal} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import {newFlight,stepFlight,guidance,reached,DT} from '../../../tools/asset-pipeline/import-source/sky-space-core/flight.ts';
 import type {Flight,Waypoint} from '../../../tools/asset-pipeline/import-source/sky-space-core/flight.ts';
-import {createStowedTransit} from '../../../tools/asset-pipeline/import-source/sky-space-core/hull-transit.ts';
-import {createBerthTransit,createPrecisionAlignment,exactVerticalContactPose} from '../../../tools/asset-pipeline/import-source/sky-space-core/berth-transit.ts';
+import {createPrecisionAlignment,exactVerticalContactPose} from '../../../tools/asset-pipeline/import-source/sky-space-core/berth-transit.ts';
 import {createGearMotion,gearOperationPose} from '../../../tools/asset-pipeline/import-source/sky-space-core/gear-motion.ts';
 import {createRampMotion,rampOperationPose,foldOperationPose} from '../../../tools/asset-pipeline/import-source/sky-space-core/ramp-motion.ts';
 import {Vec,Quaternion as Q,reframe,vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
@@ -44,11 +43,9 @@ test('D22 real flight -> battle -> actual captured berth, one clock',()=>{
  assert(controller.out.pass&&controller.back.pass&&controller.out.blocked===0&&controller.back.blocked===0);
  files.set('public'+threshold.uri,threshold.sha256);files.set(threshold.sidecar,threshold.sidecarSha256);
  for(const [p,h] of Object.entries(controller.sourceHashes))files.set(p,h as string);
- for(const [p,h] of files)assert.equal(sha(p),h,p);
- let transit:ReturnType<typeof createStowedTransit>,station:ReturnType<typeof createBerthTransit>,freeChecks=0;
- const sites=SITES.filter(s=>s.kind==='candidate').map(s=>({...s,bodyFixedAnchorRadius:m.rows.find((x:any)=>x.site===s.id).bodyFixedAnchorRadius}));
- const model:SystemModel={revision:'d19-real-berth-x01-threshold-v2',starMu:2e12,starRadius:100000,dockOrbit:2800000,planets:PHYSICAL_PLANETS,sites,physical:{planeY:1600000,cruiseSpeed:6000,approachSpeed:1800,landingPolicy:'hull-required',segmentClear:(...x)=>transit.pointClear(...x),hullSegmentClear:x=>{freeChecks++;return station.freeClear(x)&&transit.clear(x);}}};
- const g=createSystem(model);transit=createStowedTransit(g,c);station=createBerthTransit(g,env);
+ for(const [p,h] of files)assertPinned(p,h);
+ const hull=loadX01StaticHull(p=>fs.readFileSync(p)),{graph:g,transit,station}=hull;
+ assert.equal(hull.checkedSources,files.size);assert.equal(hull.mountAllowed,false);
  let tick=0,s:Flight=newFlight(role,0),local:FrameState=station.pose('depart',0,0,1740),folded=true,gearFraction=0,rampFraction=0;
  const events:any[]=[];let constraintTicks=0,freeTicks=0,gearTicks=0,rampTicks=0,foldTicks=0,contactTicks=0,alignmentTicks=0;
  function evt(kind:string){events.push({kind,tick,gearFraction,rampFraction,folded,frame:local.frame,position:local.position});}
@@ -141,7 +138,7 @@ test('D22 real flight -> battle -> actual captured berth, one clock',()=>{
  assert.throws(()=>advanceMissionFlight(arena,firstPacket,tick+1,()=>false));assert.equal(arena.flight.tick,tick);assert.equal(arena.mission.battle.tick,0);
  while(!arena.terminal){
   const old=arena.flight,packet={missionId:header.missionId,tick:arena.mission.battle.tick+1,pilot:assistedPilot(arena.mission.battle)};
-  const r=advanceMissionFlight(arena,packet,tick+1,motion=>{battleChecks++;return station.freeClear(motion)&&transit.clear(motion);});
+  const r=advanceMissionFlight(arena,packet,tick+1,motion=>{battleChecks++;return hull.staticClear(motion);});
   arena=r.state;tick++;battleTicks++;
   assert.equal(arena.flight.tick,tick);assert.equal(arena.mission.battle.tick,battleTicks);
   assert.equal(arena.flight.phase,'flight');assert(arena.flight.fuel<=old.fuel);
@@ -155,9 +152,10 @@ test('D22 real flight -> battle -> actual captured berth, one clock',()=>{
  const battleEndBody=s.body;
  flight([{frame:DOCK,point:station.top,orientation:Q.IDENTITY,speed:250,radius:.02,capture:true}]);
  align(station.top,vec3(.8,.8,.8));foldRamp(true);constraint('arrive');
- assert(station.exactEndpoint(local,'base'));assert.equal(freeChecks,freeTicks);assert.equal(transit.stats().denied,0);
+ assert(station.exactEndpoint(local,'base'));assert.equal(hull.flightChecks(),freeTicks);assert.equal(transit.stats().denied,0);
  const bad={...s.body,frame:DOCK,position:station.base,orientation:Q.IDENTITY,velocity:Vec.ZERO,angularVelocity:Vec.ZERO};
- const b=reframe(g,bad,SYSTEM,tick*DT);assert(!station.freeClear({role,tick,start:b,end:b}));
+ const b=reframe(g,bad,SYSTEM,tick*DT);assert(!hull.staticClear({role,tick,start:b,end:b}));
+ assert(!hull.staticClear({role,tick,start:bad,end:bad}));assert(!hull.staticClear({role:'courier',tick,start:b,end:b}));
  assert.throws(()=>createPrecisionAlignment({...local,velocity:vec3(5,0,0)},station.base,Q.IDENTITY,{min:Vec.sub(station.base,vec3(1,1,1)),max:Vec.add(station.base,vec3(1,1,1))},tick,20));
  assert.equal(tick,freeTicks+constraintTicks+gearTicks+rampTicks+foldTicks+contactTicks+alignmentTicks+boardingWalkTicks+battleTicks);
  const capture:BerthCaptureBinding={eventId:'threshold-real-capture',missionId:header.missionId,owner:header.owner,shipId:header.shipId,hostTick:tick,generation:1,revision:1,graphRevision:catalog.graphRevision,selectionDigest:catalog.selectionDigest};
@@ -169,5 +167,14 @@ test('D22 real flight -> battle -> actual captured berth, one clock',()=>{
  const proposal=proposeBerthCampaign(catalog,header,returned.journal,()=>readback,{wins:[],completed:[],unlockProposed:false},permit);
  assert.equal(proposal.intent,null);assert.deepEqual(proposal.campaign.wins,['escort']);
  assert.equal(proposeBerthCampaign(catalog,header,returned.journal,()=>readback,proposal.campaign,permit).intent,null);
- console.log('D22_CONTINUOUS_VOYAGE '+JSON.stringify({role,site,sourceFiles:files.size,tick,freeTicks,freeChecks,constraintTicks,alignmentTicks,gearTicks,rampTicks,foldTicks,contactTicks,boardingWalkTicks,battleTicks,battleChecks,eventCount,playerHits:arena.mission.battle.playerHits,playerDamage:arena.mission.battle.playerDamage,battleStartTick:arenaStart,battleEndTick:arenaStart+battleTicks,battleFuelUsed:fuelAtEntry-arena.flight.fuel,maxBattleStepM:maxStep,battleTraceSha256:arenaTrace.digest('hex'),battleEndBody,actualCapture:exactFlight.body,sourceProofDigest:THRESHOLD_PROOF,returned:returned.battle.outcome,journalRecovered:true,duplicateProposalDenied:true,maxFootDeltaM,maxFootStepM,actualFootReplaySha256:actual.feetSha256,thresholdVisualSha256:threshold.sha256,thresholdSupportSha256:threshold.sidecarSha256,unchangedExteriorEnvelope:true,events,remainingFuel:s.fuel,actualGeometryBound:true,stationEnvelopeM:station.exclusion,stats:transit.stats(),sameExactBerth:true,groundWalkingLive:false,authorityFixtureOnly:true,continuousCombatFlight:true,combatDynamics:'existing scripted translating arena, no local N-body gravity; player boundary position/velocity/attitude from actual body; per-step exterior hull checks',admittedPlanetGeometryConditional:true,candidateOnly:true,mountAllowed:false}));
+ const battleTraceSha256=arenaTrace.digest('hex');assert.equal(battleTraceSha256,'0c702838edc5d7adaab3616cb3351195b65a9ee19b6077e1e1b55e204c959b7d');
+ console.log('D22_CONTINUOUS_VOYAGE '+JSON.stringify({role,site,sourceFiles:files.size,tick,freeTicks,freeChecks:hull.flightChecks(),constraintTicks,alignmentTicks,gearTicks,rampTicks,foldTicks,contactTicks,boardingWalkTicks,battleTicks,battleChecks,eventCount,playerHits:arena.mission.battle.playerHits,playerDamage:arena.mission.battle.playerDamage,battleStartTick:arenaStart,battleEndTick:arenaStart+battleTicks,battleFuelUsed:fuelAtEntry-arena.flight.fuel,maxBattleStepM:maxStep,battleTraceSha256,battleEndBody,actualCapture:exactFlight.body,sourceProofDigest:THRESHOLD_PROOF,returned:returned.battle.outcome,journalRecovered:true,duplicateProposalDenied:true,maxFootDeltaM,maxFootStepM,actualFootReplaySha256:actual.feetSha256,thresholdVisualSha256:threshold.sha256,thresholdSupportSha256:threshold.sidecarSha256,unchangedExteriorEnvelope:true,events,remainingFuel:s.fuel,actualGeometryBound:true,stationEnvelopeM:station.exclusion,stats:transit.stats(),sameExactBerth:true,groundWalkingLive:false,authorityFixtureOnly:true,continuousCombatFlight:true,combatDynamics:'existing scripted translating arena, no local N-body gravity; player boundary position/velocity/attitude from actual body; per-step exterior hull checks',admittedPlanetGeometryConditional:true,candidateOnly:true,mountAllowed:false}));
+});
+
+test('X01 rejects substituted static geometry and stale collision/visual source bytes before the candidate can query',()=>{
+ for(const suffix of ['d19-station-transit-envelope-receipt.json','threshold-ramps.support.json','threshold-ramps.gltf','airlock-sill.glb']){
+  let touched=false;
+  assert.throws(()=>loadX01StaticHull(path=>{const bytes=fs.readFileSync(path);if(path.endsWith(suffix)){touched=true;bytes[0]^=1;}return bytes;}),/X01 static hull source mismatch/);
+  assert(touched,suffix);
+ }
 });

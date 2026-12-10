@@ -12,7 +12,9 @@ rows = [row for name in packets for row in json.loads((root / f'assets-source/wo
 result = []
 for row in rows:
     src = root / row['source']
-    assert hashlib.sha256(src.read_bytes()).hexdigest() == row['sourceSha256']
+    # Frozen source receipts recorded CRLF JSON; GLB bytes below remain exact.
+    source_bytes = src.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+    assert hashlib.sha256(source_bytes).hexdigest() == row['sourceSha256']
     g = row['geometry']
     p = root / ('public' + g['uri'])
     assert hashlib.sha256(p.read_bytes()).hexdigest() == g['sha256']

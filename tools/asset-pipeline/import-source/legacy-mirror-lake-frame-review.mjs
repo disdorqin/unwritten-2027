@@ -8,8 +8,10 @@ import {createTerrainGrid} from '../../voxel-tavern/town-blockout/terrain.ts';
 import {isMirrorLakeIce} from '../../../src/shared/mirror-lake.ts';
 const root='assets-source/world-v4/legacy/',file='mirror-lake-core.chunk.json';
 const sha=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
+// The historical review froze the Windows text bytes, not binary GLBs.
+const frozenTextSha=p=>sha(readFileSync(p,'utf8').replace(/\r?\n/g,'\r\n'));
 const original=read(root+file),chunk=structuredClone(original),asset=chunk.assets[0],instance=chunk.instances[0],raw=read(root+asset.collision.uri);
-const sourceHash=sha(readFileSync(asset.source.path)),v=readFileSync(root+asset.visual.lods[0].uri),vHash=sha(v),oldSidecarHash=sha(readFileSync(root+asset.collision.uri));
+const sourceHash=frozenTextSha(asset.source.path),v=readFileSync(root+asset.visual.lods[0].uri),vHash=sha(v),oldSidecarHash=frozenTextSha(root+asset.collision.uri);
 assert.equal(sourceHash,'c9c51d298ef608a5dc06b9076e06e793a23489b139e99c4b69af2b530b58dfd5');
 assert.equal(vHash,'f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37');
 assert.equal(oldSidecarHash,'f419df0d91faea2a0ef567502366ca654ce33a172c788ea78d41058b78705bc3');
@@ -38,6 +40,6 @@ try{
  const sidecar={schemaVersion:2,assetId:asset.assetId,source:asset.source.path,frame:{space:'world',axes:'ENH'},floors:raw.floors.map(world),colliders:raw.colliders.map(world)};
  const sidecarUri='runtime/c-mirror-lake-frame-r2.collision.json',sidecarBytes=JSON.stringify(sidecar)+'\n';
  asset.collision={...asset.collision,uri:sidecarUri};asset.revision=vHash.slice(0,16)+'-frame-r2';
- const result={schemaVersion:1,candidateOnly:true,mountAllowed:false,authority:'none',sourceHash,vHash,oldSidecarHash,oldChunkHash:sha(readFileSync(root+file)),sidecarUri,sidecarSha256:sha(sidecarBytes),iceSamples,visualInstances:positions.length,floors:raw.floors.length,blockers:raw.colliders.length,maxError,originalOriginENH:[50,207,10],compiledOriginENH:instance.transform.position,chunk,sidecar};
+ const result={schemaVersion:1,candidateOnly:true,mountAllowed:false,authority:'none',sourceHash,vHash,oldSidecarHash,oldChunkHash:frozenTextSha(root+file),sidecarUri,sidecarSha256:sha(sidecarBytes),iceSamples,visualInstances:positions.length,floors:raw.floors.length,blockers:raw.colliders.length,maxError,originalOriginENH:[50,207,10],compiledOriginENH:instance.transform.position,chunk,sidecar};
  console.log(JSON.stringify(result));
 }finally{source.dispose();grid.dispose?.()}

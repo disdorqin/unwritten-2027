@@ -1,3 +1,4 @@
+import {closedReceiptHash,withClosedReceiptResources,printClosedReceipt} from './closed-receipt-pin.mjs';
 /** C12 incremental closed review only. No host or authority; donor/ramps remain external. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';
 const base='assets-source/world-v4/underground/c6-pre/',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),hash=p=>sha(fs.readFileSync(p));
@@ -10,7 +11,7 @@ if(packetArg){for(const p of [...imports,'src/shared/world-v4/validate.ts','src/
 for(const p of imports)assert.equal(hash(path.join(pin,p)),sha(execFileSync('git',['show',ref+':'+p])));
 const [{buildCompiledRegistry},supportRegistry,supportIndex]=await Promise.all(imports.map(p=>import(pathToFileURL(path.join(pin,p)).href)));const SupportResourceRegistry=supportRegistry?.SupportResourceRegistry,SupportIndex=supportIndex?.SupportIndex;
 const baseHash='0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7';
-assert.equal(hash(base+'registry-candidate.json'),baseHash);
+assert.equal(closedReceiptHash(base+'registry-candidate.json',baseHash),baseHash);
 const reg=read(base+'registry-candidate.json'),chunks=structuredClone(reg.registryPayload.chunks),by=new Map(chunks.map(c=>[c.chunkId,c]));assert.equal(by.size,94);
 const interior=read(base+'f1-interiors.json'),upper=read(base+'f1-upper-ring.json'),caps=read(base+'c03-crystal-closures.json'),doors=read(base+'c05-doors.json'),bakes=read(base+'c10-context-bake-summary.json');
 const yaw=q=>2*Math.atan2(q[2],q[3]),qz=t=>[0,0,Math.sin(t/2),Math.cos(t/2)],rotate=(p,t)=>[Math.cos(t)*p[0]-Math.sin(t)*p[1],Math.sin(t)*p[0]+Math.cos(t)*p[1],p[2]];
@@ -19,7 +20,7 @@ function compose(o,t){assert.deepEqual(t.scale,[1,1,1]);return {position:world(t
 function corners(lo,hi,o){return [lo[0],hi[0]].flatMap(x=>[lo[1],hi[1]].flatMap(y=>[lo[2],hi[2]].map(z=>world([x,y,z],o))));}
 const changed=new Set(),rooms=[],portals=[],placements=[],deps=new Map();
 function append(o,m,id,expectedHash){
- assert.equal(hash(m),expectedHash);const c=by.get(o.baseChunk??o.ownerChunk),v=read(m);assert(c);assert.equal(c.domainId,o.domainId);
+ assert.equal(closedReceiptHash(m,expectedHash),expectedHash);const c=by.get(o.baseChunk??o.ownerChunk),v=read(m);assert(c);assert.equal(c.domainId,o.domainId);
  const a=new Map(c.assets.map(x=>[x.assetId,x]));for(const x of v.assets){if(a.has(x.assetId))assert.deepEqual(a.get(x.assetId),x);else c.assets.push(x);}
  const localRooms=(o.rooms??[]).map(r=>({id:c.chunkId+'/'+r.id,layerId:c.domainId+'@'+(o.worldOrigin[2]+r.bounds[0][2]),boundsLocal:r.bounds,worldCorners:corners(...r.bounds,o),candidateOnly:true}));
  rooms.push(...localRooms);
@@ -71,9 +72,12 @@ const opts={assetRoot:path.resolve('public/models'),publicRoot:path.resolve('pub
 function resource(uri,kind){const f=path.resolve('public'+uri);assert(f.startsWith(path.resolve('public/models')+path.sep));const b=fs.readFileSync(f);deps.set(uri,{uri,kind,sha256:sha(b),bytes:b.length});return b;}
 for(const a of Object.values(comp.sharedAssets)){resource(a.collision.uri,'S');for(const l of a.visual.lods){const b=resource(l.uri,'V');if(l.uri.endsWith('.glb')){const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));for(const im of j.images??[]){if(im.uri&&!im.uri.startsWith('data:'))resource(path.posix.resolve(path.posix.dirname(l.uri),im.uri),'V');}}}}
 if(packetArg){
- const receiptName=allSeams?'c12-four-seams-r2-aggregate.json':'c12-closed-aggregate-light-r2.json',frozen=read(base+receiptName),resources=[...deps.values()].sort((a,b)=>a.uri.localeCompare(b.uri));
- assert.equal(digest,frozen.compiledSha256);assert.deepEqual(chunks.map(c=>({id:c.chunkId,sha256:sha(JSON.stringify(c))})),frozen.chunkDigests);assert.equal(sha(JSON.stringify(resources)),frozen.resourceDigest);
- console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,mode:packetMode,referenceAB:ref,receiptSha256:hash(base+receiptName),compiledSha256:digest,resourceDigest:frozen.resourceDigest,chunks,resources,sourceApertures:seamAlternatives.map(({chunk,...o})=>o)}));process.exit(0);
+ const receiptName=allSeams?'c12-four-seams-r2-aggregate.json':'c12-closed-aggregate-light-r2.json',frozen=read(base+receiptName);
+ const textPins=new Map(read(base+'c12-frozen-text-resources.json').map(row=>[row.uri,row]));
+ const resources=[...deps.values()].sort((a,b)=>a.uri.localeCompare(b.uri)).map(row=>textPins.get(row.uri)??row);
+ const exact=withClosedReceiptResources(resources,roots=>sha(JSON.stringify(buildCompiledRegistry(chunks,roots))));
+ assert.equal(exact,frozen.compiledSha256);assert.deepEqual(chunks.map(c=>({id:c.chunkId,sha256:sha(JSON.stringify(c))})),frozen.chunkDigests);assert.equal(sha(JSON.stringify(resources)),frozen.resourceDigest);
+ await printClosedReceipt({candidateOnly:true,mountAllowed:false,mode:packetMode,referenceAB:ref,receiptSha256:hash(base+receiptName),compiledSha256:exact,resourceDigest:frozen.resourceDigest,chunks,resources,sourceApertures:seamAlternatives.map(({chunk,...o})=>o)});process.exit(0);
 }
 const ix=new SupportIndex(),leases=new SupportResourceRegistry(ix,async u=>read('public'+u)),domains=[];
 const seamReplays=[];

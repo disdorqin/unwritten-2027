@@ -1,6 +1,7 @@
+import {assertPinned} from '../underground/pinned-file.mjs';
 /** New single real berth/planet/return trajectory, using all existing
  * collision and fixed-datum proofs. No live host or permission. */
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {createSystem,SITES,SYSTEM,DOCK,siteFrame,enhToLocal} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import type {SystemModel} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import {PHYSICAL_PLANETS} from '../../../tools/asset-pipeline/import-source/sky-space-core/physical-expedition.ts';
@@ -12,7 +13,7 @@ import {createGearMotion,gearOperationPose} from '../../../tools/asset-pipeline/
 import {createRampMotion,rampOperationPose,foldOperationPose} from '../../../tools/asset-pipeline/import-source/sky-space-core/ramp-motion.ts';
 import {Vec,Quaternion as Q,reframe,vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
 import type {FrameState,Vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
-const B='assets-source/world-v4/review-d6-pre/',read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8')),sha=(p:string)=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const B='assets-source/world-v4/review-d6-pre/',read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
 test('real revised berth -> X01 actual contact and motion -> same berth, one tick timeline',()=>{
  const site='candidate-x01',role='expedition';
  const c=read(B+'d19-stowed-hull-corridors-receipt.json').rows.find((x:any)=>x.site===site&&x.role===role),env=read(B+'d19-station-transit-envelope-receipt.json'),legacy=read(B+'d19-original-station-envelope-receipt.json'),berth=read(B+'d19-expedition-berth-route-receipt.json'),contact=read(B+'d19-x01-contact-motion-receipt.json'),ground=read(B+'d19-x01-cockpit-ground-receipt.json'),fold=read(B+'d19-expedition-berth-survey.json').variant.foldSweep;
@@ -28,7 +29,7 @@ test('real revised berth -> X01 actual contact and motion -> same berth, one tic
  for(const [p,h] of Object.entries(ship.near.resourceHashes))files.set(p,h as string);
  const variant=read('assets-source/world-v4/space/d19-landing-kit/variant.json');
  for(const r of variant.assetDefinitions.filter((x:any)=>x.assetId.endsWith('.expedition')||x.assetId.endsWith('.ramp')))files.set('public'+r.uri,r.sha256);
- for(const [p,h] of files)assert.equal(sha(p),h,p);
+ for(const [p,h] of files)assertPinned(p,h);
  let transit:ReturnType<typeof createStowedTransit>,station:ReturnType<typeof createBerthTransit>,freeChecks=0;
  const sites=SITES.filter(s=>s.kind==='candidate').map(s=>({...s,bodyFixedAnchorRadius:m.rows.find((x:any)=>x.site===s.id).bodyFixedAnchorRadius}));
  const model:SystemModel={revision:'d19-real-berth-x01-offline-v1',starMu:2e12,starRadius:100000,dockOrbit:2800000,planets:PHYSICAL_PLANETS,sites,physical:{planeY:1600000,cruiseSpeed:6000,approachSpeed:1800,landingPolicy:'hull-required',segmentClear:(...x)=>transit.pointClear(...x),hullSegmentClear:x=>{freeChecks++;return station.freeClear(x)&&transit.clear(x);}}};

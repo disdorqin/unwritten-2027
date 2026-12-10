@@ -10,6 +10,8 @@ import {mountCastleIceSlide,castleIceSlideProfile} from '../../voxel-tavern/town
 import {icePalaceBuildingOrigin} from '../../../src/presence/ice-throne-site.ts';
 const root='assets-source/world-v4/legacy/',file='ice-palace.chunk.json';
 const sha=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
+// The historical review froze the Windows text bytes, not binary GLBs.
+const frozenTextSha=p=>sha(readFileSync(p,'utf8').replace(/\r?\n/g,'\r\n'));
 const old=read(root+file),chunk=structuredClone(old),origin=[...icePalaceBuildingOrigin];
 assert.deepEqual(origin,[484,72,12]);
 const [E,N,H]=origin,convert=([x,y,z])=>[x+E,N-z,y+H],toWorld=b=>({min:convert([b.min[0],b.min[1],b.max[2]]),max:convert([b.max[0],b.max[1],b.min[2]])});
@@ -20,9 +22,9 @@ const fixed=[
 const sidecars=[],rows=[];
 for(let i=0;i<fixed.length;i++){
  const [sourceHash,vHash,oldSidecarHash,mount,kind]=fixed[i],a=chunk.assets[i],p=chunk.instances.find(x=>x.assetId===a.assetId);
- assert.equal(sha(readFileSync(a.source.path)),sourceHash);
+ assert.equal(frozenTextSha(a.source.path),sourceHash);
  const v=readFileSync(root+a.visual.lods[0].uri);assert.equal(sha(v),vHash);
- const oldS=readFileSync(root+a.collision.uri);assert.equal(sha(oldS),oldSidecarHash);
+ const oldS=readFileSync(root+a.collision.uri);assert.equal(frozenTextSha(root+a.collision.uri),oldSidecarHash);
  const raw=JSON.parse(oldS),owner=new Group();mount(owner);
  try{
   owner.updateMatrixWorld(true);const source=owner.userData;
@@ -46,4 +48,4 @@ for(let i=0;i<fixed.length;i++){
 chunk.bounds={min:old.bounds.min.map((x,j)=>x+origin[j]),max:old.bounds.max.map((x,j)=>x+origin[j])};
 assert.equal(rows[1].ramps,8);
 const track=castleIceSlideProfile.map(([z,y])=>convert([-21.6,y,z]));
-console.log(JSON.stringify({schemaVersion:1,candidateOnly:true,mountAllowed:false,authority:'none',oldChunkHash:sha(readFileSync(root+file)),origin,track,rows,chunk,sidecars}));
+console.log(JSON.stringify({schemaVersion:1,candidateOnly:true,mountAllowed:false,authority:'none',oldChunkHash:frozenTextSha(root+file),origin,track,rows,chunk,sidecars}));

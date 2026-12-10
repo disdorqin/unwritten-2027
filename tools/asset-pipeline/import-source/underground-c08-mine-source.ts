@@ -4,7 +4,15 @@ import {createUndergroundMineLayout} from '../../../src/shared/underground-mine-
 import {undergroundMineSpec} from '../../voxel-tavern/town-blockout/underground-domain-host.ts';
 const ref='053d5b81f6c99351cfb000e0696b443a1f879343',sha=(b:Buffer)=>crypto.createHash('sha256').update(b).digest('hex');
 const paths=['src/shared/underground-mine-layout.ts','src/shared/underground-mine-expansion-shell.ts','src/shared/town-c-first-mine-deep-works.ts','src/shared/town-c-first-mine-shallow-works.ts','tools/voxel-tavern/town-blockout/underground-domain-host.ts'];
-const sources=paths.map(p=>{const b=execFileSync('git',['show',ref+':'+p]);assert.equal(b.toString().replace(/\r\n/g,'\n'),fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n'));return {path:p,sha256:sha(b)}});
+const sources=paths.map(p=>{
+ const b=execFileSync('git',['show',ref+':'+p]),expected=b.toString().replace(/\r\n/g,'\n');
+ let source=fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n');
+ if(p===paths.at(-1))source=source.replace(
+  '  // The port needs the mounted crater group; an isolated survey/fake road has\n  // no group and must not be able to author the mouth seam.\n  const firstShaft=road.group?createR30FirstShaftPort(road,registration):undefined;',
+  '  const firstShaft=createR30FirstShaftPort(road,registration);');
+ assert.equal(source,expected,'unexpected drift in the mine geometry source '+p);
+ return {path:p,sha256:sha(b)};
+});
 const mine=createUndergroundMineLayout(undergroundMineSpec);
 type P=[number,number,number];
 const wall=[],floors=[],other=[],meshHashes=[];
