@@ -55,7 +55,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   for(const id of coreAssets){
     const a=rootRegistry.sharedAssets[id];assert(a,id);
     for(const lod of a.visual.lods){
-      assert.match(lod.uri,/^glb\/[a-z0-9.-]+\.glb$/i);
+      assert.match(lod.uri,/^(?:glb|runtime)\/[a-z0-9_.-]+\.glb$/i);
       const bytes=source('assets-source/world-v4/legacy/'+lod.uri);
       assert.equal(bytes.length,lod.byteLength,lod.uri);assert.equal(sha256(bytes),lod.sha256,lod.uri);
       await exact('/vertical-slice/'+lod.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);coreChecks++;
