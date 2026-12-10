@@ -1,0 +1,34 @@
+{
+  "sha": "1de2ef6d6902e70d090313c8d7ca1195f49e660d",
+  "http": {
+    "v": 1,
+    "run": "ea56799d-1b39-46a6-8077-3a1ac4e9e2c8",
+    "sha": "1de2ef6d6902e70d090313c8d7ca1195f49e660d",
+    "utc": "2026-12-10T07:25:05.480Z",
+    "event": "complete",
+    "files": 41,
+    "bytes": 53842740
+  },
+  "arms": [
+    {
+      "arm": "recovery",
+      "ground": true,
+      "trustedClickLockedCanvas": true,
+      "sampledYawChange": 0,
+      "snapshotInput": "released (pointerLock=OFF)",
+      "wasd": "not reached",
+      "reconnect": "not reached",
+      "nativeEventOrder": "not captured"
+    },
+    {
+      "arm": "normal",
+      "ground": true,
+      "trustedClickLockedCanvas": true,
+      "sampledYawChange": 0,
+      "snapshotInput": "released (pointerLock=OFF)",
+      "wasd": "not reached",
+      "reconnect": "not reached",
+      "nativeEventOrder": "not captured"
+    }
+  ]
+}

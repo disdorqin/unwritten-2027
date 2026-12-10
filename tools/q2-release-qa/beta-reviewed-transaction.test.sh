@@ -3,7 +3,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); t=$(mktemp -d);trap 'rm -rf -- "$t"' EXIT
 export TOWN_PREVIEW_LOCK_FILE="$t/legacy.lock" PATH="$t/bin:$PATH" F6_T="$t"
 mkdir -p "$t/bin" "$t/state";chmod 700 "$t/state"; touch "$TOWN_PREVIEW_LOCK_FILE"
-sha=e8d108d4322c60c048986902933c8264cdb795d1
+sha=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 cat >"$t/bin/git" <<'MOCK'
 #!/usr/bin/env bash
 [[ "$*" == "ls-remote --exit-code --refs https://github.com/disdorqin/unwritten-2027.git refs/heads/town-v4-beta-release" ]] || exit 80
