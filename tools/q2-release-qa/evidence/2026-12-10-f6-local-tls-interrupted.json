@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "coverage": "native loopback TLS, isolated fresh disposable ledger; no production/DNS/container operations",
+  "productSha": "1de2ef6d6902e70d090313c8d7ca1195f49e660d",
+  "gateSha": "155f823a03e00ea405288f26dc0f1f94b53d4e50",
+  "result": "interrupted; neither browser arm certified",
+  "observed": [
+    "Exact game sources archived; isolated Vite build completed in 6.77s.",
+    "Original mounted server logged front/rear geometry certification and listened on 127.0.0.1.",
+    "Caddy configured loopback bind 127.0.0.1 and private test CA; exact approved-for-test /healthz marker passed before starting first-screen HTTP gate."
+  ],
+  "notObserved": [
+    "No completed TLS asset receipt.",
+    "No normal or fault-recovery browser screenshots and no verified WASD/look/reconnect results.",
+    "No public traffic switch and no approved release SHA."
+  ],
+  "lastRecoverableUtc": "2026-12-10T07:15:41Z",
+  "failure": "Execution transport disconnected; resume timed out after 45 seconds. The ephemeral working directory and processes were absent after reconnection. No second instance started.",
+  "fixtureOnly": {
+    "files": 41,
+    "bytes": 53842740,
+    "earlierPlainHttpFixture": true,
+    "notRuntimeProof": true
+  },
+  "next": "Use a separately scheduled heavy slot; persist each stage receipt immediately outside the temporary executor and retain screenshots without cookies or private keys."
+}
