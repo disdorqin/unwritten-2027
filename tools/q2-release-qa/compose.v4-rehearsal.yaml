@@ -1,0 +1,25 @@
+# Isolated rehearsal only. Not an override; do not use with the live project.
+name: unwritten-v4-rehearsal
+services:
+  proxy:
+    image: "${UW4_CADDY_IMAGE:?use an already available immutable Caddy image ID}"
+    pull_policy: never
+    read_only: true
+    ports: ["127.0.0.1:18443:8443"]
+    environment:
+      TOWN_PREVIEW_SITE: "https://localhost:8443"
+      TOWN_V4_UPSTREAM: "127.0.0.1:8090"
+      TOWN_RELEASE: "${TOWN_RELEASE:?full approved candidate SHA required}"
+    volumes: ["./Caddyfile.v4-rehearsal:/etc/caddy/Caddyfile:ro"]
+    tmpfs: ["/data", "/config", "/tmp"]
+  presence:
+    image: "${UW4_CANDIDATE_IMAGE:?use the exact tested candidate image ID}"
+    pull_policy: never
+    network_mode: service:proxy
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,nosuid,nodev,mode=1777"]
+    environment:
+      UW4_MOUNTED_RELEASE: "on"
+      PRESENCE_TIERS: "${PRESENCE_TIERS:?copy exact verified candidate tiers}"

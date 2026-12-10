@@ -108,3 +108,12 @@ node --import tsx --test tests/world-v4/q2/release-qa.test.ts
 递归比对所有文件（含嵌套存档和空目录），拒绝锁、软链接、共享硬链接、空源与不完整副本。
 上线前校验 3.x 快照；需回滚时，先另存并校验当前 4.x 进度，不覆盖任一快照。
 成功只证明两份停写存档内容相同，不代表旧程序能读取新版存档，亦不替代用副本实际登录恢复。
+
+### 4.0 双容器预演（与 3.x 发布轮询器隔离）
+`compose.v4-rehearsal.yaml` 仅给已授权的隔离 Docker 主机使用；它不是生产 Compose 的覆盖文件。
+必须先核对隔离 context，指定本机缓存的两个镜像 ID（`UW4_CANDIDATE_IMAGE`、`UW4_CADDY_IMAGE`，均为 `sha256:<64 hex>`），
+并核对候选镜像 `org.opencontainers.image.revision` 为 `TOWN_RELEASE` 完整 SHA。设置拟上线的真实 `PRESENCE_TIERS`，不能凭空填模拟值。
+运行 `docker compose -f tools/q2-release-qa/compose.v4-rehearsal.yaml config --quiet`，再以同一文件 `up -d --no-build --pull never --wait`。
+仅本机可从 `https://localhost:18443/` 进入。用单独信任的测试 CA 检查根页实际为 4.0、`/releasez` 与 `/healthz` 同 SHA、Cookie/缓存与 WS/POLL。
+不挂生产卷、不接正式入口；临时账本与测试 CA 会随容器销毁。测试结束仅对该独立 Compose 文件 `down`。
+旧的 `compose.town-mounted-release.yaml` 仍生成 3.x 双镜像，旧轮询成功和单个 healthz 均不能作为 4.0 上线凭证。
