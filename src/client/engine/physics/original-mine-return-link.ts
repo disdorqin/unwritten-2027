@@ -17,15 +17,15 @@ const closedThinWalls:ReadonlySet<string>=new Set();
 // the first old workface. Keep the separately mounted camp's S exclusive.
 const originalWorkface=(x:number,z:number)=>x>=-12&&x<=10&&z>45&&z<=76;
 const owns=(x:number,z:number)=>(x>=-.8&&x<=.8&&z>=1&&z<=16.5)||(x>=-2.27&&x<=.8&&z>=15.3&&z<=16.3)||originalWorkface(x,z);
-export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunkId:string,blocked?:(x:number,z:number,e:number,n:number,y:number,r:number,h:number)=>boolean,lateRegion?:(x:number,z:number)=>boolean){
+export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunkId:string,blocked?:(x:number,z:number,e:number,n:number,y:number,r:number,h:number)=>boolean,lateRegion?:(x:number,z:number)=>boolean,frontier?:{contains:(x:number,z:number)=>boolean;bounds:readonly [number,number,number,number]}){
  const room=createOriginalReturnRoom(data),{yaw}=data.datum;
  const c=Math.cos(yaw),s=Math.sin(yaw);
  layout??=createUndergroundMineLayout(spec);
  const world=(x:number,z:number,h:number)=>room.toWorld(x,z,h);
  function lateBounds(x:number,z:number){return !!lateRegion&&x>=-13&&x<19.4&&z>76&&z<138.2;}
- const hasOwnership=(x:number,z:number)=>owns(x,z)||lateBounds(x,z);
+ const hasOwnership=(x:number,z:number)=>owns(x,z)||lateBounds(x,z)||frontier?.contains(x,z)===true;
  function passage(x:number,z:number,r:number,h:number){
-  if(!hasOwnership(x,z)||(lateBounds(x,z)&&!lateRegion!(x,z)))return;
+  if(!owns(x,z)&&!(lateBounds(x,z)&&lateRegion!(x,z))&&!frontier?.contains(x,z))return;
   const p=layout!.queryPassage(x,z,r,h,'closed',closedThinWalls,true);
   if(p&&originalWorkface(x,z)){
     const w=world(x,z,p.floor);
@@ -34,6 +34,7 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
   return p;
  }
  const corners=lateRegion?[[-13,1],[-13,138.2],[19.4,1],[19.4,138.2]]:[[-12,1],[-12,76],[10,1],[10,76]];
+ if(frontier){const [west,east,south,north]=frontier.bounds;corners.push([west,south],[west,north],[east,south],[east,north]);}
  const worldCorners=corners.map(([x,z])=>world(x,z,-91.2));
  const provider:SupportSurfaceProvider={
   id:'original-mine-return-link:'+chunkId,domainId:'underground/mine',chunkId,
