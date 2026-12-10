@@ -175,6 +175,12 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   expect(Math.abs(camA - returned.east)).toBeLessThan(0.5);
 
   // --- Real touch: the jump button (trusted touch input, no keyboard). ---
+  await expect(pageA.locator('#loading-cover')).toBeHidden({timeout:35000});
+  await pageA.waitForFunction(()=>{
+    const s=(window as any).__uw4Slice,f=s?.sampler.latestFrame;
+    return s?.report?.chunks.some((c:any)=>c.domainId==='town'&&c.state==='mounted'&&c.runtime.sceneEntities>0)&&f?.rendered&&f.draws>0;
+  },{},{timeout:12000});
+  await expect(pageA.locator('#touch-jump')).toBeEnabled();
   const jumpBox = await pageA.locator('#touch-jump').boundingBox();
   expect(jumpBox).not.toBeNull();
   // Capture the actual grounded height before dispatch; the tap may already
@@ -188,8 +194,11 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
 
   // --- Touch joystick movement (CDP touch drag on the canvas left half). ---
   const cdpA = await ctxA.newCDPSession(pageA);
-  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 600 }] });
-  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 330, y: 560 }] });
+  const canvasBox=await pageA.locator('canvas').first().boundingBox();
+  expect(canvasBox).not.toBeNull();
+  const stick={x:canvasBox!.x+canvasBox!.width*.21,y:canvasBox!.y+canvasBox!.height*.67};
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [stick] });
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{x:stick.x+30,y:stick.y-40}] });
   await expect.poll(() => pageA.evaluate(() => Math.hypot(...(window as any).__uw4Slice.input.state.leftStick)), { timeout: 5000 }).toBeGreaterThan(0.05);
   await cdpA.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 
