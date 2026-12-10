@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns} from '../../src/client/engine/world/original-r30-snake';
+import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns,originalMeleeIds,meleeSpecies} from '../../src/client/engine/world/original-r30-snake';
 import * as pins from '../../src/shared/original-workface-pins';
+import {minerArt,minerSpawns} from '../../src/shared/original-mine-encounter-pins';
 const living={id:'mine1/90-D-01/1',species:'rock-snake',at:{east:12.78739738161984,north:166.9615814682855},phase:'rest',remainingHits:1};
 const snap=(actors:unknown[],held='pickaxe')=>({encounters:{actors},held});
 test('only the exact original rock snake and genuine held-tool state are presented',()=>{
@@ -36,4 +37,20 @@ test('three distinct original rock snakes retain per-slot and held-tool authorit
   assert.equal(readOriginalSnake(snap([{...actor,at:{east:east+20,north}}]),id),undefined);
  }
  assert.equal(new Set(originalSnakeIds).size,3);
+});
+
+test('authentic five skeleton miners and two zombie miners require their own server counters and IDs',()=>{
+ assert.equal(originalMeleeIds.length,10);
+ for(const id of originalMeleeIds){const kind=meleeSpecies(id);if(kind==='rock-snake')continue;
+  const [east,north]=minerSpawns[id as keyof typeof minerSpawns],hp=kind==='skeleton-miner'?2:3;
+  const actor={...living,id,at:{east,north},species:kind,remainingHits:hp};
+  assert.equal(readOriginalSnake(snap([actor]),id)?.hits,hp);
+  for(const wrong of [{...actor,species:'rock-snake'},{...actor,remainingHits:hp+1},{...actor,phase:'defeated'},{...actor,id:id+'/2'}])
+   assert.equal(readOriginalSnake(snap([wrong]),id),undefined);
+  assert.equal(readOriginalSnake(snap([{...actor,phase:'defeated',remainingHits:0}]),id)?.hits,0);
+ }
+ for(const {visual,pose} of Object.values(minerArt))for(const pin of [visual,pose]){
+  const b=readFileSync(new URL('../../public'+pin.uri,import.meta.url));assert.equal(b.length,pin.bytes);
+  assert.equal(createHash('sha256').update(b).digest('hex'),pin.sha256);
+ }
 });
