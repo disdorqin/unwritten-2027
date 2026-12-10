@@ -1,0 +1,73 @@
+{
+  "scope": "same fixed crater center V/S HTTP microbenchmark, native Node; no GPU, browser scene or FPS. Added latency is simulated server delay per response.",
+  "pins": [
+    {
+      "uri": "/models/world-v4/legacy/q1/crater/q1-crater.0.0.lod0.glb",
+      "kind": "V",
+      "sha256": "82f1797de04a709f056c0dce285d8941158d60a5e0fcc304bb332a5b3c8742a4",
+      "bytes": 5125072
+    },
+    {
+      "uri": "/models/world-v4/legacy/c/crater-r1/0.0.collision.json",
+      "kind": "S",
+      "sha256": "07f7186716bad04c1203ceff5ddc4018deb21ff56c1bf449ce2f814adca3681e",
+      "bytes": 273159
+    }
+  ],
+  "distributions": [
+    {
+      "rttAddedMs": 0,
+      "serial": [
+        184.86,
+        39.91,
+        34.13,
+        28.59,
+        32.37,
+        46.3,
+        38.65,
+        22.79,
+        24.08,
+        26.5
+      ],
+      "overlap": [
+        69.78,
+        70.19,
+        55.13,
+        35.61,
+        51.23,
+        48.54,
+        36.28,
+        43.19,
+        50.47,
+        33.49
+      ]
+    },
+    {
+      "rttAddedMs": 15,
+      "serial": [
+        59.53,
+        58.87,
+        53.6,
+        54.11,
+        65.05,
+        63.21,
+        66.46,
+        53.4,
+        60.18,
+        56.72
+      ],
+      "overlap": [
+        70.88,
+        40.57,
+        45.88,
+        54.86,
+        45.2,
+        38.51,
+        37.07,
+        41.67,
+        39.41,
+        46.04
+      ]
+    }
+  ]
+}

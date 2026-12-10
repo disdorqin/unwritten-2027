@@ -1,0 +1,104 @@
+--- a/src/client/engine/world/domain-loader.ts
++++ b/src/client/engine/world/domain-loader.ts
+@@ -1,3 +1,4 @@
++import {SidecarReadAhead,observedSlowSidecar} from '../assets/sidecar-read-ahead';
+ /**
+  * A-R01/R02: the ONLY seam B/C/D content uses to enter the 4.0 runtime.
+  *
+@@ -100,6 +101,8 @@
+ }
+ 
+ export interface DomainLoaderDeps {
++  /** A/B only; defaults to original serial I/O. */
++  enableWestSidecarReadAhead?:boolean;
+   app: Application;
+   planner: ChunkStreamPlanner;
+   support: SupportIndex;
+@@ -922,6 +925,14 @@
+   }
+ 
+   /** Build everything off-scene. Any failure aborts the whole tier. */
++  private westTimings:PerformanceResourceTiming[]=[];
++  private readonly sReadAhead=new SidecarReadAhead();
++  private sidecarKey(asset:CompiledAsset,baseUrl:string){return JSON.stringify([asset.assetId,asset.revision,asset.collision.uri,baseUrl,asset.collision.sha256??null,asset.collision.byteLength??null])}
++  private readSidecarBytes(uri:string,baseUrl:string,signal:AbortSignal){
++    return this.deps.fetchSidecarBytes?.(uri,baseUrl,signal)??fetch(joinUrl(baseUrl,uri),{signal}).then(response=>{
++      if(!response.ok)throw new Error('sidecar HTTP '+response.status+': '+uri);return response.arrayBuffer();
++    });
++  }
+   private async buildTier(slot: ChunkSlot, staged: StagedTier, signal: AbortSignal, generation: number): Promise<void> {
+     const chunk=this.tierChunk(slot,staged.lod);
+     const byAsset = new Map(chunk.assets.map((a) => [a.assetId, a]));
+@@ -948,6 +959,11 @@
+         });
+         containerCache.set(keyId, containerPromise);
+       }
++      const base=chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,identity=this.sidecarKey(asset,base),pin=asset.collision;
++      const releaseRead=this.deps.enableWestSidecarReadAhead===true&&chunk.domainId==='west'&&this.westTimings.length===2&&this.westTimings.every(t=>observedSlowSidecar(t,performance.now())&&new URL(t.name).origin===new URL(joinUrl(base,pin.uri),document.baseURI).origin)&&!slot.mounted&&!slot.visualVariants&&!isUnresolvedUri(pin.uri)&&!pin.uri.startsWith('source-grid://')&&
++        /^[a-f0-9]{64}$/.test(pin.sha256??'')&&Number.isSafeInteger(pin.byteLength)&&pin.byteLength!>0&&!this.sidecarCache.has(identity)
++        ?this.sReadAhead.begin(identity,signal,s=>this.readSidecarBytes(versionedResourceUrl(pin.uri,pin.sha256!),base,s)):undefined;
++      try{
+       let container: LoadedContainer;
+       try {
+         container = await containerPromise;
+@@ -1038,6 +1054,7 @@
+       staged.roots.push(semantic.root);
+       staged.entities.push(semantic.root, semantic.visual, semantic.collider, semantic.effect, visual);
+       if (++stagedInstances % this.maxInstancesPerFrame === 0) await this.yieldFrame();
++      }finally{releaseRead?.()}
+     }
+ 
+     if (signal.aborted) throw new LoadCancelledError(`mount ${chunk.chunkId} aborted`);
+@@ -1130,7 +1147,7 @@
+   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
+     scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl, signal?: AbortSignal): Promise<ResolvedSupport> {
+     signal?.throwIfAborted();
+-    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl, asset.collision.sha256 ?? null, asset.collision.byteLength ?? null]);
++    const cacheKey = this.sidecarKey(asset,baseUrl);
+     let entry = this.sidecarCache.get(cacheKey);
+     if (entry) {
+       // Map insertion order is the small LRU: hot sidecars stay reusable while
+@@ -1143,7 +1160,7 @@
+       const promise = Promise.resolve().then(() => {
+         controller.signal.throwIfAborted();
+         return asset.collision.sha256
+-          ? this.fetchVerifiedSidecar(asset.collision, baseUrl, controller.signal)
++          ? this.fetchVerifiedSidecar(asset.collision, baseUrl, controller.signal,cacheKey)
+           : this.fetchSidecar(asset.collision.uri, baseUrl, controller.signal);
+       }).then((raw) => {
+         controller.signal.throwIfAborted();
+@@ -1187,17 +1204,19 @@
+     }
+   }
+ 
+-  private async fetchVerifiedSidecar(collision: CompiledAsset['collision'], baseUrl: string, signal: AbortSignal): Promise<unknown> {
++  private async fetchVerifiedSidecar(collision: CompiledAsset['collision'], baseUrl: string, signal: AbortSignal, cacheKey?:string): Promise<unknown> {
+     const hash = collision.sha256!;
+     if (!/^[a-f0-9]{64}$/.test(hash) || !Number.isSafeInteger(collision.byteLength) || collision.byteLength! <= 0)
+       throw new Error('invalid pinned S identity');
+     const uri = versionedResourceUrl(collision.uri, hash);
+-    const bytes = await (this.deps.fetchSidecarBytes?.(uri, baseUrl, signal) ?? (async () => {
+-      const response = await fetch(joinUrl(baseUrl, uri), { signal });
+-      if (!response.ok) throw new Error(`sidecar HTTP ${response.status}: ${uri}`);
+-      return response.arrayBuffer();
+-    })());
++    const bytes = await ((cacheKey?this.sReadAhead.take(cacheKey,signal):undefined)??this.readSidecarBytes(uri,baseUrl,signal));
+     signal.throwIfAborted();
++    if(this.deps.enableWestSidecarReadAhead&&typeof document!=='undefined'&&uri.includes('/crater-r1/')){
++      const url=new URL(joinUrl(baseUrl,uri),document.baseURI).href;
++      const t=performance.getEntriesByName(url,'resource').at(-1) as PerformanceResourceTiming|undefined;
++      if(!observedSlowSidecar(t,performance.now()))this.westTimings=[];
++      else if(t&&!this.westTimings.includes(t))this.westTimings=[...this.westTimings.slice(-1),t];
++    }
+     if (bytes.byteLength !== collision.byteLength) throw new Error('S resource byte length mismatch');
+     const actual = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+       b => b.toString(16).padStart(2, '0')).join('');
+@@ -1375,7 +1394,7 @@
+ 
+   /** Domain exit: advance generation, cancel in-flight, unmount every chunk. */
+   exitDomain(domainId: string): number {
+-    this.domainGeneration++;
++    this.domainGeneration++;this.westTimings=[];
+     let count = 0;
+     for (const [id, slot] of this.slots) {
+       if (slot.chunk.domainId !== domainId) continue;
