@@ -1,6 +1,6 @@
 // Run from repository root: node --import tsx tools/f4-handoff/x02-large-ramp-preflight.mjs
 import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
-const imp=p=>import(pathToFileURL(resolve(p)).href),read=(p,pin)=>{const b=readFileSync(p);if(pin)assert.equal(createHash('sha256').update(b).digest('hex'),pin,p);return JSON.parse(b)};
+const imp=p=>import(pathToFileURL(resolve(p)).href),assetRoot=resolve(process.env.F4_ASSET_ROOT??'.'),read=(p,pin)=>{const file=resolve(assetRoot,p),b=readFileSync(file);if(pin)assert.equal(createHash('sha256').update(b).digest('hex'),pin,file);return JSON.parse(b)};
 const r=(n,p)=>read('assets-source/world-v4/review-d6-pre/'+n+'.json',p);
 const old=r('d19-kit-candidate-x02','f5a7c01c3e9571633188a7ce7a95d54e24d94b5312f1fee6eef51b7de4e3387a'),rot=r('d19-kit-x02-rotated-receipt','61eedd35ac8ae0fba4fd19421c9c0e7d9bce8690ba76056e95a9f644ee1195da');
 const {SupportIndex}=await imp('src/client/engine/physics/support.ts'),{SupportResourceRegistry}=await imp('src/client/engine/physics/support-resource-registry.ts');
@@ -14,4 +14,4 @@ for(const row of rot.rows){const previous=old.rows.find(k=>k.role===row.role);as
  roles.push({role:row.role,validToeENH:[e,n,h],mirroredToeNotThisRamp:[e,128-n,h]});}finally{lease.release();}
  assert.equal(i.size,0);assert.equal(reg.activeLeaseCount,0);
 }
-assert.equal(samples,594);console.log(JSON.stringify({roles,samples,candidateOnly:true,mountAllowed:false,terrainNotTested:true}));
+assert.equal(samples,594);console.log(JSON.stringify({assetRoot,roles,samples,candidateOnly:true,mountAllowed:false,terrainNotTested:true}));

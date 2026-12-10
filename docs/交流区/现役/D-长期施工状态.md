@@ -396,3 +396,4 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - 验证：相关 S1/S2/Weiyang 和剧情回归 13/13；整仓 `tsc --noEmit` 通过；`git diff --check` 通过。F4 的 X01 与 X02 只读 preflight 在原 D 树资源集上通过：X01 926 poses；X02 594 samples。两份证据仍明确 `candidateOnly=true`、`mountAllowed=false`（X01 `liveSeat=false`），不是正式授权。
 - 实际浏览器：系统 Chrome WebGL2/SwiftShader 重放 X02 原山脊步道 371.6193m/2976 frames、9305 probes、0 blocked、最大步差0.07741m；渲染三视角可见、撤租后资源归零。报告 `authority=none`、输入被拒绝，故只证明闭选几何/控制器候选，不是正式出港/登舰/落地。
 - 当前 S1/S2/S3 仍未通过正式实玩硬门：S1等U线真实助推器/导航核心持久收据及原梦境自然全程；S2缺普通泊位耐久登舰/真实X01持有与同一owner/lease的出航、驾驶、战斗、返航；S3的X02–X04与原星球/落区仍保持未授权/未挂载，未改任何 `mountAllowed`、原存档或公共生产配置。下一步先将本包固定SHA交F7接线审核；并行等待U线合法收据后跑普通访客完整切片，再逐船验证净空/重连/返航。
+- F4 验收 helper 增加 `F4_ASSET_ROOT` 显式只读资产根；从 S 候选使用旧 `window-d` 已保存证据运行，X01 926 poses 与 X02 594 samples 均通过哈希/几何检查，未写原 D 树。最新分支自己的复核 JSON 与旧 D 证据不同，故测试不得混用两组哈希；证书的 candidate/mount 状态仍保持关闭。
