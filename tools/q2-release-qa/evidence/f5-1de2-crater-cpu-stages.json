@@ -1,0 +1,48 @@
+{
+  "samples": 50,
+  "decoded": 7134551,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "scope": "one sequential CPU-only decode pass; inflate wall includes asynchronous waits; no GPU/frames or support construction",
+  "stages": {
+    "outerJSON": {
+      "p50": 0,
+      "p95": 0.19999999995343387,
+      "worst": {
+        "id": "-1.-1.collision.json",
+        "ms": 1.400000000023283
+      }
+    },
+    "base64": {
+      "p50": 0,
+      "p95": 0.19999999995343387,
+      "worst": {
+        "id": "0.-1.collision.json",
+        "ms": 0.2000000000698492
+      }
+    },
+    "inflateWall": {
+      "p50": 0.6999999999534339,
+      "p95": 4.700000000069849,
+      "worst": {
+        "id": "-1.-1.collision.json",
+        "ms": 5.800000000046566
+      }
+    },
+    "text": {
+      "p50": 0,
+      "p95": 0.2999999999301508,
+      "worst": {
+        "id": "-1.-1.collision.json",
+        "ms": 0.40000000002328306
+      }
+    },
+    "innerJSON": {
+      "p50": 0.30000000004656613,
+      "p95": 2.199999999953434,
+      "worst": {
+        "id": "-1.-1.collision.json",
+        "ms": 3
+      }
+    }
+  }
+}
