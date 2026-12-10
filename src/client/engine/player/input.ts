@@ -36,6 +36,8 @@ export function admitWalkKey(event: KeyboardEvent, canvas: HTMLCanvasElement, in
     if(input.state.active && isWalkKey(event.code))event.preventDefault();
     return false;
   }
+  // A modifier alone is not an intentional return to gameplay.
+  if (!input.state.active && (event.code === 'ShiftLeft' || event.code === 'ShiftRight')) return false;
   input.resumeFromUserGesture();
   if(input.keyboardDown(event.code)){event.preventDefault();return true;}
   return false;

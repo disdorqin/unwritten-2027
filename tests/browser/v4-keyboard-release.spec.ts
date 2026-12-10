@@ -19,6 +19,7 @@ test('desktop controls use fresh keys and drag only, release on focus and ignore
  await page.keyboard.down('Shift');expect((await read()).shift).toBe(1);
  await page.keyboard.up('Shift');expect((await read()).shift).toBe(0);
  await page.keyboard.press('Escape');expect((await read()).active).toBe(false);
+ await page.keyboard.press('Shift');expect((await read()).active).toBe(false);
  await page.keyboard.down('w');expect((await read()).forward).toBe(0);expect((await read()).active).toBe(false);
  await page.keyboard.up('w');await page.keyboard.down('ArrowUp');expect((await read()).up).toBe(1);await page.keyboard.up('ArrowUp');
  await page.keyboard.press('Space');expect((await read()).jump).toBe(1);expect((await read()).jump).toBe(0);
