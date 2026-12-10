@@ -1,3 +1,4 @@
+import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
 import {loadOriginalTourSelection,retireMisplacedTourStation} from './world/original-tour-intake';
 import {originalTourPackagePins,originalTourTrackAsset,originalTourTrackChunk} from '../../shared/world-v4/original-tour-package';
@@ -418,6 +419,11 @@ async function main(): Promise<void> {
         bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
           bottomH: chunk.bounds.min[2], topH: chunk.bounds.max[2] }, sourceCanonicalIds }] as const];
     }));
+    const coreTerrainScope=terrainScopes.get('town-core')?.bounds;
+    if(!coreTerrainScope)throw Error('original town terrain ownership missing');
+    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
+    host.deferCleanup(townGround.destroy);
+    let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
     const northRidgeScopes = new Map(registry.chunks.flatMap(chunk => {
@@ -435,6 +441,8 @@ async function main(): Promise<void> {
     let dropWestLipFence:(()=>void)|undefined;
     let tourRoot:import('playcanvas').Entity|undefined,retireTour:(()=>void)|undefined;
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+      townGround.setMounted([...terrainScopes.keys()].some(id=>mountedIds.has(id)));
+      townGround.setOwners(ridgeVisualOwnership?.ownsRidgeCell,ridgeVisualOwnership?.townRidgeOwners.filter(x=>mountedIds.has(x.id))??[]);
       const nextTour=originalTourSelection&&mountedIds.has(originalTourTrackChunk)?loader.getSlot(originalTourTrackChunk)?.mounted?.roots.find(e=>e.name===originalTourTrackAsset+'.i01'):undefined;
       if(nextTour!==tourRoot){
         retireTour?.();
@@ -715,7 +723,7 @@ async function main(): Promise<void> {
       // C's atomic registry admission keeps a failed index from leaving
       // partial pins/source-grid providers in the sole Host's next retry.
       loader.indexVerifiedSelection({registry:m.registry,visualDependencies:m.pins,sourceGridSurfaces:m.surfaces});
-      ownsMountainStep=m.ownsFrontAt;
+      ownsMountainStep=m.ownsFrontAt;ridgeVisualOwnership=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
     // Do not put decorative metadata on the town startup critical path.
     // Only the original accepted summit domain can request the four visual
@@ -1538,6 +1546,8 @@ async function main(): Promise<void> {
       // keyboard and touch controllable on the actual ring (no auto walk).
       if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
+      if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
+      const townVisualReady=presence.currentDomain!=='town'||townGround.readyAt(sim.pose.east,sim.pose.north,worldGroundReady?0:48);
       // Only the original accepted pool-water landing uses this path. It
       // keeps all ordinary input locked until the old server certifies bed
       // contact; no fake S, extra gravity engine or invented authority.
@@ -1573,7 +1583,7 @@ async function main(): Promise<void> {
           firstFallSettling=undefined;recoveringAuthority=true;input.release();presence.recoverAuthority();
         }
       }
-      if (!firstFallSettling && !deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
+      if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
         const landingH = certifiedPortalFoot(presence.currentDomain, sim.pose);
         if (landingH !== undefined) {
           portalLease?.commit({domainId: presence.currentDomain, ...sim.pose});
@@ -1590,7 +1600,7 @@ async function main(): Promise<void> {
           }
         }
       }
-      if (!firstFallSettling && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
+      if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
         const height = resolveHostGrounding(groundingMode,
           () => certifiedPortalFoot(presence.currentDomain, sim.pose),
           () => {
@@ -1664,7 +1674,7 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
-      const pose = !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
       if(seam&&pose.grounded&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
@@ -1734,7 +1744,7 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
-      const canInteract = !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const canInteract = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
       const enterLabel=canInteract?'进入小镇 · 自由转向':'正在准备游戏…';
@@ -1846,6 +1856,7 @@ async function main(): Promise<void> {
         const frame=sampler.latestFrame;
         if(!frame?.rendered||!frame.draws||!camera.camera)return;
         const roots=(state.report?.chunks??[]).filter(c=>c.domainId===domain&&c.state==='mounted'&&c.runtime.sceneEntities>0).flatMap(c=>loader.getSlot(c.chunkId)?.mounted?.roots??[]);
+        if(!rider&&domain==='town'){if(!townGround.readyAt(sim.pose.east,sim.pose.north))return;roots.push(townGround.root);}
         const carRoot=rider&&occupiedCabin.drawRoot(car);if(carRoot)roots.push(carRoot);
         if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots))return;
         if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');}

@@ -12,6 +12,10 @@ test('ordinary HUD: horizontal pointer lock and WASD, desktop plus mobile render
   await page.goto('/',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const s=await read();return !!(s?.ready&&s.connected&&!s.cover);},{timeout:50000}).toBe(true);
   await expect(page.locator('#desktop-enter')).toBeEnabled();
+  const ground=await page.evaluate(()=>{const s=(window as any).__uw4Slice,root=s.host.app.root.findByName('original-town-ground-visual');if(!root?.enabled)return null;
+   const p=s.sim.pose,e=Math.floor(p.east/64)*64,n=Math.floor(p.north/64)*64,cell=root.findByName('canonical-town-terrain:'+e+','+n),m=cell?.render?.meshInstances?.[0];
+   return {tiles:root.children.length,mesh:!!m,triangles:m?.mesh?.primitive?.[0]?.count/3,position:cell?.getPosition().toString(),height:m?.aabb?.center?.y};});
+  evidence.ground=ground;expect(ground?.mesh).toBe(true);expect(ground?.triangles).toBe(8192);
   await page.screenshot({path:resolve(out,'hud-desktop.png')});
   await page.evaluate(()=>{const rows:any[]=[];(window as any).__hudInputTrace=rows;
    for(const type of ['mousemove','pointerlockchange','pointerleave','blur','focusin','visibilitychange'])window.addEventListener(type,e=>{if(e.isTrusted){const m=e as MouseEvent;rows.push({type,dx:m.movementX,dy:m.movementY,lock:document.pointerLockElement?.id??null,target:(e.target as HTMLElement)?.id??null,at:performance.now()});if(rows.length>100)rows.shift();}},true);});
@@ -29,7 +33,7 @@ test('ordinary HUD: horizontal pointer lock and WASD, desktop plus mobile render
   expect((await read())!.lock).toBe(true);evidence.walked=await read();
   await page.keyboard.press('Escape');await expect.poll(()=>page.evaluate(()=>!!document.pointerLockElement)).toBe(false);
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-  try{const m=await mobile.newPage();await m.goto('/',{waitUntil:'domcontentloaded'});await expect.poll(()=>m.evaluate(()=>{const s=(window as any).__uw4Slice;return !!s?.sim.pose.grounded&&document.getElementById('loading-cover')?.hidden===true;}),{timeout:50000}).toBe(true);await expect(m.locator('#touch-jump')).toBeVisible();await expect(m.locator('#desktop-enter')).toBeHidden();await m.screenshot({path:resolve(out,'hud-mobile.png')});}finally{await mobile.close();}
+  try{const m=await mobile.newPage();await m.goto('/',{waitUntil:'domcontentloaded'});await expect.poll(()=>m.evaluate(()=>{const s=(window as any).__uw4Slice;return !!s?.sim.pose.grounded&&document.getElementById('loading-cover')?.hidden===true;}),{timeout:50000}).toBe(true);await expect(m.locator('#touch-jump')).toBeVisible();await expect(m.locator('#desktop-enter')).toBeHidden();expect(await m.evaluate(()=>{const s=(window as any).__uw4Slice;return s.host.app.root.findByName('original-town-ground-visual')?.enabled===true;})).toBe(true);await m.screenshot({path:resolve(out,'hud-mobile.png')});}finally{await mobile.close();}
   expect(evidence.errors).toEqual([]);
  }finally{evidence.final=await read().catch(()=>null);await writeFile(resolve(out,'f7-hud-input.json'),JSON.stringify(evidence,null,2));console.log('F7_HUD_INPUT '+JSON.stringify(evidence));await pc.close();}
 });
