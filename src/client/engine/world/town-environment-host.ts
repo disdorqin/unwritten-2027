@@ -1,4 +1,4 @@
-import {Color,FOG_LINEAR,type Application,type Entity} from 'playcanvas';
+import {Color,Entity,FOG_LINEAR,LAYERID_WORLD,type Application} from 'playcanvas';
 import {townNightWeatherAt,mixTownSkyColor} from '../../../shared/town-night-weather-cycle';
 import {townOutdoorWeatherFieldAt} from '../../../../tools/voxel-tavern/town-blockout/town-weather-field-outdoor';
 import {townWeatherAreaAt,townWeatherExposureFor} from '../../../../tools/voxel-tavern/town-blockout/town-weather-exposure';
@@ -12,7 +12,7 @@ const color=(n:number)=>new Color((n>>16&255)/255,(n>>8&255)/255,(n&255)/255);
 /** Apply the original continuous sky and regional fog to the one existing
  * camera/scene. Only certified exposed town feet in ordinary hours qualify.
  * Do not add a renderer, another world clock, a gameplay modifier or new light
- * entities; unqualified rooms and non-town domains retain their original look. */
+ * weather authorities; unqualified rooms and non-town domains retain their original look. */
 export function sampleTownEnvironment(env:Environment,domain:string,foot:Foot,sourceReady:boolean,roomId?:string){
  if(!env?.weather||env.dawnEpoch===undefined||domain!=='town'||!sourceReady||roomId||
    ![foot.east,foot.north,foot.height,env.epochMs].every(Number.isFinite)||
@@ -30,10 +30,25 @@ export function sampleTownEnvironment(env:Environment,domain:string,foot:Foot,so
   fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,blend),
   fogNear:Math.min(fogFar-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar,
   ambientColor:sky.ambientColor,ambientIntensity:sky.ambientIntensity*sky.exposure,
+  sunColor:sky.sunColor,sunDirection:sky.sunDirection,sunIntensity:sky.sunIntensity*sky.exposure,
   region:weather.region,windEast:weather.windEast,windNorth:weather.windNorth,windStrength:weather.windStrength,
   nightWindow:env.night?.phase,warning:env.warning?.weather};
 }
+/** Translate the original light rig to PC's single ambient + directional
+ * path. PC's ambient is a color, not a Three ambient intensity: encode
+ * the calibrated gain once rather than multiplying two sRGB palettes.
+ * No per-material edits, bloom, per-prop lights or shadow passes. */
+export function outdoorLightLevels(sample:{ambientColor:number;ambientIntensity:number;sunColor:number;sunIntensity:number}){
+ const tint=color(sample.ambientColor),key=color(sample.sunColor);
+ const gain=Math.sqrt(Math.max(.0,sample.ambientIntensity)/1.38)*.96;
+ return {ambient:new Color(Math.min(1,tint.r*gain),Math.min(1,tint.g*gain),Math.min(1,tint.b*gain)),
+  key,intensity:Math.max(0,sample.sunIntensity*.72)};
+}
 export function createTownEnvironmentHost(app:Application,camera:Entity){
+ const sun=new Entity('original-town-directional-key');
+ sun.enabled=false;
+ sun.addComponent('light',{type:'directional',color:new Color(1,.9,.8),intensity:1,castShadows:false,layers:[LAYERID_WORLD]});
+ app.root.addChild(sun);
  const component=camera.camera!;
  const original={clear:component.clearColor.clone(),ambient:app.scene.ambientLight.clone(),
   fogType:app.scene.fog.type,fogColor:app.scene.fog.color.clone(),fogStart:app.scene.fog.start,fogEnd:app.scene.fog.end};
@@ -45,7 +60,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
    app.scene.fog.type=original.fogType;app.scene.fog.color.copy(original.fogColor);
    app.scene.fog.start=original.fogStart;app.scene.fog.end=original.fogEnd;
   }
-  applied=false;last=undefined;
+  sun.enabled=false;applied=false;last=undefined;
  }
  function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string){
   const next=sampleTownEnvironment(env,domain,foot,ready,roomId);
@@ -53,11 +68,12 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   component.clearColor=color(next.skyColor);
   app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(next.fogColor));
   app.scene.fog.start=next.fogNear;app.scene.fog.end=next.fogFar;
-  // Preserve PC's calibrated baseline; only modulate its ambient by the
-  // original sky palette and intensity, not the old Three light exposure.
-  const tint=color(next.ambientColor),scale=next.ambientIntensity/1.38;
-  app.scene.ambientLight=new Color(original.ambient.r*tint.r*scale,original.ambient.g*tint.g*scale,original.ambient.b*tint.b*scale);
+  const light=outdoorLightLevels(next);app.scene.ambientLight=light.ambient;
+  sun.light!.color=light.key;sun.light!.intensity=light.intensity;
+  const [x,y,z]=next.sunDirection;sun.setPosition(x*300,y*300,z*300);sun.lookAt(0,0,0);
+  // PlayCanvas directional light emits along local -Y (not camera -Z).
+  sun.rotateLocal(90,0,0);sun.enabled=true;
   applied=true;last=next;
  }
- return {apply,reset,current:()=>last};
+ return {apply,reset,destroy(){reset();sun.destroy();},current:()=>last};
 }

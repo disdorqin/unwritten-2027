@@ -368,7 +368,7 @@ async function main(): Promise<void> {
     secondShaftLamp.addComponent('light',{type:'omni',color:new Color(1,.86,.66),intensity:2.2,range:8,castShadows:false,layers:[LAYERID_WORLD]});
     host.app.root.addChild(secondShaftLamp);host.deferCleanup(()=>secondShaftLamp.destroy());
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
-    host.deferCleanup(townEnvironmentHost.reset);
+    host.deferCleanup(townEnvironmentHost.destroy);
 
     const streamPlanner=new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 });
     const loader = new DomainLoader({
