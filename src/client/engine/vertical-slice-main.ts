@@ -836,6 +836,7 @@ async function main(): Promise<void> {
         // ONLY non-local landing source; ordinary walking never teleports).
         if (info.restoredWorldFoot) {
           sim.teleport(info.restoredWorldFoot);
+          sim.restoreHeading(info.restoredWorldFoot.yaw);
           worldGroundReady = false;
         }
       },

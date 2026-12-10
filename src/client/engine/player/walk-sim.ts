@@ -104,6 +104,14 @@ export class LocalWalkSim {
     this.grounded = true;
   }
 
+  /** Restore only the authenticated saved heading; normal ground corrections
+   * preserve the live mouse direction. Pitch is not persisted by the ledger. */
+  restoreHeading(yaw:number):void {
+    if(!Number.isFinite(yaw))throw Error('invalid restored heading');
+    this.yaw=((yaw%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+    this.pitch=0;
+  }
+
   /** 5-point ground probe with the viewer's step allowance. */
   private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46, probeH = this.height + STEP_HEIGHT): number | undefined {
     if(this.grounded){
