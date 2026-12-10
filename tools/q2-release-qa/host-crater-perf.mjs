@@ -12,6 +12,7 @@ import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import {observeCraterMainThread} from './crater-main-thread.mjs';
 
+import {observeAssetStages,pairAssetStages} from './asset-stage-clock.mjs';
 import {startupWaterfall,installStartupClock} from './startup-waterfall.mjs';
 
 const args = process.argv.slice(2);
@@ -180,6 +181,7 @@ try {
     await page.waitForFunction(()=>window.__uw4Slice.input.state.active);
     const initial = await read();
     await page.evaluate(observeCraterMainThread);
+    await page.evaluate(observeAssetStages);
     const collecting = page.evaluate(duration => new Promise(resolve => {
       const gaps=[],slowFrames=[], yaw=()=>window.__uw4Slice.sim.pose.yaw;
       let start,last,priorYaw=yaw(),swept=0;
@@ -188,7 +190,7 @@ try {
         else{
           const ms=now-last,y=yaw(),d=y-priorYaw;
           swept+=Math.atan2(Math.sin(d),Math.cos(d));priorYaw=y;gaps.push(ms);
-          if(ms>100)slowFrames.push({from:last,to:now,ms});
+          if(ms>25)slowFrames.push({from:last,to:now,ms});
           last=now;
         }
         if(now-start<duration){requestAnimationFrame(tick);return}
@@ -215,13 +217,16 @@ try {
     }
     const {gaps:series,slowFrames,swept}=await collecting;
     const mainThread=await page.evaluate(frames=>window.__q2MainThread.finish(frames),slowFrames);
+    const clock=await page.evaluate(()=>window.__f5AssetClock.finish());
+    const {rows,...coverage}=clock;
+    const assets={...coverage,frames:pairAssetStages(clock,slowFrames,mainThread.origin)};
     const sorted = [...series].sort((a, b) => a - b);
     const pct = p => sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)] : null;
     const sum = sorted.reduce((a, b) => a + b, 0);
     const s = await page.evaluate(() => { try { const x = window.__uw4Perf.summary(); return { draws: x.draws, mounted: x.world?.mounted, tri: x.triangles, residency: x.residency }; } catch { return null; } });
     const final=await read();
     const valid=initial.domain==='west'&&final.domain==='west'&&initial.westMounted>0&&final.westMounted>0&&s?.draws>0&&(!turn||Math.abs(swept)>=2*Math.PI);
-    return { name, valid:valid&&(!name.includes('steady')||initial.westMounted===final.westMounted), westAtStart:initial.westMounted,westAtEnd:final.westMounted,signedYawSweep:swept, slowFrames,mainThread, frames: series.length, fps: sum > 0 ? 1000 * series.length / sum : null,
+    return { name, valid:valid&&(!name.includes('steady')||initial.westMounted===final.westMounted), westAtStart:initial.westMounted,westAtEnd:final.westMounted,signedYawSweep:swept, slowFrames:slowFrames.filter(f=>f.ms>100),mainThread,assets, frames: series.length, fps: sum > 0 ? 1000 * series.length / sum : null,
       p50: pct(0.5), p95: pct(0.95), p99: pct(0.99), max: sorted.at(-1) ?? null,
       over25: sorted.filter(v => v > 25).length, over50: sorted.filter(v => v > 50).length, over100: sorted.filter(v => v > 100).length, sampler: s };
   };
