@@ -4,7 +4,7 @@ const finite=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x);
 const seq=(x:unknown):x is number=>Number.isSafeInteger(x)&&Number(x)>=0;
 function seat(x:unknown):x is Seat{if(!x||typeof x!=='object')return false;const a=x as Seat;return [a.east,a.north,a.height,a.yaw].every(finite);}
 export function originalTourTransport(monotonic:()=>number,valid:(foot:Seat)=>boolean){
- let revision=-1,enabled=false,owner=false,last=-1,requestNo=0,pending:Action|undefined,pendingNo=0;
+ let revision=-1,enabled=false,owner=false,last=-1,pendingAt=0,requestNo=0,pending:Action|undefined,pendingNo=0;
  let at:Seat|undefined,hint:Action|undefined,until=0,serverMs=-1,hintTime=-1;
  const offered=()=>enabled&&!pending&&monotonic()<=until?hint:undefined;
  return {
@@ -12,10 +12,11 @@ export function originalTourTransport(monotonic:()=>number,valid:(foot:Seat)=>bo
    disconnect(){enabled=false;hint=undefined;at=undefined;},locked:()=>owner||!!pending,offer:offered,
    seat:()=>enabled&&owner&&at?{...at,pitch:0,grounded:false}:undefined,
    stream:()=>enabled&&owner&&at?{domainId:'town',east:at.east,north:at.north,height:at.height}:undefined,
+   stale(){return enabled&&!!pending&&monotonic()-pendingAt>3500;},
    request(action:Action,send:(input:string)=>boolean){
-     if(offered()!==action||action==='exit'!==owner)return false;pendingNo=++requestNo;
+     if(offered()!==action||(action==='exit')!==owner)return false;pendingNo=++requestNo;
      if(!send(JSON.stringify({type:'event',kind:'tour-rail-action',revision,sequence:pendingNo,action})))return false;
-     pending=action;return true;
+     pending=action;pendingAt=monotonic();return true;
    },
    receive(m:Packet){
      if(!enabled||m.revision!==revision)return false;

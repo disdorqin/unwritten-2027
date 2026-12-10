@@ -18,11 +18,24 @@
    mountedGoalBTransport?:MountedGoalBTransportFactory;
    /** Optional exact D19/D22 mounted source port. Absent in the old world. */
    mountedSpaceMission?:MountedSpaceMissionRuntime;
-@@ -675,6 +679,27 @@
+@@ -675,6 +679,40 @@
    const goalBLedger=options.anonymousGuest;
    const goalBBusy=new WeakSet<Peer>(),goalBFault=new WeakSet<Peer>(),goalBVersions=new WeakMap<Peer,number>();
    function goalBPeer(id:string){return [...peers.values()].find(p=>p.name&&p.guestPrincipal===id&&['sky','weiyang-hub'].includes(p.worldDomain)&&goalBLedger?.principal(id,p)===id);}
 +  const tourPeers=new WeakMap<Peer,{rev:number;at:number;clock:ReturnType<OriginalTourMount['clockAt']>;wire:ReturnType<typeof originalTourPresence>}>();
++  const dockTime=new WeakMap<Peer,number>(),lastDock=new WeakMap<Peer,string>();
++  // Only an original-station AOI is sampled; never construct vehicle clocks for distant peers.
++  function tourDock(p:Peer,time:number){
++    const mount=options.originalTourRail,c=p.guestCheckpoint,r=p.record,domain=worldDomains.get(p.worldDomain);
++    if(!mount?.nearStation||!p.guestPrincipal||!p.name||!c||!r||!domain||p.worldDomain!=='town'||c.revision!==p.worldRevision||time-(dockTime.get(p)??-Infinity)<350)return;
++    dockTime.set(p,time);const f=presenceLocalFootToWorld(domain,{east:r.east/100,north:r.north/100,height:r.height/100});let offer:'board'|'exit'|null=null;
++    if(f&&(trainLocked(p)||mount.nearStation(f.east,f.north,f.height))&&tourPort(p,true)){
++      const clk=tourPeers.get(p)!.clock,stop=clk.currentStop;
++      if(trainLocked(p)){if(stop&&mount.exitable?.(stop.id))offer='exit';}
++      else if(!p.guestAir&&!pendingPresentation(p)&&p.recordAt!==undefined&&time>=p.recordAt&&time-p.recordAt<=cableRidePoseMaxAgeMs&&!c.ride&&clk.canBoard(f.east,f.north,f.height)&&mount.stand(f.east,f.north,f.height))offer='board';
++    }
++    if(offer||lastDock.has(p)){send(p,JSON.stringify({type:'tour-rail-dock',revision:p.worldRevision,serverMs:wallNow(),action:offer}));if(offer)lastDock.set(p,offer);else lastDock.delete(p);}
++  }
 +  const trainLocked=(p:Peer)=>!!p.guestCheckpoint?.tourRail;
 +  function tourPort(p:Peer,create=false){
 +    const mount=options.originalTourRail,ledger=options.anonymousGuest,id=p.guestPrincipal,domain=worldDomains.get(p.worldDomain);
@@ -46,7 +59,7 @@
    function goalBContext(id:string):GoalBContact|undefined{
      const p=goalBPeer(id),r=p?.record,d=p&&worldDomains.get(p.worldDomain);
      if(!p||!r||!d||cableRideStore.get(String(p.id)))return;
-@@ -1746,6 +1771,7 @@
+@@ -1746,6 +1784,7 @@
          !/^[\w:.-]{8,128}$/.test(requestId)) return;
      if (!allowEvent(peer, now())) return;
      if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return;
@@ -54,7 +67,7 @@
      const sourceDomain = peer.worldDomain;
      const sourceRevision = peer.worldRevision;
      if(!flightAllowsTransfer(peer,targetDomain)){send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'flight-in-transit'}));return;}
-@@ -2285,6 +2311,8 @@
+@@ -2285,6 +2324,8 @@
        return;
      }
      if (message.type === 'event' && 'kind' in message && peer.name) {
@@ -63,7 +76,15 @@
        // A presentation-only foot is never authority for a position-dependent
        // event. Chat and visual pose messages have their own handlers.
        if(pendingPresentation(peer)||(options.clientLedGuestMotion&&options.anonymousGuest&&peer.recordAt===undefined)){
-@@ -2529,6 +2557,7 @@
+@@ -2509,6 +2550,7 @@
+       clientLedGuestMotion:!!(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion),
+       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
+       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
++      originalTourSupported:!!(peer.guestPrincipal&&options.originalTourRail),originalTourRiding:trainLocked(peer),
+       undergroundMotionSupported:!!(peer.guestPrincipal&&options.undergroundRuntime),
+       cableRideSupported:!!options.resolveCableRideRequest,
+       cableRide:restoredCableRide,
+@@ -2529,6 +2571,7 @@
        townOutdoorWeather: weatherFeed?.snapshot(),
        townOutdoorWeatherDawnEpoch: weatherFeed?.dawnEpoch,
      }));
@@ -71,7 +92,7 @@
      const space=spaceContext(peer);if(space&&spaceBlocks(peer))publishSpaceMission(peer,space);
      if (photo && !photo.ended && wallNow() < photo.invite.captureAt - plazaPhotoLockMs) send(peer, JSON.stringify(photo.invite));
      const bellEvent = bellStateEvent();
-@@ -2601,7 +2630,7 @@
+@@ -2601,7 +2644,7 @@
        record.north = Math.min(record.north, Math.round(domain.depth * 100));
        record.height = Math.min(record.height, Math.round(domain.height * 100));
      }
@@ -80,11 +101,11 @@
      if (displayedRecord(peer)?.seq === record.seq) return;
      if(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion&&peer.record&&domain){
        const certified=peer.record, pending=pendingPresentation(peer);
-@@ -2935,6 +2964,7 @@
+@@ -2935,6 +2978,7 @@
      const time = now();
      sweepWorldResumeTickets(time);
      tickFlights(time);tickGoalB(time);tickSpaceMissions(time);
-+    for(const p of peers.values())if(trainLocked(p))tourPort(p,true)?.tick();
++    if(options.originalTourRail)for(const p of peers.values()){if(trainLocked(p))tourPort(p,true)?.tick();tourDock(p,time);}
      // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
      for (const peer of [...peers.values()]) {
        if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {

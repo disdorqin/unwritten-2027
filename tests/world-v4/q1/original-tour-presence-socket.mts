@@ -18,7 +18,7 @@ const stand=originalTourStationSupport(index,()=>true,{radius:.27,height:1.8});
 const first=stops[1],second=stops[2];assert(stand(first.east,first.north,first.ground));const at=clockAt(ms);for(let i=0;i<1000&&at.currentStop?.id!==first.id;i++){ms+=250;at.update(.25);}assert.equal(at.currentStop?.id,first.id);
 const source={east:first.east,north:first.north,height:first.ground,yaw:0};
 // A saved station checkpoint and stepped wall clock are fixtures; station floors and obstruction use the actual original GLB collision sidecar.
-const server=await createPresenceServer({worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',anonymousGuest:ledger,wallNow:()=>ms,originalTourRail:{clockAt,stand}});
+const server=await createPresenceServer({worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',anonymousGuest:ledger,wallNow:()=>ms,originalTourRail:{clockAt,stand,nearStation:(e:number,n:number,h:number)=>stops.some((p:any)=>Math.hypot(p.east-e,p.north-n)<10&&Math.abs(p.ground-h)<3),exitable:(id:string)=>{const p=stops.find((s:any)=>s.id===id);return p&&[[2.25,0],[-2.25,0],[0,2.25],[0,-2.25]].some(([e,n])=>stand(p.east+e,p.north+n,p.ground));}}});
 const url='http://127.0.0.1:'+server.address().port;
 const post=(path:string,cookie?:string,body:unknown={},session?:string)=>fetch(url+path,{method:'POST',headers:{'content-type':'application/json','x-unwritten-guest':'1',...(cookie?{cookie}:{}),...(session?{'x-presence-session':session}:{})},body:JSON.stringify(body)});
 const delay=(n:number)=>new Promise(r=>setTimeout(r,n));
@@ -29,9 +29,10 @@ try{
  sock=new WebSocket(url.replace('http:','ws:')+'/presence',{headers:{cookie}});let frames:any[]=[];
  sock.on('message',(m:any,binary:boolean)=>{if(!binary)frames.push(JSON.parse(m.toString()))});await once(sock,'open');
  const wait=async(fn:()=>any,label:string)=>{for(let i=0;i<100;i++){let v=fn();if(v)return v;await delay(20);}throw Error(label+'; received '+frames.slice(-10).map(f=>f.type+':'+(f.accepted??'')).join(','));};
- sock.send(JSON.stringify({type:'join',name:'rail-check'}));const hello=await wait(()=>frames.find(f=>f.self),'hello');assert.deepEqual(hello.restoredWorldFoot,source);
+ sock.send(JSON.stringify({type:'join',name:'rail-check'}));const hello=await wait(()=>frames.find(f=>f.self),'hello');assert.deepEqual(hello.restoredWorldFoot,source);assert.equal(hello.originalTourSupported,true);assert.equal(hello.originalTourRiding,false);
  const town=defaultPresenceWorldDomains.find((x:any)=>x.id==='town'),l=worldFootToPresenceLocal(town,source);const pose=Buffer.alloc(12);
  for(let i=0;i<3;i++)pose.writeUInt16LE(Math.round([l.east,l.north,l.height][i]*100),2+i*2);pose.writeUInt16LE(1,10);sock.send(pose);await delay(65);
+ assert(await wait(()=>frames.find(f=>f.type==='tour-rail-dock'&&f.action==='board'),'native open station offer'));
  const revision=hello.worldRevision,evt=(action:string,sequence:number)=>({type:'event',kind:'tour-rail-action',action,revision,sequence});
  sock.send(JSON.stringify({...evt('board',1),foot:source}));await delay(45);assert(!frames.some(f=>f.type==='tour-rail-result'));
  sock.send(JSON.stringify(evt('board',1)));assert((await wait(()=>frames.find(f=>f.type==='tour-rail-result'),'board response')).accepted);
