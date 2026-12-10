@@ -13,3 +13,16 @@ test('original console ray requires the occupied side, original floor and indivi
  assert.equal(aimControl({...foot,north:6},heading,pitch,1.6),null);}
  assert.equal(aimControl(foot,NaN,0,1.6),null);
 });
+import {createCraterWorkshopRequest} from '../src/presence/crater-workshop-request';
+test('intent derives only from original server viewpoint; stale, wrong-domain and replay reject',()=>{
+ const foot={east:0,north:1.55,height:10},target={east:0,north:0,height:11};
+ const aim=createWorkshopAim([{id:'weighing',foot,center:{...target,height:10},target,yaw:Math.PI}]);
+ const frame={at:1000,revision:'r1',domain:'west',grounded:true,pose:{...foot,heading:Math.PI,pitch:Math.atan2(-.6,1.55),eyeHeight:1.6}};
+ let now=2001,calls=0;
+ const run=createCraterWorkshopRequest<string>(aim,{now:()=>now,accepted:peer=>peer==='A'?frame:undefined,applyIfCurrent:(_,r,i)=>{assert.equal(i.kind,'weigh-carried-lump');if(r!=='r1'||calls)return false;calls++;return true;}});
+ assert.equal(run('A',{revision:'r1'}),false);now=1500;
+ frame.domain='town';assert.equal(run('A',{revision:'r1'}),false);frame.domain='west';
+ assert.equal(run('B',{revision:'r1'}),false);assert.equal(run('A',{revision:'r0'}),false);
+ assert.equal(run('A',{revision:'r1',reverse:true}),false);
+ assert.equal(run('A',{revision:'r1'}),true);assert.equal(run('A',{revision:'r1'}),false);assert.equal(calls,1);
+});
