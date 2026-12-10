@@ -39,10 +39,10 @@ export function syncSecondShaftTravel(roots:readonly TravelRoot[],trip:Undergrou
  return {east:source.east,north:source.north,height:h};
 }
 export async function loadOriginalSecondShaft(signal:AbortSignal,get=async(u:string,s:AbortSignal)=>{const r=await fetch(u,{signal:s});if(!r.ok)throw Error('lower shaft '+r.status);return r.arrayBuffer()}){
- const bytes=await get(pins.support.uri+'?v='+pins.support.sha256,signal);signal.throwIfAborted();
- if(bytes.byteLength!==pins.support.bytes||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')!==pins.support.sha256)throw Error('lower shaft S pin');
+ const bytes=await get(pins.exitSupport.uri+'?v='+pins.exitSupport.sha256,signal);signal.throwIfAborted();
+ if(bytes.byteLength!==pins.exitSupport.bytes||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')!==pins.exitSupport.sha256)throw Error('lower shaft S pin');
  const p=JSON.parse(new TextDecoder().decode(bytes)),f=p.frame,g=p.grid,h=f.height,domainId=secondShaftDomain,chunkId=secondShaftChunk;
- if(f.domainId!==domainId||h!==-140||p.upper.east!==p.lower.east||p.upper.north!==p.lower.north||p.upper.height-p.lower.height!==49)throw Error('lift frame');
+ if(p.sourceStationSha256!==pins.station.sha256||g.nz!==244||g.rows.length!==g.nz||f.domainId!==domainId||h!==-140||p.upper.east!==p.lower.east||p.upper.north!==p.lower.north||p.upper.height-p.lower.height!==49)throw Error('lift frame');
  const c=Math.cos(f.yaw),s=Math.sin(f.yaw);
  const valid=(e:number,n:number)=>{const x=e-f.east,z=n-f.north,i=Math.floor((c*x+s*z-g.x0)/g.step),j=Math.floor((-s*x+c*z-g.n0)/g.step);return !!g.rows[j]?.includes(i)};
  const corners=[[-7,-1],[-7,25],[7,-1],[7,25]].map(([e,n])=>[f.east+c*e-s*n,f.north+s*e+c*n]);
@@ -54,7 +54,7 @@ export async function loadOriginalSecondShaft(signal:AbortSignal,get=async(u:str
   visualDependencies.set(pin.uri,[pin]);chunk.assets!.push({assetId,kind:'fixed-static',revision:pin.sha256,visual:{materialFamily:'original-lower-lift',lods:[{level:0,uri:pin.uri,sha256:pin.sha256,byteLength:pin.bytes}]},collision:{uri:k==='station'?'source-grid://'+chunkId:'',supportRequired:k==='station'}});
   chunk.instances.push({assetId,instanceId:assetId,chunkId,domainId,transform:{position:[f.east,f.north,h],rotation:[0,0,Math.sin(f.yaw/2),Math.cos(f.yaw/2)],scale:[1,1,1]}});
  }
- sourceGridSurfaces.set(chunkId,{id:chunkId+'.floor',chunkId,domainId,instanceId:chunkId+'.station',sourceResource:pins.support,bounds:{west,east,south,north,bottomH:h-.02,topH:h+.02},
+ sourceGridSurfaces.set(chunkId,{id:chunkId+'.floor',chunkId,domainId,instanceId:chunkId+'.station',sourceResource:pins.exitSupport,bounds:{west,east,south,north,bottomH:h-.02,topH:h+.02},
  sample:(e,n)=>valid(e,n)?{heightH:h,normal:[0,0,1]}:null,walkSupport:({east,north,standH,maxStep,radius})=>!valid(east,north)?undefined:radius<=.4&&Math.abs(standH-h)<=maxStep?h:null});
  registry.chunks.push(chunk);return {registry,visualDependencies,sourceGridSurfaces};
 }

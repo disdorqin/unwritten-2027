@@ -1,4 +1,5 @@
 import {parseGuardianIntent} from '../../../shared/vault-guardian-protocol';
+import {readDeepGameplay,deepGameplayIntent,type DeepGameplayView} from './underground-deep-gameplay';
 import {parseMineGameplayIntent} from '../../../shared/underground-gameplay-protocol';
 import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
@@ -25,16 +26,17 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
  let offers:UndergroundDepartureOffer[]=[],sequence=0;
  let pickaxeSite:Readonly<{east:number;north:number;height:number}>|undefined;
  let ore:OriginalOreView|undefined,waterline:OriginalOreView|undefined;
+ let deep:DeepGameplayView|undefined;
  let winch:WinchOffer|undefined,heldWinchRevision:number|undefined;
  let pending:{sequence:number;until:number;mode:UndergroundDepartureOffer['mode']}|undefined;
  function join(d:string,r:number,supported:boolean,resetSequence=false){
   domain=d;revision=r;version=0;enabled=supported&&underground(d);connected=true;
   awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;offers=[];pending=undefined;winch=undefined;heldWinchRevision=undefined;
   trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;
-  tripDisplayed=cabinDisplayed=firstDisplayed=0;pickaxeSite=undefined;ore=waterline=undefined;
+  tripDisplayed=cabinDisplayed=firstDisplayed=0;pickaxeSite=undefined;ore=waterline=undefined;deep=undefined;
   if(resetSequence)sequence=0;
  }
- function disconnect(){connected=false;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;tripDisplayed=cabinDisplayed=firstDisplayed=0;}
+ function disconnect(){connected=false;deep=undefined;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;tripDisplayed=cabinDisplayed=firstDisplayed=0;}
  function receive(raw:unknown){
   if(!connected||!enabled||!object(raw)||raw.domainId!==domain||raw.domainRevision!==revision||
     !Number.isSafeInteger(raw.version)||Number(raw.version)<=version||!object(raw.protectedMotion))return {accepted:false,recover:false};
@@ -78,6 +80,7 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   }
   if(recover)recovering=true;
   owned=motion.locked;awaiting=false;version=Number(raw.version);target=next;receivedAt=now();
+  deep=!owned&&!recovering?readDeepGameplay(raw,domain):undefined;
   ore=domain==='underground/mine'&&!owned?readOriginalOre(raw):undefined;
   waterline=domain==='underground/mine'&&!owned?readOriginalOre(raw,originalWaterlineSite):undefined;
   const t=raw.pickaxeOffer;
@@ -156,7 +159,13 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if(domain!=='underground/mine'||!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
   return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent:{action:'crystal-gate',operation:'open-mine',expectedRevision:0}}));
  }
- return {crystalWinch,snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
+ const deepView=()=>connected&&!locked()&&now()-receivedAt>=0&&now()-receivedAt<=5000?deep:undefined;
+ function requestDeepGameplay(value:unknown,send:(message:string)=>boolean){
+  const intent=deepGameplayIntent(value,domain,deepView());
+  if(!intent||sequence===Number.MAX_SAFE_INTEGER)return false;
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent}));
+ }
+ return {deepView,requestDeepGameplay,crystalWinch,snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
   presentation():UndergroundTripPresentation|undefined{
    const age=now()-tripAt;
    if(!connected||!owned||pending||recovering||!trip||!Number.isFinite(age)||age<0||age>5000)return;
