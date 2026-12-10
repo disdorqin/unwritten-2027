@@ -29,3 +29,10 @@ UW4_REVIEWED_PREVIEW_ORIGIN="$PREVIEW_ORIGIN" UW4_REVIEWED_PREVIEW_SHA="$TOWN_RE
 适配器的每个阶段收到 `阶段名、候选SHA、本次私有证据目录`。capture-live/verify-baseline 保存并核验原入口、镜像、卷/备份及旧轮询协同；stage-isolated/verify-staged 只能触及隔离候选，具体要执行上面V/S及浏览器门。
 持锁重验同一批准引用后才能 switch；verify-public 必须为实际4.0页面、TLS/双标/浏览器及存档。任一步切流后失败则 preserve-beta（先保存Beta进度）、rollback、verify-restored。
 一旦回滚未证实或进程在切换中退出，pending 保留并拒绝自动再试；人工核验双份数据、真实路由与旧版可用性后才能解决。此协调器**不附生产适配器**，不会自行配置DNS/反向代理，模拟7例通过不表示生产回滚成功。
+
+**中断取证（新版优先命令）：** 准备一条只属于本次运行、位于受信持久挂载且尚不存在的 JSONL 路径；标准输出同步传给独立主机/控制窗保存，不能假设执行器重连后其临时盘仍然存在：
+```sh
+node tools/q2-release-qa/beta-first-screen-journal.mjs "$SOURCE_REPO" "$TOWN_RELEASE" "$PREVIEW_ORIGIN" "$DURABLE_NEW_JSONL"
+node tools/q2-release-qa/beta-first-screen-journal.mjs "$SOURCE_REPO" "$TOWN_RELEASE" --assess "$DURABLE_NEW_JSONL"
+```
+运行先写 begin，清单生成单列 manifestMs。每项分别记录请求、HTTP状态/MIME/等首包时间、每4 MiB接收进度、最终字节/实际SHA及总耗时；每条都 fsync 并镜像到 stdout，不记录凭据。可经两个不同的可信存储保存，不把日志发给无关服务。中断后 assess 显示最后路径与完成数；缺 complete、截尾、混运行/混SHA及缺失资源不得签。另开一个全新路径重验全部项目，不能从旧统计跳过项。
