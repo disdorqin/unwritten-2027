@@ -32,7 +32,16 @@ const slots=[
   "src/presence/server.ts",
   [
    "crater-workshop-action",
-   "crater-workshop-receipt"
+   "receiveCraterWorkshop",
+   "createCraterWorkshopPresence"
+  ]
+ ],
+ [
+  "server-receipt",
+  "src/presence/crater-workshop-presence.ts",
+  [
+   "crater-workshop-receipt",
+   "crater-workshop-state"
   ]
  ],
  [

@@ -5,6 +5,13 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
 import {readCandidateFoot} from '../../src/presence/candidate-motion-wire';
+// Only an ordinary route guide, never an interactive platform or landing.
+function crossedGuide(a:{east:number;north:number},b:{east:number;north:number},e:number,n:number,r:number){
+ const dx=b.east-a.east,dy=b.north-a.north,len=dx*dx+dy*dy;
+ if(!Number.isFinite(len)||len<=1e-9||len>.81*.81)return false;
+ const t=((e-a.east)*dx+(n-a.north)*dy)/len;
+ return t>0&&t<1&&Math.hypot(a.east+t*dx-e,a.north+t*dy-n)<r;
+}
 // Count engine updates, not Playwright polls. A hard real deadline still detects a frozen renderer.
 function classifyStationProgress(stall:{frames:number;since:number},before:number,after:number,moved:number,now:number){
  if(!Number.isFinite(before)||!Number.isFinite(after)||after<before)throw Error('invalid engine frame counter');
@@ -36,21 +43,25 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
    await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+dx,400,{steps:4});await page.mouse.up();await page.waitForTimeout(65);
   }
  }
- async function walk(east:number,north:number,tolerance=.20){
+ async function walk(east:number,north:number,guide=false,tolerance=.20){
   const deadline=Date.now()+95000;let stall={frames:0,since:0};
   while(Date.now()<deadline){
    const p=(await read())!.pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
    await face(Math.atan2(east-p.east,north-p.north));
    // Drive from observed player motion, not nominal 60fps. One skipped paint
    // is not a wall. Stop on target, overshoot, or repeated real blocked frames.
-   const before=(await read())!,end=Date.now()+2800;let best=d,after=before;
+   const before=(await read())!,end=Date.now()+2800;let best=d,after=before,crossed=false;
    await page.keyboard.down('w');
    try{do {
     await page.waitForTimeout(Math.max(12,Math.min(80,best*30)));
-    after=(await read())!;const left=Math.hypot(east-after.pose.east,north-after.pose.north);
+    const prev=after;after=(await read())!;
+    crossed=guide&&prev.pose.grounded&&after.pose.grounded&&prev.ready&&after.ready&&prev.domain===after.domain&&prev.revision===after.revision&&before.blocked===after.blocked&&after.frame>prev.frame&&Math.abs(after.pose.height-prev.pose.height)<=.43&&crossedGuide(prev.pose,after.pose,east,north,tolerance);
+    if(crossed)break;
+    const left=Math.hypot(east-after.pose.east,north-after.pose.north);
     if(left<tolerance||left>best+.08)break;best=Math.min(best,left);
    }while(Date.now()<end);}finally{await page.keyboard.up('w');}
    evidence.legs.push({target:[east,north],at:after.pose,blocked:after.blocked});
+   if(crossed)return;
    const moved=Math.hypot(after.pose.east-p.east,after.pose.north-p.north);
    stall=classifyStationProgress(stall,before.frame,after.frame,moved,Date.now());
    if(stall.frames>=12&&Date.now()-stall.since>=4500)throw Error('ordinary approach stuck after rendered frames '+JSON.stringify({at:after.pose,frames:stall.frames,blocked:after.blocked}));
@@ -114,7 +125,7 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
    return {expanded:closed.size,route,goal};
   });
   evidence.plan=plan;await save();expect(plan.route.length,'native station support route').toBeGreaterThan(1);
-  for(const p of plan.route.slice(1))await walk(p.east,p.north);
+  for(const [i,p] of plan.route.slice(1).entries())await walk(p.east,p.north,i<plan.route.length-2);
   await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<.5&&Math.abs(p.pose.height-15.91)<.06);},{timeout:5000}).toBe(true);
   evidence.atStation=await read();await save();
   await expect.poll(()=>evidence.acceptedFeet.some((p:any)=>p.revision===0&&Math.hypot(p.east-evidence.atStation.pose.east,p.north-evidence.atStation.pose.north)<.28&&Math.abs(p.height-15.91)<.06),{timeout:5000}).toBe(true);

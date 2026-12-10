@@ -4,7 +4,7 @@ export async function audit({file,sha,origin,load,request=fetch,mirror=()=>{}}){
  assert(isAbsolute(file)&&full.test(sha),'absolute new receipt path and immutable SHA required');
  const fd=openSync(file,'wx',0o600),run=randomUUID(),started=performance.now();
  function note(e){const line=JSON.stringify({v:1,run,sha,utc:new Date().toISOString(),...e})+'\n';writeFileSync(fd,line);fsyncSync(fd);mirror(line);}
- try{const dir=openSync(dirname(file),'r');try{fsyncSync(dir);}finally{closeSync(dir);}
+ try{const dir=openSync(dirname(file),'r');try{fsyncSync(dir);}catch(e){/* Windows cannot fsync directory handles; each receipt line still fsyncs the file. Linux production must retain directory durability. */if(process.platform!=='win32'||e.code!=='EPERM'||e.syscall!=='fsync')throw e;}finally{closeSync(dir);}
   note({event:'begin',origin:new URL(origin).origin});const rows=load();assert(rows.length>0&&new Set(rows.map(x=>x.url)).size===rows.length);
   note({event:'manifest',files:rows.length,signature:sig(rows),manifestMs:Math.round(performance.now()-started)});
   const result=await verify(origin,rows,request,note);note({event:'complete',...result});return result;
