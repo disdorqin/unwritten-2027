@@ -18,7 +18,16 @@ test('original second shaft lower dock restored guest mounts actual ground and r
   expect(Math.hypot(evidence.start.pose.east-7.485619423,evidence.start.pose.north-149.07021063)).toBeLessThan(.05);
   expect(Math.abs(Math.sin((evidence.start.pose.yaw-4.504772120660682)/2))).toBeLessThan(.002);
   await page.screenshot({path:resolve(dir,'second-shaft.png')});
-  await page.reload({waitUntil:'domcontentloaded'});evidence.restored=await ready();
+  // The original survival authority sends a reconnect-fire ticket after
+  // a real disconnect. It deliberately does NOT resume unrestricted walking.
+  await page.waitForTimeout(800);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const s=await read();return !!(s?.domain==='underground/mine-2'&&s.rev===1&&s.ready&&s.locked&&!s.cover);},{timeout:45000}).toBe(true);
+  evidence.restored=await read();
+  await expect(page.locator('#scene-interact')).toContainText('返回篝火');
+  await page.locator('#scene-interact').click();
+  await expect.poll(async()=>{const s=await read();return !!(s?.domain==='underground/mine'&&s.rev===2&&s.ready&&!s.locked&&!s.cover&&s.pose.grounded);},{timeout:35000}).toBe(true);
+  evidence.recovered=await read();
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }finally{await page.screenshot({path:resolve(dir,'second-shaft.png')}).catch(()=>{});evidence.final=await read().catch(()=>null);await writeFile(resolve(dir,'second-shaft-restored.json'),JSON.stringify(evidence,null,2));console.log('SECOND_SHAFT_RESTORE '+JSON.stringify(evidence));}
 });

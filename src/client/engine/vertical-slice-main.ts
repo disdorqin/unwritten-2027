@@ -1660,13 +1660,14 @@ async function main(): Promise<void> {
       // Load its original workset before asking that same workset to ground it.
       // This stages bytes only; landing still needs the exact scoped V/S.
       const restoreOriginalCamp=groundingMode==='authoritative'&&!recoveringAuthority&&!deviceWasLost;
-      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&presence.currentDomain===firstFallBed.domainId&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
+      const recoveryToMine=presence.protectedArrival?.receipt?.kind==='reconnect-fire'&&presence.protectedArrival?.targetDomain===firstFallBed.domainId;
+      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine)&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
         syncSecondShaftRoots(lowerStation.roots,t,a?.targetDomain===secondShaftDomain&&a.receipt?.kind==='lift'&&a.receipt.tripId===t?.tripId);}
-      if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
+      if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
       if(prepareWell&&presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32){
         const prep=prepareWell;prepareWell=undefined;
         try{const w=prep();loader.indexVerifiedSelection(w);westWell=w;winchAnchors=w.anchors;}catch(e){say(state,'原首井设备未就绪：'+String(e));}
@@ -1862,7 +1863,12 @@ async function main(): Promise<void> {
         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
            (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation))return release();
-        if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
+        // A locked survival reconnect is not a walking grant. Reveal its
+        // confirmation UI only after the real source is visible and the
+        // authoritative camp target has indexed original geometry.
+        const recoveryOffer=eligibleProtectedArrival();
+        const recoveryPrompt=recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryOffer.targetDomain==='underground/mine';
+        if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked&&!recoveryPrompt||!worldGroundReady||!sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
         // Ground is intentionally NOT a prerequisite for an accepted protected rider.
         if(!passiveDisplay&&!host.app.autoRender){host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;}
         const frame=sampler.latestFrame;

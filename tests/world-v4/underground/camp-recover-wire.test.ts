@@ -32,6 +32,15 @@ test('unknown, awake, unlocked or off-surface receipts have no same-domain arriv
  }
 });
 
+test('second mine recovery projects only the original upper camp ticket, retains movement lock',()=>{
+ const b=createUndergroundMotionBridge(exact,()=>100);b.join('underground/mine-2',2,true);
+ assert.equal(b.receive({...original,domainId:'underground/mine-2'}).accepted,true);
+ assert.equal(b.arrival()?.sourceDomain,'underground/mine-2');assert.equal(b.arrival()?.targetDomain,domain);assert(b.locked());
+ const bad=createUndergroundMotionBridge(()=>true,()=>100);bad.join('underground/mine-2',2,true);
+ bad.receive({...original,domainId:'underground/mine-2',survival:{spawn:{...original.survival.spawn,point:{...point,layer:'west'}}}});
+ assert.equal(bad.arrival(),undefined);
+});
+
 test('camp tool projects the active original unclaimed offer on the shared sequence, not a new authority',()=>{
  let now=100;
  const b=createUndergroundMotionBridge(exact,()=>now);b.join(domain,2,true);

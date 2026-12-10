@@ -57,13 +57,13 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   // Recovery is a receipt from the authenticated underground channel, not
   // a local teleport or a generic same-domain portal. The host still has
   // to prepare the original camp S and commit through the accepted server.
-  if(!next&&motion.locked&&domain==='underground/mine'&&raw.protectedTrip==null&&object(raw.survival)){
+  if(!next&&motion.locked&&(domain==='underground/mine'||domain==='underground/mine-2')&&raw.protectedTrip==null&&object(raw.survival)){
    const spawn=raw.survival.spawn;
-   if(object(spawn)&&spawn.kind==='reconnect-fire'&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)&&spawn.point.layer===domain){
+   if(object(spawn)&&spawn.kind==='reconnect-fire'&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)&&spawn.point.layer==='underground/mine'){
     const {east,north,height}=spawn.point;
     if(Number.isFinite(east)&&Number.isFinite(north)&&Number.isFinite(height)){
      const foot={east:Number(east),north:Number(north),height:Number(height),yaw:0};
-     if(validFoot(domain,foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:domain,
+     if(validFoot('underground/mine',foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:'underground/mine',
       foot:Object.freeze(foot),receipt:Object.freeze({kind:'reconnect-fire',tripId:Number(spawn.ticket)})});
     }
    }

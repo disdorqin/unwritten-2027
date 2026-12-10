@@ -11,7 +11,7 @@ export async function prepareOriginalMineRecovery(a:ProtectedArrival,options:{
 }):Promise<WorldDomainTransferReply>{
  const reject=(reason:string)=>({kind:'rejected' as const,requestId:'',reason});
  const fresh=()=>sameProtectedArrival(a,options.readCurrent());
- if(a.sourceDomain!=='underground/mine'||a.targetDomain!==a.sourceDomain||
+ if(!['underground/mine','underground/mine-2'].includes(a.sourceDomain)||a.targetDomain!=='underground/mine'||
    a.receipt?.kind!=='reconnect-fire'||!Number.isSafeInteger(a.receipt.tripId)||a.receipt.tripId<1||!fresh())
    return reject('mine-recovery-not-current');
  let accepted=false;
