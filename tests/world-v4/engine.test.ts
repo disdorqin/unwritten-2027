@@ -20,6 +20,20 @@ test('streaming: coverage-required chunk never unloads even when far', () => {
   assert.equal(plans.find((p) => p.chunkId === 'normal')?.tier, 'unloaded');
 });
 
+test('mobile visual distance bias selects a coarser tier without shrinking support or far coverage',()=>{
+  const planner=new ChunkStreamPlanner({...initialPerfPolicy,near:128,middle:320,far:768,hysteresis:48});
+  planner.register(chunk('mid',250,260));planner.register(chunk('far',730,740));planner.register(chunk('required',2000,2010,true));
+  const foot={east:0,north:32};
+  assert.equal(planner.observeChunk('test','mid',foot)?.tier,'middle');
+  const base=planner.visualResidencyPolicy();planner.setVisualDistanceScale(.7);
+  const mobile=planner.visualResidencyPolicy();assert.equal(mobile.near,96);assert.equal(mobile.middle,224);
+  assert.equal(mobile.far,base.far);assert.equal(mobile.simulation,base.simulation);assert.equal(mobile.hysteresis,base.hysteresis);
+  assert.equal(planner.observeChunk('test','mid',foot)?.tier,'far');assert.equal(planner.observeChunk('test','far',foot)?.tier,'far');
+  assert.equal(planner.observeChunk('test','required',foot)?.tier,'far');
+  assert.throws(()=>planner.setVisualDistanceScale(0));planner.setVisualDistanceScale(1);
+  assert.equal(planner.visualDistanceScale(),1);assert.deepEqual(planner.visualResidencyPolicy(),base);
+});
+
 test('streaming: hysteresis prevents tier churn at boundary', () => {
   const policy = { ...initialPerfPolicy, near: 100, middle: 200, far: 400, hysteresis: 50 };
   let tier = ChunkStreamPlanner.residency(chunk('c', 80, 90), { east: 0, north: 32 }, 'near', policy).tier;

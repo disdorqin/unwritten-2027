@@ -120,8 +120,21 @@ export class ChunkStreamPlanner {
   // Index by owner for scoped observations and cancellation of a single mount.
   private readonly byOwner = new Map<string, Map<string, ChunkDescriptor>>();
   readonly policy: PerfPolicy;
+  private distanceScale = 1;
+  private visualPolicy: PerfPolicy;
 
-  constructor(policy: PerfPolicy = initialPerfPolicy) { this.policy = policy; }
+  constructor(policy: PerfPolicy = initialPerfPolicy) { this.policy = Object.freeze({...policy});this.visualPolicy=this.policy; }
+
+  /** Bias only near/middle visual selection. Never shrink the far residency
+   * boundary, simulation radius, protected coverage, or collision scope. */
+  setVisualDistanceScale(scale:number):void {
+    if(!Number.isFinite(scale)||scale<=0||scale>1)throw new RangeError('invalid visual LOD scale');
+    this.distanceScale=scale;
+    const near=Math.max(Math.min(this.policy.simulation,this.policy.near),this.policy.near*scale);
+    this.visualPolicy=Object.freeze({...this.policy,near,middle:Math.max(near,this.policy.middle*scale)});
+  }
+  visualDistanceScale():number{return this.distanceScale;}
+  visualResidencyPolicy():PerfPolicy{return this.visualPolicy;}
 
   register(chunk: ChunkDescriptor): void {
     this.registry.register(chunk);
@@ -143,7 +156,7 @@ export class ChunkStreamPlanner {
   }
   private observeDescriptor(c: ChunkDescriptor, foot: PerfFoot): ResidencyPlan {
     const previous = this.tiers.get(JSON.stringify([c.owner, c.id])) ?? 'unloaded';
-    const result = planChunk(c, foot, previous, this.policy);
+    const result = planChunk(c, foot, previous, this.visualPolicy);
     return { chunkId: c.id, tier: result.tier, simulate: result.simulate, distance: result.distance };
   }
 

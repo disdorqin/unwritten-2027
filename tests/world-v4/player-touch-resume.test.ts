@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {createFirstShaftWinchInput} from '../../src/client/engine/player/first-shaft-winch-input';
 import { InputBridge, releaseOnTouchRotation } from '../../src/client/engine/player/input';
+import { KeyboardMouseSource } from 'playcanvas';
 
 // Real PlayCanvas 2.24.3 input sources; no renderer or simulated character pose.
 test('a hidden page discards both live touch identities, pending drag and jump; only fresh gestures survive', () => {
@@ -38,6 +39,27 @@ test('a hidden page discards both live touch identities, pending drag and jump; 
   } finally {
     input.destroy(); Reflect.deleteProperty(globalThis,'document'); Reflect.deleteProperty(globalThis,'window');
   }
+});
+
+test('fresh physical key state survives dual Shift, short Space tap and rejects stale repeat after release', () => {
+  const win=Object.assign(new EventTarget(),{innerWidth:1280});
+  const doc=Object.assign(new EventTarget(),{hidden:false});
+  const canvas=Object.assign(new EventTarget(),{setPointerCapture(){},releasePointerCapture(){}});
+  Object.assign(globalThis,{window:win,document:doc});
+  const input=new InputBridge({canvas:canvas as unknown as HTMLCanvasElement}),KEY=KeyboardMouseSource.keyCode;
+  try{
+    assert(input.keyboardDown('KeyW'));assert(input.keyboardDown('ShiftLeft'));assert(input.keyboardDown('ShiftRight'));
+    input.keyboardUp('ShiftLeft');input.update();assert.equal(input.keyHeld(KEY.SHIFT),1);assert.equal(input.keyHeld(KEY.W),1);
+    input.keyboardUp('ShiftRight');input.update();assert.equal(input.keyHeld(KEY.SHIFT),0);
+    input.keyboardDown('Space');input.keyboardUp('Space');input.update();assert.equal(input.state.jump,1);input.update();assert.equal(input.state.jump,0);
+    input.release();input.resumeFromUserGesture();assert(!input.keyboardDown('KeyW',true));input.update();assert.equal(input.keyHeld(KEY.W),0);
+    // The engine's window keyboard source must not leak unadmitted keys into walking.
+    win.dispatchEvent(Object.assign(new Event('keydown'),{code:'KeyW'}));input.update();assert.equal(input.keyHeld(KEY.W),0);
+    assert(input.keyboardDown('ArrowUp'));input.update();assert.equal(input.keyHeld(KEY.UP),1);
+    win.dispatchEvent(Object.assign(new Event('keyup'),{code:'ArrowUp'}));input.update();assert.equal(input.keyHeld(KEY.UP),0);
+    assert(!input.keyboardDown('KeyE'));input.keyboardDown('KeyA');doc.dispatchEvent(new Event('focusin'));
+    assert.equal(input.state.active,false);assert(input.state.keys.every(k=>k===0));
+  }finally{input.destroy();Reflect.deleteProperty(globalThis,'window');Reflect.deleteProperty(globalThis,'document');}
 });
 
 test('legacy touch orientation releases a held winch once; resizing or rotating a fine-pointer screen does not', () => {

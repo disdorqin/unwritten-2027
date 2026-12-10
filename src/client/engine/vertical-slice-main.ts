@@ -23,7 +23,7 @@ import { SupportIndex } from './physics/support';
 import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
-import { InputBridge, releaseOnTouchRotation } from './player/input';
+import { InputBridge, releaseOnTouchRotation, acceptsGameplayKey, admitWalkKey } from './player/input';
 import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
@@ -309,9 +309,10 @@ async function main(): Promise<void> {
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
     host.deferCleanup(townEnvironmentHost.reset);
 
+    const streamPlanner=new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 });
     const loader = new DomainLoader({
       app: host.app,
-      planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
+      planner: streamPlanner,
       support,
       containers,
       visualDependencies:normalMountain||officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
@@ -421,16 +422,16 @@ async function main(): Promise<void> {
     host.deferCleanup(() => input.destroy());
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
     // it (never auto: the player must click/tap back in).
-    const resumeInput = () => {if(!coverActive)input.resumeFromUserGesture();};
+    const resumeInput = (event:PointerEvent) => {
+      if(coverActive||!event.isTrusted)return;
+      if(event.pointerType==='mouse')canvas.focus({preventScroll:true});
+      input.resumeFromUserGesture();
+    };
     // Capture before PlayCanvas' pointerdown so the first new thumb works immediately.
     canvas.addEventListener('pointerdown', resumeInput, true);
     host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput, true));
     const resumeFromKey = (e: KeyboardEvent) => {
-      if (!coverActive && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
-        && (e.target === canvas || e.target === document.body)) {
-        input.resumeFromUserGesture();
-        if(e.isTrusted&&e.code==='Space')input.queueKeyboardJump();
-      }
+      admitWalkKey(e,canvas,input,!coverActive);
     };
     window.addEventListener('keydown', resumeFromKey);
     host.deferCleanup(() => window.removeEventListener('keydown', resumeFromKey));
@@ -767,8 +768,7 @@ async function main(): Promise<void> {
     const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
       allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
     const onPilotKeyDown=(e:KeyboardEvent)=>{
-      if(coverActive||!e.isTrusted||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
-        (e.target!==canvas&&e.target!==document.body)||!presence.legacyTransportControlOwner||
+      if(coverActive||e.repeat||!acceptsGameplayKey(e,canvas)||!presence.legacyTransportControlOwner||
         !/^(Key[ADWS]|Digit[123])$/.test(e.code))return;
       input.resumeFromUserGesture();
       if(pilotInput.keyDown(e.code))e.preventDefault();
@@ -826,12 +826,15 @@ async function main(): Promise<void> {
     window.addEventListener('blur', releaseProtectedControls);
     window.addEventListener('keydown', onProtectedEscape);
     document.addEventListener('visibilitychange', onProtectedVisibility);
-    const onProtectedLeave=(event:PointerEvent)=>{if(event.pointerType!=='touch')releaseProtectedControls();};
+    const onProtectedLeave=(event:PointerEvent)=>{if(event.pointerType!=='touch'&&event.pointerType!=='pen')releaseProtectedControls();};
+    const onProtectedFocus=(event:FocusEvent)=>{if(event.target!==canvas&&event.target!==document.body)releaseProtectedControls();};
+    document.addEventListener('focusin',onProtectedFocus);
     canvas.addEventListener('pointerleave', onProtectedLeave);
     host.deferCleanup(() => {
       window.removeEventListener('blur', releaseProtectedControls);
       window.removeEventListener('keydown', onProtectedEscape);
       document.removeEventListener('visibilitychange', onProtectedVisibility);
+      document.removeEventListener('focusin',onProtectedFocus);
       canvas.removeEventListener('pointerleave', onProtectedLeave);
     });
     const zodiacDropReady=(p:StarStoneLocation)=>!disposed&&!deviceWasLost&&!recoveringAuthority&&
@@ -956,7 +959,7 @@ async function main(): Promise<void> {
       return queued;
     };
     const interactDown = (event: KeyboardEvent) => {
-      if (!event.isTrusted || event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active || (event.target!==canvas&&event.target!==document.body)) return;
+      if (!acceptsGameplayKey(event,canvas) || event.repeat || event.code !== 'KeyE' || !state.input.state.active) return;
       if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
         if(winchInput.begin())event.preventDefault();return;
       }
@@ -1504,6 +1507,7 @@ async function main(): Promise<void> {
       state.mobileQuality=render.installMobileQuality(sampler,{
         facts:currentMobileFacts(host.device),
         cacheRegistry:containers,
+        lodPlanner:streamPlanner,
         active:()=>pageVisible&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending&&!disposed,
         // No frame-paired GPU completion evidence yet. Do not use async
         // profiler readings or CPU-only time to falsely prove 60Hz headroom.

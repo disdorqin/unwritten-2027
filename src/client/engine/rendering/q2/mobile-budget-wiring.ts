@@ -199,6 +199,8 @@ const WIRING_NOTES = Object.freeze([
   'applied-unverified is never reported as enforced; expose a readback to promote it',
   'mismatch/error items must not be presented as applied mobile quality',
   'the upload target is also enforced by covered prewarm via mobileCoveredLimits',
+  'shadow enable/resolution/cascades are upper limits; authored non-casting lights stay non-casting; unreported cadence is not certified',
+  'the LOD readback certifies distanceScale only, not SSE, max draw distance or physics residency',
   'untested-on-device: no phone was measured for these values (external-pending)',
 ]);
 
@@ -281,12 +283,17 @@ function buildPlan(targets: MobileBudgetTargets, options: MobileBudgetApplierOpt
       hasReadback: readShadows !== null,
       invokePort: () => applyShadows?.(targets.shadows),
       takeReadback: () => (readShadows ? readShadows() : null),
-      compare: (readback) => compareFields(readback, {
-        enabled: targets.shadows.enabled,
-        cascades: targets.shadows.cascades,
-        resolution: targets.shadows.resolution,
-        updateEveryFrames: targets.shadows.updateEveryFrames,
-      }),
+      compare: (readback) => {
+        if(readback===null||typeof readback!=='object')return ['readback:not-an-object'];
+        const actual=readback as Record<string,unknown>,errors:string[]=[];
+        if(typeof actual.enabled!=='boolean'||actual.enabled&&!targets.shadows.enabled)errors.push('shadow enable exceeds budget');
+        for(const key of ['resolution','cascades'] as const){
+          const got=actual[key];if(key==='cascades'&&got===undefined)continue;
+          if(typeof got!=='number'||!Number.isFinite(got)||got<0||got>targets.shadows[key])errors.push(key+': exceeds or lacks actual cap');
+        }
+        if(actual.updateEveryFrames!==undefined&&(typeof actual.updateEveryFrames!=='number'||!Number.isFinite(actual.updateEveryFrames)||actual.updateEveryFrames<targets.shadows.updateEveryFrames))errors.push('shadow update cadence exceeds budget');
+        return errors;
+      },
     },
     {
       item: 'particles',

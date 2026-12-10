@@ -325,6 +325,8 @@ export class RenderPipeline {
      */
     cacheRegistry?:{setCacheLimits(l:{maxIdleContainers?:number;maxIdleBytes?:number}):void;
       cacheLimits():{maxIdleContainers:number;maxIdleBytes:number}};
+    /** Actual visual-tier planner, not a second HLOD or collision system. */
+    lodPlanner?:{setVisualDistanceScale(scale:number):void;visualDistanceScale():number};
   }){
     if(this.mobileQualityCleanup)throw Error('mobile quality already installed');
     const app=this.app,device=app.graphicsDevice,baseRatio=device.maxPixelRatio;
@@ -337,55 +339,63 @@ export class RenderPipeline {
     }});
     const controller=result.controller;if(!controller)return result;
     this.mobileQualityBudget=controller.budget;
-    // Real shadow port. Until now the shadow budget reached nothing: the scene policy was set once
-    // from the render profile and no light was touched, so a low tier kept whatever the profile
-    // chose. Every light type obeys it — the town is lit entirely by omni lights, so filtering to
-    // directional-only would have made this port a no-op there. A readback lets the wiring report
-    // prove the change instead of assuming it.
-    // `root` is absent on a bare test app and may be absent very early; treat it as "no lights yet"
-    // rather than throwing, so the retry path stays the only thing that has to handle emptiness.
+    // A budget is a ceiling: never turn decorative lights into shadow casters.
+    // Streamed lights use the locked engine component-system lifecycle.
+    type ShadowLight={castShadows:boolean;shadowResolution:number;numCascades:number;type?:string};
+    type ShadowTarget={enabled:boolean;cascades:number;resolution:number};
+    const originalSceneShadows=app.scene.lighting?.shadowsEnabled===true;
+    const originalLights=new Map<ShadowLight,{castShadows:boolean;shadowResolution:number;numCascades:number}>();
     const shadowLights=()=>{
       const root=(app as unknown as {root?:{findComponents?:unknown}}).root;
-      if(!root||typeof root.findComponents!=='function')return [];
-      return root.findComponents('light') as Array<{castShadows:boolean;shadowResolution:number;numCascades:number;type?:string}>;
+      return root&&typeof root.findComponents==='function'?root.findComponents('light') as ShadowLight[]:[];
     };
-    const applyShadows=(target:{enabled:boolean;cascades:number;resolution:number})=>{
-      if(app.scene.lighting)app.scene.lighting.shadowsEnabled=target.enabled;
-      for(const light of shadowLights()){
-        light.castShadows=target.enabled;
-        if(!target.enabled)continue;
-        light.shadowResolution=target.resolution;
-        if(light.type==='directional')light.numCascades=target.cascades;
-      }
+    const remember=(light:ShadowLight)=>{
+      if(!originalLights.has(light))originalLights.set(light,{castShadows:light.castShadows,shadowResolution:light.shadowResolution,numCascades:light.numCascades});
+    };
+    for(const light of shadowLights())remember(light);
+    let shadowTarget:ShadowTarget=controller.budget.shadows;
+    const capLight=(light:ShadowLight)=>{
+      remember(light);const original=originalLights.get(light)!;
+      light.castShadows=original.castShadows&&originalSceneShadows&&shadowTarget.enabled;
+      if(!light.castShadows)return;
+      light.shadowResolution=Math.min(original.shadowResolution,shadowTarget.resolution);
+      if(light.type==='directional')light.numCascades=Math.min(original.numCascades,shadowTarget.cascades);
+    };
+    const applyShadows=(target:ShadowTarget)=>{
+      shadowTarget=target;
+      if(app.scene.lighting)app.scene.lighting.shadowsEnabled=originalSceneShadows&&target.enabled;
+      for(const light of originalLights.keys())capLight(light);
     };
     const readShadows=()=>{
-      const lights=shadowLights();
-      const first=lights[0];
-      const directional=lights.some(light=>light.type==='directional');
-      // Cascades only exist on directional lights. Reporting a cascade count for an omni-only
-      // scene would produce a mismatch against a value that light type cannot hold at all.
-      return {enabled:app.scene.lighting?.shadowsEnabled===true,
-        resolution:first?.shadowResolution??0,
-        ...(directional?{cascades:lights.find(light=>light.type==='directional')?.numCascades??0}:{})};
+      const enabled=app.scene.lighting?.shadowsEnabled===true;
+      const active=enabled?[...originalLights.keys()].filter(l=>l.castShadows):[];
+      return {enabled,resolution:Math.max(0,...active.map(l=>l.shadowResolution)),
+        cascades:Math.max(0,...active.filter(l=>l.type==='directional').map(l=>l.numCascades))};
     };
+    const lightSystem=(app as unknown as {systems?:{light?:{on:(name:string,fn:(entity:unknown,light:ShadowLight)=>void)=>unknown;off:(name:string,fn:(entity:unknown,light:ShadowLight)=>void)=>unknown}}}).systems?.light;
+    let shadowDirty=false;
+    const onLightAdded=(_:unknown,light:ShadowLight)=>{capLight(light);shadowDirty=true;};
+    const onLightRemoved=(_:unknown,light:ShadowLight)=>{originalLights.delete(light);shadowDirty=true;};
+    lightSystem?.on('add',onLightAdded);lightSystem?.on('beforeremove',onLightRemoved);
     const cacheRegistry=options.cacheRegistry;
     const initialCacheLimits=cacheRegistry?.cacheLimits();
+    const lodPlanner=options.lodPlanner,initialLodScale=lodPlanner?.visualDistanceScale();
     // One port set, reused by the retry, so a re-apply does not silently drop the cache item.
     const budgetPorts={
       applyShadows,readShadows,
+      ...(lodPlanner?{applyLod:(target:{distanceScale:number})=>lodPlanner.setVisualDistanceScale(target.distanceScale),readLod:()=>lodPlanner.visualDistanceScale()}:{}),
       ...(cacheRegistry?{
         applyCache:(t:{lruEntries:number;maxBytes:number})=>cacheRegistry.setCacheLimits({maxIdleContainers:t.lruEntries,maxIdleBytes:t.maxBytes}),
         readCache:()=>{const l=cacheRegistry.cacheLimits();return {lruEntries:l.maxIdleContainers,maxBytes:l.maxIdleBytes}}
       }:{})
     };
     let shadowWiring=createMobileBudgetApplier(controller.budget,budgetPorts).apply();
-    // The host installs this before its lights exist, so the first apply walks an empty list and
-    // the readback legitimately mismatches. Retry once the scene has a light, and report the new
-    // result — the report must reflect what is actually in the scene, not what was attempted.
-    let shadowReapplied=false;
+    // The real component system reports late lights; bare harnesses have no
+    // system, so do just one late scan. Re-read once per changed frame.
+    let scannedFallback=!!lightSystem||originalLights.size>0;
     const reapplyShadows=()=>{
-      if(shadowReapplied||shadowLights().length===0)return;
-      shadowReapplied=true;
+      if(!scannedFallback){const lights=shadowLights();if(lights.length){scannedFallback=true;for(const light of lights)remember(light);shadowDirty=true;}}
+      if(!shadowDirty)return;shadowDirty=false;
       shadowWiring=createMobileBudgetApplier(controller.budget,budgetPorts).apply();
     };
     let skipped=false,rendered=false,tickAt:number|null=null,disposed=false;
@@ -412,7 +422,12 @@ export class RenderPipeline {
       if(disposed)return;disposed=true;
       restore();app.off('update',onUpdate);app.off('postrender',onPostRender);app.off('frameend',onFrameEnd);
       controller.dispose();this.mobileQualityCleanup=undefined;this.mobileQualityBudget=undefined;
+      lightSystem?.off('add',onLightAdded);lightSystem?.off('beforeremove',onLightRemoved);
+      if(app.scene.lighting)app.scene.lighting.shadowsEnabled=originalSceneShadows;
+      for(const [light,original] of originalLights){light.castShadows=original.castShadows;light.shadowResolution=original.shadowResolution;if(light.type==='directional')light.numCascades=original.numCascades;}
+      originalLights.clear();
       if(initialCacheLimits)cacheRegistry?.setCacheLimits(initialCacheLimits);
+      if(initialLodScale!==undefined)lodPlanner?.setVisualDistanceScale(initialLodScale);
       if(device.maxPixelRatio!==baseRatio){this.invalidatePrewarmCoverage();device.maxPixelRatio=baseRatio;app.updateCanvasSize();}
     };
     app.on('update',onUpdate);app.on('postrender',onPostRender);app.on('frameend',onFrameEnd);

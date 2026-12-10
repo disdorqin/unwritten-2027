@@ -3,6 +3,7 @@ import test from 'node:test';
 import type {Application} from 'playcanvas';
 import {createMobileQuality,mobileCoveredLimits} from '../../src/client/engine/rendering/mobile-quality';
 import {FrameSampler,RenderPipeline} from '../../src/client/engine/rendering/pipeline';
+import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 
 const facts={webgpu:false,webgl2:true,softwareRenderer:true,coarsePointer:true,
   hardwareConcurrency:4,deviceMemoryGb:2,maxTextureSize:4096,screenWidth:390,screenHeight:844,devicePixelRatio:3} as const;
@@ -50,10 +51,13 @@ test('public pipeline pacing preserves host update, explicit draws, loading and 
   on('update',()=>updates++);
   let cache={maxIdleContainers:12,maxIdleBytes:64*1024*1024};
   const cacheRegistry={cacheLimits:()=>({...cache}),setCacheLimits:(v:Partial<typeof cache>)=>{cache={...cache,...v};}};
-  const install=pipeline.installMobileQuality(sampler,{facts,active:()=>active,now:()=>now,cacheRegistry});
+  const lodPlanner=new ChunkStreamPlanner();
+  const install=pipeline.installMobileQuality(sampler,{facts,active:()=>active,now:()=>now,cacheRegistry,lodPlanner});
   assert.equal(device.maxPixelRatio,.85);
   assert.deepEqual(cache,{maxIdleContainers:64,maxIdleBytes:12*1024*1024});
-  assert.equal(install.budgetWiring?.items.cache.status,'verified');
+  assert('budgetWiring' in install);
+  assert.equal(install.budgetWiring.items.cache.status,'verified');
+  assert.equal(install.budgetWiring.items.lod.status,'verified');assert.equal(lodPlanner.visualDistanceScale(),.7);
   const frame=()=>{now+=1000/120;fire('update');
     if(app.autoRender||app.renderNextFrame){draws++;fire('postrender');app.renderNextFrame=false;}
     fire('frameend');};
@@ -71,7 +75,7 @@ test('public pipeline pacing preserves host update, explicit draws, loading and 
   assert.equal(draws-loadingDraws,12);endLoading();
   assert.ok(resized>=1);
   pipeline.destroy();assert.equal(device.maxPixelRatio,1);assert.equal(app.autoRender,true);
-  assert.deepEqual(cache,{maxIdleContainers:12,maxIdleBytes:64*1024*1024});
+  assert.deepEqual(cache,{maxIdleContainers:12,maxIdleBytes:64*1024*1024});assert.equal(lodPlanner.visualDistanceScale(),1);
   assert.equal(listeners.get('update')?.size,1);
   sampler.destroy();
   assert.equal(listeners.get('postrender')?.size,0);assert.equal(listeners.get('frameend')?.size,0);

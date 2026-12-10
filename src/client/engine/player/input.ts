@@ -7,16 +7,39 @@
  * visibilitychange / pointerleave release input and never auto re-lock; no
  * automatic fullscreen.
  *
- * PlayCanvas InputFrame key semantics: `key` is a per-read DELTA (+1 on the
- * keydown frame, -1 on the release frame, 0 while held), so this bridge
- * accumulates those deltas into a held-state array the walk sim can sample
- * every frame. Touch: left joystick moves, right drag turns the camera;
+ * The host admits fresh physical keyboard events. Do not replay PlayCanvas
+ * key deltas across focus/transport transitions; its window listener also
+ * sees keys typed into UI. PlayCanvas remains the mouse/touch source.
+ * Touch: left joystick moves, right drag turns the camera;
  * a DOM jump button feeds `touchJump` (host wires pointer events).
  */
 import { KeyboardMouseSource, DualGestureSource } from 'playcanvas';
 
 const KEY = KeyboardMouseSource.keyCode;
 export const KEY_COUNT = 43;
+const WALK_KEYS: Readonly<Record<string, number>> = Object.freeze({
+  KeyW: KEY.W, KeyA: KEY.A, KeyS: KEY.S, KeyD: KEY.D,
+  ArrowUp: KEY.UP, ArrowDown: KEY.DOWN, ArrowLeft: KEY.LEFT, ArrowRight: KEY.RIGHT,
+  Space: KEY.SPACE, ShiftLeft: KEY.SHIFT, ShiftRight: KEY.SHIFT,
+});
+export const isWalkKey = (code: string) => Object.hasOwn(WALK_KEYS, code);
+/** Only gameplay focus; never steal browser shortcuts, text input or IME. */
+export function acceptsGameplayKey(event: KeyboardEvent, canvas: HTMLCanvasElement): boolean {
+  return event.isTrusted && !document.hidden && !event.isComposing &&
+    !event.altKey && !event.ctrlKey && !event.metaKey &&
+    (event.target === canvas || event.target === document.body);
+}
+export function admitWalkKey(event: KeyboardEvent, canvas: HTMLCanvasElement, input: InputBridge, enabled: boolean): boolean {
+  if (!enabled || !acceptsGameplayKey(event, canvas) || (!isWalkKey(event.code) && event.code !== 'KeyE')) return false;
+  if (event.repeat) {
+    // Consume held gameplay repeats, but never re-arm a released key.
+    if(input.state.active && isWalkKey(event.code))event.preventDefault();
+    return false;
+  }
+  input.resumeFromUserGesture();
+  if(input.keyboardDown(event.code)){event.preventDefault();return true;}
+  return false;
+}
 
 export interface PlayerInputState {
   /** Raw pointer/mouse look deltas since last update (drag-look, no lock). */
@@ -25,7 +48,7 @@ export interface PlayerInputState {
   leftStick: number[];
   /** Right virtual joystick position [-1..1] (touch look). */
   rightStick: number[];
-  /** Accumulated HELD state per key code (0/1) — see KEY semantics above. */
+  /** Admitted physical held state per key code (0/1). */
   keys: number[];
   /** Space key held. */
   jump: number;
@@ -64,7 +87,9 @@ export class InputBridge {
     mouse: [0, 0], leftStick: [0, 0], rightStick: [0, 0],
     keys: new Array<number>(KEY_COUNT).fill(0), jump: 0, touchJump: false, active: true,
   };
-  private readonly desktop: KeyboardMouseSource;
+  private desktop: KeyboardMouseSource;
+  private readonly heldKeys = new Set<string>();
+  private readonly mousePointers = new Set<number>();
   private readonly touch: DualGestureSource;
   private readonly canvas: HTMLCanvasElement;
   private readonly panels: HTMLElement[];
@@ -89,7 +114,7 @@ export class InputBridge {
     this.installSafetyHandlers();
   }
 
-  /** Poll sources once per frame; accumulate key deltas into held state. */
+  /** Poll mouse/touch once per frame. Keyboard state is independently admitted. */
   update(): void {
     if (this.disposed || !this.state.active) return;
     const d = this.desktop.read();
@@ -97,12 +122,10 @@ export class InputBridge {
     this.state.mouse = [(d.mouse?.[0] ?? 0) + (t.rightInput?.[0] ?? 0), (d.mouse?.[1] ?? 0) + (t.rightInput?.[1] ?? 0)];
     // CSS pixels point down; world-forward expects positive Y.
     this.state.leftStick = [t.leftInput?.[0] ?? 0, -(t.leftInput?.[1] ?? 0)];
-    const deltas = d.key ?? [];
-    for (let i = 0; i < KEY_COUNT; i++) {
-      this.state.keys[i] = Math.max(0, Math.min(1, this.state.keys[i] + (deltas[i] ?? 0)));
-    }
+    this.state.keys.fill(0);
+    for (const code of this.heldKeys) this.state.keys[WALK_KEYS[code]] = 1;
     // A complete trusted Space tap can occur between two source reads.
-    // Preserve that edge once; held/repeat behaviour stays with PlayCanvas.
+    // Preserve that edge once; held/repeat behaviour stays in the admitted key set.
     this.state.jump = this.keyboardJumpLatch ? 1 : this.state.keys[KEY.SPACE] ?? 0;
     this.keyboardJumpLatch = false;
     // Touch jump latch: stays observable for a few frames after a tap.
@@ -120,9 +143,20 @@ export class InputBridge {
    * latch bridges the tap; the walk sim's edge detector keeps it a single
    * jump (no auto-bunny-hopping while held). */
   setTouchJump(held: boolean): void {
+    if(held && (!this.state.active || this.disposed || document.hidden))return;
     this.touchJumpHeld = held;
     if (held) this.jumpLatch = 4;
   }
+
+  /** Call only after the host has checked game focus, modifiers and ownership.
+   * Repeat cannot re-arm a key cleared by Esc, blur, or a transfer. */
+  keyboardDown(code: string, repeat = false): boolean {
+    if(this.disposed||!this.state.active||document.hidden||!isWalkKey(code)||repeat)return false;
+    this.heldKeys.add(code);
+    if(code==='Space')this.keyboardJumpLatch=true;
+    return true;
+  }
+  keyboardUp(code: string): void { this.heldKeys.delete(code); }
 
   queueKeyboardJump(): void {
     if(!this.disposed&&this.state.active&&!document.hidden)this.keyboardJumpLatch=true;
@@ -142,6 +176,15 @@ export class InputBridge {
 
   release(): void {
     this.state.active = false;
+    this.heldKeys.clear();
+    // The engine source retains mouse pointer identity and unread deltas.
+    // Dispose this attachment before releasing captures; a fresh gesture
+    // creates a fresh source, never a continuation of the old drag.
+    this.desktop.detach();
+    for(const id of this.mousePointers){
+      if(this.canvas.hasPointerCapture?.(id))this.canvas.releasePointerCapture(id);
+    }
+    this.mousePointers.clear();
     if (this.stickFeedback) this.stickFeedback.hidden = true;
     this.touch.leftJoystick.up();
     // Dropping the axes alone leaves both live pointer IDs in DualGestureSource.
@@ -161,6 +204,8 @@ export class InputBridge {
   resumeFromUserGesture(): void {
     if (this.disposed || this.state.active || document.hidden) return;
     if (this.panels.some((p) => p.offsetParent !== null)) return;
+    this.desktop = new KeyboardMouseSource({pointerLock:false});
+    this.desktop.attach(this.canvas);
     this.touch.attach(this.canvas);
     this.state.active = true;
   }
@@ -169,15 +214,27 @@ export class InputBridge {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') this.release(); };
     const onBlur = () => this.release();
     const onVisibility = () => { if (document.hidden) this.release(); };
-    const onLeave = (event:PointerEvent) => {if(event.pointerType!=='touch')this.release();};
+    const onFocus = (event:FocusEvent) => {if(event.target!==this.canvas&&event.target!==document.body)this.release();};
+    const onLeave = (event:PointerEvent) => {if(event.pointerType!=='touch'&&event.pointerType!=='pen')this.release();};
+    const onKeyUp=(event:KeyboardEvent)=>this.keyboardUp(event.code);
+    const onMouseDown=(event:PointerEvent)=>{if(this.state.active&&event.pointerType==='mouse')this.mousePointers.add(event.pointerId);};
+    const onMouseEnd=(event:PointerEvent)=>this.mousePointers.delete(event.pointerId);
     window.addEventListener('keydown', onKey);
+    window.addEventListener('keyup',onKeyUp);
+    this.canvas.addEventListener('pointerdown',onMouseDown);
+    for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)this.canvas.addEventListener(type,onMouseEnd);
     window.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('focusin',onFocus);
     this.canvas.addEventListener('pointerleave', onLeave);
     this.cleanups.push(() => {
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup',onKeyUp);
+      this.canvas.removeEventListener('pointerdown',onMouseDown);
+      for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)this.canvas.removeEventListener(type,onMouseEnd);
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('focusin',onFocus);
       this.canvas.removeEventListener('pointerleave', onLeave);
     });
   }

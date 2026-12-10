@@ -6,7 +6,8 @@
   <title>未写镇 4.0 · G1 纵切候选 · 正式协议（非线上入口）</title>
   <style>
     html, body { margin: 0; padding: 0; height: 100%; background: #10131a; color: #d7dce5; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
-    #app-canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
+    #app-canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; outline: none; }
+    #app-canvas:focus-visible { outline: 2px solid #7fd1ff; outline-offset: -2px; }
     #diag { position: fixed; left: 8px; top: 8px; z-index: 10; background: rgba(8,10,14,.86); border: 1px solid #2b3242; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.55; white-space: pre; pointer-events: none; max-width: 94vw; }
     #diag b { color: #7fd1ff; } .warn { color: #ffcf6b; } .err { color: #ff7b7b; } .ok { color: #8fe28f; }
     #announce { position: fixed; left: 8px; bottom: 96px; z-index: 10; font-size: 12px; line-height: 1.6; white-space: pre; color: #cfe3d2; text-shadow: 0 1px 2px #000; pointer-events: none; max-width: 70vw; }
@@ -49,7 +50,7 @@
   </style>
 </head>
 <body>
-  <canvas id="app-canvas"></canvas>
+  <canvas id="app-canvas" tabindex="0" aria-label="未写镇游戏场景"></canvas>
   <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
   <div id="touch-reticle" hidden aria-hidden="true"></div>
   <aside id="loading-cover" hidden aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
@@ -63,7 +64,7 @@
   <aside id="space-mission-status" role="status" hidden></aside>
   <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
   <div id="game-fullscreen-status" role="status" hidden></div>
-  <div id="help"><span class="desktop-hint">WASD 移动 · 空格跳跃 · Shift 疾跑 · 拖动转向</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
+  <div id="help"><span class="desktop-hint">WASD / 方向键移动 · 空格跳跃 · Shift 疾跑 · E 交互<br />拖动转向 · Esc 释放控制 · 点击场景恢复</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
   <script type="module" src="/src/client/engine/player/game-fullscreen.ts"></script>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>
