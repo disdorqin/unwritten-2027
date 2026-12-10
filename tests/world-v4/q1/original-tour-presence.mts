@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {originalTourPresence} from '../../../src/presence/policy/original-tour-presence.ts';
+let riding=false,landed=0,rev=3,now=13000,enters=0;
+const packets:any[]=[],seat={east:4,north:6,height:1,yaw:0};
+const s={owns:()=>riding,seat:()=>riding?seat:undefined,resume:()=>riding,board(){enters++;return riding=true},exit(){if(!riding)return false;riding=false;return true}};
+const p=originalTourPresence(s,{revision:()=>rev,ticket:()=>riding?'a'.repeat(32):undefined,allowed:()=>true,now:()=>now,land:()=>{landed++},send:m=>packets.push(m)});
+const req={type:'event',kind:'tour-rail-action',revision:3,sequence:1,action:'board'};
+assert(!p.resume());assert(p.event({...req,east:99}));assert(!riding);assert(!packets.length);
+assert(p.event(req));assert(p.event(req));assert.equal(enters,1);assert.equal(packets.at(-1).seat.height,1);
+assert(!p.tick());now+=101;assert(p.tick());assert(p.resume());
+assert(p.event({...req,sequence:2,action:'exit'}));assert.equal(landed,1);assert.equal(packets.at(-1).seat,null);
+assert(p.event({...req,sequence:2,action:'exit'}));assert.equal(landed,1);rev++;assert(!p.event(req));p.close();assert(!p.tick());
+console.log('formal WS/POLL envelope, single landing, real seat cadence, restore, stale revision and coordinate refusal passed');
