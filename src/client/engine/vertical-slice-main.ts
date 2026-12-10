@@ -2,6 +2,9 @@ import actorFloor from './world/original-mine-actor-floor.preview.json';
 import {createOriginalSnakeArt,originalSnakeIds,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
+import {starportDepartureOffer} from './player/starport-departure-offer';
+import {createStarportPreviewLease} from './player/starport-preview-lease';
+import {originalCloudRunwayStart} from '../../shared/original-cloud-runway';
 import {createFittedStarportAssemblySite,type StarportAssemblyPart} from '../../shared/starport-assembly';
 import {readSummitPassportReply,type SummitPassportProgress} from '../../shared/summit-passport';
 import {campRecoveryChunk} from './world/original-mine-camp-recovery';
@@ -70,6 +73,7 @@ import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
 import {loadOriginalTownOffice} from './world/original-town-office';
 import {selectOriginalMirrorTown} from './world/original-mirror-town';
+import {createPlazaFireworks,plazaFireworksOffer} from './interaction/plaza-fireworks';
 import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
 import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
@@ -698,6 +702,7 @@ async function main(): Promise<void> {
     host.deferCleanup(zodiacOx.dispose);
     const zodiacOffice=createZodiacOfficeSite(host.app,officeSelection);
     host.deferCleanup(zodiacOffice.dispose);
+    const plazaShow=createPlazaFireworks(host.app);
     const zodiacTiger=createZodiacTigerSite(host.app);
     host.deferCleanup(zodiacTiger.dispose);
     const releasePortalLease = () => {
@@ -727,7 +732,8 @@ async function main(): Promise<void> {
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
       allowLegacyTransport: action=>action==='controls'?pilotControlsAllowed():
-        action.kind==='flight'&&action.intent.action==='place'&&starportPart()===action.intent.part,
+        action.kind==='flight'&&(action.intent.action==='place'?starportPart()===action.intent.part:
+          (action.intent.action==='ignite'||action.intent.action==='launch')&&departureFromStarport()===action.intent.action),
       allowFirstShaftWinch: a=>winchSourceReady(a)&&sameWinchOffer(a,presence.firstShaftWinchOffer),
       allowZodiacAction: intent=>sameZodiacIntent(intent,eligibleZodiac()?.intent),
       allowUndergroundDeparture: a=>sameUndergroundDeparture(a,preparedDeparture)&&
@@ -773,6 +779,7 @@ async function main(): Promise<void> {
       onAnnounce: text => say(state, text),
       onCableLineChanged:line=>{if(line===2)upperParts?.present(presence.getCableLineState(2));},
       onEvent: event => {
+        if(event.kind==='fireworks'&&plazaShow.accept(event,presence.cableServerNow()??Date.now()))return;
         const passport=readSummitPassportReply(event);
         if(passport){
           passportProgress=passport.progress;
@@ -980,6 +987,25 @@ async function main(): Promise<void> {
     };
     const rack=createFittedStarportAssemblySite({east:324,north:657,height:347});
     const rackPartName:Record<StarportAssemblyPart,string>={'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'};
+    const starportPreview=createStarportPreviewLease(async signal=>{
+      await trySkyIntake(performance.now());
+      signal.throwIfAborted();
+      if(!originalSkySelection)throw Error('sky metadata not yet ready');
+      return loader.stageWorkset([originalSkyChunk],signal);
+    });
+    const leaveStarport=()=>starportPreview.clear();
+    const onStarportVisibility=()=>{if(document.hidden)leaveStarport();};
+    document.addEventListener('visibilitychange',onStarportVisibility);
+    host.deferCleanup(()=>{document.removeEventListener('visibilitychange',onStarportVisibility);leaveStarport();});
+    const starportSource=()=>normalMountain&&!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&!pendingTransferDomain&&
+      !presence.legacyTransportLocked&&worldGroundReady&&sim.pose.grounded&&streamedDomain==='mountain'&&presence.currentDomain==='mountain';
+    const nearRunway=()=>Math.hypot(sim.pose.east-originalCloudRunwayStart.east,sim.pose.north-originalCloudRunwayStart.north,sim.pose.height-originalCloudRunwayStart.height)<=1;
+    const departureFromStarport=()=>{
+      if(!starportSource()||(!nearRunway()&&Math.hypot(sim.pose.east-324,sim.pose.north-657)>5))return;
+      return starportDepartureOffer(presence.legacyTransportState.flight,{domain:presence.currentDomain,revision:presence.domainRevisionValue,
+        foot:sim.pose,certifiedGround:certifiedPortalFoot('mountain',sim.pose)!==undefined,sourceMounted:true,
+        skyArrivalMounted:starportPreview.ready(),rack,runwayStart:originalCloudRunwayStart});
+    };
     const starportPart=()=>{
       const p=sim.pose;
       if(presence.currentDomain!=='mountain'||!worldGroundReady||!p.grounded||Math.hypot(p.east-324,p.north-657)>5)return;
@@ -1035,6 +1061,7 @@ async function main(): Promise<void> {
       return site&&p.grounded&&Math.hypot(p.east-site.east,p.north-site.north)<=undergroundCampPickaxe.horizontalReach&&
         Math.abs(p.height-site.height)<=undergroundCampPickaxe.verticalReach&&certifiedPortalFoot('underground/mine',p)!==undefined;
     };
+    const atPlazaStand=()=>plazaFireworksOffer(presence.currentDomain,sim.pose,()=>certifiedPortalFoot('town',sim.pose)!==undefined);
     const triggerInteraction = () => {
       if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if (cableRepairAction()) return true;
@@ -1054,6 +1081,11 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      if(atPlazaStand()){
+        const seed=crypto.getRandomValues(new Uint32Array(1))[0]!;
+        if(!presence.sendEvent(JSON.stringify({type:'event',kind:'fireworks',seed,theme:'ice-blue'})))say(state,'烟花请求未发出：连接未就绪。');
+        return true;
+      }
       const snake=snakeOffer();if(snake){if(!presence.requestOriginalSnake(snake))say(state,"原矿井攻击未发送。");return true;}
       const mineral=mineOreOffer();
       if(mineral){
@@ -1062,6 +1094,11 @@ async function main(): Promise<void> {
       }
       if(minePickaxeOffer()){
         if(!presence.requestUndergroundPickaxe())say(state,'镐子领取请求未发送。');
+        return true;
+      }
+      const launchAction=departureFromStarport();
+      if(launchAction){
+        if(!presence.requestLegacyTransport({kind:'flight',intent:{action:launchAction}}))say(state,'飞行请求未发送。');
         return true;
       }
       const part=starportPart();
@@ -1325,6 +1362,8 @@ async function main(): Promise<void> {
     const requestProtectedArrival=(a:ProtectedArrival)=>{
       if(!sameProtectedArrival(a,eligibleProtectedArrival()))
         return Promise.resolve({kind:'rejected' as const,requestId:'',reason:'protected-arrival-not-ready'});
+      // The original arrival owner must be able to claim the target itself.
+      if(a.targetDomain==='sky')leaveStarport();
       pendingTransferDomain=a.targetDomain;input.release();
       const current=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.protectedArrival:undefined;
       if(a.receipt?.kind==='reconnect-fire')return prepareOriginalMineRecovery(a,{
@@ -1502,6 +1541,10 @@ async function main(): Promise<void> {
       // Freeze input while the source pose is used by an outstanding portal
       // request. The local sim remains the only walking owner otherwise.
       const transportLocked = presence.legacyTransportLocked;
+      // No authority or arrival point is inferred here. A successful send,
+      // leaving the strip or invalidation yields the pin to the normal arrival owner.
+      starportPreview.tick(starportSource()&&nearRunway()&&presence.legacyTransportState.flight?.launchReady&&
+        certifiedPortalFoot('mountain',sim.pose)!==undefined?presence.domainRevisionValue:undefined);
       // A rejected departure or an empty call has no passenger owner.
       // An accepted board retains the independently pinned target until arrival.
       if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
@@ -1621,6 +1664,7 @@ async function main(): Promise<void> {
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       const canInteract = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
         if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
@@ -1648,15 +1692,18 @@ async function main(): Promise<void> {
         for(const [id,v] of snakeArt){const fauna=canInteract?nearbySnake(id):{};v.show(fauna.a,fauna.h);}
         const creature=canInteract&&snakeOffer();
         const mineral = canInteract?mineOreOffer():undefined;
+        const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
         const label = repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           creature?'E · 挥镐击退岩蛇':
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
+          starportAction==='ignite'?'E · 点火':
+          starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
-          portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+          canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
         paintInteraction(label,winch?.turns);
       }
       if(tripHud&&tripLabel&&tripProgress){

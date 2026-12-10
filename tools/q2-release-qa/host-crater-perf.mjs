@@ -165,19 +165,50 @@ try {
   report.entered = await read();
 
   const sample = async (name, ms, turn) => {
-    const series = await page.evaluate(async ({ duration, doTurn }) => {
-      const gaps = []; let last = performance.now(); const end = last + duration;
-      const tick = () => { const now = performance.now(); gaps.push(now - last); last = now; if (now < end) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-      if (doTurn) for (let i = 0; i < 90; i++) { window.dispatchEvent(new MouseEvent('mousemove', { movementX: 40, movementY: 0, bubbles: true })); await new Promise(r => setTimeout(r, 1000 / 60)); }
-      await new Promise(r => setTimeout(r, duration + 200));
-      return gaps;
-    }, { duration: ms, doTurn: turn });
+    // Collect whole rAF intervals only. Input is sent through the same trusted
+    // drag path as normal traversal; a synthetic mousemove can leave yaw unchanged.
+    const initial = await read();
+    const collecting = page.evaluate(duration => new Promise(resolve => {
+      const gaps=[],slowFrames=[], yaw=()=>window.__uw4Slice.sim.pose.yaw;
+      let start,last,priorYaw=yaw(),swept=0;
+      const tick=now=>{
+        if(start===undefined){start=last=now;priorYaw=yaw();window.__q2SampleReady=true;}
+        else{
+          const ms=now-last,y=yaw(),d=y-priorYaw;
+          swept+=Math.atan2(Math.sin(d),Math.cos(d));priorYaw=y;gaps.push(ms);
+          if(ms>100)slowFrames.push({from:last,to:now,ms});
+          last=now;
+        }
+        if(now-start<duration){requestAnimationFrame(tick);return}
+        window.__q2SampleReady=false;
+        // Attribute overlapping synchronous driver-call wall time after the
+        // measured window. This is not a GPU timer or proof of GPU causality.
+        const calls=window.__q2drv??[];
+        for(const f of slowFrames){
+          f.driverCpuMs={};
+          for(const c of calls){
+            const overlap=Math.min(c.end,f.to)-Math.max(c.t,f.from);
+            if(overlap>0)f.driverCpuMs[c.k]=(f.driverCpuMs[c.k]??0)+overlap;
+          }
+        }
+        resolve({gaps,slowFrames,swept});
+      };requestAnimationFrame(tick);
+    }),ms);
+    if(turn){
+      await page.waitForFunction(()=>window.__q2SampleReady===true);
+      for(let i=0;i<10;i++){
+        await page.mouse.move(400,400);await page.mouse.down();
+        try{await page.mouse.move(760,400,{steps:8})}finally{await page.mouse.up()}
+      }
+    }
+    const {gaps:series,slowFrames,swept}=await collecting;
     const sorted = [...series].sort((a, b) => a - b);
     const pct = p => sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)] : null;
     const sum = sorted.reduce((a, b) => a + b, 0);
     const s = await page.evaluate(() => { try { const x = window.__uw4Perf.summary(); return { draws: x.draws, mounted: x.world?.mounted, tri: x.triangles, residency: x.residency }; } catch { return null; } });
-    return { name, frames: series.length, fps: sum > 0 ? 1000 * series.length / sum : null,
+    const final=await read();
+    const valid=initial.domain==='west'&&final.domain==='west'&&initial.westMounted>0&&final.westMounted>0&&s?.draws>0&&(!turn||Math.abs(swept)>=2*Math.PI);
+    return { name, valid, signedYawSweep:swept, slowFrames, frames: series.length, fps: sum > 0 ? 1000 * series.length / sum : null,
       p50: pct(0.5), p95: pct(0.95), p99: pct(0.99), max: sorted.at(-1) ?? null,
       over25: sorted.filter(v => v > 25).length, over50: sorted.filter(v => v > 50).length, over100: sorted.filter(v => v > 100).length, sampler: s };
   };
@@ -192,7 +223,7 @@ try {
     const wrap = (obj, key, label) => {
       if (!obj || typeof obj[key] !== 'function') return;
       const orig = obj[key];
-      obj[key] = function (...a) { const t = now(); try { return orig.apply(this, a); } finally { w.__q2drv.push({ k: label, t }); } };
+      obj[key] = function (...a) { const t = now(); try { return orig.apply(this, a); } finally { w.__q2drv.push({ k: label, t, end:now() }); } };
     };
     for (const k of ['createShaderModule', 'createRenderPipeline', 'createRenderPipelineAsync']) wrap(dev?.wgpu, k, k);
     for (const k of ['writeBuffer', 'writeTexture', 'copyExternalImageToTexture']) wrap(dev?.wgpu?.queue, k, k);
@@ -201,10 +232,11 @@ try {
   report.runs.push(await sample('arrival-first-turn', 4000, true));
   report.runs.push(await sample('rim-steady', steadyMs, false));
   // Descend: walk into the crater and sample the floor.
-  await walkTo(-9, 180, 0.3).catch(() => {});
-  report.floorPose = await read();
-  report.runs.push(await sample('floor-steady', Math.max(8000, steadyMs / 2), false));
-  report.runs.push(await sample('floor-quick-turn', 4000, true));
+  try{
+    await walkTo(-9,180,0.3);report.approachPose=await read();
+    report.runs.push(await sample('west-approach-steady',Math.max(8000,steadyMs/2),false));
+    report.runs.push(await sample('west-approach-turn',4000,true));
+  }catch(e){report.approachBlocked=String(e)}
   // Descend along the crater axis in stages. draws are the signal that the view is actually full;
   // a steady sample over an empty view proves nothing about the crater.
   report.descent = [];
@@ -270,6 +302,7 @@ try {
   for (const r of report.runs) console.log(`${r.name.padEnd(20)} fps ${r.fps?.toFixed(2)} p95 ${r.p95?.toFixed(1)} p99 ${r.p99?.toFixed(1)} max ${r.max?.toFixed(1)} >25 ${r.over25} >50 ${r.over50} >100 ${r.over100} draws ${r.sampler?.draws ?? '?'}`);
   if (report.entered) console.log('entered', JSON.stringify(report.entered));
   if (report.final) console.log('final', JSON.stringify(report.final));
+  if(report.fatal||report.runs.some(r=>!r.valid))process.exitCode=1;
   if (report.fatal) console.log('FATAL', report.fatal, report.serverTail ?? '');
   if (report.errors.length) console.log('errors', report.errors.slice(0, 3));
   console.log('Evidence', out);
