@@ -1,4 +1,4 @@
-import {createWorkshopAim} from '../shared/crater-workshop-aim';
+import {createWorkshopAim} from '../shared/crater-workshop-aim.js';
 type Aim=ReturnType<typeof createWorkshopAim>;
 type Pose=Parameters<Aim['aimControl']>[0]&{heading:number;pitch:number;eyeHeight:number};
 type Intent=
@@ -30,6 +30,7 @@ export function createCraterWorkshopRequest<T>(aim:Aim, host:{
    case 'weighing':intent={kind:'weigh-carried-lump'};break;
    case 'turnout':intent={kind:'pull-track-switch'};break;
    case 'bellows':intent={kind:'pump-bellows'};break;
+   default:return false;
   }
   return host.applyIfCurrent(peer,frame.revision,intent);
  };

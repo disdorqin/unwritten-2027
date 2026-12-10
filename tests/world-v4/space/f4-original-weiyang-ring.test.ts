@@ -2,6 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {Entity,type Application} from 'playcanvas';
+import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
+import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
+import {SupportIndex} from '../../../src/client/engine/physics/support';
+import {loadKeyOf,type LoadKey} from '../../../src/client/engine/assets/registry';
 import {originalWeiyangRingSelection} from '../../../src/client/engine/world/original-weiyang-ring';
 import {createGoalBMountedExpedition} from '../../../tools/voxel-tavern/town-blockout/goal-b-mounted-expedition';
 test('three pinned GLBs preserve deck heights; original mounted guest physics independently accepts a full ring on each floor',async()=>{
@@ -23,4 +28,23 @@ test('three pinned GLBs preserve deck heights; original mounted guest physics in
    assert.equal(step(258.6,260.9),null);assert.equal(step(256,256),null);assert.equal(step(256,296),null);assert.equal(step(256,295.2),h);
   }
  }finally{ship.dispose();}
+});
+test('ordinary DomainLoader mounts byte-pinned original ring V/S and releases each deck without opening the lift',async()=>{
+ const selection=originalWeiyangRingSelection(),support=new SupportIndex(),app={root:new Entity('ring-root')} as unknown as Application;
+ const containers={currentGeneration:0,async load(k:LoadKey){
+  const b=await readFile('public'+k.uri.split('?')[0]);assert.equal(b.length,k.byteLength);assert.equal(createHash('sha256').update(b).digest('hex'),k.contentHash);
+  return {key:loadKeyOf(k),instantiate:(n:string)=>new Entity(n)};
+ },acquire:()=>true,release:()=>{},disposeInstance:(_k:LoadKey,e:Entity)=>e.destroy()};
+ const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',yieldFrame:async()=>{}});
+ loader.indexVerifiedSelection(selection);
+ for(const [i,chunk] of selection.registry.chunks.entries()){
+  const h=(i-1)*6,domainId='weiyang-hub',foot={east:256,north:295.2,height:h,domainId};
+  const lease=await loader.stageWorkset([chunk.chunkId]);
+  try{
+   assert(lease.ready());assert(lease.query(foot));assert(loader.hasTraversableChunkAt(domainId,foot.east,foot.north,h+.05));
+   assert.equal(support.query({...foot,heightH:h+.05,maxDrop:.1})?.topH,h);
+   assert.equal(support.query({domainId,east:256,north:256,heightH:h+.05,maxDrop:.1}),null);
+  }finally{lease.release();}
+  assert.equal(support.diagnostics.analyticSurfaces,0);
+ }
 });

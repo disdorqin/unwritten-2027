@@ -1,4 +1,6 @@
 import {nearMineWinch} from '../../shared/original-crystal-winch';
+import {originalOrbitalDoor} from './world/original-orbital-door';
+import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
 import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
@@ -643,6 +645,8 @@ async function main(): Promise<void> {
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
     if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);}
+    // Admit verified geometry metadata only; server still owns story/transfer authorization.
+    if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);originalSkySelection=m;
@@ -1130,7 +1134,7 @@ async function main(): Promise<void> {
         void requestUndergroundDeparture(departure).then(sent=>say(state,sent?'运输请求已发送，等待原服务端裁定。':'运输目标或起点未就绪。')).catch(error=>say(state,'运输请求异常：'+String(error)));
         return true;
       }
-      const portal = findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
+      const portal = orbitalDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
       if (portal) {
         void requestPortalTransfer(portal).then(reply => {
           if (reply.kind === 'rejected') say(state, '入口未通过：' + reply.reason);
@@ -1237,7 +1241,10 @@ async function main(): Promise<void> {
       return exactPortalLanding(foot.height, (heightH, maxDrop) => support.query({ ...query, heightH, maxDrop }),
         height => !support.bodyBlocked({ ...query, standH: height, supportHeight: height, radius: 0.27 }));
     };
+    const orbitalDoor=()=>normalMountain&&!disposed&&!deviceWasLost&&!document.hidden&&!recoveringAuthority&&!presence.legacyTransportLocked&&worldGroundReady?
+      originalOrbitalDoor(presence.currentDomain,sim.pose,sim.pose.grounded,(domain,p)=>certifiedPortalFoot(domain,p)!==undefined):undefined;
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
+      if((portal.portalId==='original-s1-to-docking'||portal.portalId==='original-docking-to-s1')&&orbitalDoor()?.portalId!==portal.portalId)return false;
       if (disposed || document.hidden || recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
       if (!withinPortalReach(portal, sim.pose)) return false;
       const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
@@ -1261,6 +1268,10 @@ async function main(): Promise<void> {
     };
     const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean,kind?:string): Promise<boolean> => {
       if (disposed || recoveringAuthority || deviceWasLost || document.hidden || !validateSource() || !admittedDomains.has(targetDomain) || foot.height === undefined) return false;
+      if(targetDomain==='sky'&&presence.currentDomain==='weiyang-hub'&&!originalSkySelection){
+        await trySkyIntake(performance.now());
+        if(!originalSkySelection||!validateSource())return false;
+      }
       if(kind==='first-shaft'&&(!firstFallOwner||!isFirstFallWater(targetDomain,{...foot,height:foot.height})))return false;
       const targetScope = loader.getSpatialScopeAt(targetDomain,foot.east,foot.north,foot.height);
       if (!targetScope) return false;
@@ -1695,7 +1706,7 @@ async function main(): Promise<void> {
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       {
-        const portal = canInteract ? findReadyDomainPortal(hudPortals(presence.currentDomain),
+        const portal = canInteract ? orbitalDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const cable=eligibleCableDock();
