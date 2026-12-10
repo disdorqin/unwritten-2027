@@ -5,7 +5,14 @@ test('Beta WebGL2: incomplete initial ground rolls back, retries and restores re
  test.setTimeout(115000);
  const cookie=process.env.UW4_BETA_TEST_COOKIE;
  if(cookie){const i=cookie.indexOf('=');await page.context().addCookies([{name:cookie.slice(0,i),value:cookie.slice(i+1),url:process.env.JA02_BASE_URL!}]);}
- let failures=0,successes=0;const errors:string[]=[];
+ let failures=0,successes=0,registryAttempts=0,officeAttempts=0;const errors:string[]=[];
+ await page.route('**/vertical-slice/legacy-world.registry.json*',async route=>{
+  if(++registryAttempts<=2){await route.fulfill({status:503,body:'injected manifest transport failure'});return;}
+  await route.continue();
+ });
+ await page.route('**/original-town-office-r1/envelope.json*',async route=>{
+  if(++officeAttempts===1){await route.abort('connectionreset');return;}await route.continue();
+ });
  page.on('pageerror',e=>errors.push(String(e)));
  await page.route('**/vertical-slice/collision/uw.town.town-street.original-town-walk.01.collision.json*',async route=>{
   if(!failures++){await route.fulfill({status:503,body:'injected one-time failure'});return;}
@@ -21,7 +28,7 @@ test('Beta WebGL2: incomplete initial ground rolls back, retries and restores re
   await expect.poll(async()=>{const s=await state();return s?.chunks.some((c:any)=>c.chunkId==='town-street'&&c.state==='failed'&&c.runtime.sceneEntities===0)??false;},{timeout:55000,intervals:[100,200,250]}).toBe(true);
   evidence.failure=await state();
   await expect.poll(async()=>{const s=await state();return !!(s?.ready&&s.connected==='connected'&&!s.cover&&s.chunks.every((c:any)=>c.state==='mounted'));},{timeout:55000}).toBe(true);
-  evidence.recovered=await state();expect(evidence.recovered.backend).toBe('webgl2');expect(successes).toBeGreaterThan(0);
+  evidence.recovered=await state();expect(evidence.recovered.backend).toBe('webgl2');expect(successes).toBeGreaterThan(0);expect(registryAttempts).toBe(3);expect(officeAttempts).toBe(2);
   expect(errors).toEqual([]);
   await expect(page.locator('#desktop-enter')).toBeEnabled();
   await page.locator('#desktop-enter').click();
@@ -41,5 +48,5 @@ test('Beta WebGL2: incomplete initial ground rolls back, retries and restores re
   await page.keyboard.down(direction!);await page.waitForTimeout(250);await page.keyboard.up(direction!);
   await expect.poll(async()=>{const p=(await state())!.pose;return Math.hypot(p.east-before.east,p.north-before.north);}).toBeGreaterThan(.5);
   evidence.walked=await state();
- }finally{evidence.final=await state().catch(()=>null);evidence.failures=failures;evidence.successes=successes;evidence.errors=errors;await writeFile(resolve(out,'d-beta-startup-recovery.json'),JSON.stringify(evidence,null,2));console.log('BETA_RECOVERY '+JSON.stringify(evidence));}
+ }finally{evidence.final=await state().catch(()=>null);evidence.failures=failures;evidence.successes=successes;evidence.registryAttempts=registryAttempts;evidence.officeAttempts=officeAttempts;evidence.errors=errors;await writeFile(resolve(out,'d-beta-startup-recovery.json'),JSON.stringify(evidence,null,2));console.log('BETA_RECOVERY '+JSON.stringify(evidence));}
 });
