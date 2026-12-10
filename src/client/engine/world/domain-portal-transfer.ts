@@ -35,12 +35,19 @@ export function withinPortalReach(portal: DomainPortalBinding, foot: DomainFoot2
   return Math.hypot(foot.east - portal.sourceAnchor.east, foot.north - portal.sourceAnchor.north, dh) <= portal.radius;
 }
 
-/** Fixed normal-host registry only. Diagnostics and other dynamic-index
- * callers supply no fixed domain set and continue using the live reader.
- * Cache metadata, never a successful reach, V/S, or authority decision. */
-export function createPortalHudLookup(read:(domain:string)=>DomainPortalBinding[],fixedDomains?:ReadonlySet<string>){
-  const fixed=fixedDomains&&new Map([...fixedDomains].map(domain=>[domain,Object.freeze(read(domain).map(p=>Object.freeze({...p,sourceAnchor:Object.freeze({...p.sourceAnchor}),targetFoot:Object.freeze({...p.targetFoot})})))] as const));
-  return (domain:string):readonly DomainPortalBinding[]=>fixed?.get(domain)??read(domain);
+/** Cache authored metadata only, never reach, V/S, or authority. A dynamic
+ * host supplies the loader's per-domain revision so late indexed portals
+ * become visible without scanning the registry each frame. */
+export function createPortalHudLookup(read:(domain:string)=>DomainPortalBinding[],fixedDomains?:ReadonlySet<string>,revision?:(domain:string)=>number){
+  const snapshot=(domain:string)=>Object.freeze(read(domain).map(p=>Object.freeze({...p,sourceAnchor:Object.freeze({...p.sourceAnchor}),targetFoot:Object.freeze({...p.targetFoot})})));
+  const fixed=fixedDomains&&new Map([...fixedDomains].map(domain=>[domain,snapshot(domain)] as const));
+  const dynamic=new Map<string,{revision:number;portals:readonly DomainPortalBinding[]}>();
+  return (domain:string):readonly DomainPortalBinding[]=>{
+    if(!revision)return fixed?.get(domain)??read(domain);
+    const rev=revision(domain),prior=dynamic.get(domain);
+    if(prior?.revision===rev)return prior.portals;
+    const portals=snapshot(domain);dynamic.set(domain,{revision:rev,portals});return portals;
+  };
 }
 
 /** Only an unambiguous, currently reachable authored portal is offered to

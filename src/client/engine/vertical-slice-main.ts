@@ -590,12 +590,10 @@ async function main(): Promise<void> {
     const firstFallOwner=firstFallPoolOwner(registry);
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
-    // Normal host indexes its full admitted registry before starting the tick.
-    // Cache only immutable authored metadata for the HUD, not V/S readiness,
-    // accepted feet or authority. Diagnostic hosts can index additional closed
-    // chunks later, and therefore retain the live lookup. Action dispatch
-    // always re-reads loader.getPortals and the exact current source gate.
-    const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),params.has('prepare')?undefined:admittedDomains);
+    // The ordinary host also admits verified metadata lazily. Re-read only
+    // when its authored portal revision changes; never cache V/S readiness,
+    // accepted feet or authority. Action dispatch still checks live gates.
+    const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),undefined,domain=>loader.portalMetadataRevision(domain));
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
     if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');}

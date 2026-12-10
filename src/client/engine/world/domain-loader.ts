@@ -247,6 +247,9 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
  */
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
+  private readonly portalMetadataRevisions = new Map<string,number>();
+  /** Changes only when authored portals are actually indexed, not per frame. */
+  portalMetadataRevision(domainId:string):number{return this.portalMetadataRevisions.get(domainId)??0;}
   private readonly admittedVisualPins = new Map<string,readonly VerifiedVisualPin[]>();
   private readonly admittedSourceGrids = new Map<string,SupportSurfaceProvider>();
   private readonly partition = new WorldPartitionIndex();
@@ -481,6 +484,7 @@ export class DomainLoader {
       });
     }
     for (const [assetId, digest] of incomingDigests) this.indexedAssetDigests.set(assetId, digest);
+    for(const domain of new Set(additions.filter(c=>c.portals?.length).map(c=>c.domainId)))this.portalMetadataRevisions.set(domain,this.portalMetadataRevision(domain)+1);
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
