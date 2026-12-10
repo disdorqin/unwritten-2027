@@ -1,3 +1,4 @@
+import {nearMineWinch} from '../../shared/original-crystal-winch';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
 import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
@@ -1057,6 +1058,11 @@ async function main(): Promise<void> {
         return d<=(snow?9:2.2)&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
       });
     };
+    const crystalWinchOffer=()=>{
+      const stage=presence.originalCrystalGate,p=sim.pose;
+      if(!stage||presence.currentDomain!=='underground/mine'||!p.grounded||!nearMineWinch(p)||!certifiedPortalFoot('underground/mine',p)||!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-crystal-gate-winch.scene'))return;
+      return {stage,cleared:presence.originalSnakeViews.length===28&&presence.originalSnakeViews.every(v=>v.hits===0)};
+    };
     const snowSiteOffer=()=>{
       if(!sim.pose.grounded||presence.currentDomain!=='underground/mine'||!certifiedPortalFoot('underground/mine',sim.pose))return;
       if(!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-mine-snow-sources.scene'))return;
@@ -1092,6 +1098,7 @@ async function main(): Promise<void> {
         if(!presence.sendEvent(JSON.stringify({type:'event',kind:'fireworks',seed,theme:'ice-blue'})))say(state,'烟花请求未发出：连接未就绪。');
         return true;
       }
+      const lever=crystalWinchOffer();if(lever?.stage==='closed'&&lever.cleared){presence.requestOriginalCrystalWinch();return true;}
       const site=snowSiteOffer();if(site){presence.requestMineSnow({action:'snow-combat',operation:'gather',siteId:site});return true;}
       const snake=snakeOffer();if(snake){const f=camera.forward;const sent=meleeSpecies(snake)==='snow-clump'?presence.requestMineSnow({action:'snow-combat',operation:'throw',direction:{east:f.x,north:-f.z,height:f.y}}):presence.requestOriginalSnake(snake);if(!sent)say(state,"原矿井攻击未发送。");return true;}
       const mineral=mineOreOffer();
@@ -1703,13 +1710,13 @@ async function main(): Promise<void> {
           mineCreatureArtActive=false;
           for(const v of snakeArt.values())v.show(undefined);
         }
-        const snowSite=canInteract&&snowSiteOffer(),creature=canInteract&&snakeOffer();
+        const lever=canInteract&&crystalWinchOffer(),snowSite=canInteract&&snowSiteOffer(),creature=canInteract&&snakeOffer();
         const mineral = canInteract?mineOreOffer():undefined;
         const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
         const label = repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
-          snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
+          lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
           starportAction==='ignite'?'E · 点火':
