@@ -205,7 +205,7 @@ export class InputBridge {
   /** Re-enable only through an explicit user gesture and with no visible panel. */
   resumeFromUserGesture(): void {
     if (this.disposed || this.state.active || document.hidden) return;
-    if (this.panels.some((p) => p.offsetParent !== null)) return;
+    if (this.panels.some(p => !p.hidden && p.getClientRects().length > 0)) return;
     this.desktop = new KeyboardMouseSource({pointerLock:false});
     this.desktop.attach(this.canvas);
     this.touch.attach(this.canvas);

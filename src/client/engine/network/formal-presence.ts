@@ -930,8 +930,8 @@ export class FormalPresenceClient {
     catch { this.connectionLost(); return false; }
   }
 
-  sendChat(text: string): boolean {
-    return this.sendEvent(JSON.stringify({ type: 'chat', scope: 'town', text }));
+  sendChat(text: string, scope:'near'|'town'='town'): boolean {
+    return this.sendEvent(JSON.stringify({ type: 'chat', scope, text }));
   }
 
   requestFireworks(): boolean {

@@ -15,6 +15,15 @@
     #scene-interact { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; border: 1px solid #7fd1ff; border-radius: 8px; padding: 12px 18px; background: rgba(8,10,14,.9); color: #fff; font: 600 15px system-ui, sans-serif; touch-action: manipulation; }
     #game-fullscreen { position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 20; min-height: 44px; padding: 0 12px; border: 1px solid #87a3b9; border-radius: 8px; background: #181e2a; color: #fff; font: 600 13px system-ui, sans-serif; touch-action: manipulation; }
     #game-fullscreen-status { position: fixed; top: calc(58px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 20; width: min(230px, 80vw); padding: 8px; border-radius: 6px; background: #181e2a; color: #fff; font: 13px system-ui,sans-serif; pointer-events: none; }
+    #town-chat-toggle { position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:13;min-height:44px;padding:0 14px;background:#181e2a;color:#fff;border:1px solid #87a3b9;border-radius:8px;font:600 14px system-ui,sans-serif;touch-action:manipulation; }
+    #town-chat:not([hidden]) { position:fixed;z-index:22;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));box-sizing:border-box;background:rgba(12,18,28,.96);border:1px solid #87a3b9;border-radius:12px;padding:12px;color:#f0f4fa;font:14px system-ui,sans-serif; }
+    #town-chat header { display:flex;justify-content:space-between;align-items:center;margin-bottom:8px; }
+    #town-chat-log { height:min(140px,24dvh);overflow:auto;overflow-wrap:anywhere;line-height:1.6; }
+    #town-chat-form { display:flex;flex-wrap:wrap;gap:6px;align-items:center; }
+    #town-chat :is(button,select,input) { box-sizing:border-box;min-height:44px;background:#253044;color:white;border:1px solid #879ab3;border-radius:6px;padding:6px 8px;font:14px system-ui,sans-serif; }
+    #town-chat-text { flex:1;min-width:90px;font-size:16px!important; }
+    #town-chat-status { min-height:1.3em;font-size:12px;color:#ffd18c; }
+    @media(pointer:coarse){#town-chat-toggle{left:calc(12px + env(safe-area-inset-left,0px));right:auto;top:calc(114px + env(safe-area-inset-top,0px));bottom:auto;} #town-chat:not([hidden]){bottom:calc(28px + env(safe-area-inset-bottom,0px));}}
     #help { position: fixed; right: 18px; top: 58px; z-index: 10; font-size: 11px; color: #8b95a7; text-align: right; pointer-events: none; }
     .touch-hint, #touch-stick-feedback, #touch-reticle { display: none; }
     #touch-stick-feedback, #touch-reticle { position: fixed; pointer-events: none; z-index: 9; }
@@ -56,6 +65,17 @@
   <aside id="loading-cover" hidden aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
   <div id="diag">G1 纵切候选（正式协议）启动中…</div>
   <div id="announce"></div>
+  <button id="town-chat-toggle" type="button" aria-controls="town-chat" aria-expanded="false" disabled>聊天<span class="desktop-hint"> ↵</span></button>
+  <section id="town-chat" hidden aria-label="小镇聊天">
+    <header><strong>小镇聊天</strong><button id="town-chat-close" type="button" aria-label="关闭聊天">关闭</button></header>
+    <div id="town-chat-log" role="log" aria-live="polite"></div>
+    <form id="town-chat-form">
+      <select id="town-chat-channel" aria-label="聊天频道"><option value="near">近场</option><option value="town">本域</option></select>
+      <input id="town-chat-text" type="text" aria-label="聊天内容" placeholder="说点什么…" autocomplete="off" />
+      <button type="submit">发送</button>
+    </form>
+    <div id="town-chat-status" role="status"></div>
+  </section>
   <button id="touch-jump" type="button" aria-label="跳跃">跳跃</button>
   <button id="scene-interact" type="button" aria-label="与场景对象交互" hidden></button>
   <aside id="underground-trip" hidden><div id="underground-trip-label" role="status" aria-live="polite"></div><progress id="underground-trip-progress" max="100" value="0" aria-label="地下运输进度"></progress></aside>
@@ -64,7 +84,7 @@
   <aside id="space-mission-status" role="status" hidden></aside>
   <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
   <div id="game-fullscreen-status" role="status" hidden></div>
-  <div id="help"><span class="desktop-hint">WASD / 方向键移动 · 空格跳跃 · Shift 疾跑 · E 交互<br />拖动转向 · Esc 释放控制 · 点击场景恢复</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
+  <div id="help"><span class="desktop-hint">WASD / 方向键移动 · 空格跳跃 · Shift 疾跑 · E 交互<br />拖动转向 · Enter 聊天 · Esc 释放控制</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
   <script type="module" src="/src/client/engine/player/game-fullscreen.ts"></script>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>

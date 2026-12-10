@@ -204,9 +204,20 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   expect(resumedAfter.east - resumed.east).toBeGreaterThan(2);
 
   // --- Dynamic events: server-relayed chat + join announcements. ---
-  const sent = await pageA.evaluate(() => (window as any).__uw4Presence.chat('你好，乙'));
-  expect(sent).toBe(true);
-  await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('访客甲：你好');
+  await pageA.bringToFront();
+  await pageA.locator('#app-canvas').click({position:{x:720,y:450}});
+  await pageA.keyboard.press('Enter');
+  await expect(pageA.locator('#town-chat')).toBeVisible();
+  await expect(pageA.locator('#town-chat-text')).toBeFocused();
+  expect(await pageA.evaluate(()=>(window as any).__uw4Slice.input.state.active)).toBe(false);
+  await pageA.locator('#town-chat-channel').selectOption('town');
+  await pageA.locator('#town-chat-text').fill('你好，乙');
+  await pageA.locator('#town-chat-text').press('Enter');
+  await expect(pageA.locator('#town-chat-log')).toContainText('你（已提交）：你好，乙');
+  await expect.poll(() => pageB.evaluate(() => document.getElementById('town-chat-log')?.textContent ?? ''), { timeout: 10000 }).toContain('访客甲：你好，乙');
+  await pageA.keyboard.press('Escape');
+  await expect(pageA.locator('#town-chat')).toBeHidden();
+  expect(await pageA.evaluate(()=>(window as any).__uw4Slice.input.state.active)).toBe(false);
 
   // --- Rejected request: fireworks away from any launch site. ---
   await pageA.evaluate(() => (window as any).__uw4Presence.fireworks());

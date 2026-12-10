@@ -186,7 +186,7 @@ test('rotating a notched viewport keeps fullscreen, jump, actions and flight but
     for(const [width,height,left,right,top,bottom] of [[390,844,0,0,47,34],[844,390,47,47,0,21],[390,844,0,0,47,34]]){
       await page.setViewportSize({width,height});
       await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left,right,top,bottom}});
-      for(const selector of ['#game-fullscreen','#touch-jump','#scene-interact','#legacy-pilot-controls button:visible']){
+      for(const selector of ['#game-fullscreen','#town-chat-toggle','#touch-jump','#scene-interact','#legacy-pilot-controls button:visible']){
         for(const el of await page.locator(selector).all()){
           const box=(await el.boundingBox())!;
           expect(box.x,selector).toBeGreaterThanOrEqual(left);

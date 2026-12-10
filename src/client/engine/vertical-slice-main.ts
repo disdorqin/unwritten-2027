@@ -25,6 +25,7 @@ import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-te
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge, releaseOnTouchRotation, acceptsGameplayKey, admitWalkKey } from './player/input';
 import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
+import {createTownChatHud} from './player/town-chat-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud } from './player/space-mission-input';
@@ -413,7 +414,7 @@ async function main(): Promise<void> {
     host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
 
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
-    const input = new InputBridge({ canvas, stickFeedback:document.getElementById('touch-stick-feedback') });
+    const input = new InputBridge({ canvas, panels:[document.getElementById('town-chat')!], stickFeedback:document.getElementById('touch-stick-feedback') });
     const coarsePointer=matchMedia('(pointer: coarse)');
     const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
     if(coverActive)input.release();
@@ -647,6 +648,8 @@ async function main(): Promise<void> {
     // Existing plaza bell action; the server remains the authority for start,
     // capacity and rejection. This is UI affordance only, not local gameplay.
     state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
+    const chat=createTownChatHud({canvas,release:()=>input.release(),send:(text,scope)=>presence.sendChat(text,scope),available:()=>!coverActive&&!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden});
+    host.deferCleanup(chat.dispose);
     const presence:FormalPresenceClient = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
@@ -670,6 +673,7 @@ async function main(): Promise<void> {
         !recoveringAuthority&&!document.hidden&&!deviceWasLost&&pendingTransferDomain===a.targetDomain&&
         portalLease?.ready()===true&&protectedTargetReady(a.receipt?.kind,a.targetDomain,a.foot,portalLease),
       onStatus: (status, detail) => {
+        chat.setConnected(status==='connected'||status==='polling');
         if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
         if (status !== 'connected' && status !== 'polling') {
           recoveringAuthority = true;
@@ -706,12 +710,14 @@ async function main(): Promise<void> {
       onEvent: event => {
         const f=event.foot as {east:number;north:number;height:number}|undefined;
         if(firstFallSettling?.bedSentAt!==undefined&&event.type==='world-domain-foot'&&event.domain===presence.currentDomain&&event.revision===firstFallSettling.revision&&f&&isFirstFallBed(presence.currentDomain,f))firstFallSettling.ack=true;
+        // Normal foot acknowledgements are high-frequency state, not player messages.
+        if(event.type==='world-domain-foot')return;
         const detail = event as { reason?: unknown; certified?: unknown };
         say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}` +
           (detail.reason !== undefined ? ' / ' + String(detail.reason) : '') +
           (detail.certified !== undefined ? ' / certified=' + String(detail.certified) : ''));
       },
-      onChat: event => say(state, `${event.name}：${event.text}`),
+      onChat: event => {chat.receive(event);say(state, `${event.name}：${event.text}`);},
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
       onMotionCorrection: foot => sim.teleport(foot),
       onWorldDomainTransferAccepted: reply => {
