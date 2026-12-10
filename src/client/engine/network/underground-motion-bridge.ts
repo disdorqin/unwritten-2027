@@ -1,3 +1,5 @@
+import {parseGuardianIntent} from '../../../shared/vault-guardian-protocol';
+import {parseMineGameplayIntent} from '../../../shared/underground-gameplay-protocol';
 import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
 
@@ -145,7 +147,12 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if(!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
   return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent:{action:'combat',operation:'strike',targetId}}));
  }
- return {strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
+ function snowAction(value:unknown,send:(message:string)=>boolean){
+  const intent=parseMineGameplayIntent(value)??parseGuardianIntent(value);
+  if(intent?.action!=='snow-combat'||domain!=='underground/mine'||!connected||locked()||now()-receivedAt>5000||sequence===Number.MAX_SAFE_INTEGER)return false;
+  return send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent}));
+ }
+ return {snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
   presentation():UndergroundTripPresentation|undefined{
    const age=now()-tripAt;
    if(!connected||!owned||pending||recovering||!trip||!Number.isFinite(age)||age<0||age>5000)return;
