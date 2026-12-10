@@ -36,6 +36,9 @@ test('original station and iron gallery stage together with a continuous disjoin
   const sim=new LocalWalkSim(at(2),support);sim.setDomainId(secondShaftDomain);
   for(const n of [95.8,2]){const target=at(n);for(let i=0;i<1500;i++){const p=sim.pose,de=target.east-p.east,dn=target.north-p.north,d=Math.hypot(de,dn);if(d<.001)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));const q=sim.update(1/60,{forward:dn/d*m,right:de/d*m,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});assert(q.grounded);assert.equal(sim.blockedCount,0,'blocked near '+JSON.stringify(sim.pose));}assert(Math.hypot(sim.pose.east-target.east,sim.pose.north-target.north)<.001);}
   const j=at(50);assert.equal(surface.blocksBody?.({...j,standH:j.height+1,radius:.27,bodyHeight:1.8}),false);assert.equal(surface.blocksBody?.({...j,standH:j.height+5,radius:.27,bodyHeight:1.8}),true);
+  const jumping=new LocalWalkSim(j,support);jumping.setDomainId(secondShaftDomain);const next=at(51),de=next.east-j.east,dn=next.north-j.north;let apex=j.height;
+  for(let i=0;i<90;i++){const p=jumping.update(1/60,{forward:dn,right:de,lookDx:0,lookDy:0,jumpPressed:i===0,sprintHeld:false});apex=Math.max(apex,p.height);assert.equal(jumping.blockedCount,0);}
+  assert(jumping.pose.grounded);assert(apex-j.height>1.24&&apex-j.height<1.27);assert(Math.hypot(jumping.pose.east-j.east,jumping.pose.north-j.north)>5);console.log('U gallery moving jump: '+(apex-j.height).toFixed(3)+'m apex, no blocks or snapback');
   assert(!surface.sample(at(98).east,at(98).north));console.log('U original station + gallery: 187.6m walking round trip, '+sim.blockedCount+' blocks, 1877 center samples');
  }finally{lease.release();}
  assert.equal(support.diagnostics.analyticSurfaces,0);
