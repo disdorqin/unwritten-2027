@@ -22,3 +22,10 @@ const skyDreamVisit = cablePolicy?.sky?.dreamVisitFor;
 - D22 `tools/asset-pipeline/import-source/sky-space-core/mounted-space-mission-runtime.ts` 是 adapter，不是生产 owner。它要求真实 `read(principal)` / 原子 `commit(prior,next,eventFacts)` / `hullClear`，不得使用 `bindAcceptedSpaceMission` 测试夹具的 `offline-candidate` permit，也不能凭客户端启动 mission。
 - 可合并的 F7 结构：`MountedCablePolicy.mountedSpaceMission?: MountedSpaceMissionRuntime`，构造时由原 D22 durable host 提供；`start.ts` 只加 `...(cablePolicy?.mountedSpaceMission ? {mountedSpaceMission:cablePolicy.mountedSpaceMission} : {})`。没有 D22 真实 owner 时不挂载，服务端维持拒绝。
 - 该接线目前不存在真实 owner/ship selection、depart persistence、正式战斗场景 admission 或 re-dock 的玩家闭环。故 S2 尚未达到登舰—出港—驾驶—落地—战斗—回航实游验收。
+
+## S3 当前预检
+
+- `tools/f4-handoff/x02-large-ramp-preflight.mjs` 已经在保留 D 资源上重新跑通：expedition/transport-engineering 两种原舷梯各 594 样点；`candidateOnly:true, mountAllowed:false, terrainNotTested:true`。
+- `tests/world-v4/space/d19-authored-full-voyage.test.ts` 的同图 X01–X06 六处独立往返均 PASS（总 13,116 segment checks，0 reducer rejection）；证据明确为同一图每次 tick0、point-only、`candidateOnly:true, mountAllowed:false`，不是游戏落地。
+- 同次 `d18-selected-terrain-bridge.test.ts` 5 个场景失败，断言是 live `../window-c` 与 C 固定 SHA `c8531bf1c1537cbef12c19dbd521e3327c1fca2d` 有差异（“C changed selected provider since review”）。这些属于 C 的活跃树，本线保持只读；不得重置或把旧 SHA 伪装成当前地形。
+- 在 C provider 重新固定并独立审核、F7给出真实 selected terrain/域 owner lease、正式X01同一owner的舰体/着陆/舷梯双向净空/重连/返航均接入之前，S3仍是离线条件候选，不启用任何 `mountAllowed`。
