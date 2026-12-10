@@ -23,3 +23,9 @@ UW4_REVIEWED_PREVIEW_ORIGIN="$PREVIEW_ORIGIN" UW4_REVIEWED_PREVIEW_SHA="$TOWN_RE
  node node_modules/@playwright/test/cli.js test tests/browser/f6-beta-preview.spec.ts --workers=1
 ```
 两臂验证正常冷启、三个首屏请求首次失败后恢复；核对两个 SHA 标志、两块场景实体真正挂载、脚下碰撞、实际桌面点击/锁鼠/转向和可通行方向WASD、刷新同访客且服务器恢复移动后的脚位。保存前后截屏和测量结果；审核者还须看图，不能把天空背景判成地面。两臂都通过才签；测试不替代正式公网延迟、手机、持久卷重启及3.x回退门。
+
+**可选的守锁事务（尚未部署、没有自启动）：** `bash tools/q2-release-qa/beta-reviewed-transaction.sh <独立批准SHA> /绝对路径/已审核运维适配器 /绝对路径/0700专属状态目录`。
+必须与老3.x轮询器共用**同一个现有锁文件**（TOWN_PREVIEW_LOCK_FILE）；保持独立Beta命名账本与已审核快照。
+适配器的每个阶段收到 `阶段名、候选SHA、本次私有证据目录`。capture-live/verify-baseline 保存并核验原入口、镜像、卷/备份及旧轮询协同；stage-isolated/verify-staged 只能触及隔离候选，具体要执行上面V/S及浏览器门。
+持锁重验同一批准引用后才能 switch；verify-public 必须为实际4.0页面、TLS/双标/浏览器及存档。任一步切流后失败则 preserve-beta（先保存Beta进度）、rollback、verify-restored。
+一旦回滚未证实或进程在切换中退出，pending 保留并拒绝自动再试；人工核验双份数据、真实路由与旧版可用性后才能解决。此协调器**不附生产适配器**，不会自行配置DNS/反向代理，模拟7例通过不表示生产回滚成功。
