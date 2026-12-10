@@ -164,6 +164,7 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
   }
   return {join,disconnect,receive,request,control,controlOwner,release,needsRecovery,presentation,streamPoint,arrival,
     locked:()=>exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined||!!owner()||!!acceptedOwner,
+    initialHandshakeOnly:()=>connected&&awaitingInitial&&!exitRecovery&&pendingAcquireUntil===undefined&&!owner()&&!acceptedOwner,
     snapshot:()=>({domain,revision,owner:owner()??acceptedOwner??null,
       connected,exitRecovery,awaitingInitial,flight:flight.view(),wing:wing.view(),elevator:elevator.view()}),
     arrivalTarget:()=>arrival()?.targetDomain};

@@ -368,6 +368,7 @@ export class FormalPresenceClient {
   requestTourRide(){const a=this.tourOffer;if(!a||!this.haveId||this.domain!=='town'||this.visibility()!=='visible'||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
     if(a==='board'&&!this.sendPose(0,true))return false;return this.tour.request(a,msg=>this.sendEvent(msg));}
   get legacyTransportLocked(): boolean { return this.tour.locked()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
+  get initialTransportHandshakeOnly():boolean{return this.legacyTransport.initialHandshakeOnly()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.undergroundMotion.locked();}
   get spaceMissionPresentation(){return this.spaceMission.read();}
   get spaceMissionLocked(){return this.spaceMission.locked();}
   controlSpaceMission(pilot:SpaceMissionPilot):boolean{

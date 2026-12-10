@@ -81,16 +81,16 @@ test('old flight and wing wire: domain/revision/version, closed scope, sequence,
 
 test('cold ownership reconciliation and ambiguous boarding never resume on stale feet',()=>{
  let time=1000;const t=createLegacyTransportBridge(()=>true,()=>time);
- t.join('mountain',4,true);assert(t.locked());assert(t.snapshot().awaitingInitial);
+ t.join('mountain',4,true);assert(t.locked());assert(t.snapshot().awaitingInitial);assert(t.initialHandshakeOnly());
  assert.equal(t.receive('flight-runtime',flight(1,3,false)).accepted,false);
  assert(t.locked());
- assert(t.receive('flight-runtime',flight(1,4,false)).accepted);assert(!t.locked());
+ assert(t.receive('flight-runtime',flight(1,4,false)).accepted);assert(!t.locked());assert(!t.initialHandshakeOnly());
  assert(t.request({kind:'flight',intent:{action:'launch'}},true,true));
  assert(t.locked());time+=6001;
  assert(t.locked());assert(t.needsRecovery());
  // Same-domain durable checkpoint restored, no guess at passenger feet.
  t.disconnect();t.join('mountain',4,true);assert(t.locked());assert(!t.needsRecovery());
- assert(t.receive('flight-runtime',flight(1,4,true)).accepted);assert(t.locked());
+ assert(t.receive('flight-runtime',flight(1,4,true)).accepted);assert(t.locked());assert(!t.initialHandshakeOnly());
  t.disconnect();t.join('mountain',4,true);assert(t.locked());
  const completion=t.receive('flight-runtime',flight(1,4,false));
  assert(completion.accepted);assert(!completion.recover);assert(!t.locked());

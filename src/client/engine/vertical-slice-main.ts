@@ -579,6 +579,7 @@ async function main(): Promise<void> {
     let seamAttempt:ReturnType<typeof mountainCrossing>;
     let seamRetry:{domain:string;revision:number;target:string;east:number;north:number;until:number}|undefined;
     let walkingSeamPending=false;
+    let seamHandshakeInput:{domain:string;revision:number}|undefined;
     const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
       if(from.grounded&&westWell&&presence.currentDomain==='west'&&westWell.rim(from,to))return from;
       const west=westReady?westCrossing(presence.currentDomain,from,to):undefined;
@@ -916,7 +917,8 @@ async function main(): Promise<void> {
         groundingMode = 'authoritative';
         firstFallSettling=firstFallOwner&&preparedProtectedArrival?.receipt?.kind==='first-shaft'&&isFirstFallWater(reply.domain,reply.landing)?{revision:reply.revision,ack:false}:undefined;
         const seamless=walkingSeamPending&&Math.hypot(sim.pose.east-reply.landing.east,sim.pose.north-reply.landing.north,sim.pose.height-reply.landing.height)<=.035;
-        if(!seamless)input.release();
+        seamHandshakeInput=seamless&&presence.initialTransportHandshakeOnly?{domain:reply.domain,revision:reply.revision}:undefined;
+        if(!seamless)input.release('non-walking-transfer');
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
         if(!seamless)sim.restoreHeading(reply.landing.yaw);
@@ -1687,10 +1689,18 @@ async function main(): Promise<void> {
       // An accepted board retains the independently pinned target until arrival.
       if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
       if(touchJump)touchJump.disabled=coverActive||startupRecovery||deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
-      if (transportLocked !== previousTransportLocked) {
+      // Preserve an already admitted walk gesture across a same-foot seam's
+      // temporary owner-snapshot barrier. Motion is STILL frozen until the
+      // protected snapshot arrives. Any actual protected owner, recovery,
+      // acquisition or other lock retains the original input release rule.
+      const seamHandshakeCurrent=seamHandshakeInput?.domain===presence.currentDomain&&seamHandshakeInput.revision===presence.domainRevisionValue;
+      const passiveHandshake=seamHandshakeCurrent&&presence.initialTransportHandshakeOnly;
+      const actualTransportLocked=transportLocked&&!passiveHandshake;
+      if (actualTransportLocked !== previousTransportLocked) {
         input.release('transport-owner-changed');
-        previousTransportLocked = transportLocked;
+        previousTransportLocked = actualTransportLocked;
       }
+      if(seamHandshakeInput&&!passiveHandshake)seamHandshakeInput=undefined;
       const activePilot=pilotInput.sync();
       // HUD follows live authority, not the input-armed flag, so a released pilot can tap back in.
       paintPilot(pilotHostOwner()?.kind);
