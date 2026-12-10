@@ -68,7 +68,7 @@ export function createLegacyInstanceColorPort(device:GraphicsDevice){
    const rgb=colors.get(tag)!;
    for(const mi of c.meshInstances??[]){
     const old=mi.instancingData?.vertexBuffer;
-    if(!old||old.numVertices*3!==rgb.length||!mi.mesh||mi.mesh.vertexBuffer.format.hasColor||!(mi.material instanceof StandardMaterial))throw Error('legacy instance COLOR conflicts with mesh or TRS');
+    if(!old||old.numVertices*3!==rgb.length||!mi.mesh||mi.mesh.vertexBuffer.format.hasColor||!(mi.material instanceof StandardMaterial))throw Error('legacy instance COLOR conflict '+JSON.stringify({tag,name:c.entity.name,expected:rgb.length/3,actual:old?.numVertices,mesh:!!mi.mesh,vertexColor:mi.mesh?.vertexBuffer.format.hasColor,material:mi.material?.constructor.name}));
     const raw=old.lock(),matrices=raw instanceof ArrayBuffer?new Float32Array(raw):new Float32Array(raw.buffer,raw.byteOffset,raw.byteLength/4);
     const data=interleaveInstanceRgb(matrices,rgb);
     format??=new VertexFormat(device,[...([SEMANTIC_ATTR11,SEMANTIC_ATTR12,SEMANTIC_ATTR14,SEMANTIC_ATTR15,SEMANTIC_COLOR].map(semantic=>({semantic,components:4,type:TYPE_FLOAT32})))]);
