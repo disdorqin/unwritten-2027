@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
 import { readFileSync } from 'node:fs';
 const root=process.env.F1_ORIGINAL_ROOT||process.cwd(),task=process.cwd();
-const {createTourRailRide}=await import(root+'/src/client/engine/world/tour-rail-ride.ts');
-const {tourRailClock} = await import(root+'/src/shared/world-v4/tour-rail-clock.ts');
-const {originalRailPassenger}=await import(task+'/src/presence/policy/original-tour-rail-passenger.ts');
+const {createTourRailRide}=await import(pathToFileURL(root+'/src/client/engine/world/tour-rail-ride.ts').href);
+const {tourRailClock} = await import(pathToFileURL(root+'/src/shared/world-v4/tour-rail-clock.ts').href);
+const {originalRailPassenger}=await import(pathToFileURL(task+'/src/presence/policy/original-tour-rail-passenger.ts').href);
 const j=JSON.parse(readFileSync(root+'/assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json','utf8'));
 const stops=j.stops.map((s:any)=>({...s,distance:tourRailClock.distances[s.id]}));
 const route=createTourRailRide(j.route.samples,stops,tourRailClock.length,()=>Date.UTC(2026,0,1));

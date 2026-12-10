@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
 import {mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';import {join} from 'node:path';
 const root=process.env.F1_LEDGER_ROOT||process.cwd();
-const {createAnonymousGuestLedger}=await import(root+'/src/presence/anonymous-guest-ledger.ts');
+const {createAnonymousGuestLedger}=await import(pathToFileURL(root+'/src/presence/anonymous-guest-ledger.ts').href);
 const dir=mkdtempSync(join(tmpdir(),'town-rail-ledger-test-'));let ledger=createAnonymousGuestLedger(dir,{secureCookie:false});
 let cookie='',status=0;const res={setHeader(k:string,v:string){if(k==='Set-Cookie')cookie=v.split(';')[0]},writeHead(n:number){status=n;return this},end(){}};
 ledger.respond({method:'POST',url:'/presence/guest',headers:{'x-unwritten-guest':'1'}},res);assert.equal(status,204);assert(cookie);

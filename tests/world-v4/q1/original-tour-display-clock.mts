@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {originalTourDisplayClock} from '../../../src/client/engine/world/original-tour-display-clock.ts';
 const root=process.env.F1_ORIGINAL_ROOT||process.cwd();
-const {GraphNode}=await import(root+'/node_modules/playcanvas/build/playcanvas.mjs');
-const {createTourRailRide}=await import(root+'/src/client/engine/world/tour-rail-ride.ts');
-const {bindTourRailVisual}=await import(root+'/src/client/engine/world/tour-rail-visual.ts');
-const {tourRailClock}=await import(root+'/src/shared/world-v4/tour-rail-clock.ts');
+const {GraphNode}=await import(pathToFileURL(root+'/node_modules/playcanvas/build/playcanvas.mjs').href);
+const {createTourRailRide}=await import(pathToFileURL(root+'/src/client/engine/world/tour-rail-ride.ts').href);
+const {bindTourRailVisual}=await import(pathToFileURL(root+'/src/client/engine/world/tour-rail-visual.ts').href);
+const {tourRailClock}=await import(pathToFileURL(root+'/src/shared/world-v4/tour-rail-clock.ts').href);
 const rail=JSON.parse(readFileSync(root+'/assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json','utf8'));
 const raw=readFileSync(root+'/'+rail.asset.glb.source),pin=createHash('sha256').update(raw).digest('hex');
 const doc=JSON.parse(raw.toString('utf8',20,20+raw.readUInt32LE(12)));

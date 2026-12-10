@@ -1,3 +1,4 @@
+import {validOriginalTourTicket,type OriginalTourTicket} from '../shared/world-v4/original-tour-ticket.js';
 import {createHash,randomBytes} from 'node:crypto';
 import {closeSync,existsSync,fsyncSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -12,7 +13,7 @@ export const guestCookieName='unwritten_guest_v1';
 const ttl=30*24*60*60*1000;
 const tokenPattern=/^[A-Za-z0-9_-]{43}$/;
 const principalPattern=/^[a-f0-9]{32}$/;
-export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot}>;
+export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot;tourRail?:OriginalTourTicket}>;
 export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
 type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
  flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
@@ -21,6 +22,7 @@ const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision
 type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
 const validCheckpoint=(c:GuestCheckpoint)=>!!c&&typeof c.domain==='string'&&/^[a-z0-9][a-z0-9/-]{0,63}$/.test(c.domain)&&Number.isSafeInteger(c.revision)&&c.revision>=0&&
  (!c.foot||[c.foot.east,c.foot.north,c.foot.height,c.foot.yaw].every(Number.isFinite))&&
+ (c.tourRail===undefined||c.domain==='town'&&!!c.foot&&!c.ride&&validOriginalTourTicket(c.tourRail)&&c.tourRail.revision===c.revision)&&
  (!c.ride||isCableRideSnapshot(c.ride)&&c.ride.domain===c.domain&&c.ride.domainRevision===c.revision);
 function tokenFrom(req:IncomingMessage){
  const entries=(req.headers.cookie??'').split(';').map(v=>v.trim()).filter(v=>v.startsWith(guestCookieName+'='));
@@ -81,8 +83,18 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   return {entry,row};
  }
  function commit(principal:string,owner:object,expected:GuestCheckpoint,next:GuestCheckpoint){
+  if(expected.tourRail!==undefined||next.tourRail!==undefined)return false;
   const auth=current(principal,owner);if(!auth||!validCheckpoint(next)||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected))return false;
   if(next.revision<expected.revision||next.revision>expected.revision+1)return false;
+  write(auth.entry.hash,{...auth.row,checkpoint:structuredClone(next)});return true;
+ }
+ /** Same writer and CAS as walking; only authenticated host rail services may call this. */
+ function commitTourRail(principal:string,owner:object,expected:GuestCheckpoint,next:GuestCheckpoint,guard:()=>boolean){
+  if(expected.domain!=='town'||next.domain!=='town'||next.revision!==expected.revision||expected.ride||next.ride||
+     !expected.foot||!next.foot||!validCheckpoint(next)||Boolean(expected.tourRail)===Boolean(next.tourRail))return false;
+  if(next.tourRail&&JSON.stringify(expected.foot)!==JSON.stringify(next.foot))return false;
+  const before=current(principal,owner);if(!before||JSON.stringify(before.row.checkpoint)!==JSON.stringify(expected)||!guard())return false;
+  const auth=current(principal,owner);if(!auth||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected))return false;
   write(auth.entry.hash,{...auth.row,checkpoint:structuredClone(next)});return true;
  }
  /** Fuel grants remain monotone in F2's inventory. Only this guest row
@@ -193,7 +205,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   }
   return ids;
  }
- return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
+ return {bind,commit,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},

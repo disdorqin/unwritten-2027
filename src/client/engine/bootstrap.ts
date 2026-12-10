@@ -58,6 +58,27 @@ function backendOf(device: GraphicsDevice): Backend {
     return 'unknown';
 }
 
+type AdapterInfo = {isFallbackAdapter?:boolean; architecture?:string; description?:string; vendor?:string};
+type StartupGpu = {requestAdapter(options:{powerPreference:'high-performance'}):Promise<{info?:AdapterInfo}|null>};
+
+/** Choose before binding the main canvas. Software WebGPU may expose a
+ * usable adapter yet fail ordinary external image copies for GLB textures. */
+export async function preferCompatibleWebGlAtStartup(gpu:StartupGpu|undefined,timeoutMs=180):Promise<boolean>{
+    if(!gpu)return true;
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    try{
+        const result=await Promise.race([gpu.requestAdapter({powerPreference:'high-performance'}),
+            new Promise<undefined>(resolve=>{timer=setTimeout(()=>resolve(undefined),timeoutMs);})]);
+        if(result===null)return true;
+        const info=result?.info;
+        return info?.isFallbackAdapter===true||/swiftshader|llvmpipe|lavapipe|software raster|microsoft basic render/i.test(
+            [info?.architecture,info?.description,info?.vendor].join(' '));
+    }catch{
+        // Unknown/denied probes leave the normal device creation chain intact.
+        return false;
+    }finally{if(timer!==undefined)clearTimeout(timer);}
+}
+
 /**
  * Create the graphics device with an explicit, ordered fallback.
  * createGraphicsDevice rejects with AggregateError when all candidates fail,
@@ -66,11 +87,13 @@ function backendOf(device: GraphicsDevice): Backend {
 export async function createDevice(canvas: HTMLCanvasElement, preferred: 'auto' | 'webgpu' | 'webgl2'): Promise<{ device: GraphicsDevice; diagnostics: DeviceDiagnostics }> {
     const attempted: string[] = [];
     const errors: unknown[] = [];
+    const compatible=preferred==='auto'&&await preferCompatibleWebGlAtStartup(
+        (globalThis.navigator as Navigator&{gpu?:StartupGpu}|undefined)?.gpu);
     const chains: string[][] = preferred === 'webgpu'
         ? [[DEVICETYPE_WEBGPU]]
         : preferred === 'webgl2'
             ? [[DEVICETYPE_WEBGL2]]
-            : [[DEVICETYPE_WEBGPU], [DEVICETYPE_WEBGL2]];
+            : compatible ? [[DEVICETYPE_WEBGL2]] : [[DEVICETYPE_WEBGPU], [DEVICETYPE_WEBGL2]];
 
     for (const chain of chains) {
         attempted.push(chain.join('+'));
