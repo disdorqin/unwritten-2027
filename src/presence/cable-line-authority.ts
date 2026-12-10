@@ -60,6 +60,16 @@ export function createCableLineAuthority(now:()=>number=Date.now,storage?:CableL
   const listeners = new Set<(frame: CableLineFrame) => void>();
   const localActor={};
   const weightOwners:Partial<Record<Za36CableRepairLine,object>>={};
+  // A transient disk failure on disconnect must not strand an object-owned
+  // weight forever. Retry on the next hello or repair, but never grant it.
+  const pendingReturns=new Set<Za36CableRepairLine>();
+  function returnDetached(line:Za36CableRepairLine){
+    if(!pendingReturns.has(line))return true;
+    const before=checkpoint(line);
+    if(!lines[line].returnCarriedWeight())return false;
+    try{save();}catch{rollback(line,before);return false;}
+    pendingReturns.delete(line);delete weightOwners[line];publish(line,false);return true;
+  }
   function publish(line:Za36CableRepairLine,opened:boolean){const accepted=frame(line,opened);for(const listener of [...listeners])listener(accepted);return accepted;}
   function flags(): CableLineFlags {
     return {
@@ -81,15 +91,16 @@ export function createCableLineAuthority(now:()=>number=Date.now,storage?:CableL
     },
     snapshot: (line: Za36CableRepairLine) => lines[line].snapshot(),
     snapshotFor(line:Za36CableRepairLine,actor:object){const s=lines[line].snapshot();return {...s,carriedBySelf:s.carriedWeight!==null&&weightOwners[line]===actor};},
-    releaseActor(actor:object){for(const line of [1,2] as const){if(weightOwners[line]!==actor)continue;const before=checkpoint(line);if(lines[line].returnCarriedWeight()){try{save();}catch{rollback(line,before);continue;}delete weightOwners[line];publish(line,false);}}},
+    releaseActor(actor:object){for(const line of [1,2] as const)if(weightOwners[line]===actor){pendingReturns.add(line);returnDetached(line);}},
     /** The frame a newly connected client needs for one line. */
-    hello: (line: Za36CableRepairLine) => frame(line, false),
+    hello: (line: Za36CableRepairLine) => {returnDetached(line);return frame(line,false);},
     /**
      * Apply one client repair event. Rejected events produce no frame
      * (nothing changed, nothing to broadcast); accepted events return
      * the frame to broadcast, with openedNow set exactly once per line.
      */
     applyEvent(line: Za36CableRepairLine, event: Za36CableRepairEvent, actor:object=localActor): CableLineFrame | undefined {
+      if(!returnDetached(line))return undefined;
       if(event.kind==='hang-weight'&&weightOwners[line]!==actor)return undefined;
       const epoch=now();
       if(!Number.isSafeInteger(epoch)||epoch<0)return undefined;
