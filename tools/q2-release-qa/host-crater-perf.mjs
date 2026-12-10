@@ -27,7 +27,7 @@ const ledger = resolve(root, '.qa-run/cr-' + Date.now());
 mkdirSync(ledger, { recursive: true });
 const env = { ...process.env, PRESENCE_PORT: String(port), PRESENCE_PERSISTENT_GUESTS: 'on',
   PRESENCE_UNIFIED_DOMAINS: 'on', PRESENCE_HOST: '127.0.0.1',
-  PRESENCE_LOCAL_WEB_DIR: resolve(root, 'dist/client'),
+  PRESENCE_LOCAL_WEB_DIR: process.env.PRESENCE_LOCAL_WEB_DIR || resolve(root, 'dist/client'),
   PRESENCE_LOCAL_ASSET_DIR: resolve(root, 'assets-source/world-v4/legacy'),
   PRESENCE_GUEST_LEDGER_DIR: ledger, JA02_TAG: 'crater-perf' };
 const serverLog = [];
@@ -40,7 +40,7 @@ let browser;
 try {
   const deadline = Date.now() + 180000;
   while (Date.now() < deadline) { try { if ((await fetch(`http://127.0.0.1:${port}/healthz`)).ok) break; } catch {} await new Promise(r => setTimeout(r, 400)); }
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH,headless:true} : {channel:'chrome',headless:true});
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   page.on('pageerror', e => report.errors.push(String(e).slice(0, 200)));
   page.on('console', m => { if (m.type() === 'error' && !/favicon/i.test(m.text())) report.errors.push(m.text().slice(0, 200)); });
@@ -158,11 +158,12 @@ try {
   if (!route.length) throw new Error('no walkable route to the crater seam');
 
   for (const p of route.slice(1)) await walkTo(p.east, p.north, 0.2);
-  await walkTo(0.6, 180, 0.15);
+  await walkTo(0.6,targetNorth,0.15);
   report.atSeam = await read();
   await cross('west', -Math.PI / 2);
   await page.waitForTimeout(1500);
   report.entered = await read();
+  if(report.entered.domain!=='west'||report.entered.westMounted<1)throw Error('west crossing not confirmed after the ordinary approach');
 
   const sample = async (name, ms, turn) => {
     // Collect whole rAF intervals only. Input is sent through the same trusted
