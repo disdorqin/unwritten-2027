@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "testedSha": "1de2ef6d6902e70d090313c8d7ca1195f49e660d",
+  "testProfile": "Isolated original signed package; single near-stock Chromium with SwiftShader, ordinary entry, empty guest ledger, keyboard and real clock; not hardware performance.",
+  "outcome": "FAIL before boarding",
+  "rootEvidenceSha256": "de2598b3df6a95b2cc4f83502bc9c44f38ef66d3d3fec0e5ef7cb32714e98d6d",
+  "command": "node node_modules/@playwright/test/cli.js test -c playwright.config.cjs",
+  "host": "Eleven original stops and valid exits certified, fresh guest connected to isolated native WS.",
+  "start": {
+    "east": 223,
+    "north": 180,
+    "height": 12,
+    "yaw": 0,
+    "pitch": 0,
+    "grounded": true
+  },
+  "route": [
+    {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    {
+      "east": 232,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 241,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 250,
+      "north": 181.5,
+      "height": 12
+    },
+    {
+      "east": 257.5,
+      "north": 186,
+      "height": 11.320199012756348
+    },
+    {
+      "east": 262,
+      "north": 177,
+      "height": 10.181
+    },
+    {
+      "east": 262,
+      "north": 172.5,
+      "height": 10.094
+    },
+    {
+      "east": 269.5,
+      "north": 172.5,
+      "height": 15.479521684999819
+    },
+    {
+      "east": 272.5,
+      "north": 175.5,
+      "height": 15.91
+    },
+    {
+      "east": 271.5,
+      "north": 180,
+      "height": 15.91
+    }
+  ],
+  "last": {
+    "east": 226.87524877128166,
+    "north": 180.00308596508577,
+    "height": 12,
+    "yaw": 1.5700000000000003,
+    "pitch": 0,
+    "grounded": true
+  },
+  "legs": [
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 226.87524877128166,
+        "north": 180.00308596508577,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    },
+    {
+      "target": [
+        232,
+        180
+      ],
+      "at": {
+        "east": 226.87524877128166,
+        "north": 180.00308596508577,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      },
+      "blocked": 0
+    }
+  ],
+  "http": [],
+  "errors": [],
+  "reason": "Original guard treated a single unchanged input sample as an impassable wall, despite blocker count staying at zero. Does not prove there is no geometry blocker. No ride signed.",
+  "nextHarness": "252a9d6ffeeb39b87c379af43c375ae2c1cbb044",
+  "regression": "5/5 frame-progress checks; 1 test discovered; patch applies cleanly. Full real rerun pending."
+}

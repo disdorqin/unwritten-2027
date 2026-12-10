@@ -1,0 +1,84 @@
+--- a/tests/browser/d-original-tour-play.spec.ts
++++ b/tests/browser/d-original-tour-play.spec.ts
+@@ -5,8 +5,15 @@
+ import {resolve} from 'node:path';
+ import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
+ import {readCandidateFoot} from '../../src/presence/candidate-motion-wire';
++// Count engine updates, not Playwright polls. A hard real deadline still detects a frozen renderer.
++function classifyStationProgress(stall:{frames:number;since:number},before:number,after:number,moved:number,now:number){
++ if(!Number.isFinite(before)||!Number.isFinite(after)||after<before)throw Error('invalid engine frame counter');
++ if(moved>=.005)return {frames:0,since:0};
++ if(after===before)return stall;
++ return {frames:stall.frames+after-before,since:stall.since||now};
++}
+ test('ordinary plaza spawn to original station, real train and next-stop exit',async({page})=>{
+- test.setTimeout(220000);
++ test.setTimeout(1100000);
+  const out=resolve(process.env.JA02_EVIDENCE_DIR!),source=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
+  await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[],authority:[],acceptedFeet:[]};
+  const save=()=>writeFile(resolve(out,'d-original-tour-play.json'),JSON.stringify(evidence,null,2));
+@@ -17,7 +24,7 @@
+   ws.on('framereceived',f=>{if(typeof f.payload!=='string'){const p=readCandidateFoot(f.payload);if(p)evidence.acceptedFeet.push({revision:p.revision,seq:p.record.seq,east:p.record.east/100,north:p.record.north/100,height:p.record.height/100});return;}try{const m=JSON.parse(f.payload);if(m.type==='tour-rail-runtime')evidence.runtime.push(m);if(['tour-rail-result','tour-rail-dock','world-domain-motion-status','world-domain-foot','world-domain-motion-correction'].includes(m.type))evidence.authority.push(m);}catch{}});
+  });
+  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s?.presence)return null;const p=s.sim.pose,d=s.presence.currentDomain;
+-  return {pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
++  return {frame:s.host.app.frame,pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
+     restored:s.presence.restoredWorldFoot,locked:s.presence.legacyTransportLocked,offer:s.presence.tourOffer??null,seat:s.presence.occupiedTourSeat??null,
+     clock:s.presence.cableServerNow(),blocked:s.sim.blockedCount,ready:!!s.support.query({east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24,domainId:d})&&s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,log:s.log};
+  });
+@@ -30,12 +37,23 @@
+   }
+  }
+  async function walk(east:number,north:number,tolerance=.20){
+-  for(let i=0;i<35;i++){
++  const deadline=Date.now()+95000;let stall={frames:0,since:0};
++  while(Date.now()<deadline){
+    const p=(await read())!.pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
+    await face(Math.atan2(east-p.east,north-p.north));
+-   await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2000,d/7.5*850)));await page.keyboard.up('w');await page.waitForTimeout(70);
+-   const q=(await read())!;evidence.legs.push({target:[east,north],at:q.pose,blocked:q.blocked});
+-   if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001)throw Error('ordinary station approach blocked '+JSON.stringify(q.pose));
++   // Drive from observed player motion, not nominal 60fps. One skipped paint
++   // is not a wall. Stop on target, overshoot, or repeated real blocked frames.
++   const before=(await read())!,end=Date.now()+2800;let best=d,after=before;
++   await page.keyboard.down('w');
++   try{do {
++    await page.waitForTimeout(Math.max(12,Math.min(80,best*30)));
++    after=(await read())!;const left=Math.hypot(east-after.pose.east,north-after.pose.north);
++    if(left<tolerance||left>best+.08)break;best=Math.min(best,left);
++   }while(Date.now()<end);}finally{await page.keyboard.up('w');}
++   evidence.legs.push({target:[east,north],at:after.pose,blocked:after.blocked});
++   const moved=Math.hypot(after.pose.east-p.east,after.pose.north-p.north);
++   stall=classifyStationProgress(stall,before.frame,after.frame,moved,Date.now());
++   if(stall.frames>=12&&Date.now()-stall.since>=4500)throw Error('ordinary approach stuck after rendered frames '+JSON.stringify({at:after.pose,frames:stall.frames,blocked:after.blocked}));
+   }throw Error('ordinary station approach exhausted');
+  }
+  try{
+@@ -109,17 +127,22 @@
+   }
+   const next=source.clockAt(Date.now()).timetable('plaza');evidence.waitSeconds=next.seconds;
+   // Keep natural wall time. Do not alter the shared timetable to hide a failure.
+-  if(next.seconds>120)throw Error('station reached, natural timetable wait exceeds isolated test budget: '+next.seconds);
+-  await expect.poll(async()=>(await read())?.offer,{timeout:Math.min(132000,(next.seconds+13)*1000),intervals:[150,250,500]}).toBe('board');
++  await expect.poll(async()=>(await read())?.offer,{timeout:(source.clockAt(Date.now()).cycleSeconds+15)*1000,intervals:[150,250,500]}).toBe('board');
+   await page.keyboard.press('e');
+   await expect.poll(async()=>!!(await read())?.seat,{timeout:6000}).toBe(true);evidence.board=await read();await save();
+   const startSeat=evidence.board.seat;
+   await expect.poll(async()=>{const p=await read();return !!(p?.locked&&p.seat&&Math.hypot(p.seat.east-startSeat.east,p.seat.north-startSeat.north)>8);},{timeout:30000}).toBe(true);
+-  evidence.moving=await read();await save();
++  evidence.moving=await read();await page.keyboard.press('e');await page.waitForTimeout(300);expect((await read())?.locked).toBe(true);expect((await read())?.seat).toBeTruthy();evidence.movingExitDenied=await read();await save();
+   await expect.poll(async()=>(await read())?.offer,{timeout:35000,intervals:[150,250]}).toBe('exit');
+   await page.keyboard.press('e');
+   await expect.poll(async()=>{const p=await read();return !!(p?.status==='connected'&&!p.locked&&p.ready&&p.pose.grounded&&Math.hypot(p.pose.east-336,p.pose.north-242.5)<3&&Math.abs(p.pose.height-25.76)<.06);},{timeout:15000}).toBe(true);
+   evidence.landed=await read();expect(evidence.actions.map((x:any)=>x.action)).toEqual(['board','exit']);
+-  expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+- }finally{await page.keyboard.up('w').catch(()=>{});evidence.final=await read().catch(()=>null);await save();console.log('F7_ORIGINAL_TOUR_PLAY '+JSON.stringify({start:evidence.start,plan:evidence.plan,atStation:evidence.atStation,waitSeconds:evidence.waitSeconds,board:evidence.board,moving:evidence.moving,landed:evidence.landed,final:evidence.final,errors:evidence.errors,http:evidence.http,legs:evidence.legs.slice(-8)}));}
++  const landed=evidence.landed;await page.reload({waitUntil:'domcontentloaded'});await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.cover&&p.restored&&Math.hypot(p.restored.east-landed.pose.east,p.restored.north-landed.pose.north)<.35);},{timeout:50000}).toBe(true);evidence.reconnected=await read();await save();
++  const cycle=source.clockAt(Date.now()).cycleSeconds;
++  await expect.poll(async()=>(await read())?.offer,{timeout:(cycle+15)*1000}).toBe('board');await page.keyboard.press('e');await expect.poll(async()=>!!(await read())?.seat,{timeout:6000}).toBe(true);
++  await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.offer==='exit'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe(true);
++  await page.keyboard.press('e');await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.locked&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<4);},{timeout:15000}).toBe(true);
++  evidence.returned=await read();expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
++ }finally{await page.keyboard.up('w').catch(()=>{});evidence.final=await read().catch(()=>null);evidence.resources=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>({path:new URL(e.name).pathname,duration:e.duration}))).catch(()=>null);evidence.stageHistory=await page.evaluate(()=>(window as any).__uw4Slice?.containers?.assetStageHistory??null).catch(()=>null);await save();console.log('F7_ORIGINAL_TOUR_PLAY '+JSON.stringify({start:evidence.start,plan:evidence.plan,atStation:evidence.atStation,waitSeconds:evidence.waitSeconds,board:evidence.board,moving:evidence.moving,landed:evidence.landed,final:evidence.final,errors:evidence.errors,http:evidence.http,legs:evidence.legs.slice(-8)}));}
+ });
++
