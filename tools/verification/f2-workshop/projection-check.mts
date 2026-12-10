@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import{originalCraterPack,observeOriginalTurnout}from'../../../src/shared/crater-workshop-projection.ts';
+const b={cores:{stardust:2,scrap:0}};assert.deepEqual(originalCraterPack(b,null)?.canEquip,['stardust']);assert.deepEqual(originalCraterPack(undefined,null)?.canEquip,[]);assert.deepEqual(originalCraterPack(b,{id:9,kind:'stardust'})?.canEquip,[]);assert.equal(b.cores.stardust,2);
+const site={east:-37,north:165.5,height:10.7773},o={domain:'west',certified:true,receivedAt:100,foot:site},s={revision:3,thrown:true};
+assert.deepEqual(observeOriginalTurnout(s,o,101,10,site),{station:'turnout',revision:3,thrown:true});assert.equal(observeOriginalTurnout(s,o,1101,10,site),undefined);assert.equal(observeOriginalTurnout(s,{...o,foot:{...site,height:34}},101,10,site),undefined);
+assert.equal(observeOriginalTurnout(s,{...o,domain:'town'},101,10,site),undefined);console.log('own bag / no duplication / nearby public-only / stale / stacked floor / domain: pass');
