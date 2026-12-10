@@ -1,0 +1,77 @@
+--- a/src/client/engine/network/formal-presence.ts
++++ b/src/client/engine/network/formal-presence.ts
+@@ -103,6 +103,8 @@
+   /** Domains present in this candidate's indexed world. Server authority still decides transfers. */
+   knownDomains?: ReadonlySet<string>;
+   candidateMotion?:boolean;
++  /** WS pose sampling only: 10 Hz by default; experimental A/B caps. */
++  wsMotionHz?:10|15|20;
+   /** Revalidate the latest local foot at the actual wire boundary. Undefined
+    * means withhold this sample, including forced interaction publication. */
+   certifyOutgoingFoot?(domain:string,foot:Readonly<PresencePose>):PresencePose|undefined;
+@@ -145,7 +147,6 @@
+ }
+ 
+ const OPEN = 1;
+-const sampleInterval = 0.1; // WS: 10 Hz, matching town-presence.ts.
+ const retryDelays = [1000, 2000, 5000, 10000, 30000] as const;
+ const maximumBufferedBytes = 1024;
+ 
+@@ -255,7 +256,9 @@
+   private receivingFrom: 'ws' | 'poll' = 'ws';
+   private readonly pollRttSamples: number[] = [];
+ 
++  private readonly wsSampleInterval:number;
+   constructor(private readonly options: FormalPresenceOptions) {
++    const hz=options.wsMotionHz;this.wsSampleInterval=hz===15||hz===20?1/hz:.1;
+     this.getName = typeof options.name === 'function' ? options.name : () => options.name as string;
+     this.socketFactory = options.socketFactory ?? ((url: string) => new WebSocket(url) as unknown as WebSocketLike);
+     // Bind the receiver: bare `fetch` invoked as a method throws
+@@ -882,7 +885,7 @@
+     const active = this.socket;
+     if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
+     this.remaining -= dt;
+-    const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
++    const interval = this.poll ? pollSampleIntervalSeconds : this.wsSampleInterval;
+     if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
+     this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
+     const registration = wireDomains.get(this.domain);
+--- a/tests/server/d-a05-real-connection-load.test.ts
++++ b/tests/server/d-a05-real-connection-load.test.ts
+@@ -22,6 +22,9 @@
+  throw Error('real connection load timeout');
+ }
+ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconnect',{timeout:235000},async()=>{
++ const wsHz=Number(process.env.D_A05_WS_HZ??10),pumpMs=Number(process.env.D_A05_PUMP_MS??100);
++ assert(wsHz===10||wsHz===15||wsHz===20);
++ assert(Number.isInteger(pumpMs)&&pumpMs>=10&&pumpMs<=100&&pumpMs*wsHz<=1000,'input pump must support the tested WS cadence');
+  const optimized=process.env.D_A05_CANDIDATE_MOTION==='on';
+  const fullDuration=Number(process.env.D_A05_LOAD_64_MS??60000);
+  assert(Number.isInteger(fullDuration)&&fullDuration>=10000&&fullDuration<=60000);
+@@ -84,7 +87,7 @@
+   function add(i:number){
+    const poll=i%8===1,created=performance.now();
+    const g:G={client:null as unknown as FormalPresenceClient,poll,cookie:'',sent:0,accepted:0,snapshots:0,snapshotBytes:0,gaps:[],pollMs:[],maxActors:0,maxSnapshotRecords:0,active:true,zodiacGaps:[],nearFrames:0,nearRecords:0,fullFrames:0,nearActorGaps:[],actorTimes:new Map()};
+-   g.client=new FormalPresenceClient({name:'Dload-'+i,origin,knownDomains:new Set(['town']),visibility:()=> 'visible',candidateMotion:optimized,
++   g.client=new FormalPresenceClient({name:'Dload-'+i,origin,knownDomains:new Set(['town']),visibility:()=> 'visible',candidateMotion:optimized,wsMotionHz:wsHz,
+     fetchImpl:async(input,init)=>{
+      const headers=new Headers(init?.headers);if(g.cookie)headers.set('cookie',g.cookie);
+      const start=performance.now(),url=typeof input==='string'?new URL(input,origin):input;
+@@ -129,7 +132,7 @@
+     g.client.sample(true,east,north,f.height,f.yaw);g.client.update(dt);
+     g.maxActors=Math.max(g.maxActors,g.client.remoteActors().length);
+    }
+-  },100);
++  },pumpMs);
+   const stages:any[]=[];
+   for(const target of [2,8,16,64]){
+    while(guests.length<target){const start=guests.length;for(let i=start;i<Math.min(start+8,target);i++)add(i);
+@@ -155,7 +158,7 @@
+    assert(diffs.every(d=>d.sent>0&&d.accepted>0&&d.snapshots>0));
+    assert(guests.every(g=>g.client.onlineCount===target&&g.client.remoteActors().length<=MAX_VISIBLE));
+    const sum=(k:'sent'|'accepted'|'snapshots'|'bytes')=>diffs.reduce((n,d)=>n+d[k],0);
+-   const result={online:target,ws:guests.filter(g=>!g.poll).length,poll:guests.filter(g=>g.poll).length,durationMs:performance.now()-start,
++   const result={wsHz,pumpMs,online:target,ws:guests.filter(g=>!g.poll).length,poll:guests.filter(g=>g.poll).length,durationMs:performance.now()-start,
+     tiersSeen:[...tiersSeen],sent12B:sum('sent'),acceptedPoseEchoes:sum('accepted'),snapshots:sum('snapshots'),snapshotBytes:sum('bytes'),
+     nearFrames:diffs.reduce((n,d)=>n+d.nearFrames,0),nearRecords:diffs.reduce((n,d)=>n+d.nearRecords,0),fullFrames:diffs.reduce((n,d)=>n+d.fullFrames,0),nearActorGapP95Ms:percentile(diffs.flatMap(d=>d.nearActorGaps),.95),
+     wsInputGapP95Ms:percentile(sourceGap.slice(sourceAt),.95),wsToNearObserverP95Ms:percentile(wsDelivery.slice(deliveryAt),.95),matchedNearWsRecords:wsDelivery.length-deliveryAt,

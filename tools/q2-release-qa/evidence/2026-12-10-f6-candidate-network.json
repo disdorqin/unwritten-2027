@@ -1,0 +1,95 @@
+{
+  "base": "d542aae700504784ce42d9c7fd5c3c65fa1ba033",
+  "environment": "Node 22.22.0, synthetic localhost clients, real mounted Node authority, disposable ledger; shared cloud machine; no real browser, WAN or production Docker",
+  "recipe": "D_A05_CANDIDATE_MOTION=on D_A05_LOAD_64_MS=60000 node --import tsx --test tests/server/d-a05-real-connection-load.test.ts",
+  "arms": {
+    "baseline": "unmodified d542, original 100ms pump",
+    "hz-10/15/20": "same d542, experimental 20ms pump and per-client frequency, no production defaults changed",
+    "fast": "d542 plus one-line zero/singleton selection fast path, original 100ms pump"
+  },
+  "experimentalHarnessSha256": "dfd0e626d2c5bdbeeefd274870c230b6241a907049531ba614212087b6a09e5c",
+  "runs": {
+    "baseline": {
+      "result": "pass capacity and recovery",
+      "bytesPerSecondP95": 304161.8,
+      "online": 64,
+      "ws": 56,
+      "poll": 8,
+      "msAt64": 60392.26,
+      "wireToObserverP95Ms": 99.362,
+      "matchedNearRecords": 141875,
+      "acceptedPoseEchoes": 33508,
+      "inputsSent": 33508,
+      "capacity65Http": 503,
+      "recoveredSameIdentity": true,
+      "protocolErrors": 0,
+      "rawEvidenceSha256": "5c179455e493e96b80fdf9c0d0b92fb1802f14d4d91d66b110d837e9657454ed"
+    },
+    "hz-10": {
+      "result": "pass capacity and recovery",
+      "bytesPerSecondP95": 323474.2,
+      "online": 64,
+      "ws": 56,
+      "poll": 8,
+      "msAt64": 60382.91,
+      "wireToObserverP95Ms": 115.138,
+      "matchedNearRecords": 138987,
+      "acceptedPoseEchoes": 33405,
+      "inputsSent": 33567,
+      "capacity65Http": 503,
+      "recoveredSameIdentity": true,
+      "protocolErrors": 0,
+      "rawEvidenceSha256": "b34b4d4ec59341d3cd3ee75decdf9d8e07787fadd4910b5d28064b6967d5398f"
+    },
+    "hz-15": {
+      "result": "failed; 57 online within 64-seat test, no full near percentile",
+      "lastCompletedStage": 16,
+      "logSha256": "05bba42d8711b9d1d380ef12963dc28b455913148d4170ca625584bfa0eef5e0"
+    },
+    "hz-20": {
+      "result": "pass capacity and recovery",
+      "bytesPerSecondP95": 293167.4,
+      "online": 64,
+      "ws": 56,
+      "poll": 8,
+      "msAt64": 60104.19,
+      "wireToObserverP95Ms": 145.127,
+      "matchedNearRecords": 130842,
+      "acceptedPoseEchoes": 32455,
+      "inputsSent": 59884,
+      "capacity65Http": 503,
+      "recoveredSameIdentity": true,
+      "protocolErrors": 0,
+      "rawEvidenceSha256": "570508dcaf85140ab3f551bdaacb3ab6dbe6ffe2ee8d154f3c9ffa8938f1087e"
+    },
+    "fast": {
+      "result": "pass capacity and recovery",
+      "bytesPerSecondP95": 303665,
+      "online": 64,
+      "ws": 56,
+      "poll": 8,
+      "msAt64": 60244.96,
+      "wireToObserverP95Ms": 100.608,
+      "matchedNearRecords": 141222,
+      "acceptedPoseEchoes": 33264,
+      "inputsSent": 33264,
+      "capacity65Http": 503,
+      "recoveredSameIdentity": true,
+      "protocolErrors": 0,
+      "rawEvidenceSha256": "9d7947f008beb327395ddd59e6bda96541c30e049566cc10eeb392043eed5a60"
+    }
+  },
+  "selectorOnlyMicrobenchmark": {
+    "bothEquivalent": true,
+    "iterations": 500000,
+    "rounds": 9,
+    "workload": "alternating empty/singleton; same 6-record wire budget",
+    "medianMs": [
+      78.97471399999995,
+      9.896489999999972
+    ],
+    "sink": 4500000
+  },
+  "additionalRegressions": "44/44 release QA; 35/35 static cache, WS/POLL recovery and overload/reliable events; 2/2 near rotation unit tests; 1/1 nested backup test",
+  "decision": "Keep production default 10Hz. A single lower measurement is not proof of stable low latency; no aggregate 100x or production certification."
+}

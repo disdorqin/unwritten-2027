@@ -15,3 +15,11 @@ test('dense near traffic rotates dirty record capacity while protecting nearest 
  assert.equal(seen.size,48);
  assert.deepEqual(planNearMotion(rows.slice(30,32),cursor,6).selected.map(r=>r.id),[31,32]);
 });
+
+test('empty and singleton updates never spend a rotation slot or alias the input',()=>{
+ for(const rows of [[],[{id:9,rank:0}]]){
+  const plan=planNearMotion(rows,7,1);
+  assert.deepEqual(plan,{selected:rows,nextCursor:7});assert.notEqual(plan.selected,rows);
+  assert.throws(()=>planNearMotion(rows,7,0));
+ }
+});
