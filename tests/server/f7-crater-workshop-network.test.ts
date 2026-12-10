@@ -43,6 +43,9 @@ test('native west workshop: real WS and POLL accept exact view, commit once and 
   ws.send(JSON.stringify(view('ws-view',1)));const prepared=await wait(()=>frames.find(f=>f.type==='crater-workshop-view'&&f.requestId==='ws-view'));assert.equal(prepared.station,'turnout');
   ws.send(JSON.stringify(action('ws-view',prepared.revision)));const receipt=await wait(()=>frames.find(f=>f.type==='crater-workshop-receipt'&&f.requestId==='ws-view'));assert(receipt.accepted);assert.notEqual(receipt.revision,receipt.beforeRevision);
   assert.equal(inventory.craterStock(binding.principal)?.revision,1);
+  const display=await wait(()=>frames.find(f=>f.type==='crater-workshop-display'&&f.state?.revision===1&&f.state.workshop.track.thrown));
+  assert.deepEqual(display.state.pack,{cores:{stardust:0,scrap:0,rubble:0},held:null,canEquip:[]});
+  assert.equal('requestId' in display,false);assert.equal('principal' in display.state,false);
   ws.send(JSON.stringify(action('ws-view',prepared.revision)));await wait(()=>frames.filter(f=>f.type==='crater-workshop-receipt'&&f.requestId==='ws-view').length===2);assert.equal(inventory.craterStock(binding.principal)?.revision,1);
   ws.close();await once(ws,'close');await delay(100);
   const joined=await (await post('/presence/poll/join',cookie,{name:'F7-workshop-reconnect'})).json() as any;assert(joined.session);
@@ -70,7 +73,12 @@ test('native west workshop: real WS and POLL accept exact view, commit once and 
     assert(client.requestCraterWorkshop({kind:'operate',station:'turnout'},pitch));
     const end=Date.now()+3500;while(!events.some(e=>e.type==='crater-workshop-receipt')&&Date.now()<end){client.sample(true,foot.east,foot.north,foot.height,foot.yaw,true);client.update(.1);await delay(35);}
     const receipt=events.find(e=>e.type==='crater-workshop-receipt');assert(receipt?.accepted,JSON.stringify(events.slice(-5)));
-    assert.equal(inventory.craterStock(binding.principal)?.revision,pollOnly?4:3);
+    const expected=pollOnly?4:3;
+    assert.equal(inventory.craterStock(binding.principal)?.revision,expected);
+    const until=Date.now()+3000;
+    while(client.craterWorkshopDisplay?.revision!==expected&&Date.now()<until){client.update(.1);await delay(35);}
+    const display=client.craterWorkshopDisplay;assert.equal(display?.revision,expected);assert.equal(display?.workshop.track.thrown,!pollOnly);
+    assert.deepEqual(display?.pack.canEquip,[]);
    }finally{client.close();for(const socket of sockets)socket.terminate();await delay(180);}
   }
   console.log('Native west turnout: actual FormalPresence WS/POLL and direct duplicate receipt verification, four durable commits, fixture saved foot, not ordinary walk');

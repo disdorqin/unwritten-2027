@@ -1,5 +1,7 @@
 import { zodiacOrbitIdleMs } from './mounted-zodiac-runtime.js';
 import {createCraterWorkshopPresence} from './crater-workshop-presence.js';
+import {craterDisplayNear,craterDisplayIntervalMs,type CraterWorkshopFrame} from '../shared/crater-workshop-display-wire.js';
+import {createCalibration,bellowsBand} from '../shared/crater-surface-play.js';
 import {createWorkshopAim} from '../shared/crater-workshop-aim.js';
 import {townDayMs} from '../shared/town-night-window.js';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
@@ -1995,7 +1997,42 @@ export async function createPresenceServer(options: Options = {}) {
         mounted:()=>!!craterContact(p),accepted:()=>craterContact(p),send:m=>send(p,JSON.stringify(m))});
       craterPorts.set(p,port);
     }
-    try{port.event(m);}catch{port.clear();}
+    try{if(port.event(m))craterDisplayCache=undefined;}catch{port.clear();}
+  }
+  // Bounded, read-only display. Stationary observers need no extra movement
+  // heartbeat; the last accepted anchor remains valid until a correction,
+  // transport owner, revision or domain change. This is NOT an action lease.
+  const craterDisplaySent=new WeakMap<Peer,{next:number;sequence:number;revision:number;visible:boolean}>();
+  let craterDisplayCache:{at:number;day:number;machine:import('./crater-workshop-machines.js').CraterMachines|undefined}|undefined;
+  function publishCraterDisplay(p:Peer){
+    const mount=options.craterWorkshop;
+    if(!mount||p.worldDomain!=='west'||!p.guestPrincipal)return;
+    const t=now(),last=craterDisplaySent.get(p),s=last?.revision===p.worldRevision?last:{next:0,sequence:0,revision:p.worldRevision,visible:false};
+    if(t<s.next)return;s.next=t+craterDisplayIntervalMs;craterDisplaySent.set(p,s);
+    const a=craterAnchors.get(p);
+    let snapshot:import('../shared/crater-workshop-display-wire.js').CraterDisplaySnapshot|null=null;
+    if(a&&a.record===p.record&&a.revision===p.worldRevision&&p.recordAt!==undefined&&!p.dropReason&&p.guestCheckpoint?.domain==='west'&&p.guestCheckpoint.revision===p.worldRevision&&!p.guestAir&&!pendingPresentation(p)&&
+       craterDisplayNear(a.foot,mount.sites)&&!trainLocked(p)&&!p.guestCheckpoint?.ride&&!cableRideStore.get(String(p.id))&&!cableRideQueues.has(String(p.id))&&
+       !spaceBlocks(p)&&!flightBlocks(p)&&!goalBBlocked(p)&&options.anonymousGuest?.principal(p.guestPrincipal,p)===p.guestPrincipal){
+      const wall=wallNow(),day=Math.max(0,Math.floor((wall-mount.dawnEpoch)/townDayMs));
+      const stock=mount.inventory.craterStock(p.guestPrincipal),pack=mount.inventory.craterPack(p.guestPrincipal);
+      if(stock&&pack){
+       if(!craterDisplayCache||craterDisplayCache.day!==day||wall<craterDisplayCache.at||wall-craterDisplayCache.at>=craterDisplayIntervalMs){
+        craterDisplayCache={at:wall,day,machine:mount.inventory.craterMachines(day,wall)};
+       }
+       const m=craterDisplayCache.machine;
+       if(m){const workshop:CraterWorkshopFrame={dayIndex:day,bellows:{pressure:m.pressure,stroke:m.pressure,heldMs:m.heldMs,cast:m.cast,inBand:m.pressure>=bellowsBand.low&&m.pressure<=bellowsBand.high},calibration:{angles:m.angles,locked:createCalibration(day,m.angles).locked()},scale:{kg:stock.scaleKg},sorting:{bins:stock.bins},track:{thrown:m.thrown}};
+        snapshot={revision:stock.revision,workshop,pack};}
+      }
+    }
+    if(!snapshot&&!s.visible)return;
+    const wire=JSON.stringify({type:'crater-workshop-display',domainRevision:p.worldRevision,sequence:s.sequence+1,state:snapshot});
+    if(Buffer.byteLength(wire)>1024)return;
+    if(p.transport==='poll'){
+      const i=p.outbox.findIndex(f=>f.t==='text'&&f.d.startsWith('{"type":"crater-workshop-display",'));
+      if(i>=0){const [old]=p.outbox.splice(i,1);if(old?.t==='text')p.outboxBytes-=Buffer.byteLength(old.d);}
+    }
+    if(send(p,wire)){s.sequence++;s.visible=!!snapshot;}
   }
   const zodiacCheckedAt=new WeakMap<Peer,number>();
   const zodiacPublished=new WeakMap<Peer,SnapshotPublication>();
@@ -2922,7 +2959,7 @@ export async function createPresenceServer(options: Options = {}) {
         options.mountedZodiac.observe(contacts,connected);
       }
     }catch{/* storage failure */}
-    for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);publishCableDockHint(peer);publishCableStationScene(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
+    for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);publishCableDockHint(peer);publishCableStationScene(peer);try{publishCraterDisplay(peer);}catch{/* display never grants */}refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<string, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     const displayed=new Map<Peer,PresenceRecord>();

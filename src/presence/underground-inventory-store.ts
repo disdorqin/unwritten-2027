@@ -1,3 +1,4 @@
+import {originalCraterPack} from '../shared/crater-workshop-projection.js';
 import type {MachineIntent} from './crater-workshop-machines.js';
 import {applyCraterMachine,readCraterMachines,applyCraterStock,readCraterStock,validCraterStock,type CraterStock,type StockIntent} from './crater-workshop-stock.js';
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -93,6 +94,7 @@ export function createUndergroundInventoryStore(dir:string){
    if(!guard())return false;const next=structuredClone(state);if(!applyCraterMachine(next,id,revision,day,at,intent))return false;save(next);return true;
   },
   craterStock(id:string){return readCraterStock(state,id);},
+  craterPack(id:string){if(!principal(id))return;const stock=readCraterStock(state,id);return stock&&originalCraterPack(state.players[id],stock.held);},
   transactCraterStock(id:string,revision:number,intent:StockIntent,guard:()=>boolean){
    if(!guard())return false;const next=structuredClone(state);if(!applyCraterStock(next,id,revision,intent))return false;save(next);return true;
   },
