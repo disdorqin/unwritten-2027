@@ -6,6 +6,7 @@ test('nearby public machine and own pack projections are bounded, revision-scope
  let now=100;const b=createCraterDisplayReader(()=>now),msg={domainRevision:2,sequence:1,state};
  assert.deepEqual(parseCraterDisplaySnapshot(state),state);
  assert(b.receive(msg,'west',2));assert.equal(b.read('west',2)?.workshop.track.thrown,true);
+ const first=b.read('west',2);now=101;assert.equal(b.read('west',2),first,'render loops reuse the received snapshot');
  assert.equal(b.receive(msg,'west',2),false);assert.equal(b.read('town',2),undefined);assert.equal(b.read('west',3),undefined);
  assert.equal(b.receive({...msg,sequence:2,state:{...state,revision:3}},'west',2),false);
  now=1101;assert.equal(b.read('west',2),undefined);

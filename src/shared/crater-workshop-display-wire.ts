@@ -26,13 +26,13 @@ export function craterDisplayNear(foot:Foot,sites:readonly {center:Foot}[]){
  return sites.some(({center:c})=>Math.hypot(foot.east-c.east,foot.north-c.north,foot.height-c.height)<=craterDisplayRange);
 }
 export function createCraterDisplayReader(now:()=>number){
- let revision=-1,sequence=0,receivedAt=-Infinity,state:CraterDisplaySnapshot|undefined;
+ let revision=-1,sequence=0,receivedAt=-Infinity,state:(CraterDisplaySnapshot&{domain:'west';receivedAt:number})|undefined;
  function clear(){revision=-1;sequence=0;receivedAt=-Infinity;state=undefined;}
  function receive(m:Record<string,unknown>,domain:string,rev:number){
   if(domain!=='west'||m.domainRevision!==rev||!uint(m.sequence)||m.sequence===0||revision===rev&&m.sequence<=sequence)return false;
   const next=m.state===null?undefined:parseCraterDisplaySnapshot(m.state);
   if(m.state!==null&&!next||next&&state&&revision===rev&&next.revision<state.revision)return false;
-  revision=rev;sequence=m.sequence;receivedAt=now();state=next;return true;
+  revision=rev;sequence=m.sequence;receivedAt=now();state=next?{...next,domain:'west',receivedAt}:undefined;return true;
  }
- return {clear,receive,read(domain:string,rev:number){const age=now()-receivedAt;return domain==='west'&&revision===rev&&state&&Number.isFinite(age)&&age>=0&&age<=craterDisplayMaxAgeMs?{...state,domain:'west',receivedAt}:undefined;}};
+ return {clear,receive,read(domain:string,rev:number){const age=now()-receivedAt;return domain==='west'&&revision===rev&&state&&Number.isFinite(age)&&age>=0&&age<=craterDisplayMaxAgeMs?state:undefined;}};
 }

@@ -7,7 +7,7 @@ import type {DomainLoader} from './domain-loader';
 import type {CraterDisplaySnapshot} from '../../../shared/crater-workshop-display-wire';
 type Frame=CraterDisplaySnapshot&{receivedAt:number;domain:string};
 type Mounted=Awaited<ReturnType<typeof mountOriginalCraterStation>>;
-type Entry={dispose:()=>void;mounted?:Mounted;show:(value:boolean)=>void};
+type Entry={dispose:()=>void;mounted?:Mounted;show:(value:boolean)=>void;lastFrame?:Frame};
 const aim=createWorkshopAim(sites);
 export function createOriginalCraterWorkshopRuntime(app:Application,loader:DomainLoader,report:(e:unknown)=>void){
  const live=new Map<OriginalCraterStation,Entry>(),retry=new Map<string,number>();
@@ -54,7 +54,7 @@ export function createOriginalCraterWorkshopRuntime(app:Application,loader:Domai
    const s=sites.find(s=>!live.has(s.id)&&loader.getSlot(s.owner)?.state==='mounted'&&now>=(retry.get(s.id)??0));
    if(s)begin(s);
   }
-  for(const e of live.values())if(e.mounted)e.mounted.project(frame,'west',now);
+  for(const e of live.values())if(e.mounted&&e.lastFrame!==frame){e.mounted.project(frame,'west',now);e.lastFrame=frame;}
  }
  function offer(p:{east:number;north:number;height:number;yaw:number;pitch:number;grounded:boolean},frame:Frame|undefined){
   if(!active||!frame||!p.grounded)return;

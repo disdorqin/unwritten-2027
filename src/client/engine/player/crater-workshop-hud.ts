@@ -16,7 +16,9 @@ export function createCraterWorkshopHud(panel:HTMLElement|null,send:(action:Crat
  };
  buttons.forEach(b=>b.addEventListener('click',click));
  return {paint(pack:CraterDisplayPack|undefined,dial:boolean){
-  current=pack;reverse=!!pack&&dial;
+  const nextReverse=!!pack&&dial;
+  if(current===pack&&reverse===nextReverse)return;
+  current=pack;reverse=nextReverse;
   const next=pack?JSON.stringify([pack,reverse]):'';
   if(next===signature)return;signature=next;
   if(panel)panel.hidden=!pack||!pack.held&&!pack.canEquip.length&&!reverse;
