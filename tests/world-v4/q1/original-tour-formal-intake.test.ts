@@ -45,7 +45,7 @@ test('original station replaces misplaced owner without deleting other town asse
   assert(!stand(477.6,224,19.18),'rail gap must remain unsupported');
   const clock=s.clockAt(Date.UTC(2026,0,1));assert.equal(clock.stops.length,11);assert(clock.vehicles.every(p=>Number.isFinite(p.height)));
   const mount=certifyOriginalTourMount(s,stand);
-  const results=[];let blockedCandidates=0;
+  const results:string[]=[];let blockedCandidates=0;
   for(let t=0;t<=clock.cycleSeconds+1;t+=.1){
    const stop=clock.currentStop;if(stop&&!results.includes(stop.id)){
     assert(mount.exitable?.(stop.id));assert(clock.board(stop.id));
