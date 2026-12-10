@@ -1,0 +1,9 @@
+diff --git a/src/presence/start.ts b/src/presence/start.ts
+--- a/src/presence/start.ts
++++ b/src/presence/start.ts
+@@ -32,0 +33,1 @@
++import type {createMountedPresenceSky} from '../../tools/voxel-tavern/town-blockout/mounted-presence-sky';
+@@ -175,0 +176,1 @@
++  const skyDreamVisit=(cablePolicy as (MountedCablePolicy&{sky?:ReturnType<typeof createMountedPresenceSky>})|undefined)?.sky?.dreamVisitFor;
+@@ -182,0 +184,1 @@
++    ...(skyDreamVisit?{skyDreamVisit}:{}),
