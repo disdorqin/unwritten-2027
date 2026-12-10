@@ -263,6 +263,9 @@ export class DomainLoader {
   private readonly admittedSourceGrids = new Map<string,SupportSurfaceProvider>();
   private readonly partition = new WorldPartitionIndex();
   private readonly worksetBudget?:WorksetBudget;
+  // Ordinary legacy intake has no global encoded workset budget. Bound its
+  // small visual-only companions independently, without altering world LOD.
+  private readonly scopedVisualBudget=new WorksetBudget({visualBytes:256*1024,supportBytes:0,predictedBytes:0,predictedChunks:0});
   private lightmapTextureBytes=0;
   private readonly preferredReplacementMembers:ReadonlySet<string>;
   get lightmapDecodedTextureBytes(){return this.lightmapTextureBytes}
@@ -1134,10 +1137,11 @@ export class DomainLoader {
   /** A pinned visual-only companion shares the owner's normal V budget.
    * Its collision remains the already mounted source; no second S lease. */
   reserveScopedVisual(chunkId:string,pin:VerifiedVisualPin):WorksetReservation {
-    if(!this.slots.has(chunkId)||!this.worksetBudget||!/^\/models\/[a-zA-Z0-9_./-]+$/.test(pin.uri)||!/^[a-f0-9]{64}$/.test(pin.sha256)||!Number.isSafeInteger(pin.bytes)||pin.bytes<=0)throw Error('invalid scoped visual pin');
-    const reservation=this.worksetBudget.reserve(chunkId,[{kind:'V',key:JSON.stringify(['encoded-scoped-visual',pin.uri,pin.sha256]),bytes:pin.bytes}]);
+    if(!this.slots.has(chunkId)||!/^\/models\/[a-zA-Z0-9_./-]+$/.test(pin.uri)||!/^[a-f0-9]{64}$/.test(pin.sha256)||!Number.isSafeInteger(pin.bytes)||pin.bytes<=0)throw Error('invalid scoped visual pin');
+    const reservation=(this.worksetBudget??this.scopedVisualBudget).reserve(chunkId,[{kind:'V',key:JSON.stringify(['encoded-scoped-visual',pin.uri,pin.sha256]),bytes:pin.bytes}]);
     if(!reservation)throw Error('scoped visual workset budget denied');return reservation;
   }
+  get scopedVisualBudgetDiagnostics(){return this.scopedVisualBudget.diagnostics}
   get worksetBudgetDiagnostics(){return this.worksetBudget?.diagnostics}
   private pickLod(asset: CompiledAsset, desired: number): LoadKey | undefined {
     const lods = [...asset.visual.lods].sort((a, b) => a.level - b.level);

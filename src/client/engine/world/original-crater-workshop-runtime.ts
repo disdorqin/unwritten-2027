@@ -18,7 +18,7 @@ export function createOriginalCraterWorkshopRuntime(app:Application,loader:Domai
  function begin(site:typeof sites[number]){
   const id=site.id,pin=originalCraterStationPins[id],owner=site.owner;
   let reservation:ReturnType<DomainLoader['reserveScopedVisual']>;
-  try{reservation=loader.reserveScopedVisual(owner,pin);}catch(e){retry.set(id,performance.now()+3000);return;}
+  try{reservation=loader.reserveScopedVisual(owner,pin);}catch(e){report(e);retry.set(id,performance.now()+3000);return;}
   const abort=new AbortController();
   let retired=false,untrack:()=>void=()=>{},draws:MeshInstance[]=[],shown=false,attached=false;
   const gateLayer={addMeshInstances(items:MeshInstance[]){draws=items;attached=true;if(shown)layer.addMeshInstances(items);},
@@ -63,5 +63,5 @@ export function createOriginalCraterWorkshopRuntime(app:Application,loader:Domai
   if(!site||!live.get(site.id)?.mounted||loader.getSlot(site.owner)?.state!=='mounted')return;
   return {site,target};
  }
- return {sync,offer,clear,dispose(){closed=true;clear();},diagnostics:()=>({mounted:[...live].filter(([,e])=>!!e.mounted).map(([id])=>id),pending:[...live].filter(([,e])=>!e.mounted).map(([id])=>id)})};
+ return {sync,offer,clear,dispose(){closed=true;clear();},diagnostics:()=>({mounted:[...live].filter(([,e])=>!!e.mounted).map(([id])=>id),pending:[...live].filter(([,e])=>!e.mounted).map(([id])=>id),budget:loader.scopedVisualBudgetDiagnostics})};
 }
