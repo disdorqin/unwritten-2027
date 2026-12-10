@@ -1,0 +1,48 @@
+--- a/src/presence/anonymous-guest-ledger.ts
++++ b/src/presence/anonymous-guest-ledger.ts
+@@ -1,3 +1,4 @@
++import {validSkyDreamMask} from './sky-dream-dialogue.js';
+ import {validOriginalTourTicket,type OriginalTourTicket} from '../shared/world-v4/original-tour-ticket.js';
+ import {createHash,randomBytes} from 'node:crypto';
+ import {closeSync,existsSync,fsyncSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
+@@ -16,7 +17,7 @@
+ export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot;tourRail?:OriginalTourTicket}>;
+ export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
+ type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
+- flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
++ skyDream?:number;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
+ const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
+ const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
+ type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
+@@ -52,7 +53,7 @@
+  function readDisk(hash:string):GuestRow|undefined{
+   if(closed||!existsSync(path(hash)))return;
+   const r=JSON.parse(readFileSync(path(hash),'utf8')) as GuestRow;
+-  if(r.version!==1||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
++  if(r.version!==1||(r.skyDream!==undefined&&!validSkyDreamMask(r.skyDream))||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
+    r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
+    (r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))||
+    (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision)))throw Error('Invalid guest ledger record');
+@@ -171,6 +172,13 @@
+   if(!row||row.principal!==principal||row.revoked||row.expiresAt<=now())return;
+   return structuredClone(row.checkpoint);
+  }
++ function skyDreamFor(owner:object,id:string){const a=current(id,owner);return a?(a.row.skyDream??0):undefined;}
++ function commitSkyDream(owner:object,id:string,before:number,after:number,guard:()=>boolean){
++  const a=current(id,owner),c=a?.row.checkpoint,bit=after^before;
++  if(!a||!c?.foot||c.domain!=='sky'||c.ride||c.tourRail||(a.row.skyDream??0)!==before||
++   !validSkyDreamMask(after)||after<=before||(bit&(bit-1))!==0||!guard()||current(id,owner)?.row!==a.row)return false;
++  write(a.entry.hash,{...a.row,skyDream:after});return true;
++ }
+  function wingFor(id:string,owner:object){
+   const auth=current(id,owner),c=auth?.row.checkpoint;
+   if(!auth||!c||c.domain!=='sky'||c.ride)return;
+@@ -205,7 +213,7 @@
+   }
+   return ids;
+  }
+- return {bind,commit,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
++ return {bind,commit,skyDreamFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
+   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
+   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
+   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},

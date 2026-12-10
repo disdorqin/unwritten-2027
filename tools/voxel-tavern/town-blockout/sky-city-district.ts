@@ -1,3 +1,4 @@
+import {skyDreamResidentStations as residentStations} from '../../../src/shared/sky-dream-residents';
 import {
   BoxGeometry, CanvasTexture, Color, ConeGeometry, CylinderGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry,
   SphereGeometry,
@@ -493,7 +494,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
     for(let j=0;j<5;j++)part(j%2?'rust':'paper',px-.16-j*.24,3.74-j*.10,pz,.26,.40-j*.055,.32-j*.045,false,-.10);
 
   }
-  const residentStations=[['陈星垣',-31,-19],['罗望舒',-20,12],['沈望云',18,-17]] as const;
+
   for(const [name,x,z] of residentStations){
     const point=new Object3D();point.name='sky-soul-anchor-'+name;point.position.set(x,0,z);anchorGroup.add(point);
     const echo=new Group();echo.name='sky-city-resident-echo-'+name;echo.position.set(x,0,z);residentEchoes.add(echo);
