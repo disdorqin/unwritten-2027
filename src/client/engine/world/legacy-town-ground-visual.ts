@@ -4,7 +4,8 @@
  * use identical 1m triangle splits; distant 8m fans retain every perimeter
  * vertex, matching the original terrain-mesh resident strategy. */
 import {Entity,Mesh,MeshInstance,StandardMaterial,type Application} from 'playcanvas';
-import {worldBounds,gridStep,type TerrainGridSamples} from '../../../../tools/voxel-tavern/town-blockout/terrain';
+import {createTerrainGrid,layout,waterHeight,worldBounds,gridStep,type TerrainGridSamples} from '../../../../tools/voxel-tavern/town-blockout/terrain';
+import {createTownWater} from '../../../../tools/voxel-tavern/town-blockout/town-water';
 const span=64;
 const width=worldBounds.width/gridStep+1,depth=worldBounds.depth/gridStep+1;
 const palette=[[216,225,239],[154,136,124],[188,172,151],[199,183,149],[120,184,217]];
@@ -41,6 +42,31 @@ export function buildLegacyTownGroundTile(samples:TerrainGridSamples,rect:Rect,d
  }
  return {positions:new Float32Array(positions),normals:new Float32Array(normals),colors:new Uint8Array(colors),indices:new Uint16Array(indices)};
 }
+/** Restore the original 3.x water surface, which 4.0 only carried as a
+ * terrain colour. Same river shoreline source, same inlet segment, same
+ * unlit #315975 colour and the same flat waterHeight plane. No new S, no
+ * collision, no second terrain owner; the mesh follows the town visual root. */
+export function buildOriginalTownWaterVisual(samples:TerrainGridSamples){
+ const sections=createTownWater(createTerrainGrid({samples})).sections;
+ const positions:number[]=[];
+ for(let i=1;i<sections.length;i++){
+  const a=sections[i-1]!,b=sections[i]!;
+  positions.push(a.left,waterHeight,-a.n,a.right,waterHeight,-a.n,b.left,waterHeight,-b.n,
+   a.right,waterHeight,-a.n,b.right,waterHeight,-b.n,b.left,waterHeight,-b.n);
+ }
+ const [[ax,an],[bx,bn]]=layout.lake.inlet as [[number,number],[number,number]];
+ const dx=bx-ax,dn=bn-an,len=Math.hypot(dx,dn);
+ if(len>0){
+  const ux=dx/len,uz=-dn/len,wx=dn/len,wz=dx/len;
+  const cx=(ax+bx)/2,cz=-(an+bn)/2,halfLength=len/2,halfWidth=7.9/2;
+  const corner=(su:number,sw:number):number[]=>[cx+su*halfLength*ux+sw*halfWidth*wx,waterHeight,cz+su*halfLength*uz+sw*halfWidth*wz];
+  const c0=corner(-1,-1),c1=corner(1,-1),c2=corner(-1,1),c3=corner(1,1);
+  positions.push(...c0,...c2,...c1,...c1,...c2,...c3);
+ }
+ const normals=new Float32Array(positions.length);
+ for(let i=1;i<normals.length;i+=3)normals[i]=1;
+ return {positions:new Float32Array(positions),normals,triangles:positions.length/9};
+}
 const overlap=(a:Rect,b:Rect)=>a.west<b.east&&a.east>b.west&&a.south<b.north&&a.north>b.south;
 const distance=(a:Rect,e:number,n:number)=>Math.hypot(Math.max(a.west-e,0,e-a.east),Math.max(a.south-n,0,n-a.north));
 /** One shared material, bounded near precision, incremental far presentation.
@@ -49,6 +75,14 @@ const distance=(a:Rect,e:number,n:number)=>Math.hypot(Math.max(a.west-e,0,e-a.ea
 export function createLegacyTownGroundVisual(app:Application,samples:TerrainGridSamples,bounds:Rect){
  const root=new Entity('original-town-ground-visual');root.enabled=false;app.root.addChild(root);
  const material=new StandardMaterial();material.diffuse.set(1,1,1);material.diffuseVertexColor=true;material.useMetalness=false;material.gloss=.08;material.update();
+ const water=new StandardMaterial();water.useLighting=false;
+ water.diffuse.set(0x31/255,0x59/255,0x75/255);water.emissive.set(0x31/255,0x59/255,0x75/255);water.update();
+ const waterVisual=new Entity('original-town-water-visual');root.addChild(waterVisual);
+ const waterData=buildOriginalTownWaterVisual(samples);
+ const waterMesh=new Mesh(app.graphicsDevice);waterMesh.setPositions(waterData.positions);waterMesh.setNormals(waterData.normals);waterMesh.update();
+ const waterEntity=new Entity('original-town-river-and-inlet');
+ waterEntity.addComponent('render',{meshInstances:[new MeshInstance(waterMesh,water,waterEntity)],castShadows:false,receiveShadows:false});
+ waterVisual.addChild(waterEntity);
  const tiles:Tile[]=[];
  for(let n=Math.max(0,Math.floor(bounds.south/span)*span);n<Math.min(worldBounds.depth,bounds.north);n+=span)for(let e=Math.max(0,Math.floor(bounds.west/span)*span);e<Math.min(worldBounds.width,bounds.east);e+=span)
   tiles.push({id:e+','+n,rect:{west:e,east:Math.min(e+span,worldBounds.width,Math.ceil(bounds.east)),south:n,north:Math.min(n+span,worldBounds.depth,Math.ceil(bounds.north))}});
@@ -87,6 +121,6 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
    root.addChild(entity);remove(t.id);live.set(t.id,{entity,mesh,detailed,ownerKey:key});
   }catch(e){entity.destroy();mesh?.destroy();throw e;}
  }
- function destroy(){if(disposed)return;disposed=true;for(const id of [...live.keys()])remove(id);root.destroy();material.destroy();}
- return {root,setMounted,setOwners,coversAt,readyAt,step,destroy,count:()=>live.size};
+ function destroy(){if(disposed)return;disposed=true;for(const id of [...live.keys()])remove(id);root.destroy();material.destroy();waterMesh.destroy();water.destroy();}
+ return {root,setMounted,setOwners,coversAt,readyAt,step,destroy,count:()=>live.size,waterTriangles:()=>waterData.triangles};
 }

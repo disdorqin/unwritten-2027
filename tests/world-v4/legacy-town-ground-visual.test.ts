@@ -1,6 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {buildLegacyTownGroundTile} from '../../src/client/engine/world/legacy-town-ground-visual';
-import {worldBounds,createTerrainGrid} from '../../tools/voxel-tavern/town-blockout/terrain';
+import {buildLegacyTownGroundTile,buildOriginalTownWaterVisual} from '../../src/client/engine/world/legacy-town-ground-visual';
+import {worldBounds,createTerrainGrid,layout,waterHeight} from '../../tools/voxel-tavern/town-blockout/terrain';
+import {createTownWater} from '../../tools/voxel-tavern/town-blockout/town-water';
 const W=worldBounds.width+1,D=worldBounds.depth+1;
 test('original native town V uses exactly the same upward 1m triangles as S, and resident tile edges match',()=>{
  const samples={elevation:new Float32Array(W*D),surfaces:new Uint8Array(W*D)};
@@ -13,4 +14,21 @@ test('original native town V uses exactly the same upward 1m triangles as S, and
  for(const m of [fine,far])for(let i=0;i<m.positions.length;i+=3)assert.equal(m.positions[i+1],grid.groundHeightAt(rect.west+m.positions[i]!,rect.south-m.positions[i+2]!));
  for(let i=0;i<fine.indices.length;i+=3){const [a,b,c]=[...fine.indices.subarray(i,i+3)].map(x=>x*3);const p=fine.positions;assert((p[b+2]!-p[a+2]!)*(p[c]!-p[a]!)-(p[b]!-p[a]!)*(p[c+2]!-p[a+2]!)>0);}
  const masked=buildLegacyTownGroundTile(samples,rect,true,(e,n)=>e<200&&n<136);assert.equal(masked.indices.length/3,8192-128);
+});
+test('original river and lake inlet water surface survives migration at the same flat height',()=>{
+ const samples={elevation:new Float32Array(W*D).fill(12),surfaces:new Uint8Array(W*D)};
+ const grid=createTerrainGrid({samples});
+ const sections=createTownWater(grid).sections;
+ const water=buildOriginalTownWaterVisual(samples);
+ assert.equal(water.triangles,(sections.length-1)*2+2);
+ assert.equal(water.positions.length,water.triangles*9);
+ for(let i=1;i<water.positions.length;i+=3)assert.equal(water.positions[i],waterHeight);
+ for(let i=0;i<water.normals.length;i+=3)assert.equal(water.normals[i+1],1);
+ const first=(sections.length-1)*18;
+ const [[ax,an],[bx,bn]]=layout.lake.inlet as [[number,number],[number,number]];
+ const dx=bx-ax,dn=bn-an,len=Math.hypot(dx,dn),ux=dx/len,uz=-dn/len,wx=dn/len,wz=dx/len;
+ const cx=(ax+bx)/2,cz=-(an+bn)/2,halfLength=len/2,halfWidth=7.9/2;
+ const corner=(su:number,sw:number)=>[cx+su*halfLength*ux+sw*halfWidth*wx,waterHeight,cz+su*halfLength*uz+sw*halfWidth*wz];
+ const expected=[corner(-1,-1),corner(-1,1),corner(1,-1),corner(1,-1),corner(-1,1),corner(1,1)].flat();
+ for(let i=0;i<expected.length;i++)assert.ok(Math.abs(water.positions[first+i]!-expected[i]!)<1e-3);
 });
