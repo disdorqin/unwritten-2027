@@ -11,10 +11,10 @@
 
 export const bellowsBand = { low: 0.55, high: 0.8, holdMs: 10_000, decayPerSecond: 0.22, pumpGain: 0.16 } as const;
 
-export function createBellows() {
-  let pressure = 0.3;
-  let heldMs = 0;
-  let cast = false;
+export function createBellows(saved?:Readonly<{pressure:number;heldMs:number;cast:boolean}>) {
+  let pressure = saved?.pressure??0.3;
+  let heldMs = saved?.heldMs??0;
+  let cast = saved?.cast??false;
   return {
     pump() { pressure = Math.min(1, pressure + bellowsBand.pumpGain); },
     tick(dtMs: number) {
@@ -41,9 +41,9 @@ export function dialTargets(dayIndex: number): readonly [number, number, number]
 
 export const dialLockTolerance = 0.09;
 
-export function createCalibration(dayIndex: number) {
+export function createCalibration(dayIndex: number,saved?:readonly [number,number,number]) {
   const targets = dialTargets(dayIndex);
-  const angles = [0, 0, 0];
+  const angles = saved?[...saved]:[0,0,0];
   const locked = () => angles.map((angle, i) => {
     const diff = Math.atan2(Math.sin(angle - targets[i]!), Math.cos(angle - targets[i]!));
     return Math.abs(diff) <= dialLockTolerance;
@@ -100,8 +100,8 @@ export function createScale() {
 
 /* ---- Crater station: the track switch ---------------------------- */
 
-export function createTrackSwitch() {
-  let thrown = false;
+export function createTrackSwitch(previous=false) {
+  let thrown = previous;
   return {
     pull() { thrown = !thrown; return thrown; },
     /** The day boundary resets the points (host calls at dawn). */
