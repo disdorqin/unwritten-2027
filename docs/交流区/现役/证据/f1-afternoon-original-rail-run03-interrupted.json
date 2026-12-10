@@ -1,0 +1,42 @@
+{
+  "testedSha": "aa8653b121364de8d3b75ffe48f3ff2cc727844a",
+  "guidePatch": "6a8d528ce940a1507792ef024a863cad0742c989",
+  "outcome": "interrupted; neither arrival at station nor boarding certified",
+  "ordinaryGuest": true,
+  "newLedger": true,
+  "naturalClock": true,
+  "buildSeconds": 6.87,
+  "acceptedFeet": [
+    {
+      "utc": "07:29:31",
+      "east": 231.25,
+      "north": 180.01,
+      "height": 12
+    },
+    {
+      "utc": "07:30:02",
+      "east": 249.88,
+      "north": 181.48,
+      "height": 12
+    },
+    {
+      "utc": "07:31:49",
+      "east": 262.99,
+      "north": 172.13,
+      "height": 10.53
+    },
+    {
+      "utc": "07:32:19",
+      "east": 263.24,
+      "north": 172.14,
+      "height": 10.74
+    },
+    {
+      "utc": "07:32:38",
+      "east": 263.62,
+      "north": 172.16,
+      "height": 10.96
+    }
+  ],
+  "evidenceSource": "Isolated formal server durable checkpoint reads taken while the same ordinary keyboard and pointer guest ran. No guest credential or ledger copied. Terminal disconnected; original process marked exited. No passenger, dock, return, or performance claim."
+}
