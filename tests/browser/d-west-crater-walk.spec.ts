@@ -8,12 +8,13 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
  const trace=process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline);
  const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
  test.setTimeout(floor?245000:240000);
- const evidence:any={legs:[],http:[],errors:[]};
+ const jumpSeam=process.env.UW4_WEST_JUMP_SEAM==='1';
+ const evidence:any={legs:[],http:[],errors:[],seamControls:[]};
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const save=()=>writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const timer=(window as any).__craterTimeline,t=timer&&performance.now();try{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,revision:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,active:s.input.state.active,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,transitionPrewarm:s.transitionPrewarm,blocked:s.sim.blockedCount,report:s.loader.report().chunks.filter((c:any)=>c.domainId==='west'||c.chunkId==='original-town-west-seam').map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked})),log:s.log,perf:(window as any).__uw4Perf.summary()};}finally{timer?.span('harness.snapshot',t);}});
+ const read=()=>page.evaluate(()=>{const timer=(window as any).__craterTimeline,t=timer&&performance.now();try{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,revision:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,active:s.input.state.active,pointerLocked:s.input.pointerLocked,needsEscape:s.sim.needsEscape,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,transitionPrewarm:s.transitionPrewarm,blocked:s.sim.blockedCount,report:s.loader.report().chunks.filter((c:any)=>c.domainId==='west'||c.chunkId==='original-town-west-seam').map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked})),log:s.log,perf:(window as any).__uw4Perf.summary()};}finally{timer?.span('harness.snapshot',t);}});
  const readMotion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
  async function face(yaw:number){
@@ -39,9 +40,21 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
  }
  async function cross(target:string,heading:number){
   await face(heading);
+  if(jumpSeam){
+   await page.locator('#desktop-enter').click();
+   await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id)).toBe('app-canvas');
+   await page.keyboard.press('Space');
+   await expect.poll(async()=>!(await readMotion()).pose.grounded,{timeout:3000}).toBe(true);
+  }
   await page.keyboard.down('w');
   try{await expect.poll(async()=> (await read())?.domain,{timeout:16000,intervals:[100,250,500]}).toBe(target);}finally{await page.keyboard.up('w');}
-  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&x.domain===target);},{timeout:15000}).toBe(true);
+  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&x.domain===target&&!x.needsEscape);},{timeout:15000}).toBe(true);
+  if(jumpSeam){
+   const x=(await read())!;expect(x.pointerLocked,'ordinary same-foot seam must retain desktop control').toBe(true);expect(x.active).toBe(true);
+   evidence.seamControls.push({target,pose:x.pose,revision:x.revision,pointerLocked:x.pointerLocked,active:x.active,needsEscape:x.needsEscape,blocked:x.blocked});
+   await page.keyboard.press('Escape');
+   await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id??null)).toBeNull();
+  }
  }
  try{
   await page.setViewportSize({width:1280,height:800});
@@ -116,7 +129,8 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   await walkTo(-.6,seamNorth,.12);await cross('town',Math.PI/2);
   await walkTo(8,seamNorth);evidence.returned=await read();
   expect(evidence.returned.revision).toBe(2);expect(evidence.returned.id).toBe(evidence.start.id);
-  expect(evidence.returned.blocked).toBe(evidence.start.blocked);
+  if(!jumpSeam)expect(evidence.returned.blocked).toBe(evidence.start.blocked);
+  else expect(evidence.seamControls.length).toBe(2);
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }finally{evidence.final=await read().catch(()=>null);if(trace)evidence.timeline=await page.evaluate(()=>(window as any).__craterTimeline?.finish()).catch(()=>null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
 });

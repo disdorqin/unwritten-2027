@@ -73,6 +73,11 @@ export class LocalWalkSim {
   private blockedFrames = 0;
   private domainId?: string;
   private crouched=false;
+  private airLanding?:{east:number;north:number;height:number};
+  private previousAirLanding?:{east:number;north:number;height:number};
+  private overlapping=false;
+  /** A physical contact is not a certified interaction/transfer foot. */
+  get needsEscape(){return this.overlapping;}
   get crouching(){return this.crouched;}
   private lowCapsule?: (source:WalkPose, target:{east:number;north:number})=>boolean;
   bindMinePosture(probe:(source:WalkPose,target:{east:number;north:number})=>boolean){this.lowCapsule=probe;}
@@ -91,7 +96,7 @@ export class LocalWalkSim {
   }
   get blockedCount(): number { return this.blockedFrames; }
 
-  setDomainId(domainId: string | undefined): void { if(this.domainId!==domainId)this.crouched=false;this.domainId = domainId; }
+  setDomainId(domainId: string | undefined): void { if(this.domainId!==domainId){this.crouched=false;this.overlapping=false;this.airLanding=this.previousAirLanding=undefined;}this.domainId = domainId; }
 
   teleport(foot: { east: number; north: number; height: number }): void {
     // Only for server-accepted landings (restored checkpoints / transfers),
@@ -100,6 +105,8 @@ export class LocalWalkSim {
     this.north = foot.north;
     this.height = foot.height;
     this.riseSpeed = 0;
+    this.airLanding=this.previousAirLanding=undefined;
+    this.overlapping=false;
     this.crouched=false;
     this.grounded = true;
   }
@@ -159,7 +166,7 @@ export class LocalWalkSim {
         candidateE=this.east+dirE*Math.min(speed,2.4)*magnitude*dt;
         candidateN=this.north+dirN*Math.min(speed,2.4)*magnitude*dt;
       }
-      if(this.grounded&&this.clipGroundStep){const clip=this.clipGroundStep(this.pose,{east:candidateE,north:candidateN});if(clip){candidateE=clip.east;candidateN=clip.north;}}
+      if(this.clipGroundStep){const clip=this.clipGroundStep(this.pose,{east:candidateE,north:candidateN});if(clip){candidateE=clip.east;candidateN=clip.north;}}
       // Viewer rule: (1) candidate must have walkable support within the
       // 0.43 m step allowance; (2) no collider AABB may intersect the body
       // capsule standing at that support height.
@@ -168,22 +175,27 @@ export class LocalWalkSim {
         ? this.surfaceAt(candidateE, candidateN, MAX_WALK_OFF_DROP + STEP_HEIGHT)
         : surface;
       const blockedAtCurrentHeight = this.support.bodyBlocked({
-        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height, supportHeight: landing, ...(this.crouched?{bodyHeight:1.1}:{}), domainId: this.domainId,
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height, supportHeight: this.grounded?landing:Math.min(this.height,landing??this.height), ...(this.crouched?{bodyHeight:1.1}:{}), domainId: this.domainId,
       });
       const blockedAtLanding = landing !== undefined && this.support.bodyBlocked({
         east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing, supportHeight: landing, ...(this.crouched?{bodyHeight:1.1}:{}), domainId: this.domainId,
       });
       const slopeDenied=this.grounded&&surface!==undefined&&!this.support.allowsGroundStep(this.domainId,this.pose,{east:candidateE,north:candidateN,height:surface});
-      if (slopeDenied || (!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
+      const escape=blockedAtLanding&&this.grounded&&!this.crouched&&surface!==undefined&&this.support.allowsStaticOverlapEgress({east:this.east,north:this.north,standH:this.height},{east:candidateE,north:candidateN,standH:surface},BODY_RADIUS,this.domainId);
+      if (slopeDenied || (!this.grounded && blockedAtCurrentHeight) || blockedAtLanding&&!escape || landing === undefined) {
         this.blockedFrames++;
       } else {
+        // The projected clear landing belongs to the exact accepted horizontal step.
+        if(!this.grounded&&landing!==undefined&&landing<=this.height+1e-6&&Math.hypot(candidateE-this.east,candidateN-this.north)>1e-6){this.previousAirLanding=this.airLanding;this.airLanding={east:candidateE,north:candidateN,height:landing};}
         this.east = candidateE;
         this.north = candidateN;
         if (this.grounded && surface !== undefined) {
           this.height = surface; // follow steps/slopes within the 0.43 m rule
+          this.overlapping=escape===true;
         } else if (this.grounded && landing !== undefined) {
           // Leave the ledge under normal gravity. Do not snap to a lower floor;
           // the vertical integrator lands only after physically traversing it.
+          this.airLanding={east:candidateE,north:candidateN,height:landing};
           this.grounded = false;
           this.riseSpeed = 0;
         }
@@ -193,7 +205,9 @@ export class LocalWalkSim {
     // Vertical: real gravity + 1.255 m jump impulse. Trapezoid integration
     // keeps the 1.255 m apex exact for linear velocity (semi-implicit Euler
     // loses ~5% at 60 Hz).
-    if (this.grounded && !this.crouched && input.jumpPressed && !this.jumpWasPressed) {
+    if (this.grounded && !this.crouched && !this.overlapping && input.jumpPressed && !this.jumpWasPressed) {
+      this.previousAirLanding=undefined;
+      this.airLanding=this.support.bodyBlocked({east:this.east,north:this.north,standH:this.height,radius:BODY_RADIUS,domainId:this.domainId})?undefined:{east:this.east,north:this.north,height:this.height};
       this.riseSpeed = JUMP_VELOCITY;
       this.grounded = false;
     }
@@ -209,12 +223,29 @@ export class LocalWalkSim {
         ? this.surfaceAt(this.east, this.north, fromH - this.height, fromH)
         : undefined;
       if (ground !== undefined) {
-        this.height = ground;
-        this.riseSpeed = 0;
-        this.grounded = true;
+        const clear=(p:{east:number;north:number;height:number})=>!this.support.bodyBlocked({east:p.east,north:p.north,standH:p.height,supportHeight:p.height,radius:BODY_RADIUS,domainId:this.domainId});
+        const contact={east:this.east,north:this.north,height:ground};
+        if(clear(contact)){
+          this.height=ground;this.riseSpeed=0;this.grounded=true;this.overlapping=false;this.airLanding=this.previousAirLanding=undefined;
+        }else{
+          // A blocker may have appeared at the rim during streaming or a
+          // dynamic object may have moved. Never plant the body inside it.
+          // Only retreat to the immediately preceding, still-certified local
+          // landing, within a single bounded step; no spawn/remote snapback.
+          const safe=[this.airLanding,this.previousAirLanding].find(p=>p&&p.height<=fromH+.025&&p.height>=this.height-.025&&Math.hypot(p.east-this.east,p.north-this.north)<=BODY_RADIUS*2&&clear(p)&&Math.abs((this.support.query({east:p.east,north:p.north,heightH:p.height+.025,maxDrop:.05,domainId:this.domainId})?.topH??Infinity)-p.height)<=.025);
+          if(safe){
+            this.east=safe.east;this.north=safe.north;this.height=safe.height;this.riseSpeed=0;this.grounded=true;this.overlapping=false;this.airLanding=this.previousAirLanding=undefined;
+          }else{
+            // Physical contact, NOT a certified foot: settle rather than
+            // hover forever. Only user-directed overlap egress can recover.
+            this.height=ground;this.riseSpeed=0;this.grounded=true;this.overlapping=true;
+            this.airLanding=this.previousAirLanding=undefined;
+          }
+        }
       }
     } else {
       // Walking off an edge: no support below within the drop allowance.
+      if(this.overlapping&&!this.support.bodyBlocked({east:this.east,north:this.north,standH:this.height,radius:BODY_RADIUS,domainId:this.domainId}))this.overlapping=false;
       const ground = this.surfaceAt(this.east, this.north);
       if (ground === undefined) {
         this.grounded = false;
@@ -223,6 +254,22 @@ export class LocalWalkSim {
     }
     return this.pose;
   }
+}
+
+/** Bounded production catch-up: no single stalled render frame can skip
+ * a thin fence or run an unbounded physics loop. Keep the full normal
+ * 30/60Hz rate; under a severe stall consume at most 100ms. Stop at the
+ * first crossing so the host can prepare that exact domain foot. */
+export function advanceWalkFrame(sim:LocalWalkSim,dt:number,input:WalkInput,stop:()=>boolean=()=>false):WalkPose{
+ const elapsed=Number.isFinite(dt)?Math.min(.1,Math.max(0,dt)):0;
+ const steps=Math.max(1,Math.ceil(elapsed*30-1e-9));
+ const step=elapsed/steps;
+ let pose=sim.pose;
+ for(let i=0;i<steps;i++){
+  pose=sim.update(step,i===0?input:{...input,lookDx:0,lookDy:0});
+  if(stop())break;
+ }
+ return pose;
 }
 
 /** Camera placement for the PlayCanvas host: ENH foot -> render XYZ. */

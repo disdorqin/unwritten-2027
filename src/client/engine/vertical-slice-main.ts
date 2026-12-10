@@ -63,7 +63,7 @@ import {firstWinchChunk} from './world/original-first-winch-intake';
 import {loadOriginalFirstBed,originalFirstBedChunk} from './world/original-first-bed-intake';
 import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput} from './world/first-fall-landing';
 import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
-import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
+import { LocalWalkSim, advanceWalkFrame, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
@@ -425,6 +425,9 @@ async function main(): Promise<void> {
       if (chunk.domainId !== 'town') return [];
       const assetIds = chunk.assets?.map(asset => asset.assetId) ?? chunk.assetIds ?? [];
       const sourceCanonicalIds = assetIds.filter(id => terrainSourceIds.has(id));
+      // The 4m street samples extend half a cell beyond the street chunk.
+      // The already-mounted exact town-core covers those same source cells.
+      if(chunk.chunkId==='town-core')for(const id of LEGACY_TOWN_TERRAIN_SOURCES)if(id.startsWith('uw.town.town-street.')&&!sourceCanonicalIds.includes(id))sourceCanonicalIds.push(id);
       if (!sourceCanonicalIds.length) return [];
       return [[chunk.chunkId, { chunkId: chunk.chunkId,
         bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
@@ -574,12 +577,18 @@ async function main(): Promise<void> {
 
     // Client-led local motion: the sim is the single owner of the local player.
     let seamAttempt:ReturnType<typeof mountainCrossing>;
+    let seamRetry:{domain:string;revision:number;target:string;east:number;north:number;until:number}|undefined;
+    let walkingSeamPending=false;
     const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
-      if(westWell&&presence.currentDomain==='west'&&westWell.rim(from,to))return from;
+      if(from.grounded&&westWell&&presence.currentDomain==='west'&&westWell.rim(from,to))return from;
       const west=westReady?westCrossing(presence.currentDomain,from,to):undefined;
       if(west){seamAttempt=west;return west.point;}
       if(!ownsMountainStep)return;
-      const cross=mountainCrossing(presence.currentDomain,from,to);
+      const d=presence.currentDomain;
+      // Airborne feet use the original ground underneath for seam identity.
+      const ground=from.grounded?from.height:support.query({domainId:d,east:from.east,north:from.north,heightH:from.height+.43,maxDrop:1.8})?.topH;
+      if(ground===undefined)return;
+      const cross=mountainCrossing(d,{...from,height:ground},to);
       // A domain plane is not a new world-wide wall: the existing original
       // mountain must actually own the cell AND elevation under this step.
       if(!cross||!ownsMountainStep(cross.point))return;
@@ -796,7 +805,7 @@ async function main(): Promise<void> {
       knownDomains: admittedDomains,
       candidateMotion:true,
       certifyOutgoingFoot:(domain,foot)=>{
-        if(deviceWasLost||recoveringAuthority||document.hidden||domain!==streamedDomain)return;
+        if(deviceWasLost||recoveringAuthority||document.hidden||domain!==streamedDomain||sim.needsEscape)return;
         if(!sim.pose.grounded||!worldGroundReady)return {...foot};
         const exact=domain==='sky'?originalSkyWireFoot(foot,support):domain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(foot,support):undefined;
         return exact?.original?(exact.foot?{...exact.foot,yaw:foot.yaw}:undefined):{...foot};
@@ -906,10 +915,11 @@ async function main(): Promise<void> {
         joinedRevision = reply.revision;
         groundingMode = 'authoritative';
         firstFallSettling=firstFallOwner&&preparedProtectedArrival?.receipt?.kind==='first-shaft'&&isFirstFallWater(reply.domain,reply.landing)?{revision:reply.revision,ack:false}:undefined;
-        input.release();
+        const seamless=walkingSeamPending&&Math.hypot(sim.pose.east-reply.landing.east,sim.pose.north-reply.landing.north,sim.pose.height-reply.landing.height)<=.035;
+        if(!seamless)input.release();
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
-        sim.restoreHeading(reply.landing.yaw);
+        if(!seamless)sim.restoreHeading(reply.landing.yaw);
         previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
         streamElapsedSeconds = 0;
         lastStreamFrame = -12;
@@ -1506,12 +1516,13 @@ async function main(): Promise<void> {
         request:()=>presence.requestProtectedArrival(a),
       }).finally(()=>{preparedProtectedArrival=undefined;pendingTransferDomain=undefined;});
     };
-    const requestPortalTransfer = (portal: DomainPortalBinding) => {
+    const requestPortalTransfer = (portal: DomainPortalBinding,walkingSeam=false) => {
       if (deviceWasLost || recoveringAuthority || presence.legacyTransportLocked || pendingTransferDomain || state.domainWorksets.pending) {
         return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
       }
       pendingTransferDomain = portal.toDomain;
-      input.release();
+      walkingSeamPending=walkingSeam;
+      if(!walkingSeam)input.release();
       const sourceScope = loader.getSpatialScopeAt(portal.fromDomain,
         sim.pose.east, sim.pose.north, sim.pose.height);
       return requestPreparedPortalTransfer({
@@ -1523,11 +1534,11 @@ async function main(): Promise<void> {
           ...(sourceScope?.layerId ? { layerId: sourceScope.layerId } : {}) },
         sourceReady: portalSourceStillReady(portal),
         portal,
-        prepareTarget: () => prepareDomainTarget(portal.toDomain,portal.targetFoot,()=>portalSourceStillReady(portal)),
+        prepareTarget: () => prepareDomainTarget(portal.toDomain,portal.targetFoot,()=>portalSourceStillReady(portal),walkingSeam?'walking-seam':undefined),
         validateSource: () => portalSourceStillReady(portal),
         releasePreparedTarget: () => releaseRejectedTarget(portal.toDomain),
         request: domain => presence.requestWorldDomainTransfer(domain),
-      }).finally(() => { pendingTransferDomain = undefined; });
+      }).finally(() => { pendingTransferDomain = undefined;walkingSeamPending=false; });
     };
     const requestPortalById = (portalId: string) => {
       const portal = loader.getPortals(presence.currentDomain).find(candidate => candidate.portalId === portalId);
@@ -1577,12 +1588,23 @@ async function main(): Promise<void> {
       if(!coverActive&&!startupRecovery)input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
+      // Only cancel a speculative walking-seam prepare, never an already
+      // sent authoritative commit. Esc/backward intent can leave a stalled
+      // streaming boundary instead of waiting out the entire load timeout.
+      if(walkingSeamPending&&preparingPortal&&seamRetry){
+        const yaw=sim.pose.yaw,dx=Math.sin(yaw)*walk.forward+Math.cos(yaw)*walk.right,dn=Math.cos(yaw)*walk.forward-Math.sin(yaw)*walk.right;
+        const outward=seamRetry.target==='west'?-dx:seamRetry.domain==='west'?dx:seamRetry.target==='summit'||seamRetry.domain==='town'?dn:-dn;
+        if(!input.state.active||outward<-.15)preparingPortal.abort();
+      }
       // The original authority requires <=6m/s while circling. Keep both
       // keyboard and touch controllable on the actual ring (no auto walk).
       if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
-      const townVisualReady=presence.currentDomain!=='town'||townGround.readyAt(sim.pose.east,sim.pose.north,worldGroundReady?0:48);
+      // A changing visual LOD must not freeze an already grounded player.
+      // Initial grounding still requires real V/S; outside this ground mesh's
+      // extent, the authored landmark/ridge/strip workset owns the view.
+      const townVisualReady=presence.currentDomain!=='town'||worldGroundReady||townGround.readyAt(sim.pose.east,sim.pose.north,48)||(!townGround.coversAt(sim.pose.east,sim.pose.north)&&loader.hasTraversableChunkAt('town',sim.pose.east,sim.pose.north,sim.pose.height+.12));
       // Only the original accepted pool-water landing uses this path. It
       // keeps all ordinary input locked until the old server certifies bed
       // contact; no fake S, extra gravity engine or invented authority.
@@ -1716,13 +1738,15 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
-      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? advanceWalkFrame(sim,dt,walk,()=>!!seamAttempt) : sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
-      if(seam&&pose.grounded&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked){
+      if(seam&&pose.grounded&&!sim.needsEscape&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked&&!(seamRetry&&seamRetry.domain===presence.currentDomain&&seamRetry.revision===presence.domainRevisionValue&&seamRetry.target===seam.target&&Math.hypot(seamRetry.east-pose.east,seamRetry.north-pose.north)<1&&performance.now()<seamRetry.until)){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
         presence.sample(true,pose.east,pose.north,pose.height,pose.yaw);
         const anchor={east:pose.east,north:pose.north,height:pose.height};
-        void requestPortalTransfer({portalId:seam.target==='west'||presence.currentDomain==='west'?'original-west-walk':'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08}).catch(e=>say(state,'山路衔接未通过：'+String(e)));
+        const attempt={domain:presence.currentDomain,revision:presence.domainRevisionValue,target:seam.target,east:pose.east,north:pose.north,until:performance.now()+1500};
+        seamRetry=attempt;
+        void requestPortalTransfer({portalId:seam.target==='west'||presence.currentDomain==='west'?'original-west-walk':'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08},true).then(result=>{if(result.kind==='rejected')attempt.until=performance.now()+1500;}).catch(e=>{attempt.until=performance.now()+1500;say(state,'山路衔接未通过：'+String(e));});
       }
       if (!coveredWarmAbort && !deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
@@ -1788,7 +1812,7 @@ async function main(): Promise<void> {
       }
       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
-      const canInteract = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const canInteract = !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
       const enterLabel=canInteract?'进入小镇 · 自由转向':'正在准备游戏…';
@@ -1876,7 +1900,7 @@ async function main(): Promise<void> {
         state.townEnvironment=townEnvironmentHost.current();
       }
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
-        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+        (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain));
 
       presence.update(dt);originalTourArtFor(host.app.root)?.render(performance.now());
       // No per-frame roster copy or entity walk while the published
@@ -1910,7 +1934,7 @@ async function main(): Promise<void> {
         const frame=sampler.latestFrame;
         if(!frame?.rendered||!frame.draws||!camera.camera){state.startupViewGate='no-rendered-frame';return;}
         const roots=(state.report?.chunks??[]).filter(c=>c.domainId===domain&&c.state==='mounted'&&c.runtime.sceneEntities>0).flatMap(c=>loader.getSlot(c.chunkId)?.mounted?.roots??[]);
-        if(!rider&&domain==='town'){if(!townGround.readyAt(sim.pose.east,sim.pose.north)){state.startupViewGate='town-ground-visual';return;}roots.push(townGround.root);}
+        if(!rider&&domain==='town'&&townGround.coversAt(sim.pose.east,sim.pose.north)){if(!townGround.readyAt(sim.pose.east,sim.pose.north)){state.startupViewGate='town-ground-visual';return;}roots.push(townGround.root);}
         const carRoot=rider&&occupiedCabin.drawRoot(car);if(carRoot)roots.push(carRoot);
         if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots)){state.startupViewGate='no-visible-world-root';return;}
         if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');}

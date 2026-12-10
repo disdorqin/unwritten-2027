@@ -148,6 +148,9 @@ export async function prepareLegacyTownTerrainSamples(options: { cache?: Terrain
  */
 export const LEGACY_TOWN_TERRAIN_SOURCES = Object.freeze([
   'uw.town.town-street.original-town-walk.01',
+  // This sidecar contains 1747 sampled terrain floors and zero prop blockers.
+  // It is not the explicit pinewood or building collider source.
+  'uw.town.town-street.street-props.01',
   'uw.town.town-core.town-fill-b1.01',
   'uw.town.town-core.town-fill-b3.01',
   'uw.town.town-core.town-fill-b3x.01',

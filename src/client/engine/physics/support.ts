@@ -624,6 +624,36 @@ export class SupportIndex {
     return this.bodyBlockingColliders(q).length > 0;
   }
 
+  /** Escape an EXISTING static overlap only. No new blocker may be entered;
+   * every remaining blocker must become shallower. Never waive an authored
+   * analytic obstacle or traversal gate (which can encode a permission).
+   * This is not a general collision bypass or a teleport. */
+  allowsStaticOverlapEgress(from:{east:number;north:number;standH:number},to:{east:number;north:number;standH:number},radius:number,domainId?:string):boolean {
+    if(Math.abs(to.standH-from.standH)>.025||Math.hypot(to.east-from.east,to.north-from.north)>radius*2+1e-6)return false;
+    const q={radius,domainId,...to,supportHeight:to.standH},p={radius,domainId,...from,supportHeight:from.standH};
+    if(this.bodyBlockingTraversalGates(q).length||this.bodyBlockingSurfaces(q).length||this.bodyBlockingTraversalGates(p).length||this.bodyBlockingSurfaces(p).length)return false;
+    const old=this.bodyBlockingColliders(p),next=this.bodyBlockingColliders(q);
+    if(!old.length||!next.length)return false; // ordinary clear exit uses normal rule
+    const depth=(c:SupportCollider,x:number,y:number)=>{
+      if(!c.polygon){const f=c.footprint;return Math.min(x-f.west+radius,f.east+radius-x,y-f.south+radius,f.north+radius-y);}
+      let d=Infinity;
+      for(let i=0;i<c.polygon.length;i++){
+        const [a,b]=c.polygon[i]!,[e,n]=c.polygon[(i+1)%c.polygon.length]!,dx=e-a,dy=n-b;
+        const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)));
+        d=Math.min(d,Math.hypot(x-a-t*dx,y-b-t*dy));
+      }
+      return pointInPolygon(x,y,c.polygon)?radius+d:radius-d;
+    };
+    let improved=next.length<old.length;
+    for(const c of next){
+      if(!old.some(b=>b.id===c.id))return false;
+      const delta=depth(c,to.east,to.north)-depth(c,from.east,from.north);
+      if(delta>1e-6)return false;
+      if(delta< -1e-6)improved=true;
+    }
+    return improved;
+  }
+
   /** Exact convex BSP providers share the same spatial/S index and lifecycle as other supports. */
   bodyBlockingSurfaces(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
     domainId?: string; roomId?: string; layerId?: string }): SupportSurfaceProvider[] {

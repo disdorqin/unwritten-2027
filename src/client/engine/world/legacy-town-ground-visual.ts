@@ -60,7 +60,9 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
   if(disposed||enabled===value)return;enabled=value;root.enabled=value;
   if(!value)for(const id of [...live.keys()])remove(id);
  }
- function readyAt(e:number,n:number,radius=0){if(!enabled)return false;const t=tiles.find(t=>e>=t.rect.west&&e<t.rect.east&&n>=t.rect.south&&n<t.rect.north);return !!t&&live.get(t.id)?.detailed===true&&(!radius||tiles.filter(t=>distance(t.rect,e,n)<radius).every(t=>live.get(t.id)?.detailed===true));}
+ const tilesAt=(e:number,n:number)=>tiles.filter(t=>e>=t.rect.west&&e<=t.rect.east&&n>=t.rect.south&&n<=t.rect.north);
+ const coversAt=(e:number,n:number)=>tilesAt(e,n).length>0;
+ function readyAt(e:number,n:number,radius=0){if(!enabled)return false;return tilesAt(e,n).some(t=>live.get(t.id)?.detailed===true)&&(!radius||tiles.filter(t=>distance(t.rect,e,n)<radius).every(t=>live.get(t.id)?.detailed===true));}
  function step(e:number,n:number,domain:string){
   if(!enabled||disposed)return;
   const focus=domain==='town';
@@ -86,5 +88,5 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
   }catch(e){entity.destroy();mesh?.destroy();throw e;}
  }
  function destroy(){if(disposed)return;disposed=true;for(const id of [...live.keys()])remove(id);root.destroy();material.destroy();}
- return {root,setMounted,setOwners,readyAt,step,destroy,count:()=>live.size};
+ return {root,setMounted,setOwners,coversAt,readyAt,step,destroy,count:()=>live.size};
 }
