@@ -192,3 +192,17 @@ test('arrivals during the final fence submit a real covered draw or abort cleanl
   }finally{clearInterval(timer)}
  }
 });
+
+test('explicit mobile covered cap bounds every cheap draw step without dropping any group',async(t)=>{
+ const {host,app,instances}=fixture();
+ for(let i=0;i<9;i++){const m={...instances[0],material:{id:90+i}};instances.push(m);host.scene.layers.layerList[0].meshInstancesSet.add(m);}
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ const timer=setInterval(()=>host.tick(),1);
+ t.after(()=>{clearInterval(timer);Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const result=await runCoveredPrewarm(app,{strictGroupBudget:true,budget:{maxGroups:2},signal:new AbortController().signal,isLoadingCovered:()=>true,timeoutMs:2000});
+ assert.equal(result.instances,11);
+ assert.equal(result.steps.reduce((n,s)=>n+s.groups,0),11);
+ assert.ok(result.steps.every(s=>s.groups<=2));
+ assert.equal(result.drain.status,'drained');
+});

@@ -12,7 +12,7 @@ test('Q2 quality uses real draw cadence, nonoverlapping windows, scale before 30
   assert.equal(createMobileQuality({}, {applyScale:()=>assert.fail('unknown tier must not apply')}).controller,undefined);
   const q=createMobileQuality(facts,{applyScale:s=>applied.push(s)}).controller!;
   assert.equal(q.diagnostics().tier,'low');
-  assert.deepEqual(mobileCoveredLimits(q.budget,{}),{budget:{maxGroups:2,maxBytes:500000},textureBudget:{maxTextures:4,maxBytes:500000}});
+  assert.deepEqual(mobileCoveredLimits(q.budget,{}),{strictGroupBudget:true,budget:{maxGroups:2,maxBytes:500000},textureBudget:{maxTextures:4,maxBytes:500000}});
   assert.deepEqual(mobileCoveredLimits(q.budget,{budget:{maxGroups:1,maxBytes:200000}}).budget,{maxGroups:1,maxBytes:200000});
   let now=0;
   const tick=(dt:number,phase:'active'|'loading'|'hidden'|'recovering'='active',workMs?:number)=>{

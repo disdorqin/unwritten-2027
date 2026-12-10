@@ -12,6 +12,8 @@ export interface CoveredPrewarmOptions {
  signal:AbortSignal;
  isLoadingCovered:()=>boolean;
  budget?:PrewarmBudget;
+ /** On a tiered device this limit is a ceiling, not an initial guess. */
+ strictGroupBudget?:boolean;
  textureBudget?:TextureUploadBudget;
  /** Optional attribution: settle each submitted step before the next. */
  drainEachStep?:boolean;
@@ -72,7 +74,7 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  const covered=owner.covered;
  // Adaptive step width: total cover time is dominated by the step count, and each step also
  // waits a frame. Start at the caller's budget and widen while steps stay cheap.
- const adaptiveMaxGroups=Math.max(2, Math.min(16, budget.maxGroups*4));
+ const adaptiveMaxGroups=options.strictGroupBudget?budget.maxGroups:Math.max(2, Math.min(16, budget.maxGroups*4));
  // Judge cost by the step's own render time, not the frame interval: the interval always
  // includes at least one rAF wait (~16.7 ms) and so can never look cheap.
  const adaptiveCheapMs=4, adaptiveExpensiveMs=14;
