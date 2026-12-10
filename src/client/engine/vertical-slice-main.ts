@@ -903,6 +903,7 @@ async function main(): Promise<void> {
         input.release();
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
+        sim.restoreHeading(reply.landing.yaw);
         previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
         streamElapsedSeconds = 0;
         lastStreamFrame = -12;

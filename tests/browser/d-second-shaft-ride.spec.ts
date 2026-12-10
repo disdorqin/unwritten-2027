@@ -8,7 +8,8 @@ test('original second shaft actual board, descend, arrive, ascend and return',as
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const evidence:any={fixture:'saved upper operator; no trip or inventory seeded',errors:[],http:[],rides:[]};
+ const evidence:any={fixture:'saved upper operator; no trip or inventory seeded',errors:[],http:[],rides:[],wire:[],actions:[]};
+ page.on('websocket',ws=>{ws.on('framesent',f=>{if(typeof f.payload!=='string')return;try{const m=JSON.parse(f.payload);if(m.kind==='underground-action'||m.type==='world-domain-transfer')evidence.wire.push({out:m});}catch{}});ws.on('framereceived',f=>{if(typeof f.payload!=='string')return;try{const m=JSON.parse(f.payload);if(m.type==='world-domain-transfer-result'||m.state?.departureAck)evidence.wire.push({type:m.type,ack:m.state?.departureAck,revision:m.state?.domainRevision,result:m.type==='world-domain-transfer-result'?m:undefined});}catch{}});});
  page.on('pageerror',e=>evidence.errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url());});
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;
  return {p,domain:d,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),floor:s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24})?.topH,locked:s.presence.legacyTransportLocked,cover:!document.getElementById('loading-cover')!.hidden,trip:s.presence.undergroundProtectedTrip,arrival:s.presence.protectedArrival,offers:s.presence.undergroundDepartureOffers,label:document.getElementById('scene-interact')?.textContent,lower:s.loader.getSlot('original-second-shaft-arrival-r1')?.state,log:s.log};});
@@ -19,13 +20,13 @@ test('original second shaft actual board, descend, arrive, ascend and return',as
   for(const [target,rev,h] of [['underground/mine-2',2,-140],['underground/mine',3,-91]] as const){
    const button=page.locator('#scene-interact');
    await expect(button).toContainText('乘坐升降笼',{timeout:18000});await expect(button).toBeVisible();
-   const before=Date.now(),departure=await read();await button.click();
+   const before=Date.now(),departure=await read();evidence.actions.push({target,departure});await button.click();evidence.actions.at(-1).afterClick=await read();
    await expect.poll(async()=>{const s=await read();return !!(s?.locked&&s.trip?.kind==='lift'&&s.trip.targetDomain===target&&s.trip.elapsedMs<25000);},{timeout:18000}).toBe(true);
    const riding=await read();await expect.poll(async()=>{const s=await read();return !!(s?.locked&&s.arrival?.targetDomain===target&&s.arrival.receipt?.kind==='lift');},{timeout:38000}).toBe(true);
    const arrival=await read();expect(Date.now()-before).toBeGreaterThanOrEqual(24500);
    await expect(button).toContainText('确认受理抵达');await button.click();
-   const landing=await waitReady(target,rev,h);evidence.rides.push({departure,riding,arrival,landing,elapsed:Date.now()-before});
+   const landing=await waitReady(target,rev,h);expect(Math.abs(Math.sin((landing.p.yaw-arrival.arrival.foot.yaw)/2))).toBeLessThan(.002);evidence.rides.push({departure,riding,arrival,landing,elapsed:Date.now()-before});
   }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{evidence.final=await read().catch(()=>null);await page.screenshot({path:resolve(dir,'second-shaft-ride.png')}).catch(()=>{});await writeFile(resolve(dir,'second-shaft-ride.json'),JSON.stringify(evidence,null,2));console.log('SECOND_SHAFT_RIDE '+JSON.stringify(evidence));}
+ }catch(e){evidence.failure=String(e);throw e;}finally{evidence.final=await read().catch(()=>null);await page.screenshot({path:resolve(dir,'second-shaft-ride.png')}).catch(()=>{});await writeFile(resolve(dir,'second-shaft-ride.json'),JSON.stringify(evidence,null,2));console.log('SECOND_SHAFT_RIDE '+JSON.stringify(evidence));}
 });
