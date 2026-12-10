@@ -74,7 +74,11 @@ const distance=(a:Rect,e:number,n:number)=>Math.hypot(Math.max(a.west-e,0,e-a.ea
  * replaces its actual cells, never an entire rectangular footprint. */
 export function createLegacyTownGroundVisual(app:Application,samples:TerrainGridSamples,bounds:Rect){
  const root=new Entity('original-town-ground-visual');root.enabled=false;app.root.addChild(root);
- const material=new StandardMaterial();material.diffuse.set(1,1,1);material.diffuseVertexColor=true;material.useMetalness=false;material.gloss=.08;material.update();
+ const material=new StandardMaterial();material.diffuse.set(1,1,1);material.diffuseVertexColor=true;
+ // The original palette is authored in sRGB bytes. PlayCanvas consumes
+ // vertex COLOR as linear by default, which washed the day terrain to white.
+ // Its native gamma flag performs the same sRGB->linear read as 3.x.
+ material.vertexColorGamma=true;material.useMetalness=false;material.gloss=.08;material.update();
  const water=new StandardMaterial();water.useLighting=false;
  water.diffuse.set(0x31/255,0x59/255,0x75/255);water.emissive.set(0x31/255,0x59/255,0x75/255);water.update();
  const waterVisual=new Entity('original-town-water-visual');root.addChild(waterVisual);
