@@ -149,6 +149,7 @@ interface SliceState {
   streaming: StreamingResources<unknown>;
   shaderWarmup: ShaderWarmupResult | null;
   mobileQuality?: ReturnType<RenderPipeline['installMobileQuality']>;
+  startupViewGate?: string;
   startupPrewarm?: {status:'waiting'|'preparing'|'ready'|'failed';steps:number;wallMs?:number;error?:string;result?:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>};
   transitionPrewarm?: {domain:string; status:'fenced'|'fallback'; steps?:number; wallMs:number};
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
@@ -1851,25 +1852,25 @@ async function main(): Promise<void> {
     if(coverActive||passiveDisplay||!!loadingCover&&!params.has('prepare')){
       let finished=false;
       // Error fallback restores the unmodified mobile UI; no gameplay-ready claim is made.
-      const release=()=>{if(finished)return;finished=true;if(passiveDisplay&&loadingCover)loadingCover.hidden=true;host.app.off('frameend',show);clearTimeout(fallback);};
+      const release=()=>{if(finished)return;finished=true;state.startupViewGate='released';if(passiveDisplay&&loadingCover)loadingCover.hidden=true;host.app.off('frameend',show);clearTimeout(fallback);};
       const show=()=>{
         if(!passiveDisplay&&!coverActive&&!startupRecovery)return worldGroundReady?release():undefined;
         if(document.hidden||disposed||deviceWasLost||recoveringAuthority||coveredWarmAbort||
-           !activeGameplayLink(presence.currentStatus)||pendingTransferDomain||state.domainWorksets.pending)return;
+           !activeGameplayLink(presence.currentStatus)||pendingTransferDomain||state.domainWorksets.pending){state.startupViewGate=document.hidden?'hidden':disposed?'disposed':deviceWasLost?'device-lost':recoveringAuthority?'authority-recovery':coveredWarmAbort?'warmup':pendingTransferDomain||state.domainWorksets.pending?'transition':'connection';return;}
         const car=presence.occupiedCableCabin,domain=presence.currentDomain;
         const rider=car&&confirmedCabinView(presence.cableRideState,car,domain,presence.domainRevisionValue);
         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
            (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation))return release();
-        if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded))return;
+        if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
         // Ground is intentionally NOT a prerequisite for an accepted protected rider.
         if(!passiveDisplay&&!host.app.autoRender){host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;}
         const frame=sampler.latestFrame;
-        if(!frame?.rendered||!frame.draws||!camera.camera)return;
+        if(!frame?.rendered||!frame.draws||!camera.camera){state.startupViewGate='no-rendered-frame';return;}
         const roots=(state.report?.chunks??[]).filter(c=>c.domainId===domain&&c.state==='mounted'&&c.runtime.sceneEntities>0).flatMap(c=>loader.getSlot(c.chunkId)?.mounted?.roots??[]);
-        if(!rider&&domain==='town'){if(!townGround.readyAt(sim.pose.east,sim.pose.north))return;roots.push(townGround.root);}
+        if(!rider&&domain==='town'){if(!townGround.readyAt(sim.pose.east,sim.pose.north)){state.startupViewGate='town-ground-visual';return;}roots.push(townGround.root);}
         const carRoot=rider&&occupiedCabin.drawRoot(car);if(carRoot)roots.push(carRoot);
-        if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots))return;
+        if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots)){state.startupViewGate='no-visible-world-root';return;}
         if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');}
         if(!passiveDisplay){clearTimeout(coverWait);state.startupPrewarm=undefined;closeCover();}release();
       };
