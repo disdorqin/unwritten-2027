@@ -1,0 +1,17 @@
+diff --git a/src/client/engine/network/formal-presence.ts b/src/client/engine/network/formal-presence.ts
+--- a/src/client/engine/network/formal-presence.ts
++++ b/src/client/engine/network/formal-presence.ts
+@@ -423,6 +423,13 @@
+     if(this.currentDomain!=='underground/mine'||this.originalCrystalGate!=='closed'||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.sendPose(0,true))return false;
+     return this.undergroundMotion.crystalWinch(msg=>this.sendEvent(msg));
+   }
++  get originalDeepGameplay(){
++    return this.haveId&&this.publishReady&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.legacyTransportLocked?this.undergroundMotion.deepView():undefined;
++  }
++  requestOriginalDeepGameplay(intent:unknown){
++    if(!this.originalDeepGameplay)return false;
++    return this.undergroundMotion.requestDeepGameplay(intent,msg=>this.sendPose(0,true)&&this.sendEvent(msg));
++  }
+   get originalSnow(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snow:undefined;}
+   requestMineSnow(intent:{action:'snow-combat';operation:'gather';siteId:string}|{action:'snow-combat';operation:'throw';direction:{east:number;north:number;height:number}}){
+    const s=this.originalSnow;if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||(intent.operation==='gather'?!s.gatherSiteIds.has(intent.siteId):s.ammo<1)||!this.sendPose(0,true))return false;
