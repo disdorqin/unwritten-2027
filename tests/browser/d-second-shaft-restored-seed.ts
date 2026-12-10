@@ -15,6 +15,7 @@ try{
  assert.equal(response.status,204);
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!,owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  const source=JSON.parse(readFileSync('public/models/world-v4/legacy/original-second-shaft-arrival-r1/support.json','utf8'));
- assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:'underground/mine-2',revision:1,foot:{...source.lower,yaw:source.frame.yaw}}));
+ const upper=process.argv.includes('--upper');
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:upper?'underground/mine':'underground/mine-2',revision:1,foot:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
  ledger.release(binding.principal,owner);console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}
