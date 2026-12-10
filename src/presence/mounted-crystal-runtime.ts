@@ -30,7 +30,7 @@ export function createMountedCrystalRuntime(o:{
   readAcceptedFoot:id=>accepted?.principalId===id?{playerId:id,domainId:accepted.domainId,...accepted.foot}:undefined,
   encounter:{isSectionCleared:()=>o.cleared()},now:o.now,revealMs:1500,
   initialOpen:o.inventory.crystalGateOpened(),saveOpen:o.inventory.commitCrystalGateOpen});
- const revision=()=>({closed:0,ajar:1,open:2}[gate.state()]);
+ const revision=(stage=gate.state())=>({closed:0,ajar:1,open:2}[stage]);
  const legal=(ctx:UndergroundContext)=>/^[a-f0-9]{32}$/.test(ctx.principalId)&&o.certified()&&o.admitted(ctx)&&o.supports(ctx);
  const runtime:MountedUndergroundRuntime={
   action(ctx,v){
@@ -40,7 +40,8 @@ export function createMountedCrystalRuntime(o:{
    accepted=ctx;try{return (side==='mine'?gate.openFromMine(ctx.principalId):gate.openFromCrystal(ctx.principalId))==='ajar';}finally{accepted=undefined;}
   },
   tick:()=>{gate.state();},
-  snapshot:ctx=>o.certified()&&[mine,crystal].includes(ctx.domainId)?{crystal:{frame:c.frame,room:c.room,stage:gate.state(),revision:revision(),lightBudget:ctx.domainId===crystal?2:0}}:{},
+  snapshot:ctx=>{if(!o.certified()||![mine,crystal].includes(ctx.domainId))return {};
+   const stage=gate.state();return {crystal:{frame:c.frame,room:c.room,stage,revision:revision(stage),lightBudget:ctx.domainId===crystal?2:0}};},
   blocksMotion:()=>false,allowsTransfer:()=>true,
  };
  const transfer:WorldTransferPolicy={
