@@ -6,6 +6,7 @@ import {Entity,type Application} from 'playcanvas';
 import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {SupportIndex} from '../../src/client/engine/physics/support';
+import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../src/client/engine/player/walk-sim';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from '../../src/client/engine/world/original-second-shaft';
 import {originalSecondShaftPins} from '../../src/shared/original-second-shaft-pins';
@@ -42,6 +43,9 @@ test('second shaft original V/S stage atomically, require every root, release su
   const at=(n:number)=>({east:frame.east-s*n,north:frame.north+c*n,height:frame.height,domainId:secondShaftDomain});
   for(let n=2;n<=24;n+=.1){const p=at(n);assert.equal(support.query({...p,heightH:p.height+.05,maxDrop:.1})?.topH,p.height,`station exit ${n}`)}
   const end=at(24.5);assert.equal(support.query({...end,heightH:end.height+.05,maxDrop:.1}),null);
+  const sim=new LocalWalkSim(at(2),support);sim.setDomainId(secondShaftDomain);
+  for(const n of [24,2]){const target=at(n);for(let i=0;i<500;i++){const p=sim.pose,de=target.east-p.east,dn=target.north-p.north,d=Math.hypot(de,dn);if(d<.001)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));const q=sim.update(1/60,{forward:dn/d*m,right:de/d*m,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});assert.equal(q.grounded,true);assert.equal(sim.blockedCount,0);}assert.ok(Math.hypot(sim.pose.east-target.east,sim.pose.north-target.north)<.001);}
+  assert.equal(sim.blockedCount,0);console.log('U second shaft station 44m simulated walking round trip, 0 blocks');
   const top=JSON.parse(source.toString()).upper;
   assert(nearOriginalSecondShaft('underground/mine',top));assert(nearOriginalSecondShaft(secondShaftDomain,f));assert(!nearOriginalSecondShaft('town',top));assert(!nearOriginalSecondShaft('underground/mine',{...top,east:top.east+8.01}));assert(!nearOriginalSecondShaft('underground/mine',f));
   const t={kind:'lift',tripId:3,sourceDomain:'underground/mine',sourceRevision:2,targetDomain:secondShaftDomain,elapsedMs:12500,travelMs:25000} as const;
