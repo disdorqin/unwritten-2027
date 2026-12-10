@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {originalCraterTurnoutAlignment as align} from '../../../tools/voxel-tavern/town-blockout/original-crater-turnout-alignment.ts';
 // Optional source root permits testing a scoped worktree against its actual original world builder.
 const root=process.env.F1_ORIGINAL_ROOT||process.cwd();
-const {createTerrainGrid,worldBounds}=await import(root+'/tools/voxel-tavern/town-blockout/terrain.ts');
-const {mountWestCraterRoad}=await import(root+'/tools/voxel-tavern/town-blockout/town-za22-crater-road.ts');
-const {buildCraterRailExtension}=await import(root+'/tools/voxel-tavern/town-blockout/town-crater-rail-extension.ts');
-const {createTownRailway}=await import(root+'/tools/voxel-tavern/town-blockout/town-railway.ts');
+const {createTerrainGrid,worldBounds}=await import(pathToFileURL(root+'/tools/voxel-tavern/town-blockout/terrain.ts').href);
+const {mountWestCraterRoad}=await import(pathToFileURL(root+'/tools/voxel-tavern/town-blockout/town-za22-crater-road.ts').href);
+const {buildCraterRailExtension}=await import(pathToFileURL(root+'/tools/voxel-tavern/town-blockout/town-crater-rail-extension.ts').href);
+const {createTownRailway}=await import(pathToFileURL(root+'/tools/voxel-tavern/town-blockout/town-railway.ts').href);
 const grid=createTerrainGrid(),road=mountWestCraterRoad(worldBounds.depth,(n:number)=>grid.groundHeightAt(0,n));
 const source=buildCraterRailExtension(grid,road,createTownRailway(grid,()=>0).route.points).samples;
 const plan=JSON.parse(readFileSync('assets-source/world-v4/legacy/q1/crater/turnout-r2/route.json','utf8'));
