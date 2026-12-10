@@ -48,7 +48,10 @@ if(emit&&!scratch)throw Error('split review must run in managed scratch');
 const out=emit?resolve(scratch!,'evidence'):undefined;if(out)mkdirSync(out,{recursive:true});
 for(const [cell,need] of [...wanted].sort(([a],[b])=>a.localeCompare(b))){
  const ch=registry.chunks.find((c:any)=>c.chunkId===cell);assert(ch,cell);
- const asset=registry.sharedAssets[ch.assetIds[0]],pin=asset.visual.lods.find((l:any)=>l.level===0);
+ // The ordinary west host already replaces 0:-1 with the original return
+ // shaft cut. Split THAT accepted asset, never reintroduce its removed shaft.
+ const upper=JSON.parse(readFileSync('public/models/world-v4/legacy/original-upper-tile-r1/manifest.json','utf8'));
+ const asset=cell==='q1-crater/0:-1'?upper.asset:registry.sharedAssets[ch.assetIds[0]],pin=asset.visual.lods.find((l:any)=>l.level===0);
  const b=readFileSync('public'+pin.uri);assert.equal(createHash('sha256').update(b).digest('hex'),pin.sha256);assert.equal(b.length,pin.byteLength);
  const jlen=b.readUInt32LE(12),g=JSON.parse(b.subarray(20,20+jlen).toString()),bin=b.subarray(28+jlen),primitive=g.meshes[0].primitives[0];
  const position=g.accessors[primitive.attributes.POSITION],pv=g.bufferViews[position.bufferView];

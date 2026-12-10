@@ -1,4 +1,5 @@
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,secondShaftArrivalMounted} from './world/original-second-shaft';
+import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
 import {loadOriginalTourSelection,retireMisplacedTourStation} from './world/original-tour-intake';
@@ -50,6 +51,7 @@ import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision,
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge, releaseOnTouchRotation, reloadCachedTouchHost, acceptsGameplayKey, admitWalkKey } from './player/input';
+import {createCraterWorkshopHud} from './player/crater-workshop-hud';
 import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
 import {createTownChatHud} from './player/town-chat-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
@@ -150,6 +152,7 @@ interface SliceState {
   shaderWarmup: ShaderWarmupResult | null;
   mobileQuality?: ReturnType<RenderPipeline['installMobileQuality']>;
   startupViewGate?: string;
+  craterWorkshops?: ReturnType<ReturnType<typeof createOriginalCraterWorkshopRuntime>['diagnostics']>;
   startupPrewarm?: {status:'waiting'|'preparing'|'ready'|'failed';steps:number;wallMs?:number;error?:string;result?:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>};
   transitionPrewarm?: {domain:string; status:'fenced'|'fallback'; steps?:number; wallMs:number};
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
@@ -442,6 +445,8 @@ async function main(): Promise<void> {
     let upperParts:ReturnType<typeof bindUpperRepairParts>|undefined,dropUpperParts:(()=>void)|undefined;
     let dropWestLipFence:(()=>void)|undefined;
     let tourRoot:import('playcanvas').Entity|undefined,retireTour:(()=>void)|undefined;
+    const craterWorkshops=createOriginalCraterWorkshopRuntime(host.app,loader,e=>say(state,'原工坊显示未就绪：'+String(e)));
+    host.deferCleanup(craterWorkshops.dispose);
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
       townGround.setMounted([...terrainScopes.keys()].some(id=>mountedIds.has(id)));
       townGround.setOwners(ridgeVisualOwnership?.ownsRidgeCell,ridgeVisualOwnership?.townRidgeOwners.filter(x=>mountedIds.has(x.id))??[]);
@@ -609,7 +614,7 @@ async function main(): Promise<void> {
     const onDeviceLost = () => {
       if(disposed)return;
       coveredWarmAbort?.abort();normalWarmup.cancel();render.invalidatePrewarmCoverage();
-      contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();
+      contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();craterWorkshops.clear();
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
       loader.cancelVisualRecovery();
@@ -855,6 +860,8 @@ async function main(): Promise<void> {
         if(firstFallSettling?.bedSentAt!==undefined&&event.type==='world-domain-foot'&&event.domain===presence.currentDomain&&event.revision===firstFallSettling.revision&&f&&isFirstFallBed(presence.currentDomain,f))firstFallSettling.ack=true;
         // Normal foot acknowledgements are high-frequency state, not player messages.
         if(event.type==='world-domain-foot')return;
+        if(event.type==='crater-workshop-state')return;
+        if(event.type==='crater-workshop-receipt'){say(state,event.accepted?'工坊操作已由服务端确认。':'工坊未受理：'+String(event.reason??'状态变化'));return;}
         const detail = event as { reason?: unknown; certified?: unknown };
         say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}` +
           (detail.reason !== undefined ? ' / ' + String(detail.reason) : '') +
@@ -1138,6 +1145,17 @@ async function main(): Promise<void> {
         Math.abs(p.height-site.height)<=undergroundCampPickaxe.verticalReach&&certifiedPortalFoot('underground/mine',p)!==undefined;
     };
     const atPlazaStand=()=>plazaFireworksOffer(presence.currentDomain,sim.pose,()=>certifiedPortalFoot('town',sim.pose)!==undefined);
+    const craterOffer=()=>{
+      if(!presence.craterWorkshopAvailable||!worldGroundReady)return;
+      const p=sim.pose,offer=craterWorkshops.offer(p,presence.craterWorkshopDisplay);
+      return offer&&certifiedPortalFoot('west',p)!==undefined?offer:undefined;
+    };
+    const craterPackHud=createCraterWorkshopHud(document.getElementById('crater-workshop-pack'),action=>{
+      if(coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending||!worldGroundReady||!sim.pose.grounded||!presence.craterWorkshopAvailable||!presence.craterWorkshopDisplay||certifiedPortalFoot('west',sim.pose)===undefined)return false;
+      if(action.kind==='operate'&&craterOffer()?.site.id!==action.station)return false;
+      return presence.requestCraterWorkshop(action,sim.pose.pitch);
+    });
+    host.deferCleanup(craterPackHud.dispose);
     const triggerInteraction = () => {
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.tourOffer&&(presence.tourOffer==='exit'||worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('town',sim.pose)!==undefined)&&presence.requestTourRide())return true;
@@ -1158,6 +1176,8 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      const workshop=craterOffer();
+      if(workshop){if(!presence.requestCraterWorkshop({kind:'operate',station:workshop.site.id},sim.pose.pitch))say(state,'工坊请求未发送。');return true;}
       if(atPlazaStand()){
         const seed=crypto.getRandomValues(new Uint32Array(1))[0]!;
         if(!presence.sendEvent(JSON.stringify({type:'event',kind:'fireworks',seed,theme:'ice-blue'})))say(state,'烟花请求未发出：连接未就绪。');
@@ -1757,6 +1777,8 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
+      craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
+      if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
       const canInteract = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
@@ -1784,6 +1806,8 @@ async function main(): Promise<void> {
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const cable=eligibleCableDock();
         const repairStep = cableRepairStep();
+        const workshop=canInteract?craterOffer():undefined;
+        craterPackHud.paint(canInteract&&presence.craterWorkshopAvailable?presence.craterWorkshopDisplay?.pack:undefined,workshop?.site.id==='calibration');
         const passport = canInteract?passportOffer():undefined;
         oreArt.update(canInteract&&workfaceVisible()?presence.originalOreView:undefined);
         lateOreArt.update(canInteract&&waterlineVisible()?presence.waterlineOreView:undefined);
@@ -1808,7 +1832,7 @@ async function main(): Promise<void> {
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
-          canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
         paintInteraction(label,winch?.turns);
       }
       if(tripHud&&tripLabel&&tripProgress){

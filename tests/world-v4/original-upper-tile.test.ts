@@ -1,8 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {readFile} from 'node:fs/promises';import {Entity} from 'playcanvas';
 import {DomainLoader} from '../../src/client/engine/world/domain-loader';import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';import {SupportIndex} from '../../src/client/engine/physics/support';
+import {createWestCraterStatic} from '../../src/server/west-crater-static';
 import {loadOriginalWestCraterWalk} from '../../src/client/engine/world/original-west-crater-walk';
 test('ordinary west L0 original cut, approach and bend keep a single floor; closed bore blocks walking',async()=>{
-const bytes=async(u:string)=>Uint8Array.from(await readFile('public'+u.split('?')[0])).buffer;
+const canonical=await createWestCraterStatic('public/models');
+const bytes=async(u:string)=>{const row=await canonical.read(u.split('?')[0]);assert(row,u);return Uint8Array.from(row.bytes).buffer;};
 const r=await loadOriginalWestCraterWalk({fetchBytes:bytes});
 const support=new SupportIndex(),app={root:new Entity('probe')},containers={currentGeneration:0,load:async(k:any)=>{const b=await bytes(k.uri);assert.equal(createHash('sha256').update(new Uint8Array(b)).digest('hex'),k.contentHash);return {key:k,instantiate:(n:string)=>new Entity(n)}},acquire:()=>true,release:()=>{},disposeInstance:(_:any,e:Entity)=>e.destroy()};
 const loader=new DomainLoader({app:app as never,planner:new ChunkStreamPlanner(),containers:containers as never,support,assetBaseUrl:'/',fetchSidecarBytes:bytes,yieldFrame:async()=>{}});
