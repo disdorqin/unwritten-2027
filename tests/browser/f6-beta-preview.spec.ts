@@ -6,6 +6,7 @@ const state=(page:Page)=>page.evaluate(()=>{
  const s=(window as any).__uw4Slice,p=s?.sim?.pose;if(!p||!s.presence)return null;
  const domain=s.presence.currentDomain,cs=s.loader.report().chunks.filter((c:any)=>['town-core','town-street'].includes(c.chunkId));
  return {connected:s.presence.currentStatus==='connected',pose:{east:p.east,north:p.north,height:p.height,yaw:p.yaw},restored:s.presence.restoredWorldFoot,
+ groundVisual:(()=>{const root=s.host.app.root.findByName('original-town-ground-visual'),n=root?.findByName('canonical-town-terrain:'+Math.floor(p.east/64)*64+','+Math.floor(p.north/64)*64);return {enabled:root?.enabled===true,triangles:(n?.render?.meshInstances?.[0]?.mesh?.primitive?.[0]?.count??0)/3,tiles:root?.children?.length??0};})(),
  ground:domain==='town'&&s.loader.hasTraversableChunkAt(domain,p.east,p.north,p.height+.12)&&!!s.support.query({domainId:domain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),
  shown:document.getElementById('loading-cover')?.hidden===true&&cs.length===2&&cs.every((c:any)=>c.state==='mounted'&&c.runtime.sceneEntities>0),backend:s.host.backend};
 });
@@ -31,13 +32,14 @@ for(const recovery of variant?[false]:[false,true])test((variant?'F6 DIAGNOSTIC 
  if(recovery)for(const p of matchers)await page.route(u=>u.origin===site.origin&&u.pathname===p,async r=>{const n=failedLoads.get(p)??0;if(!n){failedLoads.set(p,1);await r.fulfill({status:503,contentType:'text/plain',body:'isolated QA transient'});}else await r.continue();});
  await page.goto(site.origin+'/?diag=1'+(variant==='prewarm-off'?'&prewarm=off':''),{waitUntil:'domcontentloaded'});await ready(page);
  for(const p of matchers){expect(served.has(p),p).toBe(true);if(recovery)expect(failedLoads.get(p),p).toBe(1);}
- const start=(await state(page))!;receipt.note('ground-ready',{backend:start.backend,pose:start.pose,verifiedResources:matchers,faults:[...failedLoads]});const screen=await page.screenshot();receipt.photo('grounded',screen);await info.attach('first-real-frame',{body:screen,contentType:'image/png'});
+ const start=(await state(page))!;if(sha==='5c1493403cbb8a2260cd8e758d548490b8c6df65'){expect(start.groundVisual.enabled).toBe(true);expect(start.groundVisual.triangles).toBe(8192);receipt.note('original-ground-mesh',start.groundVisual);}
+ receipt.note('ground-ready',{backend:start.backend,pose:start.pose,verifiedResources:matchers,faults:[...failedLoads]});const screen=await page.screenshot();receipt.photo('grounded',screen);await info.attach('first-real-frame',{body:screen,contentType:'image/png'});
  const cookie=(await context.cookies(site.origin)).find(c=>c.name===key);expect(cookie?.httpOnly&&cookie.secure).toBe(true);
  // Read-only, bounded native-event trace. No event is dispatched; no text, URL or key is recorded.
  await page.evaluate(()=>{
    const rows:any[]=[];let seq=0;(window as any).__f6InputTimeline=rows;
    const record=(e:Event)=>{if(!e.isTrusted)return;const m=e as MouseEvent;
-     rows.push({seq:++seq,ms:Math.round(performance.now()),kind:e.type,lock:document.pointerLockElement?.id==='app-canvas',focus:document.activeElement?.id==='app-canvas',visible:!document.hidden,...(e.type==='mousemove'?{dx:m.movementX,dy:m.movementY}:{})});if(rows.length>128)rows.shift();};
+     rows.push({seq:++seq,ms:Math.round(performance.now()),kind:e.type,lock:document.pointerLockElement?.id==='app-canvas',focus:document.activeElement?.id==='app-canvas',visible:!document.hidden,release:(window as any).__uw4Slice?.input?.releaseDiagnostic??null,...(e.type==='mousemove'?{dx:m.movementX,dy:m.movementY}:{})});if(rows.length>128)rows.shift();};
    for(const name of ['pointerlockchange','visibilitychange','focus','blur','focusin','focusout','pointerleave','mousemove'])window.addEventListener(name,record,true);
  });
  if(variant==='release-stack')await page.evaluate(()=>{
@@ -56,6 +58,7 @@ for(const recovery of variant?[false]:[false,true])test((variant?'F6 DIAGNOSTIC 
  await page.keyboard.down(walk!);try{await expect.poll(async()=>distance((await state(page))!.pose,start.pose),{timeout:5000,intervals:[100]}).toBeGreaterThan(2);}finally{await page.keyboard.up(walk!);}
  await expect.poll(async()=>{const s=await state(page);return s?.ground&&s.connected;}).toBe(true);
  const moved=(await state(page))!.pose;receipt.note('wasd-grounded',{key:walk,meters:distance(moved,start.pose),pose:moved});
+ await page.keyboard.press('Escape');await expect.poll(()=>page.evaluate(()=>!!document.pointerLockElement)).toBe(false);receipt.note('escape-unlocked');
  await page.waitForTimeout(1200);await page.reload({waitUntil:'domcontentloaded'});await ready(page);const restored=(await state(page))!;
  expect(!!restored.restored).toBe(true);expect(distance(restored.restored,moved)).toBeLessThan(1.0);expect(distance(restored.pose,moved)).toBeLessThan(1.0);
  expect((await context.cookies(site.origin)).find(c=>c.name===key)?.value===cookie!.value).toBe(true);
