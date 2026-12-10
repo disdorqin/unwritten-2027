@@ -1,0 +1,25 @@
+--- a/src/client/engine/network/formal-presence.ts
++++ b/src/client/engine/network/formal-presence.ts
+@@ -407,10 +407,10 @@
+   private snakeMap=new Map<OriginalSnakeId,SnakeView>();
+   private snakes:SnakeView[]=[];
+   originalCreature(id:OriginalSnakeId){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snakeMap.get(id):undefined;}
+-  private snow:MineSnowState|undefined;private crystalGate:MineGateStage|undefined;
+-  get originalCrystalGate(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.crystalGate:undefined;}
++  private snow:MineSnowState|undefined;private crystalGate:{domain:string;revision:number;stage:MineGateStage}|undefined;
++  get originalCrystalGate(){const gate=this.crystalGate;return !this.legacyTransportLocked&&this.haveId&&!this.transfer.pending()&&gate&&gate.domain===this.currentDomain&&gate.revision===this.domainRevisionValue?gate.stage:undefined;}
+   requestOriginalCrystalWinch(){
+-    if(this.originalCrystalGate!=='closed'||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.sendPose(0,true))return false;
++    if(this.currentDomain!=='underground/mine'||this.originalCrystalGate!=='closed'||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.sendPose(0,true))return false;
+     return this.undergroundMotion.crystalWinch(msg=>this.sendEvent(msg));
+   }
+   get originalSnow(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snow:undefined;}
+@@ -703,7 +703,7 @@
+     if(message.type==='event'&&message.kind==='underground-runtime'){
+       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+       const update=this.undergroundMotion.receive(message.state);
+-      if(update.accepted){this.snakeMap=readOriginalCreatures(message.state);this.snakes=[...this.snakeMap.values()];this.snow=readMineSnowState(message.state);this.crystalGate=readMineGate(message.state);}
++      if(update.accepted){this.snakeMap=readOriginalCreatures(message.state);this.snakes=[...this.snakeMap.values()];this.snow=readMineSnowState(message.state);const domain=this.currentDomain,stage=readMineGate(message.state,domain);this.crystalGate=stage?{domain,revision:this.domainRevisionValue,stage}:undefined;}
+       if(update.accepted&&this.undergroundMotion.locked()&&this.poll)this.poll.pendingState=undefined;
+       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
+       this.options.onEvent?.(message);return;

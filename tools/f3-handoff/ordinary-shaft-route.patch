@@ -1,0 +1,62 @@
+--- a/tests/browser/d-west-crater-walk.spec.ts
++++ b/tests/browser/d-west-crater-walk.spec.ts
+@@ -1,4 +1,5 @@
+ /** Ordinary entry, trusted input only. No seeded checkpoint or sim mutation. */
++import {readCandidateFoot} from '../../src/presence/candidate-motion-wire';
+ import {installCraterTimeline} from './crater-timeline';
+ import {test,expect} from '@playwright/test';
+ import {writeFile,mkdir} from 'node:fs/promises';
+@@ -14,7 +15,14 @@
+  page.on('pageerror',e=>evidence.errors.push(String(e)));
+  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
+  const read=()=>page.evaluate(()=>{const timer=(window as any).__craterTimeline,t=timer&&performance.now();try{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,revision:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,active:s.input.state.active,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,transitionPrewarm:s.transitionPrewarm,blocked:s.sim.blockedCount,report:s.loader.report().chunks.filter((c:any)=>c.domainId==='west'||c.chunkId==='original-town-west-seam').map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked})),log:s.log,perf:(window as any).__uw4Perf.summary()};}finally{timer?.span('harness.snapshot',t);}});
+- const readMotion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
++ const motionEvidence:any[]=[];
++ const record=(row:any)=>{if(motionEvidence.length>=64)motionEvidence.shift();motionEvidence.push(row)};
++ page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
++   if(typeof payload!=='string'){const v=readCandidateFoot(payload);if(v)record({seq:v.record.seq,revision:v.revision,e:v.record.east/100,n:v.record.north/100});return;}
++   try{const v=JSON.parse(payload);if(v.type==='world-domain-motion-status')record({status:v.reason,certified:v.certified});}catch{}
++ }));
++ await page.addInitScript(()=>{const c={down:0,up:0};(window as any).__f3KeyCounts=c;for(const [k,t] of [['down','keydown'],['up','keyup']] as const)addEventListener(t,e=>{if(e.isTrusted&&e.code==='KeyW')c[k]++},true)});
++ const readMotion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {frame:s.host.app.frame,clock:performance.now(),focus:document.activeElement?.id,visible:document.visibilityState,keys:{...(window as any).__f3KeyCounts},pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
+  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
+  async function face(yaw:number){
+   await page.locator('#app-canvas').click({position:{x:640,y:400}});
+@@ -25,15 +33,20 @@
+   }
+  }
+  async function walkTo(east:number,north:number,tolerance=.28,sprint=false){
+-  for(let i=0;i<65;i++){
+-   const p=(await readMotion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
++  let frames=0,since=0;const deadline=Date.now()+95000;
++  while(Date.now()<deadline){
++   const before=await readMotion(),p=before.pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
+    await face(Math.atan2(east-p.east,north-p.north));
+    if(sprint)await page.keyboard.down('Shift');
+    await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/(sprint?11.3:7.5)*(sprint?950:850))));await page.keyboard.up('w');
+    if(sprint)await page.keyboard.up('Shift');
+    await page.waitForTimeout(sprint?30:80);
+    const q=await readMotion();evidence.legs.push({target:[east,north],at:q?.pose,domain:q?.domain,blocked:q?.blocked});
+-   if(i>4&&Math.hypot(q!.pose.east-p.east,q!.pose.north-p.north)<.001)throw Error('walk stopped '+JSON.stringify(q?.pose));
++   if(q.frame<before.frame)throw Error('engine frame counter reset');
++   const moved=Math.hypot(q.pose.east-p.east,q.pose.north-p.north);
++   if(moved>=.005){frames=0;since=0}else if(q.frame>before.frame){frames+=q.frame-before.frame;since||=Date.now()}
++   evidence.inputProbe={before,after:q,elapsedMs:q.clock-before.clock,frames,stalledMs:since?Date.now()-since:0,wire:motionEvidence.slice()};
++   if(frames>=12&&Date.now()-since>=4500)throw Error('walk stopped for 12 rendered frames '+JSON.stringify(q));
+   }
+   throw Error('route timeout');
+  }
+@@ -106,7 +119,12 @@
+       evidence.floor=await read();expect(evidence.floor.pose.height).toBeLessThan(-24.1);
+       expect(Math.hypot(evidence.floor.pose.east-route.floor.east,evidence.floor.pose.north-route.floor.north)).toBeLessThan(.15);
+       expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+-      await save();if(downOnly)return;
++      await save();if(downOnly&&process.env.UW4_F3_SHAFT==='1'){
++        await walkTo(-121.08785699689096,181.73906618028857,.3);
++        await expect.poll(()=>page.locator('#shaft-winch').isVisible(),{timeout:6000}).toBe(true);
++        await page.keyboard.down('e');try{await expect.poll(()=>page.evaluate(()=>(window as any).__uw4Slice?.presence?.firstShaftPresentation?.coverOpen),{timeout:14000}).toBe(true)}finally{await page.keyboard.up('e')}
++        evidence.originalWinchOpened=await read();await save();return;
++      }if(downOnly)return;
+       for(const p of points.slice(0,-1).reverse())await walkTo(p.east,p.north,.14,true);
+       evidence.rimReturn=await read();expect(evidence.rimReturn.pose.height).toBeGreaterThan(10.5);
+     }

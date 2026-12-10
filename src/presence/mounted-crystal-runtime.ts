@@ -27,11 +27,16 @@ export function createMountedCrystalRuntime(o:{
  let accepted:UndergroundContext|undefined;
  const c=o.contract;
  const gate=createUndergroundMineGate({winch:c.winch,crystalSwitch:c.returnSwitch,passage:c,
-  readAcceptedFoot:id=>accepted?.principalId===id?{playerId:id,domainId:accepted.domainId,...accepted.foot}:undefined,
+  readAcceptedFoot:id=>accepted?.principalId===id?{...accepted.foot,playerId:id,domainId:accepted.domainId}:undefined,
   encounter:{isSectionCleared:()=>o.cleared()},now:o.now,revealMs:1500,
   initialOpen:o.inventory.crystalGateOpened(),saveOpen:o.inventory.commitCrystalGateOpen});
- const revision=()=>({closed:0,ajar:1,open:2}[gate.state()]);
+ const revision=(stage=gate.state())=>({closed:0,ajar:1,open:2}[stage]);
  const legal=(ctx:UndergroundContext)=>/^[a-f0-9]{32}$/.test(ctx.principalId)&&o.certified()&&o.admitted(ctx)&&o.supports(ctx);
+ function crossing(ctx:UndergroundContext){
+  const side=ctx.domainId===mine?'mine':ctx.domainId===crystal?'crystal':undefined;
+  if(!side||!c.isAtThreshold(side,{...ctx.foot,playerId:ctx.principalId,domainId:ctx.domainId})||!legal(ctx))return;
+  accepted=ctx;try{return gate.resolveTraversal(ctx.principalId)?.landing.domainId;}finally{accepted=undefined;}
+ }
  const runtime:MountedUndergroundRuntime={
   action(ctx,v){
    const i=parseMountedCrystalIntent(v);if(!i||!legal(ctx)||i.expectedRevision!==revision()||gate.state()!=='closed')return false;
@@ -40,7 +45,8 @@ export function createMountedCrystalRuntime(o:{
    accepted=ctx;try{return (side==='mine'?gate.openFromMine(ctx.principalId):gate.openFromCrystal(ctx.principalId))==='ajar';}finally{accepted=undefined;}
   },
   tick:()=>{gate.state();},
-  snapshot:ctx=>o.certified()&&[mine,crystal].includes(ctx.domainId)?{crystal:{frame:c.frame,room:c.room,stage:gate.state(),revision:revision(),lightBudget:ctx.domainId===crystal?2:0}}:{},
+  snapshot:ctx=>{if(!o.certified()||![mine,crystal].includes(ctx.domainId))return {};
+   const stage=gate.state(),target=stage==='open'?crossing(ctx):undefined;return {crystal:{...(target?{crossingTo:target}:{}),frame:c.frame,room:c.room,stage,revision:revision(stage),lightBudget:ctx.domainId===crystal?2:0}};},
   blocksMotion:()=>false,allowsTransfer:()=>true,
  };
  const transfer:WorldTransferPolicy={
