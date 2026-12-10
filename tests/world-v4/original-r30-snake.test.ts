@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns,originalMeleeIds,meleeSpecies} from '../../src/client/engine/world/original-r30-snake';
+import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns,originalMeleeIds,meleeSpecies,readOriginalCreatures,readMineSnowState,offeredSnowSite} from '../../src/client/engine/world/original-r30-snake';
 import * as pins from '../../src/shared/original-workface-pins';
-import {minerArt,minerSpawns} from '../../src/shared/original-mine-encounter-pins';
+import {minerArt,minerSpawns,snowGroupSpawns,snowSites,snowArt,snowSiteVisual} from '../../src/shared/original-mine-encounter-pins';
 const living={id:'mine1/90-D-01/1',species:'rock-snake',at:{east:12.78739738161984,north:166.9615814682855},phase:'rest',remainingHits:1};
 const snap=(actors:unknown[],held='pickaxe')=>({encounters:{actors},held});
 test('only the exact original rock snake and genuine held-tool state are presented',()=>{
@@ -53,4 +53,19 @@ test('authentic five skeleton miners and two zombie miners require their own ser
   const b=readFileSync(new URL('../../public'+pin.uri,import.meta.url));assert.equal(b.length,pin.bytes);
   assert.equal(createHash('sha256').update(b).digest('hex'),pin.sha256);
  }
+});
+
+test('18 native snow-clumps share assets, duplicate actor fails closed, each independent of the other 17',()=>{
+ const actors=Object.entries(snowGroupSpawns).map(([id,[east,north,species]])=>({...living,id,species,at:{east,north}}));
+ const got=readOriginalCreatures(snap(actors));assert.equal(got.size,18);
+ const rejected=readOriginalCreatures(snap([...actors,{...actors[5],species:'not-a-snow-clump'}]));
+ assert.equal(rejected.size,17);assert.ok(![...rejected.keys()].includes(actors[5]!.id as any));
+ for(const pin of [snowArt.visual,snowArt.pose,snowSiteVisual]){const b=readFileSync(new URL('../../public'+pin.uri,import.meta.url));assert.equal(b.length,pin.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),pin.sha256);}
+});
+test('snow sources need authentic offered ID and reachable facing; no local ammunition prediction',()=>{
+ const ids=Object.keys(snowSites),id=ids[0]!,[east,north,height]=snowSites[id as keyof typeof snowSites];assert.equal(ids.length,6);
+ const state=readMineSnowState({snowCombat:{ammo:1,gatherSiteIds:[id]}});assert.ok(state);assert.equal(state.ammo,1);
+ assert.equal(offeredSnowSite(state,{east,north:north-1,height,yaw:0}),id);
+ for(const foot of [{east,north:north-2,height,yaw:0},{east,north:north-1,height:height+1,yaw:0},{east,north:north-1,height,yaw:Math.PI}])assert.equal(offeredSnowSite(state,foot),undefined);
+ for(const invalid of [{ammo:-1,gatherSiteIds:[id]},{ammo:1,gatherSiteIds:[id,id]},{ammo:51,gatherSiteIds:[]},{ammo:0,gatherSiteIds:['__proto__']}])assert.equal(readMineSnowState({snowCombat:invalid}),undefined);
 });

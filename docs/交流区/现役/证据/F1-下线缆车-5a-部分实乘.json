@@ -1,0 +1,43 @@
+{
+  "scope": "5a original visitor lower cable continuation; software browser; partial and not final acceptance",
+  "source": "5a718d05fbd926c234903cbcc31a46d45c27e91b",
+  "start": {
+    "east": 438.48,
+    "north": 517.79,
+    "height": 140,
+    "grounded": true
+  },
+  "domain": "town",
+  "restoredStage": "full-line",
+  "weights": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "actions": [
+    {
+      "kind": "accepted",
+      "action": "board"
+    }
+  ],
+  "authoritativeCabinSamples": [
+    {
+      "east": 438.45,
+      "north": 520,
+      "height": 140
+    },
+    {
+      "east": 428.24,
+      "north": 531.78,
+      "height": 160.32
+    },
+    {
+      "east": 416.22,
+      "north": 545.65,
+      "height": 185.23
+    }
+  ],
+  "supportedExit": false,
+  "end": "Playwright page.evaluate: Target crashed; no accepted exit observed. No claim about cause."
+}

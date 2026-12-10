@@ -168,6 +168,9 @@ try {
   const sample = async (name, ms, turn) => {
     // Collect whole rAF intervals only. Input is sent through the same trusted
     // drag path as normal traversal; a synthetic mousemove can leave yaw unchanged.
+    await page.waitForFunction(()=>document.getElementById('loading-cover')?.hidden===true&&window.__uw4Slice?.sim.pose.grounded);
+    if(turn)await page.locator('#app-canvas').click({position:{x:640,y:400}});
+    await page.waitForFunction(()=>window.__uw4Slice.input.state.active);
     const initial = await read();
     const collecting = page.evaluate(duration => new Promise(resolve => {
       const gaps=[],slowFrames=[], yaw=()=>window.__uw4Slice.sim.pose.yaw;
@@ -209,7 +212,7 @@ try {
     const s = await page.evaluate(() => { try { const x = window.__uw4Perf.summary(); return { draws: x.draws, mounted: x.world?.mounted, tri: x.triangles, residency: x.residency }; } catch { return null; } });
     const final=await read();
     const valid=initial.domain==='west'&&final.domain==='west'&&initial.westMounted>0&&final.westMounted>0&&s?.draws>0&&(!turn||Math.abs(swept)>=2*Math.PI);
-    return { name, valid, signedYawSweep:swept, slowFrames, frames: series.length, fps: sum > 0 ? 1000 * series.length / sum : null,
+    return { name, valid:valid&&(!name.includes('steady')||initial.westMounted===final.westMounted), westAtStart:initial.westMounted,westAtEnd:final.westMounted,signedYawSweep:swept, slowFrames, frames: series.length, fps: sum > 0 ? 1000 * series.length / sum : null,
       p50: pct(0.5), p95: pct(0.95), p99: pct(0.99), max: sorted.at(-1) ?? null,
       over25: sorted.filter(v => v > 25).length, over50: sorted.filter(v => v > 50).length, over100: sorted.filter(v => v > 100).length, sampler: s };
   };

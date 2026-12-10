@@ -1,4 +1,4 @@
-import {readOriginalSnake,originalMeleeIds,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
+import {readOriginalCreatures,readMineSnowState,type MineSnowState,type OriginalSnakeId,type SnakeView} from '../world/original-r30-snake';
 /**
  * J-A01: FORMAL town Presence client for the 4.0 PlayCanvas candidate host.
  *
@@ -393,7 +393,15 @@ export class FormalPresenceClient {
       !this.undergroundPickaxeOffer||!this.sendPose(0,true))return false;
     return this.undergroundMotion.claimPickaxe(message=>this.sendEvent(message));
   }
+  private snakeMap=new Map<OriginalSnakeId,SnakeView>();
   private snakes:SnakeView[]=[];
+  originalCreature(id:OriginalSnakeId){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snakeMap.get(id):undefined;}
+  private snow:MineSnowState|undefined;
+  get originalSnow(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snow:undefined;}
+  requestMineSnow(intent:{action:'snow-combat';operation:'gather';siteId:string}|{action:'snow-combat';operation:'throw';direction:{east:number;north:number;height:number}}){
+   const s=this.originalSnow;if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||(intent.operation==='gather'?!s.gatherSiteIds.has(intent.siteId):s.ammo<1)||!this.sendPose(0,true))return false;
+   return this.undergroundMotion.snowAction(intent,msg=>this.sendEvent(msg));
+  }
   get originalSnakeViews(){return !this.legacyTransportLocked&&this.currentDomain==='underground/mine'?this.snakes:[];}
   requestOriginalSnake(id:OriginalSnakeId){
    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||!this.originalSnakeViews.some(a=>a.id===id&&a.pickaxe&&a.hits)||!this.sendPose(0,true))return false;
@@ -666,7 +674,7 @@ export class FormalPresenceClient {
     if(message.type==='event'&&message.kind==='underground-runtime'){
       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
       const update=this.undergroundMotion.receive(message.state);
-      if(update.accepted)this.snakes=originalMeleeIds.map(id=>readOriginalSnake(message.state,id)).filter((a):a is SnakeView=>!!a);
+      if(update.accepted){this.snakeMap=readOriginalCreatures(message.state);this.snakes=[...this.snakeMap.values()];this.snow=readMineSnowState(message.state);}
       if(update.accepted&&this.undergroundMotion.locked()&&this.poll)this.poll.pendingState=undefined;
       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
       this.options.onEvent?.(message);return;

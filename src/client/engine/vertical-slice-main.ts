@@ -1,5 +1,5 @@
 import actorFloor from './world/original-mine-actor-floor.preview.json';
-import {createOriginalSnakeArt,originalMeleeIds,meleeSpecies,type OriginalSnakeId} from './world/original-r30-snake';
+import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
 import {starportDepartureOffer} from './player/starport-departure-offer';
@@ -1032,10 +1032,11 @@ async function main(): Promise<void> {
         waterlineVisible()?originalOreIntent(presence.waterlineOreView,p,lateOreArt.shown,originalWaterlineSite):undefined;
       return offer&&certifiedPortalFoot('underground/mine',p)!==undefined?offer:undefined;
     };
-    const snakeArt=new Map(originalMeleeIds.map(id=>[id,createOriginalSnakeArt(id,host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)))]));
+    const snakeArt=new Map(originalCreatureIds.map(id=>[id,createOriginalSnakeArt(id,host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)))]));
     host.deferCleanup(()=>{for(const v of snakeArt.values())v.dispose();});
+    let mineCreatureArtActive=false;
     const nearbySnake=(id:OriginalSnakeId)=>{
-      const a=presence.originalSnakeViews.find(v=>v.id===id),p=sim.pose;
+      const a=presence.originalCreature(id),p=sim.pose;
       if(!a||presence.currentDomain!=='underground/mine'||Math.hypot(a.east-p.east,a.north-p.north)>14||loader.getSlot('original-lower-return-mine-cut')?.state!=='mounted')return {};
       const terrain=support.query({east:a.east,north:a.north,domainId:'underground/mine',heightH:-90.8,maxDrop:.5})?.topH;
       // Only display approved original creatures on their reviewed original
@@ -1050,11 +1051,16 @@ async function main(): Promise<void> {
       if(presence.currentDomain!=='underground/mine'||!presence.originalSnakeViews.length)return;
       const p=sim.pose;
       if(!p.grounded||certifiedPortalFoot('underground/mine',p)===undefined)return;
-      return originalMeleeIds.find(id=>{
-        const {a,h}=nearbySnake(id);if(!a?.pickaxe||!a.hits||h===undefined||!snakeArt.get(id)?.visible())return false;
+      return originalCreatureIds.find(id=>{
+        const {a,h}=nearbySnake(id),snow=meleeSpecies(id)==='snow-clump';if(!a||!(snow?(presence.originalSnow?.ammo??0)>0:a.pickaxe)||!a.hits||h===undefined||!snakeArt.get(id)?.visible())return false;
         const de=a.east-p.east,dn=a.north-p.north,d=Math.hypot(de,dn);
-        return d<=2.2&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
+        return d<=(snow?9:2.2)&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
       });
+    };
+    const snowSiteOffer=()=>{
+      if(!sim.pose.grounded||presence.currentDomain!=='underground/mine'||!certifiedPortalFoot('underground/mine',sim.pose))return;
+      if(!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-mine-snow-sources.scene'))return;
+      return offeredSnowSite(presence.originalSnow,sim.pose);
     };
     const minePickaxeOffer=()=>{
       const site=presence.undergroundPickaxeOffer,p=sim.pose;
@@ -1086,7 +1092,8 @@ async function main(): Promise<void> {
         if(!presence.sendEvent(JSON.stringify({type:'event',kind:'fireworks',seed,theme:'ice-blue'})))say(state,'烟花请求未发出：连接未就绪。');
         return true;
       }
-      const snake=snakeOffer();if(snake){if(!presence.requestOriginalSnake(snake))say(state,"原矿井攻击未发送。");return true;}
+      const site=snowSiteOffer();if(site){presence.requestMineSnow({action:'snow-combat',operation:'gather',siteId:site});return true;}
+      const snake=snakeOffer();if(snake){const f=camera.forward;const sent=meleeSpecies(snake)==='snow-clump'?presence.requestMineSnow({action:'snow-combat',operation:'throw',direction:{east:f.x,north:-f.z,height:f.y}}):presence.requestOriginalSnake(snake);if(!sent)say(state,"原矿井攻击未发送。");return true;}
       const mineral=mineOreOffer();
       if(mineral){
         if(!presence.requestOriginalOre(mineral))say(state,'矿石操作未发送。');
@@ -1689,14 +1696,20 @@ async function main(): Promise<void> {
         const passport = canInteract?passportOffer():undefined;
         oreArt.update(canInteract&&workfaceVisible()?presence.originalOreView:undefined);
         lateOreArt.update(canInteract&&waterlineVisible()?presence.waterlineOreView:undefined);
-        for(const [id,v] of snakeArt){const fauna=canInteract?nearbySnake(id):{};v.show(fauna.a,fauna.h);}
-        const creature=canInteract&&snakeOffer();
+        if(canInteract&&presence.currentDomain==='underground/mine'){
+          mineCreatureArtActive=true;
+          for(const [id,v] of snakeArt){const fauna=nearbySnake(id);v.show(fauna.a,fauna.h);}
+        }else if(mineCreatureArtActive){
+          mineCreatureArtActive=false;
+          for(const v of snakeArt.values())v.show(undefined);
+        }
+        const snowSite=canInteract&&snowSiteOffer(),creature=canInteract&&snakeOffer();
         const mineral = canInteract?mineOreOffer():undefined;
         const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
         const label = repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
-          creature?'E · 挥镐击退'+({'rock-snake':'岩蛇','skeleton-miner':'骷髅矿工','zombie-miner':'僵尸矿工'}[meleeSpecies(creature)]):
+          snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
           starportAction==='ignite'?'E · 点火':

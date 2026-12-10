@@ -1,3 +1,4 @@
+import {snowSiteVisual} from '../../../shared/original-mine-encounter-pins';
 import {waterlineSupport,waterlineVisual} from '../../../shared/original-workface-pins';
 import type {VerifiedVisualPin} from "../assets/verified-texture-pool";
 import {loadWorkfaceProps,workfaceVisual} from './original-workface-props';
@@ -43,14 +44,15 @@ export async function loadOriginalLowerReturn(signal:AbortSignal,bed:SupportSurf
    const propsId='original-first-mine-workface-props';
    c.assets!.push({assetId:propsId,kind:'fixed-static',revision:workfaceVisual.sha256,visual:{materialFamily:'original-mine-props',lods:[{level:0,uri:workfaceVisual.uri,sha256:workfaceVisual.sha256,byteLength:workfaceVisual.bytes}]},collision:{uri:'',supportRequired:false}});
    c.instances.push({instanceId:propsId+'.scene',assetId:propsId,chunkId,domainId,transform:{position:[0,0,0],rotation:[0,0,0,1],scale:[1,1,1]}});
-   const lateId='original-mine-waterline-props';
-   c.assets!.push({assetId:lateId,kind:'fixed-static',revision:waterlineVisual.sha256,visual:{materialFamily:'original-mine-props',lods:[{level:0,uri:waterlineVisual.uri,sha256:waterlineVisual.sha256,byteLength:waterlineVisual.bytes}]},collision:{uri:'',supportRequired:false}});
+   for(const [lateId,visual] of [['original-mine-waterline-props',waterlineVisual],['original-mine-snow-sources',snowSiteVisual]] as const){
+   c.assets!.push({assetId:lateId,kind:'fixed-static',revision:visual.sha256,visual:{materialFamily:'original-mine-props',lods:[{level:0,uri:visual.uri,sha256:visual.sha256,byteLength:visual.bytes}]},collision:{uri:'',supportRequired:false}});
    c.instances.push({instanceId:lateId+'.scene',assetId:lateId,chunkId,domainId,transform:{position:[0,0,0],rotation:[0,0,0,1],scale:[1,1,1]}});
+   }
   }
   registry.chunks.push(c);sourceGridSurfaces.set(chunkId,surface);
  }
  const camp=await loadOriginalCampRecovery(p,read);signal.throwIfAborted();
  registry.chunks.push(...camp.registry.chunks);
  for(const [id,s] of camp.sourceGridSurfaces)sourceGridSurfaces.set(id,s);
- return {registry,sourceGridSurfaces,visualDependencies:new Map([...assets.map(a=>[a.uri,[a]] as [string,VerifiedVisualPin[]]),...camp.visualDependencies,[workfaceVisual.uri,[workfaceVisual]],[waterlineVisual.uri,[waterlineVisual]]]),waypoints:link.waypoints,camp};
+ return {registry,sourceGridSurfaces,visualDependencies:new Map([...assets.map(a=>[a.uri,[a]] as [string,VerifiedVisualPin[]]),...camp.visualDependencies,[workfaceVisual.uri,[workfaceVisual]],[waterlineVisual.uri,[waterlineVisual]],[snowSiteVisual.uri,[snowSiteVisual]]]),waypoints:link.waypoints,camp};
 }
