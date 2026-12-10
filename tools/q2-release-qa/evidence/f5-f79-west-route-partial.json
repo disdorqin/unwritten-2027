@@ -1,0 +1,50 @@
+{
+  "source": "f79e776fa09dc222e15fab0b8f06ae03bb90c499",
+  "patch": "8efd81e3ad2210439599d7bc4e23df929a14f2c3",
+  "clientBundleSha256": "422c29fab49663020f69df79d2df39dadb9b75c6dd5994a1b3a753599766568a",
+  "scope": "isolated 420x280 Chromium SwiftShader WebGL2. Restored ordinary west revision 3 from independent copies of the same ledger. One finite run per arm; the raw trace was lost on cloud reconnect. Only read-back summaries retained. Not a hardware gate or a timed full rotation.",
+  "input": "walk W 400ms, ten drag gestures; identical initial east -124.89, north 181.79, height -24.22269; both walked 1.125 m north, remained grounded and connected.",
+  "arms": [
+    {
+      "enable": false,
+      "addedLatencyMs": 0,
+      "begins": 0,
+      "coldFirstObservedWorldMs": 5577.2,
+      "startChunks": 3,
+      "startDraws": 8,
+      "endChunks": 6,
+      "endDraws": 12,
+      "completeActiveIntervals": 83,
+      "p95Ms": 116.7,
+      "maxMs": 183.3,
+      "over100": 13
+    },
+    {
+      "enable": true,
+      "addedLatencyMs": 0,
+      "begins": 0,
+      "coldFirstObservedWorldMs": 5558.1,
+      "startChunks": 3,
+      "startDraws": 8,
+      "endChunks": 6,
+      "endDraws": 12,
+      "completeActiveIntervals": 80,
+      "p95Ms": 133.3,
+      "maxMs": 300,
+      "over100": 16
+    },
+    {
+      "enable": true,
+      "addedLatencyMs": 30,
+      "status": "interrupted before readback",
+      "begins": null
+    },
+    {
+      "enable": false,
+      "addedLatencyMs": 30,
+      "status": "no verified result",
+      "begins": null
+    }
+  ],
+  "interpretation": "Fast links stayed serial in both arms. No demonstrated frame-time or startup gain. Slow-link ordinary gameplay benefit remains unmeasured; keep disabled by default."
+}
