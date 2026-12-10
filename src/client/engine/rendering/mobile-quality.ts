@@ -93,6 +93,7 @@ export type MobileQualityController=NonNullable<ReturnType<typeof createMobileQu
 export function mobileCoveredLimits(budget:MobileBudget,options:{budget?:{maxGroups?:number;maxBytes?:number};textureBudget?:{maxTextures?:number;maxBytes?:number}}){
   const bytes=budget.upload.maxBytesPerFrame,count=budget.upload.maxUploadsPerFrame;
   return {
+    strictGroupBudget:true,
     budget:{maxGroups:Math.min(options.budget?.maxGroups??2,count),maxBytes:Math.min(options.budget?.maxBytes??8*1024*1024,bytes)},
     textureBudget:{maxTextures:Math.min(options.textureBudget?.maxTextures??4,count),maxBytes:Math.min(options.textureBudget?.maxBytes??4*1024*1024,bytes)},
   };
