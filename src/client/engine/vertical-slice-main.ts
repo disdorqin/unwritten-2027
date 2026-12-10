@@ -1,4 +1,4 @@
-import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted} from './world/original-second-shaft';
+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
 import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
@@ -361,6 +361,12 @@ async function main(): Promise<void> {
     const endCoverLoading=coverActive?sampler.beginLoading():()=>{};
     host.deferCleanup(() => sampler.destroy());
     const camera = setupCamera(host);
+    // The original cabin lamp illuminates the actual nearby iron/wood and
+    // rock. One local non-shadowing light, disabled in every other area.
+    const secondShaftLamp=new Entity('original-second-shaft-local-lamp');
+    secondShaftLamp.enabled=false;
+    secondShaftLamp.addComponent('light',{type:'omni',color:new Color(1,.86,.66),intensity:2.2,range:8,castShadows:false,layers:[LAYERID_WORLD]});
+    host.app.root.addChild(secondShaftLamp);host.deferCleanup(()=>secondShaftLamp.destroy());
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
     host.deferCleanup(townEnvironmentHost.reset);
 
@@ -1859,6 +1865,9 @@ async function main(): Promise<void> {
       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+      const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
+      if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
+      if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
         const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);

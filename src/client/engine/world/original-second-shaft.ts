@@ -20,6 +20,10 @@ export function syncSecondShaftRoots(roots:readonly Root[],trip:UndergroundTripP
  * the authoritative walk foot and its S remain at the source until commit. */
 type TravelRoot=Root&{setLocalPosition(x:number,y:number,z:number):unknown};
 type Foot={east:number;north:number;height:number};
+export function nearOriginalSecondShaft(domain:string,foot:Foot){
+ const a=domain==='underground/mine'?firstMineDownFoot:domain===secondShaftDomain?secondMineRegisteredFeet.entry:undefined;
+ return !!a&&Math.abs(foot.height-a.height)<.25&&Math.hypot(foot.east-a.east,foot.north-a.north)<=8;
+}
 export function syncSecondShaftTravel(roots:readonly TravelRoot[],trip:UndergroundTripPresentation|undefined,domain:string,revision:number,foot:Foot,allowed:boolean){
  const upper='underground/mine',lower=secondShaftDomain,down=domain===upper&&trip?.targetDomain===lower,up=domain===lower&&trip?.targetDomain===upper;
  const source=down?firstMineDownFoot:secondMineRegisteredFeet.entry,bottom=secondMineRegisteredFeet.entry,top=firstMineDownFoot;
