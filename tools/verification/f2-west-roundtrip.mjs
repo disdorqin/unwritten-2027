@@ -24,7 +24,7 @@ import {createMountedPresenceCablePolicy} from '../../tools/voxel-tavern/town-bl
 import {createCableLineAuthority} from '../../src/presence/cable-line-authority.ts';
 const {points,floor}=buildBR30NativeRoute(),origin=points[0],server=await createMountedPresenceCablePolicy({authority:createCableLineAuthority(Date.now),now:Date.now,dawnEpoch:Date.now()-1000});
 // The following turns are on original ground. Final coordinates are original workstations' operator foot, not machine centres.
-const stops={"weighing":[[-60,151.8,10.77731]],"calibration":[[-70.53351673578946,150,10.777309999999998],[-68.53351673578946,143,10.77731],[-65.55,139,10.77731]],"turnout":[[-44.53351673578946,161,10.77731],[-41.53351673578946,160,10.77731],[-35.53351673578946,165,10.77731],[-36.53351673578946,167,10.77731],[-37,167.05,10.77731]],"sorting":[[-69.53351673578946,157,10.77731],[-69.53351673578946,154,10.77731],[-104.53351673578946,124,10.77731],[-115.53351673578946,121,10.77731],[-134.53351673578948,115,10.77731],[-143.05,100.5,10.77731]],"bellows":[[-69.53351673578946,157,10.77731],[-69.53351673578946,154,10.77731],[-86.53351673578946,139,10.77731],[-100.53351673578946,132,10.77731],[-117.53351673578946,129,10.77731],[-160.5,124.05,10.77731]]};
+const stops=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./f2-workshop/routes.json',import.meta.url),'utf8'));
 assert.equal(chunks,50);assert.equal(points.length,105);
 try{
  const paths=[['original-spiral',[...points,floor]],...Object.entries(stops).map(([id,triples])=>[id,[origin,...triples.map(([east,north,height])=>({east,north,height}))]])];
