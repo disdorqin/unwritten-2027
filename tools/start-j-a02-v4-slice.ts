@@ -18,6 +18,9 @@ import {createRearArtStatic} from '../src/server/rear-art-static.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
+import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
+import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mount.js';
+import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
 
 /** J-A02 local entry: the ORIGINAL formal Node Presence service (same
  * version, isolated port + isolated durable guest ledger) serving the built
@@ -115,7 +118,19 @@ const media: Record<string, string> = {
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins];
+const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins];
+const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
+// Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
+const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
+if(tourEnabled){
+ if(!modelsRoot||!tourRoute)throw Error('Original rail package unavailable');
+ for(const pin of originalTourPackagePins){
+  const file=await realpath(resolve(modelsRoot,pin.uri.slice('/models/'.length)));
+  if(!file.startsWith(modelsRoot+sep))throw Error('Original rail resource path escape');
+  const raw=await readFile(file),bytes=pin.uri.endsWith('.json')?exactPinnedJson(raw,pin.sha256,pin.bytes):raw;
+  if(bytes.length!==pin.bytes||createHash('sha256').update(bytes).digest('hex')!==pin.sha256)throw Error('Original rail resource pin mismatch '+pin.uri);
+ }
+}
 const server = await startPresence((req, res) => {
   // Error/denied routes and health/HTML must never be cached as a shell
   // or as a missing asset across a candidate upgrade. Success overrides below.
@@ -137,6 +152,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
+  if(pathname==='/vertical-slice/original-tour-mode.json'){const bytes=JSON.stringify({enabled:tourEnabled});res.writeHead(200,{'content-type':'application/json','cache-control':'no-store','content-length':Buffer.byteLength(bytes)}).end(req.method==='HEAD'?undefined:bytes);return;}
   if(pathname===legacyRegistryUri){res.writeHead(200,{'content-type':'application/json','cache-control':'no-cache','content-length':legacyRegistry.length}).end(req.method==='HEAD'?undefined:legacyRegistry);return;}
   const canonical = (pathname===lowerPolicyUri?lowerPolicy:undefined)??(pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
@@ -175,6 +191,7 @@ const server = await startPresence((req, res) => {
   if(townOriginal){res.writeHead(200,{'content-type':townOriginal.mime,'content-length':townOriginal.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:townOriginal.bytes);return;}
   // Serve only the declared exact Cosmos assets; mine assets use the shared west pin reader above.
   // A static pin grants neither movement nor entry.
+  if(tourRoute&&pathname===originalTourRoutePin.uri){res.writeHead(200,{'content-type':'application/json','content-length':tourRoute.length,'cache-control':'no-cache'}).end(req.method==='HEAD'?undefined:tourRoute);return;}
   const exactPackagePin=!preparationOnly&&mountPins.find(asset=>asset.uri===pathname);
   if(exactPackagePin&&modelsRoot){
     // The runtime image keeps reviewed models separate from bundled web JS.
@@ -182,7 +199,7 @@ const server = await startPresence((req, res) => {
       if(!file.startsWith(modelsRoot+sep))throw Error('outside package');
       const raw=await readFile(file);
       // Text worker may have checkout CRLF; only the exact frozen byte pin is accepted.
-      const bytes=pathname===cosmosArtifacts.worker.uri?exactPinnedJson(raw,exactPackagePin.sha256,exactPackagePin.bytes):raw;
+      const bytes=pathname===cosmosArtifacts.worker.uri||pathname.endsWith('.json')?exactPinnedJson(raw,exactPackagePin.sha256,exactPackagePin.bytes):raw;
       if(bytes.length!==exactPackagePin.bytes||createHash('sha256').update(bytes).digest('hex')!==exactPackagePin.sha256)throw Error('exact package pin mismatch');
       res.writeHead(200,{'content-type':media[extname(file)]!, 'content-length':bytes.length,'cache-control':staticCacheControl(pathname)})
         .end(req.method==='HEAD'?undefined:bytes);
@@ -221,11 +238,37 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }
     console.log('Mounted cable geometry certification:', JSON.stringify(mounted.certification));
+    if(tourEnabled){
+      try{
+        const motion:import('../src/presence/mounted-cable-policy.js').MountedGuestMotion|undefined=mounted.mountedGuestMotion;if(!motion||!tourRoute)throw Error('Original tour native motion unavailable');
+        const clockSource=originalTourClockSource(tourRoute);
+        const originalTourRail=certifyOriginalTourMount(clockSource,(east,north,height)=>{
+          const p={east,north,height,yaw:0};return motion.supportsStep('town',p,p,0);
+        });
+        console.log('Mounted original rail: all eleven stops and exits certified');
+        let sampled=-1,vehicles=clockSource.clockAt(Date.now()).vehicles;
+        const clear=(from:{east:number;north:number;height:number},to:typeof from)=>{
+          const tick=Math.floor(Date.now()/50)*50;
+          if(tick!==sampled){vehicles=clockSource.clockAt(tick).vehicles;sampled=tick;}
+          const distance=Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height);
+          if(!Number.isFinite(distance)||distance>12)return false;
+          const n=Math.max(1,Math.ceil(distance/.2));
+          for(let k=0;k<=n;k++){const t=k/n;if(tourRailBodyBlocks(vehicles,from.east+(to.east-from.east)*t,from.north+(to.north-from.north)*t,from.height+(to.height-from.height)*t,1.8,.27))return false;}
+          return true;
+        };
+        const mountedGuestMotion={...motion,
+          supportsStep:(domain:string,from:Parameters<typeof motion.supportsStep>[1],to:Parameters<typeof motion.supportsStep>[2],elapsed?:number)=>
+            motion.supportsStep(domain,from,to,elapsed)&&(domain!=='town'||clear(from,to)),
+          ...(motion.supportsAirStep?{supportsAirStep:(domain:string,from:Parameters<NonNullable<typeof motion.supportsAirStep>>[1],to:Parameters<NonNullable<typeof motion.supportsAirStep>>[2],ground:Parameters<NonNullable<typeof motion.supportsAirStep>>[3])=>
+            motion.supportsAirStep!(domain,from,to,ground)&&(domain!=='town'||clear(from,to))}:{})};
+        return {...mounted,originalTourRail,mountedGuestMotion};
+      }catch(e){mounted.dispose?.();throw e;}
+    }
     return mounted;
   }}),
 });

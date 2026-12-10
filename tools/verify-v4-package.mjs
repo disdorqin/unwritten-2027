@@ -87,11 +87,19 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   for(const uri of workfaceFiles){
     await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
   }
+  const tourBase='/models/world-v4/legacy/original-tour-r1/',tourEnvelope=source('public'+tourBase+'envelope.json'),tour=JSON.parse(tourEnvelope);
+  await exact(tourBase+'envelope.json',/^application\/json\b/i,tourEnvelope,/^no-cache$/);
+  await exact(tour.registryUri,/^application\/json\b/i,source('public'+tour.registryUri),/^no-cache$/);
+  for(const pin of tour.resources){
+    const bytes=source('public'+pin.uri);assert.equal(bytes.length,pin.bytes);assert.equal(sha256(bytes),pin.sha256);
+    await exact(pin.uri,pin.kind==='V'?/^model\/gltf-binary\b/i:/^application\/json\b/i,bytes,/^no-cache$/);
+  }
+  await exact(tourBase+'route.json',/^application\/json\b/i,source('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'),/^no-cache$/);
   const missing=await fetch(new URL('/__uw4_preflight_missing__/'+sha,url),{redirect:'error',signal:AbortSignal.timeout(10000)});
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:11+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:14+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));

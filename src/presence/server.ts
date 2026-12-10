@@ -681,6 +681,18 @@ export async function createPresenceServer(options: Options = {}) {
   function goalBPeer(id:string){return [...peers.values()].find(p=>p.name&&p.guestPrincipal===id&&['sky','weiyang-hub'].includes(p.worldDomain)&&goalBLedger?.principal(id,p)===id);}
   const tourPeers=new WeakMap<Peer,{rev:number;at:number;clock:ReturnType<OriginalTourMount['clockAt']>;wire:ReturnType<typeof originalTourPresence>}>();
   const dockTime=new WeakMap<Peer,number>(),lastDock=new WeakMap<Peer,string>();
+  let lastTourClock=-Infinity;
+  function publishTourClock(time:number){
+    if(!options.originalTourRail||time-lastTourClock<150)return;
+    lastTourClock=time;const serverMs=wallNow();
+    for(const p of peers.values())if(p.name&&p.guestPrincipal&&p.worldDomain==='town'){
+      if(p.transport==='poll'){
+        const i=p.outbox.findIndex(f=>f.t==='text'&&f.d.startsWith('{"type":"tour-rail-clock",'));
+        if(i>=0){const [old]=p.outbox.splice(i,1);if(old?.t==='text')p.outboxBytes-=Buffer.byteLength(old.d);}
+      }
+      send(p,JSON.stringify({type:'tour-rail-clock',revision:p.worldRevision,serverMs}));
+    }
+  }
   // Only an original-station AOI is sampled; never construct vehicle clocks for distant peers.
   function tourDock(p:Peer,time:number){
     const mount=options.originalTourRail,c=p.guestCheckpoint,r=p.record,domain=worldDomains.get(p.worldDomain);
@@ -2983,7 +2995,7 @@ export async function createPresenceServer(options: Options = {}) {
     const time = now();
     sweepWorldResumeTickets(time);
     tickFlights(time);tickGoalB(time);tickSpaceMissions(time);
-    if(options.originalTourRail)for(const p of peers.values()){try{if(trainLocked(p))tourPort(p,true)?.tick();tourDock(p,time);}catch{/* isolate a failed rail clock or mounted geometry read */}}
+    if(options.originalTourRail){publishTourClock(time);for(const p of peers.values()){try{if(trainLocked(p))tourPort(p,true)?.tick();tourDock(p,time);}catch{/* isolate a failed rail clock or mounted geometry read */}}}
     // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
     for (const peer of [...peers.values()]) {
       if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {

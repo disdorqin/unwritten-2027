@@ -17,6 +17,15 @@ export function createA32FrontWalkAuthority(groups:readonly Group[],ground:Groun
  const cell=(e:number,n:number)=>cells.get(Math.floor(e/cellSize)+','+Math.floor(n/cellSize));
  const fallback=createNightBFrontFloorSupport(ground,[]);
  return {supportAt(e:number,n:number){const c=cell(e,n);if(!c)return fallback(e,n);c.support??=createNightBFrontFloorSupport(ground,c.floors);return c.support(e,n);},
+ // Exact elevated authored floors, not the terrain-relative .43m lookup.
+ // The caller still checks body clearance and the per-step climb limit.
+ supportNear(e:number,n:number,h:number,tolerance=.025){
+  if(![e,n,h,tolerance].every(Number.isFinite)||tolerance<0||tolerance>.30)return undefined;
+  let best:number|undefined;
+  for(const b of cell(e,n)?.floors??[]){const top=b.max[1]!;
+   if(Math.abs(top-h)<=tolerance&&Math.hypot(Math.max(0,b.min[0]!-e,e-b.max[0]!),Math.max(0,b.min[2]!+n,-n-b.max[2]!))<.27&&(best===undefined||Math.abs(top-h)<Math.abs(best-h)))best=top;
+  }return best;
+ },
  blocked(e:number,n:number,h:number,r=.27,body=1.8){
   if(![e,n,h,r,body].every(Number.isFinite)||r<0)return true;
   // Aircraft radius is 1.9m, not the walker .27m. Query every touched cell,

@@ -45,6 +45,7 @@ export type MountedCablePolicy=Readonly<{
  /** Actual front cable service certification, never a client-supplied wake. */
  frontReleaseReady?:boolean;
  mountedGuestMotion?:MountedGuestMotion;
+ originalTourRail?:import('./policy/original-tour-mount.js').OriginalTourMount;
  createFlightRuntime?:MountedFlightFactory;
  createGoalBTransport?:MountedGoalBTransportFactory;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;

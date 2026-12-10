@@ -1,4 +1,8 @@
-import {originalTourArtFor} from './world/original-tour-host-art';
+import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
+import {loadOriginalTourSelection,retireMisplacedTourStation} from './world/original-tour-intake';
+import {originalTourPackagePins,originalTourTrackAsset,originalTourTrackChunk} from '../../shared/world-v4/original-tour-package';
+import {tourRailBodyBlocks} from '../../shared/world-v4/tour-rail-body';
+import type {TourRailRide} from './world/tour-rail-ride';
 import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalOrbitalDoor} from './world/original-orbital-door';
 import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
@@ -374,7 +378,16 @@ async function main(): Promise<void> {
     // new PC-only space chunks or their V/S resource dependencies.
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
+    // Operator-selected formal candidate, not a query-parameter travel bypass.
+    const originalTourSelection=legacyFinal?await (async()=>{
+      const response=await fetch('/vertical-slice/original-tour-mode.json',{signal:AbortSignal.timeout(10_000),cache:'no-store'});
+      if(!response.ok)throw Error('original railway capability HTTP '+response.status);
+      const mode=await response.json();
+      return mode.enabled===true?loadOriginalTourSelection(AbortSignal.timeout(20_000)):undefined;
+    })():undefined;
+    if(originalTourSelection)registry=retireMisplacedTourStation(registry,originalTourSelection.registry);
     loader.index(registry);
+    if(originalTourSelection)loader.indexVerifiedSelection(originalTourSelection);
     if(officeSelection)loader.indexVerifiedSelection(officeSelection);
 
     // The exact canonical 1m S grid is a reproducible CPU-derived artifact.
@@ -412,7 +425,23 @@ async function main(): Promise<void> {
     let retireSkyDecks:(()=>void)|undefined;
     let upperParts:ReturnType<typeof bindUpperRepairParts>|undefined,dropUpperParts:(()=>void)|undefined;
     let dropWestLipFence:(()=>void)|undefined;
+    let tourRoot:import('playcanvas').Entity|undefined,retireTour:(()=>void)|undefined;
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+      const nextTour=originalTourSelection&&mountedIds.has(originalTourTrackChunk)?loader.getSlot(originalTourTrackChunk)?.mounted?.roots.find(e=>e.name===originalTourTrackAsset+'.i01'):undefined;
+      if(nextTour!==tourRoot){
+        retireTour?.();
+        if(nextTour&&originalTourSelection){
+          const bounds=originalTourSelection.registry.chunks.find(c=>c.chunkId===originalTourTrackChunk)!.bounds;
+          let cars:TourRailRide['vehicles']=[],releaseArt:(()=>void)|undefined,releaseBody:(()=>void)|undefined,untrack:(()=>void)|undefined;
+          try{
+            releaseArt=leaseOriginalTourArt(host.app.root,nextTour,originalTourPackagePins[2].sha256,originalTourSelection.clockAt,v=>{cars=v;});
+            releaseBody=support.registerSurface({id:'original-tour-moving-body',domainId:'town',chunkId:originalTourTrackChunk,obstacleOnly:true,sourceResource:'inline',bounds:{west:bounds.min[0]-8,east:bounds.max[0]+8,south:bounds.min[1]-8,north:bounds.max[1]+8,bottomH:bounds.min[2]-4,topH:bounds.max[2]+8},sample:()=>null,blocksBody:q=>tourRailBodyBlocks(cars,q.east,q.north,q.standH,q.bodyHeight,q.radius)});
+            const release=()=>{untrack?.();releaseBody?.();releaseArt?.();cars=[];if(retireTour===release){tourRoot=undefined;retireTour=undefined;}};
+            untrack=loader.trackScopedCompanion(originalTourTrackChunk,release);
+            tourRoot=nextTour;retireTour=release;
+          }catch(e){untrack?.();releaseBody?.();releaseArt?.();say(state,'原铁路动态实体未就绪：'+String(e));}
+        }
+      }
       if(!dropWestLipFence&&mountedIds.has(westLipFenceOwner)){
         const release=bindWestLipFence(support),untrack=loader.trackScopedCompanion(westLipFenceOwner,()=>dropWestLipFence?.());
         dropWestLipFence=()=>{untrack();release();dropWestLipFence=undefined;};

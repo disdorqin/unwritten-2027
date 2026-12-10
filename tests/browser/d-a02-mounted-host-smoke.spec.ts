@@ -4,6 +4,8 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
 test('D-A02 original mounted policy: two live visitors, keyboard/touch and input safety',async({browser})=>{
  test.setTimeout(120000);
  const a=await browser.newContext(),b=await browser.newContext({hasTouch:true,viewport:{width:1000,height:700}});
@@ -36,6 +38,16 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   await expect.poll(async()=>{const x=await info(pb);return !!(x?.ready&&x.status==='connected'&&x.remotes.length===1&&x.restored)},{timeout:50000}).toBe(true);
   await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.environment&&y?.environment&&x.weather?.startedAt===y.weather?.startedAt&&x.environment.weather===x.weather.weather&&y.environment.weather===y.weather.weather)},{timeout:18000}).toBe(true);
   await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.zodiac&&y?.zodiac&&x.zodiac.domainId==='town'&&y.zodiac.domainId==='town'&&x.zodiac.domainRevision===0&&y.zodiac.domainRevision===0&&x.zodiac.ringCount===y.zodiac.ringCount)},{timeout:18000}).toBe(true);
+  if(process.env.UW4_ORIGINAL_TOUR==='on'){
+   const clock=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
+   const art=()=>pa.evaluate(()=>{const s=(window as any).__uw4Slice,engine=s?.host.app.root.findByName('tour-train-engine')?.parent;
+    if(!engine||s.loader.getSlot('uw.f1.original-tour.track')?.state!=='mounted')return null;
+    const p=engine.getPosition(),body=s.support.bodyBlocked({domainId:'town',east:p.x,north:-p.z,standH:p.y+.5,radius:.27,bodyHeight:1.8});
+    return {east:p.x,north:-p.z,height:p.y,body,now:Date.now(),supported:s.presence.tourSupported};
+   });
+   await expect.poll(async()=>{const v=await art();if(!v?.supported||!v.body)return false;const p=clock.clockAt(v.now).vehicles[0]!;return Math.hypot(p.east-v.east,p.north-v.north,p.height-v.height)<5;},{timeout:20000}).toBe(true);
+   evidence.originalRailArt=await art();
+  }
   const aa=(await info(pa))!,bb=(await info(pb))!;
   expect(aa.zodiacDropMarkers).toBe(0);expect(bb.zodiacDropMarkers).toBe(0);
   expect(aa.fog.type).toBe('linear');expect(bb.fog.type).toBe('linear');

@@ -682,10 +682,17 @@ export class FormalPresenceClient {
         this.dockHint=isCableDockOffer(x)&&x.domain===this.domain&&x.revision===this.domainRevision?{value:x,until:this.now()+2800}:undefined;
       }return;
     }
+    if(message.type==='tour-rail-clock'){
+      if(this.haveId&&this.tourSupported&&this.domain==='town'&&message.revision===this.domainRevision&&Number.isSafeInteger(message.serverMs)&&Number(message.serverMs)>=0&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))
+        this.options.observeOriginalTourClock?.(Number(message.serverMs),this.now());
+      return;
+    }
     if(message.type==='tour-rail-dock'||message.type==='tour-rail-runtime'||message.type==='tour-rail-result'){
       if(!this.haveId||this.domain!=='town'||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
       if(this.tour.receive(message)&&typeof message.serverMs==='number')this.options.observeOriginalTourClock?.(message.serverMs,this.now());
-      if(this.tour.locked()&&this.poll)this.poll.pendingState=undefined;return;
+      if(this.tour.locked()){this.publishReady=false;if(this.poll)this.poll.pendingState=undefined;}
+      if(this.tour.needsRecovery()){this.tour.disconnect();this.recoverAuthority();}
+      return;
     }
     if(message.type==='cable-ride-result'||(message.type==='event'&&message.kind==='cable-ride-runtime')){
       if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;

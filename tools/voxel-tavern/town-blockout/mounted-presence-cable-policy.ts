@@ -36,7 +36,7 @@ import {mountWestCraterRoad,craterWestSurvey} from './town-za22-crater-road';
 import {createTownRailway} from './town-railway';
 import {buildCraterRailExtension} from './town-crater-rail-extension';
 import {mountProductionRidge} from './town-d-r30-production-ridge';
-import {buildRailwayStation} from './landmark-station';
+import {buildRailwayStation,buildCoasterStation} from './landmark-station';
 import {extensionPlots,extensionRoadClearance} from './town-extension';
 import {createTownD2R30ProductionHost} from './town-d2-r30-production-host';
 import {createA32SouthSectorInstaller} from './town-a32-south-installer';
@@ -75,7 +75,7 @@ import {mountTownFillPlumSlope} from './town-fill-plum-slope';
 import {mountTownFillNorthWest} from './town-fill-north-west';
 import {summitAssemblyAnchor as origin} from './main-summit-assembly';
 
-type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0]&{candidateRearConnector?:boolean};
+type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0]&{candidateRearConnector?:boolean;candidateOriginalTour?:boolean};
 type Foot=Readonly<{east:number;north:number;height:number}>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const local=(p:Foot)=>({...p,east:p.east-origin.east,north:p.north-origin.north});
@@ -139,6 +139,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const frontPrepared=await front.preparePublicFrontCable(port(1),walkGroups,{yieldTask:async()=>{}});
   if(process.env.PRESENCE_BOOT_TRACE==='1')console.info('mounted front',Date.now()-started);
   const frontWalk=createA32FrontWalkAuthority(walkGroups,grid.heightAt);
+  const coaster=context.candidateOriginalTour?buildCoasterStation():undefined;
+  if(coaster){const p=extensionPlots.find(p=>p.id==='coaster-station')!;coaster.position.set(p.origin[0],p.origin[2],-p.origin[1]);root.add(coaster);}
+  const railWalk=coaster?createA32FrontWalkAuthority([rail.group,coaster],grid.heightAt,{minEast:0,maxEast:640,minNorth:0,maxNorth:540}):undefined;
   // The original front index only covers N290–680; the pine camp is at
   // N225. Register its already-rendered floor/solid boxes, not flat terrain.
   const pineWalk=createA32FrontWalkAuthority([pine.group],grid.heightAt,{minEast:395,maxEast:440,minNorth:150,maxNorth:325});
@@ -216,11 +219,13 @@ export async function createMountedPresenceCablePolicy(context:Context){
    // even where the old `canEnter` rectangle ends; water is still refused.
    const frontSurface=p.east>=0?bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north):undefined;
    const frontOwned=frontSurface!==undefined&&Number.isFinite(frontSurface)&&!isWater(p.east,p.north);
-   if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||frontOwned||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
+   const railHeight=railWalk?.supportNear(p.east,p.north,p.height,tolerance);
+   if(railWalk?.blocked(p.east,p.north,p.height))return false;
+   if(!finite(p)||p.east<0||!(railHeight!==undefined||bridge||canEnter(p.east,p.north)||frontOwned||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
    if(bridge&&bridgeWalk.blocked(p.east,p.north,p.height))return false;
    const pineRegion=p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325;
    if(pineRegion&&pineWalk.blocked(p.east,p.north,p.height))return false;
-   const base=bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
+   const base=railHeight??(bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north));
    if(base===undefined)return false;
    const h=originalLandmarks?originalTownWalk.supportAt(p.east,p.north,p.height,tolerance,base):base;
    if(Math.abs(h-p.height)>tolerance||(originalLandmarks&&originalTownWalk.blocked(p.east,p.north,h)))return false;
