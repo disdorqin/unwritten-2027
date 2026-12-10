@@ -1,0 +1,71 @@
+{
+  "testedSha": "f79e776fa09dc222e15fab0b8f06ae03bb90c499",
+  "scope": "static original rail V/S plus actual mounted native policy; not browser, passenger or live timetable",
+  "points": 27,
+  "authRejectsAir": 27,
+  "rawFootCentreRejected": 23,
+  "first": [
+    {
+      "east": 263.62,
+      "north": 172.16,
+      "height": 10.95949937749792,
+      "yaw": 0,
+      "dx": 0.27,
+      "dy": 0,
+      "s": true,
+      "vis": true,
+      "rawCentre": true,
+      "badAir": false,
+      "stand": true,
+      "step": true
+    },
+    {
+      "east": 263.7833333333333,
+      "north": 172.25,
+      "height": 11.17473853499801,
+      "yaw": 0,
+      "dx": 0.27,
+      "dy": 0,
+      "s": true,
+      "vis": true,
+      "rawCentre": false,
+      "badAir": false,
+      "stand": true,
+      "step": true
+    },
+    {
+      "east": 264.06851851851854,
+      "north": 172.25,
+      "height": 11.389977692498102,
+      "yaw": 0,
+      "dx": 0.27,
+      "dy": 0,
+      "s": true,
+      "vis": true,
+      "rawCentre": false,
+      "badAir": false,
+      "stand": true,
+      "step": true
+    }
+  ],
+  "last": {
+    "east": 271.5,
+    "north": 180,
+    "height": 15.91,
+    "yaw": 0,
+    "dx": 0,
+    "dy": 0,
+    "s": true,
+    "vis": true,
+    "rawCentre": true,
+    "badAir": false,
+    "stand": true,
+    "step": true
+  },
+  "nextLiveGates": [
+    "普通新访客自然行走；同一连接收到WS二进制脚点序列/版本到广场站E271.5 N180 H15.91。无此回执不算到站。",
+    "由真实时钟给出board提示，玩家E，必须同时收到tour-rail-result accepted、持久票和移动座位；途中E不退出，脚点不能成为座位权威。",
+    "下一站纪念馆真实exit提示，E后收到接受、票清空、capsule落在原台；同一访客刷新还原同站落点。",
+    "继续普通登车随同一自然392.3秒环线回原站，然后权威确认下车。不能由静态点、协议夹具或新身份补签。"
+  ]
+}
