@@ -12,6 +12,8 @@ import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import {observeCraterMainThread} from './crater-main-thread.mjs';
 
+import {startupWaterfall,installStartupClock} from './startup-waterfall.mjs';
+
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const port = Number(arg('port', '8403'));
@@ -46,11 +48,15 @@ try {
   page.on('pageerror', e => report.errors.push(String(e).slice(0, 200)));
   page.on('console', m => { if (m.type() === 'error' && !/favicon/i.test(m.text())) report.errors.push(m.text().slice(0, 200)); });
 
+  await page.addInitScript(installStartupClock);
   await page.goto(`http://127.0.0.1:${port}/?name=Q2-Crater-Perf`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__uw4Perf && window.__uw4Slice, undefined, { timeout: 180000 });
   await page.waitForFunction(() => {
     try { const x = window.__uw4Slice; return x.loader.hasTraversableChunkAt(x.presence.currentDomain, x.sim.pose.east, x.sim.pose.north, x.sim.pose.height + 0.12) && x.presence.currentStatus === 'connected'; } catch { return false; }
   }, undefined, { timeout: 180000 });
+  await page.waitForFunction(()=>!!window.__f5FirstWorld,undefined,{timeout:180000});
+  const startup=await page.evaluate(()=>({first:window.__f5FirstWorld,rows:performance.getEntriesByType('resource').map(e=>e.toJSON())}));
+  report.coldFirstWorld={...startup.first,resources:startupWaterfall(startup.rows,startup.first.at)};
   report.startupPrewarm = await page.evaluate(() => { const s = window.__uw4Slice?.startupPrewarm; return s ? { status: s.status, steps: s.steps, wallMs: s.wallMs } : null; });
 
   const read = () => page.evaluate(() => {
