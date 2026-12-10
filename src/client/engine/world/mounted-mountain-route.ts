@@ -76,5 +76,6 @@ export async function loadMountedMountainRoute(options:Parameters<typeof loadOri
   const hit=front.support.sample(p.east,p.north);
   return !!hit&&Math.abs(hit.heightH-p.height)<=.45;
  };
- return {registry,surfaces,pins,ownsFrontAt};
+ const townRidgeOwners=front.manifest.tiles.filter(t=>t.scope.south<=a31OutdoorMountainNorth).map(t=>({id:'front-r2/town/'+t.id,scope:t.scope}));
+ return {registry,surfaces,pins,ownsFrontAt,ownsRidgeCell:front.support.ownsCell,townRidgeOwners};
 }
