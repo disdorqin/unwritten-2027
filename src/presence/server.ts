@@ -1,4 +1,7 @@
 import { zodiacOrbitIdleMs } from './mounted-zodiac-runtime.js';
+import {createCraterWorkshopPresence} from './crater-workshop-presence.js';
+import {createWorkshopAim} from '../shared/crater-workshop-aim.js';
+import {townDayMs} from '../shared/town-night-window.js';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type RequestListener, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -154,6 +157,7 @@ type Options = {
     contactsForDomain(domain:string):readonly {principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[];
   }>;
   originalTourRail?:OriginalTourMount; // only when original model, route and station floor are mounted
+  craterWorkshop?:NonNullable<import('./mounted-cable-policy.js').MountedCablePolicy['craterWorkshop']>&{inventory:ReturnType<typeof createUndergroundInventoryStore>;dawnEpoch:number};
   mountedGoalBTransport?:MountedGoalBTransportFactory;
   /** Optional exact D19/D22 mounted source port. Absent in the old world. */
   mountedSpaceMission?:MountedSpaceMissionRuntime;
@@ -1967,6 +1971,32 @@ export async function createPresenceServer(options: Options = {}) {
     return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
       foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
   }
+  const craterAnchors=new WeakMap<Peer,{record:PresenceRecord;revision:number;at:number;foot:{east:number;north:number;height:number};sequence:number;yaw:number}>();
+  const craterPorts=new WeakMap<Peer,ReturnType<typeof createCraterWorkshopPresence>>();
+  const craterAim=options.craterWorkshop&&createWorkshopAim(options.craterWorkshop.sites);
+  function craterContact(p:Peer){
+    const mount=options.craterWorkshop,a=craterAnchors.get(p);
+    if(!mount||!a||p.dropReason||peers.get(p.id)!==p||p.worldDomain!=='west'||p.worldRevision!==a.revision||
+      p.record!==a.record||p.recordAt===undefined||now()-p.recordAt>1000||now()<p.recordAt||p.guestAir||pendingPresentation(p)||
+      !p.guestPrincipal||options.anonymousGuest?.principal(p.guestPrincipal,p)!==p.guestPrincipal||
+      p.guestCheckpoint?.domain!=='west'||p.guestCheckpoint.revision!==p.worldRevision||p.guestCheckpoint.ride||trainLocked(p)||
+      cableRideStore.get(String(p.id))||cableRideQueues.has(String(p.id))||spaceBlocks(p)||flightBlocks(p)||goalBBlocked(p))return;
+    const ctx:UndergroundContext={principalId:p.guestPrincipal,domainId:'west',domainRevision:a.revision,foot:{...a.foot,yaw:a.yaw},now:wallNow()};
+    if(options.undergroundRuntime?.blocksMotion(ctx)||!mount.supports(a.foot))return;
+    return {sequence:a.sequence,domain:'west',grounded:true,at:a.at,eyeHeight:1.6,yaw:a.yaw,foot:a.foot};
+  }
+  function receiveCraterWorkshop(p:Peer,m:Record<string,unknown>){
+    const mount=options.craterWorkshop,id=p.guestPrincipal;
+    if(!mount||!craterAim||!id||p.worldDomain!=='west'||!allowEvent(p,now()))return;
+    let port=craterPorts.get(p);
+    if(!port){
+      port=createCraterWorkshopPresence({owner:id,session:randomBytes(12).toString('hex'),aim:craterAim,store:mount.inventory,now:wallNow,
+        day:()=>Math.max(0,Math.floor((wallNow()-mount.dawnEpoch)/townDayMs)),domainRevision:()=>p.worldRevision,
+        mounted:()=>!!craterContact(p),accepted:()=>craterContact(p),send:m=>send(p,JSON.stringify(m))});
+      craterPorts.set(p,port);
+    }
+    try{port.event(m);}catch{port.clear();}
+  }
   const zodiacCheckedAt=new WeakMap<Peer,number>();
   const zodiacPublished=new WeakMap<Peer,SnapshotPublication>();
   // The legacy client expires snapshots at 3500ms. At tier 2 (400ms
@@ -2302,7 +2332,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -2355,6 +2385,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (message.type === 'event' && 'kind' in message && peer.name) {
       if(message.kind==='tour-rail-action'){try{tourPort(peer,true)?.event(message);}catch{/* fail closed: keep the durable ticket until a valid exit */}return;}
+      if(message.kind==='crater-workshop-view'||message.kind==='crater-workshop-action'||message.kind==='crater-workshop-carry'){receiveCraterWorkshop(peer,message as Record<string,unknown>);return;}
       if(trainLocked(peer)&&message.kind!=='world-domain-transfer')return;
       // A presentation-only foot is never authority for a position-dependent
       // event. Chat and visual pose messages have their own handlers.
@@ -2634,6 +2665,8 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function receiveState(peer: Peer, bytes: Uint8Array) {
+    // A subsequent sample, even if rejected, invalidates the previous eye.
+    if(options.craterWorkshop&&peer.worldDomain==='west')craterAnchors.delete(peer);
     if(peer.guestExpiresAt!==undefined&&wallNow()>=peer.guestExpiresAt){failPeer(peer);return;}
     const record = readRecord(bytes);
     if (!peer.name || !record) { failPeer(peer); return; }
@@ -2801,6 +2834,10 @@ export async function createPresenceServer(options: Options = {}) {
     }
     peer.record = record;
     peer.recordAt=time;
+    if(options.craterWorkshop&&options.mountedGuestMotion&&peer.worldDomain==='west'&&domain&&!peer.guestAir&&!pendingPresentation(peer)){
+      const foot=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+      if(foot)craterAnchors.set(peer,{record,revision:peer.worldRevision,at:wallNow(),foot,sequence:record.seq,yaw:record.yaw*Math.PI*2/65536});
+    }
     checkpointGuestWalk(peer);
     syncWorldResumeTicket(peer);
     peer.version++;

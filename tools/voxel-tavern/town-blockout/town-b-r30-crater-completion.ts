@@ -51,7 +51,7 @@ export function attachBR30CraterCompletion(road:Road,rail:HostRail,tracks:readon
   }
   live.add(root);
   let disposed=false;
-  return {kit,melt,mound,flag,historic,paper,returnSurvey,workshopApproaches,inscriptionApproach,
+  return {kit,melt,mound,flag,historic,paper,returnSurvey,workshopApproaches,inscriptionApproach,workshopSites:kit.machines.sites,
    mode,productionReady:false as const,dispose(){
     if(disposed)return;disposed=true;live.delete(root);
     for(const release of undo.reverse())release();

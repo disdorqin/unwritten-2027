@@ -46,6 +46,7 @@ export type MountedCablePolicy=Readonly<{
  frontReleaseReady?:boolean;
  mountedGuestMotion?:MountedGuestMotion;
  originalTourRail?:import('./policy/original-tour-mount.js').OriginalTourMount;
+ craterWorkshop?:Readonly<{sites:Parameters<typeof import('../shared/crater-workshop-aim.js').createWorkshopAim>[0];supports:(foot:Foot)=>boolean}>;
  createFlightRuntime?:MountedFlightFactory;
  createGoalBTransport?:MountedGoalBTransportFactory;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;

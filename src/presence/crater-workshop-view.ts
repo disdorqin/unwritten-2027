@@ -14,7 +14,7 @@ export function createCraterWorkshopView(clock:()=>number,accepted:()=>Anchor|un
   },
   read(){const a=accepted(),v=view,b=v?.anchor;if(!fresh(a,clock())||!v||!b||b.sequence!==a.sequence||b.at!==a.at||b.yaw!==a.yaw||b.eyeHeight!==a.eyeHeight||
     a.foot.east!==b.foot.east||a.foot.north!==b.foot.north||a.foot.height!==b.foot.height)return;
-   return {at:a.at,domain:a.domain,grounded:true,pose:{...a.foot,eyeHeight:a.eyeHeight,heading:v.heading,pitch:v.pitch}};
+   return {sequence:a.sequence,at:a.at,domain:a.domain,grounded:true,pose:{...a.foot,eyeHeight:a.eyeHeight,heading:v.heading,pitch:v.pitch}};
   },
   clear(){view=undefined;}
  };

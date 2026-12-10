@@ -18,7 +18,7 @@ export function mountCraterWorkshop(o:{owner:string;session:string;aim:ReturnTyp
   const v=o.view.read(),stock=o.store.craterStock(o.owner);if(!v||!stock)return;
   const day=o.day(),m=o.store.craterMachines(day,o.now());if(!m)return;
   const locks=createCalibration(day,m.angles).locked() as [boolean,boolean,boolean];
-  return {...v,session:o.session,revision:o.session+'/'+v.at+'/'+stock.revision,receivedAt:v.at,
+  return {...v,session:o.session,revision:o.session+'/'+v.sequence+'/'+v.at+'/'+stock.revision,receivedAt:v.at,
    stockRevision:stock.revision,held:stock.held,workshop:{dayIndex:day,bellows:{pressure:m.pressure,heldMs:m.heldMs,inBand:m.pressure>=bellowsBand.low&&m.pressure<=bellowsBand.high,cast:m.cast,stroke:m.pressure},
     calibration:{angles:m.angles,locked:locks},sorting:{bins:stock.bins},scale:{kg:stock.scaleKg},track:{thrown:m.thrown}}};
  }
