@@ -864,7 +864,8 @@ async function main(): Promise<void> {
     const cableRepairAnchors = originalFrontRepairAnchors;
     function cableRepairStep(): { label: string; event: Record<string, unknown> } | undefined {
       const p = sim.pose;
-      const at = (a: { east: number; north: number }) => presence.currentDomain==='town'&&p.grounded&&Math.hypot(p.east - a.east, p.north - a.north) <= 2.24;
+      if(!worldGroundReady||presence.legacyTransportLocked||recoveringAuthority||deviceWasLost||pendingTransferDomain||state.domainWorksets.pending||presence.currentDomain!=='town'||!p.grounded)return undefined;
+      const at = (a: { east: number; north: number }) => Math.hypot(p.east - a.east, p.north - a.north) <= 2.24&&certifiedPortalFoot('town',p)!==undefined;
       const s = presence.getCableLineState(1);
       if (!s) return undefined;
       if (s.stage === 'dormant') {

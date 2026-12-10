@@ -201,7 +201,10 @@ export class FormalPresenceClient {
       : this.serverEpochMs + (this.now() - (this.joinedAtMonotonic ?? this.now()));
   }
   sendCableRepair(line: 1 | 2, event: Readonly<Record<string, unknown>>) {
-    if (!this.active || this.disposed) return false;
+    // The original mounted authority rejects stale contact. A player may
+    // stand still while reading the repair prompt; publish the fresh exact
+    // foot before the action, with WS ordering / POLL pendingState preserved.
+    if (!this.active || this.disposed || this.legacyTransportLocked || this.transfer.pending() || !this.sendPose(0,true)) return false;
     return this.sendEvent(JSON.stringify({ type: 'event', kind: 'cable-repair', line, event }));
   }
 

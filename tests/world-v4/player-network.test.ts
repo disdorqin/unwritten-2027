@@ -239,6 +239,26 @@ test('J-A01 pose publish: 10 Hz cadence, stationary dedupe, moving edge', async 
   h.client.close();
 });
 
+test('stationary cable repair refreshes certified foot before event; unsupported source sends nothing',async()=>{
+ let permitted=true;
+ const h=harness({certifyOutgoingFoot:(_d,p)=>permitted?p:undefined});
+ h.client.connect();await new Promise(r=>setTimeout(r,0));h.socket.deliver(selfJoin());
+ try{
+  h.client.sample(true,524.6,326.6,26.14,0);
+  h.client.update(.11);
+  for(let i=0;i<30;i++){h.tick();h.client.update(.1);}
+  const before=h.socket.sent.length;
+  assert(h.client.sendCableRepair(1,{kind:'strike-rust'}));
+  assert.equal(h.socket.sent.length,before+2);
+  const [foot,event]=h.socket.sent.slice(-2);
+  assert(foot instanceof ArrayBuffer);assert.equal(new DataView(foot).getUint16(6,true),2614);
+  assert.deepEqual(JSON.parse(event as string),{type:'event',kind:'cable-repair',line:1,event:{kind:'strike-rust'}});
+  permitted=false;const count=h.socket.sent.length;
+  assert.equal(h.client.sendCableRepair(1,{kind:'strike-rust'}),false);
+  assert.equal(h.socket.sent.length,count);
+ }finally{h.client.close();}
+});
+
 test('wire-boundary certification follows 10Hz instead of render cadence and forced actions recheck live S',async()=>{
  let checked=0,blocked=false;
  const h=harness({certifyOutgoingFoot:(d,p)=>{assert.equal(d,'town');checked++;return blocked?undefined:{...p,east:p.east+.01}}});

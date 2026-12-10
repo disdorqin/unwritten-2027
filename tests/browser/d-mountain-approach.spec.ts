@@ -4,7 +4,7 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 test('ordinary visitor walks from spawn to the original front mountain station',async({page})=>{
- test.setTimeout(180000);
+ test.setTimeout(245000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const evidence:any={legs:[],routes:[],errors:[],http:[]};
  page.on('pageerror',e=>evidence.errors.push(String(e)));
@@ -56,7 +56,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     if(dist(cur.p,goal)<(exact?2:9)){const p=seg(cur.p,goal);if(p&&(goal.height===undefined||Math.abs(p.height-goal.height)<.08)){end=best;finish=p;break}}
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
      const i=cur.i+di,j=cur.j+dj,k=key(i,j),east=origin.east+i*step,north=origin.north+j*step;
-     if(closed.has(k)||(exact?(east<505||east>540||north<335||north>370):(east<80||east>610||north<110||north>400)))continue;
+     if(closed.has(k)||(exact?(east<505||east>540||north<315||north>370):(east<80||east>610||north<110||north>400)))continue;
      const g=cur.g+step*Math.hypot(di,dj);if(g>=(nodes.get(k)?.g??Infinity))continue;
      const p=seg(cur.p,{east,north});if(!p)continue;
      nodes.set(k,{i,j,p,g,f:g+dist(p,goal)*1.05,prev:best});open.add(k);
@@ -94,6 +94,28 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await page.waitForTimeout(400);await page.reload({waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
   evidence.restored=await read();expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
+  // Continue from the restored, actually reached station to the real
+  // surveyed railway hall. The exact planner probes the public LocalWalkSim;
+  // the player still walks every leg with trusted keyboard/mouse input.
+  await plan({east:524.6,north:326.6,height:26.14},true);
+  evidence.brake=await read();expect(Math.abs(evidence.brake.pose.height-26.14)).toBeLessThan(.08);
+  expect(evidence.brake.pose.grounded).toBe(true);
+  await expect(page.locator('#scene-interact')).toContainText('除锈');
+  const cable=()=>page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));
+  const before=await cable();expect(before.stage).toBe('one-station');expect(before.impacts).toBe(0);
+  // Exceed the original server's 2s freshness window: E must force an exact
+  // pose before the repair. Do not write any server or client state.
+  await page.waitForTimeout(2400);
+  await page.keyboard.press('e');
+  await expect.poll(async()=> (await cable()).impacts,{timeout:10000}).toBe(1);
+  for(let i=2;i<=9;i++){
+   await page.waitForTimeout(350);await page.keyboard.press('e');
+   await expect.poll(async()=> (await cable()).impacts,{timeout:7000}).toBe(i);
+  }
+  await expect(page.locator('#scene-interact')).toContainText('拉下手刹');
+  await page.waitForTimeout(2400);await page.keyboard.press('e');
+  await expect.poll(async()=> (await cable()).brakePulled,{timeout:10000}).toBe(true);
+  evidence.brakeAuthority={before,after:await cable(),scope:'original server, fresh contact, nine E strikes and brake'};
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }finally{evidence.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
 });
