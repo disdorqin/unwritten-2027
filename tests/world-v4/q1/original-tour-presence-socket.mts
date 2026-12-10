@@ -1,4 +1,5 @@
-import assert from 'node:assert/strict';import {once} from 'node:events';import {mkdtempSync,readFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createRequire} from 'node:module';
+import {originalTourStationSupport} from '../../../src/presence/policy/original-tour-station-support.ts';
+import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {once} from 'node:events';import {mkdtempSync,readFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createRequire} from 'node:module';
 const R=process.env.F1_FORMAL_ROOT||process.cwd(),original=process.env.F1_ORIGINAL_ROOT||R;
 const require=createRequire(R+'/package.json'),{WebSocket}=require('ws');
 const {createPresenceServer}=await import(R+'/src/presence/server.ts'),{createAnonymousGuestLedger}=await import(R+'/src/presence/anonymous-guest-ledger.ts');
@@ -7,9 +8,17 @@ const {createTourRailRide}=await import(original+'/src/client/engine/world/tour-
 const rail=JSON.parse(readFileSync(original+'/assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json','utf8'));const stops=rail.stops.map((s:any)=>({...s,distance:tourRailClock.distances[s.id]}));
 const epoch=Date.UTC(2026,0,1),clockAt=(ms:number)=>createTourRailRide(rail.route.samples,stops,tourRailClock.length,()=>ms);
 let ms=epoch;const dir=mkdtempSync(join(tmpdir(),'f1-native-network-')),ledger=createAnonymousGuestLedger(dir,{secureCookie:false});
-const first=stops[0],second=stops[1];const source={east:first.east,north:first.north,height:first.ground,yaw:0};
-// A saved station checkpoint and certified station footprint are fixtures ONLY; original train, app WS/POLL, guest ledger and location/kind guards are real.
-const server=await createPresenceServer({worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',anonymousGuest:ledger,wallNow:()=>ms,originalTourRail:{clockAt,stand:(e:number,n:number,h:number)=>stops.some((s:any)=>Math.hypot(e-s.east,n-s.north)<2.3&&Math.abs(h-s.ground)<.03)}});
+const {SupportIndex}=await import(original+'/src/client/engine/physics/support.ts');
+const {parseCollisionSidecar,toSupportColliders}=await import(original+'/src/client/engine/physics/collision-sidecar.ts');
+const chunk=JSON.parse(readFileSync(original+'/assets-source/world-v4/legacy/q1/railway/town-rail.chunk.json','utf8')),inst=chunk.instances[0],raw=readFileSync(original+'/'+rail.asset.collision.source);
+assert.equal(createHash('sha256').update(raw).digest('hex'),rail.asset.collision.sha256);
+const support=toSupportColliders(parseCollisionSidecar(JSON.parse(raw.toString()),inst.assetId),inst.instanceId,inst.transform,{domainId:'town'});assert(!support.truncated);
+const index=new SupportIndex();for(const c of [...support.floors,...support.blockers])index.insert(c);for(const s of support.surfaces)index.registerSurface(s);
+const stand=originalTourStationSupport(index,()=>true,{radius:.27,height:1.8});
+const first=stops[1],second=stops[2];assert(stand(first.east,first.north,first.ground));const at=clockAt(ms);for(let i=0;i<1000&&at.currentStop?.id!==first.id;i++){ms+=250;at.update(.25);}assert.equal(at.currentStop?.id,first.id);
+const source={east:first.east,north:first.north,height:first.ground,yaw:0};
+// A saved station checkpoint and stepped wall clock are fixtures; station floors and obstruction use the actual original GLB collision sidecar.
+const server=await createPresenceServer({worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',anonymousGuest:ledger,wallNow:()=>ms,originalTourRail:{clockAt,stand}});
 const url='http://127.0.0.1:'+server.address().port;
 const post=(path:string,cookie?:string,body:unknown={},session?:string)=>fetch(url+path,{method:'POST',headers:{'content-type':'application/json','x-unwritten-guest':'1',...(cookie?{cookie}:{}),...(session?{'x-presence-session':session}:{})},body:JSON.stringify(body)});
 const delay=(n:number)=>new Promise(r=>setTimeout(r,n));
@@ -26,7 +35,7 @@ try{
  const revision=hello.worldRevision,evt=(action:string,sequence:number)=>({type:'event',kind:'tour-rail-action',action,revision,sequence});
  sock.send(JSON.stringify({...evt('board',1),foot:source}));await delay(45);assert(!frames.some(f=>f.type==='tour-rail-result'));
  sock.send(JSON.stringify(evt('board',1)));assert((await wait(()=>frames.find(f=>f.type==='tour-rail-result'),'board response')).accepted);
- const acquired=await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.rideId),'seat cabin');ms=epoch+16000;
+ const acquired=await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.rideId),'seat cabin');ms+=16000;
  await wait(()=>frames.find(f=>f.type==='tour-rail-runtime'&&f.serverMs===ms),'moving seat');
  sock.send(JSON.stringify(evt('exit',2)));assert(!(await wait(()=>frames.find(f=>f.type==='tour-rail-result'&&f.sequence===2),'in-motion refusal')).accepted);
  sock.close();await once(sock,'close');await delay(150);
@@ -40,5 +49,5 @@ try{
  assert(seen.some((f:any)=>f.type==='tour-rail-result'&&f.sequence===3&&f.accepted),'arrival exit');
  assert(seen.some((f:any)=>f.type==='world-domain-foot'&&Math.hypot(f.foot.east-second.east,f.foot.north-second.north)<2.3));
  await post('/presence/poll/leave',cookie,{},joined.session);
- console.log('mounted real Presence socket: WS board→moving runtime→mid-ride exit refusal→disconnect→POLL same ticket→next-stop atomic landing; synthetic station/clock test, not browser play');
+ console.log('mounted real Presence socket: WS board→moving runtime→mid-ride exit refusal→disconnect→POLL same ticket→next-stop atomic landing; real original station support; synthetic saved start and stepped clock, not browser play');
 }finally{sock?.terminate();await server.close();ledger.close();}

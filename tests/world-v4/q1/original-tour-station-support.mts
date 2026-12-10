@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+import {originalTourStationSupport} from '../../../src/presence/policy/original-tour-station-support.ts';
+const root=process.env.F1_ORIGINAL_ROOT||process.cwd();
+const {SupportIndex}=await import(root+'/src/client/engine/physics/support.ts');
+const {parseCollisionSidecar,toSupportColliders}=await import(root+'/src/client/engine/physics/collision-sidecar.ts');
+const dir=root+'/assets-source/world-v4/legacy/q1/railway/',manifest=JSON.parse(readFileSync(dir+'q1-tour-rail.json','utf8')),chunk=JSON.parse(readFileSync(dir+'town-rail.chunk.json','utf8')),inst=chunk.instances[0];
+const raw=readFileSync(root+'/'+manifest.asset.collision.source);
+assert.equal(createHash('sha256').update(raw).digest('hex'),manifest.asset.collision.sha256);
+const s=toSupportColliders(parseCollisionSidecar(JSON.parse(raw.toString()),inst.assetId),inst.instanceId,inst.transform,{domainId:'town'});assert(!s.truncated);
+const index=new SupportIndex();for(const c of [...s.floors,...s.blockers])index.insert(c);for(const srf of s.surfaces)index.registerSurface(srf);
+let live=true;const stand=originalTourStationSupport(index,()=>live,{radius:.27,height:1.8});const out=manifest.stops.map((p:any)=>({stop:p.id,board:stand(p.east,p.north,p.ground),exits:[[2.25,0],[-2.25,0],[0,2.25],[0,-2.25]].filter(([e,n])=>stand(p.east+e,p.north+n,p.ground)).length}));
+assert(!out[0].board&&out[0].exits===0);assert(out.some((p:any)=>p.board&&p.exits>0));
+const pass=manifest.stops[out.findIndex((p:any)=>p.board)];live=false;assert(!stand(pass.east,pass.north,pass.ground));live=true;assert(!stand(pass.east,pass.north,pass.ground+1));console.log(JSON.stringify(out));
