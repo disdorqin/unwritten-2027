@@ -3,6 +3,7 @@ import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/orig
 import {loadOriginalRiverBanks} from './world/original-river-banks';
 import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
 import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
+import {createOriginalCraterFloorWorklights} from './world/original-crater-floor-worklights';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
 import {loadOriginalTourSelection,retireMisplacedTourStation} from './world/original-tour-intake';
@@ -51,6 +52,8 @@ import {activeGameplayLink,confirmedCabinView,firstWorldFrame} from './rendering
 import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
+import {createOriginalTownLightTrail} from './world/original-town-light-trail';
+import {createTerrainGrid} from '../../../tools/voxel-tavern/town-blockout/terrain';
 import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
@@ -103,6 +106,13 @@ import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
 import {createTownEnvironmentHost} from './world/town-environment-host';
 import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
+import {createOriginalTownClockFace} from './world/original-town-clock-face';
+import {createOriginalPostPlaques} from './world/original-town-post-plaques';
+import {createOriginalStreetLamps} from './world/original-street-lamps';
+import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
+import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
+import {createOriginalTownClouds} from './world/original-town-clouds';
+import {createOriginalFirstMineDeepWorksArt,originalMineCutRoot} from './world/original-first-mine-deep-works-art';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
@@ -377,6 +387,21 @@ async function main(): Promise<void> {
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
     host.deferCleanup(townEnvironmentHost.destroy);
     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
+    const originalTownClock=createOriginalTownClockFace(host.app);
+    const originalPostPlaques=createOriginalPostPlaques(host.app);
+    host.deferCleanup(()=>originalTownClock.destroy());
+    host.deferCleanup(()=>originalPostPlaques.destroy());
+    let originalTownVisualRoot:typeof host.app.root|undefined;
+    const originalWindows=createOriginalTownWindows(host.app);
+    host.deferCleanup(originalWindows.destroy);
+    const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
+    let windowStreetRoot:Entity|undefined;
+    let windowTavernRoot:Entity|undefined;
+    const originalTownClouds=createOriginalTownClouds(host.app);
+    host.deferCleanup(originalTownClouds.destroy);
+    const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
+    host.deferCleanup(originalDeepWorksArt.destroy);
+    let deepWorksRoot:Entity|undefined;
 
     const streamPlanner=new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 });
     const loader = new DomainLoader({
@@ -445,6 +470,17 @@ async function main(): Promise<void> {
     if(!coreTerrainScope)throw Error('original town terrain ownership missing');
     const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
     host.deferCleanup(townGround.destroy);
+    const trailGrid=createTerrainGrid({samples:preparedTownTerrain.samples});
+    let trailStorage:Storage|undefined;try{trailStorage=localStorage;}catch{/* original local progress is optional */}
+    const townLightTrail=createOriginalTownLightTrail(host.app,support,trailGrid.heightAt,trailStorage);
+    host.deferCleanup(townLightTrail.destroy);
+    const originalStreetLamps=createOriginalStreetLamps(host.app,support,camera);
+    host.deferCleanup(originalStreetLamps.destroy);
+    const originalPlazaScenery=createOriginalPlazaScenery(host.app,support);
+    host.deferCleanup(originalPlazaScenery.destroy);
+    let streetLampTownActive=false;
+    const streetLampReady=(e:number,n:number,h:number)=>legacyFinal&&streetLampTownActive&&
+      townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
@@ -464,6 +500,8 @@ async function main(): Promise<void> {
     let tourRoot:import('playcanvas').Entity|undefined,retireTour:(()=>void)|undefined;
     const craterWorkshops=createOriginalCraterWorkshopRuntime(host.app,loader,e=>say(state,'原工坊显示未就绪：'+String(e)));
     host.deferCleanup(craterWorkshops.dispose);
+    const craterFloorLights=createOriginalCraterFloorWorklights(host.app,loader,e=>say(state,'原坑底灯具恢复失败：'+String(e)));
+    host.deferCleanup(craterFloorLights.dispose);
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
       townGround.setMounted([...terrainScopes.keys()].some(id=>mountedIds.has(id)));
       townGround.setOwners(ridgeVisualOwnership?.ownsRidgeCell,ridgeVisualOwnership?.townRidgeOwners.filter(x=>mountedIds.has(x.id))??[]);
@@ -521,6 +559,8 @@ async function main(): Promise<void> {
         if (!mountedIds.has(chunkId) || northRidgeLeases.has(chunkId)) continue;
         northRidgeLeases.set(chunkId, support.registerSurface(createNorthRidgeTerrainSupportProvider(chunkId, bounds)));
       }
+      originalStreetLamps.syncMounted(streetLampReady);
+      originalPlazaScenery.syncMounted(streetLampReady);
     };
     host.deferCleanup(() => syncTerrainLeases(new Set()));
     // Lazy summit/art and explicit preparation domains may not exist in the
@@ -640,6 +680,8 @@ async function main(): Promise<void> {
       if(disposed)return;
       coveredWarmAbort?.abort();normalWarmup.cancel();render.invalidatePrewarmCoverage();
       contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();craterWorkshops.clear();
+      townLightTrail.syncMounted(()=>false);
+      streetLampTownActive=false;originalStreetLamps.syncMounted(()=>false);originalPlazaScenery.syncMounted(()=>false);
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
       loader.cancelVisualRecovery();
@@ -1201,6 +1243,11 @@ async function main(): Promise<void> {
         Math.abs(p.height-site.height)<=undergroundCampPickaxe.verticalReach&&certifiedPortalFoot('underground/mine',p)!==undefined;
     };
     const atPlazaStand=()=>plazaFireworksOffer(presence.currentDomain,sim.pose,()=>certifiedPortalFoot('town',sim.pose)!==undefined);
+    const windowStandReady=(east:number,north:number,height:number)=>certifiedPortalFoot('town',{east,north,height})!==undefined;
+    const windowOffer=()=>legacyFinal&&presence.currentDomain==='town'&&sim.pose.grounded&&worldGroundReady&&
+      !presence.legacyTransportLocked&&!deviceWasLost&&!recoveringAuthority&&!sim.needsEscape&&certifiedPortalFoot('town',sim.pose)!==undefined
+      ?originalWindows.offer(sim.pose,windowStandReady):undefined;
+
     const craterOffer=()=>{
       if(!presence.craterWorkshopAvailable||!worldGroundReady)return;
       const p=sim.pose,offer=craterWorkshops.offer(p,presence.craterWorkshopDisplay);
@@ -1212,6 +1259,11 @@ async function main(): Promise<void> {
       return presence.requestCraterWorkshop(action,sim.pose.pitch);
     });
     host.deferCleanup(craterPackHud.dispose);
+    const originalTrailOffer=()=>{
+      const p=sim.pose;
+      const s=townLightTrail.offer(presence.currentDomain,p,legacyFinal&&worldGroundReady&&p.grounded&&!presence.legacyTransportLocked&&!sim.needsEscape);
+      return s&&certifiedPortalFoot('town',p)!==undefined?s:undefined;
+    };
     const triggerInteraction = () => {
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.tourOffer&&(presence.tourOffer==='exit'||worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('town',sim.pose)!==undefined)&&presence.requestTourRide())return true;
@@ -1293,6 +1345,14 @@ async function main(): Promise<void> {
       }
       if (presence.currentDomain !== 'town') return false;
       const binding = state.nearbyInteraction;
+      if(!binding){
+        const trail=originalTrailOffer();
+        if(trail&&townLightTrail.activate(trail.id,'town',sim.pose,true)){
+          const progress=townLightTrail.progress();say(state,trail.label+'已点亮 · '+progress.lit+' / '+progress.total+'（本机记忆）');return true;
+        }
+        const opened=windowOffer()?originalWindows.interact(sim.pose,windowStandReady):undefined;
+        if(opened){say(state,opened.open?'窗户已打开':'窗户已关闭');return true;}
+      }
       if (!binding || binding.actionId !== 'bell-start') return false;
       const queued = presence.requestBellStart();
       say(state, queued ? '钟楼铃场请求已发送，等待服务器权限裁定…' : '铃场请求未发送：当前Presence连接不可用。');
@@ -1641,6 +1701,14 @@ async function main(): Promise<void> {
       if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
+      if(frame%6===0){
+        const showTrail=legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
+        townLightTrail.syncMounted((e,n)=>showTrail&&townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,trailGrid.heightAt(e,n)+.12));
+        const env=presence.townEnvironment;townLightTrail.update(env?.epochMs??NaN,env?.dawnEpoch);
+      }
+      const streetLampNextActive=presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority;
+      if(streetLampNextActive!==streetLampTownActive||frame%6===0){streetLampTownActive=streetLampNextActive;
+        originalStreetLamps.syncMounted(streetLampReady);originalPlazaScenery.syncMounted(streetLampReady);}
       // A changing visual LOD must not freeze an already grounded player.
       // Initial grounding still requires real V/S; outside this ground mesh's
       // extent, the authored landmark/ridge/strip workset owns the view.
@@ -1865,6 +1933,7 @@ async function main(): Promise<void> {
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
+      craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
       const canInteract = !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
@@ -1911,6 +1980,8 @@ async function main(): Promise<void> {
         const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
+        const trailLight=canInteract?originalTrailOffer():undefined;
+        const windowLight=canInteract&&!trailLight?windowOffer():undefined;
         const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           deep?deep.label:
@@ -1921,7 +1992,7 @@ async function main(): Promise<void> {
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
-          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
         paintInteraction(label,winch?.turns);
       }
       if(tripHud&&tripLabel&&tripProgress){
@@ -1950,6 +2021,36 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
       lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
+      const originalTownVisual=legacyFinal&&!deviceWasLost?streetRoot:undefined;
+      if(originalTownVisual!==originalTownVisualRoot){
+        originalTownVisualRoot=originalTownVisual;
+        try{originalTownClock.attach((originalTownVisual?.findByName('clocktower')??undefined) as typeof host.app.root|undefined);}catch(e){say(state,'原钟楼动态恢复失败：'+String(e));}
+        try{originalPostPlaques.attach((originalTownVisual?.findByName('post-office')??undefined) as typeof host.app.root|undefined);}catch(e){say(state,'原邮局铭牌恢复失败：'+String(e));}
+      }
+      originalTownClock.update(presence.townEnvironment?.epochMs);
+      // Both companions use the existing mounted asset's original local frame.
+      originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
+        worldGroundReady&&!transportLocked&&!document.hidden,dt);
+      const nextWindowStreet=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town'?streetRoot:undefined;
+      const nextWindowTavern=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town'
+        ?loader.getSlot('town-core')?.mounted?.roots.find(r=>r.name==='uw.town.town-core.tavern-captured.01.i01'):undefined;
+      if(nextWindowStreet!==windowStreetRoot){windowStreetRoot=nextWindowStreet;
+        for(const r of originalWindowSites.filter(r=>r.id!=='tavern')){
+          try{originalWindows.attach(r.id,(windowStreetRoot?.findByName(r.id)??undefined) as Entity|undefined);}catch(e){say(state,'原窗户接线失败 '+r.id+'：'+String(e));}
+        }
+      }
+      if(nextWindowTavern!==windowTavernRoot){windowTavernRoot=nextWindowTavern;
+        try{originalWindows.attach('tavern',(windowTavernRoot?.findByName('tavern')??undefined) as Entity|undefined);}catch(e){say(state,'原酒馆窗户接线失败：'+String(e));}
+      }
+      originalWindows.update(dt,calmWindows.matches);
+      originalTownClouds.update(presence.townEnvironment,legacyFinal&&presence.currentDomain==='town'&&
+        worldGroundReady&&!params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
+      const nextDeepWorksRoot=legacyFinal&&!deviceWasLost&&presence.currentDomain==='underground/mine'
+        ?loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.find(r=>r.name===originalMineCutRoot):undefined;
+      if(nextDeepWorksRoot!==deepWorksRoot){
+        deepWorksRoot=nextDeepWorksRoot;
+        try{originalDeepWorksArt.attach(deepWorksRoot);}catch(e){say(state,'原矿井深作区纹理恢复失败：'+String(e));}
+      }
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
         const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
