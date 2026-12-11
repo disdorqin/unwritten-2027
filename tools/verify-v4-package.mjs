@@ -50,17 +50,34 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   // registry and optional destination packages. Legacy JSON may differ only
   // by checkout CRLF; parse-equivalence is not accepted in lieu of byte identity.
   const rootRegistry=JSON.parse(source(registry));
-  const coreAssets=[...new Set(rootRegistry.chunks.filter(c=>['town-core','town-street'].includes(c.chunkId)).flatMap(c=>c.assetIds??[]))];
+  const coreAssets=[...new Set(rootRegistry.chunks.flatMap(c=>c.assetIds??[])
+    .filter(id=>/^uw[.]town[.]town-(?:core|street)[.]/.test(id)))];
+  const streetId='uw.town.town-street.original-town-walk.01';
+  const shards=coreAssets.filter(id=>id.startsWith(streetId+'.subtree-'));
+  if(shards.length || rootRegistry.sharedAssets[streetId]?.visual.lods.some(lod=>lod.uri.startsWith('glb/town-walk-subtrees/'))){
+    const index=JSON.parse(source('assets-source/world-v4/legacy/town-walk-subtrees.index.json'));
+    const expected=index.parts.map((row,n)=>[n===0?streetId:streetId+'.subtree-'+row.rootId,row]);
+    assert.deepEqual([streetId,...shards].sort(),expected.map(([id])=>id).sort(),'all authored street shards admitted');
+    for(const [id,row] of expected){
+      assert.deepEqual(rootRegistry.sharedAssets[id].visual.lods,[{level:0,uri:row.uri,byteLength:row.bytes,sha256:row.sha256}],id+' source V closure');
+    }
+  }
   let coreChecks=0;
   for(const id of coreAssets){
     const a=rootRegistry.sharedAssets[id];assert(a,id);
     for(const lod of a.visual.lods){
-      assert.match(lod.uri,/^(?:glb|runtime)\/[a-z0-9_.-]+\.glb$/i);
+      assert.match(lod.uri,/^(?:glb(?:\/town-walk-subtrees)?|runtime)\/[a-z0-9_.-]+\.glb$/i);
       const bytes=source('assets-source/world-v4/legacy/'+lod.uri);
       assert.equal(bytes.length,lod.byteLength,lod.uri);assert.equal(sha256(bytes),lod.sha256,lod.uri);
       await exact('/vertical-slice/'+lod.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);coreChecks++;
     }
-    const uri=a.collision.uri;assert.match(uri,/^collision\/[a-z0-9.-]+\.collision\.json$/i);
+    const uri=a.collision.uri;
+    if(shards.includes(id)){
+      assert.equal(a.collision.supportRequired,false,id+' must not duplicate the canonical S lease');
+      assert.equal(uri,'unresolved://town-walk-subtree/'+id.slice((streetId+'.subtree-').length));
+      continue;
+    }
+    assert.match(uri,/^collision\/[a-z0-9.-]+\.collision\.json$/i);
     const expected=source('assets-source/world-v4/legacy/'+uri);
     const h=await fetch(new URL('/vertical-slice/'+uri,url),{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(10000)});
     assert.equal(h.status,200,uri);assert.match(h.headers.get('content-type')??'',/^application\/json\b/i);
