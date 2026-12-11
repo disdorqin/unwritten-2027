@@ -21,7 +21,7 @@ test('ordinary formal host: fixed birth camera, cold and stable actual world fra
    environment:s.townEnvironment,pose:s.sim.pose,camera:[p.x,p.y,p.z],liveFov:cam.fov,farClip:cam.farClip,
    perf:(window as any).__uw4Perf.summary(),rows:s.loader.report().chunks.map((c:any)=>({id:c.chunkId,domain:c.domainId,state:c.state,reason:c.error}))};
  });
- await expect.poll(async()=>{const s=await read();return !!(s&&!s.cover&&s.connected&&s.pose.grounded);},{timeout:90000}).toBe(true);
+ await expect.poll(async()=>{if(errors.length)throw Error(errors.join('\n'));const s=await read();return !!(s&&!s.cover&&s.connected&&s.pose.grounded);},{timeout:90000}).toBe(true);
  const groundMs=Date.now()-t;
  await expect.poll(async()=>{const s=await read();return !!(s&&!s.rows.some((c:any)=>c.state==='loading')&&s.rows.some((c:any)=>c.id==='town-core'&&c.state==='mounted'));},{timeout:45000}).toBe(true);
  const state=await read();
