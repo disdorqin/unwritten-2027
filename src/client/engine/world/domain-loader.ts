@@ -258,10 +258,10 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
  */
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
-  private readonly mountStageSamples: Array<{ chunkId: string; stage: 'mount-start' | 'tier-build-ready' | 'scene-commit'; atMs: number; elapsedMs: number }> = [];
-  /** Bounded wall-clock markers; tier-build includes V/S/decode, while scene-commit is synchronous scene+support publication. */
+  private readonly mountStageSamples: Array<{ chunkId: string; stage: 'mount-start' | 'support-ready' | 'tier-build-ready' | 'scene-commit'; atMs: number; elapsedMs: number }> = [];
+  /** Bounded wall-clock markers; support-ready includes fetch/parse/transform, scene-commit is synchronous publication. */
   get mountStageHistory() { return this.mountStageSamples.map(sample => ({ ...sample })); }
-  private recordMountStage(chunkId: string, stage: 'mount-start' | 'tier-build-ready' | 'scene-commit', startedAt: number) {
+  private recordMountStage(chunkId: string, stage: 'mount-start' | 'support-ready' | 'tier-build-ready' | 'scene-commit', startedAt: number) {
     const atMs = performance.now();
     this.mountStageSamples.push({ chunkId, stage, atMs, elapsedMs: Math.max(0, atMs - startedAt) });
     if (this.mountStageSamples.length > 512) this.mountStageSamples.splice(0, this.mountStageSamples.length - 512);
@@ -1044,9 +1044,11 @@ export class DomainLoader {
         else staged.supportSurfaces.push(exact);
       }else if (!isUnresolvedUri(asset.collision.uri)) {
         try {
+          const supportStartedAt = performance.now();
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
             domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
           }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl, signal);
+          this.recordMountStage(chunk.chunkId, 'support-ready', supportStartedAt);
           staged.supportSurfaces.push(...support.surfaces.map(surface => ({
             ...surface, chunkId: chunk.chunkId, instanceId: inst.instanceId,
             ...westLipGroundStep(chunk.chunkId,chunk.domainId,asset.collision.sha256,surface),

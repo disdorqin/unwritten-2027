@@ -89,8 +89,9 @@ same candidate, cold context, same CDP 4 Mbit/s / 60 ms limit and exact V/S read
 * `post-response-container` is response end to PlayCanvas container admission. It
   includes decode, parse, decoded-footprint inspection and admission, not a pure
   decoder timer.
-* `tier-build-ready` is V/S/instance staging wall; `scene-commit` measures the
-  synchronous atomic scene+support publication.
+* `support-ready` isolates sidecar fetch/parse/transform wall; `tier-build-ready` is
+  complete V/S/instance staging; `scene-commit` measures synchronous atomic scene+support
+  publication. The real startup-view release time is recorded separately by the browser.
 * Browser GL upload hooks report JavaScript-to-driver submission calls and CPU wall,
   **not** GPU-process completion. Current cold run selected WebGPU, so the follow-up
   instrumentation must also wrap queue `writeBuffer`/`writeTexture` before treating
@@ -117,3 +118,33 @@ have an exact triangle/material/vertex-color/transform/semantic conservation che
 and matched boundary S coverage.
 
 Apply the adjacent minimal adapter patch from the target branch with git apply --unidiff-zero tools/f4-handoff/a-p0-streaming-adapter.patch; it modifies F7-owned ertical-slice-main.ts only and is preflighted against this baseline.
+
+## A1 browser result (first measured partition candidate)
+
+Measured through the isolated formal `v4-slice.html` host, cold Playwright context,
+real WebSocket presence and WebGPU/ WebGL2 renderer; the adapter+exact registry pin
+patch was applied only in this test checkout and restored immediately after each run.
+No production/public server was modified.
+
+| Mode | Renderer | Startup gate released | Birth walk V request | post-response container | S resolve/transform | full V/S tier stage | atomic scene commit | GPU submission CPU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| CDP 4 Mbit/s, 60 ms | WebGPU | 22.78 s | 5.92 s, 2.626 MB encoded / 26.886 MB decoded | 131 ms | 1.566 s | 7.717 s | 10.8 ms | 50.8 ms, 1,387 calls |
+| unshaped local test host | WebGL2 | 5.31 s | 267 ms | 14.8 ms | 14.8 ms | 387 ms | 5.1 ms | recorded in same run |
+
+Under the limit, startup released after the original street V/S mounted while the
+far town-fill work remained loading; the 16.37 MB tavern independently mounted and
+did not gate the spawn. `W` moved the real simulated guest north by 4.97 m with
+support still certified. No browser console or HTTP errors. The actual cold target
+of <=15 s is **not met** (22.78 s); the gap from birth scene commit (~17.42 s) to
+release (~22.78 s) is ~5.36 s and needs profiling/optimization, not hand-waving.
+The normal-run result is 5.31 s; this is an isolated local host, not public-Internet
+latency proof.
+
+Retained artifact directories (JSON includes transfer/stage detail and hashes):
+
+- 4 Mbit/s: `.evidence/managed-temp/run-37799317fe05438c8b5babb3aa226fde/`
+- normal: `.evidence/managed-temp/run-b11b3ef7b4bb4b56a436b676101868d9/`
+- initial cold screenshot: `.evidence/managed-temp/run-37799317fe05438c8b5babb3aa226fde/1-p0-cold-first-frame.png`
+
+Both completed runs report `scratch_removed:true`; managed-temp receipts remain in
+those directories.

@@ -9,24 +9,31 @@
 -      // The 4m street samples extend half a cell beyond the street chunk.
 -      // The already-mounted exact town-core covers those same source cells.
 -      if(chunk.chunkId==='town-core')for(const id of LEGACY_TOWN_TERRAIN_SOURCES)if(id.startsWith('uw.town.town-street.')&&!sourceCanonicalIds.includes(id))sourceCanonicalIds.push(id);
-@@ -444,3 +443,6 @@ async function main(): Promise<void> {
+@@ -444,3 +443,7 @@ async function main(): Promise<void> {
 -    const coreTerrainScope=terrainScopes.get('town-core')?.bounds;
 -    if(!coreTerrainScope)throw Error('original town terrain ownership missing');
 -    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
-+    const townGroundBounds=[...terrainScopes.values()].map(scope=>scope.bounds).reduce((all,b)=>!all?{...b}:{
++    const terrainBounds=[...terrainScopes.values()].map(scope=>scope.bounds);
++    const townGroundBounds=terrainBounds.length?terrainBounds.reduce((all,b)=>({
 +      west:Math.min(all.west,b.west),east:Math.max(all.east,b.east),south:Math.min(all.south,b.south),north:Math.max(all.north,b.north),
 +      bottomH:Math.min(all.bottomH,b.bottomH),topH:Math.max(all.topH,b.topH),
-+    },undefined as (typeof terrainScopes extends Map<string,infer T>?T['bounds']:never)|undefined);
++    }),terrainBounds[0]):undefined;
 +    if(!townGroundBounds)throw Error('original town terrain ownership missing');
 +    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,townGroundBounds);
-@@ -1877,2 +1878,0 @@ async function main(): Promise<void> {
+@@ -1877,2 +1879,0 @@ async function main(): Promise<void> {
 -        if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
 -        if(requireClear)return zodiacDropReady(point);
-@@ -1880 +1880,6 @@ async function main(): Promise<void> {
+@@ -1880 +1881,6 @@ async function main(): Promise<void> {
 -        return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
 +        const ownerPrefix='legacy-town.canonical-terrain.v1:';
 +        const ownerChunk=hit?.canonicalId.startsWith(ownerPrefix)?hit.canonicalId.slice(ownerPrefix.length):undefined;
 +        // A support response is authoritative only while its exact source chunk owns a live lease.
-+        if(!ownerChunk||!terrainLeases.has(ownerChunk))return false;
++        if(!hit||!ownerChunk||!terrainLeases.has(ownerChunk))return false;
 +        if(requireClear)return zodiacDropReady(point);
 +        return Math.abs(hit.topH-point.height)<.025;
+
+--- a/tools/start-j-a02-v4-slice.ts
++++ b/tools/start-j-a02-v4-slice.ts
+@@ -106 +106 @@
+-const legacyRegistry=exactPinnedJson(await readFile(resolve(assetRoot,'legacy-world.registry.json')),'84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a',83076);
++const legacyRegistry=exactPinnedJson(await readFile(resolve(assetRoot,'legacy-world.registry.json')),'7181fc4fef8fe9bd9d4a220498d7effbe2e05d525c1b57ce3da18ce65be4538a',88616);
