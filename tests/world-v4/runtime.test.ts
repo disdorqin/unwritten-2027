@@ -1541,18 +1541,18 @@ test('real legacy town S reports stay exact through mount, same-source LOD swap 
 test('K05-4 compiled legacy-world registry indexes all current domains in one host', () => {
   const domains = new Set(rawLegacyWorldRegistry.chunks.map((c) => c.domainId));
   const assets = Object.values(rawLegacyWorldRegistry.sharedAssets ?? {});
-  assert.equal(realLegacyWorldRegistry.chunks.length, 26, 'town-core/town-street source placements now compile to independent spatial transactions');
+  assert.equal(realLegacyWorldRegistry.chunks.length, 38, 'town-core/town-street placements plus 12 authored town-walk roots compile to independent spatial transactions');
   assert.equal(domains.size, 6);
-  assert.equal(assets.length, 39);
-  assert.equal(new Set(assets.map((a) => a.assetId)).size, 39);
+  assert.equal(assets.length, 51);
+  assert.equal(new Set(assets.map((a) => a.assetId)).size, 51);
   assert.ok(rawLegacyWorldRegistry.chunks.every((chunk) => !chunk.assets && chunk.assetIds),
     'compiled chunk references the global immutable asset table, not copied definitions');
   const d = makeDeps();
   d.loader.index(rawLegacyWorldRegistry);
   const report = d.loader.report();
-  assert.equal(report.structural.chunks, 26);
-  assert.equal(report.structural.assets, 39);
-  assert.equal(report.structural.instances, 39);
+  assert.equal(report.structural.chunks, 38);
+  assert.equal(report.structural.assets, 51);
+  assert.equal(report.structural.instances, 51);
   assert.ok(report.chunks.every((chunk) => chunk.state === 'indexed'));
 });
 
