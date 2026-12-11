@@ -30,6 +30,7 @@ function writeGlb(json, bin) {
 
 function splitRoot(source, rootId) {
   const { json: src, bin } = source;
+  if (src.animations?.length || src.skins?.length) throw Error('town subtree probe requires explicit animation/skin remapping before splitting');
   const nodeIds = new Set();
   const visit = id => { if (nodeIds.has(id)) throw Error(`node reused in source tree: ${id}`); nodeIds.add(id); for (const child of src.nodes[id].children ?? []) visit(child); };
   visit(rootId);
@@ -54,6 +55,7 @@ function splitRoot(source, rootId) {
     if (a.bufferView !== undefined) viewIds.add(a.bufferView);
     if (a.sparse) { viewIds.add(a.sparse.indices.bufferView); viewIds.add(a.sparse.values.bufferView); }
   }
+  for (const image of src.images ?? []) if (image.bufferView !== undefined) viewIds.add(image.bufferView);
   const viewMap = new Map(), blocks = []; let size = 0;
   for (const id of [...viewIds].sort((a, b) => a - b)) {
     const v = src.bufferViews[id], start = v.byteOffset ?? 0, length = v.byteLength;
@@ -120,7 +122,7 @@ for (const rootId of rootIds) {
   const row = { rootId, name: node.name ?? `unnamed-${rootId}`, output: `${slug(node.name, rootId)}.glb`,
     sourceRoot: structuredClone(node), sourceNodeIds: [...part.nodeIds].sort((a,b)=>a-b),
     sourceMeshIds: [...part.meshIds].sort((a,b)=>a-b), sourceAccessorIds: [...part.accessorIds].sort((a,b)=>a-b),
-    sourceMaterialIds: [...sourceMaterialIds].sort((a,b)=>a-b),
+    sourceBufferViewIds: [...part.bufferViewIds].sort((a,b)=>a-b), sourceMaterialIds: [...sourceMaterialIds].sort((a,b)=>a-b),
     nodes: part.nodeIds.size, meshes: part.meshIds.size, accessors: part.accessorIds.size, sourceBytes: part.bytes.length,
     gzipBytes: gzipSync(part.bytes, { level: 3 }).length };
   if (outDirArg) { const out = resolve(outDirArg, row.output); mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, part.bytes); row.path = out; }

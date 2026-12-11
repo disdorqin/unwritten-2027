@@ -45,6 +45,23 @@ test('town-walk authored-root probe conserves all scene nodes and mesh roots whi
     assert.deepEqual(part.sourceNodeIds, [...expectedNodes].sort((a,b)=>a-b), `${part.name} node mapping is exact`);
     const expectedMeshes = [...new Set([...expectedNodes].flatMap(id => json.nodes[id].mesh === undefined ? [] : [json.nodes[id].mesh]))].sort((a,b)=>a-b);
     assert.deepEqual(part.sourceMeshIds, expectedMeshes, `${part.name} mesh mapping is exact`);
+    const expectedAccessors = new Set();
+    const addAccessor = id => { if (Number.isSafeInteger(id)) expectedAccessors.add(id); };
+    for (const id of expectedNodes) for (const accessor of Object.values(json.nodes[id].extensions?.EXT_mesh_gpu_instancing?.attributes ?? {})) addAccessor(accessor);
+    for (const id of expectedMeshes) for (const primitive of json.meshes[id].primitives) {
+      for (const accessor of Object.values(primitive.attributes ?? {})) addAccessor(accessor);
+      addAccessor(primitive.indices);
+      for (const target of primitive.targets ?? []) for (const accessor of Object.values(target)) addAccessor(accessor);
+    }
+    assert.deepEqual(part.sourceAccessorIds, [...expectedAccessors].sort((a,b)=>a-b), `${part.name} accessor closure is exact`);
+    const expectedViews = new Set();
+    for (const id of expectedAccessors) {
+      const accessor = json.accessors[id];
+      if (accessor.bufferView !== undefined) expectedViews.add(accessor.bufferView);
+      if (accessor.sparse) { expectedViews.add(accessor.sparse.indices.bufferView); expectedViews.add(accessor.sparse.values.bufferView); }
+    }
+    for (const image of json.images ?? []) if (image.bufferView !== undefined) expectedViews.add(image.bufferView);
+    assert.deepEqual(part.sourceBufferViewIds, [...expectedViews].sort((a,b)=>a-b), `${part.name} exact binary buffer-view closure`);
     const expectedMaterials = [...new Set(expectedMeshes.flatMap(id => json.meshes[id].primitives.map(p => p.material).filter(Number.isSafeInteger)))].sort((a,b)=>a-b);
     assert.deepEqual(part.sourceMaterialIds, expectedMaterials, `${part.name} material mapping is exact`);
   }
