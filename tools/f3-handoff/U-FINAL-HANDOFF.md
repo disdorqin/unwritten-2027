@@ -78,4 +78,11 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7收件 b-original-street-lamps-host.patch：25e29a990六段上下文逐行一致，git apply --stat通过；与b-original-town-light-trail-host.patch及b-original-town-clock-post-host.patch并行收件，不能整份无审叠加。暂按townGround.readyAt+真实chunk S共同租约启用，卸载同步撤销、device loss清空；A完成空间契约后应按稳定灯位ID提供真实远景V与S生命周期，不应以地表细节区之外永久隐藏灯柱。当前未安装正常宿主、未GPU昼夜图对照/全量TS/整包；无全图性能倍数声明。
 - 下一件：广场原石板/雪花纹/边缘灯、迎未牌、候场设施与动态雪堆；在原V中判定是否重复后恢复，原窗/桌杯等继续补。既有地下成果留给F7审收。
 
+## 第九批：原广场全部剩余 scenery 静态/发光部件及雪堆
+- 仍以 dbd2c6e01 固定原scenery/terrain/pine/layout blob核验，原18份town GLB逐pin核对、67630网格/实例位置及尺寸审计。扣除第八批448灯部件后，剩883（869 opaque +14 unlit）均未与现有原始registry重复。原scenery合计1331/1331源实例由两批恢复（不含未来campfire reserve和原运行时玩法）；紧凑源数据original-plaza-parts.json 42943B、85色、32B记录，不在浏览器重跑旧场景builder。
+- original-plaza-scenery.ts：32语义/空间组，原石板/雪花纹/边缘灯/迎未门牌/公告及倒计时/冰马/雪人/掩体/烟花台。原12障碍V/S同生灭，地面89425个脚点对照旧blocked+cover全部一致；不增加地面S。15雪堆件保留原heightScale，0.65→1的原60秒补雪规则与原builder矩阵一致，只更新相应五件的顶点缓冲；需消费真正原雪球库存的gather成功状态，当前正式宿主无地表雪团采集端口，默认满堆，不伪造玩法。
+- b-original-plaza-scenery.test.ts 2/2，原builder全部883中心/尺寸/线性RGB/yaw及动态雪堆逐矩阵，NullGraphicsDevice实际挂载32组、纹理名牌、缓冲稳定、撤销、回访、12个障碍回归。
+- F7请使用 b-original-town-scenery-host.patch **替代** b-original-street-lamps-host.patch（保留全部上一批功能，新增plaza组件与共同地表租约接线）。固定25e29a990六段原文一致，git apply --stat通过；和灯路/钟楼邮局等补丁仍需F7合流。没有自动植入假雪球或游戏奖励。未做GPU像素、实际正常宿主及全量tsc/build，不能填正式门。
+- 后续原窗户/酒馆桌杯/原云、住宅区、剩68纹理和真实玩法接线；地下既有交付不重做。
+
 状态：继续施工；正式版未过门，不建议晋升。
