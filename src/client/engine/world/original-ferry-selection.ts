@@ -5,7 +5,8 @@ import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {originalFerryChunk,originalFerryRoot,originalFerryVisualFoot} from './original-ferry-interaction';
 import {ferryDomain,type FerryView} from '../network/original-ferry-wire';
 import {secondMineToWorld,secondMineWorldFrame as frame} from '../../../shared/underground-second-mine-presence-domain';
-export const originalFerryPin=Object.freeze({uri:'/models/world-v4/legacy/original-river-ferry-r1/ferry.glb',bytes:9084,sha256:'7ec09533995aac52aba08f768e6cbaccc693cb05a9811e8e1fea8b4763e476b1',kind:'V' as const});
+import {originalFerryPin} from '../../../shared/original-deep-river-pins';
+export {originalFerryPin};
 export function originalFerrySelection(){
  const p=originalFerryPin,assetId=originalFerryChunk+'.asset',domainId=ferryDomain,chunkId=originalFerryChunk;
  const corners=[[-4,122],[4,122],[-4,152],[4,152]].map(([east,north])=>secondMineToWorld({east,north,height:0}));

@@ -13,6 +13,7 @@ import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { v4HealthMarker } from '../src/server/v4-mounted-release-mode.js';
 import { staticCacheControl } from '../src/server/static-cache-policy.js';
+import {sendStaticGlbOrIdentity} from '../src/server/glb-transfer-encoding.js';
 import cosmosArtifacts from '../src/client/engine/world/cosmos-runtime-artifacts.generated.json';
 import {createRearArtStatic} from '../src/server/rear-art-static.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
@@ -20,10 +21,7 @@ import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mo
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
 import {originalCraterStationPins} from '../src/shared/original-crater-workshop-pins.js';
 import {originalSecondShaftPins} from '../src/shared/original-second-shaft-pins.js';
-import {originalGalleryPins} from '../src/client/engine/world/original-second-mine-gallery.js';
-import {originalRiverBankPins} from '../src/client/engine/world/original-river-banks.js';
-import {originalRiverCenterPins} from '../src/client/engine/world/original-river-center.js';
-import {originalFerryPin} from '../src/client/engine/world/original-ferry-selection.js';
+import {originalGalleryPins,originalRiverBankPins,originalRiverCenterPins,originalFerryPin} from '../src/shared/original-deep-river-pins.js';
 import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
 import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mount.js';
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
@@ -233,10 +231,7 @@ const server = await startPresence((req, res) => {
     if (!info.isFile()) throw Error('not a file');
     // Shared cache policy: HTML never pins an old shell; only content-hashed
     // build output is immutable. V/S mutable paths revalidate.
-    res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size,
-      'cache-control':staticCacheControl(pathname) });
-    if (req.method === 'HEAD') res.end();
-    else createReadStream(file).on('error', () => res.destroy()).pipe(res);
+    await sendStaticGlbOrIdentity(req,res,pathname,info.size,media[extname(file)]??'application/octet-stream',staticCacheControl(pathname),()=>createReadStream(file));
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
   secureGuestCookie: process.env.PRESENCE_SECURE_GUEST_COOKIE === 'on',

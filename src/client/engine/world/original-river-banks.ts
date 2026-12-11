@@ -5,17 +5,8 @@ import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {originalGalleryPins,secondMineGalleryChunk} from './original-second-mine-gallery';
 import {secondMineToLocal,secondMineToWorld,secondMineWorldFrame as frame} from '../../../shared/underground-second-mine-presence-domain';
-const base='/models/world-v4/legacy/original-river-';
-export const originalRiverNearChunk='original-river-near-r1',originalRiverFarChunk='original-river-far-r1';
-export const originalRiverPumpRoot=originalRiverNearChunk+'.pump';
-const v=(uri:string,bytes:number,sha256:string)=>({uri,bytes,sha256,kind:'V' as const});
-export const originalRiverBankPins=Object.freeze({
- near:{chunkId:originalRiverNearChunk,visual:v(base+'near-r1/bank.glb',322368,'bf3b427ca91c623731ab7c098512c6f6bbcf0b15ace5d2253d2d511fe1d87e14'),
- pump:v(base+'near-r1/pump.glb',129096,'2696cf5d0a05e596a3b348ce0839d2d6c7141decb6fb7d80ce4beb965801fc2d'),
- support:{uri:base+'near-r1/support.json',bytes:16043,sha256:'21e03a6226b0b1e3a2045402bbf59eb152b3a4e98ce14570a39ce3940a510e00'}},
- far:{chunkId:originalRiverFarChunk,visual:v(base+'far-r1/bank.glb',312288,'22f2a0d9523c3acf16967e67b48ab907f1f3f1844cd10ce598239a4f628a43c5'),
- support:{uri:base+'far-r1/support.json',bytes:11863,sha256:'ed113cef795c76abf17ee1a8e263b454f94fd0bcd9cdcf7afe5efe04026abdbf'}}
-});
+import {originalRiverNearChunk,originalRiverFarChunk,originalRiverPumpRoot,originalRiverBankPins} from '../../../shared/original-deep-river-pins';
+export {originalRiverNearChunk,originalRiverFarChunk,originalRiverPumpRoot,originalRiverBankPins};
 type Grid={step:number;x0:number;n0:number;nx:number;nz:number;encoding:string;rows:number[][]};
 const domainId=frame.domainId,h=frame.height;
 function decode(g:Grid,expected:readonly number[],count:number){

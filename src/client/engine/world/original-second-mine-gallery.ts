@@ -6,12 +6,8 @@ import type {SupportSurfaceProvider} from '../physics/support';
 import {originalSecondShaftPins} from '../../../shared/original-second-shaft-pins';
 import {secondMineToLocal,secondMineToWorld,secondMineWorldFrame as frame} from '../../../shared/underground-second-mine-presence-domain';
 import {secondShaftChunk,secondShaftDomain} from './original-second-shaft';
-const base='/models/world-v4/legacy/original-second-mine-gallery-r1/';
-export const originalGalleryPins=Object.freeze({
- visual:{uri:base+'gallery.glb',bytes:737192,sha256:'8ff2800e509050e6af7a04efe6282722ff36d899a66e7829c263a45e4f71143e',kind:'V' as const},
- support:{uri:base+'support.json',bytes:5671,sha256:'394ebeb3b2afd1d7888f80cecc45a4d9918a010b0f9b1e8078163b3ebf7d8d45'},
- headroom:{uri:base+'headroom.json',bytes:20503,sha256:'e3fe1faaf832a293d134d4ec2203c65cf21e43d7faeb74baab284d326eeaca61'}
-});
+import {originalGalleryPins} from '../../../shared/original-deep-river-pins';
+export {originalGalleryPins};
 export const secondMineGalleryChunk='original-second-mine-gallery-r1';
 const domainId=secondShaftDomain,chunkId=secondMineGalleryChunk,assetId=chunkId+'.asset',instanceId=chunkId+'.scene';
 export async function loadOriginalSecondMineGallery(signal:AbortSignal,station:SupportSurfaceProvider,get=async(u:string,s:AbortSignal)=>{const r=await fetch(u,{signal:s});if(!r.ok)throw Error('second mine gallery '+r.status);return r.arrayBuffer()}){

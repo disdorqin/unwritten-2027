@@ -8,13 +8,8 @@ import type {AcceptedUndergroundWaterSnapshot} from '../../../shared/town-c-wate
 import {secondMineFloor} from '../../../shared/underground-second-mine-layout';
 import {secondMineToLocal,secondMineToWorld,secondMineWorldFrame as frame} from '../../../shared/underground-second-mine-presence-domain';
 import {originalRiverBankPins,originalRiverNearChunk,originalRiverFarChunk} from './original-river-banks';
-const base='/models/world-v4/legacy/original-river-center-r1/';
-export const originalRiverCenterChunk='original-river-center-r1',originalRiverWaterRoot=originalRiverCenterChunk+'.water';
-export const originalRiverCenterPins=Object.freeze({
- shell:{uri:base+'shell.glb',bytes:89404,sha256:'c74da8389c8129fdf9978d824dab11f7ed64c02d30eb2bbed3b2a32a219c4672',kind:'V' as const},
- water:{uri:base+'water.glb',bytes:2160,sha256:'450bc375d99fa1d7e813399103942d288929a2130d6c29563cd7f6e3e02c71fd',kind:'V' as const},
- support:{uri:base+'support.json',bytes:7892,sha256:'7515d17db87df7543d4886d9f84baeea20699c0eec7ba40860a185d730158385'}
-});
+import {originalRiverCenterChunk,originalRiverWaterRoot,originalRiverCenterPins} from '../../../shared/original-deep-river-pins';
+export {originalRiverCenterChunk,originalRiverWaterRoot,originalRiverCenterPins};
 const h=frame.height,domainId=frame.domainId,chunkId=originalRiverCenterChunk;
 type Grid={kind:string;step:number;x0:number;n0:number;nx:number;nz:number;rows:number[][];cells:number};
 function decode(g:Grid,kind:string,shape:readonly number[],count:number){
