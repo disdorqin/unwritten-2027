@@ -445,3 +445,22 @@ PNG `7b3f6aa205f98b021e96cca1386d0a20bdc211dab231d399f3d6f0eb9d775272`.
 The normal-network WebGL2 rerun `run-78bf06dfd70f4109aebe3d376b6a33a4` also passed
 at `4.763 s` with the same isolated patches; it was disposable and its screenshot
 evidence was not retained.
+
+#### Streamed original lighthouse interaction anchor (2026-12-11)
+
+Added a dedicated ordinary-entry browser regression for the existing dynamic
+beacon after the A2 GLB split. With the adapter handoff patch applied only for
+the isolated test, `town-street-lighthouse-242` mounted and the original
+`lighthouse-beacon` node was found under the exact stable placement root
+`uw.town.town-street.original-town-walk.01.i01.node-242`; its one render mesh had
+the restored `original lighthouse additive beam` material and responded to the
+current `nightfall` environment state. Zero page/HTTP errors. This closes the
+specific lighthouse-root binding regression; it is not proof of every legacy
+interaction across the full town.
+
+Test: `tests/browser/a-p0-lighthouse-shard.spec.ts`, selected by
+`node tests/browser/d-a01-run-isolated.mjs --p0-lighthouse`. Retained evidence:
+`.evidence/managed-temp/run-e7e7bdf3652a4469b52d81c0c480eb61/`
+(`scratch_removed:true`); JSON SHA-256
+`924d79c7dc3cb8dc749864e18209ef7f94f827bacd7bb607871531ebf8575f5a`, PNG SHA-256
+`2c4ff2938a37fa361d2dc19abf2ca0519b4784476f8f1ce216b29893c78f3b62`.
