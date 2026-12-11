@@ -108,4 +108,7 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - b-survey-crater-floor-materials.mts 原道路builder、现行split及Q1三个LOD0固定SHA逐三角形匹配：0:-1 1260、-1:0 840、0:0 420，共2520个三角形全部唯一匹配，三块各有一个连续区间。原六张16px RGBA、UV、法线恢复，12原命名光源坐标误差<.1mm，保留原强度/范围/颜色及昼夜。其余未命名光源不冒领恢复。
 - original-crater-floor-worklights.ts：只在实际已验证近场pin与真实owner挂载时分离绘制，地形前后段共享原V缓冲与引用计数，原始地形mesh不修改，不重上传源缓冲；新增灯具几何2520×3×32=241920B和6144B纹理。远LOD保留原烘焙视觉；每帧最多一新lease，稳定帧不建新缓冲。原S与权限完全不变。并非全图帧率优化或全部原灯材质恢复。
 - b-original-crater-floor-worklights.test.ts 3/3，实际三个固定GLB坐标和索引、所有UV、源buffer复用、撤销回访、稳定100帧零额外buffer、日夜12光源及owner卸载通过。聚焦生产TS 0诊断，NullGraphicsDevice不是实际GPU证据。F7收件 b-original-crater-floor-worklights-host.patch 固定25e29a990，合入实际普通宿主后仍需昼夜GPU及长帧实测，原地貌及其他灯具未完整验证。
+## 第十四批：B线统一收件及原恢复内容实机GPU
+- b-original-content-unified-host.patch **替代七份B线原独立host补丁**（含七盏灯路、钟楼/邮局、80灯/广场、云、窗、首矿深作区、坑底灯具；旧U线deep/river/ferry仍独立）。25e29a990固定主干16段102增1删，逐旧文apply与原真实依赖25文件内存overlay，b-verify-unified-content-host.mts TypeScript零诊断。公共宿主不改；保留原铃场/交通/剧情优先，避免窗户与灯路抢占；A拆分新契约须F7重接稳定语义ID。
+- b-original-content-gpu.test.mjs 实际RTX4060 D3D11 WebGL2 1920×1080：白云/烟云两draw分别1300733/250746像素变化；广场1081416变化像素、883件/80灯/七灯/99个S，8秒1918帧239.65FPS，P95 4.5ms/P99 4.7ms/max21ms，零>25ms，卸载新增GPU buffer/texture=0。仅独立恢复内容（无整图地形/网络/正式宿主），不等于3.6同画质A/B或全局性能。真实shader与gl.getError通过。WebGPU未测。
 状态：继续施工；正式版未过门，不建议晋升。
