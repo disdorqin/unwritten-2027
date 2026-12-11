@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, realpathSync } fr
 import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validateChunk } from '../../../src/shared/world-v4/validate.ts';
+import { partitionTownSpatialChunks } from './town-spatial-partition.mjs';
 
 function stable(value) {
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
@@ -160,13 +161,18 @@ export function buildCompiledRegistry(chunksIn, options) {
   };
 }
 
-export function compileLegacyWorld({ assetRoot, publicRoot, sidecarRoot, output, sidecarBaseUrl } = {}) {
+export function compileLegacyWorld({ assetRoot, publicRoot, sidecarRoot, output, sidecarBaseUrl,
+  spatialTownPartitions = true } = {}) {
   const resolvedAssetRoot = resolve(assetRoot ?? 'assets-source/world-v4/legacy');
   const resolvedPublicRoot = resolve(publicRoot ?? 'public/models');
   const resolvedSidecarRoot = resolve(sidecarRoot ?? resolvedAssetRoot);
   const resolvedOutput = resolve(output ?? `${resolvedAssetRoot}/legacy-world.registry.json`);
   const sources = readdirSync(resolvedAssetRoot).filter((file) => file.endsWith('.chunk.json')).sort();
-  const chunks = sources.map((file) => JSON.parse(readFileSync(resolve(resolvedAssetRoot, file), 'utf8')));
+  const originalChunks = sources.map((file) => JSON.parse(readFileSync(resolve(resolvedAssetRoot, file), 'utf8')));
+  // Source manifests stay intact and remain the lossless authoring record.
+  // Only the generated runtime index applies independently transactional town
+  // placement ownership; exact resource identities are still verified below.
+  const chunks = spatialTownPartitions ? partitionTownSpatialChunks(originalChunks) : originalChunks;
   const registry = buildCompiledRegistry(chunks, {
     assetRoot: resolvedAssetRoot, publicRoot: resolvedPublicRoot,
     sidecarRoot: resolvedSidecarRoot, sidecarBaseUrl,

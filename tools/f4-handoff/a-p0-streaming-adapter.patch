@@ -1,0 +1,32 @@
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -395 +395,3 @@ async function main(): Promise<void> {
+-      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk]),criticalMountTimeoutMs:90_000,
++      // Spawn certification depends only on the birth/walk placement's true V/S.
++      // Distant terrain and the 16 MB tavern are independent transactions.
++      requireCompleteChunks: new Set(['town-street',secondShaftChunk]),maxConcurrentChunkMounts:2,criticalMountTimeoutMs:90_000,
+@@ -436,3 +437,0 @@ async function main(): Promise<void> {
+-      // The 4m street samples extend half a cell beyond the street chunk.
+-      // The already-mounted exact town-core covers those same source cells.
+-      if(chunk.chunkId==='town-core')for(const id of LEGACY_TOWN_TERRAIN_SOURCES)if(id.startsWith('uw.town.town-street.')&&!sourceCanonicalIds.includes(id))sourceCanonicalIds.push(id);
+@@ -444,3 +443,6 @@ async function main(): Promise<void> {
+-    const coreTerrainScope=terrainScopes.get('town-core')?.bounds;
+-    if(!coreTerrainScope)throw Error('original town terrain ownership missing');
+-    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
++    const townGroundBounds=[...terrainScopes.values()].map(scope=>scope.bounds).reduce((all,b)=>!all?{...b}:{
++      west:Math.min(all.west,b.west),east:Math.max(all.east,b.east),south:Math.min(all.south,b.south),north:Math.max(all.north,b.north),
++      bottomH:Math.min(all.bottomH,b.bottomH),topH:Math.max(all.topH,b.topH),
++    },undefined as (typeof terrainScopes extends Map<string,infer T>?T['bounds']:never)|undefined);
++    if(!townGroundBounds)throw Error('original town terrain ownership missing');
++    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,townGroundBounds);
+@@ -1877,2 +1878,0 @@ async function main(): Promise<void> {
+-        if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
+-        if(requireClear)return zodiacDropReady(point);
+@@ -1880 +1880,6 @@ async function main(): Promise<void> {
+-        return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
++        const ownerPrefix='legacy-town.canonical-terrain.v1:';
++        const ownerChunk=hit?.canonicalId.startsWith(ownerPrefix)?hit.canonicalId.slice(ownerPrefix.length):undefined;
++        // A support response is authoritative only while its exact source chunk owns a live lease.
++        if(!ownerChunk||!terrainLeases.has(ownerChunk))return false;
++        if(requireClear)return zodiacDropReady(point);
++        return Math.abs(hit.topH-point.height)<.025;

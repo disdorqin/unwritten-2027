@@ -152,7 +152,12 @@ export interface AssetLoadDiagnostics {
 /** Local, bounded CPU/wall observations; native decode and GPU work are not inferred. */
 export interface AssetStageSample {
   assetId: string;
-  stage: 'verified-input' | 'native-dispatch' | 'instantiate';
+  /**
+   * `post-response-container` is responseEnd -> decoded-container admission.
+   * It includes parser/decode/validation work and must not be presented as a
+   * pure decoder timer. Browser timing is the authority for request/transfer.
+   */
+  stage: 'verified-input' | 'native-dispatch' | 'post-response-container' | 'instantiate';
   ms: number;
   bytes: number | null;
 }
@@ -439,6 +444,16 @@ export class ContainerRegistry {
           if (sample) {
             this.assetNetworkSamples.push(sample);
             if (this.assetNetworkSamples.length > 120) this.assetNetworkSamples.shift();
+            const requested = new URL(decodeUrl, baseUri); requested.hash = '';
+            const timing = [...performance.getEntriesByType('resource') as PerformanceResourceTiming[]]
+              .reverse().find(entry => entry.name.split('#')[0] === requested.href
+                && entry.startTime >= loadStartedAt! - 1 && entry.startTime <= endedAt + 1);
+            if (timing && timing.responseEnd > 0) {
+              const postResponseStart = Math.max(loadStartedAt, timing.responseEnd);
+              this.assetStageSamples.push({ assetId: key.assetId, stage: 'post-response-container',
+                ms: Math.max(0, endedAt - postResponseStart), bytes: sample.decodedBodyBytes });
+              if (this.assetStageSamples.length > 512) this.assetStageSamples.shift();
+            }
           }
         }
         loadStartedAt = undefined;
