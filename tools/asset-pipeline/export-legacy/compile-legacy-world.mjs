@@ -162,7 +162,7 @@ export function buildCompiledRegistry(chunksIn, options) {
 }
 
 export function compileLegacyWorld({ assetRoot, publicRoot, sidecarRoot, output, sidecarBaseUrl,
-  spatialTownPartitions = true } = {}) {
+  spatialTownPartitions = true, townWalkSubtrees = true } = {}) {
   const resolvedAssetRoot = resolve(assetRoot ?? 'assets-source/world-v4/legacy');
   const resolvedPublicRoot = resolve(publicRoot ?? 'public/models');
   const resolvedSidecarRoot = resolve(sidecarRoot ?? resolvedAssetRoot);
@@ -172,7 +172,27 @@ export function compileLegacyWorld({ assetRoot, publicRoot, sidecarRoot, output,
   // Source manifests stay intact and remain the lossless authoring record.
   // Only the generated runtime index applies independently transactional town
   // placement ownership; exact resource identities are still verified below.
-  const chunks = spatialTownPartitions ? partitionTownSpatialChunks(originalChunks) : originalChunks;
+  let subtreeIndex;
+  if (spatialTownPartitions && townWalkSubtrees) {
+    const indexPath = resolve(resolvedAssetRoot, 'town-walk-subtrees.index.json');
+    if (existsSync(indexPath)) {
+      subtreeIndex = JSON.parse(readFileSync(indexPath, 'utf8'));
+      if (subtreeIndex.schemaVersion !== 1 || subtreeIndex.source?.path !== 'assets-source/world-v4/legacy/glb/uw.town.town-street.original-town-walk.01.glb') {
+        throw Error('town-walk subtree index source contract mismatch');
+      }
+      const sourcePath = confinedFile(resolvedAssetRoot, 'glb/uw.town.town-street.original-town-walk.01.glb', 'town-walk source');
+      const sourceHash = createHash('sha256').update(readFileSync(sourcePath)).digest('hex');
+      if (sourceHash !== subtreeIndex.source.sha256) throw Error('town-walk subtree index is stale for authored source GLB');
+      for (const part of subtreeIndex.parts ?? []) {
+        const partPath = confinedFile(resolvedAssetRoot, part.uri, `town-walk subtree ${part.rootId}`);
+        const bytes = readFileSync(partPath);
+        if (bytes.byteLength !== part.bytes || createHash('sha256').update(bytes).digest('hex') !== part.sha256) {
+          throw Error(`town-walk subtree shard integrity mismatch ${part.rootId}`);
+        }
+      }
+    }
+  }
+  const chunks = spatialTownPartitions ? partitionTownSpatialChunks(originalChunks, { townWalkSubtrees: subtreeIndex }) : originalChunks;
   const registry = buildCompiledRegistry(chunks, {
     assetRoot: resolvedAssetRoot, publicRoot: resolvedPublicRoot,
     sidecarRoot: resolvedSidecarRoot, sidecarBaseUrl,

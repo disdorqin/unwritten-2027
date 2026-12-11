@@ -1,4 +1,5 @@
 import {SidecarReadAhead,observedSlowSidecar} from '../assets/sidecar-read-ahead';
+import {decodedContainerMountWeight} from '../assets/decoded-residency';
 /**
  * A-R01/R02: the ONLY seam B/C/D content uses to enter the 4.0 runtime.
  *
@@ -143,7 +144,7 @@ export interface DomainLoaderDeps {
   yieldFrame?: () => Promise<void>;
   /** Optional frame-budgeted PlayCanvas entity instantiation stage. */
   scheduleVisualInstance?: (task: { id: string; priority: number; bytes: number; estimatedMs: number;
-    signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
+    allowAtomicOversize?:boolean;signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
   /** Actual runtime identity context; bumped on decoder/backend/device generation changes. */
   resourceIdentity?: () => Pick<LoadKey, 'decoderGeneration' | 'backendGeneration' | 'deviceGeneration'>;
 }
@@ -1011,14 +1012,17 @@ export class DomainLoader {
           throw err;
         }
       };
+      const mountBytes=decodedContainerMountWeight(container.decodedFootprint,container.byteLength);
       const visual = this.deps.scheduleVisualInstance
         ? await this.deps.scheduleVisualInstance({
           id: `${chunk.chunkId}:${generation}:${inst.instanceId}:instantiate`,
           priority: staged.lod === 0 ? 100 : 10,
-          // The GLB has already been fetched/decoded by PlayCanvas. Instantiation
-          // creates scene entities, so its scheduler byte cost is zero; LOD
-          // encoded bytes are tracked separately by ContainerRegistry.
-          bytes: 0,
+          // The container is already decoded. Weight this indivisible scene
+          // publication by its known GPU footprint plus a conservative source-
+          // byte reserve for opaque decoder allocations; it is a scheduler
+          // admission estimate, not a claim that this call performs GPU upload.
+          bytes: mountBytes,
+          allowAtomicOversize:true,
           estimatedMs: 0.25,
           signal,
           run: makeVisual,

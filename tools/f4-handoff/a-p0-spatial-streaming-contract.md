@@ -332,3 +332,53 @@ A first no-diagnostic attempt exposed an overstrict test-only sample-count asser
 (20 valid samples against `>20`); it was changed to `>15`, with all ownership,
 body-clear, height continuity and final-boundary assertions retained. This local
 isolated host is still not the public deployment.
+
+#### Runtime GLB-shard activation and bounded decode/mount (2026-12-11)
+
+The preceding “not yet runtime-switched” section is superseded by this verified
+package. `town-walk-subtrees.index.json` pins the source GLB SHA-256
+`b2a99c68...ef14d`; compilation verifies all 13 shard files against SHA and byte
+length, maps the stable source placement to 13 independent runtime chunks, and
+leaves all source manifests untouched. The original S sidecar remains exactly once
+on `town-street`; the 12 other roots carry explicitly unsupported/unresolved S and
+tight transformed V bounds. Screenshot parity with the unsharded original passed
+with 225/225 mesh instances and mean channel delta 0.753/255 (zero pixels >8).
+The `town-street` broad bounds are intentionally retained as its original S scope;
+the extra clocktower shard on the canonical owner is small (914,424 decoded).
+
+Final integrated isolated-browser pass: `run-84cc29bb07014efd83eb7dc6d2758668`
+(`scratch_removed:true`). Ordinary non-diagnostic page, WebGPU, cold cache, 4 Mbit/s
++ 60 ms, 16.37 MB captured tavern held and aborted, ordinary keyboard input, and
+boundary crossing. Birth authorization was ready at 9.77 s. At that exact edge,
+only `town-street`, `town-street-post-office-164`, `town-street-props`, and
+`town-street-stage-255` were mounted; far roots did not block the spawn. Tavern
+became `blocked` with zero scene entities after abort while birth support remained
+valid. The crossing reached north 316.67 with 21 samples, live canonical support,
+no capsule blockers, and height changes below 0.5 m. No page or HTTP errors.
+Evidence is in `.evidence/managed-temp/run-84cc29bb07014efd83eb7dc6d2758668/`;
+JSON SHA-256 `6a2414fbe6aa902de75af409f64639fe1969c111fedbcc043e804fc1fc241d78`.
+
+The exact first-edge GLB transfers were clocktower 914,424 decoded / 274,171 gzip
+(1.129 s), post office 294,932 / 33,897, stage 61,084 identity, and street props
+19,932 identity. Four instantiate admissions totaled 5,089,848 B of weighted
+estimate (each includes opaque 4x encoded reserve); live diagnostics at the ready
+edge reported GPU-estimated 5,089,848 B and retained buffers 6,375,972 B against
+both explicit 402,653,184 B (384 MiB) ceilings, with zero denied admissions. The
+conservative unknown-source reserve was 5,081,760 B. Scheduler has max two
+independent chunk transactions and shared container cap four, with dedupe/cache,
+cancellation and atomic per-chunk V/S publication. One indivisible task can exceed
+the per-frame byte target only when run alone, surfaced as `byteOvershoot`; this
+avoids starvation and does not claim a physical GPU completion budget. WebGPU
+`writeBuffer`/`writeTexture` JS-to-driver probes saw 554 calls / 12.7 ms. Browser
+mount traces separate support, tier build, and scene commit; these are correlated
+measurement stages, not a GPU completion timer.
+
+The central static patch remains separate: it streams gzip with backpressure for
+eligible large GLBs and hashed `/assets` JS/CSS/WASM, preserving the same decoded
+bytes and identity fallback. It does not globally compress Presence traffic.
+
+Acceptance is still partial, not final: the test is on the local isolated formal
+host, not public deployment. The original authored single LOD is preserved across
+shards (no new LOD levels invented), but camera/LOD continuity and original
+interaction IDs across every shard need explicit end-to-end checks; reconnect,
+evict/reload/cancel stress and normal-network/public-host browser evidence remain.

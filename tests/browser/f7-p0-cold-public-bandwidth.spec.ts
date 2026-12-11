@@ -45,7 +45,8 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    chunks:c.filter((x:any)=>x.domainId==='town').map((x:any)=>({id:x.chunkId,state:x.state,entities:x.runtime.sceneEntities})),
    support:!!s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),terrain:terrain?.enabled===true&&terrain.children.length>0,
    transfer:performance.getEntriesByType('resource').filter((r:any)=>r.name.includes('/vertical-slice/')&&r.name.split('?')[0].endsWith('.glb')).map((r:any)=>({path:new URL(r.name).pathname,encoded:r.encodedBodySize,decoded:r.decodedBodySize,ms:r.duration})),
-   assetStages:s.containers.assetStageHistory,decodedResidency:s.containers.decodedResidencyDiagnostics,mountStages:s.loader.mountStageHistory,gpuUpload:(window as any).__uw4StartupGpuUpload};
+   assetStages:s.containers.assetStageHistory,decodedResidency:s.containers.decodedResidencyDiagnostics,mountStages:s.loader.mountStageHistory,
+   frameBudget:s.streaming.frameBudgetSummary,lastFrameBudget:s.streaming.lastFrameBudgetResult,gpuUpload:(window as any).__uw4StartupGpuUpload};
  });
  if(process.env.A_P0_HOLD_TAVERN==='1')await page.route(/Scene_tavern-local\.glb/,async route=>{
   heldTavernRequest=true;
@@ -66,13 +67,19 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    await expect.poll(async()=>{const c=(await state())?.chunks.find((x:any)=>x.id==='town-core-tavern-captured');return c?.state;},{timeout:15000}).toBe('blocked');
    evidence.remoteFailure.chunk=(await state())?.chunks.find((x:any)=>x.id==='town-core-tavern-captured');
   }
-  expect(encodings['/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb']).toBe('gzip');
+  const townWalkShards=Object.entries(encodings).filter(([path])=>path.startsWith('/vertical-slice/glb/town-walk-subtrees/')&&path.endsWith('.glb'));
+  expect(townWalkShards.length).toBeGreaterThan(0);
+  expect(encodings['/vertical-slice/glb/town-walk-subtrees/clocktower-1.glb']).toBe('gzip');
   const clientBundle=Object.entries(encodings).find(([path])=>path.startsWith('/assets/v4-slice-')&&path.endsWith('.js'));
   expect(clientBundle?.[1]).toBe('gzip');
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='support-ready')).toBe(true);
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='tier-build-ready')).toBe(true);
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='scene-commit')).toBe(true);
   expect(evidence.ready.assetStages.some((x:any)=>x.stage==='post-response-container')).toBe(true);
+  expect(evidence.ready.assetStages.filter((x:any)=>x.stage==='instantiate').every((x:any)=>Number.isSafeInteger(x.bytes)&&x.bytes>0)).toBe(true);
+  expect(evidence.ready.decodedResidency.limits.gpuEstimatedBytes).toBeGreaterThan(0);
+  expect(evidence.ready.decodedResidency.gpuEstimatedBytes).toBeLessThanOrEqual(evidence.ready.decodedResidency.limits.gpuEstimatedBytes);
+  expect(evidence.ready.decodedResidency.retainedBufferBytes).toBeLessThanOrEqual(evidence.ready.decodedResidency.limits.retainedBufferBytes);
   expect(evidence.ready.gpuUpload).toMatchObject({calls:expect.any(Number),cpuMs:expect.any(Number)});
   await page.screenshot({path:resolve(out,'p0-cold-first-frame.png')});
   await expect(page.locator('#desktop-enter')).toBeEnabled();

@@ -37,8 +37,41 @@ function unionBounds(rows) {
     max: [0, 1, 2].map(axis => Math.max(...rows.map(b => b.max[axis]))) };
 }
 
-/** Return town-core/town-street chunks partitioned by exact original placement. */
-export function partitionTownSpatialChunks(chunks) {
+function splitTownWalkPlacement(source, asset, instance, index) {
+  if (index.source?.path !== asset.visual?.lods?.[0]?.uri
+    && index.source?.path !== 'assets-source/world-v4/legacy/glb/uw.town.town-street.original-town-walk.01.glb') {
+    throw Error('town-walk authored subtree index does not name its original source');
+  }
+  const rows = index.parts;
+  // The source scene container is represented by each shard's synthetic
+  // transform-preserving root, not duplicated as a source GLTF node.
+  if (!Array.isArray(rows) || rows.length !== 13 || rows.reduce((n, row) => n + row.sourceNodeIds.length, 0) !== index.sourceNodes - 1) {
+    throw Error('town-walk authored subtree index is incomplete');
+  }
+  const seenNodes = new Set(rows.flatMap(row => row.sourceNodeIds));
+  const seenMeshes = new Set(rows.flatMap(row => row.sourceMeshIds));
+  if (seenNodes.size !== index.sourceNodes - 1 || seenMeshes.size !== index.sourceMeshes) throw Error('town-walk subtree source identity duplicated');
+  return rows.map((row, position) => {
+    const primary = position === 0;
+    const assetId = primary ? asset.assetId : `${asset.assetId}.subtree-${row.rootId}`;
+    const chunkId = primary ? 'town-street' : `town-street-${String(row.name || 'root').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${row.rootId}`;
+    const definition = { ...asset, assetId, revision: row.sha256.slice(0, 16),
+      source: primary ? asset.source : { ...asset.source, path: 'assets-source/world-v4/legacy/town-walk-subtrees.index.json' },
+      visual: { ...asset.visual, lods: [{ level: 0, uri: row.uri }], bounds: row.enhBounds },
+      collision: primary ? asset.collision : { uri: `unresolved://town-walk-subtree/${row.rootId}`, supportRequired: false },
+      anchors: primary ? (asset.anchors ?? []) : [], dependencies: [...(asset.dependencies ?? [])] };
+    const moved = { ...instance, instanceId: primary ? instance.instanceId : `${instance.instanceId}.node-${row.rootId}`,
+      assetId, chunkId };
+    // The source S lease remains exactly once on town-street. Its broad bounds
+    // are the authored terrain contract; each visual-only sibling owns a tight
+    // transformed V bound and never duplicates terrain/collision resources.
+    return { ...source, chunkId, bounds: primary ? source.bounds : transformedVisualBounds(definition, moved),
+      assets: [definition], instances: [moved] };
+  });
+}
+
+/** Return independently streamable exact placements and verified GLB roots. */
+export function partitionTownSpatialChunks(chunks, { townWalkSubtrees } = {}) {
   const output = [];
   for (const source of chunks) {
     if (!['town-core', 'town-street'].includes(source.chunkId)) { output.push(source); continue; }
@@ -47,6 +80,11 @@ export function partitionTownSpatialChunks(chunks) {
     for (const instance of source.instances) {
       const asset = assets.get(instance.assetId);
       if (!asset) throw Error(`town spatial partition missing asset: ${instance.assetId}`);
+      if (source.chunkId === 'town-street' && townWalkSubtrees
+        && instance.instanceId === 'uw.town.town-street.original-town-walk.01.i01') {
+        output.push(...splitTownWalkPlacement(source, asset, instance, townWalkSubtrees));
+        continue;
+      }
       const slug = instance.assetId.split('.').at(-2);
       const fallback = source.chunkId === 'town-core'
         ? `town-core-${slug}`

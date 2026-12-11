@@ -29,7 +29,7 @@ import {
   type Application,
   type AssetRegistry,
 } from 'playcanvas';
-import {inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
+import {decodedContainerMountWeight,estimateDecodedAdmission,inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
 import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
 import {createLegacyInstanceColorPort} from './legacy-instance-color';
 
@@ -110,6 +110,8 @@ export interface LoadedContainer {
   level: number;
   uri: string;
   byteLength?: number;
+  /** Known decoded-resource estimate used to weight the indivisible scene mount. */
+  mountWeightBytes:number;
   key: string;
   /** Original full key is needed to release physical aliases with the same identity. */
   resourceKey?: LoadKey;
@@ -500,7 +502,7 @@ export class ContainerRegistry {
         try{
           if(verifiedInputs?.shareable&&verificationPool===this.texturePool)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
-          if(!this.admitDecoded(footprint))throw Error('decoded static resource budget denied');
+          if(!this.admitDecoded(footprint,key.byteLength))throw Error('decoded static resource budget denied');
         }catch(e){
           settled=true;record.settled=true;recordOutcome('failed');this.releaseAssetLoadSlot(dispatch!);
           controller.signal.removeEventListener('abort',onAbort);disposeAsset();finishVerified(false);reject(e);return;
@@ -515,13 +517,14 @@ export class ContainerRegistry {
           key: id,
           resourceKey: { ...key },
           decodedFootprint:footprint,
+          mountWeightBytes:decodedContainerMountWeight(footprint,key.byteLength),
           asset,
           instantiate: (name: string) => {
             if(this.loaded.get(id)!==entry)throw new LoadCancelledError('container retired before instantiate');
             const startedAt = performance.now();
             let entity: Entity;
             try { entity = resource.instantiateRenderEntity({ name });try{instanceColors.apply(entity);}catch(e){entity.destroy();throw e;} }
-            finally { this.recordStage(key.assetId, 'instantiate', startedAt); }
+            finally { this.recordStage(key.assetId, 'instantiate', startedAt,entry.mountWeightBytes); }
             let set = this.instances.get(id);
             if (!set) { set = new Set(); this.instances.set(id, set); }
             if(!set.has(entity)){set.add(entity);this.instanceCount++;}
@@ -719,25 +722,32 @@ export class ContainerRegistry {
    * PlayCanvas decode. Opaque CPU image storage / renderer and instance
    * allocations are not covered. Admission cannot preempt engine decode. */
   get decodedResidencyDiagnostics(){
-    return {...summarizeDecodedContainers([...this.loaded.values()].map(e=>e.decodedFootprint)),
+    const residency=summarizeDecodedContainers([...this.loaded.values()].map(e=>e.decodedFootprint));
+    const admission=estimateDecodedAdmission(residency,[...this.loaded.values()].filter(e=>!e.decodedFootprint?.complete).map(e=>e.byteLength??0));
+    return {...residency,...admission,
       denied:this.decodedDenied,observedPostDecodePeakBytes:this.observedPostDecodePeakBytes,limits:this.decodedLimits??null};
   }
-  private admitDecoded(candidate:DecodedContainerFootprint):boolean{
-    const measure=()=>summarizeDecodedContainers([...this.loaded.values()].map(e=>e.decodedFootprint).concat(candidate));
+  private admitDecoded(candidate:DecodedContainerFootprint,candidateEncodedBytes?:number):boolean{
+    const entries=[...this.loaded.values()];
+    const measure=()=>summarizeDecodedContainers(entries.map(e=>e.decodedFootprint).concat(candidate));
     let measured=measure();
     this.observedPostDecodePeakBytes=Math.max(this.observedPostDecodePeakBytes,measured.gpuEstimatedBytes);
     if(!this.decodedLimits)return true;
-    const fits=()=>measured.incompleteContainers===0&&measured.gpuEstimatedBytes<=this.decodedLimits!.gpuEstimatedBytes&&measured.retainedBufferBytes<=this.decodedLimits!.retainedBufferBytes;
+    const unknownEncodedBytes=Math.max(this.decodedLimits.gpuEstimatedBytes,this.decodedLimits.retainedBufferBytes);
+    const estimate=()=>estimateDecodedAdmission(measured,entries.filter(e=>!e.decodedFootprint?.complete).map(e=>e.byteLength??0)
+      .concat(candidate.complete?[]:[candidateEncodedBytes??unknownEncodedBytes]));
+    let admission=estimate();
+    const fits=()=>admission.gpuEstimatedBytes<=this.decodedLimits!.gpuEstimatedBytes&&admission.retainedBufferBytes<=this.decodedLimits!.retainedBufferBytes;
     if(fits())return true;
-    if(!candidate.complete){this.decodedDenied++;return false}
     // Do not evict idle assets when the new resource alone cannot fit.
     const alone=summarizeDecodedContainers([candidate]);
-    if(alone.gpuEstimatedBytes>this.decodedLimits.gpuEstimatedBytes||alone.retainedBufferBytes>this.decodedLimits.retainedBufferBytes){this.decodedDenied++;return false}
+    const aloneAdmission=estimateDecodedAdmission(alone,candidate.complete?[]:[candidateEncodedBytes??unknownEncodedBytes]);
+    if(aloneAdmission.gpuEstimatedBytes>this.decodedLimits.gpuEstimatedBytes||aloneAdmission.retainedBufferBytes>this.decodedLimits.retainedBufferBytes){this.decodedDenied++;return false}
     const idle=[...this.loaded.keys()].filter(id=>!this.pending.has(id)&&(this.leases.get(id)??0)===0&&(this.instances.get(id)?.size??0)===0)
       .sort((a,b)=>(this.lastUsed.get(a)??0)-(this.lastUsed.get(b)??0));
     for(const id of idle){
       const e=this.loaded.get(id)!;this.unload(e.resourceKey??{assetId:e.assetId,revision:e.revision,level:e.level,uri:e.uri});
-      measured=measure();if(fits())return true;
+      measured=measure();admission=estimate();if(fits())return true;
     }
     this.decodedDenied++;return false;
   }

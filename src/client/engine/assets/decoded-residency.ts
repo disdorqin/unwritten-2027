@@ -11,6 +11,11 @@ export interface DecodedContainerLimits {
  gpuEstimatedBytes:number;
  retainedBufferBytes:number;
 }
+export interface DecodedAdmissionEstimate {
+ gpuEstimatedBytes:number;
+ retainedBufferBytes:number;
+ conservativeUnknownBytes:number;
+}
 export interface DecodedResidency {
  containers:number;incompleteContainers:number;
  vertexBufferBytes:number;indexBufferBytes:number;textureGpuEstimatedBytes:number;
@@ -64,4 +69,28 @@ export function summarizeDecodedContainers(footprints:Iterable<DecodedContainerF
  return {containers,incompleteContainers,vertexBufferBytes,indexBufferBytes,textureGpuEstimatedBytes,
   gpuEstimatedBytes:vertexBufferBytes+indexBufferBytes+textureGpuEstimatedBytes,retainedBufferBytes:sum(storage),
   knownTextureDataBytes:sum(textureData),opaqueTextureSources,buffers:buffers.size,textures:textures.size};
+}
+
+/** Reserve a conservative amount for decoded resources the engine exposes
+ * opaquely (for example EXT_mesh_gpu_instancing or browser-native images).
+ * Encoded GLB size is a lower-bound signal, never reported as measured VRAM. */
+export function estimateDecodedAdmission(residency:Pick<DecodedResidency,'gpuEstimatedBytes'|'retainedBufferBytes'>,
+ incompleteEncodedBytes:Iterable<number>, expansion=4):DecodedAdmissionEstimate{
+ if(!Number.isFinite(expansion)||expansion<1)throw new RangeError('decoded expansion');
+ let conservativeUnknownBytes=0;
+ for(const bytes of incompleteEncodedBytes){
+  if(!Number.isSafeInteger(bytes)||bytes<0)throw new RangeError('incomplete encoded bytes');
+  conservativeUnknownBytes+=bytes*expansion;
+ }
+ return {gpuEstimatedBytes:residency.gpuEstimatedBytes+conservativeUnknownBytes,
+  retainedBufferBytes:residency.retainedBufferBytes+conservativeUnknownBytes,conservativeUnknownBytes};
+}
+
+/** Conservative byte weight for one indivisible post-decode scene mount job. */
+export function decodedContainerMountWeight(footprint:DecodedContainerFootprint|undefined,encodedBytes?:number):number{
+ let knownGpuBytes=0;
+ for(const b of footprint?.buffers??[])knownGpuBytes+=b.numBytes;
+ for(const t of footprint?.textures??[])knownGpuBytes+=t.gpuSize;
+ const unknownReserve=footprint?.complete?0:(Number.isSafeInteger(encodedBytes)&&encodedBytes!>0?encodedBytes!*4:knownGpuBytes);
+ return Math.max(1,knownGpuBytes+unknownReserve);
 }

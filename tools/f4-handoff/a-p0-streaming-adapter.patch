@@ -1,15 +1,38 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+index fb6979bf0..37949e2ac 100644
 --- a/src/client/engine/vertical-slice-main.ts
 +++ b/src/client/engine/vertical-slice-main.ts
-@@ -395 +395,3 @@ async function main(): Promise<void> {
+@@ -349,7 +349,7 @@ async function main(): Promise<void> {
+     }
+     const sharedSelection=fullHlodSelection??fullSelection??textureSelection;
+     const containers = new ContainerRegistry(host.app, sharedSelection||joinedIntake?0:12, sharedSelection||joinedIntake?0:64 * 1024 * 1024,
+-      (task) => streaming.scheduleFrameTask(task));
++      (task) => streaming.scheduleFrameTask(task), 4, { gpuEstimatedBytes: 384 * 1024 * 1024, retainedBufferBytes: 384 * 1024 * 1024 });
+     if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
+     if(joinedIntake)containers.enableVerifiedTextureSharing(joinedIntake.selection.resources);
+     let deviceGeneration = 0;
+@@ -392,6 +392,8 @@ async function main(): Promise<void> {
+       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
+         backendGeneration: host.backend, deviceGeneration }),
+       assetBaseUrl: sliceBase,
 -      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk]),criticalMountTimeoutMs:90_000,
 +      // Spawn certification depends only on the birth/walk placement's true V/S.
 +      // Distant terrain and the 16 MB tavern are independent transactions.
 +      requireCompleteChunks: new Set(['town-street',secondShaftChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
-@@ -436,3 +437,0 @@ async function main(): Promise<void> {
+       fetchSidecar: createHostSidecarFetch(sliceBase),
+     });
+@@ -433,17 +435,18 @@ async function main(): Promise<void> {
+       if (chunk.domainId !== 'town') return [];
+       const assetIds = chunk.assets?.map(asset => asset.assetId) ?? chunk.assetIds ?? [];
+       const sourceCanonicalIds = assetIds.filter(id => terrainSourceIds.has(id));
 -      // The 4m street samples extend half a cell beyond the street chunk.
 -      // The already-mounted exact town-core covers those same source cells.
 -      if(chunk.chunkId==='town-core')for(const id of LEGACY_TOWN_TERRAIN_SOURCES)if(id.startsWith('uw.town.town-street.')&&!sourceCanonicalIds.includes(id))sourceCanonicalIds.push(id);
-@@ -444,3 +443,7 @@ async function main(): Promise<void> {
+       if (!sourceCanonicalIds.length) return [];
+       return [[chunk.chunkId, { chunkId: chunk.chunkId,
+         bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
+           bottomH: chunk.bounds.min[2], topH: chunk.bounds.max[2] }, sourceCanonicalIds }] as const];
+     }));
 -    const coreTerrainScope=terrainScopes.get('town-core')?.bounds;
 -    if(!coreTerrainScope)throw Error('original town terrain ownership missing');
 -    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
@@ -20,10 +43,16 @@
 +    }),terrainBounds[0]):undefined;
 +    if(!townGroundBounds)throw Error('original town terrain ownership missing');
 +    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,townGroundBounds);
-@@ -1877,2 +1879,0 @@ async function main(): Promise<void> {
+     host.deferCleanup(townGround.destroy);
+     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
+     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
+@@ -1874,10 +1877,13 @@ async function main(): Promise<void> {
+       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
+       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
+       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
 -        if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
 -        if(requireClear)return zodiacDropReady(point);
-@@ -1880 +1881,6 @@ async function main(): Promise<void> {
+         const hit=support.query({east:point.east,north:point.north,heightH:point.height+.12,maxDrop:.24,domainId:'town'});
 -        return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
 +        const ownerPrefix='legacy-town.canonical-terrain.v1:';
 +        const ownerChunk=hit?.canonicalId.startsWith(ownerPrefix)?hit.canonicalId.slice(ownerPrefix.length):undefined;
@@ -31,9 +60,19 @@
 +        if(!hit||!ownerChunk||!terrainLeases.has(ownerChunk))return false;
 +        if(requireClear)return zodiacDropReady(point);
 +        return Math.abs(hit.topH-point.height)<.025;
-
+       });
+       zodiacDrops.sync(zodiacView,zodiacDropReady);
+       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
+diff --git a/tools/start-j-a02-v4-slice.ts b/tools/start-j-a02-v4-slice.ts
+index c769f602c..cf6fe74da 100644
 --- a/tools/start-j-a02-v4-slice.ts
 +++ b/tools/start-j-a02-v4-slice.ts
-@@ -106 +106 @@
+@@ -103,7 +103,7 @@ const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(asset
+ // The ordinary root registry is immutable for this reviewed resource selection.
+ // Restore checkout line endings only when the exact Git source pin matches.
+ const legacyRegistryUri='/vertical-slice/legacy-world.registry.json';
 -const legacyRegistry=exactPinnedJson(await readFile(resolve(assetRoot,'legacy-world.registry.json')),'84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a',83076);
-+const legacyRegistry=exactPinnedJson(await readFile(resolve(assetRoot,'legacy-world.registry.json')),'7181fc4fef8fe9bd9d4a220498d7effbe2e05d525c1b57ce3da18ce65be4538a',88616);
++const legacyRegistry=exactPinnedJson(await readFile(resolve(assetRoot,'legacy-world.registry.json')),'266c4efad7b56f43a125935e142df56e48c289e7cdb5a26812fe06dd986ed8f4',118443);
+ const lowerPolicyUri='/models/world-v4/legacy/original-return-r1/room-policy.json';
+ const lowerPolicy=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-return-room-policy-r1.json')),'6b609fc68c0ebffd8e23349134c9f1094d6024d5370ccf69b2ad2a6bf8c16ce8',15245):undefined;
+ const originalSkySupport=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-sky-core-policy-r1.json')),'b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5',39958):undefined;

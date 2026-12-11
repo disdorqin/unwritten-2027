@@ -2,7 +2,10 @@ diff --git a/src/server/glb-transfer-encoding.ts b/src/server/glb-transfer-encod
 index bb3a8d969..3cb887d6d 100644
 --- a/src/server/glb-transfer-encoding.ts
 +++ b/src/server/glb-transfer-encoding.ts
-@@ -20,0 +21,16 @@ export function glbTransferGzip(path:string,size:number,acceptEncoding:string|un
+@@ -18,10 +18,26 @@ export function glbTransferGzip(path:string,size:number,acceptEncoding:string|un
+  }
+  return (codings.get('gzip')??codings.get('*')??0)>0;
+ }
 +/** Content-hashed Vite application bundles are immutable static files too.
 + * Transfer-compress these without changing decoded bytes or presence traffic. */
 +export function staticTransferGzip(path:string,size:number,acceptEncoding:string|undefined):boolean{
@@ -19,20 +22,32 @@ index bb3a8d969..3cb887d6d 100644
 + }
 + return (codings.get('gzip')??codings.get('*')??0)>0;
 +}
-@@ -22 +38 @@ export async function sendStaticGlbOrIdentity(req:{method?:string;headers:{'acce
+ export async function sendStaticGlbOrIdentity(req:{method?:string;headers:{'accept-encoding'?:string}},res:ServerResponse,path:string,size:number,contentType:string,cacheControl:string,open:()=>Readable){
 - const glb=path.endsWith('.glb'),gzip=glbTransferGzip(path,size,req.headers['accept-encoding']);
 + const glb=path.endsWith('.glb'),gzip=staticTransferGzip(path,size,req.headers['accept-encoding']);
-@@ -24 +40 @@ export async function sendStaticGlbOrIdentity(req:{method?:string;headers:{'acce
+  res.writeHead(200,{'content-type':contentType,'cache-control':cacheControl,
 -  ...(glb?{'vary':'Accept-Encoding'}:{}),
 +  ...(glb||path.startsWith('/assets/')?{'vary':'Accept-Encoding'}:{}),
+   ...(gzip?{'content-encoding':'gzip'}:{'content-length':size})});
+  if(req.method==='HEAD'){res.end();return;}
+  // Streaming and backpressure; abort closes both file descriptor and zlib.
 diff --git a/tests/server/glb-transfer-encoding.test.ts b/tests/server/glb-transfer-encoding.test.ts
 index 602104146..138bedb55 100644
 --- a/tests/server/glb-transfer-encoding.test.ts
 +++ b/tests/server/glb-transfer-encoding.test.ts
-@@ -7 +7 @@ import {gunzipSync} from 'node:zlib';
+@@ -4,7 +4,7 @@ import {createServer,request} from 'node:http';
+ import {readFileSync} from 'node:fs';
+ import {Readable} from 'node:stream';
+ import {gunzipSync} from 'node:zlib';
 -import {glbTransferGzip,sendStaticGlbOrIdentity} from '../../src/server/glb-transfer-encoding.ts';
 +import {glbTransferGzip,staticTransferGzip,sendStaticGlbOrIdentity} from '../../src/server/glb-transfer-encoding.ts';
-@@ -17,0 +18,7 @@ test('GLB gzip is explicitly negotiated, no double compression or mutable cache
+ test('GLB gzip is explicitly negotiated, no double compression or mutable cache change',()=>{
+  const p='/vertical-slice/runtime/Scene_tavern-local.glb',n=16371592;
+  assert(glbTransferGzip(p,n,'br, gzip'));
+@@ -15,6 +15,13 @@ test('GLB gzip is explicitly negotiated, no double compression or mutable cache
+  assert(!glbTransferGzip(p,100,'gzip'));
+  assert(!glbTransferGzip(p,n,undefined));
+ });
 +test('content-hashed client bundles negotiate lossless gzip while non-app and small files stay identity',()=>{
 + const p='/assets/v4-slice-DBRuK6Y-.js';
 + assert(staticTransferGzip(p,3_004_150,'br, gzip'));
@@ -40,7 +55,13 @@ index 602104146..138bedb55 100644
 + assert(!staticTransferGzip('/presence',3_004_150,'gzip'));
 + assert(!staticTransferGzip('/assets/tiny.js',1024,'gzip'));
 +});
-@@ -38,0 +46,14 @@ test('actual original tavern GLB transfer negotiates, round-trips byte-identical
+ test('actual original tavern GLB transfer negotiates, round-trips byte-identically and HEAD has no body',async()=>{
+  const p='/vertical-slice/runtime/Scene_tavern-local.glb';
+  const source=readFileSync('assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb');
+@@ -36,3 +43,17 @@ test('actual original tavern GLB transfer negotiates, round-trips byte-identical
+   console.log('TAVERN_WIRE_GZIP '+JSON.stringify({raw:source.length,gzip:a.bytes.length}));
+  }finally{await new Promise<void>((r,j)=>s.close(e=>e?j(e):r()));}
+ });
 +test('hashed JavaScript static transfer is gzip-negotiated and byte-exact',async()=>{
 + const p='/assets/v4-slice-DBRuK6Y-.js',source=Buffer.from('const boot = "original town";\n'.repeat(20_000));
 + const s=createServer((req,res)=>{void sendStaticGlbOrIdentity(req,res,p,source.length,'text/javascript','public, max-age=31536000, immutable',()=>Readable.from([source])).catch(()=>res.destroy());});

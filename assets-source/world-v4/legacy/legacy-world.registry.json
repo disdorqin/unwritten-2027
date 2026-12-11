@@ -1103,7 +1103,7 @@
       "assetId": "uw.town.town-street.original-town-walk.01",
       "owner": "B/legacy-migration",
       "kind": "repeated-static",
-      "revision": "b2a99c68d293ea28",
+      "revision": "78521f433afce736",
       "source": {
         "path": "tools/voxel-tavern/town-blockout/mounted-original-town-walk.ts",
         "licenseId": "MIT",
@@ -1113,21 +1113,21 @@
         "lods": [
           {
             "level": 0,
-            "uri": "glb/uw.town.town-street.original-town-walk.01.glb",
-            "byteLength": 26885880,
-            "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d"
+            "uri": "glb/town-walk-subtrees/clocktower-1.glb",
+            "byteLength": 914424,
+            "sha256": "78521f433afce73650d37b0d3a4a465c1d2b7a7eed58812bae5bd2f1baa1c192"
           }
         ],
         "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
         "bounds": {
           "min": [
-            -176.3325000964105,
-            -132.4484653546627,
-            -60.44249999523163
+            -28.21750009432435,
+            18.69846565268594,
+            -56.74500000476837
           ],
           "max": [
-            176.3325000964105,
-            132.44846535466272,
+            5.78249990567565,
+            36.69846574209291,
             60.44249999523163
           ]
         }
@@ -1135,6 +1135,486 @@
       "collision": {
         "uri": "collision/uw.town.town-street.original-town-walk.01.collision.json",
         "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-164": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-164",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "c7d72b23f490a41c",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/post-office-164.glb",
+            "byteLength": 294932,
+            "sha256": "c7d72b23f490a41c7f24c6ddbdd71670cdd21e9fe1f439c8080d5844dd63f619"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            19.037500094622374,
+            8.578465782028019,
+            -55.68250000476837
+          ],
+          "max": [
+            34.527499716728926,
+            24.75846570722419,
+            -42.92749992758036
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/164",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-184": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-184",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "b4254a69f134de3d",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/memorial-184.glb",
+            "byteLength": 1675380,
+            "sha256": "b4254a69f134de3d10c7521bdddf9c1501a716c2d2ccbcb4e346b6acdf4fa377"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            68.20937464013696,
+            62.1316530405696,
+            -43.84249999932945
+          ],
+          "max": [
+            130.87049089805765,
+            101.73784014574844,
+            -24.43900091946125
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/184",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-201": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-201",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "b082db8425569cdd",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/long-hall-201.glb",
+            "byteLength": 218980,
+            "sha256": "b082db8425569cdd8daa3a23a698cfa243c82c476d278855a95b06dd0b6805d4"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            124.18749937042594,
+            112.68596581361848,
+            -33.68250000476837
+          ],
+          "max": [
+            157.37750044092536,
+            132.44846535466272,
+            -19.667500384151936
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/201",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-204": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-204",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "f6ceb5932edaab63",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/cabins-204.glb",
+            "byteLength": 43840,
+            "sha256": "f6ceb5932edaab63b2285aa25deb6882108cd434715128f72aa9416b3cb4f135"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -159.36750018969178,
+            70.32846558831292,
+            -45.68250000476837
+          ],
+          "max": [
+            -131.96750009432435,
+            86.6234658434208,
+            -39.25749987363815
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/204",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-207": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-207",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "9141d91772a14885",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/lantern-workshop-207.glb",
+            "byteLength": 167940,
+            "sha256": "9141d91772a14885ed5a3c5faf74679a946a05dbcb529cb9bb66945a5b9ad117"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -119.64249998703599,
+            -88.49653416134757,
+            -58.68250000476837
+          ],
+          "max": [
+            -104.04750019684434,
+            -68.10653453328055,
+            -49.89749996364117
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/207",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-216": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-216",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "0b3b05f16deb91f9",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/market-stalls-216.glb",
+            "byteLength": 5582144,
+            "sha256": "0b3b05f16deb91f913861c126638eccb13a7d7653c08dbadbacf619b9d58cc07"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -102.23750055208802,
+            -107.23153474189681,
+            -60.44249999523163
+          ],
+          "max": [
+            -42.632321431546146,
+            -67.29135644679683,
+            -52.52250015735626
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/216",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-226": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-226",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "0cff4bbed2392106",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/glasshouse-226.glb",
+            "byteLength": 781576,
+            "sha256": "0cff4bbed2392106001a235c61ad6f7859b7828be2b86e48ba8a86102a73dff8"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            125.31749975308776,
+            -106.0615345761959,
+            -57.68250000834465
+          ],
+          "max": [
+            141.46782886609435,
+            -88.54153411843222,
+            -49.707775712013245
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/226",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-242": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-242",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "1cc67aad333ad2fe",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/lighthouse-242.glb",
+            "byteLength": 940372,
+            "sha256": "1cc67aad333ad2fe4c0034ef2bfb7269121d997cbea4127382de9948e906ac55"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            112.7368984526188,
+            -132.4484653546627,
+            -56.6825000089407
+          ],
+          "max": [
+            176.3325000964105,
+            -109.31653421379966,
+            -37.9096530971268
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/242",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-255": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-255",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "b397604798c326ed",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/stage-255.glb",
+            "byteLength": 61084,
+            "sha256": "b397604798c326ed7c5cda92344ba0e5ef0eddd81108b990ed069122e4da2a5e"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -32.41749856248498,
+            -60.151534445661724,
+            -56.68250000476837
+          ],
+          "max": [
+            9.907500360161066,
+            -27.80153357245368,
+            -46.8824996072799
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/255",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-258": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-258",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "2932dad4146f9c26",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/unnamed-258.glb",
+            "byteLength": 171728,
+            "sha256": "2932dad4146f9c26a663f176f9d3522a83d9f8b26edee83d687416ddadad2db3"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            114.32249986752868,
+            -79.92571323372763,
+            -60.39250002980232
+          ],
+          "max": [
+            120.24249994382262,
+            -66.8115345761959,
+            -55.43750019550323
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/258",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-266": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-266",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "8f6bf150e4fa637e",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/mascot-sheep-pen-266.glb",
+            "byteLength": 37124,
+            "sha256": "8f6bf150e4fa637e48c4749b5cf57ccc4348f2204a35907cbb16cda01e92e9ba"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -176.3325000964105,
+            19.583465650599777,
+            -58.79749953746796
+          ],
+          "max": [
+            -167.1025000922382,
+            26.813465654772102,
+            -56.41250046342611
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/266",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01.subtree-51": {
+      "assetId": "uw.town.town-street.original-town-walk.01.subtree-51",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "2ce5541796283db0",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town-walk-subtrees.index.json",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/town-walk-subtrees/tavern-51.glb",
+            "byteLength": 16301904,
+            "sha256": "2ce5541796283db094629cb76818baff36092d575172314291cb3316a37684b5"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -88.16100252047181,
+            27.69846565268594,
+            -53.582499980926514
+          ],
+          "max": [
+            -68.27399766817689,
+            48.9664598380767,
+            -39.18250000476837
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://town-walk-subtree/51",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -1608,7 +2088,19 @@
     "uw.town.town-core.town-fill-south-gate.01": "4114501f9506fefb3821ed88407713da5911402f728570f159f6f869b64a716a",
     "uw.town.town-landmark.coaster-station.01": "7fac594b965fd9d034c389ad0ccb9be5c39a394c395f9e8fbdc173e8548649e0",
     "uw.town.town-landmark.railway-station.01": "4943ea57645227d89af21c736c76d3d284508ca17182b5707ab72fd48992fe85",
-    "uw.town.town-street.original-town-walk.01": "96490c93b4097b422b8edc41e62f70c76eaf27f26b5a17e0a82da73dce5a1500",
+    "uw.town.town-street.original-town-walk.01": "d276fb7d4254061afc02cc4b5ce4e37b44147d788c73065a177c1c490bdac97e",
+    "uw.town.town-street.original-town-walk.01.subtree-164": "8ed599e2e420f3bba9dc93da94e66fdb597a8660a68ffe2c7745dca6da53191b",
+    "uw.town.town-street.original-town-walk.01.subtree-184": "1671b47f2082828fa913709cf3ef941ca65b62b5df1533b19a7be1e4f7d2b9e6",
+    "uw.town.town-street.original-town-walk.01.subtree-201": "2f1db4e37bad72d9ddaefe89abb4a2a926bccd317797ac4737538341600ad10b",
+    "uw.town.town-street.original-town-walk.01.subtree-204": "9cb981c5b68815eabd2e32f1cc9b8442f3f034ad3d8c3b711f3d44873485e383",
+    "uw.town.town-street.original-town-walk.01.subtree-207": "11d8555d074e8df67580130e5c08a53fc82566e6ae80e7dfcc3ebe76e302fdf8",
+    "uw.town.town-street.original-town-walk.01.subtree-216": "ae8558ee8ea9033bb6c4a9c6e5f75cca3bc11cde7bd5ce01acde19909b483381",
+    "uw.town.town-street.original-town-walk.01.subtree-226": "4e102950ace96d249e2679de7baacb979ea2c63a07683e8bbe01ce918e2d1804",
+    "uw.town.town-street.original-town-walk.01.subtree-242": "26d3d888787f18a5525397d0c16e07d291e13aaf603df4f269daeca6ccf2b007",
+    "uw.town.town-street.original-town-walk.01.subtree-255": "1e867ab36082796a0c04250ef0af57247a66457afac2770d13e10c0666cbe8bb",
+    "uw.town.town-street.original-town-walk.01.subtree-258": "e55f8531b50233b2c4c10a3ec678cf58cb1c0d0d4e4dfc49c3bf7f320fa9ec3d",
+    "uw.town.town-street.original-town-walk.01.subtree-266": "e83f5f689cf2de51a5a4a3b4d9463b8c1eaf0c0f4cb88d6db5204a1551b85a1a",
+    "uw.town.town-street.original-town-walk.01.subtree-51": "f846b79e50db4f82bae3c5df9993301369edbf62ca75bcb1cc58ccf830c95161",
     "uw.town.town-street.street-props.01": "d5baf12e35cf639127fe714186c7988a918952584ea6142b7d6166a2f6bb1408",
     "uw.underground.underground-crystal.crystal-vault.01": "00edf74897f88527f82dd5ef59fc92d9b329915b7c32032a98078d4641146a85",
     "uw.underground.underground-crystal.palace-dressing.01": "d43c28b6d991f59fba0c500270ff902c68dd5e449725a27e1fb623b225719496",
@@ -2744,8 +3236,8 @@
       "bounds": {
         "min": [
           60.88499999791384,
-          60.85306899265137,
-          8.240000009536743
+          60.853068992651366,
+          5.224447727203369
         ],
         "max": [
           413.55000019073486,
@@ -2762,6 +3254,411 @@
           "assetId": "uw.town.town-street.original-town-walk.01",
           "domainId": "town",
           "chunkId": "town-street",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-cabins-204",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          77.84999990463257,
+          263.629999935627,
+          23
+        ],
+        "max": [
+          105.25,
+          279.92500019073486,
+          29.42500013113022
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-204"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-204",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-204",
+          "domainId": "town",
+          "chunkId": "town-street-cabins-204",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-glasshouse-226",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          362.5349998474121,
+          87.23999977111816,
+          10.999999996423725
+        ],
+        "max": [
+          378.6853289604187,
+          104.76000022888184,
+          18.974724292755127
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-226"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-226",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-226",
+          "domainId": "town",
+          "chunkId": "town-street-glasshouse-226",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-lantern-workshop-207",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          117.57500010728836,
+          104.80500018596649,
+          10
+        ],
+        "max": [
+          133.16999989748,
+          125.19499981403351,
+          18.785000041127205
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-207"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-207",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-207",
+          "domainId": "town",
+          "chunkId": "town-street-lantern-workshop-207",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-lighthouse-242",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          349.95439854694314,
+          60.85306899265137,
+          11.999999995827672
+        ],
+        "max": [
+          413.55000019073486,
+          83.9850001335144,
+          30.772846907641572
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-242"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-242",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-242",
+          "domainId": "town",
+          "chunkId": "town-street-lighthouse-242",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-long-hall-201",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          361.4049994647503,
+          305.98750016093254,
+          35
+        ],
+        "max": [
+          394.5950005352497,
+          325.7499997019768,
+          49.014999620616436
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-201"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-201",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-201",
+          "domainId": "town",
+          "chunkId": "town-street-long-hall-201",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-market-stalls-216",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          134.97999954223633,
+          86.06999960541725,
+          8.240000009536743
+        ],
+        "max": [
+          194.58517866277822,
+          126.01017790051723,
+          16.15999984741211
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-216"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-216",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-216",
+          "domainId": "town",
+          "chunkId": "town-street-market-stalls-216",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-mascot-sheep-pen-266",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          60.88499999791384,
+          212.88499999791384,
+          9.885000467300415
+        ],
+        "max": [
+          70.11500000208616,
+          220.11500000208616,
+          12.269999541342258
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-266"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-266",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-266",
+          "domainId": "town",
+          "chunkId": "town-street-mascot-sheep-pen-266",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-memorial-184",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          305.4268747344613,
+          255.43318738788366,
+          24.840000005438924
+        ],
+        "max": [
+          368.087990992382,
+          295.0393744930625,
+          44.24349908530712
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-184"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-184",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-184",
+          "domainId": "town",
+          "chunkId": "town-street-memorial-184",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-post-office-164",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          256.2550001889467,
+          201.88000012934208,
+          13
+        ],
+        "max": [
+          271.7449998110533,
+          218.06000005453825,
+          25.755000077188015
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-164"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-164",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-164",
+          "domainId": "town",
+          "chunkId": "town-street-post-office-164",
           "transform": {
             "position": [
               237.21750009432435,
@@ -2812,6 +3709,141 @@
               192.88809214367163,
               143.0368532352116,
               9.931072511672975
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-stage-255",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          204.80000153183937,
+          133.14999990165234,
+          12
+        ],
+        "max": [
+          247.12500045448542,
+          165.50000077486038,
+          21.800000397488475
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-255"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-255",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-255",
+          "domainId": "town",
+          "chunkId": "town-street-stage-255",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-tavern-51",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          149.05649757385254,
+          221,
+          15.100000023841858
+        ],
+        "max": [
+          168.94350242614746,
+          242.26799418539076,
+          29.5
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-51"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-51",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-51",
+          "domainId": "town",
+          "chunkId": "town-street-tavern-51",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street-unnamed-258-258",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          351.539999961853,
+          113.37582111358643,
+          8.289999974966051
+        ],
+        "max": [
+          357.460000038147,
+          126.48999977111816,
+          13.244999809265138
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01.subtree-258"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01.node-258",
+          "assetId": "uw.town.town-street.original-town-walk.01.subtree-258",
+          "domainId": "town",
+          "chunkId": "town-street-unnamed-258-258",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
             ],
             "rotation": [
               0,

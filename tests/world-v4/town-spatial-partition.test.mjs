@@ -33,3 +33,30 @@ test('town boot blockers become independently transactional placement chunks wit
   assert(target.every(c=>c.instances.length===1), 'every legacy atomic placement can load/commit independently');
   assert(target.every(c=>c.bounds.min.every((v,i)=>v<=c.bounds.max[i])), 'each partition has finite normalized extents');
 });
+
+test('authored town-walk roots become tight visual areas while preserving the one canonical terrain lease', () => {
+  const originals = [load('town-core'), load('town-street')];
+  const index = JSON.parse(readFileSync(new URL('../../assets-source/world-v4/legacy/town-walk-subtrees.index.json', import.meta.url), 'utf8'));
+  const partitioned = partitionTownSpatialChunks(originals, { townWalkSubtrees: index });
+  const walk = partitioned.filter(c => c.chunkId === 'town-street' || c.chunkId.startsWith('town-street-') && c.chunkId !== 'town-street-props');
+  assert.equal(walk.length, 13);
+  assert.equal(new Set(walk.map(c => c.chunkId)).size, 13);
+  assert.equal(walk.flatMap(c => c.instances).length, 13);
+  const terrainOwners = walk.filter(c => c.assets.some(a => a.collision.uri === 'collision/uw.town.town-street.original-town-walk.01.collision.json'));
+  assert.equal(terrainOwners.length, 1);
+  assert.equal(terrainOwners[0].chunkId, 'town-street');
+  assert.deepEqual(terrainOwners[0].bounds, originals[1].bounds, 'full legacy terrain scope remains owned by canonical source');
+
+  const before = originals[1].instances.find(i => i.instanceId === 'uw.town.town-street.original-town-walk.01.i01');
+  for (const c of walk) {
+    assert.deepEqual(c.instances[0].transform, before.transform, 'authored root matrices stay in source space');
+    assert(c.bounds.min.every((v, i) => Number.isFinite(v) && v <= c.bounds.max[i]));
+  }
+  const shards = walk.filter(c => c.chunkId !== 'town-street');
+  assert.equal(shards.length, 12);
+  assert(shards.every(c => c.assets[0].collision.uri.startsWith('unresolved://town-walk-subtree/')));
+  assert.equal(new Set(index.parts.flatMap(p => p.sourceMeshIds)).size, index.sourceMeshes);
+  assert.equal(new Set(index.parts.flatMap(p => p.sourceNodeIds)).size, index.sourceNodes - 1,
+    'all authored nodes are covered except the source scene container represented by preserved shard roots');
+  assert.equal(index.parts.reduce((n, p) => n + p.sourceNodeIds.length, 0), index.sourceNodes - 1);
+});
