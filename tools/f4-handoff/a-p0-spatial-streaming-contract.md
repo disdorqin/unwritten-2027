@@ -377,8 +377,25 @@ The central static patch remains separate: it streams gzip with backpressure for
 eligible large GLBs and hashed `/assets` JS/CSS/WASM, preserving the same decoded
 bytes and identity fallback. It does not globally compress Presence traffic.
 
+The adapter handoff also rebinds the existing dynamic lighthouse beacon from the
+former monolithic street root to `town-street-lighthouse-242` / original `.node-242`
+root. Otherwise the mesh-shard visual parity test would pass while the original
+night beacon silently remained attached to the clocktower-only root.
+
 Acceptance is still partial, not final: the test is on the local isolated formal
 host, not public deployment. The original authored single LOD is preserved across
 shards (no new LOD levels invented), but camera/LOD continuity and original
 interaction IDs across every shard need explicit end-to-end checks; reconnect,
-evict/reload/cancel stress and normal-network/public-host browser evidence remain.
+evict/reload/cancel stress and public-host browser evidence remain.
+
+#### Normal-network follow-up (2026-12-11)
+
+With the same temporary adapter + gzip patches, ordinary unshaped isolated-host run
+`run-4e5c95014edd48239f2a8f240bf19282` passed (`scratch_removed:true`): WebGL2,
+ready at 4.509 s, tavern held/aborted and blocked, ordinary keyboard W movement,
+and the same 21-sample street→core boundary with valid support and no blocker.
+No JS/HTTP errors. Evidence JSON SHA-256
+`7a1232167bd8b6118cdef4fdb48a7309be8bb2205a9acb04527cb926a4ef295b` plus first
+frame and boundary screenshots are under `.evidence/managed-temp/` for that run.
+This confirms both constrained WebGPU and ordinary WebGL2 operation locally; it
+does not substitute for public-host evidence.

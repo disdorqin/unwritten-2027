@@ -1,5 +1,5 @@
 diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
-index fb6979bf0..37949e2ac 100644
+index fb6979bf0..083c7821a 100644
 --- a/src/client/engine/vertical-slice-main.ts
 +++ b/src/client/engine/vertical-slice-main.ts
 @@ -349,7 +349,7 @@ async function main(): Promise<void> {
@@ -63,6 +63,17 @@ index fb6979bf0..37949e2ac 100644
        });
        zodiacDrops.sync(zodiacView,zodiacDropReady);
        zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
+@@ -1948,8 +1954,8 @@ async function main(): Promise<void> {
+       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
+       if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
+       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
+-      const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+-      lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
++      const lighthouseRoot=loader.getSlot('town-street-lighthouse-242')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01.node-242');
++      lighthouseBeacon.attach(lighthouseRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
+       // Do not contaminate closed resource diagnostics or another world's look.
+       if(frame%6===0){
+         const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
 diff --git a/tools/start-j-a02-v4-slice.ts b/tools/start-j-a02-v4-slice.ts
 index c769f602c..cf6fe74da 100644
 --- a/tools/start-j-a02-v4-slice.ts
