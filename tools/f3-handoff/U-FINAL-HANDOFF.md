@@ -104,4 +104,8 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - b-original-first-mine-deep-works.test.ts 3/3（所有4565矩阵、8原纹理、壳体pin、9设施/S原approach、PC NullGraphicsDevice挂载回访释放）；b-original-first-mine-deep-works-host.patch固定25e29a990三段原文校核，F7审合。保留地下新城、第二井和剧情权限成果。
 - 后续剩余纹理分类：原Q1自然地貌的旧C3装饰阵列6项被3.6本身淘汰（不能复活成重复障碍）；Q1 crater floor-worklight 6项仅顶点色烘焙，需独立贴图保真；宫殿扇区同名重复、原升降笼两状态和forge仅capture元数据变化可用更强原源证据核实；晶洞原4批仍需恢复正常V/S。完整78项门尚未通过。
 
+## 第十三批：原陨石坑底灯具近场纹理及12处原命名真实光源
+- b-survey-crater-floor-materials.mts 原道路builder、现行split及Q1三个LOD0固定SHA逐三角形匹配：0:-1 1260、-1:0 840、0:0 420，共2520个三角形全部唯一匹配，三块各有一个连续区间。原六张16px RGBA、UV、法线恢复，12原命名光源坐标误差<.1mm，保留原强度/范围/颜色及昼夜。其余未命名光源不冒领恢复。
+- original-crater-floor-worklights.ts：只在实际已验证近场pin与真实owner挂载时分离绘制，地形前后段共享原V缓冲与引用计数，原始地形mesh不修改，不重上传源缓冲；新增灯具几何2520×3×32=241920B和6144B纹理。远LOD保留原烘焙视觉；每帧最多一新lease，稳定帧不建新缓冲。原S与权限完全不变。并非全图帧率优化或全部原灯材质恢复。
+- b-original-crater-floor-worklights.test.ts 3/3，实际三个固定GLB坐标和索引、所有UV、源buffer复用、撤销回访、稳定100帧零额外buffer、日夜12光源及owner卸载通过。聚焦生产TS 0诊断，NullGraphicsDevice不是实际GPU证据。F7收件 b-original-crater-floor-worklights-host.patch 固定25e29a990，合入实际普通宿主后仍需昼夜GPU及长帧实测，原地貌及其他灯具未完整验证。
 状态：继续施工；正式版未过门，不建议晋升。

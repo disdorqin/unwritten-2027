@@ -1,0 +1,19 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -5,3 +5,4 @@
+ import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
++import {createOriginalCraterFloorWorklights} from './world/original-crater-floor-worklights';
+ import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
+ import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
+@@ -465,3 +466,5 @@
+     const craterWorkshops=createOriginalCraterWorkshopRuntime(host.app,loader,e=>say(state,'原工坊显示未就绪：'+String(e)));
+     host.deferCleanup(craterWorkshops.dispose);
++    const craterFloorLights=createOriginalCraterFloorWorklights(host.app,loader,e=>say(state,'原坑底灯具恢复失败：'+String(e)));
++    host.deferCleanup(craterFloorLights.dispose);
+     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+@@ -1867,3 +1870,4 @@
+       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
++      craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
+       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
+       const canInteract = !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
