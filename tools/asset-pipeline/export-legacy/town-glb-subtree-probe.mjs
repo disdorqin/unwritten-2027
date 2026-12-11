@@ -28,6 +28,83 @@ function writeGlb(json, bin) {
   return out;
 }
 
+const COMPONENTS = new Map([[5120, [1, 'readInt8']], [5121, [1, 'readUInt8']], [5122, [2, 'readInt16LE']],
+  [5123, [2, 'readUInt16LE']], [5125, [4, 'readUInt32LE']], [5126, [4, 'readFloatLE']]]);
+const TYPE_WIDTH = new Map([['SCALAR',1],['VEC2',2],['VEC3',3],['VEC4',4],['MAT2',4],['MAT3',9],['MAT4',16]]);
+function readAccessorRows(source, id) {
+  const accessor = source.json.accessors[id], view = source.json.bufferViews[accessor.bufferView], [size, getter] = COMPONENTS.get(accessor.componentType) ?? [];
+  const width = TYPE_WIDTH.get(accessor.type);
+  if (!accessor || !view || !size || !width || accessor.sparse) throw Error(`unsupported transform accessor ${id}`);
+  const stride = view.byteStride ?? size * width, offset = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0);
+  const result = [];
+  for (let row=0; row<accessor.count; row++) {
+    const values=[];
+    for(let col=0;col<width;col++){
+      let value=source.bin[getter](offset+row*stride+col*size,true);
+      if(accessor.normalized){
+        if(accessor.componentType===5120)value=Math.max(value/127,-1);
+        else if(accessor.componentType===5121)value/=255;
+        else if(accessor.componentType===5122)value=Math.max(value/32767,-1);
+        else if(accessor.componentType===5123)value/=65535;
+      }
+      values.push(value);
+    }
+    result.push(values);
+  }
+  return result;
+}
+function identity(){return [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
+function multiply(a,b){const o=Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
+function nodeMatrix(node){
+  if(node.matrix)return node.matrix;
+  const [x,y,z,w]=node.rotation??[0,0,0,1],[sx,sy,sz]=node.scale??[1,1,1],[tx,ty,tz]=node.translation??[0,0,0];
+  const xx=x*x,yy=y*y,zz=z*z,xy=x*y,xz=x*z,yz=y*z,wx=w*x,wy=w*y,wz=w*z;
+  return [(1-2*(yy+zz))*sx,(2*(xy+wz))*sx,(2*(xz-wy))*sx,0,
+    (2*(xy-wz))*sy,(1-2*(xx+zz))*sy,(2*(yz+wx))*sy,0,
+    (2*(xz+wy))*sz,(2*(yz-wx))*sz,(1-2*(xx+yy))*sz,0,tx,ty,tz,1];
+}
+function transformPoint(m,p){const [x,y,z]=p;return [m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]]}
+function quaternionMatrix(q=[0,0,0,1],s=[1,1,1],t=[0,0,0]){const m=nodeMatrix({rotation:q,scale:s,translation:t});if(!m.every(Number.isFinite))throw Error(`bad instancing transform q=${JSON.stringify(q)} s=${JSON.stringify(s)} t=${JSON.stringify(t)}`);return m}
+function measureRootBounds(source,rootId){
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];let samples=0,ignoredDegenerateInstances=0;
+  const includePoint=p=>{samples++;if(!p.every(Number.isFinite))throw Error(`non-finite subtree transform ${rootId}: ${JSON.stringify(p)}`);for(let a=0;a<3;a++){min[a]=Math.min(min[a],p[a]);max[a]=Math.max(max[a],p[a])}};
+  const include=(meshId,matrix)=>{
+    for(const primitive of source.json.meshes[meshId].primitives){
+      const pos=source.json.accessors[primitive.attributes?.POSITION];
+      if(!pos?.min||!pos?.max)throw Error(`missing POSITION bounds under root ${rootId}`);
+      for(const x of [pos.min[0],pos.max[0]])for(const y of [pos.min[1],pos.max[1]])for(const z of [pos.min[2],pos.max[2]]){const p=transformPoint(matrix,[x,y,z]);if(!p.every(Number.isFinite))throw Error(`non-finite subtree matrix ${rootId}: ${JSON.stringify(matrix)}`);includePoint(p)}
+    }
+  };
+  const visit=(nodeId,parent)=>{
+    const node=source.json.nodes[nodeId],world=multiply(parent,nodeMatrix(node));
+    if(node.mesh!==undefined){
+      const ext=node.extensions?.EXT_mesh_gpu_instancing?.attributes;
+      if(ext){
+        const ts=ext.TRANSLATION===undefined?undefined:readAccessorRows(source,ext.TRANSLATION),rs=ext.ROTATION===undefined?undefined:readAccessorRows(source,ext.ROTATION),ss=ext.SCALE===undefined?undefined:readAccessorRows(source,ext.SCALE);
+        const count=source.json.accessors[ext.TRANSLATION??ext.ROTATION??ext.SCALE].count;
+        for(let i=0;i<count;i++){
+          const q=rs?.[i]??[0,0,0,1],s=ss?.[i]??[1,1,1],t=ts?.[i]??[0,0,0];
+          // The source clock-face instancing array contains NaN quaternions
+          // only alongside an exact zero scale: those authored instances are
+          // non-rendering placeholders. Preserve the bytes in split GLBs, but
+          // do not contaminate spatial bounds with their undefined transforms.
+          if(s.every(x=>x===0)&&q.some(x=>!Number.isFinite(x))){ignoredDegenerateInstances++;continue;}
+          try{include(node.mesh,multiply(world,quaternionMatrix(q,s,t)))}catch(error){throw Error(`invalid instancing node ${nodeId} row ${i} attrs=${JSON.stringify(ext)}: ${String(error)}`)}
+        }
+      }else include(node.mesh,world);
+    }
+    for(const child of node.children??[])visit(child,world);
+  };
+  const scene=source.json.scenes[source.json.scene??0];
+  if(scene.nodes.length!==1)throw Error('town subtree probe requires one authored scene-root transform');
+  visit(rootId,nodeMatrix(source.json.nodes[scene.nodes[0]]));
+  if(!Number.isFinite(min[0]))throw Error(`subtree has no measurable geometry: ${rootId}; samples=${samples}; min=${JSON.stringify(min)}; max=${JSON.stringify(max)}`);
+  return {bounds:{min,max},ignoredDegenerateInstances};
+}
+function gltfBoundsToEnh({min,max}){
+  return {min:[min[0],-max[2],min[1]],max:[max[0],-min[2],max[1]]};
+}
+
 function splitRoot(source, rootId) {
   const { json: src, bin } = source;
   if (src.animations?.length || src.skins?.length) throw Error('town subtree probe requires explicit animation/skin remapping before splitting');
@@ -92,10 +169,14 @@ function splitRoot(source, rootId) {
     }
     return mesh;
   });
-  const json = { ...structuredClone(src), scenes: [{ ...structuredClone(src.scenes[0]), nodes: [nodeMap.get(rootId)] }], scene: 0,
+  const scene=src.scenes[src.scene??0],sceneRoots=scene.nodes;
+  if(sceneRoots.length!==1)throw Error('town subtree probe requires one authored scene-root transform');
+  const sceneRoot=structuredClone(src.nodes[sceneRoots[0]]);sceneRoot.children=[nodeMap.get(rootId)];
+  const syntheticSceneRootId=newNodes.length;newNodes.push(sceneRoot);
+  const json = { ...structuredClone(src), scenes: [{ ...structuredClone(scene), nodes: [syntheticSceneRootId] }], scene: 0,
     nodes: newNodes, meshes: newMeshes, accessors: newAccessors, bufferViews: newViews, buffers: [{ byteLength: newBin.length }] };
   const bytes = writeGlb(json, newBin), roundTrip = readGlb(bytes);
-  if (roundTrip.json.nodes.length !== nodeIds.size || roundTrip.json.meshes.length !== meshIds.size || roundTrip.json.accessors.length !== accessorIds.size) throw Error('split GLB reference closure mismatch');
+  if (roundTrip.json.nodes.length !== nodeIds.size+1 || roundTrip.json.meshes.length !== meshIds.size || roundTrip.json.accessors.length !== accessorIds.size) throw Error('split GLB reference closure mismatch');
   for (const oldId of [...viewIds].sort((a, b) => a - b)) {
     const oldView = src.bufferViews[oldId], newView = roundTrip.json.bufferViews[viewMap.get(oldId).index];
     const oldBytes = bin.subarray(oldView.byteOffset ?? 0, (oldView.byteOffset ?? 0) + oldView.byteLength);
@@ -119,8 +200,10 @@ for (const rootId of rootIds) {
   const node = source.json.nodes[rootId], part = splitRoot(source, rootId);
   for (const id of part.nodeIds) { if (seen.has(id)) throw Error(`duplicate split source node ${id}`); seen.add(id); }
   const sourceMaterialIds = new Set([...part.meshIds].flatMap(id => srcMeshMaterialIds(source.json, id)));
+  const measured=measureRootBounds(source,rootId);
   const row = { rootId, name: node.name ?? `unnamed-${rootId}`, output: `${slug(node.name, rootId)}.glb`,
-    sourceRoot: structuredClone(node), sourceNodeIds: [...part.nodeIds].sort((a,b)=>a-b),
+    sourceSceneRoot:structuredClone(source.json.nodes[source.json.scenes[source.json.scene??0].nodes[0]]),
+    sourceRoot: structuredClone(node), localBounds: measured.bounds, enhBounds:gltfBoundsToEnh(measured.bounds), ignoredDegenerateInstances:measured.ignoredDegenerateInstances, sourceNodeIds: [...part.nodeIds].sort((a,b)=>a-b),
     sourceMeshIds: [...part.meshIds].sort((a,b)=>a-b), sourceAccessorIds: [...part.accessorIds].sort((a,b)=>a-b),
     sourceBufferViewIds: [...part.bufferViewIds].sort((a,b)=>a-b), sourceMaterialIds: [...sourceMaterialIds].sort((a,b)=>a-b),
     nodes: part.nodeIds.size, meshes: part.meshIds.size, accessors: part.accessorIds.size, sourceBytes: part.bytes.length,
