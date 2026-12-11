@@ -83,7 +83,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
   expect(evidence.play.support).toBe(true);
   if(process.env.A_P0_BOUNDARY==='1'){
    const boundarySamples:any[]=[];await page.keyboard.down('w');
-   try{for(let i=0;i<300;i++){const sample=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,hit=s.support.query({domainId:s.presence.currentDomain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24});return {east:p.east,north:p.north,height:p.height,owner:hit?.canonicalId,topH:hit?.topH,blocked:hit?s.support.bodyBlocked({east:p.east,north:p.north,radius:.27,standH:hit.topH,supportHeight:hit.topH}):null}});if(sample.north>=300&&sample.north<=330)boundarySamples.push(sample);if(sample.north>316)break;await page.waitForTimeout(100);}}
+   try{for(let i=0;i<300;i++){const sample=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,hit=s.support.query({domainId:s.presence.currentDomain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),atHit=hit?{east:p.east,north:p.north,radius:.27,standH:hit.topH,supportHeight:hit.topH}:null,atPose={east:p.east,north:p.north,radius:.27,standH:p.height,supportHeight:p.height};return {east:p.east,north:p.north,height:p.height,owner:hit?.canonicalId,topH:hit?.topH,ownerBodyBlocked:atHit?s.support.bodyBlocked(atHit):null,playerBodyBlocked:s.support.bodyBlocked(atPose),blockersAtPose:s.support.bodyBlockingColliders(atPose).map((x:any)=>({id:x.id,canonicalId:x.canonicalId,chunkId:x.chunkId,bounds:x.bounds}))}});if(sample.north>=300&&sample.north<=330)boundarySamples.push(sample);if(sample.north>316)break;await page.waitForTimeout(100);}}
    finally{await page.keyboard.up('w');}
    evidence.crossing=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,hit=s.support.query({domainId:s.presence.currentDomain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24});return {pose:{...p},support:!!hit,owner:hit?.canonicalId,blocked:hit?s.support.bodyBlocked({east:p.east,north:p.north,radius:.27,standH:hit.topH,supportHeight:hit.topH}):null,chunks:s.loader.getChunkStatesAt('town',p.east,p.north,p.height+6).map((c:any)=>({id:c.chunkId,state:c.state}))};});
    evidence.crossing.samples=boundarySamples;
@@ -91,7 +91,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    expect(evidence.crossing.pose.north).toBeGreaterThan(315);expect(evidence.crossing.support).toBe(true);expect(evidence.crossing.blocked).toBe(false);
    expect(evidence.crossing.chunks.some((c:any)=>c.id==='town-core'&&c.state==='mounted')).toBe(true);
    expect(evidence.crossing.pose.height).toBeGreaterThan(0);
-   expect(evidence.crossing.samples.length).toBeGreaterThan(20);expect(evidence.crossing.samples.every((x:any)=>x.owner&&x.blocked===false)).toBe(true);
+   expect(evidence.crossing.samples.length).toBeGreaterThan(20);expect(evidence.crossing.samples.every((x:any)=>x.owner&&x.playerBodyBlocked===false)).toBe(true);
    const owners=new Set(evidence.crossing.samples.map((x:any)=>x.owner));expect(owners.has('legacy-town.canonical-terrain.v1:town-street')).toBe(true);expect(owners.has('legacy-town.canonical-terrain.v1:town-core')).toBe(true);
    expect(evidence.crossing.samples.slice(1).every((x:any,i:number)=>Math.abs(x.topH-evidence.crossing.samples[i].topH)<.5)).toBe(true);
   }

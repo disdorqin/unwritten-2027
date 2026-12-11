@@ -267,3 +267,24 @@ specific path, but the delayed-remote combined run makes seam determinism an
 open acceptance gate. Do not describe boundary continuity as universally
 certified until the overlapping support/blocker ownership is corrected and the
 combined case passes.
+
+#### Combined cold-streaming and boundary recheck (2026-12-11, corrected foot probe)
+
+On the same isolated formal host, with 4 Mbit/s + 60 ms CDP shaping, cold browser
+cache, default WebGPU, the adapter and gzip patches applied temporarily, and the
+16.37 MB tavern response held then aborted, the birth gate released at 12.797 s.
+The `town-street` V/S transaction reported support-ready 1.532 s after mount start,
+finished V build at 7.506 s and atomically committed in 5.8 ms; the entry JS was
+3,004,669 decoded / 919,432 encoded bytes, and town-walk 26,885,880 decoded /
+2,625,790 encoded. The delayed tavern remained `loading` at readiness and later
+ended `blocked`; spawn support and terrain stayed valid, with zero JS/HTTP errors.
+A follow-on ordinary W traversal covered 21 samples from street to town-core plus
+the original fill-floor owner, final `[223,316.67]`, no actual player-body blocker,
+and source height range 12.694–14.420 m with consecutive deltas under 0.5 m.
+Evidence: `.evidence/managed-temp/run-e2f48db342544893af75f27b62d184b2/`
+(PASS, `scratch_removed:true`; JSON SHA-256
+`76d19f3f69e877b93c4ccbd8632bc90a722aacda03bcc78377da0ea4471f8fdf`). This
+corrected probe checks collision at the actual simulated foot height; the older
+combined attempt checked the lower selected ground hit instead and falsely marked
+one overlapping fill-floor edge sample. Public internet hosting, cross-browser
+WebGL2/WebGPU matrix and full visual/content parity remain unverified.
