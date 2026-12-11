@@ -427,6 +427,16 @@ the 83,886,080 B cap. There were zero page or HTTP errors. This confirms the
 previous cold-start behavior again, not the public deployment or a <15 s final
 experience guarantee.
 
+The four birth-edge visual transfers also separate transport from the following
+pipeline: clocktower `274,171 B gzip / 914,424 B decoded`, `1,088.5 ms` browser
+resource duration, `40.4 ms` post-response container stage, `25.6 ms` instantiate;
+post office `33,897 / 294,932 B`, `218.2 ms`; stage `61,084 B` identity,
+`269.7 ms`; props `19,932 B` identity, `155.8 ms`. Street support-ready was
+recorded at `7,923 ms`; scene commit followed at `7,936 ms` (`12.3 ms` commit
+stage). These are per-run browser timings under throttling, not device-independent
+benchmarks; decode and upload are separately instrumented estimates/submission
+time, not GPU completion latency.
+
 Durable managed-temp evidence: `.evidence/managed-temp/run-46f9e908bbef4c09b57f58c0472efa89/`
 (`scratch_removed:true`); JSON SHA-256
 `7e7028400d5d779b672998f66645b6f94b7b20a3f90272dc9b77af1ffbfb8f14`, first-frame
