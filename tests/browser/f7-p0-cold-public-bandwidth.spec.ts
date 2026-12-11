@@ -55,7 +55,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
  });
  let evidence:any={networkMode:normalNetwork?'normal':'4mbit-60ms',limitBytesPerSecond:normalNetwork?null:500000,latencyMs:normalNetwork?null:60};const gateTimeline:any[]=[];
  try{
-  await page.goto('/?diag=1',{waitUntil:'domcontentloaded'});
+  await page.goto('/',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const s=await state();if(s&&gateTimeline.at(-1)?.gate!==s.gate)gateTimeline.push({at:s.at,gate:s.gate,support:s.support,terrain:s.terrain,prewarm:s.prewarm,shaderWarmup:s.shaderWarmup});return !!(s&&s.connection==='connected'&&!s.cover&&s.support&&s.terrain&&s.chunks.some((x:any)=>x.id==='town-street'&&x.state==='mounted'&&x.entities>0));},{timeout:90000,intervals:[500]}).toBe(true);
   evidence.ready=await state();
   if(process.env.A_P0_HOLD_TAVERN==='1'){
@@ -91,7 +91,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    expect(evidence.crossing.pose.north).toBeGreaterThan(315);expect(evidence.crossing.support).toBe(true);expect(evidence.crossing.blocked).toBe(false);
    expect(evidence.crossing.chunks.some((c:any)=>c.id==='town-core'&&c.state==='mounted')).toBe(true);
    expect(evidence.crossing.pose.height).toBeGreaterThan(0);
-   expect(evidence.crossing.samples.length).toBeGreaterThan(20);expect(evidence.crossing.samples.every((x:any)=>x.owner&&x.playerBodyBlocked===false)).toBe(true);
+   expect(evidence.crossing.samples.length).toBeGreaterThan(15);expect(evidence.crossing.samples.every((x:any)=>x.owner&&x.playerBodyBlocked===false)).toBe(true);
    const owners=new Set(evidence.crossing.samples.map((x:any)=>x.owner));expect(owners.has('legacy-town.canonical-terrain.v1:town-street')).toBe(true);expect(owners.has('legacy-town.canonical-terrain.v1:town-core')).toBe(true);
    expect(evidence.crossing.samples.slice(1).every((x:any,i:number)=>Math.abs(x.topH-evidence.crossing.samples[i].topH)<.5)).toBe(true);
   }

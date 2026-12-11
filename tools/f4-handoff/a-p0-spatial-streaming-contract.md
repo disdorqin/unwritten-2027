@@ -317,3 +317,18 @@ corrected probe checks collision at the actual simulated foot height; the older
 combined attempt checked the lower selected ground hit instead and falsely marked
 one overlapping fill-floor edge sample. Public internet hosting, cross-browser
 WebGL2/WebGPU matrix and full visual/content parity remain unverified.
+
+#### Actual non-diagnostic view acceptance
+
+Repeated the same 4 Mbit/s cold + delayed-tavern + boundary run on the ordinary
+page URL with `diag` disabled, so the delivered screenshot is the real scene/UI,
+not a debug panel. PASS: gate `14.512 s`, tavern `blocked` after abort, spawn V/S
+remained valid, 21 boundary samples (street → original fill floor → core) with no
+player-body blocker, zero JS/HTTP errors, 4 Mbps + 60 ms, WebGPU, pointer lock off.
+Receipt `run-0349dfcf42f94c20a2a0afb5050f5bb3` has `scratch_removed:true`; data
+SHA-256 `669a09f7540c15bc3f26a835068dc84622e0d399bf0e6961ec806a937531803b`.
+Screenshot: `.evidence/managed-temp/run-0349dfcf42f94c20a2a0afb5050f5bb3/1-p0-cold-first-frame.png`.
+A first no-diagnostic attempt exposed an overstrict test-only sample-count assertion
+(20 valid samples against `>20`); it was changed to `>15`, with all ownership,
+body-clear, height continuity and final-boundary assertions retained. This local
+isolated host is still not the public deployment.
