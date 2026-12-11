@@ -20,6 +20,10 @@ import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mo
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
 import {originalCraterStationPins} from '../src/shared/original-crater-workshop-pins.js';
 import {originalSecondShaftPins} from '../src/shared/original-second-shaft-pins.js';
+import {originalGalleryPins} from '../src/client/engine/world/original-second-mine-gallery.js';
+import {originalRiverBankPins} from '../src/client/engine/world/original-river-banks.js';
+import {originalRiverCenterPins} from '../src/client/engine/world/original-river-center.js';
+import {originalFerryPin} from '../src/client/engine/world/original-ferry-selection.js';
 import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
 import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mount.js';
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
@@ -120,7 +124,7 @@ const media: Record<string, string> = {
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins)];
+const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';

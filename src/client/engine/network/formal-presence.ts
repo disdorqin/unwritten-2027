@@ -453,6 +453,8 @@ export class FormalPresenceClient {
     if(!this.undergroundDeepGameplay||!this.publishReady||!this.sendPose(0,true))return false;
     return this.undergroundMotion.requestDeepGameplay(intent,message=>this.sendEvent(message));
   }
+  /** Only a fresh authenticated underground snapshot supplies dynamic water. */
+  get undergroundRiverWater(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()?this.undergroundMotion.pumpView()?.river:undefined;}
   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
   requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||

@@ -1,4 +1,7 @@
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
+import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
+import {loadOriginalRiverBanks} from './world/original-river-banks';
+import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
 import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
 import {originalTourArtFor,leaseOriginalTourArt} from './world/original-tour-host-art';
@@ -732,10 +735,25 @@ async function main(): Promise<void> {
       loader.indexVerifiedSelection(m);originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
     let installedBed:import('./physics/support').SupportSurfaceProvider|undefined;
+    let installedSecondStation:import('./physics/support').SupportSurfaceProvider|undefined;
+    let installedSecondGallery:import('./physics/support').SupportSurfaceProvider|undefined;
+    let installedRiverBanks:ReadonlyMap<string,import('./physics/support').SupportSurfaceProvider>|undefined;
     const trySecondShaft=mountainIntakeGate(()=>loadOriginalSecondShaft(mountainAbort.signal),selection=>{
       if(mountainAbort.signal.aborted)return;
-      loader.indexVerifiedSelection(selection);admittedDomains.add(secondShaftDomain);
+      loader.indexVerifiedSelection(selection);installedSecondStation=selection.sourceGridSurfaces.get(secondShaftChunk);admittedDomains.add(secondShaftDomain);
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二井下口未就绪：'+String(e));});
+    const trySecondGallery=mountainIntakeGate(()=>loadOriginalSecondMineGallery(mountainAbort.signal,installedSecondStation!),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);installedSecondGallery=selection.sourceGridSurfaces.get(secondMineGalleryChunk);
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二矿井铁廊未就绪：'+String(e));});
+    const tryRiverBanks=mountainIntakeGate(()=>loadOriginalRiverBanks(mountainAbort.signal,installedSecondGallery!),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);installedRiverBanks=selection.sourceGridSurfaces;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原暗河岸未就绪：'+String(e));});
+    const tryRiverCenter=mountainIntakeGate(()=>loadOriginalRiverCenter(mountainAbort.signal,installedRiverBanks!,()=>presence.undergroundRiverWater),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原暗河中心未就绪：'+String(e));});
     const tryFirstBed=mountainIntakeGate(()=>loadOriginalFirstBed(mountainAbort.signal),selection=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);firstFallOwner=originalFirstBedChunk;installedBed=selection.sourceGridSurfaces.get(originalFirstBedChunk);if(!winchAnchors.length)prepareWell=selection.prepareWinch;
@@ -1743,6 +1761,12 @@ async function main(): Promise<void> {
       if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine)&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain)){
+        if(installedSecondStation)void trySecondGallery(performance.now());
+        if(installedSecondGallery)void tryRiverBanks(performance.now());
+        if(installedRiverBanks)void tryRiverCenter(performance.now());
+        syncOriginalRiverWater(loader.getSlot(originalRiverCenterChunk)?.mounted?.roots,presence.undergroundRiverWater);
+      }
       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
       let secondLiftEye:ReturnType<typeof syncSecondShaftTravel>;
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
