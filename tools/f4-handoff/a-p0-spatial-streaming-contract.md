@@ -464,3 +464,16 @@ Test: `tests/browser/a-p0-lighthouse-shard.spec.ts`, selected by
 (`scratch_removed:true`); JSON SHA-256
 `924d79c7dc3cb8dc749864e18209ef7f94f827bacd7bb607871531ebf8575f5a`, PNG SHA-256
 `2c4ff2938a37fa361d2dc19abf2ca0519b4784476f8f1ce216b29893c78f3b62`.
+
+#### S-lease and shard cancellation/reload lifecycle (2026-12-11)
+
+Added `A60` in `tests/world-v4/runtime.test.ts` against the compiled 13-root
+town-walk registry and original street collision sidecar. Each visual-only shard
+was mounted/unmounted three times without changing the canonical S count; the
+primary `town-street` owner alone released/reloaded the original S lease, and
+domain exit balanced every acquired container reference. A delayed lighthouse
+visual decode was then cancelled by unmount, observed as `unloaded` without S
+mutation, and retried to a clean `mounted` state. Focused result: `1/1 PASS` via
+`node --import tsx --test --test-name-pattern='A60 authored town-walk shards' tests/world-v4/runtime.test.ts`.
+This covers local transaction lifecycle, not a Presence disconnect/reconnect or
+full browser eviction/re-entry soak; those remain F7 integration gates.

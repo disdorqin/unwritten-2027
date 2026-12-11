@@ -2432,6 +2432,70 @@ test('R02 unmount + re-entry has no scene/support leak', async () => {
   }
 });
 
+test('A60 authored town-walk shards mount, retire and reload without duplicating the original S lease', async () => {
+  const chunks = realLegacyWorldRegistry.chunks.filter(c => c.chunkId === 'town-street'
+    || c.chunkId.startsWith('town-street-') && c.chunkId !== 'town-street-props');
+  const primary = chunks.find(c => c.chunkId === 'town-street')!;
+  const collisionUri = primary.assets?.[0]?.collision?.uri;
+  assert.equal(chunks.length, 13, 'the compiled runtime has the 13 authored town-walk roots');
+  assert.ok(collisionUri && !collisionUri.startsWith('unresolved://'));
+  const sidecar = JSON.parse(readFileSync(`${B_LEGACY}/${collisionUri}`, 'utf8'));
+  const d = makeDeps({ sidecars: new Map([[collisionUri, sidecar]]) });
+  d.loader.index({ ...realLegacyWorldRegistry, chunks });
+
+  const firstPrimary = await d.loader.mountChunk('town-street');
+  assert.equal(firstPrimary.state, 'mounted');
+  const canonicalSupport = d.support.size;
+  assert.ok(canonicalSupport > 0, 'the canonical town-street S lease is live');
+  assert.equal(d.loader.getSlot('town-street')!.mounted!.roots[0]!.name,
+    'uw.town.town-street.original-town-walk.01.i01');
+
+  for (const chunk of chunks.filter(c => c.chunkId !== 'town-street')) {
+    for (let cycle = 0; cycle < 3; cycle++) {
+      const mounted = await d.loader.mountChunk(chunk.chunkId);
+      assert.equal(mounted.state, 'mounted', `${chunk.chunkId} cycle ${cycle} mounts independently`);
+      assert.equal(d.support.size, canonicalSupport, `${chunk.chunkId} never duplicates canonical S`);
+      assert.equal(d.loader.getSlot(chunk.chunkId)!.mounted!.roots[0]!.name, chunk.instances[0]!.instanceId);
+      assert.equal(d.loader.unmountChunk(chunk.chunkId), true);
+      assert.equal(d.support.size, canonicalSupport, `${chunk.chunkId} retirement preserves canonical S`);
+      assert.equal(d.loader.getSlot(chunk.chunkId)!.mounted, undefined);
+    }
+  }
+
+  const cancelledChunk = chunks.find(c => c.chunkId === 'town-street-lighthouse-242')!;
+  const originalLoad = d.containers.load.bind(d.containers);
+  let signalStarted!: () => void, releaseLoad!: () => void;
+  const started = new Promise<void>(resolve => { signalStarted = resolve; });
+  const gate = new Promise<void>(resolve => { releaseLoad = resolve; });
+  let gateFirstRequest = true;
+  d.containers.load = async (key, options) => {
+    if (key.assetId === cancelledChunk.assets![0]!.assetId && gateFirstRequest) {
+      gateFirstRequest = false; signalStarted(); await gate;
+    }
+    return originalLoad(key, options);
+  };
+  const cancelledMount = d.loader.mountChunk(cancelledChunk.chunkId);
+  await started;
+  assert.equal(d.loader.unmountChunk(cancelledChunk.chunkId), true,
+    'moving out during decode invalidates the stale shard transaction');
+  releaseLoad();
+  assert.equal((await cancelledMount).state, 'unloaded');
+  assert.equal(d.support.size, canonicalSupport, 'cancelled visual-only shard never changes S');
+  assert.equal((await d.loader.mountChunk(cancelledChunk.chunkId)).state, 'mounted',
+    'the same shard retries successfully after cancellation');
+  assert.equal(d.support.size, canonicalSupport);
+  d.loader.unmountChunk(cancelledChunk.chunkId);
+
+  assert.equal(d.loader.unmountChunk('town-street'), true);
+  assert.equal(d.support.size, 0, 'only retiring the canonical owner releases original S');
+  assert.equal((await d.loader.mountChunk('town-street')).state, 'mounted', 'canonical V/S can be reloaded');
+  assert.equal(d.support.size, canonicalSupport);
+  d.loader.exitDomain('town');
+  assert.equal(d.support.size, 0);
+  assert.equal(d.containers.acquireCount, d.containers.releaseCount,
+    'every shard container lease is balanced after domain exit');
+});
+
 test('A15 external mount cancellation listener is detached after a successful transaction', async () => {
   const uri = 'collision/external-abort-lease.json';
   const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
