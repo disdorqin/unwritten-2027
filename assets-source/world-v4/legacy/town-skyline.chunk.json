@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "town-skyline",
+  "domainId": "town",
+  "bounds": {
+    "min": [
+      -800,
+      666,
+      -6
+    ],
+    "max": [
+      1400,
+      2466,
+      809
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-skyline.original-r31-summit.01",
+      "owner": "P0/original-town-skyline",
+      "revision": "3c493f4106cdef18",
+      "kind": "fixed-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-r31-public-skyline.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-skyline.original-r31-summit.01.glb"
+          }
+        ],
+        "materialFamily": "original-r31-skyline",
+        "bounds": {
+          "min": [
+            -1100,
+            -10,
+            -6
+          ],
+          "max": [
+            1100,
+            1790,
+            809
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://original-r31-visual-only",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.town.town-skyline.original-r31-summit.01.i01",
+      "assetId": "uw.town.town-skyline.original-r31-summit.01",
+      "chunkId": "town-skyline",
+      "domainId": "town",
+      "transform": {
+        "position": [
+          300,
+          676,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

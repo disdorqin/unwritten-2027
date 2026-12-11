@@ -247,6 +247,7 @@ function renderDiag(s: SliceState): void {
 function setupCamera(host: EngineHost): Entity {
   const camera = new Entity('slice:camera');
   camera.addComponent('camera', { clearColor: new Color(0.07, 0.09, 0.13) });
+  const normalFarClip=camera.camera!.farClip;
   camera.setPosition(0, 2, 6);
   camera.lookAt(0, 1, 0);
   host.app.root.addChild(camera);
@@ -2049,6 +2050,11 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
+      // The original R31 public horizon is visual only; it never confers
+      // entrance or a support lease. Restore the source camera's horizon
+      // reach only while this original town view is actually resident.
+      const farClip=originalTownActive&&loader.getSlot('town-skyline')?.mounted?.roots.length?2400:normalFarClip;
+      if(camera.camera!.farClip!==farClip)camera.camera!.farClip=farClip;
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);

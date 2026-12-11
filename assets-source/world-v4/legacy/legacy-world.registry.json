@@ -1099,6 +1099,46 @@
       "anchors": [],
       "dependencies": []
     },
+    "uw.town.town-skyline.original-r31-summit.01": {
+      "assetId": "uw.town.town-skyline.original-r31-summit.01",
+      "owner": "P0/original-town-skyline",
+      "kind": "fixed-static",
+      "revision": "3c493f4106cdef18",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-r31-public-skyline.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-skyline.original-r31-summit.01.glb",
+            "byteLength": 214520,
+            "sha256": "3c493f4106cdef18e03b1eeb34f98550c4ab755c848c2e3c8c832c9504329064"
+          }
+        ],
+        "materialFamily": "original-r31-skyline",
+        "bounds": {
+          "min": [
+            -1100,
+            -10,
+            -6
+          ],
+          "max": [
+            1100,
+            1790,
+            809
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://original-r31-visual-only",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
     "uw.town.town-street.original-town-walk.01": {
       "assetId": "uw.town.town-street.original-town-walk.01",
       "owner": "B/legacy-migration",
@@ -2088,6 +2128,7 @@
     "uw.town.town-core.town-fill-south-gate.01": "4114501f9506fefb3821ed88407713da5911402f728570f159f6f869b64a716a",
     "uw.town.town-landmark.coaster-station.01": "7fac594b965fd9d034c389ad0ccb9be5c39a394c395f9e8fbdc173e8548649e0",
     "uw.town.town-landmark.railway-station.01": "4943ea57645227d89af21c736c76d3d284508ca17182b5707ab72fd48992fe85",
+    "uw.town.town-skyline.original-r31-summit.01": "3af68169c52a94a1680f490431f27446a9e24d3455666e0bf3efee070a6dc70a",
     "uw.town.town-street.original-town-walk.01": "d276fb7d4254061afc02cc4b5ce4e37b44147d788c73065a177c1c490bdac97e",
     "uw.town.town-street.original-town-walk.01.subtree-164": "8ed599e2e420f3bba9dc93da94e66fdb597a8660a68ffe2c7745dca6da53191b",
     "uw.town.town-street.original-town-walk.01.subtree-184": "1671b47f2082828fa913709cf3ef941ca65b62b5df1533b19a7be1e4f7d2b9e6",
@@ -3214,6 +3255,51 @@
               -0.5749996304512024,
               -0.17499952018260956,
               6.557499881833792
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-skyline",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          -800,
+          666,
+          -6
+        ],
+        "max": [
+          1400,
+          2466,
+          809
+        ]
+      },
+      "assetIds": [
+        "uw.town.town-skyline.original-r31-summit.01"
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-skyline.original-r31-summit.01.i01",
+          "assetId": "uw.town.town-skyline.original-r31-summit.01",
+          "chunkId": "town-skyline",
+          "domainId": "town",
+          "transform": {
+            "position": [
+              300,
+              676,
+              0
             ],
             "rotation": [
               0,

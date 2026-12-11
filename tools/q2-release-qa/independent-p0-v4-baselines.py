@@ -49,9 +49,12 @@ for old, path in (
 text = text.replace("resolve('../window-b/node_modules/playcanvas')", "resolve('node_modules/playcanvas')")
 text, n = re.subn(
     r"\.\.\.\(.*?\),'--output'",
-    "'tests/browser/p0-independent-birth.spec.ts','--output'",
+    "'tests/browser/p0-independent-birth.spec.ts',"
+    + ("'tests/browser/a-p0-lighthouse-shard.spec.ts'," if case == "D" else "")
+    + "'--output'",
     text,
 )
 assert n == 1, n
 runner.write_text(text, encoding="utf-8")
-sys.exit(subprocess.call(["node", str(runner), "--lighting-day"], cwd=source))
+sys.exit(subprocess.call(["node", str(runner), "--lighting-day",
+                          *(["--verify-package"] if case == "D" else [])], cwd=source))
