@@ -391,12 +391,10 @@ async function main(): Promise<void> {
     const originalPostPlaques=createOriginalPostPlaques(host.app);
     host.deferCleanup(()=>originalTownClock.destroy());
     host.deferCleanup(()=>originalPostPlaques.destroy());
-    let originalTownVisualRoot:typeof host.app.root|undefined;
     const originalWindows=createOriginalTownWindows(host.app);
     host.deferCleanup(originalWindows.destroy);
     const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
-    let windowStreetRoot:Entity|undefined;
-    let windowTavernRoot:Entity|undefined;
+    const windowSources=new Map<string,Entity>();
     const originalTownClouds=createOriginalTownClouds(host.app);
     host.deferCleanup(originalTownClouds.destroy);
     const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
@@ -441,6 +439,23 @@ async function main(): Promise<void> {
       return mode.enabled===true?loadOriginalTourSelection(AbortSignal.timeout(20_000)):undefined;
     })():undefined;
     if(originalTourSelection)registry=retireMisplacedTourStation(registry,originalTourSelection.registry);
+    // Authored placement IDs, not load partitions, identify the exact art.
+    // Node suffixes are the source GLB root IDs in town-walk-subtrees.index.json.
+    const streetPlacement='uw.town.town-street.original-town-walk.01.i01';
+    const tavernInteriorPlacement='uw.town.town-core.tavern-captured.01.i01';
+    const streetSubtrees:Readonly<Record<string,number>>={
+      'post-office':164,memorial:184,'long-hall':201,cabins:204,'lantern-workshop':207,lighthouse:242,
+    };
+    const placementOwners=new Map(registry.chunks.flatMap(c=>c.instances.map(i=>[i.instanceId,c.chunkId] as const)));
+    const mountedPlacement=(instanceId:string)=>{
+      const owner=placementOwners.get(instanceId);
+      return owner?loader.getSlot(owner)?.mounted?.roots.find(r=>r.name===instanceId):undefined;
+    };
+    const streetMount=(name:string)=>{
+      const rootId=streetSubtrees[name];
+      const shard=rootId===undefined?undefined:streetPlacement+'.node-'+rootId;
+      return mountedPlacement(shard&&placementOwners.has(shard)?shard:streetPlacement);
+    };
     loader.index(registry);
     if(originalTourSelection)loader.indexVerifiedSelection(originalTourSelection);
     if(officeSelection)loader.indexVerifiedSelection(officeSelection);
@@ -2025,28 +2040,21 @@ async function main(): Promise<void> {
       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
       if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
-      const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
-      lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
-      const originalTownVisual=legacyFinal&&!deviceWasLost?streetRoot:undefined;
-      if(originalTownVisual!==originalTownVisualRoot){
-        originalTownVisualRoot=originalTownVisual;
-        try{originalTownClock.attach((originalTownVisual?.findByName('clocktower')??undefined) as typeof host.app.root|undefined);}catch(e){say(state,'原钟楼动态恢复失败：'+String(e));}
-        try{originalPostPlaques.attach((originalTownVisual?.findByName('post-office')??undefined) as typeof host.app.root|undefined);}catch(e){say(state,'原邮局铭牌恢复失败：'+String(e));}
-      }
+      lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
+      const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
+      const originalBuilding=(id:string)=>(originalTownActive
+        ?(id==='tavern'?mountedPlacement(tavernInteriorPlacement):streetMount(id))?.findByName(id)
+        :undefined) as Entity|undefined;
+      try{originalTownClock.attach(originalBuilding('clocktower'));}catch(e){say(state,'原钟楼动态恢复失败：'+String(e));}
+      try{originalPostPlaques.attach(originalBuilding('post-office'));}catch(e){say(state,'原邮局铭牌恢复失败：'+String(e));}
       originalTownClock.update(presence.townEnvironment?.epochMs);
-      // Both companions use the existing mounted asset's original local frame.
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
         worldGroundReady&&!transportLocked&&!document.hidden,dt);
-      const nextWindowStreet=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town'?streetRoot:undefined;
-      const nextWindowTavern=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town'
-        ?loader.getSlot('town-core')?.mounted?.roots.find(r=>r.name==='uw.town.town-core.tavern-captured.01.i01'):undefined;
-      if(nextWindowStreet!==windowStreetRoot){windowStreetRoot=nextWindowStreet;
-        for(const r of originalWindowSites.filter(r=>r.id!=='tavern')){
-          try{originalWindows.attach(r.id,(windowStreetRoot?.findByName(r.id)??undefined) as Entity|undefined);}catch(e){say(state,'原窗户接线失败 '+r.id+'：'+String(e));}
-        }
-      }
-      if(nextWindowTavern!==windowTavernRoot){windowTavernRoot=nextWindowTavern;
-        try{originalWindows.attach('tavern',(windowTavernRoot?.findByName('tavern')??undefined) as Entity|undefined);}catch(e){say(state,'原酒馆窗户接线失败：'+String(e));}
+      for(const {id} of originalWindowSites){
+        const source=originalBuilding(id);
+        if(source===windowSources.get(id))continue;
+        if(source)windowSources.set(id,source);else windowSources.delete(id);
+        try{originalWindows.attach(id,source);}catch(e){say(state,'原窗户接线失败 '+id+'：'+String(e));}
       }
       originalWindows.update(dt,calmWindows.matches);
       originalTownClouds.update(presence.townEnvironment,legacyFinal&&presence.currentDomain==='town'&&
