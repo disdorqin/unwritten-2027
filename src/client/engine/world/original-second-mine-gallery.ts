@@ -15,7 +15,7 @@ export const originalGalleryPins=Object.freeze({
 export const secondMineGalleryChunk='original-second-mine-gallery-r1';
 const domainId=secondShaftDomain,chunkId=secondMineGalleryChunk,assetId=chunkId+'.asset',instanceId=chunkId+'.scene';
 export async function loadOriginalSecondMineGallery(signal:AbortSignal,station:SupportSurfaceProvider,get=async(u:string,s:AbortSignal)=>{const r=await fetch(u,{signal:s});if(!r.ok)throw Error('second mine gallery '+r.status);return r.arrayBuffer()}){
- if(station.chunkId!==secondShaftChunk||station.domainId!==domainId||station.sourceResource?.sha256!==originalSecondShaftPins.exitSupport.sha256)throw Error('second mine gallery missing exact station owner');
+ if(station.chunkId!==secondShaftChunk||station.domainId!==domainId||station.sourceResource==='inline'||station.sourceResource?.sha256!==originalSecondShaftPins.exitSupport.sha256)throw Error('second mine gallery missing exact station owner');
  const {visual,support,headroom}=originalGalleryPins;
  const read=async(pin:typeof support)=>{const bytes=await get(pin.uri+'?v='+pin.sha256,signal);signal.throwIfAborted();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');if(bytes.byteLength!==pin.bytes||hash!==pin.sha256)throw Error('second mine gallery support pin mismatch');return bytes;};
  const [bytes,headBytes]=await Promise.all([read(support),read(headroom)]);
