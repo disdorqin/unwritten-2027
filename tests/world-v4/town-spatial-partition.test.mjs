@@ -59,4 +59,11 @@ test('authored town-walk roots become tight visual areas while preserving the on
   assert.equal(new Set(index.parts.flatMap(p => p.sourceNodeIds)).size, index.sourceNodes - 1,
     'all authored nodes are covered except the source scene container represented by preserved shard roots');
   assert.equal(index.parts.reduce((n, p) => n + p.sourceNodeIds.length, 0), index.sourceNodes - 1);
+  const lighthouse = walk.find(c => c.chunkId === 'town-street-lighthouse-242');
+  assert.equal(lighthouse?.instances[0]?.instanceId, `${before.instanceId}.node-242`);
+  const lighthouseBytes = readFileSync(new URL('../../assets-source/world-v4/legacy/glb/town-walk-subtrees/lighthouse-242.glb', import.meta.url));
+  assert.notEqual(lighthouseBytes.indexOf(Buffer.from('lighthouse-beacon')), -1, 'original dynamic beacon anchor name survives the shard');
+  const adapterPatch = readFileSync(new URL('../../tools/f4-handoff/a-p0-streaming-adapter.patch', import.meta.url), 'utf8');
+  assert.match(adapterPatch, /getSlot\('town-street-lighthouse-242'\).*node-242/,
+    'shared adapter binds the original beacon effect to its streamed root');
 });
