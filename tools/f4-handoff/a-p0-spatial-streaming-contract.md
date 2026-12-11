@@ -475,5 +475,25 @@ domain exit balanced every acquired container reference. A delayed lighthouse
 visual decode was then cancelled by unmount, observed as `unloaded` without S
 mutation, and retried to a clean `mounted` state. Focused result: `1/1 PASS` via
 `node --import tsx --test --test-name-pattern='A60 authored town-walk shards' tests/world-v4/runtime.test.ts`.
-This covers local transaction lifecycle, not a Presence disconnect/reconnect or
-full browser eviction/re-entry soak; those remain F7 integration gates.
+This covers local transaction lifecycle; the browser transport recovery check is
+recorded in the follow-up below. A full browser eviction/re-entry soak remains
+an F7 integration gate.
+
+#### Presence transport recovery with retained spatial leases (2026-12-11)
+
+Added a formal-browser regression that closes the active Presence WebSocket with
+an isolated test code, observes `reconnecting`/`off`, then allows the real client
+to recover through its supported HTTP-poll fallback. At both the disconnected
+and recovered states the original street support query remained valid, the
+canonical street and lighthouse shard remained mounted, and the beacon stayed
+bound; no page or HTTP errors. The observed recovered state is `polling` (not a
+re-established WebSocket), so this specifically proves the app's fallback
+reconnect path and retained visual/S residency, not a live-network outage or
+WS-to-WS recovery.
+
+Test: `tests/browser/a-p0-streaming-reconnect.spec.ts`, selected by
+`node tests/browser/d-a01-run-isolated.mjs --p0-reconnect`. Retained evidence:
+`.evidence/managed-temp/run-ecf040f750fc4a448208e6fdbd057499/`
+(`scratch_removed:true`); JSON SHA-256
+`6f8097e9de226b6eb15a2eb3cc58c813ab93a6b4e4ed2289fbf718f56144b5a2`, PNG SHA-256
+`2f5ea7b64b0a6334f33c7160e662915fd24c145e19b0b5e3b4e0dfb4b69bb8e9`.
