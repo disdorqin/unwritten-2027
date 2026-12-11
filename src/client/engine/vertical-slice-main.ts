@@ -394,7 +394,6 @@ async function main(): Promise<void> {
     const originalWindows=createOriginalTownWindows(host.app);
     host.deferCleanup(originalWindows.destroy);
     const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
-    const windowSources=new Map<string,Entity>();
     const originalTownClouds=createOriginalTownClouds(host.app);
     host.deferCleanup(originalTownClouds.destroy);
     const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
@@ -455,6 +454,14 @@ async function main(): Promise<void> {
       const rootId=streetSubtrees[name];
       const shard=rootId===undefined?undefined:streetPlacement+'.node-'+rootId;
       return mountedPlacement(shard&&placementOwners.has(shard)?shard:streetPlacement);
+    };
+    const townBuildingMounts=new Map<string,Entity>();
+    const reconcileTownBuilding=(key:string,id:string,active:boolean,bind:(node:Entity|undefined)=>void)=>{
+      const root=active?(id==='tavern'?mountedPlacement(tavernInteriorPlacement):streetMount(id)):undefined;
+      if(root===townBuildingMounts.get(key))return;
+      if(root)townBuildingMounts.set(key,root);else townBuildingMounts.delete(key);
+      try{bind(root?.findByName(id) as Entity|undefined);}
+      catch(e){say(state,'原建筑动态接线失败 '+id+'：'+String(e));}
     };
     loader.index(registry);
     if(originalTourSelection)loader.indexVerifiedSelection(originalTourSelection);
@@ -2042,20 +2049,12 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
-      const originalBuilding=(id:string)=>(originalTownActive
-        ?(id==='tavern'?mountedPlacement(tavernInteriorPlacement):streetMount(id))?.findByName(id)
-        :undefined) as Entity|undefined;
-      try{originalTownClock.attach(originalBuilding('clocktower'));}catch(e){say(state,'原钟楼动态恢复失败：'+String(e));}
-      try{originalPostPlaques.attach(originalBuilding('post-office'));}catch(e){say(state,'原邮局铭牌恢复失败：'+String(e));}
+      reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
+      reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
         worldGroundReady&&!transportLocked&&!document.hidden,dt);
-      for(const {id} of originalWindowSites){
-        const source=originalBuilding(id);
-        if(source===windowSources.get(id))continue;
-        if(source)windowSources.set(id,source);else windowSources.delete(id);
-        try{originalWindows.attach(id,source);}catch(e){say(state,'原窗户接线失败 '+id+'：'+String(e));}
-      }
+      for(const {id} of originalWindowSites)reconcileTownBuilding('windows:'+id,id,originalTownActive,source=>originalWindows.attach(id,source));
       originalWindows.update(dt,calmWindows.matches);
       originalTownClouds.update(presence.townEnvironment,legacyFinal&&presence.currentDomain==='town'&&
         worldGroundReady&&!params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
