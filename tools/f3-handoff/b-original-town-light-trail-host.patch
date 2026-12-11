@@ -1,0 +1,58 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -52,3 +52,5 @@
+ import { bootstrap, type EngineHost } from './bootstrap';
+ import { SupportIndex } from './physics/support';
++import {createOriginalTownLightTrail} from './world/original-town-light-trail';
++import {createTerrainGrid} from '../../../tools/voxel-tavern/town-blockout/terrain';
+ import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
+@@ -446,3 +448,7 @@
+     const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
+     host.deferCleanup(townGround.destroy);
++    const trailGrid=createTerrainGrid({samples:preparedTownTerrain.samples});
++    let trailStorage:Storage|undefined;try{trailStorage=localStorage;}catch{/* original local progress is optional */}
++    const townLightTrail=createOriginalTownLightTrail(host.app,support,trailGrid.heightAt,trailStorage);
++    host.deferCleanup(townLightTrail.destroy);
+     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
+@@ -641,3 +647,4 @@
+       coveredWarmAbort?.abort();normalWarmup.cancel();render.invalidatePrewarmCoverage();
+       contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();craterWorkshops.clear();
++      townLightTrail.syncMounted(()=>false);
+       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
+@@ -1214,3 +1221,8 @@
+     host.deferCleanup(craterPackHud.dispose);
++    const originalTrailOffer=()=>{
++      const p=sim.pose;
++      const s=townLightTrail.offer(presence.currentDomain,p,legacyFinal&&worldGroundReady&&p.grounded&&!presence.legacyTransportLocked&&!sim.needsEscape);
++      return s&&certifiedPortalFoot('town',p)!==undefined?s:undefined;
++    };
+     const triggerInteraction = () => {
+       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+@@ -1293,3 +1305,7 @@
+       }
+       if (presence.currentDomain !== 'town') return false;
++      const trail=originalTrailOffer();
++      if(trail&&townLightTrail.activate(trail.id,'town',sim.pose,true)){
++        const progress=townLightTrail.progress();say(state,trail.label+'已点亮 · '+progress.lit+' / '+progress.total+'（本机记忆）');return true;
++      }
+       const binding = state.nearbyInteraction;
+@@ -1642,3 +1658,8 @@
+       sim.setDomainId(presence.currentDomain);
+       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
++      if(frame%6===0){
++        const showTrail=legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
++        townLightTrail.syncMounted((e,n)=>showTrail&&townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,trailGrid.heightAt(e,n)+.12));
++        const env=presence.townEnvironment;townLightTrail.update(env?.epochMs??NaN,env?.dawnEpoch);
++      }
+       // A changing visual LOD must not freeze an already grounded player.
+@@ -1913,3 +1934,4 @@
+         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
++        const trailLight=canInteract?originalTrailOffer():undefined;
+         const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
+           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
+@@ -1923,3 +1945,3 @@
+           passport?'E · '+passport[5]:
+-          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
++          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : trailLight ? 'E · 点亮'+trailLight.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+         paintInteraction(label,winch?.turns);

@@ -55,4 +55,11 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - **F7 收件使用 tools/f3-handoff/u-original-deep-host.patch，替代上一批 u-original-city-corridor-host.patch，不要两份叠加。** 对7f1ab0d1715969958776993c0f48229443cbf025的15段原文逐行核验及git apply --stat；包含已过门城、两连廊、宝库，共21新增HTTP验包项，shared pins纯数据；两连廊均须相邻真实资源元数据闭合，实际进入仍需原源足和准备租约。动态GLB在off-scene instantiate回调即设默认关门；宝库私有状态失效冻结行走及足点上传，不能在失去S时穿入宝库。总控实际应用及TS/build/普通入口真机未验证。原守卫身躯阶段颜色变化仍待像素对照。
 - 余项：首井晶洞原V/S闭合、泵房/渡船普通宿主余补丁、同一真实访客自然剧情含锻造与导航核心/返程、全图性能及正式版验收。只推U线，不改正式发布。
 
+## 第六批：三线纠偏令下的原 3.6 小镇内容首件（总控 25e29a990）
+- 接任B线，按最新第12节优先保真小镇；A唯一公共架构写者、F7唯一宿主及合流写者。U线既有70c68d567和完整深层补丁继续等待审收，未丢弃；晶洞已核原5577可见实例、55 mesh，实际矿壁切口及新旧V/S互斥尚未完成，暂停扩建，不能开放入口。
+- 原town-lights.ts在dbd2c6e01和25e29a990的blob均为229a9165af08efd69b77c32eceb136ad4eeb2cd1；当前compiled registry无town-lights条目、正常引擎无原灯路运行时。实现original-town-light-trail.ts：7原灯位/105原方块，按原ground height、变换、线性RGB、昼夜与仪式band驱动；每灯一mesh、无新增point light，颜色不变不上传。保留原本机进度key，不扩展服务器奖励。原.55m平面阻挡随地表V/S租约生灭、不得提供地板。未声称完整仪式、原book UI/视角转向或寒冷机制已迁移。
+- 新旧专项6/6：node --import tsx --test --test-force-exit tests/world-v4/u-original-town-light-trail.test.ts tests/town-blockout-lights.test.ts。105/105源builder矩阵/颜色，5级昼夜、5个仪式band、租约卸载及原本机进度测试通过。尚无真机GPU色彩/实际玩家点亮、普通宿主及全量tsc/build证据。
+- F7收件 tools/f3-handoff/b-original-town-light-trail-host.patch（25e29a990基线8段，git apply --check与--stat通过）。接真实preparedTownTerrain.samples、当前V/S与正常E/触控入口。只在当前已具备细地表V/S的灯位挂载；配合A近场划分调整保留策略，不声称远景灯路全程可见。此补丁和原地下深层补丁互补，最终由F7合流。未修改公共loader/registry/main/部署。
+- 原保真78项门仍未过：冻结清单不能以导出数量或专项测试伪填verified；F7需审收V雪等既有证据，B继续按实际缺件恢复，优先原出生区及原动态效果。
+
 状态：继续施工；正式版未过门，不建议晋升。
