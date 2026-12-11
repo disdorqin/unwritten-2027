@@ -62,9 +62,11 @@ export async function loadOriginalRiverCenter(signal:AbortSignal,banks:ReadonlyM
  return {registry,visualDependencies:new Map<string,readonly VerifiedVisualPin[]>([[shell.uri,[shell]],[water.uri,[water]]]),sourceGridSurfaces:new Map([[chunkId,surface]])};
 }
 type Root={name:string;enabled:boolean;setLocalPosition(x:number,y:number,z:number):unknown};
+const shownLevel=new WeakMap<Root,string>();
 export function syncOriginalRiverWater(roots:readonly Root[]|undefined,water:AcceptedUndergroundWaterSnapshot|undefined){
  const root=roots?.find(r=>r.name===originalRiverWaterRoot);if(!root)return false;
  const level=water?.level??'high';
- root.enabled=level!=='low';root.setLocalPosition(frame.east,h+(level==='mid'?-.24:-.025),-frame.north);
+ if(shownLevel.get(root)===level)return true;
+ shownLevel.set(root,level);root.enabled=level!=='low';root.setLocalPosition(frame.east,h+(level==='mid'?-.24:-.025),-frame.north);
  return true;
 }

@@ -1,0 +1,94 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -1,2 +1,6 @@
+-import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
++import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
++import {loadOriginalR30Corridors} from './world/original-r30-corridors';
++import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
++import {originalDepthPortal} from './world/original-depth-portals';
++import {syncOriginalWarriorForgeArt} from './world/original-warrior-forge-art';
+ import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
+@@ -394,3 +398,3 @@
+       assetBaseUrl: sliceBase,
+-      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk]),criticalMountTimeoutMs:90_000,
++      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk,originalWarriorCityChunk]),criticalMountTimeoutMs:90_000,
+       fetchSidecar: createHostSidecarFetch(sliceBase),
+@@ -722,3 +726,17 @@
+     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
+-    const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
++    const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
++    const cityDomain='underground/warrior-city',firstDepthLink='underground/link/minus140-to-minus165';
++    const depthIndexed=new Set<string>();
++    // Known saved domains are not traversal permissions. Only the first link
++    // is offered until its two real receiving rooms are indexed.
++    if(normalMountain){admittedDomains.add(cityDomain);admittedDomains.add(firstDepthLink);}
++    const depthRouteActive=()=>presence.currentDomain===cityDomain||presence.currentDomain===firstDepthLink;
++    const tryDepthCorridors=mountainIntakeGate(()=>loadOriginalR30Corridors({signal:mountainAbort.signal}),selection=>{
++      if(mountainAbort.signal.aborted)return;
++      loader.indexVerifiedSelection(selection);depthIndexed.add(firstDepthLink);
++    },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下连接廊未就绪：'+String(e));});
++    const tryWarriorCity=mountainIntakeGate(()=>loadOriginalWarriorCity(mountainAbort.signal),selection=>{
++      if(mountainAbort.signal.aborted)return;
++      loader.indexVerifiedSelection(selection);depthIndexed.add(cityDomain);
++    },e=>{if(!mountainAbort.signal.aborted)say(state,'原武士城未就绪：'+String(e));});
+     // The ordinary host also admits verified metadata lazily. Re-read only
+@@ -1274,3 +1292,3 @@
+       }
+-      const portal = orbitalDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
++      const portal = orbitalDoor()??depthDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
+       if (portal) {
+@@ -1383,3 +1401,5 @@
+       originalOrbitalDoor(presence.currentDomain,sim.pose,sim.pose.grounded,(domain,p)=>certifiedPortalFoot(domain,p)!==undefined):undefined;
+-    const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
++    const depthDoor=()=>normalMountain?originalDepthPortal({domain:presence.currentDomain,foot:sim.pose,grounded:sim.pose.grounded,locked:presence.legacyTransportLocked,
++      admitted:domain=>domain===secondShaftDomain?!!installedRiverBanks:depthIndexed.has(domain),sourceReady:portalSourceStillReady}):undefined;
++    const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
+       if((portal.portalId==='original-s1-to-docking'||portal.portalId==='original-docking-to-s1')&&orbitalDoor()?.portalId!==portal.portalId)return false;
+@@ -1762,4 +1782,4 @@
+       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
+-      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
++      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
+-      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain)){
++      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
+         if(installedSecondStation)void trySecondGallery(performance.now());
+@@ -1769,3 +1789,8 @@
+       }
+-      const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
++      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||depthRouteActive())){
++        void tryDepthCorridors(performance.now());void tryWarriorCity(performance.now());
++      }
++      const forgeRoot=loader.getSlot(originalWarriorCityChunk)?.mounted?.roots.find(r=>r.name===originalWarriorForgeRoot);
++      syncOriginalWarriorForgeArt(forgeRoot,presence.currentDomain===cityDomain?presence.undergroundDeepGameplay?.forge?.heat:undefined);
++      const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
+       let secondLiftEye:ReturnType<typeof syncSecondShaftTravel>;
+@@ -1890,3 +1915,3 @@
+       {
+-        const portal = canInteract ? orbitalDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
++        const portal = canInteract ? orbitalDoor()??depthDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
+           presence.currentDomain, portalSourceStillReady) : undefined;
+diff --git a/tools/start-j-a02-v4-slice.ts b/tools/start-j-a02-v4-slice.ts
+--- a/tools/start-j-a02-v4-slice.ts
++++ b/tools/start-j-a02-v4-slice.ts
+@@ -23,3 +23,5 @@
+ import {originalSecondShaftPins} from '../src/shared/original-second-shaft-pins.js';
+-import {originalGalleryPins,originalRiverBankPins,originalRiverCenterPins,originalFerryPin} from '../src/shared/original-deep-river-pins.js';
++import {originalGalleryPins,originalRiverBankPins,originalRiverCenterPins,originalFerryPin} from '../src/shared/original-deep-river-pins.js';
++import {originalWarriorCityPins} from '../src/shared/original-warrior-city-pins.js';
++import {originalDepthCorridorPins} from '../src/shared/original-depth-corridor-pins.js';
+ import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
+@@ -124,3 +126,3 @@
+ };
+-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin];
++const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins];
+ const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
+diff --git a/tools/verify-v4-package.mjs b/tools/verify-v4-package.mjs
+--- a/tools/verify-v4-package.mjs
++++ b/tools/verify-v4-package.mjs
+@@ -118,3 +118,5 @@
+     ['original-river-center-r1',['shell.glb','water.glb','support.json']],
+-    ['original-river-ferry-r1',['ferry.glb']]
++    ['original-river-ferry-r1',['ferry.glb']],
++    ['original-warrior-city-r1',['span.glb','0.glb','1.glb','2.glb','3.glb','4.glb','5.glb','forge.glb','support.json']],
++    ['original-r30-corridors-r1',['envelope.json','registry.json','minus140-to-minus165.glb','minus140-to-minus165.collider.json','minus165-to-minus190.glb','minus165-to-minus190.collider.json']]
+   ])workfaceFiles.push(...files.map(f=>'/models/world-v4/legacy/'+folder+'/'+f));

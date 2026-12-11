@@ -1,0 +1,43 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -104,3 +104,4 @@
+ import {createTownEnvironmentHost} from './world/town-environment-host';
+ import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
++import {createOriginalStreetLamps} from './world/original-street-lamps';
+ import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+@@ -446,3 +447,8 @@
+     const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
+     host.deferCleanup(townGround.destroy);
++    const originalStreetLamps=createOriginalStreetLamps(host.app,support,camera);
++    host.deferCleanup(originalStreetLamps.destroy);
++    let streetLampTownActive=false;
++    const streetLampReady=(e:number,n:number,h:number)=>legacyFinal&&streetLampTownActive&&
++      townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
+     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
+@@ -520,6 +526,7 @@
+       for (const [chunkId, bounds] of northRidgeScopes) {
+         if (!mountedIds.has(chunkId) || northRidgeLeases.has(chunkId)) continue;
+         northRidgeLeases.set(chunkId, support.registerSurface(createNorthRidgeTerrainSupportProvider(chunkId, bounds)));
+       }
++      originalStreetLamps.syncMounted(streetLampReady);
+     };
+     host.deferCleanup(() => syncTerrainLeases(new Set()));
+@@ -641,3 +648,4 @@
+       coveredWarmAbort?.abort();normalWarmup.cancel();render.invalidatePrewarmCoverage();
+       contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();craterWorkshops.clear();
++      streetLampTownActive=false;originalStreetLamps.syncMounted(()=>false);
+       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
+@@ -1642,3 +1650,6 @@
+       sim.setDomainId(presence.currentDomain);
+       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
++      const streetLampNextActive=presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority;
++      if(streetLampNextActive!==streetLampTownActive||frame%6===0){streetLampTownActive=streetLampNextActive;
++        originalStreetLamps.syncMounted(streetLampReady);}
+       // A changing visual LOD must not freeze an already grounded player.
+@@ -1951,3 +1962,5 @@
+       const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+       lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
++      originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
++        worldGroundReady&&!transportLocked&&!document.hidden,dt);
+       // Do not contaminate closed resource diagnostics or another world's look.

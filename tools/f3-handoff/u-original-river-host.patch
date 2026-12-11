@@ -1,0 +1,222 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -1,2 +1,9 @@
+ import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
++import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
++import {loadOriginalRiverBanks,originalRiverNearChunk,originalRiverPumpRoot} from './world/original-river-banks';
++import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
++import {originalFerryOffer,originalFerryChunk,originalFerryRoot,prepareOriginalFerryArrival,originalFerryCommitMatches} from './world/original-ferry-interaction';
++import {originalFerrySelection,syncOriginalFerryArt} from './world/original-ferry-selection';
++import {originalPumpOffer,syncOriginalPumpArt} from './world/original-pump-interaction';
++import {createOriginalPumpInput} from './player/original-pump-input';
+ import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
+@@ -730,6 +737,20 @@
+     let installedBed:import('./physics/support').SupportSurfaceProvider|undefined;
+-    const trySecondShaft=mountainIntakeGate(()=>loadOriginalSecondShaft(mountainAbort.signal),selection=>{
+-      if(mountainAbort.signal.aborted)return;
+-      loader.indexVerifiedSelection(selection);admittedDomains.add(secondShaftDomain);
+-    },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二井下口未就绪：'+String(e));});
++    let installedSecondStation:import('./physics/support').SupportSurfaceProvider|undefined;
++    let installedSecondGallery:import('./physics/support').SupportSurfaceProvider|undefined;
++    const trySecondShaft=mountainIntakeGate(()=>loadOriginalSecondShaft(mountainAbort.signal),selection=>{
++      if(mountainAbort.signal.aborted)return;
++      loader.indexVerifiedSelection(selection);installedSecondStation=selection.sourceGridSurfaces.get(secondShaftChunk);admittedDomains.add(secondShaftDomain);
++    },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二井下口未就绪：'+String(e));});
++    const trySecondMineGallery=mountainIntakeGate(()=>loadOriginalSecondMineGallery(mountainAbort.signal,installedSecondStation!),selection=>{
++      if(mountainAbort.signal.aborted)return;
++      loader.indexVerifiedSelection(selection);installedSecondGallery=selection.sourceGridSurfaces.get(secondMineGalleryChunk);
++    },e=>{if(!mountainAbort.signal.aborted)say(state,'原铁廊未就绪：'+String(e));});
++    const tryOriginalRiver=mountainIntakeGate(async()=>{
++      const signal=mountainAbort.signal,banks=await loadOriginalRiverBanks(signal,installedSecondGallery!);
++      const middle=await loadOriginalRiverCenter(signal,banks.sourceGridSurfaces,()=>presence.undergroundPump?.river);
++      const ferry=originalFerrySelection();signal.throwIfAborted();
++      return {registry:{schemaVersion:1,domainId:secondShaftDomain,chunks:[...banks.registry.chunks,...middle.registry.chunks,...ferry.registry.chunks]},
++        visualDependencies:new Map([...banks.visualDependencies,...middle.visualDependencies,...ferry.visualDependencies]),
++        sourceGridSurfaces:new Map([...banks.sourceGridSurfaces,...middle.sourceGridSurfaces])};
++    },selection=>{if(!mountainAbort.signal.aborted)loader.indexVerifiedSelection(selection);},e=>{if(!mountainAbort.signal.aborted)say(state,'原暗河资源未就绪：'+String(e));});
+     const tryFirstBed=mountainIntakeGate(()=>loadOriginalFirstBed(mountainAbort.signal),selection=>{
+@@ -891,2 +912,8 @@
+       onWorldDomainTransferAccepted: reply => {
++        if(originalFerryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply)&&portalLease?.ready()&&portalLease.commit({domainId:reply.domain,...reply.landing})){
++          normalWarmup.cancel();joinedRevision=reply.revision;groundingMode='authoritative';input.release('ferry-landing');
++          sim.setDomainId(reply.domain);sim.teleport(reply.landing);sim.restoreHeading(reply.landing.yaw);
++          previousStreamPose={east:reply.landing.east,north:reply.landing.north,height:reply.landing.height};
++          streamElapsedSeconds=0;lastStreamFrame=-12;worldGroundReady=false;releasePortalLease();return;
++        }
+         // Server acceptance is the only source of this transition. Keep the
+@@ -992,4 +1019,15 @@
+       schedule:(f,ms)=>{const timer=window.setTimeout(f,ms);return ()=>window.clearTimeout(timer); }});
+-    let winchPointer:number|undefined;
+-    const stopWinch=()=>{winchInput.stop();winchPointer=undefined;};
++    const pumpArt=()=>loader.getSlot(originalRiverNearChunk)?.mounted?.roots.find(r=>r.name===originalRiverPumpRoot);
++    const pumpOffer=()=>{
++      if(coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending||!worldGroundReady||sim.needsEscape)return;
++      const root=pumpArt();
++      return originalPumpOffer({domain:presence.currentDomain,view:presence.undergroundPump,pose:sim.pose,locked:presence.legacyTransportLocked,
++        certified:()=>certifiedPortalFoot(presence.currentDomain,sim.pose)!==undefined,
++        mounted:node=>!!root?.enabled&&root.findByName(node)?.enabled===true});
++    };
++    const pumpInput=createOriginalPumpInput({offer:()=>input.state.active?pumpOffer()?.intent:undefined,view:()=>presence.undergroundPump,
++      send:i=>presence.requestUndergroundPump(i),release:i=>presence.releaseUndergroundPump(i),now:()=>performance.now(),
++      schedule:(f,ms)=>{const timer=window.setTimeout(f,ms);return ()=>window.clearTimeout(timer);}});
++    let winchPointer:number|undefined;
++    const stopWinch=()=>{winchInput.stop();pumpInput.stop();winchPointer=undefined;};
+     const releaseProtectedControls = () => {
+@@ -1179,2 +1217,21 @@
+     host.deferCleanup(craterPackHud.dispose);
++    const ferryArt=()=>loader.getSlot(originalFerryChunk)?.mounted?.roots.find(r=>r.name===originalFerryRoot);
++    const ferryOffer=()=>{
++      if(coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
++      const domain=presence.currentDomain,p=sim.pose,view=presence.undergroundFerry;
++      return originalFerryOffer({domain,view,locked:presence.legacyTransportLocked,foot:p,
++        certified:()=>worldGroundReady&&!sim.needsEscape&&certifiedPortalFoot(domain,p)!==undefined,
++        artReady:()=>!!ferryArt()?.enabled});
++    };
++    const operateFerry=async(offer:NonNullable<ReturnType<typeof ferryOffer>>)=>{
++      if(!offer.target)return presence.requestUndergroundFerry(offer.intent);
++      const domain=presence.currentDomain,revision=presence.domainRevisionValue;
++      const current=()=>!disposed&&!recoveringAuthority&&!document.hidden&&!deviceWasLost&&presence.currentDomain===domain&&presence.domainRevisionValue===revision&&presence.undergroundFerry?.revision===offer.intent.expectedRevision&&!presence.legacyTransportLocked&&!!ferryArt()?.enabled;
++      pendingTransferDomain=domain;input.release();let sent=false;
++      try{
++        const ready=await prepareDomainTarget(domain,offer.target,current,'ferry');
++        if(!ready||!current()||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||certifiedPortalFoot(domain,sim.pose)===undefined)return false;
++        sent=presence.requestUndergroundFerry(offer.intent);return sent;
++      }finally{pendingTransferDomain=undefined;if(!sent)releasePortalLease();}
++    };
+     const triggerInteraction = () => {
+@@ -1190,2 +1247,3 @@
+       }
++      const ferry=ferryOffer();if(ferry){void operateFerry(ferry).then(sent=>{if(!sent)say(state,'渡船请求未受理。');}).catch(e=>say(state,'渡船请求异常：'+String(e)));return true;}
+       if(presence.legacyTransportLocked){
+@@ -1199,2 +1257,3 @@
+       if(!worldGroundReady)return false;
++      const pump=pumpOffer();if(pump){if(pump.intent.hold)return false;if(!presence.requestUndergroundPump(pump.intent))say(state,'泵房操作未受理。');return true;}
+       const workshop=craterOffer();
+@@ -1266,2 +1325,5 @@
+       if (!acceptsGameplayKey(event,canvas) || event.repeat || event.code !== 'KeyE' || !state.input.state.active) return;
++      if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&pumpOffer()?.intent.hold){
++        if(pumpInput.begin())event.preventDefault();return;
++      }
+       if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
+@@ -1277,5 +1339,5 @@
+     const winchDown=(event:PointerEvent)=>{
+-      if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active())return;
+-      input.resumeFromUserGesture();
+-      if(winchInput.begin()){
++      if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active()||pumpInput.active())return;
++      input.resumeFromUserGesture();
++      if(pumpOffer()?.intent.hold?pumpInput.begin():winchInput.begin()){
+         winchPointer=event.pointerId;shaftWinch.setPointerCapture?.(event.pointerId);event.preventDefault();
+@@ -1496,2 +1558,12 @@
+       const current=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.protectedArrival:undefined;
++      if(a.receipt?.kind==='ferry')return prepareOriginalFerryArrival(a,{
++        readCurrent:current,
++        prepare:async()=>{
++          let ready=portalLease?.ready()===true&&protectedTargetReady('ferry',a.targetDomain,a.foot,portalLease)&&sameProtectedArrival(a,current());
++          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()),'ferry');}
++          if(ready)preparedProtectedArrival=a;return ready;
++        },
++        release:()=>{if(!recoveringAuthority)releasePortalLease();},
++        request:()=>presence.requestProtectedArrival(a),
++      }).finally(()=>{preparedProtectedArrival=undefined;pendingTransferDomain=undefined;});
+       if(a.receipt?.kind==='reconnect-fire')return prepareOriginalMineRecovery(a,{
+@@ -1727,2 +1799,10 @@
+       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
++      const secondMineActive=normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain);
++      if(secondMineActive&&installedSecondStation)void trySecondMineGallery(performance.now());
++      if(secondMineActive&&installedSecondGallery)void tryOriginalRiver(performance.now());
++      if(secondMineActive){
++        const pump=presence.undergroundPump;
++        syncOriginalPumpArt(pumpArt(),pump);
++        syncOriginalRiverWater(loader.getSlot(originalRiverCenterChunk)?.mounted?.roots,pump?.river);
++      }
+       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
+@@ -1870,3 +1950,5 @@
+         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
+-        const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
++        const ferry=ferryOffer(),pump=pumpOffer(),pumpHold=pump?.intent.hold===true;
++        const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
++          ferry?ferry.label:pump?pump.label:
+           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
+@@ -1880,3 +1962,3 @@
+           workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+-        paintInteraction(label,winch?.turns);
++        paintInteraction(label,pumpHold?3*(presence.undergroundPump?.pumpedMs??0)/5200:winch?.turns,pumpHold?'pump':'winch');
+       }
+@@ -1902,3 +1984,5 @@
+       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
+-      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
++      const fv=presence.undergroundFerry;
++      const bf=syncOriginalFerryArt(loader.getSlot(originalFerryChunk)?.mounted?.roots,fv),ferryEye=presence.legacyTransportLocked?bf:undefined;
++      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
+@@ -1938,3 +2022,3 @@
+         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
+-           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation))return release();
++           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
+         // A locked survival reconnect is not a walking grant. Reveal its
+diff --git a/src/client/engine/network/formal-presence.ts b/src/client/engine/network/formal-presence.ts
+--- a/src/client/engine/network/formal-presence.ts
++++ b/src/client/engine/network/formal-presence.ts
+@@ -448,2 +448,22 @@
+   }
++  get undergroundFerry(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.legacyTransport.locked()?this.undergroundMotion.ferryView():undefined;}
++  requestUndergroundFerry(intent:unknown):boolean{
++    const v=this.undergroundFerry;if(!v)return false;
++    const channel=this.poll;if(channel&&(channel.inFlight||!channel.session))return false;
++    if(v.owned){if(!this.undergroundMotion.locked())return false;}
++    else if(this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true))return false;
++    const sent=this.undergroundMotion.requestFerry(intent,m=>this.sendEvent(m));if(sent&&channel)void this.flushPoll(channel);return sent;
++  }
++  get undergroundPump(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()?this.undergroundMotion.pumpView():undefined;}
++  requestUndergroundPump(intent:unknown):boolean{
++    if(!this.undergroundPump||this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady)return false;
++    const channel=this.poll;if(channel&&(channel.inFlight||!channel.session))return false;
++    if(!this.sendPose(0,true))return false;
++    const sent=this.undergroundMotion.requestPump(intent,m=>this.sendEvent(m));if(sent&&channel)void this.flushPoll(channel);return sent;
++  }
++  releaseUndergroundPump(intent:unknown):boolean{
++    const i=intent as {action?:unknown;role?:unknown;hold?:unknown}|undefined;
++    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||!i||i.action!=='pump'||i.role!=='pump'||i.hold!==false)return false;
++    const sent=this.undergroundMotion.requestPump(intent,m=>this.sendEvent(m));if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);return sent;
++  }
+   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
+diff --git a/src/client/engine/player/scene-interaction-hud.ts b/src/client/engine/player/scene-interaction-hud.ts
+--- a/src/client/engine/player/scene-interaction-hud.ts
++++ b/src/client/engine/player/scene-interaction-hud.ts
+@@ -13,5 +13,5 @@
+   let lastPercent: string | undefined;
+-  return (label: string, turns: number | undefined) => {
+-    const mobile = touch(), hasHold = turns !== undefined && Number.isFinite(turns);
+-    const hasAction = !!label && !(mobile && hasHold);
++  return (label: string, turns: number | undefined, kind:'winch'|'pump'='winch') => {
++    const mobile = touch(), hasHold = turns !== undefined && Number.isFinite(turns);
++    const hasAction = !!label && !(mobile && hasHold);
+     show(action, hasAction, mobile ? label.replace(/^E · /, '') : label);
+@@ -19,3 +19,4 @@
+     const percent = hasHold ? Math.floor(Math.max(0, Math.min(3, turns!)) * 100 / 3) : 0;
+-    show(hold, hasHold, hasHold ? (mobile ? '按住绞盘' : '长按 E / 按住绞盘 · '+percent+'%') : '');
++    const name=kind==='pump'?'排水机':'绞盘';
++    show(hold, hasHold, hasHold ? (mobile ? '按住'+name : '长按 E / 按住'+name+' · '+percent+'%') : '');
+     const value = percent+'%';
+@@ -22,5 +23,5 @@
+-    if (hold && value !== lastPercent) {
+-      lastPercent = value;
++    if (hold && kind+value !== lastPercent) {
++      lastPercent = kind+value;
+       hold.style.setProperty('--hold-progress', value);
+-      hold.setAttribute('aria-label', '长按转动首井绞盘 · '+value);
++      hold.setAttribute('aria-label', '长按'+name+' · '+value);
+     }
+diff --git a/tools/verify-v4-package.mjs b/tools/verify-v4-package.mjs
+--- a/tools/verify-v4-package.mjs
++++ b/tools/verify-v4-package.mjs
+@@ -111,2 +111,7 @@
+   workfaceFiles.push(...['lower','middle','upper'].map(f=>'/models/world-v4/weiyang/original-ring-v1/'+f+'.glb'));
++  workfaceFiles.push(...['gallery.glb','support.json','headroom.json'].map(f=>'/models/world-v4/legacy/original-second-mine-gallery-r1/'+f));
++  workfaceFiles.push('/models/world-v4/legacy/original-river-ferry-r1/ferry.glb');
++  workfaceFiles.push(...['bank.glb','pump.glb','support.json'].map(f=>'/models/world-v4/legacy/original-river-near-r1/'+f));
++  workfaceFiles.push(...['bank.glb','support.json'].map(f=>'/models/world-v4/legacy/original-river-far-r1/'+f));
++  workfaceFiles.push(...['shell.glb','water.glb','support.json'].map(f=>'/models/world-v4/legacy/original-river-center-r1/'+f));
+   workfaceFiles.push(...['turnout','weighing','sorting','bellows','calibration'].map(f=>'/models/world-v4/legacy/original-crater-workshops-r1/'+f+'.json'));

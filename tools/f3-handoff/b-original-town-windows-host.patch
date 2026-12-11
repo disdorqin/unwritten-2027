@@ -1,0 +1,55 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -104,3 +104,4 @@
+ import {createTownEnvironmentHost} from './world/town-environment-host';
+ import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
++import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
+ import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+@@ -377,3 +378,8 @@
+     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+     host.deferCleanup(townEnvironmentHost.destroy);
+     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
++    const originalWindows=createOriginalTownWindows(host.app);
++    host.deferCleanup(originalWindows.destroy);
++    const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
++    let windowStreetRoot:Entity|undefined;
++    let windowTavernRoot:Entity|undefined;
+@@ -1202,3 +1208,8 @@
+     };
+     const atPlazaStand=()=>plazaFireworksOffer(presence.currentDomain,sim.pose,()=>certifiedPortalFoot('town',sim.pose)!==undefined);
++    const windowStandReady=(east:number,north:number,height:number)=>certifiedPortalFoot('town',{east,north,height})!==undefined;
++    const windowOffer=()=>legacyFinal&&presence.currentDomain==='town'&&sim.pose.grounded&&worldGroundReady&&
++      !presence.legacyTransportLocked&&!deviceWasLost&&!recoveringAuthority
++      ?originalWindows.offer(sim.pose,windowStandReady):undefined;
++
+     const craterOffer=()=>{
+@@ -1293,4 +1304,8 @@
+       }
+       if (presence.currentDomain !== 'town') return false;
+       const binding = state.nearbyInteraction;
++      if(!binding&&windowOffer()){
++        const opened=originalWindows.interact(sim.pose,windowStandReady);
++        if(opened){say(state,opened.open?'窗户已打开':'窗户已关闭');return true;}
++      }
+       if (!binding || binding.actionId !== 'bell-start') return false;
+@@ -1924,2 +1939,2 @@
+-          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
++          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : canInteract&&windowOffer()?'E · '+windowOffer()!.label:'';
+         paintInteraction(label,winch?.turns);
+@@ -1951,3 +1966,15 @@
+       const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+       lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
++      const nextWindowStreet=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town'?streetRoot:undefined;
++      const nextWindowTavern=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town'
++        ?loader.getSlot('town-core')?.mounted?.roots.find(r=>r.name==='uw.town.town-core.tavern-captured.01.i01'):undefined;
++      if(nextWindowStreet!==windowStreetRoot){windowStreetRoot=nextWindowStreet;
++        for(const r of originalWindowSites.filter(r=>r.id!=='tavern')){
++          try{originalWindows.attach(r.id,(windowStreetRoot?.findByName(r.id)??undefined) as Entity|undefined);}catch(e){say(state,'原窗户接线失败 '+r.id+'：'+String(e));}
++        }
++      }
++      if(nextWindowTavern!==windowTavernRoot){windowTavernRoot=nextWindowTavern;
++        try{originalWindows.attach('tavern',(windowTavernRoot?.findByName('tavern')??undefined) as Entity|undefined);}catch(e){say(state,'原酒馆窗户接线失败：'+String(e));}
++      }
++      originalWindows.update(dt,calmWindows.matches);
+       // Do not contaminate closed resource diagnostics or another world's look.

@@ -4,7 +4,8 @@
 import {parseForgeIntent,parseMaterialStockIntent,parseVaultNavigationIntent,type ForgeIntent,type ForgeOperation,type MaterialStockIntent,type VaultNavigationIntent} from '../../../shared/underground-gameplay-protocol';
 import {parseGuardianIntent,validGuardianView,type GuardianIntent,type GuardianView} from '../../../shared/vault-guardian-protocol';
 import {readCrystalCrossing,readMineGate} from '../../../shared/original-crystal-winch';
-type ForgeView=Readonly<{phase:'materials'|'ready'|'heating'|'outlet';core:'unformed'|'formed'|'installed';revision:number;ownBatch:boolean;boosterOwned:boolean;acceptsHeatingStoke:boolean;stock?:Readonly<{carried:number;stored:number;publicStock:number}>}>;
+export type OriginalForgeHeat=Readonly<{level:number;min:number;max:number}>;
+type ForgeView=Readonly<{heat?:OriginalForgeHeat;phase:'materials'|'ready'|'heating'|'outlet';core:'unformed'|'formed'|'installed';revision:number;ownBatch:boolean;boosterOwned:boolean;acceptsHeatingStoke:boolean;stock?:Readonly<{carried:number;stored:number;publicStock:number}>}>;
 type VaultView=Readonly<{open:boolean;navigationClaimed:boolean}>;
 export type DeepGameplayView=Readonly<{forge?:ForgeView;vault?:VaultView;guardian?:GuardianView;ammo?:number;heldPickaxe:boolean;crystalCrossing?:string;crystalStage?:'closed'|'ajar'|'open'}>;
 export type DeepGameplayIntent=ForgeIntent|MaterialStockIntent|VaultNavigationIntent|GuardianIntent|Readonly<{action:'crystal-gate';operation:'open-crystal';expectedRevision:0}>;
@@ -20,7 +21,9 @@ export function readDeepGameplay(raw:unknown,domain:string):DeepGameplayView|und
   if(['materials','ready','heating','outlet'].includes(String(f.phase))&&['unformed','formed','installed'].includes(String(f.core))&&count(f.revision)&&flag(f.ownBatch)&&flag(f.boosterOwned)&&flag(f.acceptsHeatingStoke)){
    let stock:ForgeView['stock'];
    if(obj(f.stock)&&count(f.stock.carried)&&count(f.stock.stored)&&count(f.stock.publicStock))stock=Object.freeze({carried:f.stock.carried,stored:f.stock.stored,publicStock:f.stock.publicStock});
-   view.forge=Object.freeze({phase:f.phase as ForgeView['phase'],core:f.core as ForgeView['core'],revision:f.revision,ownBatch:f.ownBatch,boosterOwned:f.boosterOwned,acceptsHeatingStoke:f.acceptsHeatingStoke,...(stock?{stock}:{})});
+   let heat:OriginalForgeHeat|undefined;
+   if(obj(f.heat)&&typeof f.heat.level==='number'&&typeof f.heat.min==='number'&&typeof f.heat.max==='number'&&[f.heat.level,f.heat.min,f.heat.max].every(Number.isFinite)&&f.heat.level>=0&&f.heat.level<=1&&f.heat.min>=0&&f.heat.max<=1&&f.heat.min<f.heat.max)heat=Object.freeze({level:f.heat.level,min:f.heat.min,max:f.heat.max});
+   view.forge=Object.freeze({phase:f.phase as ForgeView['phase'],core:f.core as ForgeView['core'],revision:f.revision,ownBatch:f.ownBatch,boosterOwned:f.boosterOwned,acceptsHeatingStoke:f.acceptsHeatingStoke,...(stock?{stock}:{}),...(heat?{heat}:{})});
   }
  }
  if(domain===palace){

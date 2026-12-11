@@ -27,10 +27,12 @@ export function originalPumpOffer(o:{domain:string;view:PumpView|undefined;pose:
 }
 /** Never interpolate authority: only an accepted snapshot drives mechanics. */
 type Node={enabled:boolean;setLocalEulerAngles(x:number,y:number,z:number):unknown;setLocalPosition(x:number,y:number,z:number):unknown};
-type Root={findByName(n:string):Node|null};
+type Root={findByName(n:string):Node|null;findComponents?(kind:'light'):readonly {enabled:boolean}[]};
+const presented=new WeakMap<Root,PumpView|undefined>();
 const degrees=(a:number)=>a*180/Math.PI;
 export function syncOriginalPumpArt(root:Root|undefined,v:PumpView|undefined){
  if(!root)return false;
+ if(presented.has(root)&&presented.get(root)===v)return !!v;
  const cap=root.findByName('pump-removable-maintenance-lid'),block=root.findByName('pump-blockage-stones'),reset=root.findByName('pump-reset-iron-lever'),needle=root.findByName('pump-pressure-needle'),crank=root.findByName('pump-mechanical-hand-crank'),ruler=root.findByName('pump-water-ruler-moving-pointer'),water=root.findByName('pump-gallery-live-water-surface');
  if(!cap||!block||!reset||!needle||!crank||!ruler||!water)return false;
  cap.enabled=!v||v.stage!=='cover-open'&&v.stage!=='blockage-cleared';block.enabled=v?.stage==='cover-open';
@@ -39,5 +41,6 @@ export function syncOriginalPumpArt(root:Root|undefined,v:PumpView|undefined){
  crank.setLocalEulerAngles(0,0,degrees((v?.pumpedMs??0)/1000*Math.PI*1.3));
  ruler.setLocalPosition(0,v?v.water*1.45:1.49,0);
  water.setLocalPosition(0,v?-.18+v.water*1.66:1.48,-17.38);
- return !!v;
+ root.findComponents?.('light').forEach((light,i)=>{light.enabled=!!v&&i<2;});
+ presented.set(root,v);return !!v;
 }
