@@ -1,0 +1,20 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -104,3 +104,4 @@
+ import {createTownEnvironmentHost} from './world/town-environment-host';
+ import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
++import {createOriginalTownClouds} from './world/original-town-clouds';
+ import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+@@ -377,3 +378,5 @@
+     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+     host.deferCleanup(townEnvironmentHost.destroy);
+     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
++    const originalTownClouds=createOriginalTownClouds(host.app);
++    host.deferCleanup(originalTownClouds.destroy);
+@@ -1951,3 +1954,5 @@
+       const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+       lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
++      originalTownClouds.update(presence.townEnvironment,legacyFinal&&presence.currentDomain==='town'&&
++        worldGroundReady&&!params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
+       // Do not contaminate closed resource diagnostics or another world's look.

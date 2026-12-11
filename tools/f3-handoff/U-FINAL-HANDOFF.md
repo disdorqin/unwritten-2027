@@ -85,4 +85,10 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7请使用 b-original-town-scenery-host.patch **替代** b-original-street-lamps-host.patch（保留全部上一批功能，新增plaza组件与共同地表租约接线）。固定25e29a990六段原文一致，git apply --stat通过；和灯路/钟楼邮局等补丁仍需F7合流。没有自动植入假雪球或游戏奖励。未做GPU像素、实际正常宿主及全量tsc/build，不能填正式门。
 - 后续原窗户/酒馆桌杯/原云、住宅区、剩68纹理和真实玩法接线；地下既有交付不重做。
 
+## 第十批：原天空漂移云与西部工业烟云
+- 原 dbd2c6e01 town-sky-clouds.ts blob 345f31d6ea3e344261f94327879bb5c83ff87a12。原5组33白云+2组12烟云；current town-environment-host 仅恢复天空/雾/灯光，不存在同源云层正常宿主。original-town-clouds.ts 保留原随机种子、漂移、风偏、白茫压低、昼夜渐变、原lobeField透明边界/烟云ember，使用PC原生两动态mesh、GLSL/WGSL双shader源码，无第二天气源，无Three运行时场景。仅按原presence epoch更新；隐藏时不上传，重复epoch不重写buffer。
+- b-original-town-clouds.test.ts + 原town-blockout-sky-clouds.test.ts 8/8；360个时间点64800顶点对照源Three实例矩阵，误差<1e-4m，原cover/altitude/nightBlend/ember及原色一致；NullGraphicsDevice实际两批、隐藏/重复无上传、卸载零残余buffer。未实测WebGL2/WebGPU shader编译或GPU像素，不声称已过视觉门。
+- F7收件 b-original-town-clouds-host.patch，固定25e29a990三段上下文，和原钟楼、灯路、scenery补丁合流；仅正常旧镇域启用，不污染prepare或其他世界，无S/权限变更。
+- 余窗户、酒馆桌杯、原屋内暖光、原其他活动，68纹理、原地下交通实游及全域验收。现役不扩建。
+
 状态：继续施工；正式版未过门，不建议晋升。
