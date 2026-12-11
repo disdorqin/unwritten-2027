@@ -12,7 +12,7 @@ export type UndergroundContext=Readonly<{principalId:string;domainId:string;doma
 type Trip=Readonly<{id:number;fromDomain:string;toDomain:string;departedAt:number;travelMs:number;rider?:Readonly<{principalId:string;revision:number;foot:TransferPose}>}>;
 type Row=Readonly<{version:1;lastId:number;dock:string;trip?:Trip}>;
 export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
-export type UndergroundProtectedArrival=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';tripId:number;targetDomain:string;foot:TransferPose}>;
+export type UndergroundProtectedArrival=Readonly<{kind:'first-shaft'|'return-shaft'|'lift'|'ferry';tripId:number;targetDomain:string;foot:TransferPose}>;
 export type UndergroundProtectedDeparture=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';mode:'board'|'call';targetDomain:string;foot:TransferPose;expectedRevision?:number}>;
 export type MountedUndergroundRuntime=Readonly<{
  action(context:UndergroundContext,intent:unknown,sequence?:number,preparedDeparture?:UndergroundDepartureOffer):boolean|Promise<boolean>;
