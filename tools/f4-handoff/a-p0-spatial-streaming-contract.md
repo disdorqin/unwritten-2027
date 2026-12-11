@@ -155,6 +155,30 @@ commit-to-gate tail is still unaccounted by pure asset/GPU calls (measured GPU J
 submission was 50.8 ms); no <=15 s claim is made. This local harness did not
 measure public server delivery or a public browser.
 
+### Follow-up static client-bundle compression experiment
+
+The A-owned formal host exposed a second transport bottleneck outside the V/S
+registry: its 3,004,150-byte content-hashed entry JS was served identity (Vite build
+reports 833,540 bytes gzip). A precise shared-server patch is staged at
+`tools/f4-handoff/a-p0-static-bundle-gzip.patch`; it reuses the existing streaming
+gzip/backpressure/cancel path for `/assets/*.js|css|wasm` above 32 KiB, adds
+`Vary: Accept-Encoding`, preserves exact decoded bytes and identity fallback, and
+leaves presence traffic untouched. The paired source/test changes pass the 4
+server transfer tests including original tavern gzip roundtrip and new hashed-JS
+roundtrip.
+
+Browser/CDP cold 4 Mbit/s/60 ms with both this compression patch and the adapter
+patch applied temporarily: initial bundle 3,004,150 decoded / 919,266 encoded
+(69.4% fewer wire bytes), JS transfer 1.93 s instead of 6.15 s, DOMContentLoaded
+2.11 s, first street mount 5.18 s, birth street V 5.87 s, S 1.53 s, prewarm 1.83 s,
+and usable gate 18.05 s. Normal input and certified street V/S passed; far fill was
+still loading and tavern mounted independently. Thus client compression improved
+the same isolated run by ~4.7 s but the <=15 s target still fails by ~3.05 s. The
+next dominant terms remain the 2.626 MB street V and first-frame tail. Artifact:
+`.evidence/managed-temp/run-044d25d8cc3c4b748bf7b046cb135e22/` (PASS,
+`scratch_removed:true`). This is a measured local-host/CDP shaping experiment,
+not evidence of public-server deployment or public-network acceptance.
+
 Retained artifact directories (JSON includes transfer/stage detail and hashes):
 
 - 4 Mbit/s: `.evidence/managed-temp/run-37799317fe05438c8b5babb3aa226fde/`

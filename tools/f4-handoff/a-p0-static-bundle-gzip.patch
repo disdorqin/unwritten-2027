@@ -1,0 +1,57 @@
+diff --git a/src/server/glb-transfer-encoding.ts b/src/server/glb-transfer-encoding.ts
+index bb3a8d969..3cb887d6d 100644
+--- a/src/server/glb-transfer-encoding.ts
++++ b/src/server/glb-transfer-encoding.ts
+@@ -20,0 +21,16 @@ export function glbTransferGzip(path:string,size:number,acceptEncoding:string|un
++/** Content-hashed Vite application bundles are immutable static files too.
++ * Transfer-compress these without changing decoded bytes or presence traffic. */
++export function staticTransferGzip(path:string,size:number,acceptEncoding:string|undefined):boolean{
++ const glb=path.endsWith('.glb');
++ const appAsset=path.startsWith('/assets/')&&/\.(?:js|css|wasm)$/i.test(path)&&size>=32*1024;
++ if(!glb&&!appAsset)return false;
++ if(glb&&!glbTransferGzip(path,size,acceptEncoding))return false;
++ if(!glb&&(!acceptEncoding||size<32*1024))return false;
++ const codings=new Map<string,number>();
++ for(const item of acceptEncoding!.toLowerCase().split(',')){
++  const [name,...params]=item.trim().split(';');if(!name)continue;
++  const q=params.find(p=>/^\s*q\s*=/.test(p));const val=q===undefined?1:Number(q.split('=')[1]?.trim());
++  codings.set(name.trim(),Number.isFinite(val)&&val>=0&&val<=1?val:0);
++ }
++ return (codings.get('gzip')??codings.get('*')??0)>0;
++}
+@@ -22 +38 @@ export async function sendStaticGlbOrIdentity(req:{method?:string;headers:{'acce
+- const glb=path.endsWith('.glb'),gzip=glbTransferGzip(path,size,req.headers['accept-encoding']);
++ const glb=path.endsWith('.glb'),gzip=staticTransferGzip(path,size,req.headers['accept-encoding']);
+@@ -24 +40 @@ export async function sendStaticGlbOrIdentity(req:{method?:string;headers:{'acce
+-  ...(glb?{'vary':'Accept-Encoding'}:{}),
++  ...(glb||path.startsWith('/assets/')?{'vary':'Accept-Encoding'}:{}),
+diff --git a/tests/server/glb-transfer-encoding.test.ts b/tests/server/glb-transfer-encoding.test.ts
+index 602104146..138bedb55 100644
+--- a/tests/server/glb-transfer-encoding.test.ts
++++ b/tests/server/glb-transfer-encoding.test.ts
+@@ -7 +7 @@ import {gunzipSync} from 'node:zlib';
+-import {glbTransferGzip,sendStaticGlbOrIdentity} from '../../src/server/glb-transfer-encoding.ts';
++import {glbTransferGzip,staticTransferGzip,sendStaticGlbOrIdentity} from '../../src/server/glb-transfer-encoding.ts';
+@@ -17,0 +18,7 @@ test('GLB gzip is explicitly negotiated, no double compression or mutable cache
++test('content-hashed client bundles negotiate lossless gzip while non-app and small files stay identity',()=>{
++ const p='/assets/v4-slice-DBRuK6Y-.js';
++ assert(staticTransferGzip(p,3_004_150,'br, gzip'));
++ assert(!staticTransferGzip(p,3_004_150,'gzip;q=0'));
++ assert(!staticTransferGzip('/presence',3_004_150,'gzip'));
++ assert(!staticTransferGzip('/assets/tiny.js',1024,'gzip'));
++});
+@@ -38,0 +46,14 @@ test('actual original tavern GLB transfer negotiates, round-trips byte-identical
++test('hashed JavaScript static transfer is gzip-negotiated and byte-exact',async()=>{
++ const p='/assets/v4-slice-DBRuK6Y-.js',source=Buffer.from('const boot = "original town";\n'.repeat(20_000));
++ const s=createServer((req,res)=>{void sendStaticGlbOrIdentity(req,res,p,source.length,'text/javascript','public, max-age=31536000, immutable',()=>Readable.from([source])).catch(()=>res.destroy());});
++ await new Promise<void>(r=>s.listen(0,'127.0.0.1',r));
++ try{
++  const port=(s.address() as {port:number}).port;
++  const fetchRaw=(method:string,accept:string)=>new Promise<{headers:import('node:http').IncomingHttpHeaders;bytes:Buffer}>((resolve,reject)=>{
++   const q=request({hostname:'127.0.0.1',port,path:p,method,headers:{'Accept-Encoding':accept}},r=>{const chunks:Buffer[]=[];r.on('data',c=>chunks.push(c));r.on('end',()=>resolve({headers:r.headers,bytes:Buffer.concat(chunks)}));r.on('error',reject);});q.on('error',reject);q.end();
++  });
++  const a=await fetchRaw('GET','gzip');assert.equal(a.headers['content-encoding'],'gzip');assert.equal(a.headers.vary,'Accept-Encoding');assert.deepEqual(gunzipSync(a.bytes),source);assert(a.bytes.length<source.length/10);
++  const b=await fetchRaw('GET','gzip;q=0');assert.equal(b.headers['content-encoding'],undefined);assert.equal(Number(b.headers['content-length']),source.length);assert.deepEqual(b.bytes,source);
++  const h=await fetchRaw('HEAD','gzip');assert.equal(h.headers['content-encoding'],'gzip');assert.equal(h.bytes.length,0);
++ }finally{await new Promise<void>((r,j)=>s.close(e=>e?j(e):r()));}
++});

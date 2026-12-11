@@ -33,7 +33,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
  });
  const errors:string[]=[],httpErrors:string[]=[],encodings:Record<string,string|undefined>={};
  page.on('pageerror',e=>errors.push(e.message));
- page.on('response',r=>{const path=new URL(r.url()).pathname;if(r.status()>=400&&!path.endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+path);if(path.endsWith('.glb'))encodings[path]=r.headers()['content-encoding'];});
+ page.on('response',r=>{const path=new URL(r.url()).pathname;if(r.status()>=400&&!path.endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+path);if(path.endsWith('.glb')||path.startsWith('/assets/')&&path.endsWith('.js'))encodings[path]=r.headers()['content-encoding'];});
  const state=()=>page.evaluate(()=>{
   const s=(window as any).__uw4Slice;if(!s?.presence)return null;
   const p=s.sim.pose,d=s.presence.currentDomain,c=s.loader.report().chunks;
@@ -51,6 +51,8 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
   await expect.poll(async()=>{const s=await state();if(s&&gateTimeline.at(-1)?.gate!==s.gate)gateTimeline.push({at:s.at,gate:s.gate,support:s.support,terrain:s.terrain,prewarm:s.prewarm,shaderWarmup:s.shaderWarmup});return !!(s&&s.connection==='connected'&&!s.cover&&s.support&&s.terrain&&s.chunks.some((x:any)=>x.id==='town-street'&&x.state==='mounted'&&x.entities>0));},{timeout:90000,intervals:[500]}).toBe(true);
   evidence.ready=await state();
   expect(encodings['/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb']).toBe('gzip');
+  const clientBundle=Object.entries(encodings).find(([path])=>path.startsWith('/assets/v4-slice-')&&path.endsWith('.js'));
+  expect(clientBundle?.[1]).toBe('gzip');
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='support-ready')).toBe(true);
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='tier-build-ready')).toBe(true);
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='scene-commit')).toBe(true);
