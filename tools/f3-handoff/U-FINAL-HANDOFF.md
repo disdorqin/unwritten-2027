@@ -32,4 +32,13 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7 公共接线最新完整补丁：tools/f3-handoff/u-second-mine-gallery.patch（含3个资源的验包项，git apply --check PASS）。若已先收 da7d4e54e，追加 headroom.json 验包；勿重复加载旧站台。组件证据运行 node --import tsx --test tests/world-v4/u-original-second-mine-gallery.test.ts。
 - 暗河现有 original-river-aperture-r2 仅原 bypass 局部开口候选（N136–144，candidateOnly=true、mountAllowed=false、entryAllowed=false），不能冒充整段河岸/渡船可玩。真实原 -140 N96–128 近岸、N128–146 动态水位、N146–198 远岸和离开路线仍须配对源 V/S；原 pump/ferry 账本已有同域 transportLanding，不能放宽为任意跨域票据。下一实际工包：近岸原几何与源支撑，再同域动态泵/渡船和远岸接线。老 dry bypass 不绕过剧情、不得生成假矿物。
 
+## 第三批：-140 原暗河实际资源闭合（2026-12-11，已核总控 9591fa21d）
+- 520258808 / b7eb9d080 / c162b078c / 8a4b0b8c3：原渡船专属操作（登船、撑篙、启航、准备靠岸、同域 ferry 回执）；原船体 44 实例、4 mesh、3 原纹理，9084B。持久账本 + WS 回归及客户端拒旧版本/假回执/他人乘船；不放开通用同域传送。真实浏览器尚未实乘。
+- 7a855a270 / 22a9e9771：近岸 5579 原实例/21 mesh（5017 原实例色），远岸 5729 原实例/20 mesh（3790 原实例色），原泵房 50 mesh。近岸 5033→21 导出网格组（239.7×，不是FPS），原 dry grid 与铁廊互斥；两岸往返 346.8m 零拒步、五个原机械脚点通过 .05m 细网格。N196 已是正典出城连接脚点；N197.5 靠外墙的旧拒格不是入口授权。
+- af5799504：原泵房私有状态、实际水位、原库存镐资格与原事件序列；长按只按新权威 revision，丢失焦点/脚点/心跳停止，无离线补发；原曲柄、压力针、水尺、维护盖、堵塞石、复位杆根据同一回执呈现。6/6（含实际 server + WS 原 pump/ferry 测试），服务器原扣费与剧情授权不变。
+- 618913f4f / f6fd4c10f：原中段河壳、三块真实斜坡河床、原水面，1459实例/11 mesh/8原纹理，shell 89404B、water 2160B、双态S 7892B。高/中/低三水位实际 LocalWalkSim 原干道 N112.8→E51.5→N159→N196 各往返372.4m、0拒步，共1117.2m；不靠假地板或渡船；失效水位闭合低水捷径。原低水坡脚 N128.258–128.269 与 N145.731–145.742 在原 .27m capsule 1mm 密集检查仍拒24点，保守网格保留拒步，不能声称低水涉水已贯通。主线干道不受其阻塞。
+- **F7 收件顺序：收取本分支实际最新 HEAD 后，仅应用 tools/f3-handoff/u-original-river-host.patch（替代 u-second-mine-gallery.patch、u-original-ferry-host.patch、u-original-ferry-package.patch，勿重复应用）。** 该补丁对本线普通宿主 git apply --check PASS；对9591fa21d全部原始上下文逐段匹配。含铁廊→近远岸+中段+渡船元数据一次事务；原水位随 authenticated underground snapshot；E/手机长按泵、专属渡船操作、同域抵达、原机械状态、12个新增验包文件。F7是唯一宿主正式写者，本线没有实际改公共vertical-slice-main、FormalPresence或发布引用。没有用测试替身的 GPU 当作真机证据。
+- 本轮共同回归：node --import tsx --test tests/world-v4/u-original-pump.test.ts tests/world-v4/u-original-river-center.test.ts tests/world-v4/u-original-river-banks.test.ts tests/world-v4/u-original-ferry-wire.test.ts tests/world-v4/u-original-ferry-interaction.test.ts tests/world-v4/u-original-ferry-art.test.ts tests/world-v4/u-original-second-mine-gallery.test.ts （11/11）。原服务端实际持久账本与WS：tests/town-gc03-mounted-pump-ferry.test.ts 已通过。全局双端tsc/浏览器/实游/GPU仍未核验；重型共享槽不绕过。
+- 下一实际件：复用已有 original-r30-corridors-r1 两原通道，不重造资源；四对同脚转场、原武士城/宝库V/S与原锻炉/守卫真实交互、晶洞及返程，原助推器和导航核心真实收据仍缺。低水捷径细缝需要源模型与服务端共同修正，不能只在客户端强行填格。总控同访客验收后才可收工。
+
 状态：继续施工；正式版未过门，不建议晋升。

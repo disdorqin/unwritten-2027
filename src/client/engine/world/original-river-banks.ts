@@ -33,7 +33,7 @@ function decode(g:Grid,expected:readonly number[],count:number){
 }
 const samePin=(a:unknown,b:VerifiedVisualPin)=>{const p=a as VerifiedVisualPin|undefined;return !!p&&p.uri===b.uri&&p.bytes===b.bytes&&p.sha256===b.sha256&&p.kind==='V';};
 export async function loadOriginalRiverBanks(signal:AbortSignal,gallery:SupportSurfaceProvider,get=async(u:string,s:AbortSignal)=>{const r=await fetch(u,{signal:s});if(!r.ok)throw Error('original river '+r.status);return r.arrayBuffer()}){
- if(gallery.chunkId!==secondMineGalleryChunk||gallery.domainId!==domainId||gallery.sourceResource?.sha256!==originalGalleryPins.support.sha256)throw Error('original river missing exact gallery owner');
+ if(gallery.chunkId!==secondMineGalleryChunk||gallery.domainId!==domainId||gallery.sourceResource==='inline'||gallery.sourceResource?.sha256!==originalGalleryPins.support.sha256)throw Error('original river missing exact gallery owner');
  const chunks:CompiledRegistry['chunks']=[],visualDependencies=new Map<string,readonly VerifiedVisualPin[]>(),sourceGridSurfaces=new Map<string,SupportSurfaceProvider>();
  for(const which of ['near','far'] as const){
   const pins=originalRiverBankPins[which],near=which==='near',chunkId=pins.chunkId,assetId=chunkId+'.asset',instanceId=chunkId+'.scene';
@@ -62,7 +62,7 @@ export async function loadOriginalRiverBanks(signal:AbortSignal,gallery:SupportS
   const transform={position:[frame.east,frame.north,h] as [number,number,number],rotation:[0,0,Math.sin(frame.yaw/2),Math.cos(frame.yaw/2)] as [number,number,number,number],scale:[1,1,1] as [number,number,number]};
   const chunk:CompiledRegistry['chunks'][number]={chunkId,domainId,bounds:{min:[bounds.west,bounds.south,bounds.bottomH],max:[bounds.east,bounds.north,bounds.topH]},assets:[{assetId,kind:'fixed-static',revision:pins.visual.sha256,visual:{materialFamily:'original-river',lods:[{level:0,uri:pins.visual.uri,sha256:pins.visual.sha256,byteLength:pins.visual.bytes}]},collision:{uri:'source-grid://'+chunkId,supportRequired:true}}],instances:[{assetId,instanceId,chunkId,domainId,transform}]};
   visualDependencies.set(pins.visual.uri,[pins.visual]);sourceGridSurfaces.set(chunkId,surface);
-  if(near){const pump=originalRiverBankPins.near.pump,assetId=chunkId+'.pump.asset';chunk.assets.push({assetId,kind:'dynamic-interactive',revision:pump.sha256,visual:{materialFamily:'original-pump',lods:[{level:0,uri:pump.uri,sha256:pump.sha256,byteLength:pump.bytes}]},collision:{uri:'',supportRequired:false}});chunk.instances.push({assetId,instanceId:originalRiverPumpRoot,chunkId,domainId,transform});visualDependencies.set(pump.uri,[pump]);}
+  if(near){const pump=originalRiverBankPins.near.pump,assetId=chunkId+'.pump.asset';chunk.assets!.push({assetId,kind:'dynamic-interactive',revision:pump.sha256,visual:{materialFamily:'original-pump',lods:[{level:0,uri:pump.uri,sha256:pump.sha256,byteLength:pump.bytes}]},collision:{uri:'',supportRequired:false}});chunk.instances.push({assetId,instanceId:originalRiverPumpRoot,chunkId,domainId,transform});visualDependencies.set(pump.uri,[pump]);}
   chunks.push(chunk);
  }
  return {registry:{schemaVersion:1,domainId,chunks} as CompiledRegistry,visualDependencies,sourceGridSurfaces};
