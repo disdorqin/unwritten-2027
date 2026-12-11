@@ -84,7 +84,7 @@ function readCapture(i:ThresholdMissionIdentity,b:ThresholdCapture,readHost:(b:R
  if(!Array.isArray(occupants)||!occupants.length||occupants.length>64||new Set(occupants.map(o=>o.id)).size!==occupants.length||
  occupants.some(o=>!id(o.id)||!['cockpit','cabin'].includes(o.place)||o.footFrame!=='station-assembly-enh'||o.acceptedFootSupportReady!==true||
  !Array.isArray(o.acceptedFootENH)||o.acceptedFootENH.length!==3||!o.acceptedFootENH.every(Number.isFinite)||(o.place==='cockpit'&&!near(o.acceptedFootENH,cockpit,.15)))||
- !occupants.some(o=>o.id===b.owner&&o.place==='cockpit')||(h.controlOwner!==null&&h.controlOwner!==b.owner))throw Error('invalid captured occupancy');
+ occupants.filter(o=>o.place==='cockpit').length!==1||!occupants.some(o=>o.id===b.owner&&o.place==='cockpit')||(h.controlOwner!==null&&h.controlOwner!==b.owner))throw Error('invalid captured occupancy');
  return r;
 }
 export function confirmThresholdMission(s:ThresholdMissionSession,raw:ThresholdCapture,readHost:(b:Readonly<ThresholdCapture>)=>ThresholdCaptureReadback|null,p:OfflinePermit){

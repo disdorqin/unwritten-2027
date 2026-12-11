@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createUndergroundMotionBridge} from '../../src/client/engine/network/underground-motion-bridge';
+import {readOriginalFerry,currentFerryOperation} from '../../src/client/engine/network/original-ferry-wire';
+import {secondMineRegisteredFeet} from '../../src/shared/underground-second-mine-presence-domain';
+const domain='underground/mine-2',id='a'.repeat(32),other='b'.repeat(32),far={...secondMineRegisteredFeet.farPier,yaw:.2};
+test('original ferry locked controls and exact same-domain server receipt use one action sequence',()=>{
+ let now=100;const b=createUndergroundMotionBridge(()=>true,()=>now);b.join(domain,7,true,true);
+ const messages:any[]=[];const send=(s:string)=>{messages.push(JSON.parse(s));return true};
+ const wire=(version:number,state:string,revision:number,progress:number,riderId?:string,arrival:any=null,exitReady=false,locked=!!riderId&&riderId===id)=>({domainId:domain,domainRevision:7,playerId:id,version,ferry:{state,revision,progress,...(riderId?{riderId}:{})},ferryExitReady:exitReady,protectedMotion:{locked,arrival}});
+ const action=(operation:string,expectedRevision:number)=>b.requestFerry({action:'ferry',operation,expectedRevision},send);
+ assert(!action('board',1));
+ assert(b.receive(wire(1,'near-docked',1,0)).accepted);assert.equal(currentFerryOperation(b.ferryView(),b.locked()),'board');
+ assert(!action('pole',1));assert(!action('board',0));assert(action('board',1));assert(!action('board',1));
+ assert(b.receive(wire(2,'near-boarded',2,0,id)).accepted);assert(b.locked());assert(!action('board',2));assert(action('pole',2));
+ assert(!b.requestDeepGameplay({action:'forge',operation:'place',expectedRevision:0,socketId:'warrior-forge/place'},send));
+ assert(b.receive(wire(3,'near-ready',3,0,id)).accepted);assert(action('travel',3));
+ assert(b.receive(wire(4,'traveling-to-far',4,.3,id)).accepted);assert(!action('disembark',4));assert(!b.arrival());
+ assert(b.receive(wire(5,'far-boarded',5,1,id)).accepted);assert(action('disembark',5));
+ const receipt={kind:'ferry',tripId:6,targetDomain:domain,foot:far};
+ assert(!b.receive(wire(6,'far-boarded',6,1,id,{...receipt,foot:{...far,east:far.east+1}},true)).accepted);
+ assert(!b.receive(wire(6,'far-boarded',6,1,id,{...receipt,tripId:7},true)).accepted);
+ assert(!b.receive(wire(6,'far-boarded',6,1,other,receipt,true,true)).accepted);
+ assert(b.receive(wire(6,'far-boarded',6,1,id,receipt,true)).accepted);
+ assert.deepEqual(b.arrival(),{sourceDomain:domain,sourceRevision:7,targetDomain:domain,receipt:{kind:'ferry',tripId:6},foot:far});
+ assert(!action('disembark',6));assert(!b.receive(wire(5,'far-docked',7,0)).accepted);
+ assert.deepEqual(messages.map(m=>[m.sequence,m.intent.operation]),[[1,'board'],[2,'pole'],[3,'travel'],[4,'disembark']]);
+ now+=5001;assert.equal(b.ferryView(),undefined);assert.equal(b.arrival(),undefined);assert(!action('pole',6));
+ b.disconnect();b.join(domain,8,true);assert(!b.arrival());assert(!b.receive(wire(8,'far-docked',7,0)).accepted);
+});
+test('foreign rider, impossible progress and malformed ownership never grant ferry controls',()=>{
+ const raw={domainId:domain,playerId:id,ferry:{state:'near-boarded',revision:3,progress:0,riderId:other},ferryExitReady:false};
+ const v=readOriginalFerry(raw,domain,false);assert(v);assert(!v.owned);assert(!currentFerryOperation(v,false));
+ assert(!readOriginalFerry({...raw,ferryExitReady:true},domain,false));assert(!readOriginalFerry({...raw,ferry:{...raw.ferry,riderId:id}},domain,false));
+ assert(!readOriginalFerry({...raw,ferry:{...raw.ferry,state:'near-ready',progress:.2}},domain,false));
+ assert(!readOriginalFerry({...raw,playerId:'anon'},domain,false));
+});

@@ -1,0 +1,51 @@
+{
+  "old": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+  "new": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+  "savedFootDeltaM": 0.45000000000001705,
+  "restoredOriginal": true,
+  "stableIdentity": true,
+  "scope": "native Node, ordinary disposable guest, three serial real authorities; no Docker or production data",
+  "rollbackTreeFilesComparedToGit": 1379,
+  "verifiedSeparateStoppedCopy": true,
+  "stages": [
+    {
+      "phase": "old",
+      "sha": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "joined": true,
+      "domain": "town",
+      "revision": 0,
+      "restore": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0
+      }
+    },
+    {
+      "phase": "upgrade",
+      "sha": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+      "joined": true,
+      "domain": "town",
+      "revision": 0,
+      "restore": {
+        "east": 223.45,
+        "north": 180,
+        "height": 12,
+        "yaw": 0
+      }
+    },
+    {
+      "phase": "revert",
+      "sha": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "joined": true,
+      "domain": "town",
+      "revision": 0,
+      "restore": {
+        "east": 223.45,
+        "north": 180,
+        "height": 12,
+        "yaw": 0
+      }
+    }
+  ]
+}

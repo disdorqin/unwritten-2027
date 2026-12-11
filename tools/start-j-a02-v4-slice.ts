@@ -13,6 +13,7 @@ import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { v4HealthMarker } from '../src/server/v4-mounted-release-mode.js';
 import { staticCacheControl } from '../src/server/static-cache-policy.js';
+import {sendStaticGlbOrIdentity} from '../src/server/glb-transfer-encoding.js';
 import cosmosArtifacts from '../src/client/engine/world/cosmos-runtime-artifacts.generated.json';
 import {createRearArtStatic} from '../src/server/rear-art-static.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
@@ -20,6 +21,7 @@ import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mo
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
 import {originalCraterStationPins} from '../src/shared/original-crater-workshop-pins.js';
 import {originalSecondShaftPins} from '../src/shared/original-second-shaft-pins.js';
+import {originalGalleryPins,originalRiverBankPins,originalRiverCenterPins,originalFerryPin} from '../src/shared/original-deep-river-pins.js';
 import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
 import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mount.js';
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
@@ -120,7 +122,7 @@ const media: Record<string, string> = {
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins)];
+const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangRingPins,...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
@@ -229,10 +231,7 @@ const server = await startPresence((req, res) => {
     if (!info.isFile()) throw Error('not a file');
     // Shared cache policy: HTML never pins an old shell; only content-hashed
     // build output is immutable. V/S mutable paths revalidate.
-    res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size,
-      'cache-control':staticCacheControl(pathname) });
-    if (req.method === 'HEAD') res.end();
-    else createReadStream(file).on('error', () => res.destroy()).pipe(res);
+    await sendStaticGlbOrIdentity(req,res,pathname,info.size,media[extname(file)]??'application/octet-stream',staticCacheControl(pathname),()=>createReadStream(file));
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
   secureGuestCookie: process.env.PRESENCE_SECURE_GUEST_COOKIE === 'on',

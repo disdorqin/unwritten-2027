@@ -51,7 +51,7 @@ export function createMountedPumpFerryRuntime(o:{
   if(r.stage==='traveling'&&o.now()-(r.departedAt??Infinity)>=travelMs)save({dock:row.dock,rider:{...r,stage:'arrived'}});
  }
  function own(c:UndergroundContext){const r=row.rider;return c.domainId===domain&&r?.principal===c.principalId&&r.revision===c.domainRevision?r:undefined;}
- function pumpView(){const p=pump.projected();return p?{snapshot:p,passageOpen:p.passageOpen,ferryRunning:o.water.tonight().level==='mid',lightBudget:2}:undefined;}
+ function pumpView(){const p=pump.projected();return p?{snapshot:{...p,operator:p.lastPumpAtMs!==undefined&&o.now()-p.lastPumpAtMs<=1200?p.operator:undefined},passageOpen:p.passageOpen,ferryRunning:o.water.tonight().level==='mid',lightBudget:2}:undefined;}
  function ferryView(){
   const level=o.water.tonight().level,r=row.rider,d=row.dock;
   if(level!=='mid')return {revision:row.revision,state:level==='low'?'grounded':'stopped',progress:0};
@@ -60,6 +60,7 @@ export function createMountedPumpFerryRuntime(o:{
   return {revision:row.revision,state:arrived?opposite(d)+'-boarded':r.stage==='traveling'?'traveling-to-'+opposite(d):d+'-'+r.stage,
     progress:arrived?1:r.stage==='traveling'?Math.max(0,Math.min(1,(o.now()-r.departedAt!)/travelMs)):0,riderId:r.principal};
  }
+ function landing(c:UndergroundContext,t:string){sync();const r=own(c);if(t!==domain||r?.stage!=='exit'||distance(r.foot,c.foot)>.04)return;const p=o.piers(c)?.[opposite(row.dock)];if(p&&o.supports(p))return {...p,yaw:c.foot.yaw};}
  const runtime:MountedUndergroundRuntime={
   tick:sync,
   action(c,input){
@@ -87,10 +88,11 @@ export function createMountedPumpFerryRuntime(o:{
    if(v.operation==='disembark'&&r.stage==='arrived'){save({dock:row.dock,rider:{...r,stage:'exit'}});return true;}
    return false;
   },
-  snapshot(c){if(c.domainId!==domain)return {};sync();return {pump:pumpView(),ferry:ferryView(),ferryExitReady:own(c)?.stage==='exit',ferryDepartedAt:row.rider?.stage==='traveling'?row.rider.departedAt:undefined,undergroundStamina:o.inventory.undergroundStamina(c.principalId,o.now())};},
+  snapshot(c){if(c.domainId!==domain)return {};sync();return {pump:pumpView(),riverWater:o.water.tonight(),pumpOwnPickaxe:o.inventory.inventory(c.principalId)?.pickaxe===true,ferry:ferryView(),ferryExitReady:own(c)?.stage==='exit',ferryDepartedAt:row.rider?.stage==='traveling'?row.rider.departedAt:undefined,undergroundStamina:o.inventory.undergroundStamina(c.principalId,o.now())};},
   blocksMotion(c){return !!own(c);},
   allowsTransfer(c,t){const r=own(c);return !r||t===domain&&r.stage==='exit';},
-  transportLanding(c,t){sync();const r=own(c);if(t!==domain||r?.stage!=='exit'||distance(r.foot,c.foot)>.04)return;const p=o.piers(c)?.[opposite(row.dock)];if(p&&o.supports(p))return {...p,yaw:c.foot.yaw};}
+  transportLanding:landing,
+  protectedArrival(c){const foot=landing(c,domain);if(foot&&row.revision>0)return {kind:'ferry',tripId:row.revision,targetDomain:domain,foot};}
  };
  return {runtime,pumpView,ferryView};
 }

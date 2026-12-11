@@ -1,0 +1,801 @@
+{
+  "candidate": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+  "nativeNodeLoopbackVerifiedTLS": true,
+  "container": false,
+  "publicRelease": false,
+  "browserArms": {
+    "normal": {
+      "ground": {
+        "enabled": true,
+        "triangles": 8192,
+        "tiles": 110,
+        "sha": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+        "arm": "normal",
+        "run": "35abae98-c949-4bfa-9d8a-5b11cac60d40",
+        "utc": "2026-12-11T00:13:09.825Z",
+        "stage": "original-ground-mesh"
+      },
+      "image": {
+        "file": "5c1493403cbb-normal-35abae98-c949-4bfa-9d8a-5b11cac60d40-grounded.png",
+        "sha256": "fe1ac02af80ecd5eddb9be41535934ac4bf0820bf1a94a401fc74e7ca6e5e272",
+        "bytes": 149461,
+        "sha": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+        "arm": "normal",
+        "run": "35abae98-c949-4bfa-9d8a-5b11cac60d40",
+        "utc": "2026-12-11T00:13:16.987Z",
+        "stage": "grounded-image"
+      },
+      "faults": [],
+      "nativeTimeline": [
+        {
+          "seq": 1,
+          "ms": 27876,
+          "kind": "pointerleave",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 2,
+          "ms": 27876,
+          "kind": "mousemove",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null,
+          "dx": 640,
+          "dy": 746
+        },
+        {
+          "seq": 3,
+          "ms": 28041,
+          "kind": "focus",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 4,
+          "ms": 28041,
+          "kind": "focusin",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 5,
+          "ms": 28043,
+          "kind": "blur",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 6,
+          "ms": 28043,
+          "kind": "focusout",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 7,
+          "ms": 28043,
+          "kind": "focus",
+          "lock": false,
+          "focus": true,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 8,
+          "ms": 28043,
+          "kind": "focusin",
+          "lock": false,
+          "focus": true,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 9,
+          "ms": 28104,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -640,
+          "dy": -746
+        },
+        {
+          "seq": 10,
+          "ms": 28111,
+          "kind": "pointerlockchange",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 11,
+          "ms": 29656,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 130,
+          "dy": 110
+        },
+        {
+          "seq": 12,
+          "ms": 30342,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -130,
+          "dy": -110
+        },
+        {
+          "seq": 13,
+          "ms": 30738,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 14,
+          "ms": 35738,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 143,
+          "dy": 114
+        },
+        {
+          "seq": 15,
+          "ms": 36859,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -143,
+          "dy": -114
+        },
+        {
+          "seq": 16,
+          "ms": 43330,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 17,
+          "ms": 43480,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 18,
+          "ms": 48031,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 156,
+          "dy": 118
+        },
+        {
+          "seq": 19,
+          "ms": 48566,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -156,
+          "dy": -118
+        },
+        {
+          "seq": 20,
+          "ms": 57238,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 21,
+          "ms": 63667,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 22,
+          "ms": 63993,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 170,
+          "dy": 122
+        },
+        {
+          "seq": 23,
+          "ms": 65342,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -170,
+          "dy": -122
+        },
+        {
+          "seq": 24,
+          "ms": 77163,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 25,
+          "ms": 77872,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 183,
+          "dy": 126
+        },
+        {
+          "seq": 26,
+          "ms": 79276,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -183,
+          "dy": -126
+        },
+        {
+          "seq": 27,
+          "ms": 84704,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 28,
+          "ms": 86851,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 29,
+          "ms": 87664,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 196,
+          "dy": 130
+        },
+        {
+          "seq": 30,
+          "ms": 87830,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -196,
+          "dy": -130
+        },
+        {
+          "seq": 31,
+          "ms": 88091,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 32,
+          "ms": 89130,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 210,
+          "dy": 135
+        },
+        {
+          "seq": 33,
+          "ms": 89364,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -210,
+          "dy": -135
+        },
+        {
+          "seq": 34,
+          "ms": 92541,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 35,
+          "ms": 94048,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "release": null,
+      "horizontalYawObserved": 0,
+      "horizontalThreshold": 0.005,
+      "wasdEscapeReconnect": "not reached"
+    },
+    "recovery": {
+      "ground": {
+        "enabled": true,
+        "triangles": 8192,
+        "tiles": 110,
+        "sha": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+        "arm": "recovery",
+        "run": "ee5e4916-1915-4b36-b17a-6d03d792b681",
+        "utc": "2026-12-11T00:15:22.732Z",
+        "stage": "original-ground-mesh"
+      },
+      "image": {
+        "file": "5c1493403cbb-recovery-ee5e4916-1915-4b36-b17a-6d03d792b681-grounded.png",
+        "sha256": "fb996201b76927f796c385276a916cfdcf094f6fb2fdd5bafd1b83299d20a6cf",
+        "bytes": 143406,
+        "sha": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+        "arm": "recovery",
+        "run": "ee5e4916-1915-4b36-b17a-6d03d792b681",
+        "utc": "2026-12-11T00:16:06.984Z",
+        "stage": "grounded-image"
+      },
+      "faults": [
+        [
+          "/models/world-v4/legacy/original-town-office-r1/envelope.json",
+          1
+        ],
+        [
+          "/vertical-slice/legacy-world.registry.json",
+          1
+        ],
+        [
+          "/vertical-slice/collision/uw.town.town-street.original-town-walk.01.collision.json",
+          1
+        ]
+      ],
+      "nativeTimeline": [
+        {
+          "seq": 1,
+          "ms": 62612,
+          "kind": "pointerleave",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 2,
+          "ms": 62612,
+          "kind": "mousemove",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null,
+          "dx": 640,
+          "dy": 746
+        },
+        {
+          "seq": 3,
+          "ms": 62613,
+          "kind": "focus",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 4,
+          "ms": 62613,
+          "kind": "focusin",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 5,
+          "ms": 62614,
+          "kind": "blur",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 6,
+          "ms": 62614,
+          "kind": "focusout",
+          "lock": false,
+          "focus": false,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 7,
+          "ms": 62614,
+          "kind": "focus",
+          "lock": false,
+          "focus": true,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 8,
+          "ms": 62614,
+          "kind": "focusin",
+          "lock": false,
+          "focus": true,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 9,
+          "ms": 62635,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -640,
+          "dy": -746
+        },
+        {
+          "seq": 10,
+          "ms": 62665,
+          "kind": "pointerlockchange",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null
+        },
+        {
+          "seq": 11,
+          "ms": 63943,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 130,
+          "dy": 110
+        },
+        {
+          "seq": 12,
+          "ms": 64565,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -130,
+          "dy": -110
+        },
+        {
+          "seq": 13,
+          "ms": 64942,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 14,
+          "ms": 64943,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 143,
+          "dy": 114
+        },
+        {
+          "seq": 15,
+          "ms": 65171,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -143,
+          "dy": -114
+        },
+        {
+          "seq": 16,
+          "ms": 65777,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 17,
+          "ms": 66463,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 156,
+          "dy": 118
+        },
+        {
+          "seq": 18,
+          "ms": 66705,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -156,
+          "dy": -118
+        },
+        {
+          "seq": 19,
+          "ms": 67164,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 20,
+          "ms": 68168,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 170,
+          "dy": 122
+        },
+        {
+          "seq": 21,
+          "ms": 69042,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -170,
+          "dy": -122
+        },
+        {
+          "seq": 22,
+          "ms": 70612,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 23,
+          "ms": 70613,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 183,
+          "dy": 126
+        },
+        {
+          "seq": 24,
+          "ms": 71559,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -183,
+          "dy": -126
+        },
+        {
+          "seq": 25,
+          "ms": 75179,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 26,
+          "ms": 75249,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 196,
+          "dy": 130
+        },
+        {
+          "seq": 27,
+          "ms": 77472,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -196,
+          "dy": -130
+        },
+        {
+          "seq": 28,
+          "ms": 78516,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 29,
+          "ms": 78581,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 210,
+          "dy": 135
+        },
+        {
+          "seq": 30,
+          "ms": 78892,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": -210,
+          "dy": -135
+        },
+        {
+          "seq": 31,
+          "ms": 82251,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "seq": 32,
+          "ms": 84354,
+          "kind": "mousemove",
+          "lock": true,
+          "focus": true,
+          "visible": true,
+          "release": null,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      "release": null,
+      "horizontalYawObserved": 0,
+      "horizontalThreshold": 0.005,
+      "wasdEscapeReconnect": "not reached"
+    }
+  },
+  "mobile": {
+    "sha": "5c1493403cbb8a2260cd8e758d548490b8c6df65",
+    "emulated": true,
+    "state": {
+      "grounded": true,
+      "loading": false,
+      "visible": true,
+      "triangles": 8192,
+      "backend": "webgl2"
+    },
+    "imageSha256": "8d09ec1b4ba686f83c776458f4c5938f8f77f84e78b41003a702c619c033607a",
+    "imageSize": [
+      390,
+      844
+    ],
+    "visualReview": "Continuous but very dark foreground ground against wall; lit windows and controls visible. Not physical handset or day/night parity."
+  }
+}

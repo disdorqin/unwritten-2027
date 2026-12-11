@@ -1,0 +1,34 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -1,3 +1,4 @@
+ import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
++import {loadOriginalSecondMineGallery} from './world/original-second-mine-gallery';
+ import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
+ import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
+@@ -731,6 +732,10 @@
+     let installedBed:import('./physics/support').SupportSurfaceProvider|undefined;
++    let installedSecondStation:import('./physics/support').SupportSurfaceProvider|undefined;
+     const trySecondShaft=mountainIntakeGate(()=>loadOriginalSecondShaft(mountainAbort.signal),selection=>{
+       if(mountainAbort.signal.aborted)return;
+-      loader.indexVerifiedSelection(selection);admittedDomains.add(secondShaftDomain);
++      loader.indexVerifiedSelection(selection);installedSecondStation=selection.sourceGridSurfaces.get(secondShaftChunk);admittedDomains.add(secondShaftDomain);
+     },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二井下口未就绪：'+String(e));});
++    const trySecondMineGallery=mountainIntakeGate(()=>loadOriginalSecondMineGallery(mountainAbort.signal,installedSecondStation!),selection=>{
++      if(!mountainAbort.signal.aborted)loader.indexVerifiedSelection(selection);
++    },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二矿井铁廊未就绪：'+String(e));});
+     const tryFirstBed=mountainIntakeGate(()=>loadOriginalFirstBed(mountainAbort.signal),selection=>{
+@@ -1741,4 +1747,5 @@
+       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
+       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
++      if(normalMountain&&installedSecondStation&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondMineGallery(performance.now());
+       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
+       let secondLiftEye:ReturnType<typeof syncSecondShaftTravel>;
+diff --git a/tools/verify-v4-package.mjs b/tools/verify-v4-package.mjs
+--- a/tools/verify-v4-package.mjs
++++ b/tools/verify-v4-package.mjs
+@@ -114,3 +114,4 @@
+   const splitBase='/models/world-v4/legacy/original-crater-workshop-split-r1/';
+   const split=JSON.parse(source('public'+splitBase+'manifest.json'));
++  workfaceFiles.push(...['gallery.glb','support.json','headroom.json'].map(f=>'/models/world-v4/legacy/original-second-mine-gallery-r1/'+f));
+   workfaceFiles.push(splitBase+'manifest.json',...split.cells.flatMap(c=>c.pins.map(p=>p.uri)));

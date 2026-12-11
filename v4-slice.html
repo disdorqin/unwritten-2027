@@ -130,7 +130,7 @@
   <header id="town-brand" aria-label="未写镇"><span class="town-seal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18 13 7l6 8 4-5 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 22c6-4 15 4 22 0M7 26c7-3 12 3 18 0" stroke="#b88b43" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="6" r="2.5" fill="#d5aa5d"/></svg></span><span class="brand-copy"><strong>未写镇</strong><small>UNWRITTEN 2027</small></span></header>
   <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
   <div id="touch-reticle" hidden aria-hidden="true"></div>
-  <aside id="loading-cover" aria-label="场景准备"><div class="loading-card"><span class="town-seal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18 13 7l6 8 4-5 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 22c6-4 15 4 22 0M7 26c7-3 12 3 18 0" stroke="#b88b43" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="6" r="2.5" fill="#d5aa5d"/></svg></span><h1>未写镇</h1><p>UNWRITTEN 2027</p><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div><div class="loading-track" aria-hidden="true"></div><div id="startup-recovery-actions" hidden><a href="/?diag=1">重新连接</a><a href="/?backend=webgl2&amp;diag=1">兼容渲染模式</a></div></div></aside>
+  <aside id="loading-cover" aria-label="场景准备"><div class="loading-card"><span class="town-seal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18 13 7l6 8 4-5 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 22c6-4 15 4 22 0M7 26c7-3 12 3 18 0" stroke="#b88b43" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="6" r="2.5" fill="#d5aa5d"/></svg></span><h1>未写镇</h1><p>UNWRITTEN 2027</p><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div><div class="loading-track" aria-hidden="true"></div><div id="startup-recovery-actions" hidden><a href="/?diag=1">重新连接</a><a href="/?backend=webgl2&amp;prewarm=off&amp;diag=1">兼容渲染模式</a></div></div></aside>
   <div id="diag" role="status">正在连接小镇…</div>
   <div id="announce"></div>
   <button id="town-chat-toggle" type="button" aria-controls="town-chat" aria-expanded="false" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>聊天<span class="desktop-hint">↵</span></button>
@@ -155,6 +155,26 @@
   <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
   <div id="game-fullscreen-status" role="status" hidden></div>
   <div id="help"><span class="desktop-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>Space</kbd> 跳跃 · <kbd>Shift</kbd> 疾跑<br /><kbd>E</kbd> 交互 · <kbd>Enter</kbd> 聊天 · <kbd>Esc</kbd> 释放鼠标</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
+  <!-- Recovery is independent of the game bundle and GPU initialization.
+       Never reveal an uncertified world or silently reset the saved guest. -->
+  <script>
+    (() => {
+      const cover=document.getElementById('loading-cover');
+      const status=document.getElementById('loading-cover-status');
+      const actions=document.getElementById('startup-recovery-actions');
+      if(!cover||!status||!actions)return;
+      let last=status.textContent,changed=performance.now();
+      const timer=setInterval(()=>{
+        if(cover.hidden){clearInterval(timer);return;}
+        if(status.textContent!==last){last=status.textContent;changed=performance.now();}
+        if(performance.now()-changed>=20000&&actions.hidden){
+          status.textContent='准备超时 · '+last+' 可重新连接或使用兼容渲染模式。';
+          actions.hidden=false;
+        }
+      },1000);
+      window.addEventListener('pagehide',()=>clearInterval(timer),{once:true});
+    })();
+  </script>
   <script type="module" src="/src/client/engine/player/game-fullscreen.ts"></script>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>

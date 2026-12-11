@@ -160,7 +160,7 @@ test('threshold-v2 exact accepted controller foot replay on real berth/X01 full 
  for(const patch of [{sourceProofDigest:'0'.repeat(64)},{departureEventId:'wrong'},{generation:2},{revision:4},{visualLeaseId:'return-s'},{supportLeaseId:'old'},{hostTick:tick-1},{selectionDigest:'f'.repeat(64)},{graphRevision:'d19-real-berth-x01-offline-v1'}]){
   reject(()=>confirmThresholdMission(mission!,{...b,...patch} as ThresholdCapture,readHost,permit));
  }
- for(const patch of [{occupancyComplete:false},{pressureEqualized:false},{gearFraction:1},{rampFraction:1},{foldFraction:0},{hatch:'open'},{controlOwner:'other'},{occupants:[]}]){
+ for(const patch of [{occupancyComplete:false},{pressureEqualized:false},{gearFraction:1},{rampFraction:1},{foldFraction:0},{hatch:'open'},{controlOwner:'other'},{occupants:[]},{occupants:[...readback.assembly.occupants,{...readback.assembly.occupants[0]!,id:'other-guest-on-same-pilot-foot'}]}]){
   reject(()=>confirmThresholdMission(mission!,b,()=>({...readback,assembly:{...readback.assembly,...patch}} as ThresholdCaptureReadback),permit));
  }
  for(const patch of [{visualReady:false},{supportReady:false},{visualSha256:'0'.repeat(64)},{supportSha256:'0'.repeat(64)},{visualRootENH:[0,0,0]},{frame:'candidate-x01-chart-enh'}]){

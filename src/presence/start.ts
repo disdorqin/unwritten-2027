@@ -183,6 +183,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...((cablePolicy?.originalTourRail??options.originalTourRail)?{originalTourRail:cablePolicy?.originalTourRail??options.originalTourRail}:{}),
     ...(mountedZodiac?{mountedZodiac}:{}),
     ...(cablePolicy?.skyDreamVisit?{skyDreamVisit:cablePolicy.skyDreamVisit}:{}),
+    ...(cablePolicy?.mountedSpaceMission?{mountedSpaceMission:cablePolicy.mountedSpaceMission}:{}),
     ...(undergroundInventory&&cablePolicy?.craterWorkshop?{craterWorkshop:{...cablePolicy.craterWorkshop,inventory:undergroundInventory,dawnEpoch:townNight!.dawnEpoch!}}:{}),
     ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
