@@ -1,6 +1,7 @@
 /** Original R30 palace: one atomic V/S owner, exact stair height, conservative
  * source-surveyed capsule cells and live server vault/guardian presentation.
  * No local loot, gate authorization, or combat state is manufactured. */
+import type {Material,MeshInstance} from 'playcanvas';
 import type {CompiledRegistry,CompiledChunk} from './domain-loader';
 import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
@@ -11,7 +12,7 @@ import {originalPalacePins} from '../../../shared/original-palace-pins';
 export {originalPalacePins};
 const frame=r30DeepFrames.minus190,h=frame.worldOffset.height;
 export const originalPalaceDomain='underground/palace',originalPalaceChunk='original-palace-r1',originalPalaceDynamicRoot=originalPalaceChunk+'.dynamic';
-export const originalPalaceRequiredNodes=Object.freeze(['palace-vault-blind-backing','r30-vault-interior','u11-vault-door-leaves','u11-vault-original-dressing','vault-guardian','guardian/body','guardian/arm-0','guardian/arm-1','guardian/sweep-warning','guardian/throw-warning','vault/navigation-core',...guardianTargets.map(t=>t.id)]);
+export const originalPalaceRequiredNodes=Object.freeze(['palace-vault-blind-backing','r30-vault-interior','u11-vault-door-leaves','u11-vault-original-dressing','vault-guardian','guardian/body','guardian/hip','guardian/arm-0','guardian/arm-1','guardian/sweep-warning','guardian/throw-warning','vault/navigation-core',...guardianTargets.map(t=>t.id)]);
 type Grid={step:number;x0:number;n0:number;nx:number;nz:number;closedCells:number;openCells:number;rows:number[][]};
 function decode(g:Grid){
  if(!g||JSON.stringify([g.x0,g.n0,g.step,g.nx,g.nz])!==JSON.stringify([-22.2,0,.2,222,835])||g.closedCells!==49811||g.openCells!==64381||!Array.isArray(g.rows)||g.rows.length!==g.nz)throw Error('palace grid identity');
@@ -65,9 +66,9 @@ export async function loadOriginalPalace(signal:AbortSignal,readView:()=>DeepGam
  const registry:CompiledRegistry={schemaVersion:1,domainId,chunks:[chunk]};
  return {registry,visualDependencies:new Map<string,readonly VerifiedVisualPin[]>(visual.map(p=>[p.uri,[p]])),sourceGridSurfaces:new Map([[chunkId,surface]])};
 }
-type ArtNode={enabled:boolean;setLocalPosition(x:number,y:number,z:number):unknown;setLocalScale(x:number,y:number,z:number):unknown;setLocalEulerAngles(x:number,y:number,z:number):unknown};
+type ArtNode={enabled:boolean;render?:{meshInstances:readonly MeshInstance[]};setLocalPosition(x:number,y:number,z:number):unknown;setLocalScale(x:number,y:number,z:number):unknown;setLocalEulerAngles(x:number,y:number,z:number):unknown};
 type ArtRoot={findByName(name:string):ArtNode|null};
-const cache=new WeakMap<ArtRoot,{nodes:Map<string,ArtNode>;view?:DeepGameplayView;initialized:boolean}>();
+const cache=new WeakMap<ArtRoot,{nodes:Map<string,ArtNode>;originalMaterials:Map<MeshInstance,Material>;dark?:Material;view?:DeepGameplayView;initialized:boolean}>();
 /** Call once on the off-scene instantiated entity (undefined view = closed)
  * and subsequently before rendering from the current private snapshot. */
 export function syncOriginalPalaceArt(root:ArtRoot|undefined,view:DeepGameplayView|undefined){
@@ -76,7 +77,9 @@ export function syncOriginalPalaceArt(root:ArtRoot|undefined,view:DeepGameplayVi
  if(!c){
   const nodes=new Map<string,ArtNode>();
   for(const n of originalPalaceRequiredNodes){const node=root.findByName(n);if(!node)return false;nodes.set(n,node);}
-  c={nodes,initialized:false};cache.set(root,c);
+  const originalMaterials=new Map<MeshInstance,Material>();
+  for(const t of guardianTargets)for(const mesh of nodes.get(t.id)?.render?.meshInstances??[])originalMaterials.set(mesh,mesh.material);
+  c={nodes,originalMaterials,dark:nodes.get('guardian/hip')?.render?.meshInstances[0]?.material,initialized:false};cache.set(root,c);
  }
  if(c.initialized&&c.view===view)return true;
  const node=(n:string)=>c!.nodes.get(n)!;
@@ -94,7 +97,12 @@ export function syncOriginalPalaceArt(root:ArtRoot|undefined,view:DeepGameplayVi
  const stage=g?.stage??1;
  for(const t of guardianTargets){
   const active=stage===1?t.kind==='joint':stage===2?t.kind==='armour':t.kind==='stone-core'||t.kind==='ice-core';
-  node(t.id).enabled=!yielded&&g?.pose==='fighting'&&active;
+  const target=node(t.id);
+  target.enabled=!yielded&&g?.pose==='fighting'&&active;
+  const lit=stage!==3||g?.coreWindow==='both'||g?.coreWindow===(t.kind==='stone-core'?'stone':'ice');
+  // Reuse the original dark/bright materials per mesh instance, never mutate
+  // shared decoded materials or create a material per snapshot/frame.
+  for(const mesh of target.render?.meshInstances??[]){const desired=!lit&&c.dark?c.dark:c.originalMaterials.get(mesh);if(desired&&mesh.material!==desired)mesh.material=desired;}
  }
  const sweep=node('guardian/sweep-warning'),throwRing=node('guardian/throw-warning');
  sweep.enabled=!yielded&&g?.warning?.kind==='sweep';
