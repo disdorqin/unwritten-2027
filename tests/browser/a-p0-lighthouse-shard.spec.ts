@@ -77,7 +77,7 @@ test('post-office shard keeps actual geometry while only its restored companion 
    await page.evaluate(({chunk,omit})=>{
     const g=window as any,l=g.__uw4Slice.loader;
     g.__auditOriginalSlot??=l.getSlot;
-    l.getSlot=omit?function(id:string){return id===chunk?undefined:g.__auditOriginalSlot.call(this,id);}:g.__auditOriginalSlot;
+    l.getSlot=omit?function(this:unknown,id:string){return id===chunk?undefined:g.__auditOriginalSlot.call(this,id);}:g.__auditOriginalSlot;
    },{chunk,omit:count===0});
    await awaitPlaques(count);
    const shot=await sample();expect(shot?.baseMeshes).toBe(birth?.baseMeshes);expect(shot?.windows).toBe(count);
