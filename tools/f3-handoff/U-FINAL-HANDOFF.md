@@ -70,4 +70,12 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7收件 b-original-town-clock-post-host.patch：25e29a990三个hunk旧上下文逐行一致，git apply --stat通过；在B较旧宿主直接apply check因环境上下文不一致失败，不能宣称已安装。通过真实streetRoot稳定语义接线，根变更才遍历；A拆分后以原clocktower/post-office语义节点为准。与灯路及地下补丁并行收件，不改公共宿主/loader/registry。
 - 下一真实缺件：原scenery 68盏路灯、每灯5部件与近身3灯池、原径向glow；原窗户/桌杯/云/雪供应/仪式及其他额外项继续对照；余68纹理逐槽证实，真机同视角与普通玩法过门，保留原地下成果。
 
+## 第八批：原道路及广场照明（25e29a990）
+- 固定原scenery.ts、terrain.ts、town-pine-camp.ts及layout.json的发布blob，真实builder捕获68高灯+12广场矮灯=80，含448部件。原三灯池保存双精度位置，按原glow源顺序保留；原source图形矩阵为float32。原广场12盏不是7个可点亮灯路，不能重复计数。
+- b-capture-original-street-lamps.mts 对当前原始registry 18份town GLB逐byte length/SHA校验及67630个实际网格/实例AABB；0个原灯部件位置+尺寸匹配（容差.015m）。registry blob与25e29a990相同。仅证明原始registry缺件，不替代对F7未来叠加件的审查。
+- original-street-lamps.ts及sites.json：80盏灯全部原位置、448部件原尺寸/RGB/铜饰旋转。每64m空间批最多2静态draw，光晕1动态batch；只在地表租约变化时重建受影响的批，朝向不变不上传glow位置，三灯池保留原46m选择半径/13m照明范围/.22s更新/原62强度参数/昼夜opacity .85/.18；使用native inverse-square，不声称异引擎亮度逐像素相同。原.52m水平排斥按真实灯体竖直范围约束，不给地板。
+- 原builder对照全部448部件+100观察点三灯选择；PlayCanvas实际NullGraphicsDevice验证80挂载、仅三灯、昼夜、稳定buffer、释放S和回访。原钟楼/邮局/灯路联合14/14。原始capture输出与sites.json逐项一致。
+- F7收件 b-original-street-lamps-host.patch：25e29a990六段上下文逐行一致，git apply --stat通过；与b-original-town-light-trail-host.patch及b-original-town-clock-post-host.patch并行收件，不能整份无审叠加。暂按townGround.readyAt+真实chunk S共同租约启用，卸载同步撤销、device loss清空；A完成空间契约后应按稳定灯位ID提供真实远景V与S生命周期，不应以地表细节区之外永久隐藏灯柱。当前未安装正常宿主、未GPU昼夜图对照/全量TS/整包；无全图性能倍数声明。
+- 下一件：广场原石板/雪花纹/边缘灯、迎未牌、候场设施与动态雪堆；在原V中判定是否重复后恢复，原窗/桌杯等继续补。既有地下成果留给F7审收。
+
 状态：继续施工；正式版未过门，不建议晋升。

@@ -1,0 +1,567 @@
+{
+  "source": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+  "assetsChecked": 18,
+  "instancesChecked": 67630,
+  "lamps": [
+    {
+      "id": "original-plaza-lamp:01",
+      "kind": "plaza",
+      "east": 216.5,
+      "north": 157,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:02",
+      "kind": "plaza",
+      "east": 216.5,
+      "north": 168,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:03",
+      "kind": "plaza",
+      "east": 216.5,
+      "north": 179,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:04",
+      "kind": "plaza",
+      "east": 216.5,
+      "north": 190,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:05",
+      "kind": "plaza",
+      "east": 216.5,
+      "north": 201,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:06",
+      "kind": "plaza",
+      "east": 216.5,
+      "north": 212,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:07",
+      "kind": "plaza",
+      "east": 231.5,
+      "north": 157,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:08",
+      "kind": "plaza",
+      "east": 231.5,
+      "north": 168,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:09",
+      "kind": "plaza",
+      "east": 231.5,
+      "north": 179,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:10",
+      "kind": "plaza",
+      "east": 231.5,
+      "north": 190,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:11",
+      "kind": "plaza",
+      "east": 231.5,
+      "north": 201,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-plaza-lamp:12",
+      "kind": "plaza",
+      "east": 231.5,
+      "north": 212,
+      "glowH": 12.44
+    },
+    {
+      "id": "original-street-lamp:01",
+      "kind": "street",
+      "east": 159.9,
+      "north": 154,
+      "glowH": 14.716562480926514
+    },
+    {
+      "id": "original-street-lamp:02",
+      "kind": "street",
+      "east": 159.9,
+      "north": 170,
+      "glowH": 14.325517101287842
+    },
+    {
+      "id": "original-street-lamp:03",
+      "kind": "street",
+      "east": 159.9,
+      "north": 210,
+      "glowH": 15.964311046600342
+    },
+    {
+      "id": "original-street-lamp:04",
+      "kind": "street",
+      "east": 252.1,
+      "north": 154,
+      "glowH": 14.239231128692628
+    },
+    {
+      "id": "original-street-lamp:05",
+      "kind": "street",
+      "east": 252.1,
+      "north": 170,
+      "glowH": 14.6155228805542
+    },
+    {
+      "id": "original-street-lamp:06",
+      "kind": "street",
+      "east": 252.1,
+      "north": 184,
+      "glowH": 14.647461242675783
+    },
+    {
+      "id": "original-street-lamp:07",
+      "kind": "street",
+      "east": 252.1,
+      "north": 210,
+      "glowH": 14.824809951782226
+    },
+    {
+      "id": "original-street-lamp:08",
+      "kind": "street",
+      "east": 251.8,
+      "north": 293.95,
+      "glowH": 13.682709856033322
+    },
+    {
+      "id": "original-street-lamp:09",
+      "kind": "street",
+      "east": 251.8,
+      "north": 302.05,
+      "glowH": 13.200015659332255
+    },
+    {
+      "id": "original-street-lamp:10",
+      "kind": "street",
+      "east": 280.2,
+      "north": 293.95,
+      "glowH": 12.991756887435894
+    },
+    {
+      "id": "original-street-lamp:11",
+      "kind": "street",
+      "east": 280.2,
+      "north": 302.05,
+      "glowH": 14.125082082748417
+    },
+    {
+      "id": "original-street-lamp:12",
+      "kind": "street",
+      "east": 276.8,
+      "north": 187.95,
+      "glowH": 14.477827758789049
+    },
+    {
+      "id": "original-street-lamp:13",
+      "kind": "street",
+      "east": 276.8,
+      "north": 196.05,
+      "glowH": 14.50616280555724
+    },
+    {
+      "id": "original-street-lamp:14",
+      "kind": "street",
+      "east": 305.2,
+      "north": 187.95,
+      "glowH": 14.344765968322745
+    },
+    {
+      "id": "original-street-lamp:15",
+      "kind": "street",
+      "east": 305.2,
+      "north": 196.05,
+      "glowH": 14.963054008483887
+    },
+    {
+      "id": "original-street-lamp:16",
+      "kind": "street",
+      "east": 274.8,
+      "north": 144.95,
+      "glowH": 13.3266005706787
+    },
+    {
+      "id": "original-street-lamp:17",
+      "kind": "street",
+      "east": 274.8,
+      "north": 153.05,
+      "glowH": 13.713342876434325
+    },
+    {
+      "id": "original-street-lamp:18",
+      "kind": "street",
+      "east": 303.2,
+      "north": 144.95,
+      "glowH": 13.72
+    },
+    {
+      "id": "original-street-lamp:19",
+      "kind": "street",
+      "east": 303.2,
+      "north": 153.05,
+      "glowH": 13.355844278335562
+    },
+    {
+      "id": "original-street-lamp:20",
+      "kind": "street",
+      "east": 267.8,
+      "north": 95.95,
+      "glowH": 11.584190006256106
+    },
+    {
+      "id": "original-street-lamp:21",
+      "kind": "street",
+      "east": 267.8,
+      "north": 104.05,
+      "glowH": 11.17959193706513
+    },
+    {
+      "id": "original-street-lamp:22",
+      "kind": "street",
+      "east": 296.2,
+      "north": 95.95,
+      "glowH": 11.273221011161807
+    },
+    {
+      "id": "original-street-lamp:23",
+      "kind": "street",
+      "east": 296.2,
+      "north": 104.05,
+      "glowH": 11.285982437133793
+    },
+    {
+      "id": "original-street-lamp:24",
+      "kind": "street",
+      "east": 148.28753063628392,
+      "north": 211.1456614127454,
+      "glowH": 17.87235586826695
+    },
+    {
+      "id": "original-street-lamp:25",
+      "kind": "street",
+      "east": 137.49512277262076,
+      "north": 234.86883825805816,
+      "glowH": 20.49556853670668
+    },
+    {
+      "id": "original-street-lamp:26",
+      "kind": "street",
+      "east": 111.85383197136511,
+      "north": 243.14576806306894,
+      "glowH": 22.9478024852194
+    },
+    {
+      "id": "original-street-lamp:27",
+      "kind": "street",
+      "east": 266,
+      "north": 196.5,
+      "glowH": 15.169999809265137
+    },
+    {
+      "id": "original-street-lamp:28",
+      "kind": "street",
+      "east": 311.17112264572296,
+      "north": 203.0826440888445,
+      "glowH": 15.81161138447912
+    },
+    {
+      "id": "original-street-lamp:29",
+      "kind": "street",
+      "east": 322.52939778801885,
+      "north": 222.18870873894846,
+      "glowH": 18.716171076430395
+    },
+    {
+      "id": "original-street-lamp:30",
+      "kind": "street",
+      "east": 327.19467970078756,
+      "north": 246.3263573151977,
+      "glowH": 23.29074959039097
+    },
+    {
+      "id": "original-street-lamp:31",
+      "kind": "street",
+      "east": 159.6072849636721,
+      "north": 165.40159159312765,
+      "glowH": 14.237559303744813
+    },
+    {
+      "id": "original-street-lamp:32",
+      "kind": "street",
+      "east": 137.62547715764305,
+      "north": 152.49197835162468,
+      "glowH": 13.549579898657553
+    },
+    {
+      "id": "original-street-lamp:33",
+      "kind": "street",
+      "east": 125.18754513565372,
+      "north": 129.8928944123187,
+      "glowH": 12.485175901786262
+    },
+    {
+      "id": "original-street-lamp:34",
+      "kind": "street",
+      "east": 258.826187527242,
+      "north": 159.3543550676819,
+      "glowH": 13.581604615015314
+    },
+    {
+      "id": "original-street-lamp:35",
+      "kind": "street",
+      "east": 309.9992628591476,
+      "north": 148.86163411178296,
+      "glowH": 13.483396021175619
+    },
+    {
+      "id": "original-street-lamp:36",
+      "kind": "street",
+      "east": 316.1201329700878,
+      "north": 125.65398330401167,
+      "glowH": 13.266987185680412
+    },
+    {
+      "id": "original-street-lamp:37",
+      "kind": "street",
+      "east": 107.0728769743572,
+      "north": 269.98037626869734,
+      "glowH": 24.700336025750783
+    },
+    {
+      "id": "original-street-lamp:38",
+      "kind": "street",
+      "east": 126.53497788841852,
+      "north": 284.3837428592174,
+      "glowH": 25.95006745641107
+    },
+    {
+      "id": "original-street-lamp:39",
+      "kind": "street",
+      "east": 144.96871031305795,
+      "north": 303.0705700082226,
+      "glowH": 25.233027220647024
+    },
+    {
+      "id": "original-street-lamp:40",
+      "kind": "street",
+      "east": 168.95498713671594,
+      "north": 302.90430918320465,
+      "glowH": 23.7864207848381
+    },
+    {
+      "id": "original-street-lamp:41",
+      "kind": "street",
+      "east": 194.9560104052178,
+      "north": 306.5024738529808,
+      "glowH": 20.53400465816196
+    },
+    {
+      "id": "original-street-lamp:42",
+      "kind": "street",
+      "east": 218.85755850248145,
+      "north": 295.5477990597881,
+      "glowH": 17.42581005637419
+    },
+    {
+      "id": "original-street-lamp:43",
+      "kind": "street",
+      "east": 244.19503329508814,
+      "north": 302.40435585850423,
+      "glowH": 14.574549422669875
+    },
+    {
+      "id": "original-street-lamp:44",
+      "kind": "street",
+      "east": 293.17036812480217,
+      "north": 304.3501493854255,
+      "glowH": 16.987612989632012
+    },
+    {
+      "id": "original-street-lamp:45",
+      "kind": "street",
+      "east": 318.9974671940606,
+      "north": 300.3435545251083,
+      "glowH": 21.278142847098323
+    },
+    {
+      "id": "original-street-lamp:46",
+      "kind": "street",
+      "east": 342.81213623518863,
+      "north": 311.3826459035479,
+      "glowH": 27.75248365789719
+    },
+    {
+      "id": "original-street-lamp:47",
+      "kind": "street",
+      "east": 375.8243363952551,
+      "north": 278.2318604153346,
+      "glowH": 29.997340430648077
+    },
+    {
+      "id": "original-street-lamp:48",
+      "kind": "street",
+      "east": 101.4784650864503,
+      "north": 239.55056857011076,
+      "glowH": 22.88740276811796
+    },
+    {
+      "id": "original-street-lamp:49",
+      "kind": "street",
+      "east": 85.20974562618815,
+      "north": 218.95132666359177,
+      "glowH": 20.450187543154474
+    },
+    {
+      "id": "original-street-lamp:50",
+      "kind": "street",
+      "east": 87.21262033080522,
+      "north": 192.37749795446703,
+      "glowH": 17.97487812799557
+    },
+    {
+      "id": "original-street-lamp:51",
+      "kind": "street",
+      "east": 85.62465523894062,
+      "north": 145.40122398571958,
+      "glowH": 13.333273441866645
+    },
+    {
+      "id": "original-street-lamp:52",
+      "kind": "street",
+      "east": 91.59007550978089,
+      "north": 121.15503996370104,
+      "glowH": 11.958879236974372
+    },
+    {
+      "id": "original-street-lamp:53",
+      "kind": "street",
+      "east": 132.85505557205903,
+      "north": 80.88741293117305,
+      "glowH": 11.695279026067727
+    },
+    {
+      "id": "original-street-lamp:54",
+      "kind": "street",
+      "east": 159.05706429979716,
+      "north": 82.45417348452324,
+      "glowH": 11.764383555931783
+    },
+    {
+      "id": "original-street-lamp:55",
+      "kind": "street",
+      "east": 183.29387793330005,
+      "north": 71.77538834518003,
+      "glowH": 11.782227844673649
+    },
+    {
+      "id": "original-street-lamp:56",
+      "kind": "street",
+      "east": 205.45130838310473,
+      "north": 85.84835092816408,
+      "glowH": 11.718350489261157
+    },
+    {
+      "id": "original-street-lamp:57",
+      "kind": "street",
+      "east": 231.6730234829692,
+      "north": 84.85205510753933,
+      "glowH": 11.69685972158266
+    },
+    {
+      "id": "original-street-lamp:58",
+      "kind": "street",
+      "east": 253.39983043031856,
+      "north": 99.58113721989825,
+      "glowH": 11.547201265982343
+    },
+    {
+      "id": "original-street-lamp:59",
+      "kind": "street",
+      "east": 303.9155465252675,
+      "north": 104,
+      "glowH": 11.798905743324704
+    },
+    {
+      "id": "original-street-lamp:60",
+      "kind": "street",
+      "east": 328.9155465252675,
+      "north": 96,
+      "glowH": 11.909426753033147
+    },
+    {
+      "id": "original-street-lamp:61",
+      "kind": "street",
+      "east": 363.8008819704952,
+      "north": 241.89115643466104,
+      "glowH": 25.024933809524622
+    },
+    {
+      "id": "original-street-lamp:62",
+      "kind": "street",
+      "east": 376.95340035848386,
+      "north": 219.1752752047017,
+      "glowH": 22.817709079035122
+    },
+    {
+      "id": "original-street-lamp:63",
+      "kind": "street",
+      "east": 394.6239809607364,
+      "north": 201.7653857879094,
+      "glowH": 20.0499799483355
+    },
+    {
+      "id": "original-street-lamp:64",
+      "kind": "street",
+      "east": 390.071981592706,
+      "north": 176.97129777844074,
+      "glowH": 17.106913538721557
+    },
+    {
+      "id": "original-street-lamp:65",
+      "kind": "street",
+      "east": 391.61076109995963,
+      "north": 150.29850564503505,
+      "glowH": 15.049209980930694
+    },
+    {
+      "id": "original-street-lamp:66",
+      "kind": "street",
+      "east": 371.7980076221417,
+      "north": 133.08064283842592,
+      "glowH": 13.53287773455151
+    },
+    {
+      "id": "original-street-lamp:67",
+      "kind": "street",
+      "east": 362.63766986165354,
+      "north": 108.99667434125843,
+      "glowH": 13.064866099292393
+    },
+    {
+      "id": "original-street-lamp:68",
+      "kind": "street",
+      "east": 383.3612785882586,
+      "north": 271.9973175575796,
+      "glowH": 34.03085265764044
+    }
+  ]
+}
