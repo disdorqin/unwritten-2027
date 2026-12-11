@@ -34,6 +34,17 @@ The full generated mapping and conservative transformed bounds are in
 node --import tsx tools/asset-pipeline/export-legacy/compile-legacy-world.mjs
 ```
 
+Contract for downstream consumers: `chunkId` is a runtime residency owner only;
+`instanceId`, `assetId`, source V/S hashes/URIs, transform, instance color and
+semantic IDs remain source-canonical. Every runtime chunk references the exact
+unchanged source asset/instance tuple and must carry its own matching S lease.
+Never alias terrain scope or interaction ownership through the runtime chunk name.
+An asset-level split is a separate `visual asset + original-placement transform +
+source-subtree semantic mapping` change; it must keep S owned once (no duplicated
+colliders), verify every original glTF node/mesh/accessor/material/texture/root
+transform exactly once, and preserve stable original interaction IDs before it can
+replace the current whole-GLB record.
+
 `tests/world-v4/town-spatial-partition.test.mjs` verifies a one-to-one instance ID
 mapping, byte-for-byte JSON equality of the source asset definitions (therefore V/S
 URIs, hashes, material family, semantics, dependencies and source revisions), and
@@ -61,9 +72,13 @@ Apply these as one minimal main-adapter patch; A does not edit that shared file:
    are not terrain-owner aliases.
 6. Pass `maxConcurrentChunkMounts: 2` to `DomainLoader`. The loader default remains
    one to preserve existing callers; this adapter opts into two independently staged
-   V/S mount transactions. Asset container downloads/decodes continue using the
-   existing finite shared `ContainerRegistry` cap (4), with the existing cache,
-   deduplication, cancellation, refcount release and per-chunk atomic publication.
+   V/S mount transactions, and must also set `backgroundNonProtectedMounts: true`
+   so only current-foot/required birth transactions extend startup wait. The default
+   remains false for other callers. Asset container downloads/decodes use the
+   existing finite shared `ContainerRegistry` cap (4), with cache, deduplication,
+   cancellation, refcount release and per-chunk atomic publication. Scene instance
+   creation yields every four instances through the shared frame queue; byte-weighted
+   GPU upload admission is not implemented and must not be implied by this cap.
 
 Exact gate predicate for the birth foot (`town` domain, `[223,180]`):
 
@@ -98,6 +113,20 @@ same candidate, cold context, same CDP 4 Mbit/s / 60 ms limit and exact V/S read
   those counters as backend-complete.
 * Startup gate release / support / input readiness is measured independently from
   asset bytes. Terrain certification requires a real S lease at the foot.
+
+Measured with both exact handoff patches on the A-owned formal host, cold 4 Mbit/s
+/ 60 ms, WebGPU: gate release `12.791 s`; entry JS `3,004,669 decoded / 919,432
+encoded bytes` (`1.922 s` resource duration); original town-walk `26,885,880 decoded /
+2,625,790 encoded bytes` (`5.876 s`). The ContainerRegistry's post-decode sample
+reported `23,937,572 B` estimated GPU resources and `49,630,056 B` retained buffers
+across three containers, two incomplete because opaque texture sources cannot be
+accounted exactly; current configured decoded limits are `null`. Browser WebGPU
+queue hooks observed 970 `writeBuffer`/`writeTexture`/copy calls, 95.6 ms total JS
+submission-call wall time. This is submission cost, not GPU completion time. Mount
+timeline separately recorded `town-street` support ready 1.532 s after mount start,
+full tier build at 7.506 s, and atomic commit in 5.8 ms. These values confirm the
+critical phases are measurable and expose the missing explicit decoded-memory cap;
+they do not represent all 49.29 MB of town art or whole-map residency.
 
 Baseline on the pre-partition source candidate: formal isolated `v4-slice.html`,
 WebGPU, clean console/HTTP, both original chunks mounted, real WebSocket presence,

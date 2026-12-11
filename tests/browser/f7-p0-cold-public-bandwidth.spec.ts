@@ -45,7 +45,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    chunks:c.filter((x:any)=>x.domainId==='town').map((x:any)=>({id:x.chunkId,state:x.state,entities:x.runtime.sceneEntities})),
    support:!!s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),terrain:terrain?.enabled===true&&terrain.children.length>0,
    transfer:performance.getEntriesByType('resource').filter((r:any)=>r.name.includes('/vertical-slice/')&&r.name.split('?')[0].endsWith('.glb')).map((r:any)=>({path:new URL(r.name).pathname,encoded:r.encodedBodySize,decoded:r.decodedBodySize,ms:r.duration})),
-   assetStages:s.containers.assetStageHistory,mountStages:s.loader.mountStageHistory,gpuUpload:(window as any).__uw4StartupGpuUpload};
+   assetStages:s.containers.assetStageHistory,decodedResidency:s.containers.decodedResidencyDiagnostics,mountStages:s.loader.mountStageHistory,gpuUpload:(window as any).__uw4StartupGpuUpload};
  });
  if(process.env.A_P0_HOLD_TAVERN==='1')await page.route(/Scene_tavern-local\.glb/,async route=>{
   heldTavernRequest=true;
