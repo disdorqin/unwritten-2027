@@ -246,7 +246,8 @@ function renderDiag(s: SliceState): void {
 
 function setupCamera(host: EngineHost): Entity {
   const camera = new Entity('slice:camera');
-  camera.addComponent('camera', { clearColor: new Color(0.07, 0.09, 0.13) });
+  // The 3.6 first-person camera used a 58-degree vertical field of view.
+  camera.addComponent('camera', { clearColor: new Color(0.07, 0.09, 0.13), fov:58 });
   const normalFarClip=camera.camera!.farClip;
   camera.setPosition(0, 2, 6);
   camera.lookAt(0, 1, 0);

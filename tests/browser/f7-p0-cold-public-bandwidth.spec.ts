@@ -88,6 +88,17 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
   expect(evidence.play.input.pointerLocked).toBe(false);
   expect(Math.hypot(evidence.play.pose.east-evidence.ready.pose.east,evidence.play.pose.north-evidence.ready.pose.north)).toBeGreaterThan(.25);
   expect(evidence.play.support).toBe(true);
+  await page.evaluate(()=>{
+   const g=window as any,start=performance.now(),rows:{height:number;grounded:boolean}[]=[];
+   g.__p0JumpFrames=rows;
+   const tick=()=>{const p=g.__uw4Slice.sim.pose;rows.push({height:p.height,grounded:p.grounded});if(performance.now()-start<1800)requestAnimationFrame(tick);};
+   requestAnimationFrame(tick);
+  });
+  await page.keyboard.press('Space');
+  await expect.poll(()=>page.evaluate(()=>((window as any).__p0JumpFrames as {grounded:boolean}[]).some(p=>!p.grounded))).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>((window as any).__p0JumpFrames as {grounded:boolean}[]).at(-1)?.grounded)).toBe(true);
+  evidence.jump=await page.evaluate(()=> (window as any).__p0JumpFrames as {height:number;grounded:boolean}[]);
+  expect(Math.max(...evidence.jump.map((p:{height:number})=>p.height))-evidence.play.pose.height).toBeGreaterThan(.4);
   if(process.env.A_P0_BOUNDARY==='1'){
    const boundarySamples:any[]=[];await page.keyboard.down('w');
    try{for(let i=0;i<300;i++){const sample=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,hit=s.support.query({domainId:s.presence.currentDomain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),atHit=hit?{east:p.east,north:p.north,radius:.27,standH:hit.topH,supportHeight:hit.topH}:null,atPose={east:p.east,north:p.north,radius:.27,standH:p.height,supportHeight:p.height};return {east:p.east,north:p.north,height:p.height,owner:hit?.canonicalId,topH:hit?.topH,ownerBodyBlocked:atHit?s.support.bodyBlocked(atHit):null,playerBodyBlocked:s.support.bodyBlocked(atPose),blockersAtPose:s.support.bodyBlockingColliders(atPose).map((x:any)=>({id:x.id,canonicalId:x.canonicalId,chunkId:x.chunkId,bounds:x.bounds}))}});if(sample.north>=300&&sample.north<=330)boundarySamples.push(sample);if(sample.north>316)break;await page.waitForTimeout(100);}}
