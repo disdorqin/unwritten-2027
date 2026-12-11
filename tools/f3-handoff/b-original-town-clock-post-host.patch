@@ -1,0 +1,30 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -104,3 +104,5 @@
+ import {createTownEnvironmentHost} from './world/town-environment-host';
+ import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
++import {createOriginalTownClockFace} from './world/original-town-clock-face';
++import {createOriginalPostPlaques} from './world/original-town-post-plaques';
+ import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+@@ -377,3 +379,8 @@
+     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+     host.deferCleanup(townEnvironmentHost.destroy);
+     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
++    const originalTownClock=createOriginalTownClockFace(host.app);
++    const originalPostPlaques=createOriginalPostPlaques(host.app);
++    host.deferCleanup(()=>originalTownClock.destroy());
++    host.deferCleanup(()=>originalPostPlaques.destroy());
++    let originalTownVisualRoot:typeof host.app.root|undefined;
+@@ -1951,3 +1958,11 @@
+       const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+       lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
++      const originalTownVisual=legacyFinal&&!deviceWasLost?streetRoot:undefined;
++      if(originalTownVisual!==originalTownVisualRoot){
++        originalTownVisualRoot=originalTownVisual;
++        try{originalTownClock.attach(originalTownVisual?.findByName('clocktower') as typeof host.app.root|undefined);}catch(e){say(state,'原钟楼动态恢复失败：'+String(e));}
++        try{originalPostPlaques.attach(originalTownVisual?.findByName('post-office') as typeof host.app.root|undefined);}catch(e){say(state,'原邮局铭牌恢复失败：'+String(e));}
++      }
++      originalTownClock.update(presence.townEnvironment?.epochMs);
++      // Both companions use the existing mounted asset's original local frame.
+       // Do not contaminate closed resource diagnostics or another world's look.

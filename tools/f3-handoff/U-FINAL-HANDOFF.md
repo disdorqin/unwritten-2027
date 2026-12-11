@@ -62,4 +62,12 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7收件 tools/f3-handoff/b-original-town-light-trail-host.patch（25e29a990基线8段，git apply --check与--stat通过）。接真实preparedTownTerrain.samples、当前V/S与正常E/触控入口。只在当前已具备细地表V/S的灯位挂载；配合A近场划分调整保留策略，不声称远景灯路全程可见。此补丁和原地下深层补丁互补，最终由F7合流。未修改公共loader/registry/main/部署。
 - 原保真78项门仍未过：冻结清单不能以导出数量或专项测试伪填verified；F7需审收V雪等既有证据，B继续按实际缺件恢复，优先原出生区及原动态效果。
 
+## 第七批：钟楼动态、邮局原铭牌与逐槽保真审计（25e29a990）
+- B-ORIGINAL-PARITY-AUDIT.json、b-survey-material-parity.mts：复用总控冻结门的78项真实required，额外12项原活动/动态环境缺口；13组历史120个纹理槽位逐项重枚举，52个同名节点+同材质用途+RGBA像素SHA精确匹配；68个尚未证实，不等同全部缺失。四组源builder已变更，不能仅用现行像素认定旧版完全恢复。
+- 历史town-landmark.tavern-surfaces标签实际指地下武士城酒馆（原town-c2-r30-tavern.ts:399），41槽均匹配本线original-warrior-city-r1/4.glb。地表Scene_tavern-local.glb另有50张嵌图，不能抵扣此41槽。另宝库1、原层间升降6、返程迁移4槽匹配。全部仅资源级证据，未填78项verified。
+- original-town-clock-face.ts：在现有钟楼两个真实instancing节点恢复182指针方块及94时刻牌像素，按服务端秒更新，保留原RGB、材质、原变换，卸载恢复缓冲；同旧builder逐矩阵比较19872个，24小时及三种仪式状态通过。
+- original-town-post-plaques.ts：原邮局两块Canvas铭牌恢复（新年邮局、纪念戳台），绘制指令、原位置、尺寸、最近邻与UV；不加碰撞、不改建筑。新旧钟楼、铭牌与灯路联合11/11。真实GPU截图、实际正常宿主与全量构建尚未验证。
+- F7收件 b-original-town-clock-post-host.patch：25e29a990三个hunk旧上下文逐行一致，git apply --stat通过；在B较旧宿主直接apply check因环境上下文不一致失败，不能宣称已安装。通过真实streetRoot稳定语义接线，根变更才遍历；A拆分后以原clocktower/post-office语义节点为准。与灯路及地下补丁并行收件，不改公共宿主/loader/registry。
+- 下一真实缺件：原scenery 68盏路灯、每灯5部件与近身3灯池、原径向glow；原窗户/桌杯/云/雪供应/仪式及其他额外项继续对照；余68纹理逐槽证实，真机同视角与普通玩法过门，保留原地下成果。
+
 状态：继续施工；正式版未过门，不建议晋升。
