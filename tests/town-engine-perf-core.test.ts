@@ -27,12 +27,15 @@ test('queue prioritizes, deduplicates, respects byte limit, records overshoot an
 });
 test('queue admits one indivisible over-budget publication per frame without starving it',()=>{
  let now=0;const q=new BudgetQueue({now:()=>now});const order:string[]=[];
- q.enqueue({id:'oversize',priority:10,bytes:900,estimatedMs:1,allowAtomicOversize:true,run:()=>order.push('oversize')});
+ q.enqueue({id:'oversize',priority:10,bytes:900,estimatedMs:1,maxAtomicBytes:1024,run:()=>order.push('oversize')});
  q.enqueue({id:'next',priority:1,bytes:100,estimatedMs:1,run:()=>order.push('next')});
  const first=q.drain({ms:2,bytes:512});
  assert.deepEqual(order,['oversize']);assert.equal(first.bytes,900);assert.equal(first.byteOvershoot,388);assert.equal(first.pending,1);
  const second=q.drain({ms:2,bytes:512});
  assert.deepEqual(order,['oversize','next']);assert.equal(second.byteOvershoot,0);assert.equal(second.pending,0);
+ q.enqueue({id:'above-atomic-ceiling',priority:10,bytes:2048,estimatedMs:1,maxAtomicBytes:1024,run:()=>order.push('above-atomic-ceiling')});
+ const bounded=q.drain({ms:2,bytes:512});
+ assert.equal(bounded.completed,0);assert.equal(bounded.pending,1);
 });
 test('queue cancellation and replacement during drain never execute stale jobs',()=>{
  const q=new BudgetQueue({now:()=>0}),order:string[]=[];

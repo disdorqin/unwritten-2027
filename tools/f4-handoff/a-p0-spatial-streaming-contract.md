@@ -146,18 +146,22 @@ shared-consumer cancellation, refcounts and resource release. Each stream tick n
 counts already pending mounts toward the cap and will not abort/restart an existing
 background transaction. Delayed/failed remote V/S no longer blocks current-foot
 certification; the strict birth chunk/current-foot chunks remain awaited. Focused
-and full runtime tests cover cancellation, failure and lease release. GPU scene
-instance submissions still use the existing budget queue, but currently pass a
-zero byte estimate; per-frame decoded/GPU byte accounting is not complete. Keep
-old-tier retention and `DomainLoader.atomicSwap`.
+and full runtime tests cover cancellation, failure and lease release. Scene instance
+submissions now pass a conservative byte weight (known decoded buffers plus a 4x
+encoded reserve where opaque instancing/images prevent exact inspection). One
+indivisible mount can exceed the 512 KiB frame target alone, but a finite 80 MiB
+atomic ceiling prevents unbounded oversize bypass. Keep old-tier retention and
+`DomainLoader.atomicSwap`.
 
-`town-street` (26.89 MB raw V, one LOD) remains indivisible and is still the largest
-measured cold transfer. Its whole original collision S is 5,537 floor boxes. A
-subtree/GLB split is still required to make visual residency genuinely spatial and
-to create per-frame bounded upload jobs; it is not required to meet the current
-local 15 s startup milestone. Any split must prove exact
-mesh/material/texture/vertex-color/transform/semantic conservation and spatial S
-coverage at boundaries before replacing the full original owner.
+The original `town-street` 26.89 MB raw V now has 13 verified authored GLB-root
+shards. Its original collision S (5,537 floor boxes) remains owned once by the
+canonical primary street chunk; visual siblings do not claim support. The runtime
+keeps the legacy source sidecar scope and lets transformed shard V bounds stream
+independently. One authored `market-stalls` shard is 5.58 MB and the `tavern` shard
+is 16.30 MB; both remain independent and fit the conservative 80 MiB atomic ceiling,
+but deeper per-mesh subdivision may be required if tighter GPU frame latency is
+measured. The later verified browser/parity appendix supersedes this section's
+earlier “not yet split” status.
 
 Apply the adjacent minimal adapter patch from the target branch with git apply --unidiff-zero tools/f4-handoff/a-p0-streaming-adapter.patch; it modifies F7-owned ertical-slice-main.ts only and is preflighted against this baseline.
 
@@ -367,8 +371,10 @@ both explicit 402,653,184 B (384 MiB) ceilings, with zero denied admissions. The
 conservative unknown-source reserve was 5,081,760 B. Scheduler has max two
 independent chunk transactions and shared container cap four, with dedupe/cache,
 cancellation and atomic per-chunk V/S publication. One indivisible task can exceed
-the per-frame byte target only when run alone, surfaced as `byteOvershoot`; this
-avoids starvation and does not claim a physical GPU completion budget. WebGPU
+the 512 KiB per-frame target only alone and up to 80 MiB maximum, surfaced as
+`byteOvershoot`; larger indivisible work remains queued until a smaller authored
+shard is available. This is an estimated mount-admission budget, not physical GPU
+completion. WebGPU
 `writeBuffer`/`writeTexture` JS-to-driver probes saw 554 calls / 12.7 ms. Browser
 mount traces separate support, tier build, and scene commit; these are correlated
 measurement stages, not a GPU completion timer.
@@ -390,12 +396,13 @@ evict/reload/cancel stress and public-host browser evidence remain.
 
 #### Normal-network follow-up (2026-12-11)
 
-With the same temporary adapter + gzip patches, ordinary unshaped isolated-host run
-`run-4e5c95014edd48239f2a8f240bf19282` passed (`scratch_removed:true`): WebGL2,
-ready at 4.509 s, tavern held/aborted and blocked, ordinary keyboard W movement,
+With the same temporary adapter + gzip patches and finite 80 MiB atomic-mount
+ceiling, ordinary unshaped isolated-host run
+`run-c3ed629f710e4883b847400915bd671c` passed (`scratch_removed:true`): WebGL2,
+ready at 4.620 s, tavern held/aborted and blocked, ordinary keyboard W movement,
 and the same 21-sample street→core boundary with valid support and no blocker.
 No JS/HTTP errors. Evidence JSON SHA-256
-`7a1232167bd8b6118cdef4fdb48a7309be8bb2205a9acb04527cb926a4ef295b` plus first
+`5e6d4f181070fea150bef4df3fc435ddcac52699c21245b9979bfd3beee4a89c` plus first
 frame and boundary screenshots are under `.evidence/managed-temp/` for that run.
 This confirms both constrained WebGPU and ordinary WebGL2 operation locally; it
 does not substitute for public-host evidence.

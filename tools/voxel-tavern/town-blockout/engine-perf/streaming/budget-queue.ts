@@ -1,5 +1,5 @@
 import type {Clock,FrameBudget} from '../core/contracts';
-export type BudgetJob=Readonly<{id:string;priority:number;bytes:number;estimatedMs:number;run:()=>void;cancel?:()=>void;allowAtomicOversize?:boolean}>;
+export type BudgetJob=Readonly<{id:string;priority:number;bytes:number;estimatedMs:number;run:()=>void;cancel?:()=>void;maxAtomicBytes?:number}>;
 /** Cooperative synchronous slices only. A running JS function cannot be
  * preempted; actual overshoot is reported, never hidden. */
 export class BudgetQueue{
@@ -7,7 +7,7 @@ export class BudgetQueue{
  private ordered:BudgetJob[]|undefined;
  private draining=false;
  constructor(private clock:Clock){}
- enqueue(job:BudgetJob){if(!job.id||![job.priority,job.bytes,job.estimatedMs].every(Number.isFinite)||job.bytes<0||job.estimatedMs<0)throw RangeError('invalid job');if(this.jobs.has(job.id))return false;this.jobs.set(job.id,job);this.ordered=undefined;return true;}
+ enqueue(job:BudgetJob){if(!job.id||![job.priority,job.bytes,job.estimatedMs].every(Number.isFinite)||job.bytes<0||job.estimatedMs<0||(job.maxAtomicBytes!==undefined&&(!Number.isSafeInteger(job.maxAtomicBytes)||job.maxAtomicBytes<0)))throw RangeError('invalid job');if(this.jobs.has(job.id))return false;this.jobs.set(job.id,job);this.ordered=undefined;return true;}
  cancel(id:string){const job=this.jobs.get(id);if(!job)return false;this.jobs.delete(id);this.ordered=undefined;job.cancel?.();return true;}
  get pending(){return this.jobs.size;}
  /** Cancels every queued job and releases their resources; never runs them. */
@@ -29,7 +29,7 @@ export class BudgetQueue{
     // target, but only when it is the first completed job in that frame. This
     // avoids permanent starvation while keeping byte overshoot measurable and
     // preventing a second allocation from joining the same over-budget frame.
-    const oversizeAtomic=job.allowAtomicOversize===true&&completed===0&&job.bytes>budget.bytes;
+    const oversizeAtomic=job.maxAtomicBytes!==undefined&&job.bytes<=job.maxAtomicBytes&&completed===0&&job.bytes>budget.bytes;
     if((bytes+job.bytes>budget.bytes&&!oversizeAtomic)||this.clock.now()-start+job.estimatedMs>budget.ms)continue;
     this.jobs.delete(job.id);bytes+=job.bytes;
     try{job.run();completed++;}catch{failures.push(job.id);}

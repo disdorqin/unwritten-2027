@@ -144,7 +144,7 @@ export interface DomainLoaderDeps {
   yieldFrame?: () => Promise<void>;
   /** Optional frame-budgeted PlayCanvas entity instantiation stage. */
   scheduleVisualInstance?: (task: { id: string; priority: number; bytes: number; estimatedMs: number;
-    allowAtomicOversize?:boolean;signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
+    maxAtomicBytes?:number;signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
   /** Actual runtime identity context; bumped on decoder/backend/device generation changes. */
   resourceIdentity?: () => Pick<LoadKey, 'decoderGeneration' | 'backendGeneration' | 'deviceGeneration'>;
 }
@@ -1022,7 +1022,10 @@ export class DomainLoader {
           // byte reserve for opaque decoder allocations; it is a scheduler
           // admission estimate, not a claim that this call performs GPU upload.
           bytes: mountBytes,
-          allowAtomicOversize:true,
+          // Decoded admission reserves up to 4x encoded bytes for opaque
+          // instancing. Current legacy town assets fit below 80 MiB; larger
+          // indivisible work waits for a smaller authored shard.
+          maxAtomicBytes:80*1024*1024,
           estimatedMs: 0.25,
           signal,
           run: makeVisual,
