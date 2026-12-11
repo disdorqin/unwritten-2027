@@ -91,4 +91,11 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7收件 b-original-town-clouds-host.patch，固定25e29a990三段上下文，和原钟楼、灯路、scenery补丁合流；仅正常旧镇域启用，不污染prepare或其他世界，无S/权限变更。
 - 余窗户、酒馆桌杯、原屋内暖光、原其他活动，68纹理、原地下交通实游及全域验收。现役不扩建。
 
+## 第十一批：原七栋建筑全部116扇可开启窗户
+- b-capture-original-windows.mts 按dbd2c6e01核验12个原builder/地形blob，实际mountOriginalTownWalk+createWindowActivity输出7栋116窗、116个按原0.15m/0.9m逻辑保留的交互站位。原模型闭合动态矩阵、原材料色保留。
+- original-town-windows.ts：6栋缺失V以每栋2批原生PC instancing恢复；地表酒馆已有308窗框+28玻璃实例，实际GLB所有矩阵核验后原地动态替换，保留原材质和实例RGB，不重复建模。按原动画8/s、0.39pi开角、reduced motion，局部窗扇变化才写对应矩阵和range buffer；卸载恢复原buffer，回访保留会话内开闭状态。原玩法是本地窗户状态，不伪造联机/生肖奖励。
+- b-original-town-windows.test.ts+旧town-blockout-window.test.ts 5/5；16110个实例矩阵/颜色对照；实际GLB TRS校核；PC NullGraphicsDevice局部上传、静止零上传、阻断、恢复及回访通过。新增7个B线生产TS根聚焦typecheck 0错误；整仓tsc在35秒时限超时未通过全量验证。
+- F7收件 b-original-town-windows-host.patch 25e29a990六个hunk逐行一致；原source V挂载生命周期，站位重新用正式certifiedPortalFoot认证，既有剧情/交通/铃场优先。当前不主动强制转向（原face动作保留返回目标供F7适配，避免破坏用户鼠标），无公共宿主修改。A分块后应由实际稳定建筑语义ID接入，不可写死旧总块。生肖鸡挂牌联动、普通入口实际开关及GPU画面尚未验收。
+- 余68纹理、原桌杯与其他玩法、真实正常宿主及全域性能。保留地下成果。
+
 状态：继续施工；正式版未过门，不建议晋升。
