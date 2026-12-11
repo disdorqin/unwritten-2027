@@ -497,3 +497,14 @@ Test: `tests/browser/a-p0-streaming-reconnect.spec.ts`, selected by
 (`scratch_removed:true`); JSON SHA-256
 `6f8097e9de226b6eb15a2eb3cc58c813ab93a6b4e4ed2289fbf718f56144b5a2`, PNG SHA-256
 `2f5ea7b64b0a6334f33c7160e662915fd24c145e19b0b5e3b4e0dfb4b69bb8e9`.
+
+#### Per-shard bounds and authored LOD mapping regression (2026-12-11)
+
+Extended `tests/world-v4/town-spatial-partition.test.mjs` to independently
+recompute each of the 12 tight shard bounds from the authored root bounds plus
+the original placement transform, and require each shard resolve to its exact
+index-pinned GLB with only the original LOD0. This makes the no-LOD-gap property
+explicit and guards against visibility/culling seams from an incorrect transform
+or chunk label. Partition suite: `2/2 PASS` (`node --test
+tests/world-v4/town-spatial-partition.test.mjs`). It does not create synthetic
+LOD levels or claim camera coverage beyond the browser parity and walk tests.

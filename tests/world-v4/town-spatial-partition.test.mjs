@@ -4,6 +4,15 @@ import { readFileSync } from 'node:fs';
 import { partitionTownSpatialChunks } from '../../tools/asset-pipeline/export-legacy/town-spatial-partition.mjs';
 
 const load = name => JSON.parse(readFileSync(new URL(`../../assets-source/world-v4/legacy/${name}.chunk.json`, import.meta.url), 'utf8'));
+function transformBounds(bounds, transform) {
+  const [qx,qy,qz,qw]=transform.rotation,[px,py,pz]=transform.position,[sx,sy,sz]=transform.scale;
+  const points=[];
+  for(const x of [bounds.min[0],bounds.max[0]])for(const y of [bounds.min[1],bounds.max[1]])for(const z of [bounds.min[2],bounds.max[2]]){
+    const vx=x*sx,vy=y*sy,vz=z*sz,ix=qw*vx+qy*vz-qz*vy,iy=qw*vy+qz*vx-qx*vz,iz=qw*vz+qx*vy-qy*vx,iw=-qx*vx-qy*vy-qz*vz;
+    points.push([px+ix*qw+iw*-qx+iy*-qz-iz*-qy,py+iy*qw+iw*-qy+iz*-qx-ix*-qz,pz+iz*qw+iw*-qz+ix*-qy-iy*-qx]);
+  }
+  return {min:[0,1,2].map(a=>Math.min(...points.map(p=>p[a]))),max:[0,1,2].map(a=>Math.max(...points.map(p=>p[a])))};
+}
 
 test('town boot blockers become independently transactional placement chunks without content loss', () => {
   const originals = [load('town-core'), load('town-street')];
@@ -42,6 +51,22 @@ test('authored town-walk roots become tight visual areas while preserving the on
   assert.equal(walk.length, 13);
   assert.equal(new Set(walk.map(c => c.chunkId)).size, 13);
   assert.equal(walk.flatMap(c => c.instances).length, 13);
+  const sourceTransform=originals[1].instances.find(i=>i.instanceId==='uw.town.town-street.original-town-walk.01.i01').transform;
+  const byRoot = new Map(index.parts.map(p=>[p.rootId,p]));
+  for(const chunk of walk){
+    const instance=chunk.instances[0],lods=chunk.assets[0].visual.lods;
+    const row=chunk.chunkId==='town-street'?byRoot.get(1):[...byRoot.values()].find(p=>instance.instanceId.endsWith(`.node-${p.rootId}`));
+    assert.deepEqual(lods.map(l=>l.level),[0],`${chunk.chunkId} preserves the authored single LOD without gaps`);
+    assert.equal(lods[0].uri,row?.uri,`${chunk.chunkId} resolves to its exact authored GLB root`);
+    if(chunk.chunkId!=='town-street'){
+      assert.ok(row,`${chunk.chunkId} retains a stable source-root mapping`);
+      const expected=transformBounds(row.enhBounds,sourceTransform);
+      for(const axis of [0,1,2]){
+        assert.ok(Math.abs(chunk.bounds.min[axis]-expected.min[axis])<1e-7,`${chunk.chunkId} lower V bound ${axis} follows the original placement`);
+        assert.ok(Math.abs(chunk.bounds.max[axis]-expected.max[axis])<1e-7,`${chunk.chunkId} upper V bound ${axis} follows the original placement`);
+      }
+    }
+  }
   const terrainOwners = walk.filter(c => c.assets.some(a => a.collision.uri === 'collision/uw.town.town-street.original-town-walk.01.collision.json'));
   assert.equal(terrainOwners.length, 1);
   assert.equal(terrainOwners[0].chunkId, 'town-street');
