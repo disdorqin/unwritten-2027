@@ -409,3 +409,29 @@ the maximum was 81,391,056 B (the isolated authored tavern shard). The queue rep
 any over-target single-job frame through `byteOvershoot`.
 This confirms both constrained WebGPU and ordinary WebGL2 operation locally; it
 does not substitute for public-host evidence.
+
+#### Fresh retained cold-network rerun (2026-12-11)
+
+Re-ran the actual isolated formal-browser candidate after the preceding package
+checks, with the exact F7 adapter and static-gzip handoff patches applied only for
+the test and reverted afterward. Chromium WebGPU, cold cache, 4 Mbit/s + 60 ms,
+ordinary entry and keyboard movement, tavern request aborted, then continuous
+street→core traversal. Spawn readiness was `9.305 s`; street support-ready was
+`7.923 s`, scene commit `7.936 s`. The stalled tavern remained `blocked` with no
+scene entity while all original town-core fills, street roots and birth support
+remained mounted. Boundary ended at north `316.699 m` with 21 supported samples,
+no player-body blocker, and maximum adjacent source-height step `0.406 m`.
+WebGPU JS→driver upload probes measured 565 calls / 12.2 ms (submission wall time,
+not GPU completion); highest weighted instance admission was 81,391,056 B against
+the 83,886,080 B cap. There were zero page or HTTP errors. This confirms the
+previous cold-start behavior again, not the public deployment or a <15 s final
+experience guarantee.
+
+Durable managed-temp evidence: `.evidence/managed-temp/run-46f9e908bbef4c09b57f58c0472efa89/`
+(`scratch_removed:true`); JSON SHA-256
+`7e7028400d5d779b672998f66645b6f94b7b20a3f90272dc9b77af1ffbfb8f14`, first-frame
+PNG `a6389d72ff50514ff7eff9118114baddaa3ab3d8359532a7f98830ac938357af`, boundary
+PNG `7b3f6aa205f98b021e96cca1386d0a20bdc211dab231d399f3d6f0eb9d775272`.
+The normal-network WebGL2 rerun `run-78bf06dfd70f4109aebe3d376b6a33a4` also passed
+at `4.763 s` with the same isolated patches; it was disposable and its screenshot
+evidence was not retained.
