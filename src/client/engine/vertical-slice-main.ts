@@ -359,7 +359,7 @@ async function main(): Promise<void> {
     }
     const sharedSelection=fullHlodSelection??fullSelection??textureSelection;
     const containers = new ContainerRegistry(host.app, sharedSelection||joinedIntake?0:12, sharedSelection||joinedIntake?0:64 * 1024 * 1024,
-      (task) => streaming.scheduleFrameTask(task));
+      (task) => streaming.scheduleFrameTask(task), 4, { gpuEstimatedBytes: 384 * 1024 * 1024, retainedBufferBytes: 384 * 1024 * 1024 });
     if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
     if(joinedIntake)containers.enableVerifiedTextureSharing(joinedIntake.selection.resources);
     let deviceGeneration = 0;
@@ -417,7 +417,9 @@ async function main(): Promise<void> {
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
-      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk]),criticalMountTimeoutMs:90_000,
+      // Spawn certification depends only on the birth/walk placement's true V/S.
+      // Distant terrain and the 16 MB tavern are independent transactions.
+      requireCompleteChunks: new Set(['town-street',secondShaftChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -458,17 +460,18 @@ async function main(): Promise<void> {
       if (chunk.domainId !== 'town') return [];
       const assetIds = chunk.assets?.map(asset => asset.assetId) ?? chunk.assetIds ?? [];
       const sourceCanonicalIds = assetIds.filter(id => terrainSourceIds.has(id));
-      // The 4m street samples extend half a cell beyond the street chunk.
-      // The already-mounted exact town-core covers those same source cells.
-      if(chunk.chunkId==='town-core')for(const id of LEGACY_TOWN_TERRAIN_SOURCES)if(id.startsWith('uw.town.town-street.')&&!sourceCanonicalIds.includes(id))sourceCanonicalIds.push(id);
       if (!sourceCanonicalIds.length) return [];
       return [[chunk.chunkId, { chunkId: chunk.chunkId,
         bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
           bottomH: chunk.bounds.min[2], topH: chunk.bounds.max[2] }, sourceCanonicalIds }] as const];
     }));
-    const coreTerrainScope=terrainScopes.get('town-core')?.bounds;
-    if(!coreTerrainScope)throw Error('original town terrain ownership missing');
-    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,coreTerrainScope);
+    const terrainBounds=[...terrainScopes.values()].map(scope=>scope.bounds);
+    if(!terrainBounds.length)throw Error('original town terrain ownership missing');
+    const townGroundBounds=terrainBounds.reduce((all,b)=>({
+      west:Math.min(all.west,b.west),east:Math.max(all.east,b.east),south:Math.min(all.south,b.south),north:Math.max(all.north,b.north),
+      bottomH:Math.min(all.bottomH,b.bottomH),topH:Math.max(all.topH,b.topH),
+    }));
+    const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,townGroundBounds);
     host.deferCleanup(townGround.destroy);
     const trailGrid=createTerrainGrid({samples:preparedTownTerrain.samples});
     let trailStorage:Storage|undefined;try{trailStorage=localStorage;}catch{/* original local progress is optional */}
@@ -1943,10 +1946,13 @@ async function main(): Promise<void> {
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
-        if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
-        if(requireClear)return zodiacDropReady(point);
         const hit=support.query({east:point.east,north:point.north,heightH:point.height+.12,maxDrop:.24,domainId:'town'});
-        return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
+        const ownerPrefix='legacy-town.canonical-terrain.v1:';
+        const ownerChunk=hit?.canonicalId.startsWith(ownerPrefix)?hit.canonicalId.slice(ownerPrefix.length):undefined;
+        // A support response is authoritative only while its exact source chunk owns a live lease.
+        if(!hit||!ownerChunk||!terrainLeases.has(ownerChunk))return false;
+        if(requireClear)return zodiacDropReady(point);
+        return Math.abs(hit.topH-point.height)<.025;
       });
       zodiacDrops.sync(zodiacView,zodiacDropReady);
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
