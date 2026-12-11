@@ -103,6 +103,7 @@ function splitRoot(source, rootId) {
   return { bytes, nodeIds, meshIds, accessorIds, bufferViewIds: viewIds };
 }
 
+function srcMeshMaterialIds(json, meshId) { return json.meshes[meshId].primitives.map(p => p.material).filter(Number.isSafeInteger); }
 function slug(name, id) { return `${String(name || 'unnamed').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${id}`.replace(/^-|-$/g, ''); }
 
 const args = process.argv.slice(2), inputArg = args.find(x => !x.startsWith('--'));
@@ -115,7 +116,11 @@ const seen = new Set(root.nodes), rows = [];
 for (const rootId of rootIds) {
   const node = source.json.nodes[rootId], part = splitRoot(source, rootId);
   for (const id of part.nodeIds) { if (seen.has(id)) throw Error(`duplicate split source node ${id}`); seen.add(id); }
+  const sourceMaterialIds = new Set([...part.meshIds].flatMap(id => srcMeshMaterialIds(source.json, id)));
   const row = { rootId, name: node.name ?? `unnamed-${rootId}`, output: `${slug(node.name, rootId)}.glb`,
+    sourceRoot: structuredClone(node), sourceNodeIds: [...part.nodeIds].sort((a,b)=>a-b),
+    sourceMeshIds: [...part.meshIds].sort((a,b)=>a-b), sourceAccessorIds: [...part.accessorIds].sort((a,b)=>a-b),
+    sourceMaterialIds: [...sourceMaterialIds].sort((a,b)=>a-b),
     nodes: part.nodeIds.size, meshes: part.meshIds.size, accessors: part.accessorIds.size, sourceBytes: part.bytes.length,
     gzipBytes: gzipSync(part.bytes, { level: 3 }).length };
   if (outDirArg) { const out = resolve(outDirArg, row.output); mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, part.bytes); row.path = out; }
