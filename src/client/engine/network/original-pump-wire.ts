@@ -1,5 +1,6 @@
 /** Projection only; authoritative state and all debit/repair transactions
  * remain in the original mounted pump runtime. */
+import {waterPhaseForNight,baseLevelForPhase,applyPumpOffset} from '../../../shared/underground-water';
 import type {AcceptedUndergroundWaterSnapshot} from '../../../shared/town-c-water-snapshot-port';
 import type {PumpHouseStage} from '../../../presence/underground-pump-house';
 export type PumpRole='pump'|'journal'|'open-cover'|'strike-blockage'|'reset-lever';
@@ -14,8 +15,8 @@ export function readOriginalPump(raw:unknown,domain:string):PumpView|undefined{
  const p=raw.pump,s=raw.pump.snapshot,r=raw.riverWater;
  if(!int(s.revision)||!['running','jammed','cover-open','blockage-cleared'].includes(String(s.stage))||!number(s.water,0,1)||!number(s.pumpedMs,0,5200)||!int(s.repairHits)||Number(s.repairHits)>3||!int(s.repairedJams)||!number(raw.undergroundStamina,0,100)||typeof p.passageOpen!=='boolean'||typeof p.ferryRunning!=='boolean'||p.passageOpen!==(Number(s.water)<=.55)||typeof raw.pumpOwnPickaxe!=='boolean')return;
  if(s.operator!==undefined&&!principal(s.operator)||s.operator!==undefined&&s.stage!=='running')return;
- if(!int(r.nightOrdinal)||!['rise','level','fall'].includes(String(r.phase))||!['low','mid','high'].includes(String(r.baseLevel))||!['low','mid','high'].includes(String(r.level))||!Number.isInteger(r.pumpOffset)||Number(r.pumpOffset)<-2||Number(r.pumpOffset)>2||p.ferryRunning!==(r.level==='mid'))return;
- const levels=['low','mid','high'];if(levels[Math.max(0,Math.min(2,levels.indexOf(String(r.baseLevel))+Number(r.pumpOffset)))]!==r.level)return;
+ if(!Number.isSafeInteger(r.nightOrdinal)||!['rise','level','fall'].includes(String(r.phase))||!['low','mid','high'].includes(String(r.baseLevel))||!['low','mid','high'].includes(String(r.level))||!Number.isInteger(r.pumpOffset)||Number(r.pumpOffset)<-2||Number(r.pumpOffset)>2||p.ferryRunning!==(r.level==='mid'))return;
+ const phase=waterPhaseForNight(Number(r.nightOrdinal)),base=baseLevelForPhase(phase);if(r.phase!==phase||r.baseLevel!==base||applyPumpOffset(base,Number(r.pumpOffset))!==r.level)return;
  return Object.freeze({revision:Number(s.revision),stage:s.stage as PumpHouseStage,water:Number(s.water),pumpedMs:Number(s.pumpedMs),repairHits:Number(s.repairHits),repairedJams:Number(s.repairedJams),passageOpen:p.passageOpen,ferryRunning:p.ferryRunning,busy:s.operator!==undefined&&s.operator!==raw.playerId,own:s.operator===raw.playerId,heldPickaxe:raw.pumpOwnPickaxe,stamina:Number(raw.undergroundStamina),river:Object.freeze({nightOrdinal:Number(r.nightOrdinal),phase:r.phase,baseLevel:r.baseLevel,pumpOffset:Number(r.pumpOffset),level:r.level}) as AcceptedUndergroundWaterSnapshot});
 }
 export function currentPumpRole(v:PumpView|undefined):PumpRole|undefined{
