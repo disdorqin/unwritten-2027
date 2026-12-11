@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+
+test('ordinary formal host: fixed birth camera, cold and stable actual world frames',async({page})=>{
+ test.setTimeout(120000);
+ const out=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(out,{recursive:true});
+ await page.setViewportSize({width:1280,height:720});
+ await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{configurable:true,value:undefined}));
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))errors.push(String(r.status())+' '+new URL(r.url()).pathname);});
+ const t=Date.now();
+ await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
+ await page.screenshot({path:resolve(out,'town-birth-cold.png')});
+ const read=()=>page.evaluate(()=>{
+  const s=(window as any).__uw4Slice;if(!s)return null;
+  const app=s.host.app,cam=app.root.findComponents('camera').find((c:any)=>c.enabled),p=cam.entity.getPosition();
+  return {cover:!document.getElementById('loading-cover')?.hidden,connected:s.presence.currentStatus==='connected',backend:s.host.backend,
+   environment:s.townEnvironment,pose:s.sim.pose,camera:[p.x,p.y,p.z],liveFov:cam.fov,
+   perf:(window as any).__uw4Perf.summary(),rows:s.loader.report().chunks.map((c:any)=>({id:c.chunkId,domain:c.domainId,state:c.state,reason:c.error}))};
+ });
+ await expect.poll(async()=>{const s=await read();return !!(s&&!s.cover&&s.connected&&s.pose.grounded);},{timeout:90000}).toBe(true);
+ const groundMs=Date.now()-t;
+ await expect.poll(async()=>{const s=await read();return !!(s&&!s.rows.some((c:any)=>c.state==='loading')&&s.rows.some((c:any)=>c.id==='town-core'&&c.state==='mounted'));},{timeout:45000}).toBe(true);
+ const state=await read();
+ for(const yaw of [0,90,180,270]){
+  await page.evaluate(yaw=>{
+   const app=(window as any).__uw4Slice.host.app,c=app.root.findComponents('camera').find((c:any)=>c.enabled),g=window as any;
+   if(g.__p0ReviewCamera)app.off('prerender',g.__p0ReviewCamera);
+   g.__p0ReviewCamera=()=>{c.fov=58;c.entity.setPosition(223,13.62,-180);c.entity.setEulerAngles(0,-yaw,0);};
+   app.on('prerender',g.__p0ReviewCamera);
+  },yaw);
+  await page.locator('#app-canvas').screenshot({path:resolve(out,'town-birth-'+yaw+'.png')});
+ }
+ await writeFile(resolve(out,'town-birth.json'),JSON.stringify({state,errors,groundMs,reviewCamera:[223,13.62,-180],fov:58,yaws:[0,90,180,270]},null,2));
+ expect(errors).toEqual([]);
+});

@@ -17,12 +17,30 @@ git archive --format=tar "--output=$archive" $sha
 if($LASTEXITCODE){throw 'Immutable source archive failed'}
 tar -xf $archive -C $source
 if($LASTEXITCODE){throw 'Immutable source extraction failed'}
-New-Item -ItemType Junction -Path (Join-Path $source 'node_modules') -Target (Join-Path $here 'node_modules') | Out-Null
-New-Item -ItemType Junction -Path (Join-Path $nested 'node_modules') -Target $deps | Out-Null
+# Reuse dependency bytes without external junctions or a new install.
+# Never edit dependency files; Vite's disposable output/cache paths are new.
+@'
+import os, stat, sys
+from pathlib import Path
+for src, dst in zip(sys.argv[1::2], sys.argv[2::2]):
+    src, dst = Path(src), Path(dst)
+    for root, dirs, files in os.walk(src):
+        root = Path(root)
+        def is_reparse(path):
+            return getattr(path.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        dirs[:] = [n for n in dirs if n not in {'.cache','.vite','.vite-temp'} and not is_reparse(root/n)]
+        target = dst / root.relative_to(src)
+        target.mkdir(parents=True, exist_ok=True)
+        for n in files:
+            f = root/n
+            if stat.S_ISREG(f.lstat().st_mode) and not is_reparse(f):
+                os.link(f, target/n)
+'@ | python -B - (Join-Path $here 'node_modules') (Join-Path $source 'node_modules') $deps (Join-Path $nested 'node_modules')
+if($LASTEXITCODE){throw 'Readonly dependency hardlinks failed'}
 $env:VITE_TOWN_RELEASE=$sha
 Push-Location $nested
 try{
-  node (Join-Path $deps 'vite/bin/vite.js') build --mode town-preview
+  node (Join-Path $nested 'node_modules/vite/bin/vite.js') build --mode town-preview
   if($LASTEXITCODE){throw '3.6 official nested client build failed'}
 }finally{Pop-Location}
 # Only the disposable QA harness receives the archive version in lieu of git HEAD.
