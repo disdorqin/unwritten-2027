@@ -1,0 +1,31 @@
+{
+  "target": "acd168c182ea92390dddc21aa1430e3fdfc19992",
+  "status": "failed-before-board",
+  "ordinaryNewGuest": true,
+  "loopbackPort": 18544,
+  "lastPublishedNativeFoot": {
+    "revision": 0,
+    "seq": 118,
+    "east": 262.74,
+    "north": 172.38,
+    "height": 10.31
+  },
+  "earlierNativeFeet": [
+    {
+      "seq": 84,
+      "east": 257.91,
+      "north": 185.38,
+      "height": 11
+    },
+    {
+      "seq": 106,
+      "east": 262.03,
+      "north": 173.24,
+      "height": 10.09
+    }
+  ],
+  "browserEnd": "Playwright exit=1. Natural seat, downstream exit and full return not observed. Last sampled native foot is not a station arrival. Separate earlier F7 evidence of a station landing cannot be concatenated with this run.",
+  "mainReview": "9591fa21d6a68c6f5a70bd5a92abb2b90099a661",
+  "mainEvidence": "Existing plan distinguishes independent regular plaza station accepted foot and reload from isolated package eleven-stop certification. Neither is a natural passenger round trip.",
+  "privacy": "No cookies, player keys, storage state, or ledger are included."
+}
