@@ -69,7 +69,9 @@ export async function preferCompatibleWebGlAtStartup(gpu:StartupGpu|undefined,ti
     try{
         const result=await Promise.race([gpu.requestAdapter({powerPreference:'high-performance'}),
             new Promise<undefined>(resolve=>{timer=setTimeout(()=>resolve(undefined),timeoutMs);})]);
-        if(result===null)return true;
+        // A probe that did not settle cannot certify a usable adapter.
+        // Avoid immediately repeating the same potentially stalled request.
+        if(result==null)return true;
         const info=result?.info;
         return info?.isFallbackAdapter===true||/swiftshader|llvmpipe|lavapipe|software raster|microsoft basic render/i.test(
             [info?.architecture,info?.description,info?.vendor].join(' '));
@@ -84,6 +86,18 @@ export async function preferCompatibleWebGlAtStartup(gpu:StartupGpu|undefined,ti
  * createGraphicsDevice rejects with AggregateError when all candidates fail,
  * so we try WebGPU then WebGL2 separately to keep diagnostics truthful.
  */
+/** Bound device creation even when a browser/driver never settles its
+ * promise. A timed-out canvas is not reused by a second backend; a late
+ * device is destroyed and the page offers a clean compatibility reload. */
+export class GraphicsStartupTimeout extends Error {
+    constructor(backend:string){super('图形设备初始化超时：'+backend+'；请使用兼容渲染模式重新进入。');}
+}
+export async function boundedGraphicsStartup<T extends {destroy():void}>(pending:Promise<T>,backend:string,timeoutMs=12000):Promise<T>{
+    let expired=false,timer:ReturnType<typeof setTimeout>|undefined;
+    const result=pending.then(device=>{if(expired){device.destroy();throw new GraphicsStartupTimeout(backend);}return device;});
+    try{return await Promise.race([result,new Promise<never>((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(new GraphicsStartupTimeout(backend));},timeoutMs);})]);}
+    finally{if(timer!==undefined)clearTimeout(timer);}
+}
 export async function createDevice(canvas: HTMLCanvasElement, preferred: 'auto' | 'webgpu' | 'webgl2'): Promise<{ device: GraphicsDevice; diagnostics: DeviceDiagnostics }> {
     const attempted: string[] = [];
     const errors: unknown[] = [];
@@ -98,12 +112,12 @@ export async function createDevice(canvas: HTMLCanvasElement, preferred: 'auto' 
     for (const chain of chains) {
         attempted.push(chain.join('+'));
         try {
-            const device = await createGraphicsDevice(canvas, {
+            const device = await boundedGraphicsStartup(createGraphicsDevice(canvas, {
                 deviceTypes: chain,
                 antialias: true,
                 alpha: false,
                 powerPreference: 'high-performance',
-            });
+            }),chain.join('+'));
             const backend = backendOf(device);
             return {
                 device,
@@ -116,6 +130,7 @@ export async function createDevice(canvas: HTMLCanvasElement, preferred: 'auto' 
                 },
             };
         } catch (err) {
+            if(err instanceof GraphicsStartupTimeout)throw err;
             errors.push(err);
         }
     }

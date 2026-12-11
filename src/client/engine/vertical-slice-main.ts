@@ -298,7 +298,9 @@ async function main(): Promise<void> {
     if(loadingCover)loadingCover.hidden=!(coverActive||passiveDisplay);
     let startupRecovery=false;
     let coveredWarmAbort:AbortController|undefined;
+    if(loadingCoverStatus)loadingCoverStatus.textContent='正在初始化图形设备…';
     const host = await bootstrap({ canvas,preferred:params.get('backend')==='webgl2'?'webgl2':'auto' });
+    if(loadingCoverStatus)loadingCoverStatus.textContent='正在读取原小镇资源清单…';
     disposeHost = host.destroy;
     const beforeCoverAuto=host.app.autoRender,beforeCoverNext=host.app.renderNextFrame;
     // Do not upload the full workset in one ordinary draw before Q2 batches it.
@@ -625,6 +627,7 @@ async function main(): Promise<void> {
       error:error=>say(state,'Shader warmup error: '+String(error)),
     });
     host.deferCleanup(normalWarmup.cancel);
+    if(loadingCoverStatus)loadingCoverStatus.textContent='正在连接服务器并校验出生点地形…';
     // Bound the initial waiting phase. Failure reveals the original host UI,
     // never creates a false ready state or changes the grounding/authority gate.
     const showStartupRecovery=()=>{startupRecovery=true;if(loadingCover)loadingCover.hidden=false;if(loadingCoverStatus)loadingCoverStatus.textContent='地形资源尚未准备完成，正在重新加载…';document.getElementById('startup-recovery-actions')?.removeAttribute('hidden');input.release('startup-recovery');};
