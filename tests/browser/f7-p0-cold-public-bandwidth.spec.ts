@@ -102,6 +102,10 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    const owners=new Set(evidence.crossing.samples.map((x:any)=>x.owner));expect(owners.has('legacy-town.canonical-terrain.v1:town-street')).toBe(true);expect(owners.has('legacy-town.canonical-terrain.v1:town-core')).toBe(true);
    expect(evidence.crossing.samples.slice(1).every((x:any,i:number)=>Math.abs(x.topH-evidence.crossing.samples[i].topH)<.5)).toBe(true);
   }
+  const observed=await state(),mountWeights=observed?.assetStages.filter((x:any)=>x.stage==='instantiate').map((x:any)=>x.bytes)??[];
+  evidence.mountBudget={limitBytes:80*1024*1024,observedBytes:mountWeights,maxBytes:mountWeights.length?Math.max(...mountWeights):0};
+  expect(mountWeights.length).toBeGreaterThan(0);
+  expect(evidence.mountBudget.maxBytes).toBeLessThanOrEqual(evidence.mountBudget.limitBytes);
   expect(errors).toEqual([]);expect(httpErrors).toEqual([]);
  }finally{
   evidence.final=await state().catch(()=>null);evidence.errors=errors;evidence.httpErrors=httpErrors;evidence.encodings=encodings;

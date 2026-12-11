@@ -396,13 +396,16 @@ evict/reload/cancel stress and public-host browser evidence remain.
 
 #### Normal-network follow-up (2026-12-11)
 
-With the same temporary adapter + gzip patches and finite 80 MiB atomic-mount
-ceiling, ordinary unshaped isolated-host run
-`run-c3ed629f710e4883b847400915bd671c` passed (`scratch_removed:true`): WebGL2,
-ready at 4.620 s, tavern held/aborted and blocked, ordinary keyboard W movement,
+With the same temporary adapter + gzip patches, finite 80 MiB atomic-mount ceiling,
+and a browser assertion over every observed scene-instantiate weight, ordinary
+unshaped isolated-host run `run-b7a82ee249df4fd882c071eb5980060b` passed
+(`scratch_removed:true`): WebGL2, ready at 3.724 s, tavern held/aborted and blocked, ordinary keyboard W movement,
 and the same 21-sample street→core boundary with valid support and no blocker.
 No JS/HTTP errors. Evidence JSON SHA-256
-`5e6d4f181070fea150bef4df3fc435ddcac52699c21245b9979bfd3beee4a89c` plus first
+`3492dc5d5cf4f68aa90bcd4b4d78e82e421a5077b3e180de1ea190fef131ed77` plus first
 frame and boundary screenshots are under `.evidence/managed-temp/` for that run.
+All 40 observed instance mount estimates were at or below the 83,886,080 B ceiling;
+the maximum was 81,391,056 B (the isolated authored tavern shard). The queue reports
+any over-target single-job frame through `byteOvershoot`.
 This confirms both constrained WebGPU and ordinary WebGL2 operation locally; it
 does not substitute for public-host evidence.
