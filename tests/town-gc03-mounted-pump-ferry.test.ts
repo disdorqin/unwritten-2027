@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readOriginalPump} from '../src/client/engine/network/original-pump-wire';
 import {test} from 'node:test';
 import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -42,12 +43,13 @@ test('actual C2 pump action feet and ferry docks, durable water/stamina and ferr
  let foot={...p,yaw:Math.atan2(aim.east-p.east,aim.north-p.north)};
  const ctx=()=>({principalId,domainId,domainRevision:revision,now,foot});
  const s=()=>r.snapshot(ctx()) as any;
- const pump=()=>r.action(ctx(),{action:'pump',role:'pump',hold:true,expectedRevision:s().pump.snapshot.revision});
+ const projection=()=>readOriginalPump({...s(),domainId,playerId:principalId},domainId);
+ const pump=()=>{const v=projection();assert(v);return r.action(ctx(),{action:'pump',role:'pump',hold:true,expectedRevision:v.revision});};
  assert.ok(host.supportsStep(domainId,foot,foot),'actual pump standing foot');
  assert.equal(await r.action({...ctx(),foot:{...foot,yaw:foot.yaw+Math.PI}},{action:'pump',role:'pump',hold:true,expectedRevision:0}),false);
  assert.equal(await pump(),true,'actual pump aim');
  for(let i=0;i<13;i++){now+=400;assert.equal(await pump(),true);}
- assert.equal(s().pump.snapshot.stage,'jammed');assert.ok(s().pump.passageOpen);assert.equal(water.tonight().level,'mid');assert.ok(inv.undergroundStamina(principalId,now)<90);
+ assert.equal(s().pump.snapshot.stage,'jammed');assert.equal(projection()?.stage,'jammed');assert.equal(projection()?.river.level,'mid');assert.ok(s().pump.passageOpen);assert.equal(water.tonight().level,'mid');assert.ok(inv.undergroundStamina(principalId,now)<90);
  const near=secondMineToWorld({...secondMineAnchors.nearPier,height:0}),far=secondMineToWorld({...secondMineAnchors.farPier,height:0});
  assert.ok(host.supportsStep(domainId,near,near));assert.ok(host.supportsStep(domainId,far,far));
  foot={...near,yaw:0};checkpoint={domain:domainId,revision,foot};

@@ -1,4 +1,5 @@
 import {parseGuardianIntent} from '../../../shared/vault-guardian-protocol';
+import {readOriginalPump,originalPumpIntent,type PumpView} from './original-pump-wire';
 import {readOriginalFerry,originalFerryIntent,ferryDomain,type FerryView} from './original-ferry-wire';
 import {secondMineRegisteredFeet} from '../../../shared/underground-second-mine-presence-domain';
 import {readDeepGameplay,deepGameplayIntent,type DeepGameplayView} from './underground-deep-gameplay';
@@ -31,16 +32,17 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
  let ore:OriginalOreView|undefined,waterline:OriginalOreView|undefined;
  let deep:DeepGameplayView|undefined;
  let ferry:FerryView|undefined,ferryPendingUntil=-Infinity;
+ let pump:PumpView|undefined,pumpSentRevision=-1;
  let winch:WinchOffer|undefined,heldWinchRevision:number|undefined;
  let pending:{sequence:number;until:number;mode:UndergroundDepartureOffer['mode']}|undefined;
  function join(d:string,r:number,supported:boolean,resetSequence=false){
   domain=d;revision=r;version=0;enabled=supported&&underground(d);connected=true;
   awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;offers=[];pending=undefined;winch=undefined;heldWinchRevision=undefined;
   trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;
-  tripDisplayed=cabinDisplayed=firstDisplayed=0;pickaxeSite=undefined;ore=waterline=undefined;deep=undefined;ferry=undefined;ferryPendingUntil=-Infinity;
+  tripDisplayed=cabinDisplayed=firstDisplayed=0;pickaxeSite=undefined;ore=waterline=undefined;deep=undefined;ferry=undefined;ferryPendingUntil=-Infinity;pump=undefined;pumpSentRevision=-1;
   if(resetSequence)sequence=0;
  }
- function disconnect(){connected=false;deep=undefined;ferry=undefined;ferryPendingUntil=-Infinity;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;tripDisplayed=cabinDisplayed=firstDisplayed=0;}
+ function disconnect(){connected=false;pump=undefined;pumpSentRevision=-1;deep=undefined;ferry=undefined;ferryPendingUntil=-Infinity;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;tripDisplayed=cabinDisplayed=firstDisplayed=0;}
  function receive(raw:unknown){
   if(!connected||!enabled||!object(raw)||raw.domainId!==domain||raw.domainRevision!==revision||
     !Number.isSafeInteger(raw.version)||Number(raw.version)<=version||!object(raw.protectedMotion))return {accepted:false,recover:false};
@@ -93,6 +95,8 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   owned=motion.locked;awaiting=false;version=Number(raw.version);target=next;receivedAt=now();
   deep=!owned&&!recovering?readDeepGameplay(raw,domain):undefined;
   ferry=!recovering?nextFerry:undefined;ferryPendingUntil=-Infinity;
+  const nextPump=!recovering?readOriginalPump(raw,domain):undefined;
+  pump=nextPump&&(!pump||nextPump.revision>=pump.revision)?nextPump:undefined;pumpSentRevision=-1;
   ore=domain==='underground/mine'&&!owned?readOriginalOre(raw):undefined;
   waterline=domain==='underground/mine'&&!owned?readOriginalOre(raw,originalWaterlineSite):undefined;
   const t=raw.pickaxeOffer;
@@ -185,7 +189,14 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if(sent)ferryPendingUntil=now()+1500;
   return sent;
  }
- return {ferryView,requestFerry,deepView,requestDeepGameplay,crystalWinch,snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
+ const pumpView=()=>connected&&!awaiting&&!recovering&&now()-receivedAt>=0&&now()-receivedAt<=5000?pump:undefined;
+ function requestPump(value:unknown,send:(message:string)=>boolean){
+  const v=pumpView(),intent=originalPumpIntent(value,v);
+  if(!intent||locked()||sequence===Number.MAX_SAFE_INTEGER||intent.hold&&pumpSentRevision===intent.expectedRevision)return false;
+  const sent=send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:++sequence,intent}));
+  if(sent&&intent.hold)pumpSentRevision=intent.expectedRevision;return sent;
+ }
+ return {pumpView,requestPump,ferryView,requestFerry,deepView,requestDeepGameplay,crystalWinch,snowAction,strikeSnake,join,disconnect,receive,locked,departures,request,winchOffer,holdWinch,releaseWinch,pickaxeOffer,claimPickaxe,oreView,useOre,
   presentation():UndergroundTripPresentation|undefined{
    const age=now()-tripAt;
    if(!connected||!owned||pending||recovering||!trip||!Number.isFinite(age)||age<0||age>5000)return;
