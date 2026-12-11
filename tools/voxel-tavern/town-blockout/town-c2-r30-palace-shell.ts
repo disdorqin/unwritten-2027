@@ -2,6 +2,7 @@ import { BoxGeometry, Color, CylinderGeometry, Group, InstancedMesh, Matrix4, Me
 import {mountR30VaultInterior} from './town-c-r30-vault-interior.js';
 import {isCarvedPalaceShaft,mountGoalAPalaceColumns,palaceStoneMap} from './goal-a-palace-masonry.js';
 import { c2R30DeepMouths, type C2R30DeepMouth } from './town-c2-r30-deep-mouths.js';
+import {createStaticFootIndex} from './town-c-static-foot-index.js';
 
 type PalacePoint = readonly [east: number, north: number];
 type Room = readonly [west: number, east: number, south: number, north: number, height: number];
@@ -102,7 +103,7 @@ function rectangleCovered(solids: readonly Solid[], left: number, right: number,
   return true;
 }
 
-export function createTownC2R30PalaceShell(readVaultOpen?:()=>boolean): C2R30PalaceShell {
+export function createTownC2R30PalaceShell(readVaultOpen?:()=>boolean, audit?:Readonly<{collision:'exhaustive'}>): C2R30PalaceShell {
   const group = new Group();
   group.name = 'town-c2-r30-palace-shell';
   group.userData.sourceBlob = sourceBlob;
@@ -253,13 +254,22 @@ export function createTownC2R30PalaceShell(readVaultOpen?:()=>boolean): C2R30Pal
   apron.position.set(0, palaceFloor - .122, -arena.centre[1]);
   group.add(apron);
 
+  // Immutable broad phase only. Keep the source's exact inclusive circle,
+  // stepped supportFloor, vertical tolerance and live vault leaf narrow phase.
+  const blockerSet=new Set(blockers);
+  const collisionRows=blocks.map(({solid})=>{
+    const [e,y,n,w,h,d]=solid;
+    return {solid,blocker:blockerSet.has(solid),min:[e-w/2,y,-n-d/2],max:[e+w/2,y+h,-n+d/2]};
+  });
+  const collisionIndex=createStaticFootIndex(collisionRows,2);
+  const rings=Array.from({length:64},(_,i)=>[Math.cos(Math.PI*i/32),Math.sin(Math.PI*i/32)] as const);
   function supportAt(east: number, north: number, radius: number) {
     const floor = liveFloorAt(east, north);
     if (floor === undefined) return;
     let supportFloor = floor;
     for (let index = 0; radius > 0 && index < 64; index++) {
-      const angle = Math.PI * index / 32;
-      const sample = liveFloorAt(east + Math.cos(angle) * radius, north + Math.sin(angle) * radius);
+      const [cos,sin]=rings[index]!;
+      const sample = liveFloorAt(east + cos * radius, north + sin * radius);
       if (sample === undefined) return;
       supportFloor = Math.max(supportFloor, sample);
     }
@@ -272,13 +282,15 @@ export function createTownC2R30PalaceShell(readVaultOpen?:()=>boolean): C2R30Pal
     if (!support) return;
     const { floor, supportFloor } = support;
     if(north+radius>opening.north&&(!vault||vault.blocks(east,north,radius,height)))return;
-    for (const solid of blockers) {
+    const candidates=audit?.collision==='exhaustive'?collisionRows:collisionIndex.candidates(east,north,radius+geometryEpsilon);
+    for (const {solid,blocker} of candidates) {
+      if(!blocker)continue;
       const bottom = solid[1], top = bottom + solid[4];
       if (top <= floor + geometryEpsilon || bottom >= floor + height - geometryEpsilon) continue;
       if (circleTouches(solid, east, north, radius)) return;
     }
     let clearance = north+radius>opening.north&&vault?vault.clearanceAt(north):Infinity;
-    for (const { solid } of blocks) {
+    for (const { solid } of candidates) {
       const bottom = solid[1], top = bottom + solid[4];
       // Floor courses up to the highest supported step are walking surfaces,
       // not headroom; every other visible top/bottom remains authoritative.
