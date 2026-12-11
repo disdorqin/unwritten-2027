@@ -41,4 +41,12 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - 本轮共同回归：node --import tsx --test tests/world-v4/u-original-pump.test.ts tests/world-v4/u-original-river-center.test.ts tests/world-v4/u-original-river-banks.test.ts tests/world-v4/u-original-ferry-wire.test.ts tests/world-v4/u-original-ferry-interaction.test.ts tests/world-v4/u-original-ferry-art.test.ts tests/world-v4/u-original-second-mine-gallery.test.ts （11/11）。原服务端实际持久账本与WS：tests/town-gc03-mounted-pump-ferry.test.ts 已通过。全局双端tsc/浏览器/实游/GPU仍未核验；重型共享槽不绕过。
 - 下一实际件：复用已有 original-r30-corridors-r1 两原通道，不重造资源；四对同脚转场、原武士城/宝库V/S与原锻炉/守卫真实交互、晶洞及返程，原助推器和导航核心真实收据仍缺。低水捷径细缝需要源模型与服务端共同修正，不能只在客户端强行填格。总控同访客验收后才可收工。
 
+## 第四批：原连廊、武士城及宝库源碰撞（总控 7f1ab0d17）
+- 1b8b8f377：原八个 ramp 门限、四对双向同脚交接；真实旧 pin 的两条连廊 V/S 共3054支撑采样、4048连续模拟步、506m往返，0拒步。9/9（含原服务端门限）。未提交客户端直接换域。
+- 0ee1d45ef / 4c8ca6379 / 062248473：原武士城19467可见实例，六个30m渲染分区，长跨地板单所有者，8个GLB共1485956B，aggregate support.json 51227B/SHA 18e051fdb4c38be172a7764e1f3de996ec9f92f830082beea4e6e747d5175188。210638个粗格、46969个细格，1781主街采样，五个原锻炉脚点全部自然模拟可达，4126帧、483.073m、0拒步。E60/E90 ULP接缝修正；缺失V时完整工作集不发布S。使用无GPU测试容器，非浏览器实游。
+- a0e818026：原宝库源碰撞空间索引不改变窄阶段、门开闭、阶梯或脚点规则。10862个查询与原逐块穷举完全相同；3474有效查询521.24→13.90ms（37.49倍，碰撞局部，不是全图FPS）；原C2往返1155.69m专项6/6。宝库新宿主V/S仍未闭合。
+- 本批追加：原forge.heat私有快照严格投影、缺失/失效/非法隐藏热度计；新热区和指针位置按原模型。6/6联合测试通过（含本批城市/连廊重跑）。shared pins只含字节身份，不向authority引入渲染器依赖。
+- 总控唯一写公共宿主：收件 tools/f3-handoff/u-original-city-corridor-host.patch，基线7f1ab0d1715969958776993c0f48229443cbf025，11段旧文本逐行匹配，git apply --stat通过；未在总控工作树实际应用/tsc。原城市必须加入requireCompleteChunks；第二井及首条连廊/武士城的普通 E/触控经过实际源足点和准备租约，仍由原服务端批准。第二条连廊仅索引资源，宝库未完工禁止普通进入。新增15个HTTP验包路径（8城V+1城S+6原连廊包）。当前F7已安装原暗河静态链和水位，尚未安装原泵房普通长按及渡船同域转场，上一批全补丁不能直接重复应用，须保留其余新增操作/机械动态部分并与最新主干合并。
+- 下一项：宝库开闭双态原V/S、守卫动态原几何与导航socket；晶洞、低水坡脚和同访客自然剧情/物品回执仍缺。没有宣称100倍全局FPS、U线完全通关或已上线。
+
 状态：继续施工；正式版未过门，不建议晋升。
