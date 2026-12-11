@@ -98,4 +98,10 @@ U3：既有 server 真实 forge/vault/guardian/原采矿账本仍是唯一权威
 - F7收件 b-original-town-windows-host.patch 25e29a990六个hunk逐行一致；原source V挂载生命周期，站位重新用正式certifiedPortalFoot认证，既有剧情/交通/铃场优先。当前不主动强制转向（原face动作保留返回目标供F7适配，避免破坏用户鼠标），无公共宿主修改。A分块后应由实际稳定建筑语义ID接入，不可写死旧总块。生肖鸡挂牌联动、普通入口实际开关及GPU画面尚未验收。
 - 余68纹理、原桌杯与其他玩法、真实正常宿主及全域性能。保留地下成果。
 
+## 第十二批：原首矿深作区八张纹理与4565件实体恢复
+- 原3.6 town-c-first-mine-deep-works.ts实际被underground-domain-scene的canonical deepWorks调用。原120槽中 first-mine-deep-works 的8个像素SHA在正常mine-cut/workface/waterline/return候选中不匹配；当前mine-cut GLB仍有完整[-100,100]×[0,140]原壳体，不能据此认为原生活工作区存在。
+- original-first-mine-deep-works-data.ts/.art.ts：逐原builder生成4565个坐标/尺寸/材质，8×16×16原RGBA逐byte一致，原BoxGeometry UV/normal/index逐值一致。仅挂载到实际 original-lower-return-mine-cut.scene 的固定源矩阵（验证误差.001），八批PC实例V，292160B矩阵、8192B纹理。不加第二套地面或碰撞，不替换原S；原layout spec全部9个原设施碰撞已存在，9个原站位在frontier认证掩码内。原八张图的像素SHA与历史audit完全匹配。待正常宿主/像素实测，不把这8计作正式门verified。
+- b-original-first-mine-deep-works.test.ts 3/3（所有4565矩阵、8原纹理、壳体pin、9设施/S原approach、PC NullGraphicsDevice挂载回访释放）；b-original-first-mine-deep-works-host.patch固定25e29a990三段原文校核，F7审合。保留地下新城、第二井和剧情权限成果。
+- 后续剩余纹理分类：原Q1自然地貌的旧C3装饰阵列6项被3.6本身淘汰（不能复活成重复障碍）；Q1 crater floor-worklight 6项仅顶点色烘焙，需独立贴图保真；宫殿扇区同名重复、原升降笼两状态和forge仅capture元数据变化可用更强原源证据核实；晶洞原4批仍需恢复正常V/S。完整78项门尚未通过。
+
 状态：继续施工；正式版未过门，不建议晋升。

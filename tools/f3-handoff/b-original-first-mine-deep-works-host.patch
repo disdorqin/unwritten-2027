@@ -1,0 +1,25 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -104,3 +104,4 @@
+ import {createTownEnvironmentHost} from './world/town-environment-host';
+ import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
++import {createOriginalFirstMineDeepWorksArt,originalMineCutRoot} from './world/original-first-mine-deep-works-art';
+ import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+@@ -377,3 +378,6 @@
+     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+     host.deferCleanup(townEnvironmentHost.destroy);
+     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
++    const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
++    host.deferCleanup(originalDeepWorksArt.destroy);
++    let deepWorksRoot:Entity|undefined;
+@@ -1950,3 +1954,9 @@
+       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
+       const streetRoot=loader.getSlot('town-street')?.mounted?.roots.find(r=>r.name==='uw.town.town-street.original-town-walk.01.i01');
+       lighthouseBeacon.attach(streetRoot);lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
++      const nextDeepWorksRoot=legacyFinal&&!deviceWasLost&&presence.currentDomain==='underground/mine'
++        ?loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.find(r=>r.name===originalMineCutRoot):undefined;
++      if(nextDeepWorksRoot!==deepWorksRoot){
++        deepWorksRoot=nextDeepWorksRoot;
++        try{originalDeepWorksArt.attach(deepWorksRoot);}catch(e){say(state,'原矿井深作区纹理恢复失败：'+String(e));}
++      }
