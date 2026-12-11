@@ -48,3 +48,15 @@ test('original terrain snow retention is baked per vertex and blends like the 3.
  assert.deepEqual([...half.subarray(4,8)],[0,0,0,255]);
  assert.throws(()=>blendTerrainSnowColors(raw,new Uint8Array([1]),.5));
 });
+test('authoritative snow phase whitens retained terrain relative to a clear phase at the same foot',()=>{
+ // Same retained natural-snow vertex, two authoritative covers from the real
+ // outdoor weather table: clear-snow (0.136) vs wind (0.483). The snow phase
+ // must be measurably brighter toward the original snow palette.
+ const raw=new Uint8Array([150,135,120,255]),mask=new Uint8Array([219]);
+ const clear=blendTerrainSnowColors(raw,mask,.136),snow=blendTerrainSnowColors(raw,mask,.483);
+ const lum=(c:Uint8Array)=>c[0]!*.299+c[1]!*.587+c[2]!*.114;
+ assert.ok(lum(snow)>lum(clear)+15,`snow phase must visibly whiten terrain: ${lum(clear).toFixed(1)} -> ${lum(snow).toFixed(1)}`);
+ // Roads/water/rock (zero retention) stay unchanged in either phase.
+ const bare=new Uint8Array([60,60,60,255]),zero=new Uint8Array([0]);
+ assert.deepEqual([...blendTerrainSnowColors(bare,zero,.483)],[...bare]);
+});
