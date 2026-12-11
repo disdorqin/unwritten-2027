@@ -12,6 +12,9 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
  const normalNetwork=process.env.A_P0_NORMAL==='1';
  if(!normalNetwork)await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:60,downloadThroughput:500000,uploadThroughput:500000,connectionType:'cellular4g'});
  await page.addInitScript(()=>performance.setResourceTimingBufferSize(3000));
+ // Formal automated input checks must use keyboard/drag fallback; never lock
+ // the desktop pointer in this isolated QA page.
+ await page.addInitScript(()=>{Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{configurable:true,value:()=>Promise.reject(new Error('pointer lock disabled in isolated QA'))});});
  // Measure browser-visible GL upload submission time separately from Resource
  // Timing and the host's scene transaction. This measures JS->driver call wall
  // time only; it is not a claim about completion in the GPU process.
@@ -34,8 +37,9 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
  const state=()=>page.evaluate(()=>{
   const s=(window as any).__uw4Slice;if(!s?.presence)return null;
   const p=s.sim.pose,d=s.presence.currentDomain,c=s.loader.report().chunks;
+  const nav=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
   const terrain=s.host.app.root.findByName('original-town-ground-visual');
-  return {at:performance.now(),backend:s.host.backend,cover:!document.getElementById('loading-cover')!.hidden,gate:s.startupViewGate,connection:s.presence.currentStatus,pose:{...p},
+  return {at:performance.now(),navigation:{responseEnd:nav.responseEnd,domInteractive:nav.domInteractive,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transfer:nav.transferSize,encoded:nav.encodedBodySize,decoded:nav.decodedBodySize},bootResources:performance.getEntriesByType('resource').filter((r:any)=>/\.(js|wasm)(\?|$)/.test(r.name)).map((r:any)=>({path:new URL(r.name).pathname,encoded:r.encodedBodySize,decoded:r.decodedBodySize,ms:r.duration})),backend:s.host.backend,cover:!document.getElementById('loading-cover')!.hidden,gate:s.startupViewGate,prewarm:s.startupPrewarm?{status:s.startupPrewarm.status,steps:s.startupPrewarm.steps,wallMs:s.startupPrewarm.wallMs,error:s.startupPrewarm.error}:null,shaderWarmup:s.shaderWarmup?{status:s.shaderWarmup.status,draws:s.shaderWarmup.draws,renderCpuMs:s.shaderWarmup.renderCpuMs}:null,connection:s.presence.currentStatus,pose:{...p},input:{active:s.input.state.active,pointerLocked:s.input.pointerLocked},
    chunks:c.filter((x:any)=>x.domainId==='town').map((x:any)=>({id:x.chunkId,state:x.state,entities:x.runtime.sceneEntities})),
    support:!!s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),terrain:terrain?.enabled===true&&terrain.children.length>0,
    transfer:performance.getEntriesByType('resource').filter((r:any)=>r.name.includes('/vertical-slice/')&&r.name.split('?')[0].endsWith('.glb')).map((r:any)=>({path:new URL(r.name).pathname,encoded:r.encodedBodySize,decoded:r.decodedBodySize,ms:r.duration})),
@@ -44,7 +48,7 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
  let evidence:any={networkMode:normalNetwork?'normal':'4mbit-60ms',limitBytesPerSecond:normalNetwork?null:500000,latencyMs:normalNetwork?null:60};const gateTimeline:any[]=[];
  try{
   await page.goto('/?diag=1',{waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const s=await state();if(s&&gateTimeline.at(-1)?.gate!==s.gate)gateTimeline.push({at:s.at,gate:s.gate,support:s.support,terrain:s.terrain});return !!(s&&s.connection==='connected'&&!s.cover&&s.support&&s.terrain&&s.chunks.some((x:any)=>x.id==='town-street'&&x.state==='mounted'&&x.entities>0));},{timeout:90000,intervals:[500]}).toBe(true);
+  await expect.poll(async()=>{const s=await state();if(s&&gateTimeline.at(-1)?.gate!==s.gate)gateTimeline.push({at:s.at,gate:s.gate,support:s.support,terrain:s.terrain,prewarm:s.prewarm,shaderWarmup:s.shaderWarmup});return !!(s&&s.connection==='connected'&&!s.cover&&s.support&&s.terrain&&s.chunks.some((x:any)=>x.id==='town-street'&&x.state==='mounted'&&x.entities>0));},{timeout:90000,intervals:[500]}).toBe(true);
   evidence.ready=await state();
   expect(encodings['/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb']).toBe('gzip');
   expect(evidence.ready.mountStages.some((x:any)=>x.chunkId==='town-street'&&x.stage==='support-ready')).toBe(true);
@@ -56,8 +60,23 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
   await expect(page.locator('#desktop-enter')).toBeEnabled();
   await page.locator('#desktop-enter').click();await page.keyboard.down('w');await page.waitForTimeout(650);await page.keyboard.up('w');
   evidence.play=await state();evidence.gateTimeline=gateTimeline;
+  expect(evidence.play.input.pointerLocked).toBe(false);
   expect(Math.hypot(evidence.play.pose.east-evidence.ready.pose.east,evidence.play.pose.north-evidence.ready.pose.north)).toBeGreaterThan(.25);
   expect(evidence.play.support).toBe(true);
+  if(process.env.A_P0_BOUNDARY==='1'){
+   const boundarySamples:any[]=[];await page.keyboard.down('w');
+   try{for(let i=0;i<300;i++){const sample=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,hit=s.support.query({domainId:s.presence.currentDomain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24});return {east:p.east,north:p.north,height:p.height,owner:hit?.canonicalId,topH:hit?.topH,blocked:hit?s.support.bodyBlocked({east:p.east,north:p.north,radius:.27,standH:hit.topH,supportHeight:hit.topH}):null}});if(sample.north>=300&&sample.north<=330)boundarySamples.push(sample);if(sample.north>316)break;await page.waitForTimeout(100);}}
+   finally{await page.keyboard.up('w');}
+   evidence.crossing=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,hit=s.support.query({domainId:s.presence.currentDomain,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24});return {pose:{...p},support:!!hit,owner:hit?.canonicalId,blocked:hit?s.support.bodyBlocked({east:p.east,north:p.north,radius:.27,standH:hit.topH,supportHeight:hit.topH}):null,chunks:s.loader.getChunkStatesAt('town',p.east,p.north,p.height+6).map((c:any)=>({id:c.chunkId,state:c.state}))};});
+   evidence.crossing.samples=boundarySamples;
+   await page.screenshot({path:resolve(out,'p0-boundary-crossing.png')});
+   expect(evidence.crossing.pose.north).toBeGreaterThan(315);expect(evidence.crossing.support).toBe(true);expect(evidence.crossing.blocked).toBe(false);
+   expect(evidence.crossing.chunks.some((c:any)=>c.id==='town-core'&&c.state==='mounted')).toBe(true);
+   expect(evidence.crossing.pose.height).toBeGreaterThan(0);
+   expect(evidence.crossing.samples.length).toBeGreaterThan(20);expect(evidence.crossing.samples.every((x:any)=>x.owner&&x.blocked===false)).toBe(true);
+   const owners=new Set(evidence.crossing.samples.map((x:any)=>x.owner));expect(owners.has('legacy-town.canonical-terrain.v1:town-street')).toBe(true);expect(owners.has('legacy-town.canonical-terrain.v1:town-core')).toBe(true);
+   expect(evidence.crossing.samples.slice(1).every((x:any,i:number)=>Math.abs(x.topH-evidence.crossing.samples[i].topH)<.5)).toBe(true);
+  }
   expect(errors).toEqual([]);expect(httpErrors).toEqual([]);
  }finally{
   evidence.final=await state().catch(()=>null);evidence.errors=errors;evidence.httpErrors=httpErrors;evidence.encodings=encodings;

@@ -106,16 +106,22 @@ This is a before datum only and does not establish the new partition's final 15 
 target or ordinary gameplay/boundary parity. Rerun with retained evidence after F7
 applies the adapter patch.
 
-## Remaining A3
+## A3 status / remaining
 
-Per-placement atomicity reduces failure blast radius but does not yet implement
-bounded parallel chunk prefetch/build or GPU mount budgets. Preserve `ContainerRegistry`
-deduplication, shared-consumer cancellation, refcounts, decoded-resource admission,
-old-tier retention and `DomainLoader.atomicSwap`; implement bounded concurrency next.
-`town-street` (26.89 MB raw V, one LOD) is still indivisible. Only split its GLB if
-the instrumented birth budget demonstrates it remains the blocker; any split must
-have an exact triangle/material/vertex-color/transform/semantic conservation check
-and matched boundary S coverage.
+The first bounded-concurrency cut is shipped: configurable per-frame concurrent
+mounts (bounded 1..4, default 1), separate support/V stages, one atomic transaction
+per spatial chunk, and adapter opt-in of two mounts. `ContainerRegistry` continues
+to provide dedupe, shared-consumer cancellation, refcounts and resource release.
+Failure of the distant east fill leaves the certified birth area mounted; focused
+runtime tests cover cancellation, failed remote work and lease release. This is not
+yet a prefetch or decode/GPU byte-budget scheduler: GPU submission is only measured,
+not throttled per frame. Keep old-tier retention and `DomainLoader.atomicSwap`.
+
+`town-street` (26.89 MB raw V, one LOD) remains indivisible and is now the largest
+measured cold bottleneck. Its whole original collision S is 5,537 floor boxes. A
+subtree/GLB split remains required for the 15 s target; any split must prove exact
+mesh/material/texture/vertex-color/transform/semantic conservation and spatial S
+coverage at boundaries before replacing the full original owner.
 
 Apply the adjacent minimal adapter patch from the target branch with git apply --unidiff-zero tools/f4-handoff/a-p0-streaming-adapter.patch; it modifies F7-owned ertical-slice-main.ts only and is preflighted against this baseline.
 
@@ -138,7 +144,16 @@ support still certified. No browser console or HTTP errors. The actual cold targ
 of <=15 s is **not met** (22.78 s); the gap from birth scene commit (~17.42 s) to
 release (~22.78 s) is ~5.36 s and needs profiling/optimization, not hand-waving.
 The normal-run result is 5.31 s; this is an isolated local host, not public-Internet
-latency proof.
+latency proof. A repeat with the input lock stub and navigation timing measured a
+22.79 s ready gate (same server/renderer/network). Navigation response/interactive
+arrived at 113/150 ms; initial Vite client JS was 3,004,150 encoded bytes and took
+6.15 s under the shaped link; DOM load ended at 6.39 s. Stream startup began at
+9.50 s, showing about 3.1 s from DOM load to the first `town-street` mount. The
+birth asset's request took 5.97 s; S resolution took 1.54 s; visual tier was ready
+at 17.18 s, and the committed frame rendered/released at 22.79 s. The 5.6 s
+commit-to-gate tail is still unaccounted by pure asset/GPU calls (measured GPU JS
+submission was 50.8 ms); no <=15 s claim is made. This local harness did not
+measure public server delivery or a public browser.
 
 Retained artifact directories (JSON includes transfer/stage detail and hashes):
 
@@ -148,3 +163,7 @@ Retained artifact directories (JSON includes transfer/stage detail and hashes):
 
 Both completed runs report `scratch_removed:true`; managed-temp receipts remain in
 those directories.
+
+### Boundary/normal-operation slice (separate run)
+
+The isolated WebGL2 run left Pointer Lock disabled (explicit test stub and `pointerLocked=false`), entered through the ordinary desktop button, moved the guest north from `[223,180]` to `[223,316.76]`, and returned 21 continuous support samples across the `town-street` → original `town-core` boundary. Every sample had support, `bodyBlocked=false`, and adjacent source-height steps below 0.5 m; exact source owner changed from street to canonical town terrain with a short intervening original fill-floor owner. Both source chunks were mounted at the destination. Evidence: `.evidence/managed-temp/run-34605a642ff3479e92b52cf0256bef4a/0-p0-cold-bandwidth.json`, `2-p0-boundary-crossing.png`; managed run receipt says `PASS`, `scratch_removed=true`.
