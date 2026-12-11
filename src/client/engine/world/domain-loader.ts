@@ -114,6 +114,8 @@ export interface DomainLoaderDeps {
   criticalMountTimeoutMs?:number;
   /** Concurrent independent chunk transactions; each keeps its own V/S atomic commit. */
   maxConcurrentChunkMounts?: number;
+  /** Opt-in detached transactions for non-current streaming work. */
+  backgroundNonProtectedMounts?: boolean;
   /** Pinned decoded front grid. Lease and retire its S atomically with its original V. */
   sourceGridSurfaces?:ReadonlyMap<string,SupportSurfaceProvider>;
   /** Optional independent relative URI base for collision/S resources. */
@@ -290,6 +292,7 @@ export class DomainLoader {
   }
   private readonly maxInstancesPerFrame: number;
   private readonly maxConcurrentChunkMounts: number;
+  private readonly backgroundNonProtectedMounts: boolean;
   private readonly fetchSidecar: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<unknown>;
   private readonly sidecarCache = new Map<string, SidecarCacheEntry>();
   private readonly defaultSidecarBaseUrl: string;
@@ -314,6 +317,7 @@ export class DomainLoader {
     this.maxConcurrentChunkMounts = deps.maxConcurrentChunkMounts ?? 1;
     if (!Number.isSafeInteger(this.maxConcurrentChunkMounts) || this.maxConcurrentChunkMounts < 1 || this.maxConcurrentChunkMounts > 4)
       throw new RangeError('maxConcurrentChunkMounts must be 1..4');
+    this.backgroundNonProtectedMounts = deps.backgroundNonProtectedMounts ?? false;
     this.sceneRoot = deps.app.root;
     this.defaultSidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
     this.fetchSidecar = deps.fetchSidecar ?? (async (uri, baseUrl, signal) => {
@@ -1531,7 +1535,7 @@ export class DomainLoader {
     // Current coverage and local room hints precede predicted work. A small
     // finite number of independent chunk transactions may run together; each
     // still stages V/S off-scene and atomically swaps on its own success.
-    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || Number(!!this.slots.get(a.chunkId)?.visualVariants)-Number(!!this.slots.get(b.chunkId)?.visualVariants) || a.distance-b.distance;
+    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!this.deps.requireCompleteChunks?.has(a.chunkId))-Number(!this.deps.requireCompleteChunks?.has(b.chunkId)) || Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || Number(!!this.slots.get(a.chunkId)?.visualVariants)-Number(!!this.slots.get(b.chunkId)?.visualVariants) || a.distance-b.distance;
     // Mobile moves only the visual middle→far boundary; residency, near detail,
     // collision, actor simulation, and traversal protection remain canonical.
     const visualLod=(p:ResidencyPlan)=>{
@@ -1545,6 +1549,9 @@ export class DomainLoader {
       .filter((p) => p.tier !== 'unloaded' && !this.preparingChunks.has(p.chunkId))
       .filter((p) => {
         const slot = this.slots.get(p.chunkId)!;
+        // A slow off-foot mount is already doing its own atomic V/S transaction.
+        // Do not cancel/restart it on each stream tick while another chunk loads.
+        if(slot.inFlight)return false;
         if (!slot.mounted && slot.state === 'failed' && Date.now() < slot.retryAfterMs) return false;
         return !slot.mounted || slot.mounted.lod !== visualLod(p);
       })
@@ -1568,11 +1575,19 @@ export class DomainLoader {
         .sort((a,b)=>{const x=desired.get(a.chunk.chunkId),y=desired.get(b.chunk.chunkId);return !x?-1:!y?1:rankPlan(y,x)})[0];
       if(victim){this.unmountChunk(victim.chunk.chunkId);retired=true}
     }
-    const mounts=retired?[]:candidates.filter(fits).slice(0,this.maxConcurrentChunkMounts);
+    const capacity=Math.max(0,this.maxConcurrentChunkMounts-this.pendingMounts.size);
+    const mounts=retired||capacity===0?[]:candidates.filter(fits).slice(0,capacity);
     if (mounts.length) {
-      await Promise.all(mounts.map(mount=>this.mountChunk(mount.chunkId,{
+      const tasks=mounts.map(mount=>[mount,this.mountChunk(mount.chunkId,{
         lod:visualLod(mount),predicted:predictedOnly(mount.chunkId),
-      })));
+      })] as const);
+      // Foreground/current-foot coverage remains synchronous for callers that
+      // need a certified report. Adjacent/predicted/distant mounts keep their
+      // own atomic transaction in flight and cannot extend the birth gate.
+      const foreground=tasks.filter(([mount])=>protectedIds.has(mount.chunkId)||this.deps.requireCompleteChunks?.has(mount.chunkId));
+      const awaited=this.backgroundNonProtectedMounts?foreground:tasks;
+      for(const [mount,task] of tasks)if(!awaited.some(([required])=>required.chunkId===mount.chunkId))void task.catch(()=>{});
+      await Promise.all(awaited.map(([,task])=>task));
     } else if(!retired) {
       const evict = [...this.slots.values()].find((slot) =>
         (!activeDomains.has(slot.chunk.domainId) || !desired.has(slot.chunk.chunkId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')

@@ -1346,6 +1346,7 @@ function makeDeps(opts: {
   maxLod?: number;
   maxInstancesPerFrame?: number;
   maxConcurrentChunkMounts?: number;
+  backgroundNonProtectedMounts?: boolean;
   requireCompleteChunks?: ReadonlySet<string>;
   yieldFrame?: () => Promise<void>;
   resourceIdentity?: () => { decoderGeneration?: string; backendGeneration?: string; deviceGeneration?: number };
@@ -1360,6 +1361,7 @@ function makeDeps(opts: {
     app, planner, support, containers: containers as never,
     assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
     maxConcurrentChunkMounts: opts.maxConcurrentChunkMounts,
+    backgroundNonProtectedMounts: opts.backgroundNonProtectedMounts,
     requireCompleteChunks: opts.requireCompleteChunks,
     maxInstancesPerFrame: opts.maxInstancesPerFrame, yieldFrame: opts.yieldFrame,
     resourceIdentity: opts.resourceIdentity,
@@ -2033,30 +2035,38 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
 });
 
 test('P0 bounded independent chunk mounts let certified birth commit despite a failed remote V/S', async () => {
-  let active=0,maxActive=0;
+  let active=0,maxActive=0,releaseRemote!:()=>void,remoteStarted!:()=>void,remoteFinished!:()=>void;
+  const remoteGate=new Promise<void>(r=>releaseRemote=r),started=new Promise<void>(r=>remoteStarted=r),finished=new Promise<void>(r=>remoteFinished=r);
   const sidecarFor=(assetId:string)=>({...structuredClone(pinewoodSidecar),assetId});
-  const d=makeDeps({maxConcurrentChunkMounts:2,requireCompleteChunks:new Set(['town-street']),
+  const d=makeDeps({maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,requireCompleteChunks:new Set(['town-street']),
     fetchSidecar:async(uri)=>{
       active++;maxActive=Math.max(maxActive,active);
-      try{await new Promise(r=>setTimeout(r,10));if(uri==='collision/remote-fails.json')throw Error('remote endpoint injected failure');return uri==='collision/birth.json'?sidecarFor('uw.fixture.birth'):sidecarFor('uw.fixture.queued')}
-      finally{active--;}
+      try{if(uri==='collision/remote-fails.json'){remoteStarted();await remoteGate;throw Error('remote endpoint injected failure')}await new Promise(r=>setTimeout(r,10));return uri==='collision/birth.json'?sidecarFor('uw.fixture.birth'):sidecarFor('uw.fixture.queued')}
+      finally{active--;if(uri==='collision/remote-fails.json')remoteFinished();}
     }});
   const base=miniRegistry({collisionUri:'collision/birth.json'}).chunks[0]!;
   const birth=structuredClone(base);birth.chunkId='town-street';birth.instances[0]!.chunkId=birth.chunkId;
   birth.assets![0]!.assetId='uw.fixture.birth';birth.instances[0]!.assetId='uw.fixture.birth';
   const remote=structuredClone(base);remote.chunkId='town-core-tavern-captured';remote.instances[0]!.chunkId=remote.chunkId;
+  remote.bounds={min:[335,465,0],max:[400,530,50]};
   remote.instances[0]!.instanceId='remote-placement';remote.assets![0]!.assetId='uw.fixture.remote';remote.instances[0]!.assetId='uw.fixture.remote';remote.assets![0]!.collision.uri='collision/remote-fails.json';
   const queued=structuredClone(base);queued.chunkId='town-core-town-fill-east';queued.instances[0]!.chunkId=queued.chunkId;
+  queued.bounds={min:[430,465,0],max:[500,530,50]};
   queued.instances[0]!.instanceId='queued-placement';queued.assets![0]!.assetId='uw.fixture.queued';queued.instances[0]!.assetId='uw.fixture.queued';queued.assets![0]!.collision.uri='collision/queued.json';
   d.loader.index({schemaVersion:1,domainId:'town',chunks:[birth,remote,queued]});
   const report=await d.loader.updateFromFoot({east:240,north:470},{activeDomains:new Set(['town'])});
+  await started;
   assert.equal(maxActive,2,'independent V/S work is finite and honors the configured chunk cap');
   assert.equal(d.loader.getSlot('town-street')!.state,'mounted','birth V/S committed atomically');
-  assert.equal(d.loader.getSlot('town-core-tavern-captured')!.state,'blocked','corrupt remote S leaves only that chunk visual-only and blocked');
+  assert.equal(d.loader.getSlot('town-core-tavern-captured')!.state,'loading','delayed remote V/S is still independent after the required birth commit');
   assert.equal(d.loader.getSlot('town-core-town-fill-east')!.state,'indexed','third transaction waits for the next pump');
   assert.ok(report.chunks.find(c=>c.chunkId==='town-street')?.runtime.sceneEntities);
   assert.equal(d.support.size>0,true,'birth support remains live after the independent remote failure');
   assert.equal(d.loader.hasTraversableChunkAt('town',240,470,6),true,'failure of an unloaded remote transaction cannot revoke certified birth traversal');
+  releaseRemote();await finished;
+  for(let i=0;i<100&&d.loader.getSlot('town-core-tavern-captured')!.state==='loading';i++)await new Promise(r=>setTimeout(r,0));
+  assert.equal(d.loader.getSlot('town-core-tavern-captured')!.state,'blocked','failed remote S blocks only its own region');
+  assert.equal(d.loader.hasTraversableChunkAt('town',240,470,6),true,'remote failure after spawn does not revoke birth traversal');
   d.loader.exitDomain('town');assert.equal(d.support.size,0,'domain cancellation releases all committed S leases');
 });
 

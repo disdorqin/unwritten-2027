@@ -4,7 +4,7 @@
 -      requireCompleteChunks: new Set(['town-core','town-street',secondShaftChunk]),criticalMountTimeoutMs:90_000,
 +      // Spawn certification depends only on the birth/walk placement's true V/S.
 +      // Distant terrain and the 16 MB tavern are independent transactions.
-+      requireCompleteChunks: new Set(['town-street',secondShaftChunk]),maxConcurrentChunkMounts:2,criticalMountTimeoutMs:90_000,
++      requireCompleteChunks: new Set(['town-street',secondShaftChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
 @@ -436,3 +437,0 @@ async function main(): Promise<void> {
 -      // The 4m street samples extend half a cell beyond the street chunk.
 -      // The already-mounted exact town-core covers those same source cells.

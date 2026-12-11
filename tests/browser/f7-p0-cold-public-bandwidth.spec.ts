@@ -32,6 +32,8 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
   }
  });
  const errors:string[]=[],httpErrors:string[]=[],encodings:Record<string,string|undefined>={};
+ let heldTavernRequest=false,tavernAbortAt:number|undefined,tavernAbortResolve!:()=>void;
+ const tavernAborted=new Promise<void>(r=>tavernAbortResolve=r);
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{const path=new URL(r.url()).pathname;if(r.status()>=400&&!path.endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+path);if(path.endsWith('.glb')||path.startsWith('/assets/')&&path.endsWith('.js'))encodings[path]=r.headers()['content-encoding'];});
  const state=()=>page.evaluate(()=>{
@@ -45,11 +47,25 @@ test('P0 ordinary cold entry at 4 Mbit/s certifies the spatial birth V/S and inp
    transfer:performance.getEntriesByType('resource').filter((r:any)=>r.name.includes('/vertical-slice/')&&r.name.split('?')[0].endsWith('.glb')).map((r:any)=>({path:new URL(r.name).pathname,encoded:r.encodedBodySize,decoded:r.decodedBodySize,ms:r.duration})),
    assetStages:s.containers.assetStageHistory,mountStages:s.loader.mountStageHistory,gpuUpload:(window as any).__uw4StartupGpuUpload};
  });
+ if(process.env.A_P0_HOLD_TAVERN==='1')await page.route(/Scene_tavern-local\.glb/,async route=>{
+  heldTavernRequest=true;
+  await new Promise(r=>setTimeout(r,7000));
+  tavernAbortAt=(await state().catch(()=>null))?.at;
+  await route.abort('failed');tavernAbortResolve();
+ });
  let evidence:any={networkMode:normalNetwork?'normal':'4mbit-60ms',limitBytesPerSecond:normalNetwork?null:500000,latencyMs:normalNetwork?null:60};const gateTimeline:any[]=[];
  try{
   await page.goto('/?diag=1',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const s=await state();if(s&&gateTimeline.at(-1)?.gate!==s.gate)gateTimeline.push({at:s.at,gate:s.gate,support:s.support,terrain:s.terrain,prewarm:s.prewarm,shaderWarmup:s.shaderWarmup});return !!(s&&s.connection==='connected'&&!s.cover&&s.support&&s.terrain&&s.chunks.some((x:any)=>x.id==='town-street'&&x.state==='mounted'&&x.entities>0));},{timeout:90000,intervals:[500]}).toBe(true);
   evidence.ready=await state();
+  if(process.env.A_P0_HOLD_TAVERN==='1'){
+   await Promise.race([tavernAborted,new Promise<void>(r=>setTimeout(r,15000))]);
+   evidence.remoteFailure={requested:heldTavernRequest,abortAt:tavernAbortAt,chunk:(await state())?.chunks.find((x:any)=>x.id==='town-core-tavern-captured')};
+   expect(heldTavernRequest).toBe(true);expect(tavernAbortAt).toBeGreaterThan(evidence.ready.at);
+   expect(evidence.ready.support).toBe(true);expect(evidence.ready.chunks.some((x:any)=>x.id==='town-street'&&x.state==='mounted')).toBe(true);
+   await expect.poll(async()=>{const c=(await state())?.chunks.find((x:any)=>x.id==='town-core-tavern-captured');return c?.state;},{timeout:15000}).toBe('blocked');
+   evidence.remoteFailure.chunk=(await state())?.chunks.find((x:any)=>x.id==='town-core-tavern-captured');
+  }
   expect(encodings['/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb']).toBe('gzip');
   const clientBundle=Object.entries(encodings).find(([path])=>path.startsWith('/assets/v4-slice-')&&path.endsWith('.js'));
   expect(clientBundle?.[1]).toBe('gzip');
