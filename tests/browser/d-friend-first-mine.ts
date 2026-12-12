@@ -89,6 +89,8 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
       return x.connected&&x.domain===target&&x.revision===rev&&!x.locked&&x.ready&&Math.abs(x.h-h)<.025;
     },{timeout:45000}).toBe(true);
     await mark(kind+'-land');
+    if(kind==='first-shaft')expect(await page.evaluate(()=>
+      (window as any).__uw4Slice.loader.getSlot('original-lower-return-mine-cut')?.state)).toBe('mounted');
     await page.screenshot({path:resolve(dir,kind+'-land.png')});
   };
   try{

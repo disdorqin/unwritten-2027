@@ -15,7 +15,16 @@ test('original ordinary bed and lower return rock traverse to the historical cal
  const signal=new AbortController().signal,bed=await loadOriginalFirstBed(signal,get),surface=bed.sourceGridSurfaces.get(originalFirstBedChunk)!;
  const west=await loadOriginalLowerReturn(signal,surface,get),support=new SupportIndex(),app={root:new Entity('registry')} as unknown as Application;
  const containers={currentGeneration:0,async load(k:LoadKey){const b=await get(k.uri);assert.equal(createHash('sha256').update(new Uint8Array(b)).digest('hex'),k.contentHash);return {key:loadKeyOf(k),instantiate:(n:string)=>new Entity(n)}},acquire:()=>true,release:()=>{},disposeInstance:(_k:LoadKey,e:Entity)=>e.destroy()};
- const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',yieldFrame:async()=>{}});loader.indexVerifiedSelection(bed);loader.indexVerifiedSelection(west);
+ const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',yieldFrame:async()=>{}});loader.indexVerifiedSelection(bed);
+ const arrival=()=>loader.getChunkStatesAt(firstFallPool.domainId,firstFallPool.east,firstFallPool.north,firstFallPool.height).map(c=>c.chunkId);
+ assert.deepEqual(arrival(),[originalFirstBedChunk]);
+ loader.indexVerifiedSelection(west);
+ assert(arrival().includes(lowerReturnChunks[0]),JSON.stringify(arrival()));
+ const landing=await loader.stageWorkset(arrival());
+ try{
+  assert(landing.ready());
+  assert(certifyFirstFallBed(originalFirstBedChunk,support,f=>loader.hasTraversableChunkAt(f.domainId,f.east,f.north,f.height+.05),landing));
+ }finally{landing.release();}
  const lease=await loader.stageWorkset([originalFirstBedChunk,...lowerReturnChunks,campRecoveryChunk]),domainId=firstFallBed.domainId;
  try{assert(lease.ready());
   assert(west.registry.chunks.find(c=>c.chunkId===lowerReturnChunks[0])?.instances.some(i=>i.assetId==='original-first-mine-workface-props'));

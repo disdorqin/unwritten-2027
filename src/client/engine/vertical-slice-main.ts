@@ -33,7 +33,7 @@ import {campRecoveryChunk} from './world/original-mine-camp-recovery';
 import {prepareOriginalMineRecovery} from './world/prepare-original-mine-recovery';
 import {originalReturnPassengerCameraFoot} from './world/original-return-shaft';
 import {createReturnCageDraw,returnShaftInstance,originalReturnWestChunk} from './world/original-upper-tile';
-import {loadOriginalLowerReturn} from './world/original-lower-return-intake';
+import {loadOriginalLowerReturn,lowerReturnChunks} from './world/original-lower-return-intake';
 import {upperSite,repairStep,upperRepairAnchors} from './world/upper-cable-affordance';
 /**
  * 4.0 ENGINE G1 candidate — J-A01 FORMAL PROTOCOL VERTICAL SLICE (NON-PRODUCTION).
@@ -1595,7 +1595,7 @@ async function main(): Promise<void> {
     const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
       if(kind==='lift'&&domain===secondShaftDomain&&!secondShaftArrivalMounted(lease.chunkIds,loader.getSlot(secondShaftChunk)?.mounted?.roots))return false;
       if(kind==='reconnect-fire'&&(domain!=='underground/mine'||!lease.chunkIds.includes(campRecoveryChunk)))return false;
-      if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&poolBedReady(lease);
+      if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&(!normalMountain||lease.chunkIds.includes(lowerReturnChunks[0]))&&poolBedReady(lease);
       return foot.height!==undefined&&lease.query({domainId:domain,...foot,height:foot.height})&&certifiedPortalFoot(domain,foot)!==undefined;
     };
     const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean,kind?:string): Promise<boolean> => {
@@ -1604,7 +1604,7 @@ async function main(): Promise<void> {
         await trySkyIntake(performance.now());
         if(!originalSkySelection||!validateSource())return false;
       }
-      if(kind==='first-shaft'&&(!firstFallOwner||!isFirstFallWater(targetDomain,{...foot,height:foot.height})))return false;
+      if(kind==='first-shaft'&&(!firstFallOwner||normalMountain&&!lowerReturnReady||!isFirstFallWater(targetDomain,{...foot,height:foot.height})))return false;
       const targetScope = loader.getSpatialScopeAt(targetDomain,foot.east,foot.north,foot.height);
       if (!targetScope) return false;
       for (const key of ['frameId', 'roomId', 'layerId'] as const) {
@@ -1689,7 +1689,7 @@ async function main(): Promise<void> {
       if(pendingTransferDomain||state.domainWorksets.pending)return;
       const ready=presence.undergroundDepartureOffers.filter(a=>departureSourceReady(a)&&
         (a.kind!=='return-shaft'||!normalMountain||returnVisualReady)&&
-        (a.kind!=='first-shaft'||!normalMountain||westWell?.live()===true)&&
+        (a.kind!=='first-shaft'||!normalMountain||lowerReturnReady&&westWell?.live()===true)&&
         (a.kind!=='first-shaft'||!!firstFallOwner&&isFirstFallWater(a.targetDomain,a.foot))&&
         loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height));
       // Ambiguous actions never choose a different transport on the user's behalf.
@@ -1962,7 +1962,11 @@ async function main(): Promise<void> {
       // This stages bytes only; landing still needs the exact scoped V/S.
       const restoreOriginalCamp=groundingMode==='authoritative'&&!recoveringAuthority&&!deviceWasLost;
       const recoveryToMine=presence.protectedArrival?.receipt?.kind==='reconnect-fire'&&presence.protectedArrival?.targetDomain===firstFallBed.domainId;
-      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine)&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
+      // The pool GLB is only the bed and wreck. Index its surrounding mine
+      // before stageWorkset captures the first descent, not after settling.
+      const approachingPool=presence.protectedArrival?.receipt?.kind==='first-shaft'||
+        presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32;
+      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(approachingPool||(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine))&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
