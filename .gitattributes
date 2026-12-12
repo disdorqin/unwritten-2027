@@ -35,3 +35,9 @@ assets-source/world-v4/space/d07-joint-leaves/*-collision.json text eol=lf
 assets-source/world-v4/space/d07-pressure-leaves/*-collision.json text eol=lf
 assets-source/world-v4/space/d09-hatch-mount/*-collision.json text eol=lf
 assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json text eol=lf
+# D12 authored facility hinge policy inputs are pinned by exact bytes.
+assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json text eol=lf
+assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json text eol=lf
+assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json text eol=lf
+assets-source/world-v4/space/d12-facility-hinge-v2/variant.json text eol=lf
+assets-source/world-v4/review-d6-pre/d12-six-facility-hinge-v2-sweep-receipt.json text eol=lf
