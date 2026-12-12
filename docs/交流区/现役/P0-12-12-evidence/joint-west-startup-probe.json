@@ -1,0 +1,27 @@
+{
+  "revision": "7a109bdc449bef605c4718cfc4fb546311153025",
+  "scope": "Ordinary entry on one formal host; the A* samples currently mounted providers, not an authored full-world path. Failure occurs before keyboard route execution.",
+  "route": [],
+  "legs": [],
+  "http": [],
+  "errors": [],
+  "final": {
+    "domain": "town",
+    "revision": 0,
+    "pose": {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    "ready": true,
+    "blocked": 0,
+    "report": [],
+    "log": [
+      "已入镇 #2（client-led，rev 0）",
+      "图形预热候选未通过，等待实际世界画面：Error: prewarm draw set changed; retry with current workset"
+    ]
+  }
+}

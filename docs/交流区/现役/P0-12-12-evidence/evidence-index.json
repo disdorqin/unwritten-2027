@@ -258,6 +258,34 @@
       "sha256": "722c048986bafc2ee113021c254eb0010b87c7ad4818c469bd4e48f8da5c83b2",
       "bytes": 246539,
       "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "joint-package.json",
+      "revision": "7a109bdc449bef605c4718cfc4fb546311153025",
+      "run": "run-51fd63acdd0d4b8ea74d5874e3139467",
+      "sha256": "2a8f8703bc37bc4a6df21daccfb972c7a44e729994166ea246cd69fb08bed1c7",
+      "bytes": 273
+    },
+    {
+      "file": "joint-npc-innkeeper.png",
+      "revision": "7a109bdc449bef605c4718cfc4fb546311153025",
+      "run": "run-51fd63acdd0d4b8ea74d5874e3139467",
+      "sha256": "0ae50987dfb943c3a392b0271b61a669e0209f73ce373b0280d1fee24e68abc2",
+      "bytes": 127002
+    },
+    {
+      "file": "joint-npc-waiter.png",
+      "revision": "7a109bdc449bef605c4718cfc4fb546311153025",
+      "run": "run-51fd63acdd0d4b8ea74d5874e3139467",
+      "sha256": "ee7e74c3485dff541102835ff947a48c3fd334954797919bc16ab8e8de9f61b4",
+      "bytes": 135049
+    },
+    {
+      "file": "joint-west-startup-probe.json",
+      "revision": "7a109bdc449bef605c4718cfc4fb546311153025",
+      "run": "run-51fd63acdd0d4b8ea74d5874e3139467",
+      "sha256": "5c4b175c7a2a4a7bb253838d9bda49029c4d9da24a075cf1ae99189846632872",
+      "bytes": 735
     }
   ],
   "measurements": {
