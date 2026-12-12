@@ -45,3 +45,11 @@ node tests/browser/d-a01-run-isolated.mjs --west-crater-floor --west-staged-roun
 - 复跑 `node --import tsx --test --test-concurrency=1 tests/world-v4/u-original-depth-portals.test.ts tests/world-v4/space/f4-original-weiyang-ring.test.ts tests/world-v4/space/f4-original-orbital-door.test.ts tests/world-v4/space/d12-facility-door-motion.test.ts`，7/7。
 - **交 Solar**。正式 tools/start-j-a02-v4-slice.ts 的 createGoalBMountedPolicy 只传 context。goal-b-expedition-service.ts 的 story?.orbital 未提供，goal-b-mounted-orbital-gate.ts 两个方向会在站位检查前返回 locked。vertical-slice-main.ts 的 allowLegacyTransport 仅处理已有 controls 和 flight 装配/点火/起飞，未见新 sky-wing 或 weiyang-elevator 乘用授权。属源码核查，未在已授权站位实发请求。待补真实进度与读口后，从普通访客走星港、入城、S1 双向和返镇。
 - 旧天空提取器首次在 sky-city-district 拒绝 88dc44d6…，查明 72a56dc54 将三处居民坐标抽到共享文件。离线提取时从该真实声明还原旧声明，沿用 3.6 原摘要 910bdfd723115f0a6153be84c2816f741f4f34e5bcbc053708f51faa9a72c526，未替换 pin。复跑 `node --import tsx --test tests/world-v4/original-sky-core-policy.test.ts` 3/3。天空塔、宿舍和观测厅 CPU 步行 196.88 米，1638 帧，零拒步。双端 tsc 通过。
+
+## D3 星球大冒险
+
+- `node --import tsx --test tests/world-v4/space/d-friend-resource-audit.test.ts` 2/2。正式本地 HTTP 200，Worker 49609 B `71f44fc5aeb6dc5fa2d2a4c7477337dc06ed3ff046daaedd1a6973e4842b4ae3`，WASM 50954 B `1a80d26b7ae27793e2692f07c12b6c3edc187d666c0e686695ed41ba2b7689f6`。核 Worker 内嵌摘要与 WASM 有效性。review-d6-pre 原候选 X01–06 的 384 地形块、六处着陆台、设施与轨道模型，403 份原始支撑或说明文件、797 份视觉资源和依赖命中。轨道代理只作视觉。没有给候选授予挂载权限。
+- D12 铰链原摘要 `636ddf7b3f1f244fdb4b437eaeed4db6c5022a4fcdc2cfe1df73c16ebf115ad2` 通过。D18+ 另案。没有 ../window-c，`git diff c8531bf1c 95b3a3fc5 -- tools/asset-pipeline/import-source/space-terrain-lab` 可见 cosmos-core.ts 改成构建注入摘要并保留旧回退，另增 runtime-exports.ts。请 Solar 核定固定 provider 输入。没有改版本守卫。
+- Windows 实盘 cosmos-selection.generated.js 42040 B、D19 threshold-ramps.gltf 3583 B、threshold-ramps.support.json 1359 B。仅撤销 CRLF 后逐字节等于基线 Git blob，分别为 42039、3478、1272 B，命中 mainSha256 和 D19 variant 两个原 pin。给 Solar 的 `tools/f4-handoff/friend-d-lf.95b3a3fc5.patch` 已过 git apply --check，仅指定上述三个路径 LF，未改公共文件或摘要。
+- **交 Solar**。正式入口未见 mountedSpaceMission 提供方及 allowSpaceMissionControl 授权。缺同一访客的雪翼、锻造助推器、宝库导航芯自然领取与装配回执。保持关闭，未执行星球起飞、着陆、地表行走、返航与重连。
+- `node --import tsx --test --test-concurrency=1 tests/world-v4/underground/cosmos-pc-runtime.test.mjs tests/world-v4/space/d19-original-station-envelope.test.ts` 两项通过。仅真实线程、NullDevice 网格事务及原站体 CPU 净空。
