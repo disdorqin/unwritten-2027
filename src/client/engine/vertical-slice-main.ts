@@ -7,6 +7,7 @@ import {loadOriginalPalace,originalPalaceChunk,originalPalaceDomain,originalPala
 import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
 import {loadOriginalRiverBanks} from './world/original-river-banks';
 import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
+import {createGuardStaging} from './world/original-guard-staging';
 import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
 import {createOriginalCraterFloorWorklights} from './world/original-crater-floor-worklights';
 import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
@@ -87,6 +88,7 @@ import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
+import {createRidgeTreeLeases} from './world/original-front-forest-runtime';
 import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors} from './world/mounted-mountain-route';
 import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
 import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
@@ -97,6 +99,7 @@ import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
 import {loadOriginalTownOffice} from './world/original-town-office';
 import {startupBytes} from './world/startup-resource';
+import {includeMirrorIceEdge,mirrorEdgeOwner,originalMirrorIceEdge} from './world/original-mirror-ice-edge';
 import {selectOriginalMirrorTown} from './world/original-mirror-town';
 import {createPlazaFireworks,plazaFireworksOffer} from './interaction/plaza-fireworks';
 import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
@@ -446,6 +449,7 @@ async function main(): Promise<void> {
     // new PC-only space chunks or their V/S resource dependencies.
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
+    if(legacyFinal)registry=includeMirrorIceEdge(registry);
     // Operator-selected formal candidate, not a query-parameter travel bypass.
     const originalTourSelection=legacyFinal?await (async()=>{
       const response=await fetch('/vertical-slice/original-tour-mode.json',{signal:AbortSignal.timeout(10_000),cache:'no-store'});
@@ -545,11 +549,16 @@ async function main(): Promise<void> {
     let upperParts:ReturnType<typeof bindUpperRepairParts>|undefined,dropUpperParts:(()=>void)|undefined;
     let dropWestLipFence:(()=>void)|undefined;
     let tourRoot:import('playcanvas').Entity|undefined,retireTour:(()=>void)|undefined;
+    const guardStaging=createGuardStaging(host.app,loader,e=>say(state,'原岗亭箱炉恢复失败：'+String(e)));
+    host.deferCleanup(guardStaging.dispose);
     const craterWorkshops=createOriginalCraterWorkshopRuntime(host.app,loader,e=>say(state,'原工坊显示未就绪：'+String(e)));
     host.deferCleanup(craterWorkshops.dispose);
     const craterFloorLights=createOriginalCraterFloorWorklights(host.app,loader,e=>say(state,'原坑底灯具恢复失败：'+String(e)));
     host.deferCleanup(craterFloorLights.dispose);
+    let ridgeTrees: ReturnType<typeof createRidgeTreeLeases> | undefined;
+    host.deferCleanup(()=>ridgeTrees?.destroy());
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+      ridgeTrees?.sync(mountedIds);
       townGround.setMounted([...terrainScopes.keys()].some(id=>mountedIds.has(id)));
       townGround.setOwners(ridgeVisualOwnership?.ownsRidgeCell,ridgeVisualOwnership?.townRidgeOwners.filter(x=>mountedIds.has(x.id))??[]);
       const nextTour=originalTourSelection&&mountedIds.has(originalTourTrackChunk)?loader.getSlot(originalTourTrackChunk)?.mounted?.roots.find(e=>e.name===originalTourTrackAsset+'.i01'):undefined;
@@ -598,6 +607,12 @@ async function main(): Promise<void> {
         if (!mountedIds.has(chunkId) || terrainLeases.has(chunkId)) continue;
         makeTerrainProvider ??= createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples);
         terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
+      }
+      if(legacyFinal&&mountedIds.has(mirrorEdgeOwner)&&!terrainLeases.has(mirrorEdgeOwner)){
+        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples);
+        const edge=originalMirrorIceEdge(makeTerrainProvider,terrainBounds,
+          (e,n)=>loader.getSlot(mirrorEdgeOwner)?.state==='mounted'&&townGround.readyAt(e,n));
+        terrainLeases.set(mirrorEdgeOwner,support.registerSurface(edge));
       }
       for (const [chunkId, release] of northRidgeLeases) {
         if (!mountedIds.has(chunkId)) { release(); northRidgeLeases.delete(chunkId); }
@@ -906,6 +921,7 @@ async function main(): Promise<void> {
       mountainAbort.signal.throwIfAborted();
       loader.indexVerifiedSelection({registry:front.registry,visualDependencies:front.pins,sourceGridSurfaces:front.surfaces});
       ridgeVisualOwnership=front;
+      ridgeTrees=createRidgeTreeLeases(host.app,support,front.surfaces);
       return front;
     }).catch(e=>{frontRidge=undefined;throw e;}));
     const tryFrontRidge=mountainIntakeGate(ensureFrontRidge,()=>{},e=>{
@@ -1940,6 +1956,7 @@ async function main(): Promise<void> {
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
       warmMountain(presence.currentDomain,sim.pose);
+      ridgeTrees?.update(presence.currentDomain,sim.pose);
       // An authenticated saved mine foot can already be beyond the pool.
       // Load its original workset before asking that same workset to ground it.
       // This stages bytes only; landing still needs the exact scoped V/S.
@@ -2059,6 +2076,7 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
+      guardStaging.sync(normalMountain&&!deviceWasLost&&!recoveringAuthority&&!document.hidden,presence.currentDomain);
       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
       craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
