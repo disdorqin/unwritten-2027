@@ -31,6 +31,48 @@
         "entity": true,
         "meshCount": 10,
         "enabled": true
+      },
+      {
+        "name": "memorial",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 17,
+        "enabled": true
+      },
+      {
+        "name": "market-stalls",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 9,
+        "enabled": true
+      },
+      {
+        "name": "glasshouse",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 15,
+        "enabled": true
+      },
+      {
+        "name": "stage",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 2,
+        "enabled": true
+      },
+      {
+        "name": "unnamed-258",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 7,
+        "enabled": true
+      },
+      {
+        "name": "mascot-sheep-pen",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 6,
+        "enabled": true
       }
     ],
     "chunks": [
@@ -39,11 +81,35 @@
         "state": "mounted"
       },
       {
+        "id": "town-street-glasshouse-226",
+        "state": "mounted"
+      },
+      {
         "id": "town-street-lantern-workshop-207",
         "state": "mounted"
       },
       {
         "id": "town-street-long-hall-201",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-market-stalls-216",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-mascot-sheep-pen-266",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-memorial-184",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-stage-255",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-unnamed-258-258",
         "state": "mounted"
       }
     ],
@@ -66,5 +132,5 @@
     }
   ],
   "issues": [],
-  "scope": "ordinary formal WebGL2 host; three town-walk residence/shop roots not counted by P0 audit; camera placed at authored transform for cull only"
+  "scope": "ordinary formal WebGL2 host; 201/204/207 culled by camera; 184/216/226/255/258/266 existence-only (mounted+entity+mesh, no camera claim); three town-walk residence/shop roots not counted by P0 audit"
 }

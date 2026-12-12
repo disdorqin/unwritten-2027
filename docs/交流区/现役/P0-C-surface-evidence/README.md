@@ -53,11 +53,35 @@ python -B "D:/computer learning/vibe_coding/codex_mcp/tools/managed_temp.py" run
 
 结论：这是真实缺口，但把 Three.js 林木 InstancedMesh 转成 4.0 PlayCanvas V/S 需新建 manifest 并在 F7 单写的宿主接线后才可"真实帧配对"。按"禁止把候选当生产"与"返回 Solar"条件，列为**需 F7 宿主接线的跨窗项**，不由 C 单方造无法验证的资产；C 已交付精确缺口专测与来源链。原树干阻挡、实例 RGB 与服务器山域政策待接线后在真实帧配对，本批不宣称恢复。
 
+## C3｜街景树根保真盘点（2026-12-12）
+
+正式 WebGL2 宿主、`issues: []`，对 `town-walk-subtrees.index.json` 全部 13 个 root 分类：
+
+| root | 对象 | 分类 | 证据 |
+|---|---|---|---|
+| 51 | tavern | CONFIRMED | P0 审计：原纹理 captured V/S 同位、100 配对 draw；本线静态链 |
+| 164 | post-office | CONFIRMED | P0 审计：基体 17 + 铭牌 2/0/2 + 窗 2/0/2；本线静态链 |
+| 242 | lighthouse | CONFIRMED | P0 审计：唯一 additive beam 重挂 root 242；本线基线浏览器 2 passed |
+| 201 | long-hall | CONFIRMED | 本线：mounted + 4 mesh + 2 culled draw |
+| 204 | cabins | CONFIRMED | 本线：mounted + 4 mesh + 2 culled draw |
+| 207 | lantern-workshop | CONFIRMED | 本线：mounted + 10 mesh + 7 culled draw |
+| 184 | memorial | CONFIRMED(存在) | 本线：mounted + entity + 17 mesh |
+| 216 | market-stalls | CONFIRMED(存在) | 本线：mounted + entity + 9 mesh |
+| 226 | glasshouse | CONFIRMED(存在) | 本线：mounted + entity + 15 mesh |
+| 255 | stage | CONFIRMED(存在) | 本线：mounted + entity + 2 mesh |
+| 258 | unnamed-258 | CONFIRMED(存在) | 本线：mounted + entity + 7 mesh |
+| 266 | mascot-sheep-pen | CONFIRMED(存在) | 本线：mounted + entity + 6 mesh |
+| — | 街景整体 | CONFIRMED | P0 审计：原大 GLB 26.89MB 解压字节与 c88 blob 一致 |
+
+- CONFIRMED(存在)：实体确已挂载且有真实 render mesh（非"已挂载零 draw"、非"场景未创建"）；未逐件数 culled draw，不冒充美术验收。
+- 无 REJECTED 项：本批未发现"有 GLB 但被错误分区隐藏"或"两个不等价物理 owner"的根因。
+- UNVERIFIED 项：酒馆 NPC 出场（跨公共宿主接线）、前山原林木（C1）、出生→酒馆自然实走（下批 C0-c）——均列返回项，不以 draw 数或诊断机位替代。
+
 ## 哈希（sha256 / bytes）
 
 | 文件 | sha256 | bytes |
 |---|---|---|
-| CS-residence-parity.json | 3244788d3da1cf5313c7cac7ea00de2c6a742a2ae8749f4232d76beb9266d25e | 1412 |
+| CS-residence-parity.json | 01a87d80a9cd4606f33338d87187529b378d2caa247412f7c9e6fd4acd28ed15 | 2918 |
 | CS-residence-long-hall.png | 242a281aecb22643fec6ebd7019c42f4745bf88f19c37a4e389580c3c1168b84 | 310722 |
 | CS-residence-cabins.png | b9b2d1f7814a0cf90ef92627664d2b354f69ed24ccc9ca2bbea6b87011515be4 | 213403 |
 | CS-residence-lantern-workshop.png | 5c0cc12212032a3a3c9cf8e959c7ceaf94b2a0037467574221e6b40082c04522 | 237878 |

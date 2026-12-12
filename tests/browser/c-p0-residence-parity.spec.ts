@@ -21,7 +21,19 @@ test('long-hall/cabins/lantern-workshop are mounted and drawn in the real town f
   {name:'cabins',rootId:204,chunk:'town-street-cabins-204',view:[237,20,-200]},
   {name:'lantern-workshop',rootId:207,chunk:'town-street-lantern-workshop-207',view:[115,20,-115]},
  ];
- const inspect=(roots:readonly {name:string;rootId:number;chunk:string;view:number[]}[]) => page.evaluate((roots)=>{
+ // C3 remainder: existence-only (mounted + entity + mesh), no camera-dependent
+ // draw claim because these subtrees share one placement transform and their
+ // per-subtree world bounds are not pinned by this probe.
+ const remainder=[
+  {name:'memorial',rootId:184,chunk:'town-street-memorial-184'},
+  {name:'market-stalls',rootId:216,chunk:'town-street-market-stalls-216'},
+  {name:'glasshouse',rootId:226,chunk:'town-street-glasshouse-226'},
+  {name:'stage',rootId:255,chunk:'town-street-stage-255'},
+  {name:'unnamed-258',rootId:258,chunk:'town-street-unnamed-258-258'},
+  {name:'mascot-sheep-pen',rootId:266,chunk:'town-street-mascot-sheep-pen-266'},
+ ];
+ type RootRef={name:string;rootId:number;chunk:string;view?:number[]};
+ const inspect=(roots:readonly RootRef[]) => page.evaluate((roots:readonly RootRef[])=>{
   const s=(window as any).__uw4Slice;if(!s?.loader)return null;
   const app=s.host.app,rows=s.loader.report().chunks;
   const byName=(id:string)=>app.root.findByName(id);
@@ -36,13 +48,14 @@ test('long-hall/cabins/lantern-workshop are mounted and drawn in the real town f
    }),
    chunks:rows.filter((c:any)=>roots.some(r=>r.chunk===c.chunkId)).map((c:any)=>({id:c.chunkId,state:c.state,reason:c.error})),
    log:s.log};
- },roots);
+ },roots as any);
 
+ const allPresence=[...roots,...remainder];
  await expect.poll(async()=>{
-  const v=await inspect(roots);if(!v)return false;
+  const v=await inspect(allPresence as any);if(!v)return false;
   return v.roots.every((r:any)=>r.chunkState==='mounted'&&r.entity&&r.meshCount>0);
  },{timeout:90000}).toBe(true);
- const mounted=await inspect(roots);
+ const mounted=await inspect(allPresence);
 
  // Per-root culled draw count under a camera placed at the authored transform
  // look-at, proving the mounted mesh is actually in the rendered frame and not
@@ -67,5 +80,5 @@ test('long-hall/cabins/lantern-workshop are mounted and drawn in the real town f
   expect(row.culledDraws).toBeGreaterThan(0);
  }
  expect(issues).toEqual([]);
- await writeFile(resolve(dir,'c0-residence-parity.json'),JSON.stringify({mounted,draws,issues,scope:'ordinary formal WebGL2 host; three town-walk residence/shop roots not counted by P0 audit; camera placed at authored transform for cull only'},null,2));
+ await writeFile(resolve(dir,'c0-residence-parity.json'),JSON.stringify({mounted,draws,issues,scope:'ordinary formal WebGL2 host; 201/204/207 culled by camera; 184/216/226/255/258/266 existence-only (mounted+entity+mesh, no camera claim); three town-walk residence/shop roots not counted by P0 audit'},null,2));
 });
