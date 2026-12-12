@@ -13,3 +13,12 @@
 本轮已读 Muse 新文件：无新增。
 
 [跨区](forest-cross.json) SHA-256 `74ba3eb358b8a93f9dfac6dacabc3dfa46b96a5df8674dceea66660ab268e68c`。另一次联合 C1 + C2 箱炉候选，运行 `node tools/c-handoff/run-friend-c.mjs west`，普通访客同连接 town→west→town，rev 0→1→2，阻挡和 HTTP 错误均 0。林木活动组 24→0→24，目标树干 1→0→1。仅证明西域往返与林木随域退场、恢复。
+
+## C2 原地表缺件
+
+- [钟楼顶实帧](tower.png)确认蓝顶、金尖与原钟，clocktower 31 个绘制批次。原 root 1 的 GLB SHA-256 为 `78521f433afce73650d37b0d3a4a465c1d2b7a7eed58812bae5bd2f1baa1c192`。不重复挂载。镜湖 4585 个原冰面点已有 1 m 网格，[原雕塑岛](lake.png)也已绘制。
+- `original-mirror-ice-edge.ts` 与 `friend-c-mirror-ice-edge-host.patch` 复用 mirror-lake-core 已有原图的挂载周期和地表工厂，补两端净缺 587 个 H10 支撑点，跳过旧地表、西走廊、伸出边缘的 39 个侧车点。域、权限和岛上已有资源不变。Node 原策略逐点通过。E50 N135/230 由无支撑变为原岛支撑，N185 仍为原西走廊。普通新访客 E48 N180→135.13→180.12，站高均为 10，未改脚点。北端只查采样及离线双向步进，未跑北端真人路径或刷新。
+- `extract-guard-staging.mts` 从原 ZA29 提取两组常驻箱炉，每组 8 件、96 三角、原色与纹理，无新增 S。输出 `original-guard-staging.json` SHA-256 `37d49778c43824eb49c7d08e97d71c19a75f95236c2b402b846ace00cbc7ea46`。仅绑定已挂载、摘要相同的 LOD0。[坑沿](rim.png) za29-crater-staging E−68.5 N161.9 H10.777，original-west/q1-crater/0:0，`2d06f953ec82485f4c79911d6fcd73698fa1b7607b7ac2cb2e0cfee451565da7`。西域实帧 1 个 draw，回镇释放。坑沿画面偏暗，远处缺地块，留 Solar 核环境与驻留。后山门前 za29-mountain-staging E303.2 N664.85 H347 仍在 mountain，front-r2/mountain/d-r30-ridge-256-654，`d56da0c351fab6aa4267234185c99c3a0054dfdfa9b0ad141283f71c3ce74129`。后者只过离线匹配与生命周期，不算实帧。值勤角色、矿门和坑底玩法未接。
+- Solar 在 C1 后依次套 `friend-c-guard-staging-host.patch`、`friend-c-mirror-ice-edge-host.patch`，另有可选 `friend-c-pinned-eol.patch` 保持 Windows 的西接缝和上层原件 LF，未改摘要。四份补丁分别在开发锚检查，并顺序试套过 `9134560c0` 两个公共文件的临时副本。未合入任何公共文件。
+- 复跑 `node tools/c-handoff/run-friend-c.mjs west-ice`，沿用 C1 独立 scratch 规则。[去敏记录与图片摘要](surface-proof.json) SHA-256 `f4019cde640664019e5ee7fa5bb5577da46a13d0e6c479bd9076f24e1943ace2`。正式构建，Chrome WebGL2 780M 1280×800，三张图均为同一访客的诊断机位，实际西行只走到 E−9。首次返回遇 not-at-supported-west-seam，虽到 town rev 2，松键时 E3 越出接缝就绪区，原断言超时。仅缩短按键松开轮询间隔后全程通过，同访客 rev 0→1→2、阻挡 0、页面与 HTTP 错误 0。未证明快速跨域不会重现。3918 帧 p50/p95/p99/最长 ms，显示 16.7/17.1/17.5/200，CPU 更新 1.4/5.6/8.5/49，提交 2/4.4/6.1/190.8，GPU 2.76/5.68/7.11/180.74。
+- 临时套入三份宿主补丁后双 tsc 通过。C1 旧宿主断言已改为同时验证独立补丁或实际合入后的唯一绑定，禁止直接构造第二套树。

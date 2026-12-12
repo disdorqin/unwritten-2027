@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 // movement or residency. Remove the hook before sending any further input.
 export async function surfaceProbe(page:Page,dir:string,site:'tower'|'lake'|'rim'|'return') {
   const views={
-    tower:[246,123,-190,226,105,-221], lake:[69,22,-182,50,11,-206],
+    tower:[254,132,-180,226,105,-221], lake:[69,22,-182,50,11,-206],
     rim:[-64,13,-158,-68.5,11.4,-161.9], return:null,
   };
   const view=views[site];

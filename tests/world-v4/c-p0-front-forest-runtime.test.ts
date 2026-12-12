@@ -43,8 +43,16 @@ test('native cube mesh: 24 vertices/box, linear RGB, single owner entity', () =>
   assert.ok(!/Math\.hypot\(east - 319/.test(src), 'no fabricated tile centre');
 });
 
-test('gap stays explicit: no host wiring, terrain proxy is not the forest', () => {
-  assert.ok(!/createOriginalFrontForest|original-front-forest/.test(host), 'not merged into shared host');
+test('Solar integration binds one reviewed forest lease to R2, never the terrain proxy', () => {
+  // Before integration inspect the submitted patch. Once installed, require
+  // every lifecycle hook in the live host itself, without falling back to it.
+  const wiring = /createRidgeTreeLeases|original-front-forest|ridgeTrees/.test(host)
+    ? host : readFileSync('tools/c-handoff/friend-c-forest-host.patch','utf8');
+  assert.equal(wiring.match(/createRidgeTreeLeases\(host\.app,support,front\.surfaces\)/g)?.length,1);
+  assert.match(wiring,/ridgeTrees\?\.sync\(mountedIds\)/);
+  assert.match(wiring,/ridgeTrees\?\.update\(presence\.currentDomain,sim\.pose\)/);
+  assert.match(wiring,/ridgeTrees\?\.destroy\(\)/);
+  assert.doesNotMatch(host,/createOriginalFrontForest\(/);
   const chunk = registry.chunks.find((c: any) => c.chunkId === 'front-ridge');
   assert.deepEqual(chunk.assetIds, ['uw.mountain.front-ridge.ridge-proxy.01'], 'only terrain proxy registered');
   assert.match(host, /town-skyline/, 'far skyline is separate');

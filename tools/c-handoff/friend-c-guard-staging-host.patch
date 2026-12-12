@@ -1,0 +1,29 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+index 4710118a8..fa8011eaa 100644
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -7,6 +7,7 @@ import {loadOriginalPalace,originalPalaceChunk,originalPalaceDomain,originalPala
+ import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
+ import {loadOriginalRiverBanks} from './world/original-river-banks';
+ import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
++import {createGuardStaging} from './world/original-guard-staging';
+ import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
+ import {createOriginalCraterFloorWorklights} from './world/original-crater-floor-worklights';
+ import {createLegacyTownGroundVisual} from './world/legacy-town-ground-visual';
+@@ -545,6 +546,8 @@ async function main(): Promise<void> {
+     let upperParts:ReturnType<typeof bindUpperRepairParts>|undefined,dropUpperParts:(()=>void)|undefined;
+     let dropWestLipFence:(()=>void)|undefined;
+     let tourRoot:import('playcanvas').Entity|undefined,retireTour:(()=>void)|undefined;
++    const guardStaging=createGuardStaging(host.app,loader,e=>say(state,'原岗亭箱炉恢复失败：'+String(e)));
++    host.deferCleanup(guardStaging.dispose);
+     const craterWorkshops=createOriginalCraterWorkshopRuntime(host.app,loader,e=>say(state,'原工坊显示未就绪：'+String(e)));
+     host.deferCleanup(craterWorkshops.dispose);
+     const craterFloorLights=createOriginalCraterFloorWorklights(host.app,loader,e=>say(state,'原坑底灯具恢复失败：'+String(e)));
+@@ -2044,6 +2047,7 @@ async function main(): Promise<void> {
+           }
+         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
+       }
++      guardStaging.sync(normalMountain&&!deviceWasLost&&!recoveringAuthority&&!document.hidden,presence.currentDomain);
+       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
+       craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
+       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
