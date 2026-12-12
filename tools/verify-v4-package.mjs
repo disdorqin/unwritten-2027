@@ -138,7 +138,10 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     ['original-river-near-r1',['bank.glb','pump.glb','support.json']],
     ['original-river-far-r1',['bank.glb','support.json']],
     ['original-river-center-r1',['shell.glb','water.glb','support.json']],
-    ['original-river-ferry-r1',['ferry.glb']]
+    ['original-river-ferry-r1',['ferry.glb']],
+    ['original-warrior-city-r1',['span.glb','0.glb','1.glb','2.glb','3.glb','4.glb','5.glb','forge.glb','support.json']],
+    ['original-r30-corridors-r1',['envelope.json','registry.json','minus140-to-minus165.glb','minus140-to-minus165.collider.json','minus165-to-minus190.glb','minus165-to-minus190.collider.json']],
+    ['original-palace-r1',['0.glb','1.glb','2.glb','3.glb','dynamic.glb','support.json']]
   ])workfaceFiles.push(...files.map(f=>'/models/world-v4/legacy/'+folder+'/'+f));
   const splitBase='/models/world-v4/legacy/original-crater-workshop-split-r1/';
   const split=JSON.parse(source('public'+splitBase+'manifest.json'));

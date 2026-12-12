@@ -1,4 +1,9 @@
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
+import {loadOriginalR30Corridors} from './world/original-r30-corridors';
+import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
+import {originalDepthPortal} from './world/original-depth-portals';
+import {syncOriginalWarriorForgeArt} from './world/original-warrior-forge-art';
+import {loadOriginalPalace,originalPalaceChunk,originalPalaceDomain,originalPalaceDynamicRoot,syncOriginalPalaceArt} from './world/original-palace';
 import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
 import {loadOriginalRiverBanks} from './world/original-river-banks';
 import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
@@ -413,13 +418,20 @@ async function main(): Promise<void> {
       worksetBudget:joinedIntake?.budget,
       // C's reviewed exact-tavern pin: preserves S and falls back to original V.
       enablePinnedQ2Clusters: !params.has('prepare') && params.get('q2') !== 'off',
-      scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
+      scheduleVisualInstance: (task) => streaming.scheduleFrameTask({...task,run:()=>{
+        const visual=task.run();
+        // glTF has no hidden-node flag. Set the closed default off-scene
+        // before the atomic V/S commit, not after the first rendered frame.
+        if(task.id.endsWith(':'+originalPalaceDynamicRoot+':instantiate')&&!syncOriginalPalaceArt(visual,undefined))throw Error('original palace dynamic hierarchy incomplete');
+        if(task.id.endsWith(':'+originalWarriorForgeRoot+':instantiate'))syncOriginalWarriorForgeArt(visual,undefined);
+        return visual;
+      }}),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
       // Spawn certification depends only on the birth/walk placement's true V/S.
       // Distant terrain and the 16 MB tavern are independent transactions.
-      requireCompleteChunks: new Set(['town-street',secondShaftChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
+      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -794,6 +806,26 @@ async function main(): Promise<void> {
     let firstFallOwner=firstFallPoolOwner(registry);
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
+    const cityDomain='underground/warrior-city',firstDepthLink='underground/link/minus140-to-minus165',secondDepthLink='underground/link/minus165-to-minus190';
+    const depthIndexed=new Set<string>();
+    // Known saved domains are not traversal permissions. Each route waits
+    // for its verified metadata and the actual mounted receiving V/S.
+    const depthDomains=[cityDomain,firstDepthLink,secondDepthLink,originalPalaceDomain];
+    if(normalMountain)for(const domain of depthDomains)admittedDomains.add(domain);
+    const depthRouteActive=()=>depthDomains.includes(presence.currentDomain);
+    const palaceStateReady=()=>presence.currentDomain!==originalPalaceDomain||!!presence.undergroundDeepGameplay?.vault;
+    const tryDepthCorridors=mountainIntakeGate(()=>loadOriginalR30Corridors({signal:mountainAbort.signal}),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);depthIndexed.add(firstDepthLink);depthIndexed.add(secondDepthLink);
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下连接廊未就绪：'+String(e));});
+    const tryWarriorCity=mountainIntakeGate(()=>loadOriginalWarriorCity(mountainAbort.signal),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);depthIndexed.add(cityDomain);
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原武士城未就绪：'+String(e));});
+    const tryPalace=mountainIntakeGate(()=>loadOriginalPalace(mountainAbort.signal,()=>presence.currentDomain===originalPalaceDomain?presence.undergroundDeepGameplay:undefined),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);depthIndexed.add(originalPalaceDomain);
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原宝库未就绪：'+String(e));});
     // The ordinary host also admits verified metadata lazily. Re-read only
     // when its authored portal revision changes; never cache V/S readiness,
     // accepted feet or authority. Action dispatch still checks live gates.
@@ -1367,7 +1399,7 @@ async function main(): Promise<void> {
         void requestUndergroundDeparture(departure).then(sent=>say(state,sent?'运输请求已发送，等待原服务端裁定。':'运输目标或起点未就绪。')).catch(error=>say(state,'运输请求异常：'+String(error)));
         return true;
       }
-      const portal = orbitalDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
+      const portal = orbitalDoor()??depthDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
       if (portal) {
         void requestPortalTransfer(portal).then(reply => {
           if (reply.kind === 'rejected') say(state, '入口未通过：' + reply.reason);
@@ -1484,6 +1516,8 @@ async function main(): Promise<void> {
     };
     const orbitalDoor=()=>normalMountain&&!disposed&&!deviceWasLost&&!document.hidden&&!recoveringAuthority&&!presence.legacyTransportLocked&&worldGroundReady?
       originalOrbitalDoor(presence.currentDomain,sim.pose,sim.pose.grounded,(domain,p)=>certifiedPortalFoot(domain,p)!==undefined):undefined;
+    const depthDoor=()=>normalMountain&&palaceStateReady()?originalDepthPortal({domain:presence.currentDomain,foot:sim.pose,grounded:sim.pose.grounded,locked:presence.legacyTransportLocked,
+      admitted:domain=>domain===secondShaftDomain?!!installedRiverBanks:domain===firstDepthLink?depthIndexed.has(domain)&&depthIndexed.has(cityDomain)&&!!installedRiverBanks:domain===secondDepthLink?depthIndexed.has(domain)&&depthIndexed.has(cityDomain)&&depthIndexed.has(originalPalaceDomain):depthIndexed.has(domain),sourceReady:portalSourceStillReady}):undefined;
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
       if((portal.portalId==='original-s1-to-docking'||portal.portalId==='original-docking-to-s1')&&orbitalDoor()?.portalId!==portal.portalId)return false;
       if (disposed || document.hidden || recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
@@ -1871,13 +1905,21 @@ async function main(): Promise<void> {
       const recoveryToMine=presence.protectedArrival?.receipt?.kind==='reconnect-fire'&&presence.protectedArrival?.targetDomain===firstFallBed.domainId;
       if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine)&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
-      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain))void trySecondShaft(performance.now());
-      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain)){
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
         if(installedSecondStation)void trySecondGallery(performance.now());
         if(installedSecondGallery)void tryRiverBanks(performance.now());
         if(installedRiverBanks)void tryRiverCenter(performance.now());
         syncOriginalRiverWater(loader.getSlot(originalRiverCenterChunk)?.mounted?.roots,presence.undergroundRiverWater);
       }
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||depthRouteActive())){
+        void tryDepthCorridors(performance.now());void tryWarriorCity(performance.now());
+      }
+      const forgeRoot=loader.getSlot(originalWarriorCityChunk)?.mounted?.roots.find(r=>r.name===originalWarriorForgeRoot);
+      syncOriginalWarriorForgeArt(forgeRoot,presence.currentDomain===cityDomain?presence.undergroundDeepGameplay?.forge?.heat:undefined);
+      if(normalMountain&&!mountainAbort.signal.aborted&&depthRouteActive())void tryPalace(performance.now());
+      const palaceRoot=loader.getSlot(originalPalaceChunk)?.mounted?.roots.find(r=>r.name===originalPalaceDynamicRoot);
+      syncOriginalPalaceArt(palaceRoot,presence.currentDomain===originalPalaceDomain?presence.undergroundDeepGameplay:undefined);
       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
       let secondLiftEye:ReturnType<typeof syncSecondShaftTravel>;
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
@@ -1903,7 +1945,7 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
-      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? advanceWalkFrame(sim,dt,walk,()=>!!seamAttempt) : sim.pose;
+      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && palaceStateReady() ? advanceWalkFrame(sim,dt,walk,()=>!!seamAttempt) : sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
       if(seam&&pose.grounded&&!sim.needsEscape&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked&&!(seamRetry&&seamRetry.domain===presence.currentDomain&&seamRetry.revision===presence.domainRevisionValue&&seamRetry.target===seam.target&&Math.hypot(seamRetry.east-pose.east,seamRetry.north-pose.north)<1&&performance.now()<seamRetry.until)){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
@@ -1978,7 +2020,7 @@ async function main(): Promise<void> {
       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
       craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
-      const canInteract = !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const canInteract = !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && palaceStateReady();
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
       const enterLabel=canInteract?'进入小镇 · 自由转向':'正在准备游戏…';
@@ -2003,7 +2045,7 @@ async function main(): Promise<void> {
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       {
-        const portal = canInteract ? orbitalDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
+        const portal = canInteract ? orbitalDoor()??depthDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const cable=eligibleCableDock();
@@ -2105,7 +2147,7 @@ async function main(): Promise<void> {
         state.townEnvironment=townEnvironmentHost.current();
       }
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
-        (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain));
+        (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain && palaceStateReady()));
 
       presence.update(dt);originalTourArtFor(host.app.root)?.render(performance.now());
       // No per-frame roster copy or entity walk while the published
