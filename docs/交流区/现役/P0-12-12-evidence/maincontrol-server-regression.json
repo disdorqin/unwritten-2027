@@ -1,0 +1,26 @@
+{
+  "command": "node --import tsx --test --test-concurrency=4 tests/server/*.test.ts",
+  "change": "Separate the original pinned diagnostic registry and its three chunk inputs from the live spatial registry. Default host unchanged.",
+  "runs": [
+    {
+      "run": "run-30438c92a3514e8cab27d6789eeebf8b",
+      "revision": "795a5f79d7b1b83aa1598239a97f137c1c214662",
+      "tests": 480,
+      "pass": 479,
+      "fail": 1,
+      "result": "FAILED",
+      "localLogSha256": "898c98d784dec42ffbbb279fcb87572704480a44bea2024ca243fc379b911ba1",
+      "scratchClosed": true
+    },
+    {
+      "run": "run-6fbd9bb7ea9147569763236d681dfebe",
+      "revision": "06167a2ed36a3bcd88f0da6d1287229545adeb95",
+      "tests": 480,
+      "pass": 480,
+      "fail": 0,
+      "result": "PASS",
+      "localLogSha256": "3cf105055bea9048d6182c5dbdfc408546b22814dc10c887e86a7ae98de106b2",
+      "scratchClosed": true
+    }
+  ]
+}

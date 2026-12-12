@@ -1,0 +1,120 @@
+{
+  "revision": "795a5f79d7b1b83aa1598239a97f137c1c214662",
+  "rearSeam": {
+    "run": "run-3c9585071e994cf395dfc1791a828447",
+    "scope": "Existing certified checkpoint at N665, not fresh spawn. Real unlocked keyboard, each transfer is server-accepted.",
+    "start": {
+      "p": {
+        "east": 300,
+        "north": 665,
+        "height": 347,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "mountain",
+      "rev": 1,
+      "active": false,
+      "blocked": 0,
+      "locked": false,
+      "ready": true
+    },
+    "legs": [
+      {
+        "p": {
+          "east": 300,
+          "north": 673.0925000000017,
+          "height": 347,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "summit",
+        "rev": 2,
+        "active": true,
+        "blocked": 0,
+        "locked": false,
+        "ready": true
+      },
+      {
+        "p": {
+          "east": 300,
+          "north": 711.9005000000162,
+          "height": 347,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "summit",
+        "rev": 2,
+        "active": true,
+        "blocked": 0,
+        "locked": false,
+        "ready": true
+      },
+      {
+        "p": {
+          "east": 300,
+          "north": 663.469249999998,
+          "height": 347,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "mountain",
+        "rev": 3,
+        "active": true,
+        "blocked": 0,
+        "locked": false,
+        "ready": true
+      }
+    ],
+    "errors": [],
+    "http": []
+  },
+  "onFootRouteSurvey": {
+    "run": "run-132047b6ab9c4569aecb0808916d08d4",
+    "source": "surveyQ1FrontRoute() on unchanged pinned R2 source and original mounted guest policy",
+    "scope": "One bidirectional grid survey, not proof against all routes and not a cable-service test",
+    "result": {
+      "failure": "AssertionError [ERR_ASSERTION]: no legal unchanged-source front route found; {\"searched\":12522,\"edgeChecks\":34356,\"nodeCount\":14170,\"closest\":{\"east\":298.5,\"north\":530.5,\"height\":12.204600811004639},\"goal\":{\"east\":300,\"north\":668,\"height\":347},\"goalStanding\":true}"
+    }
+  },
+  "cold": {
+    "run": "run-d3b478befa3d41a7ba28c9a500b9afdb",
+    "method": "hardware WebGPU / 4 Mbit/s and 60ms browser network cap; no claim on mobile or production",
+    "package": {
+      "sha": "795a5f79d7b1b83aa1598239a97f137c1c214662",
+      "checks": 155,
+      "coreChecks": 45,
+      "scope": "isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment"
+    },
+    "readyMs": 7907.4000000059605,
+    "backend": "webgpu",
+    "jumpApexH": {
+      "height": 13.254999177426503,
+      "grounded": false
+    },
+    "crossing": {
+      "pose": {
+        "east": 223,
+        "north": 316.262249999994,
+        "height": 13.07138474082898,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "owner": "legacy-town.canonical-terrain.v1:town-core",
+      "blocked": false
+    },
+    "crossSamples": 21,
+    "drag": {
+      "yawBefore": 0,
+      "yawAfter": 5.883185307179584,
+      "pointerLocked": false
+    },
+    "http": [],
+    "errors": [],
+    "evidenceNote": "Playwright passed. A misnamed expected output prevented automated collection, so read the actual output and exact package receipt from this owned run without deleting it."
+  }
+}

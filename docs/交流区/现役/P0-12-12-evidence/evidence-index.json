@@ -321,6 +321,27 @@
       "run": "run-5a1b7a36cb45417d9ccb0ef1d03c7454",
       "sha256": "bbeed0662a6ad3c233d5dce89ef33a51ffd2966cc158a5c4c1c879c9a7dcf724",
       "bytes": 2261
+    },
+    {
+      "file": "maincontrol-pre-cd-gates.json",
+      "revision": "795a5f79d7b1b83aa1598239a97f137c1c214662",
+      "run": "run-d3b478befa3d41a7ba28c9a500b9afdb",
+      "bytes": 3530,
+      "sha256": "c31d36a0b3ec2485bdc8791f006c96465efff537946a9ea7c45d0e098fb7de28"
+    },
+    {
+      "file": "maincontrol-rear-natural-seam.png",
+      "revision": "795a5f79d7b1b83aa1598239a97f137c1c214662",
+      "run": "run-3c9585071e994cf395dfc1791a828447",
+      "bytes": 84340,
+      "sha256": "8c3456f42e5d9724d6722f45c3ed3a858a18c337c6eb078829abe81e31064063"
+    },
+    {
+      "file": "maincontrol-server-regression.json",
+      "revision": "06167a2ed36a3bcd88f0da6d1287229545adeb95",
+      "run": "run-6fbd9bb7ea9147569763236d681dfebe",
+      "sha256": "6e4a27bb1284e117232ae551fcfcc12eaa64567891e738d2b7484943b145e9e5",
+      "bytes": 909
     }
   ],
   "measurements": {
