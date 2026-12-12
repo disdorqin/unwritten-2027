@@ -1,0 +1,91 @@
+{
+  "candidateRuntime": "82f20aaac552fa1e691aeeb5e02da1733f887e26",
+  "probeRevision": "fc2eddc70ca4ac036abddfce5c876408a0bc4ad6",
+  "run": "run-5a1b7a36cb45417d9ccb0ef1d03c7454",
+  "command": "node tests/browser/d-a01-run-isolated.mjs --mountain-approach --mountain-staged",
+  "scope": "Ordinary keyboard/mouse visitor, no saved fixture. Approach, station checkpoint reload, and brake. Does not prove rear mountain.",
+  "firstRun": {
+    "run": "run-7032b37321c849b0bc0f10e521ce7180",
+    "station": {
+      "east": 522.500888854773,
+      "north": 355.5001747241619,
+      "height": 26,
+      "yaw": 1.2240000000000073,
+      "pitch": 0,
+      "grounded": true
+    },
+    "blockedFrames": 18,
+    "onlyBlockEvent": {
+      "routeLeg": 8,
+      "target": [
+        300.9735795122155,
+        194.98131469741296
+      ],
+      "playerPoseAfter": {
+        "east": 297.28282402400345,
+        "north": 194.9950985155309,
+        "height": 12,
+        "yaw": 1.5700000000000003,
+        "pitch": 0,
+        "grounded": true
+      }
+    },
+    "strictTestResult": "FAIL"
+  },
+  "passedRun": {
+    "start": {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    "apron": {
+      "east": 500.03105138948206,
+      "north": 255.0000068473148,
+      "height": 14.463996517173214,
+      "yaw": 1.5819999999999936,
+      "pitch": 0,
+      "grounded": true
+    },
+    "activation": {
+      "east": 500.0000445323465,
+      "north": 266.99687063777526,
+      "height": 13.852320609738708,
+      "yaw": 6.2531853071795815,
+      "pitch": 0,
+      "grounded": true
+    },
+    "station": {
+      "east": 522.4800982719859,
+      "north": 355.49329184116107,
+      "height": 26,
+      "yaw": 1.2339999999999982,
+      "pitch": 0,
+      "grounded": true
+    },
+    "restored": {
+      "east": 522.48,
+      "north": 355.49,
+      "height": 26,
+      "yaw": 1.2339916700547553,
+      "pitch": 0,
+      "grounded": true
+    },
+    "brake": {
+      "stage": "one-station",
+      "impacts": 9,
+      "brakePulled": true
+    },
+    "acceptedStationFoot": {
+      "east": 522.48,
+      "north": 355.49,
+      "height": 26
+    },
+    "legs": 112,
+    "blockedFrames": 0,
+    "http": [],
+    "errors": []
+  }
+}

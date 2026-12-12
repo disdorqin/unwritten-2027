@@ -314,6 +314,13 @@
       "run": "run-6fad8009265e479091beef0843a5879d",
       "sha256": "594db511ad5eb425686e12c13b937d2e620cb3cc203372c47e510007960ee7f0",
       "bytes": 3964
+    },
+    {
+      "file": "front-mountain-natural-station.json",
+      "revision": "fc2eddc70ca4ac036abddfce5c876408a0bc4ad6",
+      "run": "run-5a1b7a36cb45417d9ccb0ef1d03c7454",
+      "sha256": "bbeed0662a6ad3c233d5dce89ef33a51ffd2966cc158a5c4c1c879c9a7dcf724",
+      "bytes": 2261
     }
   ],
   "measurements": {
