@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-// C-A tavern NPC visual parity: only meaningful when the c-handoff patch is
-// temporarily applied to the formal host by the isolated harness. A diagnostic
+// C-A tavern NPC visual parity: run against either the original C handoff
+// harness or the integrated default host. A diagnostic
 // camera counts culled draws for the two original roles and grabs the frame in
 // the SAME synchronous evaluate (lock camera -> render -> toDataURL), avoiding
 // the walk sim re-posing the camera between sampling and Playwright screenshot.
