@@ -1,0 +1,49 @@
+{
+  "revision": "08bd5054c3fcc3ae1e90d9019f4f0e64d5b9978c",
+  "run": "run-319433696d22416ea964c6e06e8e07f2",
+  "scope": "Real fresh local HTTP browser visitors and formal Presence. This was not a deployed TLS verification.",
+  "bell": {
+    "acceptedEvent": "bell-state",
+    "visitorBObserved": true,
+    "interaction": {
+      "source": "scene prompt",
+      "input": "keyboard E",
+      "serverAccepted": true
+    }
+  },
+  "tavern": {
+    "from": {
+      "pose": {
+        "east": 225.0808061224494,
+        "north": 186.4311581632654,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "support": "legacy-town.canonical-terrain.v1:town-street"
+    },
+    "atTavern": {
+      "pose": {
+        "east": 159.49397017941195,
+        "north": 227.5252441063066,
+        "height": 16.9,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "support": "uw.town.town-core.tavern-captured.01.i01:uw.town.town-core.tavern-captured.01:floor:0"
+    },
+    "returned": {
+      "east": 223.38924703130553,
+      "north": 186.68332001558488,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    "outboundLegs": 20,
+    "returnLegs": 18
+  },
+  "result": "tests/browser/ja02-v4-formal-dual-client.spec.ts passed, including captured tavern upper treads/feet, server bell broadcast, reconnect and separate visitor polling fallback"
+}

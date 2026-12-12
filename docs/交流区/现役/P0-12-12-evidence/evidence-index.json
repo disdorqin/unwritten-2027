@@ -286,6 +286,13 @@
       "run": "run-51fd63acdd0d4b8ea74d5874e3139467",
       "sha256": "5c4b175c7a2a4a7bb253838d9bda49029c4d9da24a075cf1ae99189846632872",
       "bytes": 735
+    },
+    {
+      "file": "joint-dual-visitor.json",
+      "revision": "08bd5054c3fcc3ae1e90d9019f4f0e64d5b9978c",
+      "run": "run-319433696d22416ea964c6e06e8e07f2",
+      "sha256": "52b35b9d9403ea6cd2ba3008fbc15a8932225956529a547525f77b01446a320e",
+      "bytes": 1428
     }
   ],
   "measurements": {
