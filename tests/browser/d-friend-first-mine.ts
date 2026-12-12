@@ -88,6 +88,16 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
       const x=await read();
       return x.connected&&x.domain===target&&x.revision===rev&&!x.locked&&x.ready&&Math.abs(x.h-h)<.025;
     },{timeout:45000}).toBe(true);
+    if(kind==='first-shaft'){
+      await expect.poll(()=>page.evaluate(()=>{
+        const app=(window as any).__uw4Slice.host.app;
+        return app.root.findByName('original-town-directional-key')?.enabled;
+      }),{timeout:8000}).toBe(true);
+      steps.mineLight=await page.evaluate(()=>{
+        const app=(window as any).__uw4Slice.host.app;
+        return {ambient:app.scene.ambientLight.toString(),key:app.root.findByName('original-town-directional-key').light.intensity};
+      });
+    }
     await mark(kind+'-land');
     if(kind==='first-shaft')expect(await page.evaluate(()=>
       (window as any).__uw4Slice.loader.getSlot('original-lower-return-mine-cut')?.state)).toBe('mounted');

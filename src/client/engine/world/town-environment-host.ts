@@ -46,6 +46,18 @@ export function outdoorLightLevels(sample:{ambientColor:number;ambientIntensity:
  return {ambient:new Color(Math.min(1,tint.r*gain),Math.min(1,tint.g*gain),Math.min(1,tint.b*gain)),
   key,intensity:Math.max(0,sample.sunIntensity*.72)};
 }
+// Original viewer.ts used the same scene for west, mountain and the mine,
+// separate synchronized skies for summit/sky, and a fixed rig for Weiyang.
+// Share only the lights: town fog/snow must not follow a domain transfer.
+const synchronized=new Set(['west','mountain','underground/mine','summit','sky']);
+export function domainLightRig(domain:string,epochMs:number,dawnEpoch:number|undefined){
+ if(domain==='weiyang-hub')return {ambientColor:0xa6b6ce,ambientIntensity:1.6,
+  sunColor:0xffe6c2,sunIntensity:2.2,sunDirection:[12,24,8] as const};
+ if(!synchronized.has(domain)||dawnEpoch===undefined||!Number.isFinite(dawnEpoch)||!Number.isFinite(epochMs)||
+    ceremonyStateAt(epochMs,480).phase!=='ordinary')return;
+ const s=townNightWeatherAt(epochMs,dawnEpoch);
+ return {...s,ambientIntensity:s.ambientIntensity*s.exposure,sunIntensity:s.sunIntensity*s.exposure};
+}
 export function createTownEnvironmentHost(app:Application,camera:Entity){
  const sun=new Entity('original-town-directional-key');
  sun.enabled=false;
@@ -67,16 +79,20 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
  }
  function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string){
   const next=sampleTownEnvironment(env,domain,foot,ready,roomId);
-  if(!next){reset();return;}
-  component.clearColor=color(next.skyColor);
-  app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(next.fogColor));
-  app.scene.fog.start=next.fogNear;app.scene.fog.end=next.fogFar;
-  const light=outdoorLightLevels(next);app.scene.ambientLight=light.ambient;
+  const rig=next??(ready&&[foot.east,foot.north,foot.height].every(Number.isFinite)
+    ?domainLightRig(domain,env?.epochMs??NaN,env?.dawnEpoch):undefined);
+  if(!rig){reset();return;}
+  if(next){
+    component.clearColor=color(next.skyColor);
+    app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(next.fogColor));
+    app.scene.fog.start=next.fogNear;app.scene.fog.end=next.fogFar;
+    townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
+  }else if(last)reset();
+  const light=outdoorLightLevels(rig);app.scene.ambientLight=light.ambient;
   sun.light!.color=light.key;sun.light!.intensity=light.intensity;
-  const [x,y,z]=next.sunDirection;sun.setPosition(x*300,y*300,z*300);sun.lookAt(0,0,0);
+  const [x,y,z]=rig.sunDirection;sun.setPosition(x*300,y*300,z*300);sun.lookAt(0,0,0);
   // PlayCanvas directional light emits along local -Y (not camera -Z).
   sun.rotateLocal(90,0,0);sun.enabled=true;
-  townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
   applied=true;last=next;
  }
  return {apply,reset,destroy(){reset();sun.destroy();},current:()=>last};
