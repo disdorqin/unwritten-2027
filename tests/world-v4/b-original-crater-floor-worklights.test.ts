@@ -48,13 +48,14 @@ test('actual pinned source vertices partition without copying any terrain buffer
    try{
     const lease=leaseOriginalCraterFloorCell(app,s.root.render!,cell,materials),f=originalCraterFloorFaceRuns(cell);
     const prefix=s.mi.mesh,suffix=(lease.root.children[0] as Entity).render!.meshInstances[0]!.mesh;
+    assert(prefix&&suffix);
     for(const mesh of [prefix,suffix]){assert.equal(mesh.vertexBuffer,s.mesh.vertexBuffer);assert.equal(mesh.indexBuffer[0],s.mesh.indexBuffer[0]);}
     assert.equal(prefix.primitive[0]!.count,f.first*3);assert.equal(suffix.primitive[0]!.base,f.end*3);
     assert.equal(prefix.primitive[0]!.count+suffix.primitive[0]!.count+lease.triangles*3,cell.indices);
     assert.equal(s.mesh.primitive[0]!.count,cell.indices);assert.equal(lease.geometryBytes,lease.triangles*3*32);
     for(const [i,row] of f.rows.entries()){
      const m=(lease.root.children[i+1] as Entity).render!.meshInstances[0]!.mesh,points:number[]=[],uv:number[]=[];
-     m.getPositions(points);m.getUvs(0,uv);
+     assert(m);m.getPositions(points);m.getUvs(0,uv);
      assert.equal(points.length,row.faces.length*9);
      for(const [j,r] of row.faces.entries()){
       assert.deepEqual(points.slice(j*9,j*9+9),Array.from(s.pos.slice(r.tri*9,r.tri*9+9)));

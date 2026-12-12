@@ -53,7 +53,7 @@ test('native PlayCanvas leases: source hierarchy, range/height gating, partial u
  try{
   windows.attach(row.id,source);assert.equal(windows.stats().windows,row.definitions.length);
   assert.equal(windows.offer(foot,()=>false),undefined);assert.equal(windows.offer({...foot,height:foot.height+3},()=>true),undefined);assert.equal(windows.offer({...foot,grounded:false},()=>true),undefined);
-  const frame=(source.findByName('可开启窗框') as Entity).render!.meshInstances[0]!,vb=frame.instancingData!.vertexBuffer;
+  const frame=(source.findByName('可开启窗框') as Entity).render!.meshInstances[0]!,vb=frame.instancingData!.vertexBuffer;assert(vb);
   const raw=vb.lock(),data=raw instanceof ArrayBuffer?new Float32Array(raw):new Float32Array(raw.buffer,raw.byteOffset,raw.byteLength/4),before=data.slice();const upload:number[][]=[],unlock=vb.unlock.bind(vb);
   vb.unlock=(offset?:number,length?:number)=>{upload.push([offset??0,length??vb.numBytes]);unlock(offset,length);};
   assert.equal(windows.interact(foot,()=>true)?.open,true);windows.update(1,true);

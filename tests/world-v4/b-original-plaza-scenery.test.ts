@@ -65,7 +65,7 @@ test('native PC scenery leases, original welcome sign and isolated mound updates
   const material=sign.render!.meshInstances[0]!.material as StandardMaterial;assert.equal(material.emissiveMap?.width,512);
   const buffers=new Set(device.buffers);plaza.syncMounted(()=>true);assert.equal(plaza.stats().version,stats.version);assert.deepEqual(new Set(device.buffers),buffers);
   const mound=app.root.findByName('original-plaza:snow-supply:west') as Entity;
-  const mesh=(mound.children[0] as Entity).render!.meshInstances[0]!.mesh,vertices:number[]=[];mesh.getPositions(vertices);
+  const mesh=(mound.children[0] as Entity).render!.meshInstances[0]!.mesh,vertices:number[]=[];assert(mesh);mesh.getPositions(vertices);
   const original=[...vertices];
   plaza.updateSnowSupply(s=>s.id==='west'?.65:1,216,196);
   mesh.getPositions(vertices);assert.notDeepEqual(vertices,original);

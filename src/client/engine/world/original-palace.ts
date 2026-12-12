@@ -68,7 +68,7 @@ export async function loadOriginalPalace(signal:AbortSignal,readView:()=>DeepGam
 }
 type ArtNode={enabled:boolean;render?:{meshInstances:readonly MeshInstance[]};setLocalPosition(x:number,y:number,z:number):unknown;setLocalScale(x:number,y:number,z:number):unknown;setLocalEulerAngles(x:number,y:number,z:number):unknown};
 type ArtRoot={findByName(name:string):ArtNode|null};
-const cache=new WeakMap<ArtRoot,{nodes:Map<string,ArtNode>;originalMaterials:Map<MeshInstance,Material>;dark?:Material;view?:DeepGameplayView;initialized:boolean}>();
+const cache=new WeakMap<ArtRoot,{nodes:Map<string,ArtNode>;originalMaterials:Map<MeshInstance,Material|null>;dark?:Material|null;view?:DeepGameplayView;initialized:boolean}>();
 /** Call once on the off-scene instantiated entity (undefined view = closed)
  * and subsequently before rendering from the current private snapshot. */
 export function syncOriginalPalaceArt(root:ArtRoot|undefined,view:DeepGameplayView|undefined){
@@ -77,7 +77,7 @@ export function syncOriginalPalaceArt(root:ArtRoot|undefined,view:DeepGameplayVi
  if(!c){
   const nodes=new Map<string,ArtNode>();
   for(const n of originalPalaceRequiredNodes){const node=root.findByName(n);if(!node)return false;nodes.set(n,node);}
-  const originalMaterials=new Map<MeshInstance,Material>();
+  const originalMaterials=new Map<MeshInstance,Material|null>();
   for(const t of guardianTargets)for(const mesh of nodes.get(t.id)?.render?.meshInstances??[])originalMaterials.set(mesh,mesh.material);
   c={nodes,originalMaterials,dark:nodes.get('guardian/hip')?.render?.meshInstances[0]?.material,initialized:false};cache.set(root,c);
  }

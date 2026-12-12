@@ -17,7 +17,7 @@ test('all 105 native town light trail cubes preserve actual original builder tra
   const m=new Matrix4(),c=new Color();
   const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<.00004,`${a} != ${b}`);
   for(let i=0;i<trailStations.length;i++){
-   const s=trailStations[i]!,pieces=trailPieces(s,heightAt(...s.fixture));
+   const s=trailStations[i]!,pieces=trailPieces(s,heightAt(s.fixture[0]!,s.fixture[1]!));
    assert.equal(pieces.length,15);
    const data=trailMeshData(pieces);assert.equal(data.indices.length,15*36);assert.equal(data.positions.length,15*24*3);
    for(let j=0;j<15;j++){

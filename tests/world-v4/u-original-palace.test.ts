@@ -36,6 +36,8 @@ test('exact original palace V/S, closed gate, all original stairs and core round
  const lease=await loader.stageWorkset([originalPalaceChunk]);
  const bridge=createTownC2R30DeepBridge({readVaultOpen:()=>open,readGuardian:()=>sourceGuardian}),scene=bridge.mountLayer('minus190',frame)!;
  const props=mountR30PalaceCa02Props(scene.group,{...frame,yaw:0,worldOffset:{east:0,north:0,height:0}},scene.passageLocal);
+ assert(props.kind==='ready');const {blocks}=props;
+ const sync=scene.sync,navigationSocket=scene.navigationSocket;assert(sync&&navigationSocket);
  assert(props.kind==='ready');
  try{
   assert(lease.ready());assert.equal(loaded.size,5);assert.equal(loader.getSlot(originalPalaceChunk)?.mounted?.roots.length,5);
@@ -59,7 +61,7 @@ test('exact original palace V/S, closed gate, all original stairs and core round
     const local=r30LayerLocal(frame,q);
     assert(q.grounded&&sim.blockedCount===0,'palace blocked '+JSON.stringify(local));
     const p0=scene.passageLocal(local.east,local.north,.27,1.8);
-    assert(p0&&Math.abs(p0.floor-local.height)<1e-6&&!props.blocks(local.east,local.north,local.height,.27,1.8),'source denied '+JSON.stringify(local));
+    assert(p0&&Math.abs(p0.floor-local.height)<1e-6&&!blocks(local.east,local.north,local.height,.27,1.8),'source denied '+JSON.stringify(local));
     frames++;metres+=Math.hypot(q.east-p.east,q.north-p.north);
    }
    assert(Math.hypot(sim.pose.east-target.east,sim.pose.north-target.north)<.001);
@@ -91,12 +93,12 @@ test('exact original palace V/S, closed gate, all original stairs and core round
   for(const [e,n] of stations)route(e!,n!);
   // Test live authority presentation with fixture snapshots, not a claimed
   // real account win. Closed guardian blocks centre, opened guardian yields.
-  accepted=view(false,guardian);sourceGuardian=guardian;scene.sync();
+  accepted=view(false,guardian);sourceGuardian=guardian;sync();
   assert(originalGuardianBlocks(accepted,0,123,.27));assert.equal(surface.sample(at(0,123).east,at(0,123).north),null);
-  accepted=view(true,{...guardian,pose:'yielded',vaultDoorOpen:true});sourceGuardian=accepted.guardian;open=true;scene.sync();
+  accepted=view(true,{...guardian,pose:'yielded',vaultDoorOpen:true});sourceGuardian=accepted.guardian;open=true;sync();
   assert(!originalGuardianBlocks(accepted,0,123,.27));assert(originalGuardianBlocks(accepted,5,123,.27));
-  assert(surface.sample(core.east,core.north));route(0,142.8);assert(scene.navigationSocket());route(0,125.4);
-  accepted=undefined;sourceGuardian=undefined;open=false;scene.sync();
+  assert(surface.sample(core.east,core.north));route(0,142.8);assert(navigationSocket());route(0,125.4);
+  accepted=undefined;sourceGuardian=undefined;open=false;sync();
   assert.equal(surface.sample(core.east,core.north),null);
   for(const [e,n] of stations.slice(0,-1).reverse())route(e!,n!);route(0,.5);
   console.log('U_PALACE_WALK '+JSON.stringify({frames,metres,blocked:sim.blockedCount,stations:stations.length+1,assets:loaded.size}));
@@ -106,7 +108,7 @@ test('exact original palace V/S, closed gate, all original stairs and core round
  await assert.rejects(loader.stageWorkset([originalPalaceChunk]));assert.equal(support.diagnostics.analyticSurfaces,0,'partial palace must not publish S');
 });
 test('real named guardian art uses accepted open/closed, warning and stage states; missing nodes deny initialization',()=>{
- const rows=new Map<string,any>(originalPalaceRequiredNodes.map(n=>[n,{enabled:true,pos:[],scale:[],angles:[],setLocalPosition(...x:number[]){this.pos=x},setLocalScale(...x:number[]){this.scale=x},setLocalEulerAngles(...x:number[]){this.angles=x}}]));
+ const rows=new Map<string,any>(originalPalaceRequiredNodes.map(n=>[n,{enabled:true,pos:[] as number[],scale:[] as number[],angles:[] as number[],setLocalPosition(...x:number[]){this.pos=x},setLocalScale(...x:number[]){this.scale=x},setLocalEulerAngles(...x:number[]){this.angles=x}}]));
  const root={findByName:(n:string)=>rows.get(n)??null};
  const bright={id:'source-core'},dark={id:'source-dark'};rows.get('guardian/hip').render={meshInstances:[{material:dark}]};
  for(const id of ['guardian/stone-core','guardian/ice-core'])rows.get(id).render={meshInstances:[{material:bright}]};

@@ -66,7 +66,8 @@ test('real PlayCanvas null device: attach only the authenticated source matrix, 
   assert.equal(mounted.children.length,8);
   for(const [i,c] of mounted.children.entries()){
    const mi=(c as Entity).render!.meshInstances[0]!,m=mi.material as StandardMaterial;
-   assert.equal(mi.instancingData!.vertexBuffer.numVertices,originalDeepWorkParts().filter(p=>p.k===originalDeepWorkFamilies[i]).length);
+   assert(mi.instancingData?.vertexBuffer);
+   assert.equal(mi.instancingData.vertexBuffer.numVertices,originalDeepWorkParts().filter(p=>p.k===originalDeepWorkFamilies[i]).length);
    assert.equal(m.diffuseMap?.width,16);assert.equal(m.diffuseMap?.height,16);
   }
   art.attach(undefined);assert.deepEqual(new Set(device.buffers),initial);assert.equal(frame.children.length,0);
