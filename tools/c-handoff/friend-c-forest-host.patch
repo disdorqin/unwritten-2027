@@ -1,0 +1,39 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+index 4710118a8..2f991ad71 100644
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -87,6 +87,7 @@ import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
+ import {createCableSceneVisual} from './world/occupied-upper-cabin';
+ import {bindUpperRepairParts} from './world/upper-repair-parts';
+ import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
++import {createRidgeTreeLeases} from './world/original-front-forest-runtime';
+ import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors} from './world/mounted-mountain-route';
+ import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
+ import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
+@@ -549,7 +550,10 @@ async function main(): Promise<void> {
+     host.deferCleanup(craterWorkshops.dispose);
+     const craterFloorLights=createOriginalCraterFloorWorklights(host.app,loader,e=>say(state,'原坑底灯具恢复失败：'+String(e)));
+     host.deferCleanup(craterFloorLights.dispose);
++    let ridgeTrees: ReturnType<typeof createRidgeTreeLeases> | undefined;
++    host.deferCleanup(()=>ridgeTrees?.destroy());
+     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
++      ridgeTrees?.sync(mountedIds);
+       townGround.setMounted([...terrainScopes.keys()].some(id=>mountedIds.has(id)));
+       townGround.setOwners(ridgeVisualOwnership?.ownsRidgeCell,ridgeVisualOwnership?.townRidgeOwners.filter(x=>mountedIds.has(x.id))??[]);
+       const nextTour=originalTourSelection&&mountedIds.has(originalTourTrackChunk)?loader.getSlot(originalTourTrackChunk)?.mounted?.roots.find(e=>e.name===originalTourTrackAsset+'.i01'):undefined;
+@@ -904,6 +908,7 @@ async function main(): Promise<void> {
+       mountainAbort.signal.throwIfAborted();
+       loader.indexVerifiedSelection({registry:front.registry,visualDependencies:front.pins,sourceGridSurfaces:front.surfaces});
+       ridgeVisualOwnership=front;
++      ridgeTrees=createRidgeTreeLeases(host.app,support,front.surfaces);
+       return front;
+     }).catch(e=>{frontRidge=undefined;throw e;}));
+     const tryFrontRidge=mountainIntakeGate(ensureFrontRidge,()=>{},e=>{
+@@ -1925,6 +1930,7 @@ async function main(): Promise<void> {
+         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
+       }
+       warmMountain(presence.currentDomain,sim.pose);
++      ridgeTrees?.update(presence.currentDomain,sim.pose);
+       // An authenticated saved mine foot can already be beyond the pool.
+       // Load its original workset before asking that same workset to ground it.
+       // This stages bytes only; landing still needs the exact scoped V/S.

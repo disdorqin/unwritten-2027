@@ -1,0 +1,284 @@
+{
+  "base": "95b3a3fc570628d934d41ee8eb628228017fb1a1",
+  "sha256": {
+    "forest-on.png": "87194511868d062256d6f5841d05ca6a6b7ae62a013a499b96a35942e83b5291",
+    "forest-off.png": "985ba93f10fe06994b1e481aa4f836887e56331ca7843f175fa8f854efb6f29a",
+    "walk-near.png": "9ea1015f38a460f58a1f442056097c72c4fc4571eeda73538773428c13f433fc",
+    "walk-back.png": "94cc8af871692aa3d0fcb3086831b85a5af6cd3a635563e3f017b0a3f04c5c21",
+    "friend-c-forest-host.patch": "5f67644337403967fca640837a1d21b6dce1b978d02c02f2a17300200ab0debb"
+  },
+  "camera": [
+    {
+      "mode": "on",
+      "camera": [
+        526,
+        49,
+        -410
+      ],
+      "fov": 58,
+      "pose": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "phase": "nightfall",
+      "status": "connected",
+      "domain": "town",
+      "device": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "backend": "webgl2",
+      "draw": [
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,6",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-526/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-590/8,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-576-462/9,7"
+      ],
+      "obstacles": 60,
+      "maxPerPlacement": 1
+    },
+    {
+      "mode": "off",
+      "camera": [
+        526,
+        49,
+        -410
+      ],
+      "fov": 58,
+      "pose": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "phase": "nightfall",
+      "status": "connected",
+      "domain": "town",
+      "device": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "backend": "webgl2",
+      "draw": [],
+      "obstacles": 60,
+      "maxPerPlacement": 1
+    },
+    {
+      "mode": "return",
+      "camera": [
+        526,
+        49,
+        -410
+      ],
+      "fov": 58,
+      "pose": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "phase": "nightfall",
+      "status": "connected",
+      "domain": "town",
+      "device": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "backend": "webgl2",
+      "draw": [
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,6",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-526/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-590/8,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-576-462/9,7"
+      ],
+      "obstacles": 60,
+      "maxPerPlacement": 1
+    }
+  ],
+  "perf": {
+    "backend": "webgl2",
+    "frames": 631,
+    "software": false,
+    "frameMs": {
+      "p50": 16.69999999999891,
+      "p95": 16.800000000000182,
+      "p99": 150.10000000000036,
+      "max": 266.7000000000003
+    },
+    "cpuUpdateMs": {
+      "p50": 1.7000000029802322,
+      "p95": 9.5,
+      "p99": 16.399999998509884,
+      "max": 27.200000002980232
+    },
+    "cpuRenderMs": {
+      "p50": 3,
+      "p95": 4.700000002980232,
+      "p99": 130.69999999552965,
+      "max": 259.5
+    },
+    "gpuMs": {
+      "p50": 4.59757,
+      "p95": 7.08177,
+      "p99": 12.40034,
+      "max": 164.3036
+    },
+    "gpuSamples": 629,
+    "targetEvaluable": true
+  },
+  "walk": {
+    "errors": [],
+    "http": [],
+    "near": {
+      "pose": {
+        "east": 496.00005680965165,
+        "north": 341.01138525494747,
+        "height": 25.970898919699252,
+        "yaw": 0.09999999999999964,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "connected": "connected",
+      "active": [
+        "original-front-forest:near:front-r2/town/d-r30-ridge-448-398/7,6"
+      ],
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "draw": [
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-384-590/6,9",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-384-590/6,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-590/7,9",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-590/8,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,7",
+        "original-front-forest:near:front-r2/town/d-r30-ridge-512-398/8,6",
+        "original-front-forest:near:front-r2/town/d-r30-ridge-448-398/7,6",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-526/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-576-462/9,7"
+      ],
+      "blocked": 0,
+      "phase": "day"
+    },
+    "away": {
+      "pose": {
+        "east": 495.00087156596027,
+        "north": 297.9542463372936,
+        "height": 20.444716391520362,
+        "yaw": 0.10000000000000409,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "connected": "connected",
+      "active": [
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,6"
+      ],
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "draw": [
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-384-590/6,9",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-384-590/6,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-590/7,9",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-590/8,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,6",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,6",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-526/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-526/7,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-576-462/9,7"
+      ],
+      "blocked": 0,
+      "phase": "day"
+    },
+    "back": {
+      "pose": {
+        "east": 495.9997585157588,
+        "north": 341.0035519631366,
+        "height": 25.97087469738009,
+        "yaw": 0.10000000000000764,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "connected": "connected",
+      "active": [
+        "original-front-forest:near:front-r2/town/d-r30-ridge-448-398/7,6"
+      ],
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "draw": [
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-384-590/6,9",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-384-590/6,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-590/7,9",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-590/8,10",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,7",
+        "original-front-forest:near:front-r2/town/d-r30-ridge-512-398/8,6",
+        "original-front-forest:near:front-r2/town/d-r30-ridge-448-398/7,6",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,7",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-526/8,8",
+        "original-front-forest:far:front-r2/town/d-r30-ridge-576-462/9,7"
+      ],
+      "blocked": 0,
+      "phase": "day"
+    },
+    "start": {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    "activation": {
+      "east": 500.00212904115864,
+      "north": 266.87112648906447,
+      "height": 13.84670569461652,
+      "yaw": 6.2731853071795864,
+      "pitch": 0,
+      "grounded": true
+    },
+    "legs": 102,
+    "log": [
+      "已入镇 #1（client-led，rev 0）",
+      "图形预热候选未通过，等待实际世界画面：Error: prewarm draw set changed; retry with current workset",
+      "event: world-domain-motion-status / awaiting-ground-support / certified=false"
+    ]
+  },
+  "previousAttempt": {
+    "last": {
+      "east": 499.1770967306261,
+      "north": 345.88228172931355,
+      "height": 26,
+      "yaw": 1.5560000000000116,
+      "pitch": 0,
+      "grounded": true
+    },
+    "target": [
+      507,
+      346
+    ],
+    "blocked": 331,
+    "log": [
+      "已入镇 #1（client-led，rev 0）",
+      "图形预热候选未通过，等待实际世界画面：Error: prewarm draw set changed; retry with current workset",
+      "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+      "event: town-night-window"
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "base": "95b3a3fc570628d934d41ee8eb628228017fb1a1",
+  "previousQuery": [
+    null,
+    "legacy-town.canonical-terrain.v1:original-town-west-approach",
+    null
+  ],
+  "previousReturnTimeout": {
+    "pose": {
+      "east": 2.9999997730413934,
+      "north": 179.9988330588755,
+      "height": 11.919072967146361,
+      "yaw": 1.5711853071795563,
+      "pitch": 0,
+      "grounded": true
+    },
+    "domain": "town",
+    "revision": 2,
+    "ready": false,
+    "blocked": 0,
+    "log": [
+      "event: underground-runtime",
+      "event: underground-runtime",
+      "event: underground-runtime",
+      "请求被拒（world-domain-transfer-result：not-at-supported-west-seam）",
+      "event: underground-runtime"
+    ]
+  },
+  "samePeer": true,
+  "ice": [
+    {
+      "pose": {
+        "east": 48.00190929566131,
+        "north": 161.87785589041326,
+        "height": 10,
+        "yaw": 3.127185307179559,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "blocked": 0
+    },
+    {
+      "pose": {
+        "east": 48.00026723770455,
+        "north": 145.00449859667245,
+        "height": 10,
+        "yaw": 3.1751853071795537,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "blocked": 0
+    },
+    {
+      "pose": {
+        "east": 48.00428927421146,
+        "north": 135.1307494158538,
+        "height": 10,
+        "yaw": 3.141185307179555,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "blocked": 0
+    },
+    {
+      "pose": {
+        "east": 48.00428927421146,
+        "north": 144.87849941585327,
+        "height": 10,
+        "yaw": 6.283185307179565,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "blocked": 0
+    },
+    {
+      "pose": {
+        "east": 47.999807516235535,
+        "north": 162.00245907894217,
+        "height": 10,
+        "yaw": 6.265185307179564,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "blocked": 0
+    },
+    {
+      "pose": {
+        "east": 47.999807516235535,
+        "north": 180.1209590789415,
+        "height": 10,
+        "yaw": 6.283185307179565,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "blocked": 0
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "perf": {
+    "backend": "webgl2",
+    "frames": 3918,
+    "frameMs": {
+      "p50": 16.69999999999709,
+      "p95": 17.099999999998545,
+      "p99": 17.5,
+      "max": 200
+    },
+    "cpuUpdateMs": {
+      "p50": 1.3999999985098839,
+      "p95": 5.600000001490116,
+      "p99": 8.5,
+      "max": 49
+    },
+    "cpuRenderMs": {
+      "p50": 2,
+      "p95": 4.399999998509884,
+      "p99": 6.100000001490116,
+      "max": 190.80000000447035
+    },
+    "gpuMs": {
+      "p50": 2.75709,
+      "p95": 5.68347,
+      "p99": 7.11436,
+      "max": 180.74499
+    },
+    "gpuSamples": 3918,
+    "targetEvaluable": true
+  },
+  "tower": {
+    "site": "tower",
+    "view": [
+      254,
+      132,
+      -180,
+      226,
+      105,
+      -221
+    ],
+    "sample": {
+      "pose": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "revision": 0,
+      "backend": "webgl2",
+      "phase": "day",
+      "status": "connected",
+      "blocked": 0,
+      "owners": [],
+      "forest": 0,
+      "lake": [
+        null,
+        null,
+        null
+      ],
+      "draws": {
+        "clocktower": 31
+      },
+      "guard": false,
+      "fov": 58
+    },
+    "sha256": "7b0703a09362dfa2d01326a751b631f7e40b30a15396ab27fc26ea67775e47b8"
+  },
+  "lake": {
+    "site": "lake",
+    "view": [
+      69,
+      22,
+      -182,
+      50,
+      11,
+      -206
+    ],
+    "sample": {
+      "pose": {
+        "east": 63.94747238480011,
+        "north": 180.0778087025139,
+        "height": 10,
+        "yaw": 5.681185307179561,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "revision": 0,
+      "backend": "webgl2",
+      "phase": "day",
+      "status": "connected",
+      "blocked": 0,
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "forest": 24,
+      "lake": [
+        "legacy-town.canonical-terrain.v1:mirror-lake-core",
+        "legacy-town.canonical-terrain.v1:original-town-west-approach",
+        "legacy-town.canonical-terrain.v1:mirror-lake-core"
+      ],
+      "draws": {
+        "original-front-forest:far:front-r2/town/d-r30-ridge-0-590/0,9": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-0-398/0,7": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-0-398/0,6": 1,
+        "mirror-lake-sculpture-island": 1,
+        "clocktower": 29
+      },
+      "guard": false,
+      "rim": "indexed",
+      "fov": 58
+    },
+    "sha256": "5e71d2a7af342dbed760d3ab282bef5936d90cfcdac589d9d0a321bf6af2dcf8"
+  },
+  "rim": {
+    "site": "rim",
+    "view": [
+      -64,
+      13,
+      -158,
+      -68.5,
+      11.4,
+      -161.9
+    ],
+    "sample": {
+      "pose": {
+        "east": -8.998482282018799,
+        "north": 180.00042027240278,
+        "height": 11.441569906275998,
+        "yaw": 4.707185307179543,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "west",
+      "revision": 1,
+      "backend": "webgl2",
+      "status": "connected",
+      "blocked": 0,
+      "owners": [],
+      "forest": 0,
+      "lake": [
+        null,
+        null,
+        null
+      ],
+      "draws": {
+        "za29-crater-staging": 1,
+        "clocktower": 31
+      },
+      "guard": true,
+      "rim": "mounted",
+      "lod": 0,
+      "pin": [
+        "2d06f953ec82485f4c79911d6fcd73698fa1b7607b7ac2cb2e0cfee451565da7"
+      ],
+      "fov": 58
+    },
+    "sha256": "b2a19b3b278ae2ac078f65ff7afcca34ac9271409e71b319e9b357d99bbb5232"
+  },
+  "return": {
+    "site": "return",
+    "view": null,
+    "sample": {
+      "pose": {
+        "east": 8.00099939470153,
+        "north": 179.996887768021,
+        "height": 12.369977983142492,
+        "yaw": 1.5711853071795332,
+        "pitch": 0,
+        "grounded": true
+      },
+      "domain": "town",
+      "revision": 2,
+      "backend": "webgl2",
+      "status": "connected",
+      "blocked": 0,
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "forest": 24,
+      "lake": [
+        "legacy-town.canonical-terrain.v1:mirror-lake-core",
+        "legacy-town.canonical-terrain.v1:original-town-west-approach",
+        "legacy-town.canonical-terrain.v1:mirror-lake-core"
+      ],
+      "draws": {
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-526/8,8": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-526/7,8": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-576-462/9,7": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,7": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-462/8,8": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,7": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-512-398/8,6": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,6": 1,
+        "original-front-forest:far:front-r2/town/d-r30-ridge-448-398/7,7": 1,
+        "mirror-lake-sculpture-island": 1,
+        "clocktower": 33
+      },
+      "guard": false,
+      "rim": "mounted",
+      "lod": 0,
+      "pin": [
+        "2d06f953ec82485f4c79911d6fcd73698fa1b7607b7ac2cb2e0cfee451565da7"
+      ],
+      "fov": 58
+    }
+  }
+}

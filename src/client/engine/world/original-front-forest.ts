@@ -33,27 +33,28 @@ const rgb = (hex: string): Vec3 => {
   return [linear((n >> 16 & 255) / 255), linear((n >> 8 & 255) / 255), linear((n & 255) / 255)];
 };
 const rotY = ([x, y, z]: Vec3, yaw: number): Vec3 => [x * Math.cos(yaw) + z * Math.sin(yaw), y, -x * Math.sin(yaw) + z * Math.cos(yaw)];
+const rotatePart = ([x,y,z]: Vec3, yaw: number, roll: number) => rotY(
+  [x*Math.cos(roll)-y*Math.sin(roll), x*Math.sin(roll)+y*Math.cos(roll), z], yaw);
 
 export function forestMeshData(placements: readonly ForestPlacement[], partsFor: (p: ForestPlacement, near: boolean) => readonly ForestPart[], near: boolean) {
   const positions: number[] = [], normals: number[] = [], colors: number[] = [], indices: number[] = [];
   for (const p of placements) {
     if (!(p.kind === 'pine' || p.kind === 'flagpine' || p.kind === 'shrub' || p.kind === 'rock')) throw Error('forest kind');
     if (![p.east, p.north, p.height, p.scale, p.yaw, p.radius].every(Number.isFinite)) throw Error('forest placement');
-    const parent = rotY([0, 0, 0], p.yaw);
-    void parent;
     for (const part of partsFor(p, near)) {
       const color = rgb(part.shade);
-      // Part centre is local to the placement; apply part roll/yaw, placement
-      // yaw, uniform scale, then translate to the authored east/height/-north.
-      const local = rotY(part.center, (part.yaw ?? 0) + p.yaw);
+      // Three: parent * T(part) * Ry(part) * Rz(part) * S(part).
+      // A branch rotates about its own centre, not about the trunk.
+      const yaw = p.yaw + (part.yaw ?? 0), roll = part.roll ?? 0;
+      const local = rotY(part.center, p.yaw);
       const centre: Vec3 = [p.east + local[0]! * p.scale, p.height - .14 + local[1]! * p.scale, -p.north + local[2]! * p.scale];
       for (const [normal, vertices] of faces) {
         const k = positions.length / 3;
+        const n = rotatePart(normal, yaw, roll);
         for (const v of vertices) {
           const lx = v[0]! * part.size[0]! * p.scale / 2, ly = v[1]! * part.size[1]! * p.scale / 2, lz = v[2]! * part.size[2]! * p.scale / 2;
-          const r = rotY([lx, ly, lz], (part.yaw ?? 0) + p.yaw);
+          const r = rotatePart([lx, ly, lz], yaw, roll);
           positions.push(centre[0]! + r[0]!, centre[1]! + r[1]!, centre[2]! + r[2]!);
-          const n = rotY(normal as unknown as Vec3, p.yaw);
           normals.push(n[0]!, n[1]!, n[2]!);
           colors.push(...color, 1);
         }
@@ -62,7 +63,7 @@ export function forestMeshData(placements: readonly ForestPlacement[], partsFor:
     }
   }
   return { positions: new Float32Array(positions), normals: new Float32Array(normals),
-    colors: new Float32Array(colors), indices: new Uint16Array(indices) };
+    colors: new Float32Array(colors), indices: positions.length/3 > 65536 ? new Uint32Array(indices) : new Uint16Array(indices) };
 }
 
 /** Trunk/rock core only owns S; shrub and canopy are decorative (original rule). */
@@ -75,8 +76,8 @@ export function forestObstacles(placements: readonly ForestPlacement[]): Support
       bounds: { west: p.east - core, east: p.east + core, south: p.north - core, north: p.north + core,
         bottomH: p.height - .6, topH: p.height + (p.kind === 'rock' ? 1.4 : 3.2) * p.scale },
       sample: () => null,
-      blocksBody: q => q.standH + q.bodyHeight > p.height - .6 && q.standH < p.height + (p.kind === 'rock' ? 1.4 : 3.2) * p.scale
-        && Math.hypot(q.east - p.east, q.north - p.north) < core + .27,
+      blocksBody: q => q.standH >= p.height - .6 && q.standH < p.height + (p.kind === 'rock' ? 1.4 : 3.2) * p.scale
+        && Math.hypot(q.east - p.east, q.north - p.north) < core + q.radius,
     };
   });
 }

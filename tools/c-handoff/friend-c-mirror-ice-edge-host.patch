@@ -1,0 +1,33 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+index 4710118a8..b4bdc53af 100644
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -97,6 +97,7 @@ import {createZodiacOxSite} from './interaction/zodiac-ox-site';
+ import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
+ import {loadOriginalTownOffice} from './world/original-town-office';
+ import {startupBytes} from './world/startup-resource';
++import {includeMirrorIceEdge,mirrorEdgeOwner,originalMirrorIceEdge} from './world/original-mirror-ice-edge';
+ import {selectOriginalMirrorTown} from './world/original-mirror-town';
+ import {createPlazaFireworks,plazaFireworksOffer} from './interaction/plaza-fireworks';
+ import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
+@@ -446,6 +447,7 @@ async function main(): Promise<void> {
+     // new PC-only space chunks or their V/S resource dependencies.
+     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
+     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
++    if(legacyFinal)registry=includeMirrorIceEdge(registry);
+     // Operator-selected formal candidate, not a query-parameter travel bypass.
+     const originalTourSelection=legacyFinal?await (async()=>{
+       const response=await fetch('/vertical-slice/original-tour-mode.json',{signal:AbortSignal.timeout(10_000),cache:'no-store'});
+@@ -599,6 +601,12 @@ async function main(): Promise<void> {
+         makeTerrainProvider ??= createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples);
+         terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
+       }
++      if(legacyFinal&&mountedIds.has(mirrorEdgeOwner)&&!terrainLeases.has(mirrorEdgeOwner)){
++        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples);
++        const edge=originalMirrorIceEdge(makeTerrainProvider,terrainBounds,
++          (e,n)=>loader.getSlot(mirrorEdgeOwner)?.state==='mounted'&&townGround.readyAt(e,n));
++        terrainLeases.set(mirrorEdgeOwner,support.registerSurface(edge));
++      }
+       for (const [chunkId, release] of northRidgeLeases) {
+         if (!mountedIds.has(chunkId)) { release(); northRidgeLeases.delete(chunkId); }
+       }
