@@ -5,6 +5,7 @@ import type {WorldTransferPolicy,TransferPose} from './world-domain-transfer-rou
 export type GoalBContact=Readonly<{principalId:string;domainId:string;domainRevision:number;foot:TransferPose;fresh:boolean;connected:boolean}>;
 export type GoalBTransportPeerPorts=Readonly<{
  now():number;wallNow():number;
+ orbitalAllowed?(id:string,direction:'enter'|'return'):boolean;
  context(id:string):GoalBContact|undefined;
  checkpoint(id:string):GuestCheckpoint|undefined;
  checkpointWalk(id:string):boolean;

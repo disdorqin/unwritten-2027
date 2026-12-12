@@ -45,6 +45,7 @@ import { createCableRideStore } from './cable-ride-store.js';
 import {originalTourHostSession} from './policy/original-tour-host-session.js';
 import {originalTourPresence} from './policy/original-tour-presence.js';
 import type {OriginalTourMount} from './policy/original-tour-mount.js';
+import {createSkyDreamOrbitalRead} from './sky-dream-orbital-read.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-port.js';
 import {parseSpaceMissionIntent,type MountedSpaceMissionRuntime,type SpaceMissionContact} from './mounted-space-mission.js';
@@ -777,6 +778,16 @@ export async function createPresenceServer(options: Options = {}) {
     send(p,JSON.stringify({type:'world-domain-foot',domain:p.worldDomain,revision:p.worldRevision,version:p.version,foot}));
   }
   mountedGoalB=await options.mountedGoalBTransport?.({
+    orbitalAllowed:createSkyDreamOrbitalRead({
+      active(id){
+        const p=goalBPeer(id),c=goalBContext(id);
+        if(!p||!c||p.guestAir||pendingPresentation(p)||p.worldRevision!==p.guestCheckpoint?.revision||
+           p.worldDomain!==p.guestCheckpoint.domain||p.guestCheckpoint.ride)return;
+        return {principal:c.principalId,owner:p,domain:c.domainId,fresh:c.fresh,connected:c.connected};
+      },
+      skyDreamFor:(owner,id)=>goalBLedger?.skyDreamFor(owner,id),
+      readAssembly:id=>flightOptions?.inventory.readAssembly(id),
+    }),
     now,wallNow,context:goalBContext,checkpoint:id=>goalBLedger!.checkpointForPrincipal(id),
     checkpointWalk(id){const p=goalBPeer(id),c=goalBContext(id);if(!p||!c?.fresh||mountedGoalB?.blocksMotion(id)||!p.guestCheckpoint||p.guestCheckpoint.ride)return false;
       const cp={domain:c.domainId,revision:c.domainRevision,foot:c.foot};return persistGuest(p,cp);},

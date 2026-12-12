@@ -244,7 +244,7 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,useEarnedOrbitalGate:true});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }
