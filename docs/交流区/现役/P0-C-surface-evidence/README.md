@@ -44,9 +44,14 @@ python -B "D:/computer learning/vibe_coding/codex_mcp/tools/managed_temp.py" run
 - rim→floor 的真实键盘实走由 D 线 `d-west-crater-walk.spec.ts` 覆盖（floor 分支 H<-24.1、blocked 不变、零错误），本线不重复造路、不放宽坡道碰撞。
 - 未做：本候选上的一次独立 floor 实拍（复用 D 线证据，不重复长 GPU 路径）。
 
-## C1｜前山林木：UNVERIFIED（待专测）
+## C1｜前山林木：UNVERIFIED（缺口已精确固化）
 
-3.6 的林木是独立原组 `town-d-r30-forest`（`mountRidgeForest`），4.0 注册表有 `town-fill-pinewood` chunk 与 `front-ridge` ridge-proxy GLB，但 exact ridge 此前只恢复地形瓦片。需按提示词在真实帧验证林木 V 与原阻挡配对，不能用远山轮廓或地形瓦片冒充原林木。本批未做，列下一批。
+`tests/world-v4/c-p0-front-forest.test.ts`（3/3）：
+- 3.6 原组 `town-d-r30-forest` 有 `planRidgeForest`/`mountRidgeForest` 与道路/缆车避让，四类 pine/flagpine/shrub/rock；
+- 4.0 注册表的 `front-ridge` chunk **只有** `ridge-proxy.01` 地形代理（1 实例），无任何林木 V/S；
+- 正式宿主 `vertical-slice-main.ts` 无 forest 接线，`town-skyline` 是独立视觉远景，两者都不得冒充近山林木。
+
+结论：这是真实缺口，但把 Three.js 林木 InstancedMesh 转成 4.0 PlayCanvas V/S 需新建 manifest 并在 F7 单写的宿主接线后才可"真实帧配对"。按"禁止把候选当生产"与"返回 Solar"条件，列为**需 F7 宿主接线的跨窗项**，不由 C 单方造无法验证的资产；C 已交付精确缺口专测与来源链。原树干阻挡、实例 RGB 与服务器山域政策待接线后在真实帧配对，本批不宣称恢复。
 
 ## 哈希（sha256 / bytes）
 
