@@ -1,7 +1,7 @@
 /** Isolated legacy TOWN byte-ledger adaptation; never a whole-world replacement.
  * Reuse the public compiler and replay every original town asset/dependency
  * digest exactly. Other old domains are deliberately not indexed in this mode. */
-import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,realpathSync,readdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,realpathSync} from 'node:fs';
 import {resolve,dirname,join,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
@@ -12,11 +12,13 @@ const json=v=>JSON.parse(JSON.stringify(v));
 export const legacyRegistryPin='84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a';
 export function createLegacyBudgetPreparation(root,scratchRoot){
  const assetRoot=realpathSync(resolve(root,'assets-source/world-v4/legacy'));
- const original=normalized(readFileSync(resolve(assetRoot,'legacy-world.registry.json')));
+ // Compare against the historical budget fixture, not the current spatial
+ // registry consumed by ordinary players. Keep the original digest exact.
+ const original=readFileSync(resolve(assetRoot,'runtime/c-legacy-budget-r1.frozen-world.registry.json'));
  if(sha(original)!==legacyRegistryPin)throw Error('legacy frozen registry pin mismatch');
  const old=JSON.parse(original);
- const chunks=readdirSync(assetRoot).filter(n=>n.endsWith('.chunk.json')).sort().map(n=>JSON.parse(readFileSync(resolve(assetRoot,n),'utf8'))).filter(c=>c.domainId==='town');
  const oldChunks=old.chunks.filter(c=>c.domainId==='town');
+ const chunks=oldChunks.map(c=>JSON.parse(readFileSync(resolve(assetRoot,c.chunkId+'.chunk.json'),'utf8')));
  const ids=new Set(oldChunks.flatMap(c=>c.assetIds));
  if(chunks.length!==3||oldChunks.length!==3||ids.size!==18)throw Error('legacy town scope mismatch');
  const oldAssets=Object.fromEntries([...ids].map(id=>[id,old.sharedAssets[id]]));
