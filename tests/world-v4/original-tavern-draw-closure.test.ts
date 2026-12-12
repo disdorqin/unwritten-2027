@@ -32,7 +32,7 @@ test('reviewed tavern V covers every untextured shard draw in the same author fr
   const origin=new Matrix4().makeTranslation(e! ,h!,-n!).multiply(mats(outer));
   const child=outer.children.find((i:number)=>doc.nodes[i].name==='tavern');assert(Number.isInteger(child));
   const name=doc.nodes[child].name,inside=draws(child,origin,name,new Map());
-  const detached=outer.children.filter((i:number)=>i!==child).flatMap((i:number)=>[...draws(i,origin,String(i),new Map()).values()]);
+  const detached=(outer.children as number[]).filter(i=>i!==child).flatMap(i=>[...draws(i,origin,String(i),new Map()).values()]);
   return {inside,detached,a,images:doc.images?.length??0};
  };
  const textured=mount(pair.textured,pair.texturedSha),raw=mount(pair.fallback,pair.fallbackSha);
