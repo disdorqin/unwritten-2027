@@ -38,6 +38,8 @@ export function createRidgeTreeLeases(app: Application, support: Pick<SupportInd
   const active = new Map<string, Lease>();
   let mounted: ReadonlySet<string> = new Set(), dirty = false, domain = '', disposed = false;
 
+  // LOD depends on horizontal feet and resident tiles, never camera yaw.
+  let lastEast=NaN, lastNorth=NaN;
   function acquire(tile: Tile): Lease {
     const visual = build(app,tile.trees,originalForestParts);
     const {near,far} = visual.tiers();
@@ -76,6 +78,7 @@ export function createRidgeTreeLeases(app: Application, support: Pick<SupportInd
         domain = nextDomain;
         dirty = true;
       }
+      if (!dirty && p.east===lastEast && p.north===lastNorth) return;
       if (dirty) {
         for (const t of tiles) if (domain === t.domain && mounted.has(t.chunk) && !active.has(t.key)) {
           active.set(t.key,acquire(t));
@@ -83,6 +86,7 @@ export function createRidgeTreeLeases(app: Application, support: Pick<SupportInd
         dirty = false;
       }
       for (const l of active.values()) l.update(p);
+      lastEast=p.east; lastNorth=p.north;
     },
     destroy() {
       disposed = true;
