@@ -36,6 +36,18 @@ python -B "D:/computer learning/vibe_coding/codex_mcp/tools/managed_temp.py" run
 - 每个 root 解析到唯一 `town` chunk instance（`...i01.node-<rootId>`），无重复物理 owner；
 - 51/164/242 三个审计闭环 root 的 placement 身份唯一。
 
+## C2｜陨石坑 floor/工坊保真：CONFIRMED（静态闭环，复用既有实走）
+
+`tests/world-v4/c-p0-crater-parity.test.ts`（2/2）与既有 `b-original-crater-floor-worklights.test.ts`（3/3）：
+- 原坑底工坊 patch（`tools/f3-handoff/b-original-crater-floor-worklights-host.patch`）已接线进正式宿主 `vertical-slice-main.ts:534`，且只有**一个**宿主 owner（无 H2 双物理 owner）；
+- per-cell lease、scoped companion 生命周期、12 个具名光源与 6 纹理族、2520 三角面同位配对完整；
+- rim→floor 的真实键盘实走由 D 线 `d-west-crater-walk.spec.ts` 覆盖（floor 分支 H<-24.1、blocked 不变、零错误），本线不重复造路、不放宽坡道碰撞。
+- 未做：本候选上的一次独立 floor 实拍（复用 D 线证据，不重复长 GPU 路径）。
+
+## C1｜前山林木：UNVERIFIED（待专测）
+
+3.6 的林木是独立原组 `town-d-r30-forest`（`mountRidgeForest`），4.0 注册表有 `town-fill-pinewood` chunk 与 `front-ridge` ridge-proxy GLB，但 exact ridge 此前只恢复地形瓦片。需按提示词在真实帧验证林木 V 与原阻挡配对，不能用远山轮廓或地形瓦片冒充原林木。本批未做，列下一批。
+
 ## 哈希（sha256 / bytes）
 
 | 文件 | sha256 | bytes |
