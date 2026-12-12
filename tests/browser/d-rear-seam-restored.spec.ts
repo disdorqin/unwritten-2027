@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-test('saved front gate visitor naturally crosses to rear and returns with continuous desktop control',async({page,context})=>{
+test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
  test.setTimeout(180000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
@@ -14,12 +14,15 @@ test('saved front gate visitor naturally crosses to rear and returns with contin
   await page.keyboard.down(key);
   try{await expect.poll(async()=>{const s=await read();return !!(s?.domain===d&&s.rev===rev&&s.p.grounded&&(s.p.north-n)*sign>=0);},{timeout:35000,intervals:[50,100,200]}).toBe(true);}
   finally{await page.keyboard.up(key);}
-  const s=await ready(d,rev);expect(s.locked).toBe(true);expect(s.active).toBe(true);expect(Math.abs(s.p.east-300)).toBeLessThan(.25);ev.legs.push(s);
+  const s=await ready(d,rev);expect(s.locked).toBe(false);expect(s.active).toBe(true);expect(Math.abs(s.p.east-300)).toBeLessThan(.25);ev.legs.push(s);
  };
  try{
-  await page.setViewportSize({width:1280,height:800});await page.goto('/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
+  await page.setViewportSize({width:1280,height:800});
+  await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
+  await page.goto('/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
   ev.start=await ready('mountain',1);expect(Math.abs(ev.start.p.north-665)).toBeLessThan(.1);
-  await page.locator('#desktop-enter').click();await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id)).toBe('app-canvas');
+  await page.locator('#app-canvas').click({position:{x:640,y:400}});
+  await expect.poll(async()=>({locked:(await read())?.locked,active:(await read())?.active})).toEqual({locked:false,active:true});
   await go('w','summit',2,672,1);
   await go('w','summit',2,710,1);
   await page.screenshot({path:resolve(dir,'rear-entry.png')});
