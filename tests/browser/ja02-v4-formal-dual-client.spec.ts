@@ -277,8 +277,13 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await expect(pageA.locator('#scene-interact')).toBeVisible();
   await expect(pageA.locator('#scene-interact')).toContainText('钟楼铃场');
   await pageA.keyboard.press('e');
-  await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
-  await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
+  // The ordinary HUD intentionally hides diagnostic event lines. Read the
+  // real Presence callback's log without changing the player URL or HUD.
+  for (const visitor of [pageA,pageB]) {
+    await expect.poll(() => visitor.evaluate(() =>
+      (window as any).__uw4Slice?.log.includes('event: bell-state') ?? false
+    ), { timeout: 10000 }).toBe(true);
+  }
   const bellStatus = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
     return { status: s.presence.currentStatus, transport: s.presence.transportKind, domain: s.presence.currentDomain,

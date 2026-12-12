@@ -83,6 +83,6 @@ test('original innkeeper roles are drawn in the real town WebGL2 frame', async (
   expect(issues).toEqual([]);
   await writeFile(resolve(dir, 'c-a-tavern-npc.json'), JSON.stringify({
     state, draws, issues,
-    scope: 'diagnostic camera: lock->render->toDataURL in one evaluate; culled draws of two original roles in the real formal WebGL2 host with the C handoff patch applied; NOT a natural walk-in and NOT dialogue/Presence verification (stairs fixed by main control)',
+    scope: 'Diagnostic camera on the real WebGL2 host: culled draws of both original roles and live canvas captures; NOT a natural walk-in, stairs regression, dialogue or Presence verification',
   }, null, 2));
 });
