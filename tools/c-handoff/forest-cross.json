@@ -1,0 +1,78 @@
+{
+  "samePeer": true,
+  "stages": [
+    {
+      "domain": "town",
+      "revision": 0,
+      "status": "connected",
+      "blocked": 0,
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "forest": 24,
+      "pose": {
+        "east": 63.97682014180994,
+        "north": 180.0329641928007,
+        "height": 10,
+        "yaw": 5.675185307179589,
+        "pitch": 0,
+        "grounded": true
+      },
+      "guard": false
+    },
+    {
+      "domain": "west",
+      "revision": 1,
+      "status": "connected",
+      "blocked": 0,
+      "owners": [],
+      "forest": 0,
+      "pose": {
+        "east": -8.999232693311749,
+        "north": 180.00010884622654,
+        "height": 11.441498077507868,
+        "yaw": 4.712370614359148,
+        "pitch": 0,
+        "grounded": true
+      },
+      "guard": true
+    },
+    {
+      "domain": "town",
+      "revision": 2,
+      "status": "connected",
+      "blocked": 0,
+      "owners": [
+        "original-front-forest:pine:499.79:419.18"
+      ],
+      "forest": 24,
+      "pose": {
+        "east": 7.99874927518897,
+        "north": 180.00340516724233,
+        "height": 12.370654953712819,
+        "yaw": 1.5703706143591383,
+        "pitch": 0,
+        "grounded": true
+      },
+      "guard": false
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "entered": {
+    "east": -1.374749564110507,
+    "north": 180.00109475014563,
+    "height": 11.738400766281348,
+    "yaw": 4.713185307179586,
+    "pitch": 0,
+    "grounded": true
+  },
+  "returned": {
+    "east": 7.99874927518897,
+    "north": 180.00340516724233,
+    "height": 12.370654953712819,
+    "yaw": 1.5703706143591383,
+    "pitch": 0,
+    "grounded": true
+  }
+}
