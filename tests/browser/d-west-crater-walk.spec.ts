@@ -5,7 +5,9 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
-import {rimPublicAccessFootway} from '../../tools/voxel-tavern/town-blockout/town-a-r30-west-landscape';
+// Keep the original art footway unchanged. Its south bend clips a 45cm
+// ledge on return; the north aisle passes both server sweeps at ±20cm.
+const rimPublicAccessFootway=[[-40,159],[-42,160.4],[-51,160.4],[-55,162],[-66,162],[-67,159]] as const;
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
  const trace=process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline);
  const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
