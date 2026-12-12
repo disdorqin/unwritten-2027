@@ -116,6 +116,7 @@ import {createOriginalTownClockFace} from './world/original-town-clock-face';
 import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
+import {createOriginalTavernNpc} from './world/original-town-npc';
 import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
 import {createOriginalTownClouds} from './world/original-town-clouds';
 import {createOriginalFirstMineDeepWorksArt,originalMineCutRoot} from './world/original-first-mine-deep-works-art';
@@ -521,6 +522,9 @@ async function main(): Promise<void> {
     host.deferCleanup(originalStreetLamps.destroy);
     const originalPlazaScenery=createOriginalPlazaScenery(host.app,support);
     host.deferCleanup(originalPlazaScenery.destroy);
+    // C-A: original 3.6 tavern roles as one pure-visual V (no S, no actor system).
+    const originalTavernNpc=createOriginalTavernNpc(host.app);
+    host.deferCleanup(originalTavernNpc.destroy);
     let streetLampTownActive=false;
     const streetLampReady=(e:number,n:number,h:number)=>legacyFinal&&streetLampTownActive&&
       townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
@@ -1786,6 +1790,8 @@ async function main(): Promise<void> {
       const streetLampNextActive=presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority;
       if(streetLampNextActive!==streetLampTownActive||frame%6===0){streetLampTownActive=streetLampNextActive;
         originalStreetLamps.syncMounted(streetLampReady);originalPlazaScenery.syncMounted(streetLampReady);}
+      // Roles are drawn only in the town domain; visibility, never a walk-in claim.
+      originalTavernNpc.setVisible(legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
       // A changing visual LOD must not freeze an already grounded player.
       // Initial grounding still requires real V/S; outside this ground mesh's
       // extent, the authored landmark/ridge/strip workset owns the view.

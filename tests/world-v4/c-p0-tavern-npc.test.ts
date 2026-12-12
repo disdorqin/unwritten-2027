@@ -11,7 +11,6 @@ const waiterSrc = readFileSync('tools/voxel-tavern/town-blockout/tavern-waiter.t
 const personSrc = readFileSync('tools/voxel-tavern/town-blockout/town-voxel-person.ts', 'utf8');
 const moduleSrc = readFileSync('src/client/engine/world/original-town-npc.ts', 'utf8');
 const hostSrc = readFileSync('src/client/engine/vertical-slice-main.ts', 'utf8');
-const patch = readFileSync('tools/c-handoff/c-original-tavern-npc-host.patch', 'utf8');
 
 test('reuses the exact 22 authored common voxel-person parts', () => {
   assert.match(personSrc, /export const voxelPersonParts: readonly VoxelPersonPart\[\] = \[/);
@@ -58,11 +57,9 @@ test('single visual owner, pure V (no support/obstacle registration)', () => {
   assert.match(moduleSrc, /destroy\(\)/, 'disposes root/meshes/material');
 });
 
-test('shared host has NO direct NPC wiring: patch is the handoff, not a merged change', () => {
-  assert.ok(!/createOriginalTavernNpc|original-town-npc/.test(hostSrc), 'gap stays UNVERIFIED until main control merges patch');
-  assert.match(patch, /^diff --git a\/src\/client\/engine\/vertical-slice-main\.ts/m);
-  assert.match(patch, /import \{createOriginalTavernNpc\} from '\.\/world\/original-town-npc'/);
-  assert.match(patch, /const originalTavernNpc=createOriginalTavernNpc\(host\.app\)/);
-  assert.match(patch, /originalTavernNpc\.setVisible\(/);
-  assert.match(patch, /host\.deferCleanup\(originalTavernNpc\.destroy\)/);
+test('default host owns one NPC lifecycle and gates its visibility by domain', () => {
+  assert.match(hostSrc, /import \{createOriginalTavernNpc\} from '\.\/world\/original-town-npc'/);
+  assert.equal((hostSrc.match(/createOriginalTavernNpc\(host\.app\)/g) ?? []).length, 1);
+  assert.match(hostSrc, /originalTavernNpc\.setVisible\(legacyFinal&&presence\.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document\.hidden\)/);
+  assert.match(hostSrc, /host\.deferCleanup\(originalTavernNpc\.destroy\)/);
 });
