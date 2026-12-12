@@ -111,7 +111,9 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
     const {geometry}=await verifyOriginalFirstShaftManifest(Uint8Array.from(manifest).buffer);
     await acrossFloor(geometry.winch.east,geometry.winch.north);
     await mark('handle');
-    await expect.poll(async()=>(await read()).turns,{timeout:620000,intervals:[500,1000]}).toBe(0);
+    // The server may already offer zero turns while the mounted handle is
+    // still hidden. A keydown at that point is deliberately ignored.
+    await expect(page.locator('#shaft-winch')).toBeVisible({timeout:620000});
     await page.locator('#app-canvas').click({position:{x:640,y:400}});
     await page.keyboard.down('e');
     try{await expect.poll(async()=>(await read()).open,{timeout:18000}).toBe(true);}
