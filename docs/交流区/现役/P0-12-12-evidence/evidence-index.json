@@ -1,0 +1,1226 @@
+{
+  "artifacts": [
+    {
+      "file": "A-original-birth.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-0133e5095eb6427b9d9c7e661c688c6f",
+      "sha256": "6b20f5fafff5ca4282a8b6410e67d74241eeab438ec7871127261a42c8ea094d",
+      "bytes": 439659
+    },
+    {
+      "file": "A-original-entry.json",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-0133e5095eb6427b9d9c7e661c688c6f",
+      "sha256": "102d38795c34333a690a2b53c1ab3e88d4ecbdad42e0f08835b46d3703d4eeef",
+      "bytes": 839
+    },
+    {
+      "file": "C-trunk-birth.png",
+      "revision": "25e29a990212db49a75430cbadde85664c4876ee",
+      "run": "run-5f6f1fe043d049ceaa04e4c6f19ada81",
+      "sha256": "1e776c31943288a5a7b0bc6ed62b40ab119fca00f897a85330376e4a30bbcc89",
+      "bytes": 210349
+    },
+    {
+      "file": "D-skyline-on.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "bd80b3ab67109797c8afde4bf87c67ce334d9dbf53e419bee644baad60c9ce2b",
+      "bytes": 212805
+    },
+    {
+      "file": "D-skyline-off.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "dcf6f4dcb93fa62b6c1f5d996a09c3287d2600bca548b74cc58a646b3d7031df",
+      "bytes": 194274
+    },
+    {
+      "file": "D-skyline-clip1000.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "1713de7aebcb247b0dea54129c93bcfcc61ae590a5e0e14a4ca189adaeb15217",
+      "bytes": 202795
+    },
+    {
+      "file": "D-skyline-restored.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "97cd4d31b6cde2351134edee40c976ee054f6d4e8eaf9d3b8330310997b61ec7",
+      "bytes": 237822
+    },
+    {
+      "file": "D-skyline-post-fixed.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "117bd2a8466879dca50746ed469d19a9c18c793452c2c587dcfd20f72ba6e020",
+      "bytes": 209275
+    },
+    {
+      "file": "D-skyline-post-old-owner.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "ab713d37f304897f68dfa8826c95766e3bba741b3804219c23f6ea2f0365bb36",
+      "bytes": 200424
+    },
+    {
+      "file": "D-skyline-post-restored.png",
+      "revision": "e7bb4fc3ec69784f5127ef57f125df54093c2db5",
+      "run": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sha256": "a1b9ae15c9459d33c7c073fab6b91c816ffbece86c62e6b24ab30c46a7ea50e7",
+      "bytes": 199533
+    },
+    {
+      "file": "D-front-birth-0.png",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "1f23b3f87196105050d680e8627960a9a4624c0b5b78a85cea8081b7e6dfeace",
+      "bytes": 466278
+    },
+    {
+      "file": "D-front-birth-90.png",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "c845576281f31bc306a4b58fe5eed2212affb1521d9af6adcc80ec33fc02b7be",
+      "bytes": 159935
+    },
+    {
+      "file": "D-front-birth-180.png",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "daec10704036511c32491ddb920ae262dd612b5754f8e6ad959089d435c6cd87",
+      "bytes": 68406
+    },
+    {
+      "file": "D-front-birth-270.png",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "8e12f3edadade1b794990762ad7f1d3f30f09f3e80fbc32175e883a9a800b8d1",
+      "bytes": 127728
+    },
+    {
+      "file": "D-front-held.png",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "bf2c3c3191ea40ca52082c08bdb57dea9d338d6761476c4ac088d1ef61fd2404",
+      "bytes": 188767
+    },
+    {
+      "file": "D-front-available.png",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "4d1af9ccf60a6dd56dedf1a9a4d756115bfb30bab1cf1a3136eca1e72d3199f8",
+      "bytes": 416001
+    },
+    {
+      "file": "D-front-package.json",
+      "revision": "5adefe2a391c07ce4ec3e67c31735b42cae3124a",
+      "run": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sha256": "7e5d2a51585ff7a0f7943b9fa1711d90f880c6fc2f0169d8f6f36aa3f28170ac",
+      "bytes": 273
+    },
+    {
+      "file": "D-tavern-tavern-draw-closure.json",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "060178d5b9af8cb9b404d1b86cce540f6aededad3715c68c1fe63c6fe6b0eb9e",
+      "bytes": 2223
+    },
+    {
+      "file": "D-tavern-tavern-outside-fixed.png",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "56b7ac6d629ee5aec49965c3336210db3dc1260cdaae97c1acbb9b24af5d2e28",
+      "bytes": 145083
+    },
+    {
+      "file": "D-tavern-tavern-outside-both.png",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "929183fd16c8453f0e8fc87f141bf65e62b27be76f8ea348ff222bfe949dd3a6",
+      "bytes": 76551
+    },
+    {
+      "file": "D-tavern-tavern-outside-restored.png",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "b204f1ba5c6b5c5e7b5159327559a5f24dd30d399860e1487c32d24a8ecaa35a",
+      "bytes": 149929
+    },
+    {
+      "file": "D-tavern-tavern-interior-fixed.png",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "e1b19af55eaa3e39d6f3dd6911e84412bdd2842e7c900d92654c5ff97eb754d2",
+      "bytes": 301104
+    },
+    {
+      "file": "D-tavern-tavern-interior-both.png",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "b14d79d5b46a5c675076cefd1fc377e05d618557b995264b19e12957fa974600",
+      "bytes": 87016
+    },
+    {
+      "file": "D-tavern-tavern-interior-restored.png",
+      "revision": "0e8e6689b24f712941209aac843ba52dd6bb82d2",
+      "run": "run-ce1e9c6bb2874760baca374ecee4cb68",
+      "sha256": "213a2fadf3e29834e3a94c685d52ae1aad18799f13d29f22c57caf255385c08c",
+      "bytes": 305321
+    },
+    {
+      "file": "D-cold-first-frame.png",
+      "revision": "83f665d14",
+      "run": "run-684b2d5627354cf0a8d43b0e85992e98",
+      "sha256": "f49c534743be848c92f28e8a8f0b482973d81d2a3b03fef9804bd002e609b197",
+      "bytes": 212445
+    },
+    {
+      "file": "D-cold-crossing.png",
+      "revision": "83f665d14",
+      "run": "run-684b2d5627354cf0a8d43b0e85992e98",
+      "sha256": "7541c7bb31f812dd18af7e39355eda61b2f0d1bcede174f80962c24d7aeba740",
+      "bytes": 682971
+    },
+    {
+      "file": "B-public-http-bytes.json",
+      "revision": "c88d153a6a71d5aa663f68db1a5025b10391909b",
+      "run": "read-only public HTTPS",
+      "sha256": "e91fd2c9b6eee16475ec8ff1e14fbc430e3f4900871c512d0259e8ec99b75666",
+      "bytes": 2742
+    },
+    {
+      "file": "B-startup-1.png",
+      "revision": "c88d153a6a71d5aa663f68db1a5025b10391909b",
+      "run": "run-b76512dd53b34432b1f44baf03646502",
+      "sha256": "c3d3cc82053b1ddc7e11b10d19cc818531a63255f82b191c9b4d57072f8a6fc0",
+      "bytes": 200659
+    },
+    {
+      "file": "B-startup-2.png",
+      "revision": "c88d153a6a71d5aa663f68db1a5025b10391909b",
+      "run": "run-b76512dd53b34432b1f44baf03646502",
+      "sha256": "0e7a7e2899361d2bb76275e57079e98ac8a7a07ad633a5d3dffeeac8da496633",
+      "bytes": 187059
+    }
+  ],
+  "measurements": {
+    "front": {
+      "sourceRun": "run-348a5f5b404e43a089bdc0929fab6e50",
+      "sourceSHA256": "920f731d49f7e4f93fc3bd0bf7f61d2108588d4f8b67c20b2df409e17c5aecfb",
+      "data": {
+        "held": {
+          "pose": {
+            "east": 223,
+            "north": 180,
+            "height": 12,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "phase": "day",
+          "domain": "town",
+          "gate": "released",
+          "owner": "legacy-town.canonical-terrain.v1:town-street",
+          "indexed": 0,
+          "mounted": 0,
+          "visibleRidgeDraws": 0,
+          "routeExtras": []
+        },
+        "released": {
+          "pose": {
+            "east": 223,
+            "north": 180,
+            "height": 12,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "phase": "day",
+          "domain": "town",
+          "gate": "released",
+          "owner": "legacy-town.canonical-terrain.v1:town-street",
+          "indexed": 50,
+          "mounted": 29,
+          "visibleRidgeDraws": 26,
+          "routeExtras": []
+        }
+      }
+    },
+    "skyline": {
+      "sourceRun": "run-bbd54fbd3cba4dc7b2d1f7e2adb15ad5",
+      "sourceSHA256": "7cadcae9ea5dfb1e2d9d8507f52cdb3e9ae15e60dbaadb2d7f23133be80b47de",
+      "data": {
+        "skyline": {
+          "rows": [
+            {
+              "mode": "on",
+              "renderRoots": 1,
+              "colliders": 0,
+              "farClip": 2400,
+              "phase": "day"
+            },
+            {
+              "mode": "missing",
+              "renderRoots": 1,
+              "colliders": 0,
+              "farClip": 2400,
+              "phase": "day"
+            },
+            {
+              "mode": "legacy-far",
+              "renderRoots": 1,
+              "colliders": 0,
+              "farClip": 1000,
+              "phase": "day"
+            },
+            {
+              "mode": "restored",
+              "renderRoots": 1,
+              "colliders": 0,
+              "farClip": 2400,
+              "phase": "day"
+            }
+          ],
+          "pixel": {
+            "without": 19787,
+            "clip1000": 15099,
+            "restored": 12277
+          },
+          "region": [
+            80,
+            0,
+            500,
+            160
+          ]
+        }
+      }
+    },
+    "cold": {
+      "sourceRun": "run-684b2d5627354cf0a8d43b0e85992e98",
+      "sourceSHA256": "101df3174d1da05ae81340824143ba344d216b48de7f912f36fffa05d0e0eac3",
+      "data": {
+        "dragLook": {
+          "yawBefore": 0,
+          "yawAfter": 5.8831853071795805,
+          "pointerLocked": false
+        },
+        "crossing": {
+          "pose": {
+            "east": 223,
+            "north": 316.3589999999944,
+            "height": 13.079273284911654,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "support": true,
+          "owner": "legacy-town.canonical-terrain.v1:town-core",
+          "blocked": false,
+          "chunks": [
+            {
+              "id": "town-core",
+              "state": "mounted"
+            },
+            {
+              "id": "town-street",
+              "state": "mounted"
+            }
+          ],
+          "samples": [
+            {
+              "east": 223,
+              "north": 300.735749999994,
+              "height": 14.416163887500732,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 14.416163887500732,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 301.51649999999404,
+              "height": 14.420188601016967,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 14.420188601016967,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 302.32874999999405,
+              "height": 14.400546312332555,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 14.400546312332555,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 303.14174999999403,
+              "height": 14.306440765859755,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 14.306440765859755,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 303.98549999999403,
+              "height": 14.01530575275627,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 14.01530575275627,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 304.82924999999403,
+              "height": 13.594261159184589,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 13.594261159184589,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 305.6099999999941,
+              "height": 13.209195518496546,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 13.209195518496546,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 306.3907499999942,
+              "height": 12.899699540855245,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.899699540855245,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 307.2344999999943,
+              "height": 12.709590661049036,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.709590661049036,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 308.01599999999434,
+              "height": 12.690181724548271,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.690181724548271,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 308.85974999999434,
+              "height": 12.700491063117912,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.700491063117912,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 309.64049999999435,
+              "height": 12.716437616824978,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.716437616824978,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 310.48424999999435,
+              "height": 12.739930844545183,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.739930844545183,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 311.3902499999943,
+              "height": 12.772646459340812,
+              "owner": "legacy-town.canonical-terrain.v1:town-street",
+              "topH": 12.772646459340812,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 312.1709999999943,
+              "height": 12.882,
+              "owner": "uw.town.town-core.town-fill-north.01.i01:uw.town.town-core.town-fill-north.01:floor:1969",
+              "topH": 12.882,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 312.9839999999943,
+              "height": 12.882,
+              "owner": "uw.town.town-core.town-fill-north.01.i01:uw.town.town-core.town-fill-north.01:floor:1969",
+              "topH": 12.882,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 313.7962499999943,
+              "height": 12.895783947705885,
+              "owner": "legacy-town.canonical-terrain.v1:town-core",
+              "topH": 12.895783947705885,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 314.6399999999943,
+              "height": 12.95096282958946,
+              "owner": "legacy-town.canonical-terrain.v1:town-core",
+              "topH": 12.95096282958946,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 315.4522499999943,
+              "height": 13.009033785581163,
+              "owner": "legacy-town.canonical-terrain.v1:town-core",
+              "topH": 13.009033785581163,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            },
+            {
+              "east": 223,
+              "north": 316.3267499999944,
+              "height": 13.076643770217437,
+              "owner": "legacy-town.canonical-terrain.v1:town-core",
+              "topH": 13.076643770217437,
+              "ownerBodyBlocked": false,
+              "playerBodyBlocked": false,
+              "blockersAtPose": []
+            }
+          ]
+        },
+        "jump": [
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12.031016227541299,
+            "grounded": false
+          },
+          {
+            "height": 12.060919643474483,
+            "grounded": false
+          },
+          {
+            "height": 12.090453239407667,
+            "grounded": false
+          },
+          {
+            "height": 12.12032370694898,
+            "grounded": false
+          },
+          {
+            "height": 12.206927657964776,
+            "grounded": false
+          },
+          {
+            "height": 12.263194353047389,
+            "grounded": false
+          },
+          {
+            "height": 12.317266496521873,
+            "grounded": false
+          },
+          {
+            "height": 12.344050804063185,
+            "grounded": false
+          },
+          {
+            "height": 12.369823059996369,
+            "grounded": false
+          },
+          {
+            "height": 12.39584044753767,
+            "grounded": false
+          },
+          {
+            "height": 12.471564130161596,
+            "grounded": false
+          },
+          {
+            "height": 12.49545120609478,
+            "grounded": false
+          },
+          {
+            "height": 12.519537433636081,
+            "grounded": false
+          },
+          {
+            "height": 12.542675849569266,
+            "grounded": false
+          },
+          {
+            "height": 12.565444445502449,
+            "grounded": false
+          },
+          {
+            "height": 12.588926384651879,
+            "grounded": false
+          },
+          {
+            "height": 12.633101608126374,
+            "grounded": false
+          },
+          {
+            "height": 12.69677055914217,
+            "grounded": false
+          },
+          {
+            "height": 12.716905315075353,
+            "grounded": false
+          },
+          {
+            "height": 12.737147702616655,
+            "grounded": false
+          },
+          {
+            "height": 12.757002010157965,
+            "grounded": false
+          },
+          {
+            "height": 12.776009266091148,
+            "grounded": false
+          },
+          {
+            "height": 12.813795961173762,
+            "grounded": false
+          },
+          {
+            "height": 12.831675717106945,
+            "grounded": false
+          },
+          {
+            "height": 12.849608104648247,
+            "grounded": false
+          },
+          {
+            "height": 12.867152412189558,
+            "grounded": false
+          },
+          {
+            "height": 12.88390466812274,
+            "grounded": false
+          },
+          {
+            "height": 12.900287104055916,
+            "grounded": false
+          },
+          {
+            "height": 12.948318506679842,
+            "grounded": false
+          },
+          {
+            "height": 12.978399041762456,
+            "grounded": false
+          },
+          {
+            "height": 12.992517457695639,
+            "grounded": false
+          },
+          {
+            "height": 13.006266053628822,
+            "grounded": false
+          },
+          {
+            "height": 13.020287992778254,
+            "grounded": false
+          },
+          {
+            "height": 13.033278908711436,
+            "grounded": false
+          },
+          {
+            "height": 13.070602859727233,
+            "grounded": false
+          },
+          {
+            "height": 13.082372167268542,
+            "grounded": false
+          },
+          {
+            "height": 13.093486923201723,
+            "grounded": false
+          },
+          {
+            "height": 13.1042318591349,
+            "grounded": false
+          },
+          {
+            "height": 13.115103618284337,
+            "grounded": false
+          },
+          {
+            "height": 13.125329845825641,
+            "grounded": false
+          },
+          {
+            "height": 13.134938261758824,
+            "grounded": false
+          },
+          {
+            "height": 13.161949712774621,
+            "grounded": false
+          },
+          {
+            "height": 13.178170247857237,
+            "grounded": false
+          },
+          {
+            "height": 13.185523663790418,
+            "grounded": false
+          },
+          {
+            "height": 13.192838462939854,
+            "grounded": false
+          },
+          {
+            "height": 13.199277727264908,
+            "grounded": false
+          },
+          {
+            "height": 13.205660114806214,
+            "grounded": false
+          },
+          {
+            "height": 13.217131678280705,
+            "grounded": false
+          },
+          {
+            "height": 13.222836672254516,
+            "grounded": false
+          },
+          {
+            "height": 13.227087661755192,
+            "grounded": false
+          },
+          {
+            "height": 13.231649600904625,
+            "grounded": false
+          },
+          {
+            "height": 13.235620516837807,
+            "grounded": false
+          },
+          {
+            "height": 13.245444467853604,
+            "grounded": false
+          },
+          {
+            "height": 13.250068531328093,
+            "grounded": false
+          },
+          {
+            "height": 13.2518309188694,
+            "grounded": false
+          },
+          {
+            "height": 13.253205226410708,
+            "grounded": false
+          },
+          {
+            "height": 13.254191453952016,
+            "grounded": false
+          },
+          {
+            "height": 13.254789601493323,
+            "grounded": false
+          },
+          {
+            "height": 13.254291320900993,
+            "grounded": false
+          },
+          {
+            "height": 13.2533556284423,
+            "grounded": false
+          },
+          {
+            "height": 13.252031855983608,
+            "grounded": false
+          },
+          {
+            "height": 13.25036527191679,
+            "grounded": false
+          },
+          {
+            "height": 13.248274579458098,
+            "grounded": false
+          },
+          {
+            "height": 13.245859335391279,
+            "grounded": false
+          },
+          {
+            "height": 13.243001722932586,
+            "grounded": false
+          },
+          {
+            "height": 13.22779998148969,
+            "grounded": false
+          },
+          {
+            "height": 13.223129737422871,
+            "grounded": false
+          },
+          {
+            "height": 13.217962124964181,
+            "grounded": false
+          },
+          {
+            "height": 13.212406432505487,
+            "grounded": false
+          },
+          {
+            "height": 13.206462660046796,
+            "grounded": false
+          },
+          {
+            "height": 13.200286075979976,
+            "grounded": false
+          },
+          {
+            "height": 13.193739671913157,
+            "grounded": false
+          },
+          {
+            "height": 13.186650139454464,
+            "grounded": false
+          },
+          {
+            "height": 13.179355075387647,
+            "grounded": false
+          },
+          {
+            "height": 13.171114826145205,
+            "grounded": false
+          },
+          {
+            "height": 13.16265034529464,
+            "grounded": false
+          },
+          {
+            "height": 13.136192013094186,
+            "grounded": false
+          },
+          {
+            "height": 13.116457236568673,
+            "grounded": false
+          },
+          {
+            "height": 13.106149492501853,
+            "grounded": false
+          },
+          {
+            "height": 13.095471928435037,
+            "grounded": false
+          },
+          {
+            "height": 13.084150475976342,
+            "grounded": false
+          },
+          {
+            "height": 13.072440943517648,
+            "grounded": false
+          },
+          {
+            "height": 13.047857638600265,
+            "grounded": false
+          },
+          {
+            "height": 13.03560570292532,
+            "grounded": false
+          },
+          {
+            "height": 13.022362330466631,
+            "grounded": false
+          },
+          {
+            "height": 13.008401589616062,
+            "grounded": false
+          },
+          {
+            "height": 12.994711345549241,
+            "grounded": false
+          },
+          {
+            "height": 12.980651281482428,
+            "grounded": false
+          },
+          {
+            "height": 12.965864829023733,
+            "grounded": false
+          },
+          {
+            "height": 12.903231747580834,
+            "grounded": false
+          },
+          {
+            "height": 12.886514135122146,
+            "grounded": false
+          },
+          {
+            "height": 12.86940844266345,
+            "grounded": false
+          },
+          {
+            "height": 12.852756506988506,
+            "grounded": false
+          },
+          {
+            "height": 12.834463086137943,
+            "grounded": false
+          },
+          {
+            "height": 12.816641682071122,
+            "grounded": false
+          },
+          {
+            "height": 12.798450458004302,
+            "grounded": false
+          },
+          {
+            "height": 12.77897453715374,
+            "grounded": false
+          },
+          {
+            "height": 12.759558844695045,
+            "grounded": false
+          },
+          {
+            "height": 12.740231100628224,
+            "grounded": false
+          },
+          {
+            "height": 12.720048488169537,
+            "grounded": false
+          },
+          {
+            "height": 12.679022551644021,
+            "grounded": false
+          },
+          {
+            "height": 12.635959246726639,
+            "grounded": false
+          },
+          {
+            "height": 12.614376502659818,
+            "grounded": false
+          },
+          {
+            "height": 12.592423938593006,
+            "grounded": false
+          },
+          {
+            "height": 12.56955248613431,
+            "grounded": false
+          },
+          {
+            "height": 12.546292953675612,
+            "grounded": false
+          },
+          {
+            "height": 12.474771904691409,
+            "grounded": false
+          },
+          {
+            "height": 12.449969292232723,
+            "grounded": false
+          },
+          {
+            "height": 12.425382888165903,
+            "grounded": false
+          },
+          {
+            "height": 12.399813355707206,
+            "grounded": false
+          },
+          {
+            "height": 12.374478291640397,
+            "grounded": false
+          },
+          {
+            "height": 12.347510050789824,
+            "grounded": false
+          },
+          {
+            "height": 12.321417306723003,
+            "grounded": false
+          },
+          {
+            "height": 12.211316145280115,
+            "grounded": false
+          },
+          {
+            "height": 12.183347241213294,
+            "grounded": false
+          },
+          {
+            "height": 12.154312708754597,
+            "grounded": false
+          },
+          {
+            "height": 12.124890096295912,
+            "grounded": false
+          },
+          {
+            "height": 12.09579369222909,
+            "grounded": false
+          },
+          {
+            "height": 12.065604159770393,
+            "grounded": false
+          },
+          {
+            "height": 12.035759095703584,
+            "grounded": false
+          },
+          {
+            "height": 12.004802643244886,
+            "grounded": false
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          },
+          {
+            "height": 12,
+            "grounded": true
+          }
+        ],
+        "errors": [],
+        "httpErrors": [],
+        "firstReadyMs": 10653.299999998882,
+        "backend": "webgpu"
+      }
+    }
+  }
+}

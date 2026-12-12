@@ -1,0 +1,80 @@
+{
+  "revision": "c88d153a6a71d5aa663f68db1a5025b10391909b",
+  "base": "https://town.disdorqin.cn:8443",
+  "result": [
+    {
+      "path": "/releasez",
+      "sha256": "2cc7d1c229291d7b7ad9f07a9cefd5429a508cc768ae4e7c55aff4503e9031be",
+      "decodedBytes": 53,
+      "encoding": null,
+      "headerBytes": "53",
+      "expected": null,
+      "matchesGit": null,
+      "text": "town-preview c88d153a6a71d5aa663f68db1a5025b10391909b"
+    },
+    {
+      "path": "/healthz",
+      "sha256": "2cc7d1c229291d7b7ad9f07a9cefd5429a508cc768ae4e7c55aff4503e9031be",
+      "decodedBytes": 53,
+      "encoding": null,
+      "headerBytes": null,
+      "expected": null,
+      "matchesGit": null,
+      "text": "town-preview c88d153a6a71d5aa663f68db1a5025b10391909b"
+    },
+    {
+      "path": "/",
+      "sha256": "2c2b07d02774d8547d3b1426864797cd11d5696fdda7345d4ebc69e505acd120",
+      "decodedBytes": 21852,
+      "encoding": "gzip",
+      "headerBytes": null,
+      "expected": null,
+      "matchesGit": null
+    },
+    {
+      "path": "/assets/v4-slice-CY3eHTxE.js",
+      "sha256": "030218c5b6d0b6a261a840c8512bdbd3ead26b86b2af8ac918a6fe341df93a58",
+      "decodedBytes": 3002665,
+      "encoding": "gzip",
+      "headerBytes": null,
+      "expected": null,
+      "matchesGit": null
+    },
+    {
+      "path": "/vertical-slice/legacy-world.registry.json",
+      "sha256": "84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a",
+      "decodedBytes": 83076,
+      "encoding": "gzip",
+      "headerBytes": null,
+      "expected": "84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a",
+      "matchesGit": true
+    },
+    {
+      "path": "/vertical-slice/runtime/Scene_tavern-local.glb",
+      "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b",
+      "decodedBytes": 16371592,
+      "encoding": "gzip",
+      "headerBytes": null,
+      "expected": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b",
+      "matchesGit": true
+    },
+    {
+      "path": "/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb",
+      "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d",
+      "decodedBytes": 26885880,
+      "encoding": "gzip",
+      "headerBytes": null,
+      "expected": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d",
+      "matchesGit": true
+    },
+    {
+      "path": "/vertical-slice/glb/uw.town.town-core.town-fill-pinewood.01.glb",
+      "sha256": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab",
+      "decodedBytes": 4178044,
+      "encoding": "gzip",
+      "headerBytes": null,
+      "expected": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab",
+      "matchesGit": true
+    }
+  ]
+}

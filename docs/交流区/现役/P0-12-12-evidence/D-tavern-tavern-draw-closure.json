@@ -1,0 +1,113 @@
+{
+  "arms": [
+    {
+      "pose": "outside",
+      "mode": "fixed",
+      "phase": "day",
+      "player": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "colliders": 122,
+      "captureDraws": 96,
+      "rawDraws": 0,
+      "rawEnabled": false,
+      "detachedEnabled": 0
+    },
+    {
+      "pose": "outside",
+      "mode": "both",
+      "phase": "day",
+      "player": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "colliders": 122,
+      "captureDraws": 239,
+      "rawDraws": 100,
+      "rawEnabled": true,
+      "detachedEnabled": 63
+    },
+    {
+      "pose": "outside",
+      "mode": "restored",
+      "phase": "day",
+      "player": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "colliders": 122,
+      "captureDraws": 96,
+      "rawDraws": 0,
+      "rawEnabled": false,
+      "detachedEnabled": 0
+    },
+    {
+      "pose": "interior",
+      "mode": "fixed",
+      "phase": "day",
+      "player": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "colliders": 122,
+      "captureDraws": 81,
+      "rawDraws": 0,
+      "rawEnabled": false,
+      "detachedEnabled": 0
+    },
+    {
+      "pose": "interior",
+      "mode": "both",
+      "phase": "day",
+      "player": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "colliders": 122,
+      "captureDraws": 81,
+      "rawDraws": 85,
+      "rawEnabled": true,
+      "detachedEnabled": 63
+    },
+    {
+      "pose": "interior",
+      "mode": "restored",
+      "phase": "day",
+      "player": {
+        "east": 223,
+        "north": 180,
+        "height": 12,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "colliders": 122,
+      "captureDraws": 81,
+      "rawDraws": 0,
+      "rawEnabled": false,
+      "detachedEnabled": 0
+    }
+  ],
+  "errors": []
+}

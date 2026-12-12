@@ -1,0 +1,34 @@
+{
+  "release": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+  "entry": "/town-blockout.html",
+  "seeded": false,
+  "arms": [
+    {
+      "name": "desktop",
+      "errors": [],
+      "join": {
+        "persistent": true,
+        "domain": "town",
+        "revision": 0
+      },
+      "front": "one-station",
+      "corrections": [],
+      "feet": [],
+      "entryMs": 13040,
+      "version": "客户端 dbd2c6e0 · 服务器 dbd2c6e0 · 版本一致",
+      "render": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvas": [
+          1280,
+          720
+        ],
+        "frames": 12,
+        "draws": 537,
+        "triangles": 1655760,
+        "position": "东 223.0 m · 北 180.0 m · 行走"
+      },
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
