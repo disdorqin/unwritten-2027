@@ -202,6 +202,62 @@
       "run": "run-b76512dd53b34432b1f44baf03646502",
       "sha256": "0e7a7e2899361d2bb76275e57079e98ac8a7a07ad633a5d3dffeeac8da496633",
       "bytes": 187059
+    },
+    {
+      "file": "A-camera-entry.json",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "bb43be17b4aa0337f21bdfec0cf69f72389be0aa35338c61fbce3540722d610f",
+      "bytes": 3284,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "A-camera-birth-0.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "063568816d45a0c596419a1f5a2af809ffedc25062dc2b278354b7cf176c7676",
+      "bytes": 446142,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "A-camera-birth-90.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "8542c970de8749bdb6782df4d0a8488666d9986fe1180c7a5efe09ded04e1872",
+      "bytes": 177421,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "A-camera-birth-180.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "0d89fff3ba9160ed9a13f7fc8702b4b38b34b6c072dbbd6b3a5acc204f92d4ce",
+      "bytes": 91185,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "A-camera-birth-270.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "bd5907a288020108090a8384ddf696c1aa881e86f2deeb2c81932acc4741253e",
+      "bytes": 159357,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "A-camera-tavern-exterior.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "51c2d5dc8e3c4bad7b0bb1deb36719d1d6600dc8005b14ac074188cabea83bc6",
+      "bytes": 125766,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
+    },
+    {
+      "file": "A-camera-tavern-interior.png",
+      "revision": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+      "run": "run-1398b031e4a94c61a166c027f4d00efc",
+      "sha256": "722c048986bafc2ee113021c254eb0010b87c7ad4818c469bd4e48f8da5c83b2",
+      "bytes": 246539,
+      "scope": "disposable fixed-view instrumentation, official renderer/Presence; not ordinary full traversal"
     }
   ],
   "measurements": {
