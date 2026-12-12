@@ -82,7 +82,7 @@ import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
-import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors} from './world/mounted-mountain-route';
+import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors} from './world/mounted-mountain-route';
 import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
 import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
 import {loadQ1RearArt} from './world/rear-art-intake';
@@ -838,7 +838,17 @@ async function main(): Promise<void> {
       loader.indexVerifiedSelection(m);
       returnGeometry=m.returnGeometry;returnDraw=createReturnCageDraw(m.returnGeometry,e=>say(state,'原返井机械绑定失败：'+String(e)));westReady=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'西部原始资源未就绪：'+String(e));});
-    const tryMountainIntake=mountainIntakeGate(()=>loadMountedMountainRoute({signal:mountainAbort.signal}),m=>{
+    let frontRidge:ReturnType<typeof loadMountedFrontRidge>|undefined;
+    const ensureFrontRidge=()=>frontRidge??=(loadMountedFrontRidge({signal:mountainAbort.signal}).then(front=>{
+      mountainAbort.signal.throwIfAborted();
+      loader.indexVerifiedSelection({registry:front.registry,visualDependencies:front.pins,sourceGridSurfaces:front.surfaces});
+      ridgeVisualOwnership=front;
+      return front;
+    }).catch(e=>{frontRidge=undefined;throw e;}));
+    const tryFrontRidge=mountainIntakeGate(ensureFrontRidge,()=>{},e=>{
+      if(!mountainAbort.signal.aborted)say(state,'前山远景未就绪：'+String(e));
+    });
+    const tryMountainIntake=mountainIntakeGate(async()=>loadMountedMountainRoute({signal:mountainAbort.signal},await ensureFrontRidge()),m=>{
       if(mountainAbort.signal.aborted)return;
       // C's atomic registry admission keeps a failed index from leaving
       // partial pins/source-grid providers in the sole Host's next retry.
@@ -856,6 +866,8 @@ async function main(): Promise<void> {
     let rearArtReady=false,rearArtBusy=false,rearArtRetryAt=0;
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
       if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
+      else if(normalMountain&&legacyFinal&&domain==='town'&&state.startupViewGate==='released'&&
+        worldGroundReady&&!deviceWasLost&&!document.hidden&&!mountainAbort.signal.aborted)void tryFrontRidge(performance.now());
       if(normalMountain&&domain==='summit'&&ownsMountainStep&&!mountainAbort.signal.aborted)void tryWorkshopIntake(performance.now());
       if(!normalMountain||domain!=='summit'||!ownsMountainStep||rearArtReady||rearArtBusy||mountainAbort.signal.aborted||performance.now()<rearArtRetryAt)return;
       rearArtBusy=true;

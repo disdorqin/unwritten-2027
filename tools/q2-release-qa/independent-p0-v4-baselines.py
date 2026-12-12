@@ -50,7 +50,7 @@ text = text.replace("resolve('../window-b/node_modules/playcanvas')", "resolve('
 text, n = re.subn(
     r"\.\.\.\(.*?\),'--output'",
     "'tests/browser/p0-independent-birth.spec.ts',"
-    + ("'tests/browser/a-p0-lighthouse-shard.spec.ts'," if case == "D" else "")
+    + ("'tests/browser/a-p0-lighthouse-shard.spec.ts','tests/browser/p0-independent-front-ridge.spec.ts'," if case == "D" else "")
     + "'--output'",
     text,
 )

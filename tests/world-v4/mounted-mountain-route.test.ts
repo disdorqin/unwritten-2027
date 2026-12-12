@@ -7,7 +7,7 @@ import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
 import {LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE as pin} from '../../src/client/engine/physics/legacy-front-ridge';
-import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from '../../src/client/engine/world/mounted-mountain-route';
+import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from '../../src/client/engine/world/mounted-mountain-route';
 import {loadCandidateRegistry,loadCandidateVisualDependencies} from '../../src/client/engine/world/candidate-registry';
 import {FULL_UNDERGROUND_PIN} from '../../src/client/engine/world/closed-full-underground-intake';
 test('original natural walking step is shortened only on its proper crossing plane and direction',()=>{
@@ -43,6 +43,23 @@ test('ordinary host combines pinned original V and S; two wire domains share unc
  assert.equal(rearSurface.sample(300,673),null);
  assert.equal(at('town').length,1);assert.deepEqual(at('town'),at('mountain'));
  for(const c of r.registry.chunks.filter(c=>c.chunkId.startsWith('front-r2/'))){assert.equal(c.assets![0].visual.lods.length,3);assert(r.surfaces.has(c.chunkId));for(const l of c.assets![0].visual.lods)assert(r.pins.has(l.uri));}
+});
+
+test('early front-ridge V/S and the original route form disjoint admissions with no early gate or hall',async()=>{
+ const reads:string[]=[];
+ const options={fetchBytes:async(uri:string)=>{const path=uri.split('?')[0]!;reads.push(path);return Uint8Array.from(await readFile('public'+path)).buffer;}};
+ const front=await loadMountedFrontRidge(options);
+ assert.equal(reads.length,2);
+ assert(front.registry.chunks.length>70);
+ assert(front.registry.chunks.every(c=>c.chunkId.startsWith('front-r2/')&&front.surfaces.has(c.chunkId)));
+ const rest=await loadMountedMountainRoute(options,front);
+ assert.equal(reads.filter(p=>p===pin.supportUri).length,1);
+ assert(rest.registry.chunks.some(c=>c.chunkId==='original-rear-fixed-frame/gate'));
+ assert(!rest.registry.chunks.some(c=>front.surfaces.has(c.chunkId)));
+ assert(rest.ownsRidgeCell===front.ownsRidgeCell);
+ const complete=await loadMountedMountainRoute(options);
+ const ids=(cs:typeof complete.registry.chunks)=>cs.map(c=>c.chunkId).sort();
+ assert.deepEqual(ids([...front.registry.chunks,...rest.registry.chunks]),ids(complete.registry.chunks));
 });
 
 test('mounted original ridge shared binary is budgeted once across domains and LODs; inline gates are blocker-only',async()=>{

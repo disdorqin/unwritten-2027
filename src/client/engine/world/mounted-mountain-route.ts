@@ -47,11 +47,8 @@ export function mountainIntakeGate<T>(load:()=>Promise<T>,install:(value:T)=>voi
  };
 }
 
-export async function loadMountedMountainRoute(options:Parameters<typeof loadOriginalFrontRidgeConnector>[0]={}){
- const [front,hall,...rear]=await Promise.all([loadOriginalFrontRidgeConnector(options),loadCandidateRegistry(ORIGINAL_RAILWAY_HALL_PIN,options),loadOriginalRearGround(options),loadOriginalRearEntry(options),loadOriginalRearNorthWall(options)] as const);
- const pins=new Map<string,readonly VerifiedVisualPin[]>(front.visualDependencies);
- for(const p of hall.envelope.resources)if(p.kind==='V')pins.set(p.uri,[Object.freeze({...p})]);
- for(const s of rear)for(const [uri,v] of s.visualDependencies)pins.set(uri,v);
+export async function loadMountedFrontRidge(options:Parameters<typeof loadOriginalFrontRidgeConnector>[0]={}){
+ const front=await loadOriginalFrontRidgeConnector(options);
  const chunks:CompiledChunk[]=[],surfaces=new Map<string,SupportSurfaceProvider>();
  for(const t of front.manifest.tiles){
   // The same physical tile straddling N650 has one V/S placement per wire domain,
@@ -67,15 +64,29 @@ export async function loadMountedMountainRoute(options:Parameters<typeof loadOri
     instances:[{instanceId,assetId,chunkId:id,domainId:domain,transform:t.transform}]});
   }
  }
- for(const frame of [originalFixedTerraceFrame(),originalRearGateFrame()]){
-  chunks.push(frame.chunk);surfaces.set(frame.chunk.chunkId,frame.surface);pins.set(frame.pin.uri,[frame.pin]);
- }
- const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-route',chunks:[...chunks,...hall.registry.chunks,...rear.flatMap(s=>s.registry.chunks)],
-  sharedAssets:Object.assign({},hall.registry.sharedAssets,...rear.map(s=>s.registry.sharedAssets)),sharedAssetDigests:Object.assign({},hall.registry.sharedAssetDigests,...rear.map(s=>s.registry.sharedAssetDigests))};
+ const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-front-ridge',chunks};
  const ownsFrontAt=(p:Foot)=>{
   const hit=front.support.sample(p.east,p.north);
   return !!hit&&Math.abs(hit.heightH-p.height)<=.45;
  };
  const townRidgeOwners=front.manifest.tiles.filter(t=>t.scope.south<=a31OutdoorMountainNorth).map(t=>({id:'front-r2/town/'+t.id,scope:t.scope}));
- return {registry,surfaces,pins,ownsFrontAt,ownsRidgeCell:front.support.ownsCell,townRidgeOwners};
+ return {registry,surfaces,pins:front.visualDependencies,ownsFrontAt,ownsRidgeCell:front.support.ownsCell,townRidgeOwners};
+}
+
+// Near-route admission still owns the hall, terrace, rear route and travel.
+// A host that has indexed the exact front selection passes it back so no V/S
+// publication is repeated; callers without one get the same combined closure.
+export async function loadMountedMountainRoute(options:Parameters<typeof loadOriginalFrontRidgeConnector>[0]={},indexedFront?:Awaited<ReturnType<typeof loadMountedFrontRidge>>){
+ const [front,hall,...rear]=await Promise.all([indexedFront??loadMountedFrontRidge(options),loadCandidateRegistry(ORIGINAL_RAILWAY_HALL_PIN,options),loadOriginalRearGround(options),loadOriginalRearEntry(options),loadOriginalRearNorthWall(options)] as const);
+ const pins=new Map<string,readonly VerifiedVisualPin[]>(indexedFront?[]:front.pins);
+ for(const p of hall.envelope.resources)if(p.kind==='V')pins.set(p.uri,[Object.freeze({...p})]);
+ for(const s of rear)for(const [uri,v] of s.visualDependencies)pins.set(uri,v);
+ const chunks:CompiledChunk[]=indexedFront?[]:front.registry.chunks.slice();
+ const surfaces=new Map<string,SupportSurfaceProvider>(indexedFront?[]:front.surfaces);
+ for(const frame of [originalFixedTerraceFrame(),originalRearGateFrame()]){
+  chunks.push(frame.chunk);surfaces.set(frame.chunk.chunkId,frame.surface);pins.set(frame.pin.uri,[frame.pin]);
+ }
+ const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-route',chunks:[...chunks,...hall.registry.chunks,...rear.flatMap(s=>s.registry.chunks)],
+  sharedAssets:Object.assign({},hall.registry.sharedAssets,...rear.map(s=>s.registry.sharedAssets)),sharedAssetDigests:Object.assign({},hall.registry.sharedAssetDigests,...rear.map(s=>s.registry.sharedAssetDigests))};
+ return {...front,registry,surfaces,pins};
 }
