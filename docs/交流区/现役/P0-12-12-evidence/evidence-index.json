@@ -293,6 +293,20 @@
       "run": "run-319433696d22416ea964c6e06e8e07f2",
       "sha256": "52b35b9d9403ea6cd2ba3008fbc15a8932225956529a547525f77b01446a320e",
       "bytes": 1428
+    },
+    {
+      "file": "west-original-support-ab.json",
+      "revision": "ee342cffcb9a415724a7dfc2f20ed3653acf5bfa",
+      "run": "run-310e97f9e0b7414c97cdbcf4f19b9f7d",
+      "sha256": "1b9fc0b4980be54b79e82de3c51e119fe9b521dc9bb31a446ca867810973905f",
+      "bytes": 7183
+    },
+    {
+      "file": "west-ordinary-roundtrip.json",
+      "revision": "ee342cffcb9a415724a7dfc2f20ed3653acf5bfa",
+      "run": "run-07e0c7f1945c4b55bd90c99e4de49b4c",
+      "sha256": "e91804f9636ae5eba0db07fd6fc1db8c26a636476f4beec14a9d2e213c86582c",
+      "bytes": 1768
     }
   ],
   "measurements": {

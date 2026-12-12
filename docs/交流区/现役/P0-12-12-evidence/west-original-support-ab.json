@@ -1,0 +1,240 @@
+{
+  "scope": "Natural staged westward walking and local support, not remote certification or seam crossing",
+  "runs": [
+    {
+      "revision": "543ea4555ff8d9285a2bfb3f4971b35495c6b073",
+      "run": "run-f68695d1c8d1467c828633407deb569f",
+      "clientBuiltEntry": "v4-slice.html",
+      "domainTransferAttempted": false,
+      "stages": [
+        {
+          "targetEast": 185,
+          "reached": 185.25665517739853,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 164,
+          "reached": 163.9776769677883,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 145,
+          "reached": 145.38568517127533,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 120,
+          "reached": 120.07705394272612,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 101,
+          "reached": 101.36159291861391,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 82,
+          "reached": 82.39413116124948,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 64,
+          "reached": 63.95753228512804,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 48,
+          "reached": null,
+          "firstMissingSample": 57.95753228512804
+        }
+      ],
+      "final": {
+        "pose": {
+          "east": 63.95753228512804,
+          "north": 180.07942102076166,
+          "height": 10,
+          "yaw": 5.793185307179556,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "ready": true,
+        "blocked": 0,
+        "log": [
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false"
+        ]
+      },
+      "httpErrors": [],
+      "javascriptErrors": [],
+      "firstGapNeighborhood": [
+        {
+          "east": 63.95753228512804,
+          "owner": "legacy-town.canonical-terrain.v1:town-street",
+          "height": 10
+        },
+        {
+          "east": 62.95753228512804,
+          "owner": "legacy-town.canonical-terrain.v1:town-street",
+          "height": 10
+        },
+        {
+          "east": 61.95753228512804,
+          "owner": "uw.town.town-street.street-props.01.i01:uw.town.town-street.street-props.01:floor:24",
+          "height": 10
+        },
+        {
+          "east": 60.95753228512804,
+          "owner": "uw.town.town-street.street-props.01.i01:uw.town.town-street.street-props.01:floor:24",
+          "height": 10
+        },
+        {
+          "east": 59.95753228512804,
+          "owner": "uw.town.town-street.original-town-walk.01.i01:uw.town.town-street.original-town-walk.01:floor:29",
+          "height": 10
+        },
+        {
+          "east": 58.95753228512804,
+          "owner": "uw.town.town-street.original-town-walk.01.i01:uw.town.town-street.original-town-walk.01:floor:29",
+          "height": 10
+        },
+        {
+          "east": 57.95753228512804,
+          "owner": null,
+          "height": null
+        },
+        {
+          "east": 56.95753228512804,
+          "owner": null,
+          "height": null
+        },
+        {
+          "east": 55.95753228512804,
+          "owner": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "revision": "ee342cffcb9a415724a7dfc2f20ed3653acf5bfa",
+      "run": "run-310e97f9e0b7414c97cdbcf4f19b9f7d",
+      "clientBuiltEntry": "v4-slice.html",
+      "domainTransferAttempted": false,
+      "stages": [
+        {
+          "targetEast": 185,
+          "reached": 185.25514962713348,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 164,
+          "reached": 164.03992139370033,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 145,
+          "reached": 145.3864351868486,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 120,
+          "reached": 120.04555396852498,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 101,
+          "reached": 101.36084170501623,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 82,
+          "reached": 82.39563035351512,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 64,
+          "reached": 64.17985085971205,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 48,
+          "reached": 48.341285829863,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 24,
+          "reached": 24.032334515968987,
+          "firstMissingSample": null
+        },
+        {
+          "targetEast": 8,
+          "reached": 8.346115520408981,
+          "firstMissingSample": null
+        }
+      ],
+      "final": {
+        "pose": {
+          "east": 8.346115520408981,
+          "north": 180.0005690722442,
+          "height": 12.406178367617638,
+          "yaw": 4.707185307179564,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "ready": false,
+        "blocked": 0,
+        "log": [
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false",
+          "event: world-domain-motion-status / awaiting-ground-support / certified=false"
+        ]
+      },
+      "httpErrors": [],
+      "javascriptErrors": [],
+      "performance": {
+        "backend": "webgl2",
+        "software": false,
+        "frames": 4096,
+        "gpuSamples": 4096,
+        "frameMs": {
+          "p50": 4.19999999999709,
+          "p95": 4.299999999999272,
+          "p99": 4.30000000000291,
+          "max": 212.5
+        },
+        "cpuUpdateMs": {
+          "p50": 0.6999999992549419,
+          "p95": 2.099999997764826,
+          "p99": 2.599999997764826,
+          "max": 5.800000000745058
+        },
+        "cpuRenderMs": {
+          "p50": 0.8999999985098839,
+          "p95": 1.300000000745058,
+          "p99": 1.5,
+          "max": 212.10000000149012
+        },
+        "gpuMs": {
+          "p50": 0.8601599999999999,
+          "p95": 1.562624,
+          "p99": 2.459648,
+          "max": 10.031104
+        }
+      },
+      "finalSupport": {
+        "east": 8,
+        "owner": "legacy-town.canonical-terrain.v1:original-town-west-approach",
+        "height": 12.370295524597168
+      },
+      "performanceScope": "Headless hardware WebGL2, rolling last 4096 samples for this run only; no final release, mobile or comparative claim"
+    }
+  ]
+}

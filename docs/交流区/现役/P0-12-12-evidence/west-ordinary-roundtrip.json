@@ -1,0 +1,78 @@
+{
+  "revision": "ee342cffcb9a415724a7dfc2f20ed3653acf5bfa",
+  "run": "run-07e0c7f1945c4b55bd90c99e4de49b4c",
+  "scope": "Ordinary visitor; trusted keyboard/mouse, original server authority, no seeded checkpoint or pointer lock. West entry and return only; not bottom of crater or checkpoint reload.",
+  "sameVisitor": true,
+  "http": [],
+  "errors": [],
+  "start": {
+    "domain": "town",
+    "revision": 0,
+    "pose": {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    "ready": true,
+    "blocked": 0
+  },
+  "before": {
+    "domain": "town",
+    "revision": 0,
+    "pose": {
+      "east": 0.6858019908291602,
+      "north": 179.99693736814228,
+      "height": 11.792963575482553,
+      "yaw": 4.711185307179569,
+      "pitch": 0,
+      "grounded": true
+    },
+    "ready": true,
+    "blocked": 0
+  },
+  "entered": {
+    "domain": "west",
+    "revision": 1,
+    "pose": {
+      "east": -1.4369989590163454,
+      "north": 179.99827032202194,
+      "height": 11.737138671769593,
+      "yaw": 4.711185307179569,
+      "pitch": 0,
+      "grounded": true
+    },
+    "ready": true,
+    "blocked": 0
+  },
+  "west": {
+    "domain": "west",
+    "revision": 1,
+    "pose": {
+      "east": -8.9032142058196,
+      "north": 179.99977733011224,
+      "height": 11.446573264031738,
+      "yaw": 4.719185307179565,
+      "pitch": 0,
+      "grounded": true
+    },
+    "ready": true,
+    "blocked": 0
+  },
+  "returned": {
+    "domain": "town",
+    "revision": 2,
+    "pose": {
+      "east": 7.843491193797221,
+      "north": 180.00099599585926,
+      "height": 12.354889395178459,
+      "yaw": 1.5739999999999856,
+      "pitch": 0,
+      "grounded": true
+    },
+    "ready": false,
+    "blocked": 0
+  }
+}

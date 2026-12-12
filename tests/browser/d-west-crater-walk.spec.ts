@@ -96,7 +96,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    return out;
    }finally{timer?.span('harness.astar',t);}
   },{seamNorth,targetEast});
-  if(process.env.UW4_WEST_STAGED_PROBE==='1'){
+  if(process.env.UW4_WEST_STAGED_PROBE!=='0'&&process.env.UW4_WEST_STAGED_PROBE!==undefined){
     type Motion=Awaited<ReturnType<typeof readMotion>>;
     const stages:{targetEast:number;route:Awaited<ReturnType<typeof planTo>>;
       supportFront:{east:number;owner:string|null;height:number|null}[];before:Motion;after?:Motion}[]=[];
@@ -120,11 +120,12 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
     const stops=stages.map(a=>({target:a.targetEast,reached:a.after?.pose.east??null,firstNoSupport:a.supportFront.find(p=>!p.owner)?.east??null}));
     console.log('WEST_STAGED '+JSON.stringify(stops));
     expect(stops.every(stage=>stage.reached!==null),'staged ordinary west approach').toBe(true);
-    return;
+    if(process.env.UW4_WEST_STAGED_PROBE==='1')return;
+  }else{
+    const route=await planTo(8);
+    evidence.route=route;expect(route.length,'original terrain route').toBeGreaterThan(1);
+    for(const p of route.slice(1))await walkTo(p.east,p.north,.2);
   }
-  const route=await planTo(8);
-  evidence.route=route;expect(route.length,'original terrain route').toBeGreaterThan(1);
-  for(const p of route.slice(1))await walkTo(p.east,p.north,.2);
   await expect.poll(async()=> (await read())?.report.filter((r:any)=>r.id.startsWith('original-west/')).length,{timeout:10000}).toBe(50);
   await walkTo(.6,seamNorth,.12);
   evidence.before=await read();
