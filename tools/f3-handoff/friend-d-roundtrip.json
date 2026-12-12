@@ -1,0 +1,313 @@
+{
+  "base": "95b3a3fc570628d934d41ee8eb628228017fb1a1",
+  "sameVisitor": true,
+  "start": {
+    "east": 223,
+    "north": 180,
+    "height": 12,
+    "yaw": 0,
+    "pitch": 0,
+    "grounded": true
+  },
+  "transfers": [
+    {
+      "domain": "west",
+      "revision": 1
+    },
+    {
+      "domain": "underground/mine",
+      "revision": 2
+    },
+    {
+      "domain": "west",
+      "revision": 3
+    },
+    {
+      "domain": "town",
+      "revision": 4
+    }
+  ],
+  "mine": {
+    "floor": {
+      "domain": "west",
+      "revision": 1,
+      "connected": true,
+      "pose": {
+        "east": -135.80119226882192,
+        "north": 193.47731970941405,
+        "height": -24.221070130799507,
+        "yaw": 2.052444078461285,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/-1:-1.root:uw.crater.q1-crater.region.-1.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": false,
+      "offers": [],
+      "locked": false,
+      "label": ""
+    },
+    "handle": {
+      "domain": "west",
+      "revision": 1,
+      "connected": true,
+      "pose": {
+        "east": -121.09279513215772,
+        "north": 181.73870508783764,
+        "height": -24.22269,
+        "yaw": 1.7424440784612898,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/0:-1.root:uw.crater.q1-crater.region.0.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": false,
+      "offers": [],
+      "locked": false,
+      "label": ""
+    },
+    "open": {
+      "domain": "west",
+      "revision": 1,
+      "connected": true,
+      "pose": {
+        "east": -121.09279513215772,
+        "north": 181.73870508783764,
+        "height": -24.22269,
+        "yaw": 1.7424440784612898,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/0:-1.root:uw.crater.q1-crater.region.0.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": true,
+      "offers": [],
+      "locked": false,
+      "label": ""
+    },
+    "first-shaft-board": {
+      "domain": "west",
+      "revision": 1,
+      "connected": true,
+      "pose": {
+        "east": -120.05744652459121,
+        "north": 182.65109385410457,
+        "height": -24.222689999999997,
+        "yaw": 0.8484440784612914,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/0:-1.root:uw.crater.q1-crater.region.0.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": true,
+      "offers": [
+        {
+          "kind": "first-shaft",
+          "mode": "board",
+          "target": "underground/mine"
+        }
+      ],
+      "locked": false,
+      "label": "E · 乘坐升降笼"
+    },
+    "first-shaft-receipt": {
+      "domain": "west",
+      "revision": 1,
+      "connected": true,
+      "pose": {
+        "east": -120.05744652459121,
+        "north": 182.65109385410457,
+        "height": -24.222689999999997,
+        "yaw": 0.8484440784612914,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/0:-1.root:uw.crater.q1-crater.region.0.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": true,
+      "offers": [],
+      "trip": "first-shaft",
+      "receipt": "first-shaft",
+      "target": "underground/mine",
+      "locked": true,
+      "label": "E · 确认受理抵达 underground/mine"
+    },
+    "first-shaft-land": {
+      "domain": "underground/mine",
+      "revision": 2,
+      "connected": true,
+      "pose": {
+        "east": -119,
+        "north": 189,
+        "height": -91.19999694824217,
+        "yaw": 0.8484960703218025,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-first-bed:original-first-fall-bed-r1",
+      "h": -91.19999694824217,
+      "blocked": 0,
+      "ready": true,
+      "offers": [],
+      "locked": false,
+      "label": ""
+    },
+    "return-shaft-board": {
+      "domain": "underground/mine",
+      "revision": 2,
+      "connected": true,
+      "pose": {
+        "east": -123.91830506845935,
+        "north": 178.5966864570623,
+        "height": -89.36658677871165,
+        "yaw": 1.5624960703218056,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-return-room:original-lower-return-receiving-room",
+      "h": -89.36658677871165,
+      "blocked": 0,
+      "ready": true,
+      "offers": [
+        {
+          "kind": "return-shaft",
+          "mode": "board",
+          "target": "west"
+        }
+      ],
+      "locked": false,
+      "label": "E · 乘坐升降笼"
+    },
+    "return-shaft-receipt": {
+      "domain": "underground/mine",
+      "revision": 2,
+      "connected": true,
+      "pose": {
+        "east": -123.91830506845935,
+        "north": 178.5966864570623,
+        "height": -89.36658677871165,
+        "yaw": 1.5624960703218056,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-return-room:original-lower-return-receiving-room",
+      "h": -89.36658677871165,
+      "blocked": 0,
+      "ready": true,
+      "offers": [],
+      "trip": "return-shaft",
+      "receipt": "return-shaft",
+      "target": "west",
+      "locked": true,
+      "label": "E · 确认受理抵达 west"
+    },
+    "return-shaft-land": {
+      "domain": "west",
+      "revision": 3,
+      "connected": true,
+      "pose": {
+        "east": -124.8922405728251,
+        "north": 178.91014327552406,
+        "height": -24.22269,
+        "yaw": 1.5624791478004996,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/0:-1.root:uw.crater.q1-crater.region.0.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": true,
+      "offers": [
+        {
+          "kind": "return-shaft",
+          "mode": "board",
+          "target": "underground/mine"
+        }
+      ],
+      "locked": false,
+      "label": "E · 乘坐升降笼"
+    },
+    "last": {
+      "domain": "west",
+      "revision": 3,
+      "connected": true,
+      "pose": {
+        "east": -135.81194779703245,
+        "north": 193.3923943780565,
+        "height": -24.221444471123935,
+        "yaw": 5.883664454980082,
+        "pitch": 0,
+        "grounded": true
+      },
+      "winchShown": false,
+      "support": "original-west/q1-crater/-1:-1.root:uw.crater.q1-crater.region.-1.-1:surface:canonical-ground",
+      "h": -24.22269,
+      "blocked": 0,
+      "ready": true,
+      "open": true,
+      "offers": [],
+      "locked": false,
+      "label": ""
+    }
+  },
+  "returned": {
+    "east": 7.9999066253792765,
+    "north": 159.00057587411567,
+    "height": 11.178068511659921,
+    "yaw": 1.5952203765187818,
+    "pitch": 0,
+    "grounded": true
+  },
+  "blocked": 0,
+  "http": [],
+  "errors": [],
+  "endSample": {
+    "backend": "webgl2",
+    "software": false,
+    "frameMs": {
+      "p50": 16.699999999953434,
+      "p95": 17.20000000001164,
+      "p99": 17.5,
+      "max": 133.30000000004657
+    },
+    "cpuUpdateMs": {
+      "p50": 0.6999999955296516,
+      "p95": 1.2999999970197678,
+      "p99": 2.2000000029802322,
+      "max": 6.699999995529652
+    },
+    "cpuRenderMs": {
+      "p50": 0.8000000044703484,
+      "p95": 1.5,
+      "p99": 1.8999999985098839,
+      "max": 143.19999999552965
+    },
+    "gpuMs": {
+      "p50": 1.3586799999999999,
+      "p95": 3.69096,
+      "p99": 5.20337,
+      "max": 107.27514
+    },
+    "targetEvaluable": true
+  }
+}

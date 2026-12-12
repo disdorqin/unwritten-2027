@@ -1,0 +1,118 @@
+import {expect,type Page} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {originalFirstShaftManifestPin,verifyOriginalFirstShaftManifest} from '../../src/client/engine/world/original-first-shaft';
+import {createOriginalMineReturnLink} from '../../src/client/engine/physics/original-mine-return-link';
+import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original-return-room';
+
+type Walk=(east:number,north:number,tolerance:number)=>Promise<void>;
+export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number}){
+  const button=page.locator('#scene-interact');
+  const read=()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice,p=s.sim.pose,c=s.presence,d=c.currentDomain;
+    const hit=s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24});
+    return {domain:d,revision:c.domainRevisionValue,connected:c.currentStatus==='connected',pose:{...p},
+      winchShown:!document.getElementById('shaft-winch')?.hidden,support:hit?.canonicalId,h:hit?.topH,blocked:s.sim.blockedCount,
+      ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12)&&p.grounded&&!s.sim.needsEscape,
+      open:c.firstShaftPresentation?.coverOpen,turns:c.firstShaftWinchOffer?.turns,
+      offers:c.undergroundDepartureOffers.map((a:any)=>({kind:a.kind,mode:a.mode,target:a.targetDomain})),
+      trip:c.undergroundProtectedTrip?.kind,receipt:c.protectedArrival?.receipt?.kind,
+      target:c.protectedArrival?.targetDomain,locked:c.legacyTransportLocked,
+      label:document.getElementById('scene-interact')?.textContent};
+  });
+  const steps:Record<string,unknown>={};
+  const mark=async(name:string)=>{
+    steps[name]=await read();
+    await writeFile(resolve(dir,'first-mine.json'),JSON.stringify(steps,null,2));
+    console.log('FIRST_MINE',name,JSON.stringify(steps[name]));
+  };
+  // Plan on the live floor only. A graph edge merely aims the keyboard walk.
+  async function acrossFloor(east:number,north:number){
+    const path=await page.evaluate(goal=>{
+      const s=(window as any).__uw4Slice,start=s.sim.pose,domainId='west';
+      type Point={east:number;north:number};
+      const clear=(a:Point,b:Point)=>{
+        const count=Math.max(1,Math.ceil(Math.hypot(b.east-a.east,b.north-a.north)/.14));
+        for(let i=1;i<=count;i++){
+          const east=a.east+(b.east-a.east)*i/count,north=a.north+(b.north-a.north)*i/count;
+          if(Math.hypot(east+120,north-185)<2.85)return false;
+          const p=s.support.query({domainId,east,north,heightH:start.height+.25,maxDrop:.5});
+          if(!p||s.support.bodyBlocked({domainId,east,north,standH:p.topH,supportHeight:p.topH,radius:.48}))return false;
+        }
+        return true;
+      };
+      const frontier:Point[]=[start],parent=new Map<Point,Point>(),seen=new Set<string>();
+      const dist=(p:Point)=>Math.hypot(p.east-goal.east,p.north-goal.north);
+      while(frontier.length&&seen.size<5000){
+        frontier.sort((a,b)=>dist(b)-dist(a));
+        const p=frontier.pop()!;
+        if(dist(p)<5&&clear(p,goal)){
+          const route:Point[]=[goal];
+          for(let q:Point|undefined=p;q;q=parent.get(q))route.unshift(q);
+          const out:Point[]=[];
+          for(let i=0;i<route.length-1;){
+            let j=route.length-1;
+            while(j>i+1&&!clear(route[i],route[j]))j--;
+            out.push(route[j]);i=j;
+          }
+          return out;
+        }
+        for(const dx of [-.5,0,.5])for(const dn of [-.5,0,.5]){
+          const q={east:p.east+dx,north:p.north+dn},key=q.east+','+q.north;
+          if(seen.has(key)||(!dx&&!dn)||!clear(p,q))continue;
+          seen.add(key);parent.set(q,p);frontier.push(q);
+        }
+      }
+      return [];
+    },{east,north});
+    console.log('FLOOR_WALK',path);
+    expect(path.length,'continuous support around floor obstacles').toBeGreaterThan(0);
+    for(const p of path)await walk(p.east,p.north,.14);
+  }
+  const ride=async(kind:string,target:string,rev:number,h:number)=>{
+    const offer=async()=>(await read()).offers.find((o:any)=>o.kind===kind&&o.target===target)?.mode;
+    await expect.poll(offer,{timeout:20000}).toMatch(/^(call|board)$/);
+    if(await offer()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
+    await expect.poll(offer,{timeout:40000}).toBe('board');
+    await expect(button).toContainText('乘坐升降笼',{timeout:30000});
+    await mark(kind+'-board');
+    const started=Date.now();
+    await button.click();
+    await expect.poll(async()=>(await read()).trip,{timeout:15000}).toBe(kind);
+    await expect.poll(async()=>{const x=await read();return x.locked&&x.target===target&&x.receipt===kind;},{timeout:45000}).toBe(true);
+    await mark(kind+'-receipt');
+    expect(Date.now()-started).toBeGreaterThanOrEqual(24500);
+    await expect(button).toContainText('确认受理抵达');
+    await button.click();
+    await expect.poll(async()=>{
+      const x=await read();
+      return x.connected&&x.domain===target&&x.revision===rev&&!x.locked&&x.ready&&Math.abs(x.h-h)<.025;
+    },{timeout:45000}).toBe(true);
+    await mark(kind+'-land');
+    await page.screenshot({path:resolve(dir,kind+'-land.png')});
+  };
+  try{
+    await mark('floor');
+    // Approach around the west of the well. Wait through a real server night cycle.
+
+    const manifest=await readFile('public'+originalFirstShaftManifestPin.uri);
+    const {geometry}=await verifyOriginalFirstShaftManifest(Uint8Array.from(manifest).buffer);
+    await acrossFloor(geometry.winch.east,geometry.winch.north);
+    await mark('handle');
+    await expect.poll(async()=>(await read()).turns,{timeout:620000,intervals:[500,1000]}).toBe(0);
+    await page.locator('#app-canvas').click({position:{x:640,y:400}});
+    await page.keyboard.down('e');
+    try{await expect.poll(async()=>(await read()).open,{timeout:18000}).toBe(true);}
+    finally{await page.keyboard.up('e');}
+    await mark('open');
+    // The south side of the lip leaves clearance for the full capsule.
+    await walk(geometry.shaft.east,geometry.shaft.north-2.30,.145);
+    await ride('first-shaft',geometry.pool.domainId,2,geometry.bed.floor);
+    const bytes=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
+    const policy=await verifyOriginalReturnRoom(Uint8Array.from(bytes).buffer);
+    for(const p of createOriginalMineReturnLink(policy,'survey').waypoints.slice(1))await walk(p.east,p.north,.14);
+    await ride('return-shaft',geometry.shaft.domainId,3,geometry.shaft.height);
+
+    await acrossFloor(floor.east,floor.north);
+  }finally{await mark('last');}
+}

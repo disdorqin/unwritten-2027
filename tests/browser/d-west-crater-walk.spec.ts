@@ -7,9 +7,20 @@ import {rimPublicAccessFootway} from '../../tools/voxel-tavern/town-blockout/tow
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
  const trace=process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline);
  const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
- test.setTimeout(floor?245000:240000);
+ const mine=process.env.UW4_FRIEND_MINE==='1';
+ if(mine)expect(floor&&!downOnly&&process.env.UW4_WEST_STAGED_PROBE==='roundtrip'&&process.env.UW4_WEST_JUMP_SEAM!=='1').toBe(true);
+ test.setTimeout(mine?2_400_000:floor?245000:240000);
  const jumpSeam=process.env.UW4_WEST_JUMP_SEAM==='1';
  const evidence:any={legs:[],http:[],errors:[],seamControls:[]};
+ const transfers:{domain:string;revision:number}[]=[];
+ if(mine){
+  evidence.transfers=transfers;
+  page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
+   if(typeof payload!=='string'||!payload.includes('world-domain-transfer-result'))return;
+   const m=JSON.parse(payload);
+   if(m.type==='world-domain-transfer-result'&&m.kind==='accepted')transfers.push({domain:m.domain,revision:m.revision});
+  }));
+ }
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const save=()=>writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
@@ -26,15 +37,27 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   }
  }
  async function walkTo(east:number,north:number,tolerance=.28,sprint=false){
+  let stalled=0;
   for(let i=0;i<65;i++){
    const p=(await readMotion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
-   await face(Math.atan2(east-p.east,north-p.north));
-   if(sprint)await page.keyboard.down('Shift');
-   await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/(sprint?11.3:7.5)*(sprint?950:850))));await page.keyboard.up('w');
-   if(sprint)await page.keyboard.up('Shift');
+   const yaw=Math.atan2(east-p.east,north-p.north);
+   // A short sprint tap can overshoot a 14 cm waypoint on both sides.
+   // Finish at walk speed and back up without swinging the camera 180°.
+   const fine=mine&&d<1,run=sprint&&!fine;
+   const reverse=fine&&Math.abs(angle(yaw-p.yaw))>Math.PI*.75;
+   const key=reverse?'s':'w';
+   await face(reverse?yaw+Math.PI:yaw);
+   if(run)await page.keyboard.down('Shift');
+   await page.keyboard.down(key);
+   try{
+    const duration=fine?Math.max(stalled?16:0,d/7.5*1000-24):Math.max(20,Math.min(2600,d/(run?11.3:7.5)*(run?950:850)));
+    if(duration>0)await page.waitForTimeout(duration);
+   }
+   finally{await page.keyboard.up(key);if(run)await page.keyboard.up('Shift');}
    await page.waitForTimeout(sprint?30:80);
    const q=await readMotion();evidence.legs.push({target:[east,north],at:q?.pose,domain:q?.domain,blocked:q?.blocked});
-   if(i>4&&Math.hypot(q!.pose.east-p.east,q!.pose.north-p.north)<.001)throw Error('walk stopped '+JSON.stringify(q?.pose));
+   stalled=Math.hypot(q!.pose.east-p.east,q!.pose.north-p.north)<.001?stalled+1:0;
+   if(i>4&&stalled>=(mine?5:1))throw Error('walk stopped '+JSON.stringify(q?.pose));
   }
   throw Error('route timeout');
  }
@@ -148,6 +171,10 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
       expect(Math.hypot(evidence.floor.pose.east-route.floor.east,evidence.floor.pose.north-route.floor.north)).toBeLessThan(.15);
       expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
       await save();if(downOnly)return;
+      if(mine){
+        const {visitFirstMine}=await import('./d-friend-first-mine');
+        await visitFirstMine(page,walkTo,dir,route.floor);
+      }
       for(const p of points.slice(0,-1).reverse())await walkTo(p.east,p.north,.14,true);
       evidence.rimReturn=await read();expect(evidence.rimReturn.pose.height).toBeGreaterThan(10.5);
     }
@@ -156,7 +183,11 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   }
   await walkTo(-.6,seamNorth,.12);await cross('town',Math.PI/2);
   await walkTo(8,seamNorth);evidence.returned=await read();
-  expect(evidence.returned.revision).toBe(2);expect(evidence.returned.id).toBe(evidence.start.id);
+  expect(evidence.returned.revision).toBe(mine?4:2);expect(evidence.returned.id).toBe(evidence.start.id);
+  if(mine)expect(transfers).toEqual([
+    {domain:'west',revision:1},{domain:'underground/mine',revision:2},
+    {domain:'west',revision:3},{domain:'town',revision:4},
+  ]);
   if(!jumpSeam)expect(evidence.returned.blocked).toBe(evidence.start.blocked);
   else expect(evidence.seamControls.length).toBe(2);
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
