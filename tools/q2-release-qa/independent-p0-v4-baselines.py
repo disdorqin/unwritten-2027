@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 case, = sys.argv[1:]
-assert case in {"C", "D"}
+assert case in {"C", "D", "tavern"}
 here = Path.cwd()
 scratch = Path(os.environ["DEVSPACE_MANAGED_TEMP"])
 source = here
@@ -47,9 +47,10 @@ for old, path in (
 ):
     text = text.replace(f"from '{old}'", f"from '{(source/path).as_uri()}'")
 text = text.replace("resolve('../window-b/node_modules/playcanvas')", "resolve('node_modules/playcanvas')")
+tavern_test = "'tests/browser/p0-independent-tavern.spec.ts',"
 text, n = re.subn(
     r"\.\.\.\(.*?\),'--output'",
-    "'tests/browser/p0-independent-birth.spec.ts',"
+    (tavern_test if case == "tavern" else "'tests/browser/p0-independent-birth.spec.ts',")
     + ("'tests/browser/a-p0-lighthouse-shard.spec.ts','tests/browser/p0-independent-front-ridge.spec.ts'," if case == "D" else "")
     + "'--output'",
     text,
@@ -57,4 +58,4 @@ text, n = re.subn(
 assert n == 1, n
 runner.write_text(text, encoding="utf-8")
 sys.exit(subprocess.call(["node", str(runner), "--lighting-day",
-                          *(["--verify-package"] if case == "D" else [])], cwd=source))
+                          *(["--verify-package"] if case != "C" else [])], cwd=source))

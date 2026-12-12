@@ -106,6 +106,7 @@ import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
 import {createTownEnvironmentHost} from './world/town-environment-host';
 import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
+import {originalTavernVisualPair} from './rendering/q2-pinned-clusters';
 import {createOriginalTownClockFace} from './world/original-town-clock-face';
 import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
@@ -444,6 +445,9 @@ async function main(): Promise<void> {
     // Node suffixes are the source GLB root IDs in town-walk-subtrees.index.json.
     const streetPlacement='uw.town.town-street.original-town-walk.01.i01';
     const tavernInteriorPlacement='uw.town.town-core.tavern-captured.01.i01';
+    const tavernFallbackPlacement=streetPlacement+'.node-51';
+    const knownTavernPair=registry.sharedAssets?.[originalTavernVisualPair.textured]?.visual.lods[0]?.sha256===originalTavernVisualPair.texturedSha&&
+      registry.sharedAssets?.[originalTavernVisualPair.fallback]?.visual.lods[0]?.sha256===originalTavernVisualPair.fallbackSha;
     const streetSubtrees:Readonly<Record<string,number>>={
       'post-office':164,memorial:184,'long-hall':201,cabins:204,'lantern-workshop':207,lighthouse:242,
     };
@@ -2063,6 +2067,16 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
+      // The two reviewed V versions occupy the same author space. Keep the
+      // raw street shard only until exact textured V/S has been committed.
+      if(originalTownActive&&knownTavernPair){
+        const fallback=mountedPlacement(tavernFallbackPlacement);
+        if(fallback){
+          const textured=mountedPlacement(tavernInteriorPlacement);
+          const wantFallback=!textured?.enabled;
+          if(fallback.enabled!==wantFallback)fallback.enabled=wantFallback;
+        }
+      }
       // The original R31 public horizon is visual only; it never confers
       // entrance or a support lease. Restore the source camera's horizon
       // reach only while this original town view is actually resident.

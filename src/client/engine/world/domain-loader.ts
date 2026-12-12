@@ -29,7 +29,7 @@ import type { DomainPortalBinding } from './domain-portal-transfer';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {decodeBase64Bytes} from '../assets/decode-base64-bytes';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
-import {bindPinnedQ2Clusters,withPinnedQ2Verification,type PinnedQ2Lease} from '../rendering/q2-pinned-clusters';
+import {bindPinnedQ2Clusters,retirePinnedTavernDetachedDraws,withPinnedQ2Verification,type PinnedQ2Lease} from '../rendering/q2-pinned-clusters';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
 import {createHlodLease,validHlodHash,validHlodUri,type HlodGroup,type HlodLease,type OwnedHlodLease} from '../rendering/static-hlod';
@@ -1005,6 +1005,7 @@ export class DomainLoader {
         if (!this.deps.containers.acquire(resolvedKey)) throw new Error(`container lease failed for ${asset.assetId}`);
         try {
           const visual = container.instantiate(`${inst.instanceId}:visual`);
+          retirePinnedTavernDetachedDraws(visual,asset,resolvedKey);
           staged.loads.push({ key: resolvedKey, entry: container, visual });
           return visual;
         } catch (err) {
