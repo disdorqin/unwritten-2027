@@ -1,0 +1,150 @@
+{
+  "scope": "Official v4 entry, normal visitor, natural walking, actual server motion acknowledgements and same-browser reload; not new-domain or public acceptance",
+  "command": "node tests/browser/d-a01-run-isolated.mjs --west-crater-walk --west-staged-roundtrip --west-reconnect",
+  "runs": [
+    {
+      "run": "run-825c5f0e84824c5f9fba93cbeb0f7f28",
+      "revision": "c542827cfe560a4ef17cb96ca68c1d35aa199060",
+      "result": "FAIL",
+      "checkpoint": {
+        "accepted": {
+          "east": 14.2,
+          "north": 180,
+          "height": 13.07
+        },
+        "preReload": {
+          "pose": {
+            "east": 14.198592651347964,
+            "north": 179.9966120805802,
+            "height": 13.065183594822525,
+            "yaw": 4.7311853071795795,
+            "pitch": 0,
+            "grounded": true
+          },
+          "domain": "town",
+          "blocked": 0
+        },
+        "restored": {
+          "foot": {
+            "east": 14.2,
+            "north": 180,
+            "height": 13.07,
+            "yaw": 4.731180245036289
+          },
+          "rev": 0,
+          "stage": "ground-not-certified",
+          "canEnter": false,
+          "cover": true,
+          "pose": {
+            "east": 14.2,
+            "north": 180,
+            "height": 13.07,
+            "yaw": 4.731180245036288,
+            "pitch": 0,
+            "grounded": true
+          }
+        },
+        "final": {
+          "foot": {
+            "east": 14.2,
+            "north": 180,
+            "height": 13.07,
+            "yaw": 4.731180245036289
+          },
+          "rev": 0,
+          "stage": "ground-not-certified",
+          "canEnter": false,
+          "cover": true,
+          "pose": {
+            "east": 14.2,
+            "north": 180,
+            "height": 13.07,
+            "yaw": 4.731180245036288,
+            "pitch": 0,
+            "grounded": true
+          }
+        }
+      },
+      "errors": [],
+      "http": []
+    },
+    {
+      "run": "run-6fad8009265e479091beef0843a5879d",
+      "revision": "5edca0a99e388ffb5d51222c92a2226254ecd59b",
+      "result": "PASS",
+      "checkpoint": {
+        "accepted": {
+          "east": 14.18,
+          "north": 180,
+          "height": 13.06
+        },
+        "preReload": {
+          "pose": {
+            "east": 14.184730302784121,
+            "north": 179.99776570211185,
+            "height": 13.063628134875035,
+            "yaw": 4.731185307179551,
+            "pitch": 0,
+            "grounded": true
+          },
+          "domain": "town",
+          "blocked": 0
+        },
+        "restored": {
+          "foot": {
+            "east": 14.18,
+            "north": 180,
+            "height": 13.06,
+            "yaw": 4.731180245036289
+          },
+          "rev": 0,
+          "stage": "warmup",
+          "canEnter": false,
+          "cover": true,
+          "pose": {
+            "east": 14.18,
+            "north": 180,
+            "height": 13.06329641342163,
+            "yaw": 4.731180245036288,
+            "pitch": 0,
+            "grounded": true
+          }
+        },
+        "final": {
+          "foot": {
+            "east": 14.18,
+            "north": 180,
+            "height": 13.06,
+            "yaw": 4.731180245036289
+          },
+          "rev": 0,
+          "stage": "released",
+          "canEnter": true,
+          "cover": false,
+          "pose": {
+            "east": 14.18,
+            "north": 180,
+            "height": 13.06329641342163,
+            "yaw": 4.731180245036288,
+            "pitch": 0,
+            "grounded": true
+          }
+        },
+        "moved": {
+          "pose": {
+            "east": 16.867999136850663,
+            "north": 180.00215413323494,
+            "height": 13.375653447312038,
+            "yaw": 1.5699949378567108,
+            "pitch": 0,
+            "grounded": true
+          },
+          "domain": "town",
+          "blocked": 0
+        }
+      },
+      "errors": [],
+      "http": []
+    }
+  ]
+}

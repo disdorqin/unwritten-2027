@@ -307,6 +307,13 @@
       "run": "run-07e0c7f1945c4b55bd90c99e4de49b4c",
       "sha256": "e91804f9636ae5eba0db07fd6fc1db8c26a636476f4beec14a9d2e213c86582c",
       "bytes": 1768
+    },
+    {
+      "file": "west-checkpoint-reload-ab.json",
+      "revision": "5edca0a99e388ffb5d51222c92a2226254ecd59b",
+      "run": "run-6fad8009265e479091beef0843a5879d",
+      "sha256": "594db511ad5eb425686e12c13b937d2e620cb3cc203372c47e510007960ee7f0",
+      "bytes": 3964
     }
   ],
   "measurements": {
