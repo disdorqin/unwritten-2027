@@ -62,8 +62,8 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');expect(evidence.start.revision).toBe(0);
   const rim=floor||process.env.UW4_WEST_RIM==='1',seamNorth=rim?159:180;
-  const route=await page.evaluate(seamNorth=>{const timer=(window as any).__craterTimeline,t=timer&&performance.now();try{
-   const s=(window as any).__uw4Slice,origin=s.sim.pose,goal={east:8,north:seamNorth};
+  const planTo=(targetEast:number)=>page.evaluate(({seamNorth,targetEast})=>{const timer=(window as any).__craterTimeline,t=timer&&performance.now();try{
+   const s=(window as any).__uw4Slice,origin=s.sim.pose,goal={east:targetEast,north:seamNorth};
    type P={east:number;north:number;height:number};
    const dist=(a:P,b:{east:number;north:number})=>Math.hypot(a.east-b.east,a.north-b.north);
    const seg=(a:P,b:{east:number;north:number}):P|undefined=>{
@@ -95,7 +95,32 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    while(i<full.length-1){let j=Math.min(full.length-1,i+8);while(j>i+1&&!seg(full[i]!,full[j]!))j--;out.push(full[j]!);i=j}
    return out;
    }finally{timer?.span('harness.astar',t);}
-  },seamNorth);
+  },{seamNorth,targetEast});
+  if(process.env.UW4_WEST_STAGED_PROBE==='1'){
+    const stages=[];
+    evidence.stages=stages;
+    for(const targetEast of [185,164,145,120,101,82,64,48,24,8]){
+      const route=await planTo(targetEast);
+      const supportFront=await page.evaluate(({seamNorth,targetEast})=>{
+        const s=(window as any).__uw4Slice,p=s.sim.pose;
+        return Array.from({length:Math.ceil(Math.abs(targetEast-p.east))+1},(_,i)=>{
+          const east=Math.max(targetEast,p.east-i);
+          const hit=s.support.query({east,north:seamNorth,heightH:60,maxDrop:60,domainId:'town'});
+          return {east,owner:hit?.canonicalId??null,height:hit?.topH??null};
+        });
+      },{seamNorth,targetEast});
+      const stage={targetEast,route,supportFront,before:await readMotion(),after:undefined as Awaited<ReturnType<typeof readMotion>>|undefined};
+      stages.push(stage);
+      if(route.length<=1)break;
+      for(const p of route.slice(1))await walkTo(p.east,p.north,.40);
+      stage.after=await readMotion();
+    }
+    const stops=stages.map(a=>({target:a.targetEast,reached:a.after?.pose.east??null,firstNoSupport:a.supportFront.find(p=>!p.owner)?.east??null}));
+    console.log('WEST_STAGED '+JSON.stringify(stops));
+    expect(stops.every(stage=>stage.reached!==null),'staged ordinary west approach').toBe(true);
+    return;
+  }
+  const route=await planTo(8);
   evidence.route=route;expect(route.length,'original terrain route').toBeGreaterThan(1);
   for(const p of route.slice(1))await walkTo(p.east,p.north,.2);
   await expect.poll(async()=> (await read())?.report.filter((r:any)=>r.id.startsWith('original-west/')).length,{timeout:10000}).toBe(50);
