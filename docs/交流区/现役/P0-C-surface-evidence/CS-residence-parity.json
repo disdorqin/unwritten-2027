@@ -1,0 +1,70 @@
+{
+  "mounted": {
+    "phase": "day",
+    "domain": "town",
+    "pose": {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0,
+      "pitch": 0,
+      "grounded": true
+    },
+    "roots": [
+      {
+        "name": "long-hall",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 4,
+        "enabled": true
+      },
+      {
+        "name": "cabins",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 4,
+        "enabled": true
+      },
+      {
+        "name": "lantern-workshop",
+        "chunkState": "mounted",
+        "entity": true,
+        "meshCount": 10,
+        "enabled": true
+      }
+    ],
+    "chunks": [
+      {
+        "id": "town-street-cabins-204",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-lantern-workshop-207",
+        "state": "mounted"
+      },
+      {
+        "id": "town-street-long-hall-201",
+        "state": "mounted"
+      }
+    ],
+    "log": [
+      "已入镇 #1（client-led，rev 0）"
+    ]
+  },
+  "draws": [
+    {
+      "name": "long-hall",
+      "culledDraws": 2
+    },
+    {
+      "name": "cabins",
+      "culledDraws": 2
+    },
+    {
+      "name": "lantern-workshop",
+      "culledDraws": 7
+    }
+  ],
+  "issues": [],
+  "scope": "ordinary formal WebGL2 host; three town-walk residence/shop roots not counted by P0 audit; camera placed at authored transform for cull only"
+}
