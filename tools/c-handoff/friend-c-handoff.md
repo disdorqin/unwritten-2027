@@ -22,3 +22,14 @@
 - Solar 在 C1 后依次套 `friend-c-guard-staging-host.patch`、`friend-c-mirror-ice-edge-host.patch`，另有可选 `friend-c-pinned-eol.patch` 保持 Windows 的西接缝和上层原件 LF，未改摘要。四份补丁分别在开发锚检查，并顺序试套过 `9134560c0` 两个公共文件的临时副本。未合入任何公共文件。
 - 复跑 `node tools/c-handoff/run-friend-c.mjs west-ice`，沿用 C1 独立 scratch 规则。[去敏记录与图片摘要](surface-proof.json) SHA-256 `f4019cde640664019e5ee7fa5bb5577da46a13d0e6c479bd9076f24e1943ace2`。正式构建，Chrome WebGL2 780M 1280×800，三张图均为同一访客的诊断机位，实际西行只走到 E−9。首次返回遇 not-at-supported-west-seam，虽到 town rev 2，松键时 E3 越出接缝就绪区，原断言超时。仅缩短按键松开轮询间隔后全程通过，同访客 rev 0→1→2、阻挡 0、页面与 HTTP 错误 0。未证明快速跨域不会重现。3918 帧 p50/p95/p99/最长 ms，显示 16.7/17.1/17.5/200，CPU 更新 1.4/5.6/8.5/49，提交 2/4.4/6.1/190.8，GPU 2.76/5.68/7.11/180.74。
 - 临时套入三份宿主补丁后双 tsc 通过。C1 旧宿主断言已改为同时验证独立补丁或实际合入后的唯一绑定，禁止直接构造第二套树。
+
+## C3 4.0 地表逐件对账
+
+前两批已推 `6633075fc32a41dda47cea5992808d557351cf92`、`9c33a79329ba02a3ec3af28b7fa2063b0a71ee82`。本批复跑 `node --import tsx --test tests/world-v4/c-friend-surface-intake.test.ts tests/world-v4/rear-art-pair.test.ts`。含 C1/C2 及旧地表专测合计 26/26 通过，撤下临时接线后再次跑 C3 和宿主边界 9/9，客户端与服务端双 tsc 通过。
+
+- 原登记表 SHA-256 `67e6a9c94f40d7297f6a93bf1f3a670ec99b444aa0ea77c54cba8e614fe4bd55`。排除地下后 37 分片、42 个唯一实例，逐条核原文件、LOD 字节和摘要。正式选择另验镜湖/冰宫、铁路站唯一性、陨石坑 50 区、后山 104 地表分片与资源 pin。历史表中云台美术、翼架、坑内陈设、搬运队和星港场地五项仍标 unresolved S。坑内陈设走现役 Q1 分区，禁叠旧表。云台与翼架的旧局部变换、搬运队和飞行场地的动态归属，请 Solar 与 D 对照后再定，不把它们挂成空碰撞。
+- 既有 Q1 后山四区经 `loadQ1RearArt` → `indexVerifiedVisualAlternatives`，在 summit 才取用。原位表 SHA-256 `fa2afdbdaee58d924ad0ee9cca284d4e83213591a2ff4e7120d4599b0f9f100f`，原型库 `c326e94fb6a3f61ce84a85a3c743e39b7de0eb29b9ea2a372e5640037f649bbf`。39,348 个稳定 ID、1,079 组逐件比对位置、四元数、尺度和近远归属。近 32,876、远 15,903，交集 9,431 只切档不叠画。39 份 GLB 摘要正确，11 类 33 份有实际落位，ice-tower 与 shrub-cluster 原始落位为 0。未见这套既有位点丢失，不重烘。仅验离线真实选择与供给，未从出生走到 summit 拍摄，也未验全量性能。
+- 镜湖虎提示和星港暂存台、空架、装配架四件原始 GLB 的 pin 与状态节点可复核。交付物标注 mountAllowed=false，不能把空架和装配架叠挂，虎提示另有现役投影。离屏调色与林屋迁址仍为候选。未启用隐藏候选、旧登记表入口或抢写权威。
+- 下一步由 Solar 串行收件，复测前山中段、N650 两域接缝、N668 后山南门及 summit 真实驻留。坑沿暗光与跨域松键时序保留复验。未更改已验街景、酒馆、灯塔，未部署。
+
+本轮已读 Muse 新文件：无新增。
