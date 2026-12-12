@@ -1,3 +1,4 @@
+import {LocalWalkSim} from '../../../src/client/engine/player/walk-sim';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -47,4 +48,27 @@ test('ordinary DomainLoader mounts byte-pinned original ring V/S and releases ea
   }finally{lease.release();}
   assert.equal(support.diagnostics.analyticSurfaces,0);
  }
+});
+
+test('three co-resident decks allow walking from the dock on the current floor only',()=>{
+ const support=new SupportIndex(),domainId='weiyang-hub';
+ const release=[...originalWeiyangRingSelection().sourceGridSurfaces.values()].map(s=>support.registerSurface(s));
+ try{
+  for(const height of [-6,0,6]){
+   const step=(east:number,north:number)=>support.queryAuthoredWalk({domainId,east,north,standH:height,radius:.27,maxStep:.43});
+   assert.equal(step(256,295.2),height);
+   assert.equal(step(256,256),null);
+   assert.equal(step(258.6,260.9),null);
+   assert.equal(step(256,296),null);
+   const sim=new LocalWalkSim({east:256,north:295.2,height},support);
+   sim.setDomainId(domainId);
+   const move=(forward:number)=>sim.update(1/60,{forward,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+   for(let i=0;i<272;i++)move(-1);
+   assert.ok(Math.abs(sim.pose.north-261.2)<1e-6);
+   for(let i=0;i<272;i++)move(1);
+   assert.ok(Math.abs(sim.pose.north-295.2)<1e-6);
+   assert.equal(sim.pose.height,height);
+   assert.equal(sim.blockedCount,0);
+  }
+ }finally{for(const dispose of release)dispose();}
 });

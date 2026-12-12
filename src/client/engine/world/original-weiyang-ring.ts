@@ -29,7 +29,12 @@ export function originalWeiyangRingSelection(){
   registry.chunks.push({chunkId,domainId,bounds:{min:[216,216,h-.2],max:[296,296,h+4]},assets:[{assetId,kind:'fixed-static',revision:sha256,visual:{materialFamily:'original-weiyang-ring',lods:[{level:0,uri,sha256,byteLength:bytes}]},collision:{uri:'source-grid://'+chunkId,supportRequired:true}}],instances:[{instanceId,assetId,domainId,chunkId,transform:{position:[center,center,0],rotation:[0,0,0,1],scale:[1,1,1]}}]});
   sourceGridSurfaces.set(chunkId,{id:chunkId+'.annulus',domainId,chunkId,instanceId,sourceResource:{uri,bytes,sha256},bounds:{west:216,east:296,south:216,north:296,bottomH:h-.01,topH:h+.01},
    sample:(e,n)=>floorAt(e,n,0)?{heightH:h,normal:[0,0,1]}:null,
-   walkSupport:({east,north,standH,maxStep,radius})=>Math.abs(standH-h)<=maxStep&&floorAt(east,north,Math.max(.28,radius))?h:null});
+   // Stacked decks overlap in plan. Only the deck within step range owns
+   // this query. A null from another floor would veto a valid step.
+   walkSupport:({east,north,standH,maxStep,radius})=>{
+    if(Math.abs(standH-h)>maxStep)return undefined;
+    return floorAt(east,north,Math.max(.28,radius))?h:null;
+   }});
  }
  return {registry,visualDependencies,sourceGridSurfaces};
 }

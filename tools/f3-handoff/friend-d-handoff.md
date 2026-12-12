@@ -28,3 +28,20 @@ node tests/browser/d-a01-run-isolated.mjs --west-crater-floor --west-staged-roun
 - [回程井上口](return-shaft-land.png) SHA-256 `259a5214c6a049f2b4c82a348055f8cfc68d54a1cebffc38e52007ba7059e91a`
 
 [脱敏转域和落地记录](friend-d-roundtrip.json) Git SHA-256 `4e6bf9325059c4ee8a644c11b196b6502f40a95cdc0b2579f2ed77db1c63c2b6`。7.0 分钟自然实走通过，WebSocket 返回 west 1、underground/mine 2、west 3、town 4，同一访客返镇 E8/N159，全程零拒步、HTTP 和脚本错误均为零。返镇末次采样帧间隔 p50/p95/p99/最长为 16.7/17.2/17.5/133.3 ms，硬件 WebGL2，GPU 型号未取得。未做全图性能验收。
+
+## D2 天空城、未央号
+
+正式本地 Presence 的 HTTP 五件均为 200，实收原字节与内置 pin 全部相符。按 §3 的新 scratch 运行 `node tests/browser/d-a01-run-isolated.mjs --friend-sky-resources`。只用 request，不依赖存档。入口和返程门分别为 `original-s1-to-docking` 和 `original-docking-to-s1`，从天空塔 E0/N34.65/H763.8 到未央 E256/N295.2/H0，半径 1.2 m。
+
+| 原件 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| original-core-r1/support.json | 39958 | b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5 |
+| original-core-r1/original-core.glb | 8319756 | 437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b |
+| original-ring-v1/lower.glb | 254164 | 2e24951f097bec7f1bcefad3752bf1e5b0a1ee024325006be21292d47d80ea59 |
+| middle.glb | 254536 | bfdce0cb494bf212a1f73ea8c9f0ae9db79d125756282fbc7f2546b115c95ad5 |
+| upper.glb | 253724 | e1a09078949e3dd4bd640bd145fe39bdb812deb27dee4d399f9c282b891579a6 |
+
+- 在同一 SupportIndex 注册三层 original-weiyang-ring 后，旧版在停靠点 H−6/0/6 查询均为 null，另两层各自拒步。只让步高范围内的甲板裁定，越界、控制台和电梯井继续拒步。修后 LocalWalkSim 每层从 N295.2 走到 N261.2 再返回，零拒步。CPU 支撑与门验证，没有在普通访客视角绘制或使用电梯。
+- 复跑 `node --import tsx --test --test-concurrency=1 tests/world-v4/u-original-depth-portals.test.ts tests/world-v4/space/f4-original-weiyang-ring.test.ts tests/world-v4/space/f4-original-orbital-door.test.ts tests/world-v4/space/d12-facility-door-motion.test.ts`，7/7。
+- **交 Solar**。正式 tools/start-j-a02-v4-slice.ts 的 createGoalBMountedPolicy 只传 context。goal-b-expedition-service.ts 的 story?.orbital 未提供，goal-b-mounted-orbital-gate.ts 两个方向会在站位检查前返回 locked。vertical-slice-main.ts 的 allowLegacyTransport 仅处理已有 controls 和 flight 装配/点火/起飞，未见新 sky-wing 或 weiyang-elevator 乘用授权。属源码核查，未在已授权站位实发请求。待补真实进度与读口后，从普通访客走星港、入城、S1 双向和返镇。
+- 旧天空提取器首次在 sky-city-district 拒绝 88dc44d6…，查明 72a56dc54 将三处居民坐标抽到共享文件。离线提取时从该真实声明还原旧声明，沿用 3.6 原摘要 910bdfd723115f0a6153be84c2816f741f4f34e5bcbc053708f51faa9a72c526，未替换 pin。复跑 `node --import tsx --test tests/world-v4/original-sky-core-policy.test.ts` 3/3。天空塔、宿舍和观测厅 CPU 步行 196.88 米，1638 帧，零拒步。双端 tsc 通过。

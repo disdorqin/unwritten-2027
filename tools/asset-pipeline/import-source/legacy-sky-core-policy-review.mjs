@@ -22,7 +22,18 @@ const visualPath='assets-source/world-v4/legacy/runtime/landmarks/sky-city.glb',
 const v=readFileSync(visualPath);assert.equal(sha(v),visualSha);const j=JSON.parse(v.subarray(20,20+v.readUInt32LE(12)));
 assert.deepEqual(j.nodes[368].translation,[0,750,0]);assert.deepEqual(j.nodes[368].children,[369,393]);assert.equal(j.nodes[393].name,'sky-city-full');
 function capture(name,needle,insert,fn,args=[]){
- const file=resolve(root+name+'.ts'),source=readFileSync(file,'utf8').replace(/\r?\n/g,'\r\n');
+ const file=resolve(root+name+'.ts');let source=readFileSync(file,'utf8').replace(/\r?\n/g,'\r\n');
+ // 72a56dc54 extracted just the resident tuple. Reconstruct the original
+ // declaration from the actual shared source before checking the old pin.
+ if(name==='sky-city-district'){
+  const header="import {skyDreamResidentStations as residentStations} from '../../../src/shared/sky-dream-residents';\r\n";
+  const shared=readFileSync('src/shared/sky-dream-residents.ts','utf8');
+  const tuple=shared.match(/^export const skyDreamResidentStations=(.+) as const;\r?$/m);
+  assert.ok(source.startsWith(header)&&tuple,'district resident source changed');
+  const loop='\r\n\r\n  for(const [name,x,z] of residentStations)';
+  assert.equal(source.split(loop).length,2);
+  source=source.slice(header.length).replace(loop,()=> '\r\n  const residentStations='+tuple[1]+' as const;'+loop.slice(2));
+ }
  // Frozen donor hashes were captured on a CRLF checkout; canonicalize only line endings.
  assert.equal(sha(source),pins[name]);assert.equal(source.split(needle).length,2);
  const code=ts.transpileModule(source.replace(needle,insert),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
