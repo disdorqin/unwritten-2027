@@ -17,3 +17,11 @@ export function starportDepartureOffer(view:GoalBFlightRuntimeSnapshot|undefined
   if(ctx.rack.reach!==undefined&&dist(ctx.rack.ignitionPoint)<=ctx.rack.reach&&ctx.rack.approachable?.(p,ctx.rack.ignitionPoint))return 'ignite';
  }else if(view.launchReady&&ctx.skyArrivalMounted&&dist(ctx.runwayStart)<=1)return 'launch';
 }
+
+// The return edge is computed by the mounted sky host, not a map marker.
+export function skyWingDepartureOffer(view:import('../../../shared/goal-b-sky-wing-wire').SkyWingPacket|undefined,
+ revision:number,p:AircraftPoint){
+ if(!view?.launchReady||view.domainId!=='sky'||view.domainRevision!==revision||view.record.domainRevision!==revision)return false;
+ const a=view.departure;
+ return Math.hypot(p.east-a.east,p.north-a.north,p.height-a.height)<=.35;
+}

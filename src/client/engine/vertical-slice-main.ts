@@ -24,7 +24,7 @@ import actorFloor from './world/original-mine-actor-floor.preview.json';
 import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
-import {starportDepartureOffer} from './player/starport-departure-offer';
+import {starportDepartureOffer,skyWingDepartureOffer} from './player/starport-departure-offer';
 import {createStarportPreviewLease} from './player/starport-preview-lease';
 import {originalCloudRunwayStart} from '../../shared/original-cloud-runway';
 import {createFittedStarportAssemblySite,type StarportAssemblyPart} from '../../shared/starport-assembly';
@@ -998,9 +998,9 @@ async function main(): Promise<void> {
       originalTourArtReady:()=>!!originalTourArtFor(host.app.root),
       observeOriginalTourClock:(ms,receipt)=>{originalTourArtFor(host.app.root)?.observe(ms,receipt);},
       allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
-      // Only a restored, already-accepted pilot can use these controls.
-      // No new launch/ride/assembly is admitted before its actual V/S route.
+      // Both launch offers require a live authority packet and a certified foot.
       allowLegacyTransport: action=>action==='controls'?pilotControlsAllowed():
+        action.kind==='sky-wing'?action.intent.action==='launch'&&canReturnByWing():
         action.kind==='flight'&&(action.intent.action==='place'?starportPart()===action.intent.part:
           (action.intent.action==='ignite'||action.intent.action==='launch')&&departureFromStarport()===action.intent.action),
       allowFirstShaftWinch: a=>winchSourceReady(a)&&sameWinchOffer(a,presence.firstShaftWinchOffer),
@@ -1274,6 +1274,11 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>{document.removeEventListener('visibilitychange',onStarportVisibility);leaveStarport();});
     const starportSource=()=>normalMountain&&!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&!pendingTransferDomain&&
       !presence.legacyTransportLocked&&worldGroundReady&&sim.pose.grounded&&streamedDomain==='mountain'&&presence.currentDomain==='mountain';
+    const canReturnByWing=()=>normalMountain&&presence.currentDomain==='sky'&&streamedDomain==='sky'&&
+      !coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending&&
+      !presence.legacyTransportLocked&&worldGroundReady&&sim.pose.grounded&&
+      skyWingDepartureOffer(presence.legacyTransportState.wing,presence.domainRevisionValue,sim.pose)&&
+      certifiedPortalFoot('sky',sim.pose)!==undefined;
     const nearRunway=()=>Math.hypot(sim.pose.east-originalCloudRunwayStart.east,sim.pose.north-originalCloudRunwayStart.north,sim.pose.height-originalCloudRunwayStart.height)<=1;
     const departureFromStarport=()=>{
       if(!starportSource()||(!nearRunway()&&Math.hypot(sim.pose.east-324,sim.pose.north-657)>5))return;
@@ -1420,6 +1425,10 @@ async function main(): Promise<void> {
       }
       if(minePickaxeOffer()){
         if(!presence.requestUndergroundPickaxe())say(state,'镐子领取请求未发送。');
+        return true;
+      }
+      if(canReturnByWing()){
+        if(!presence.requestLegacyTransport({kind:'sky-wing',intent:{action:'launch'}}))say(state,'雪翼返航请求未发送。');
         return true;
       }
       const launchAction=departureFromStarport();
@@ -1956,6 +1965,11 @@ async function main(): Promise<void> {
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
       warmMountain(presence.currentDomain,sim.pose);
+      const wingLanding=presence.currentDomain==='sky'?presence.protectedArrival:undefined;
+      if(normalMountain&&wingLanding&&!mountainAbort.signal.aborted){
+        warmMountain(wingLanding.targetDomain,wingLanding.foot);
+        if(westActivation(wingLanding.targetDomain,wingLanding.foot))void tryWestIntake(performance.now());
+      }
       ridgeTrees?.update(presence.currentDomain,sim.pose);
       // An authenticated saved mine foot can already be beyond the pool.
       // Load its original workset before asking that same workset to ground it.
@@ -2140,6 +2154,7 @@ async function main(): Promise<void> {
           lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
+          canInteract&&canReturnByWing()?'E · 展开雪翼返航':
           starportAction==='ignite'?'E · 点火':
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
