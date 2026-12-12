@@ -3,13 +3,25 @@ import {installCraterTimeline} from './crater-timeline';
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
+import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 import {rimPublicAccessFootway} from '../../tools/voxel-tavern/town-blockout/town-a-r30-west-landscape';
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
  const trace=process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline);
  const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
  test.setTimeout(floor?245000:240000);
  const jumpSeam=process.env.UW4_WEST_JUMP_SEAM==='1';
+ const reconnect=process.env.UW4_WEST_RECONNECT==='1';
  const evidence:any={legs:[],http:[],errors:[],seamControls:[]};
+ const town=defaultPresenceWorldDomains.find(d=>d.id==='town')!;
+ const townFeet:{east:number;north:number;height:number}[]=[];
+ if(reconnect)page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
+  if(typeof payload==='string'||payload[0]!==candidateFootPrefix)return;
+  const a=readCandidateFoot(payload);
+  if(!a||a.revision!==0||a.record.id!==evidence.start?.id)return;
+  const f=presenceLocalFootToWorld(town,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
+  if(f)townFeet.push(f);
+ }));
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const save=()=>writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
@@ -48,7 +60,11 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   }
   await page.keyboard.down('w');
   try{await expect.poll(async()=> (await read())?.domain,{timeout:16000,intervals:[100,250,500]}).toBe(target);}finally{await page.keyboard.up('w');}
-  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&x.domain===target&&!x.needsEscape);},{timeout:15000}).toBe(true);
+  await expect.poll(async()=>page.evaluate(target=>{
+    const s=(window as any).__uw4Slice;
+    return !!s&&s.presence.currentDomain===target&&!s.domainWorksets.pending&&s.sim.pose.grounded&&!s.sim.needsEscape&&
+      document.querySelector<HTMLButtonElement>('#desktop-enter')?.disabled===false;
+  },target),{timeout:15000}).toBe(true);
   if(jumpSeam){
    const x=(await read())!;expect(x.pointerLocked,'ordinary same-foot seam must retain desktop control').toBe(true);expect(x.active).toBe(true);
    evidence.seamControls.push({target,pose:x.pose,revision:x.revision,pointerLocked:x.pointerLocked,active:x.active,needsEscape:x.needsEscape,blocked:x.blocked});
@@ -101,7 +117,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
     const stages:{targetEast:number;route:Awaited<ReturnType<typeof planTo>>;
       supportFront:{east:number;owner:string|null;height:number|null}[];before:Motion;after?:Motion}[]=[];
     evidence.stages=stages;
-    for(const targetEast of [185,164,145,120,101,82,64,48,24,8]){
+    for(const targetEast of [185,164,145,120,101,82,64,48,24,reconnect?14:8]){
       const route=await planTo(targetEast);
       const supportFront=await page.evaluate(({seamNorth,targetEast})=>{
         const s=(window as any).__uw4Slice,p=s.sim.pose;
@@ -125,6 +141,30 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
     const route=await planTo(8);
     evidence.route=route;expect(route.length,'original terrain route').toBeGreaterThan(1);
     for(const p of route.slice(1))await walkTo(p.east,p.north,.2);
+  }
+  if(reconnect){
+    const match=()=>townFeet.filter(f=>Math.hypot(f.east-14,f.north-seamNorth)<.45).at(-1);
+    await expect.poll(()=>!!match(),{timeout:10000,message:'server accepted a foot in the approach, not just a local pose'}).toBe(true);
+    evidence.checkpoint={accepted:match(),preReload:await readMotion()};
+    await page.reload({waitUntil:'domcontentloaded'});
+    const restored=()=>page.evaluate(()=>{
+      const s=(window as any).__uw4Slice;
+      if(!s?.presence)return null;
+      return {foot:s.presence.restoredWorldFoot,id:s.presence.id,rev:s.presence.domainRevisionValue,stage:s.startupViewGate,
+        canEnter:!document.querySelector<HTMLButtonElement>('#desktop-enter')?.disabled,
+        cover:!document.getElementById('loading-cover')?.hidden,pose:{...s.sim.pose}};
+    });
+    await expect.poll(async()=>!!(await restored())?.foot,{timeout:20000}).toBe(true);
+    evidence.checkpoint.restored=await restored();
+    expect(evidence.checkpoint.restored.rev).toBe(0);
+    expect(Math.abs(evidence.checkpoint.restored.foot.east-14)).toBeLessThan(.45);
+    try{
+      await expect.poll(async()=>{const r=await restored();return !!r?.canEnter&&!r.cover&&r.pose.grounded;},{timeout:22000,message:'resumed exact approach V/S is ready to accept ordinary input'}).toBe(true);
+    }finally{evidence.checkpoint.final=await restored();}
+    await walkTo(17,seamNorth,.30);
+    evidence.checkpoint.moved=await readMotion();
+    expect(evidence.http).toEqual([]);expect(evidence.errors).toEqual([]);
+    return;
   }
   await expect.poll(async()=> (await read())?.report.filter((r:any)=>r.id.startsWith('original-west/')).length,{timeout:10000}).toBe(50);
   await walkTo(.6,seamNorth,.12);

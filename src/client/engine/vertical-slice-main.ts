@@ -873,6 +873,7 @@ async function main(): Promise<void> {
       if(loader.report().chunks.some(c=>c.domainId===firstFallBed.domainId&&c.chunkId!==originalFirstBedChunk))throw Error('mine already has another rock owner');
       loader.indexVerifiedSelection(selection);sim.bindMinePosture(selection.camp.usesOriginalLow);lowerReturnReady=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下返井通路未就绪：'+String(e));});
+    let westApproachSurfaceId:string|undefined;
     const tryWestIntake=mountainIntakeGate(()=>loadOriginalWestCraterWalk({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       const seam=m.registry.chunks.find(chunk=>chunk.domainId==='town'&&chunk.chunkId==='original-town-west-seam');
@@ -897,6 +898,7 @@ async function main(): Promise<void> {
           !townGround.readyAt(east,north))return null;
         return sample(east,north);
       }}));
+      westApproachSurfaceId=provider.id;
       returnGeometry=m.returnGeometry;returnDraw=createReturnCageDraw(m.returnGeometry,e=>say(state,'原返井机械绑定失败：'+String(e)));westReady=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'西部原始资源未就绪：'+String(e));});
     let frontRidge:ReturnType<typeof loadMountedFrontRidge>|undefined;
@@ -1539,6 +1541,19 @@ async function main(): Promise<void> {
       return exactPortalLanding(foot.height, (heightH, maxDrop) => support.query({ ...query, heightH, maxDrop }),
         height => !support.bodyBlocked({ ...query, standH: height, supportHeight: height, radius: 0.27 }));
     };
+    // Original continuous terrain is not a DomainLoader chunk. Only resume
+    // an already accepted checkpoint here; authored portal/arrival checks
+    // still require their original mounted workset.
+    const restoredWestApproachHeight=()=>{
+      const saved=presence.restoredWorldFoot,foot=sim.pose,id=westApproachSurfaceId;
+      if(!saved||!id||presence.currentDomain!=='town'||presence.legacyTransportLocked||
+        saved.east!==foot.east||saved.north!==foot.north||saved.height!==foot.height)return;
+      const query={east:foot.east,north:foot.north,domainId:'town'};
+      return exactPortalLanding(foot.height,(heightH,maxDrop)=>{
+        const hit=support.query({...query,heightH,maxDrop});
+        return hit?.surfaceId===id?hit:undefined;
+      },height=>!support.bodyBlocked({...query,standH:height,supportHeight:height,radius:.27}));
+    };
     const orbitalDoor=()=>normalMountain&&!disposed&&!deviceWasLost&&!document.hidden&&!recoveringAuthority&&!presence.legacyTransportLocked&&worldGroundReady?
       originalOrbitalDoor(presence.currentDomain,sim.pose,sim.pose.grounded,(domain,p)=>certifiedPortalFoot(domain,p)!==undefined):undefined;
     const depthDoor=()=>normalMountain&&palaceStateReady()?originalDepthPortal({domain:presence.currentDomain,foot:sim.pose,grounded:sim.pose.grounded,locked:presence.legacyTransportLocked,
@@ -1871,7 +1886,7 @@ async function main(): Promise<void> {
       }
       if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
         const height = resolveHostGrounding(groundingMode,
-          () => certifiedPortalFoot(presence.currentDomain, sim.pose),
+          () => certifiedPortalFoot(presence.currentDomain, sim.pose) ?? restoredWestApproachHeight(),
           () => {
             // Compatibility for an unpositioned initial town join only.
             if (presence.currentDomain !== 'town' || presence.legacyTransportLocked || !loader.hasTraversableChunkAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6)) return undefined;
