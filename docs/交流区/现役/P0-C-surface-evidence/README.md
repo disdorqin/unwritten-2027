@@ -75,7 +75,10 @@ python -B "D:/computer learning/vibe_coding/codex_mcp/tools/managed_temp.py" run
 
 - CONFIRMED(存在)：实体确已挂载且有真实 render mesh（非"已挂载零 draw"、非"场景未创建"）；未逐件数 culled draw，不冒充美术验收。
 - 无 REJECTED 项：本批未发现"有 GLB 但被错误分区隐藏"或"两个不等价物理 owner"的根因。
-- UNVERIFIED 项：酒馆 NPC 出场（跨公共宿主接线）、前山原林木（C1）、出生→酒馆自然实走（下批 C0-c）——均列返回项，不以 draw 数或诊断机位替代。
+- UNVERIFIED / 返回项（不以 draw 数或诊断机位替代）：
+  - 酒馆 NPC 出场：跨公共宿主接线，返回 Solar/F7（见上）。
+  - 前山原林木：C1，需 F7 宿主接线后真实帧配对。
+  - 出生→酒馆自然实走：**已确认为跨窗真实阻塞，不重复 bot 路线**。AB 长期状态与 G1 诊断已定位两处卡点：E156.554/N220.927/H16 卡在真实捕获楼梯踏步 `floor:9`（ENH E156.514–161.486、N221–221.5、H15.775–16），E161.7572/N222.7065/H16 卡在 `floor:6`/`floor:7`；属 A 公共 terrain/support 与真实楼梯碰撞领地，AB 已明确 no door/interior/stairs/return acceptance、no G1 certification 并叫停重复尝试。本线附代表坐标与来源回执返回 AB/Solar，不在 C 线改碰撞或阈值，也不宣称酒馆进出通过。
 
 ## 哈希（sha256 / bytes）
 
