@@ -97,7 +97,9 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    }finally{timer?.span('harness.astar',t);}
   },{seamNorth,targetEast});
   if(process.env.UW4_WEST_STAGED_PROBE==='1'){
-    const stages=[];
+    type Motion=Awaited<ReturnType<typeof readMotion>>;
+    const stages:{targetEast:number;route:Awaited<ReturnType<typeof planTo>>;
+      supportFront:{east:number;owner:string|null;height:number|null}[];before:Motion;after?:Motion}[]=[];
     evidence.stages=stages;
     for(const targetEast of [185,164,145,120,101,82,64,48,24,8]){
       const route=await planTo(targetEast);

@@ -875,7 +875,28 @@ async function main(): Promise<void> {
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下返井通路未就绪：'+String(e));});
     const tryWestIntake=mountainIntakeGate(()=>loadOriginalWestCraterWalk({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
+      const seam=m.registry.chunks.find(chunk=>chunk.domainId==='town'&&chunk.chunkId==='original-town-west-seam');
+      const street=terrainScopes.get('town-street');
+      if(!seam||!street||seam.bounds.max[0]>=street.bounds.west)throw Error('original west approach ownership missing');
       loader.indexVerifiedSelection(m);
+      // The whole town-core used to cover the original continuous grid up to
+      // the narrow western seam. Splitting that owner left its real V without S.
+      // Restore only the approach between the verified seam and the street.
+      const provider=(makeTerrainProvider??=createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples))({
+        chunkId:'original-town-west-approach',bounds:{west:seam.bounds.max[0],east:street.bounds.west,
+          south:seam.bounds.min[1],north:seam.bounds.max[1],
+          bottomH:townGroundBounds.bottomH,topH:townGroundBounds.topH},
+        sourceCanonicalIds:LEGACY_TOWN_TERRAIN_SOURCES,
+      });
+      const sample=provider.sample;
+      const otherScopes=terrainBounds.filter(scope=>scope.west<provider.bounds.east&&scope.east>provider.bounds.west&&
+        scope.south<provider.bounds.north&&scope.north>provider.bounds.south);
+      host.deferCleanup(support.registerSurface({...provider,sample:(east,north)=>{
+        if(east<=provider.bounds.west||east>=provider.bounds.east||
+          otherScopes.some(b=>east>=b.west&&east<=b.east&&north>=b.south&&north<=b.north)||
+          !townGround.readyAt(east,north))return null;
+        return sample(east,north);
+      }}));
       returnGeometry=m.returnGeometry;returnDraw=createReturnCageDraw(m.returnGeometry,e=>say(state,'原返井机械绑定失败：'+String(e)));westReady=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'西部原始资源未就绪：'+String(e));});
     let frontRidge:ReturnType<typeof loadMountedFrontRidge>|undefined;
