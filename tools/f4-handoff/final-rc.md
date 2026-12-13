@@ -173,3 +173,27 @@
 - **已通过的部分**：出生→西向分段→坑底→首井开井→落到 `underground/mine` H−91.20→沿 A* 目标链走到第二井（`natural-second-shaft-upper`）→乘 lift 下到 `underground/mine-2`（rev 3, H−140）→再乘 lift 回 `underground/mine`（rev 4, H−91）→原路返回首井底（`natural-second-shaft-return`，全程 `blocked:0`）。
 - **失败点**：最后从首井底乘返程井回地面时，`return-shaft` 的 `board` offer 20 秒内没有出现。该次停靠位 E−123.968/N178.623/H−89.364，而上一轮（非 deep）成功受理的点是 E−123.923/N178.659/H−89.365，相差约 0.06 m。服务端 `supports('underground/mine', p)` 要求 `|passageAt(e,n).floor − p.height| ≤ 0.035`，需针对这一小片做单变量探针确认是 `supportsDeparture` 还是 `passageAt` 在边界处不成立。
 - 这不是「第二井不可达」——第二井上下行均已真实走通；问题集中在返程井登乘位附近约 0.06 m 的判定边界。未改任何碰撞或判据。
+
+## 十七、Solar P0 核查：四份 X01 壳体确实未在正式宿主白名单内（已修）
+
+- **确认**：`/models/world-v4/space/d19-landing-kit/*.glb` 既不在 `tools/start-j-a02-v4-slice.ts` 的 `mountPins`，也不在 `mountainAsset` 允许列表。非 `prepare` 正式宿主会 404，`x01-mission-scene` 永远不 ready，SceneLease/输入/相机全部不会激活。这是真实缺陷，不是磁盘文件问题。
+- **修复 `2f10ae3de`**：
+  - 新增 `src/shared/world-v4/space/x01-landing-kit-pins.ts` 作为唯一真源（四份 GLB 的 uri/sha/bytes），客户端场景、正式宿主、验包三处共用；
+  - 把四份 pin 加进 `mountPins`，走原有「精确 SHA 资源路由」，字节不符即 404；
+  - `tools/verify-v4-package.mjs` 从冻结的 variant 重新推导四项，核对磁盘字节后再对宿主做真实 HEAD+GET 200 且 `cache-control: no-cache`。
+- **实测**：同一命令的验包由 **173 → 177 项**，`run-6abacc5b…`/`run-5ea2e096…` PASS，双客户端回归同步 PASS。四个 URI 现在确实由正式宿主按精确字节提供。
+- **未完成**：`SceneLease`/输入/相机的**浏览器内**验证。我加了一个纯表现层的 `?x01-scene=preview` 想在不伪造任务的前提下驱动场景，但该页的启动流程在建立场景之后中断（已用 boot 标记定位到 1216 之后、帧循环注册之前），未能进入渲染循环；对应 spec 与预览钩子已全部回退（`2499486ee`），不留红灯测试。下一步需要用独立 harness（空页面 + 真 app）而不是复用正式入口的启动链来验证这一段。
+
+## 十八、64 人门槛连续三次复验（同 SHA `2499486ee`）
+
+按 Solar 要求连续三次、保留原始数据（`.evidence/rc-baseline/gate-run{1,2,3}.log`）：
+
+| 次 | P95 | staleness P95 | egress P95 | echo RTT P95 | 服务端单核 CPU |
+|---|---|---|---|---|---|
+| 1 | 139.38 ms | 197.78 ms | 391.09 kB/s | 135.65 ms | 57.1 % |
+| 2 | 100.11 ms | 170.60 ms | 386.23 kB/s | 54.22 ms | 55.8 % |
+| 3 | 112.70 ms | 182.01 ms | 397.37 kB/s | 62.71 ms | 63.7 % |
+
+- 三次都未过 100 ms 门槛，但同机存在外部高负载：另一个 DevSpace node 进程持续占用 CPU（PID 47924，85.9 CPU·s），echo RTT 从干净环境的 14–17 ms 涨到 54–135 ms，服务端单核 CPU 从 9.4 % 涨到 55–64 %。这不是代码回归，也不能据此判失败。
+- 干净环境下的两次同 SHA 结果保留：`64.44 ms`（`202c3d395`）与 `76.79 ms`（`441f076ec`）。
+- 结论：**门槛结果依赖机器安静**，需在没有其他窗口负载时重跑三次才能定稿；本轮不据此改判，也不放宽门槛。
