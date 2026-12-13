@@ -3,7 +3,7 @@
  * samples are the very arrays used by legacy-town-terrain.ts. Near cells
  * use identical 1m triangle splits; distant 8m fans retain every perimeter
  * vertex, matching the original terrain-mesh resident strategy. */
-import {Entity,Mesh,MeshInstance,StandardMaterial,type Application} from 'playcanvas';
+import {Entity,Mesh,MeshInstance,StandardMaterial,SEMANTIC_COLOR,TYPE_UINT8,type Application} from 'playcanvas';
 import {createTerrainGrid,layout,waterHeight,worldBounds,gridStep,type TerrainGridSamples} from '../../../../tools/voxel-tavern/town-blockout/terrain';
 import {createTownWater} from '../../../../tools/voxel-tavern/town-blockout/town-water';
 import {advanceWeatherCover} from '../../../../tools/voxel-tavern/town-blockout/town-weather';
@@ -21,6 +21,25 @@ export function blendTerrainSnowColors(colors:Uint8Array,snow:Uint8Array,cover:n
   out[j+3]=colors[j+3]!;
  }
  return out;
+}
+/** The locked PlayCanvas mesh builder emits separate contiguous vertex
+ * streams. Weather changes COLOR only; retain exact byte values and upload
+ * only that stream on WebGL2/WebGPU. Other formats keep the original path. */
+export function updateTerrainSnowColors(mesh:Mesh,colors:Uint8Array):number{
+ const vb=mesh.vertexBuffer,format=vb?.getFormat(),color=format?.elements.find(e=>e.name===SEMANTIC_COLOR);
+ if(vb&&format&&!format.interleaved&&color&&color.dataType===TYPE_UINT8&&color.normalize&&
+  color.numComponents===4&&color.stride===4&&colors.byteLength===vb.numVertices*4&&
+  color.offset%4===0&&color.offset>=0&&color.offset+colors.byteLength<=vb.numBytes){
+  const storage=vb.lock();
+  const bytes=ArrayBuffer.isView(storage)?new Uint8Array(storage.buffer,storage.byteOffset,storage.byteLength):new Uint8Array(storage);
+  if(bytes.byteLength===vb.numBytes){
+   bytes.set(colors,color.offset);
+   vb.unlock(color.offset,colors.byteLength);
+   return colors.byteLength;
+  }
+ }
+ mesh.setColors32(colors);mesh.update();
+ return mesh.vertexBuffer?.numBytes??0;
 }
 type Rect={west:number;east:number;south:number;north:number};
 type Tile={id:string;rect:Rect;owners:Owner[];ownerKey:string};
@@ -176,7 +195,7 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
   if(Math.abs(snowCover-lastAppliedSnow)<.02)return;
   lastAppliedSnow=snowCover;
   for(const tile of live.values())if(tile.mesh&&tile.rawColors&&tile.snow){
-   tile.mesh.setColors32(blendTerrainSnowColors(tile.rawColors,tile.snow,snowCover));tile.mesh.update();
+   updateTerrainSnowColors(tile.mesh,blendTerrainSnowColors(tile.rawColors,tile.snow,snowCover));
   }
  }
  const controller={setSnowWeather};
