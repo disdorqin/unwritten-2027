@@ -1,3 +1,7 @@
+import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../../src/presence/world-domain-registry';
+import {summitGuestPassportPosition} from '../../src/presence/summit-passport-guest';
+import {summitPassportSites} from '../../src/presence/summit-passport-authority';
+import {summitWingRackStand,isWithinSummitWingRackReach} from '../../src/shared/summit-wing-pickup';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {SupportIndex} from '../../src/client/engine/physics/support';
@@ -21,6 +25,22 @@ test('real mounted Node policy admits the same original candidate foot both dire
    sourceDomain:s,targetDomain:t,playerId:'offline-geometry-probe',sourceRevision:0,requestId:'same-foot-geometry-probe',acceptedPose:{...p,yaw:0}
  },'not-a-network-guest');
  try{
+  // The summit wire rounds horizontal world coordinates to 4 cm. Verify
+  // the decoded stands, not just ideal unquantized points or grant fixtures.
+  for(const stand of [...Object.values(summitPassportSites(347)),{...summitWingRackStand,area:'summit' as const}]){
+   const room=stand.area==='summit'?'summit':'mountain';
+   const offset=room==='summit'?{east:300,north:676}:{east:0,north:0};
+   const local=worldFootToPresenceLocal(defaultPresenceWorldDomains.find(x=>x.id===room)!,
+    {east:stand.east+offset.east,north:stand.north+offset.north,height:stand.height})!;
+   const record={east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100)};
+   const decoded=summitGuestPassportPosition(room,record,0,0)!;
+   assert.equal(decoded.area,stand.area);
+   assert(Math.hypot(decoded.east-stand.east,decoded.north-stand.north,decoded.height-stand.height)<.03);
+   const foot={east:decoded.east+offset.east,north:decoded.north+offset.north,height:decoded.height};
+   assert(scene.mountedGuestMotion.supportsStep(room,foot,foot,0),JSON.stringify(foot));
+   assert.equal(isWithinSummitWingRackReach(decoded),stand.east===summitWingRackStand.east);
+   if(isWithinSummitWingRackReach(decoded))assert(scene.supportsSummitWingClaim(foot));
+  }
   const gate={east:300,north:668,height:347};
   assert.equal(scene.certification.seam,true);
   for(const [s,t] of [['mountain','summit'],['summit','mountain']]){
