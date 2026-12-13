@@ -82,3 +82,12 @@
 
 - 首井落地：支撑为 `original-first-bed:original-first-fall-bed-r1`，H−91.20，一落地保留玩家自身 yaw（`underground-first-shaft-runtime.ts` 用 `context.foot.yaw`）。这是“落地正对近墙”的直接原因——设计上不应由服务端强制转向，故本轮未改；若要改需产品决定“首次下井是否给出朝廊道的初始朝向”。
 - 预留：`meteor-crater-interior-dressing` 无重复挂载（唯一入口在 `meteor-crater-surface.ts`）；未发现同一份 3.6 资产被两条链各挂一次。
+
+## 八、唯一最终 SHA 与放行状态
+
+- **唯一 RC SHA：`9dd8fd08aec47efd2e4e4fde991dab5298bc665e`**（`codex/v4-final-rc`，已推送）。
+- 该 SHA 上实测：客户端/服务端 tsc 均 0 错误；Vite 正式构建 PASS；独立验包 **173 项（核心 45）PASS**；同一 SHA 真实双客户端浏览器回归 1/1 PASS（52.8 s，WS/移动/远端观察/事件/重连/POLL 回退），受管 run `run-c8b95ca44a5e49a7a6e0de9a25333993`，`scratch_removed=true`，cleanup 回执已落盘。
+- 性能：同机 64 人严格负载在 `202c3d395`（本 SHA 的代码主体）实测 sent-to-near **P95 64.44 ms PASS**，其余指标见第二节。
+- 自然实游：西向/首井往返 PASS（`run-0fa2e8dfa4fd41eba805a4cb867c3b60`）；前山自然段 FAIL（`run-0afb510d88294af4a382f554531a176f`）。
+- **放行结论：不放行。** 前山自然贯通、深域完整链、天空城/未央号/宇宙、真机与移动端、3.6 同机位五项对照均未闭合；宇宙项受客户端内容缺失阻塞（第四节）。
+- **Muse 部署交接说明（未获 Solar 放行前不得执行）**：本 SHA 只可做只读预检（构建产物、镜像、回滚点、HTTP 验包）。禁止切流、禁止改发布分支、禁止把 173 项验包或双客户端回归当作整图通关证据。切流前必须由 Solar 对同一 SHA 复跑：双 tsc、`d-a01-run-isolated.mjs --verify-package`、64 人负载、西向/首井自然往返，并新增前山与深域自然链通过证据。
