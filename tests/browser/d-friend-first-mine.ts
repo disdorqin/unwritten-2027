@@ -6,7 +6,7 @@ import {createOriginalMineReturnLink} from '../../src/client/engine/physics/orig
 import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original-return-room';
 
 type Walk=(east:number,north:number,tolerance:number)=>Promise<void>;
-export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number}){
+export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number},face:(yaw:number)=>Promise<void>){
   const button=page.locator('#scene-interact');
   const read=()=>page.evaluate(()=>{
     const s=(window as any).__uw4Slice,p=s.sim.pose,c=s.presence,d=c.currentDomain;
@@ -124,6 +124,22 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
     await ride('first-shaft',geometry.pool.domainId,2,geometry.bed.floor);
     const bytes=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
     const policy=await verifyOriginalReturnRoom(Uint8Array.from(bytes).buffer);
+    const initial=await read(),route=createOriginalMineReturnLink(policy,'survey').waypoints;
+    const exit=route[1]!;
+    const expectedYaw=Math.atan2(exit.east-initial.pose.east,exit.north-initial.pose.north);
+    const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
+    expect(Math.abs(angle(initial.pose.yaw-expectedYaw)),'fresh descent faces the original gallery, not the surface shaft heading').toBeLessThan(.025);
+    // Real mouse input only. Keep the same accepted bed and capture both sides
+    // of the entrance for visual review, without mutating sim or planting a checkpoint.
+    for(const [name,delta] of [['left',-.65],['right',.65],['forward',0]] as const){
+      await face(expectedYaw+delta);
+      const view=await read();
+      expect(Math.abs(angle(view.pose.yaw-expectedYaw-delta))).toBeLessThan(.025);
+      expect(view.domain).toBe(initial.domain);expect(view.revision).toBe(initial.revision);
+      expect(Math.hypot(view.pose.east-initial.pose.east,view.pose.north-initial.pose.north)).toBeLessThan(.01);
+      expect(view.ready).toBe(true);await mark('first-shaft-view-'+name);
+      await page.screenshot({path:resolve(dir,'first-shaft-view-'+name+'.png')});
+    }
     for(const p of createOriginalMineReturnLink(policy,'survey').waypoints.slice(1))await walk(p.east,p.north,.14);
     await ride('return-shaft',geometry.shaft.domainId,3,geometry.shaft.height);
 

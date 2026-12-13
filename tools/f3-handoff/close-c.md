@@ -90,4 +90,10 @@ Node v22.23.4 / PlayCanvas 2.24.3 / 锁文件 SHA `a529eb4f3b70…`（复用 win
 ## 第五笔：2026-12-13 用户最终收官令接任
 C 单写公共客户端、地表、地下及客户端资源路由；D 单写服务器公共文件；Solar 仅审核。沿用 close-c 工作树，合入 4d9d9674c 与 ef13e8674，合流 1db941201 无冲突。旧 window-c/v4-final-underground-play 保全，不迁移在飞未提交文件。站台 TS2339 用真实 ready 判别修复，双 tsc 通过；原侧车道 dock.collision.json 工作树 CRLF 导致 SHA 不符（1589 vs 1588B），增加目录字节固定属性，恢复 Git 原始 LF 字节，保持 V/S SHA 完全不变。mounted-mountain-authority 真 Node 复测 1/1：两阶段现场维修、base/middle/summit 站台脚点及服务时钟乘降、191 双向样本、22 历史拒步通过；不是浏览器连续行走。mounted-mountain-route 6/6 先前已通过。用户新令要求将未验项目直接闭合，旧回交 Solar 条款不再适用。
 
+## 第六笔：首井真实廊道朝向修复（2026-12-13）
+
+复用 `loadOriginalLowerReturn` 已认证的矿廊路线：首次服务端接受 first-shaft 转域才将初始朝向转向原廊道；不改落地坐标、资源、S、回执、普通跨域或重连朝向。`firstFallGalleryHeading` 由原路径与水床坐标推导，Node 真实资源专测断言航向与原廊道一致；无可用路径保持服务器原朝向。`d-friend-first-mine.ts` 新增自然抵达后 yaw、域/revision、脚点不变检查，并通过真实鼠标输入留三方向实帧。普通出生→落井→返镇 E2E 尚须复跑，不将本轮静态几何通过记作视觉通过。
+
+本轮双 tsc（客户端及服务端）均退出 0；真实专项 `node --import tsx --test tests/world-v4/original-lower-return-intake.test.ts tests/world-v4/original-first-bed-intake.test.ts tests/world-v4/mounted-mountain-authority.test.ts` 3/3 PASS（退出 0，返井 84.0087m/678 帧、无阻步）；git diff --check PASS。保留站台/碰撞修复及已合审计，服务器无修改。后续使用受管独立正式 runner `--friend-mine --west-crater-floor --west-staged-roundtrip` 验证实帧，再串接首井→第二井→暗河→武士城→宝库自然入口；同一 RC 复跑。
+
 本轮已读 Muse 新文件：无新增。

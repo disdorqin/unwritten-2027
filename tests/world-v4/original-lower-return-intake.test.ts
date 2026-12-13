@@ -4,7 +4,7 @@ import {loadOriginalFirstBed,originalFirstBedChunk} from '../../src/client/engin
 import {workfaceSupport,workfaceVisual,waterlineSupport,waterlineVisual} from '../../src/shared/original-workface-pins';
 import {campRecoveryChunk} from '../../src/client/engine/world/original-mine-camp-recovery';
 import {loadOriginalLowerReturn,lowerReturnChunks} from '../../src/client/engine/world/original-lower-return-intake';
-import {certifyFirstFallBed,firstFallBed,firstFallPool,idleFirstFallInput} from '../../src/client/engine/world/first-fall-landing';
+import {certifyFirstFallBed,firstFallBed,firstFallPool,idleFirstFallInput,firstFallGalleryHeading} from '../../src/client/engine/world/first-fall-landing';
 import {SupportIndex} from '../../src/client/engine/physics/support';import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../src/client/engine/player/walk-sim';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
@@ -36,6 +36,11 @@ test('original ordinary bed and lower return rock traverse to the historical cal
   assert.equal(support.query({domainId,east:-51.62,north:165.93,heightH:-90.9,maxDrop:.2})?.topH,-91);
   assert.equal(support.bodyBlocked({domainId,east:-51.62,north:165.93,standH:-91,radius:.27}),false);
   assert.equal(support.bodyBlocked({domainId,east:-74.62,north:181.11,standH:-91,radius:.27}),true);assert(lease.query({domainId,...west.camp.expectedRecovery}));assert(certifyFirstFallBed(originalFirstBedChunk,support,f=>loader.hasTraversableChunkAt(f.domainId,f.east,f.north,f.height+.05),lease));const route=west.waypoints;
+  const galleryYaw=firstFallGalleryHeading(route);assert(galleryYaw!==undefined);
+  const galleryTarget=route[1]!;const distance=Math.hypot(galleryTarget.east-firstFallBed.east,galleryTarget.north-firstFallBed.north);
+  assert(Math.abs(Math.sin(galleryYaw)-(galleryTarget.east-firstFallBed.east)/distance)<1e-9);
+  assert(Math.abs(Math.cos(galleryYaw)-(galleryTarget.north-firstFallBed.north)/distance)<1e-9);
+  assert.equal(firstFallGalleryHeading([firstFallBed]),undefined);
   const sim=new LocalWalkSim(firstFallPool,support);sim.setDomainId(domainId);for(let i=0;i<120&&!sim.pose.grounded;i++)sim.update(1/60,idleFirstFallInput);
   let metres=0,frames=0;for(const target of [...route.slice(1),...route.slice(0,-1).reverse()]){
    for(let i=0;i<3000;i++){const p=sim.pose,de=target.east-p.east,dn=target.north-p.north,d=Math.hypot(de,dn);if(d<.005)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));

@@ -225,7 +225,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
       await save();if(downOnly)return;
       if(mine){
         const {visitFirstMine}=await import('./d-friend-first-mine');
-        await visitFirstMine(page,walkTo,dir,route.floor);
+        await visitFirstMine(page,walkTo,dir,route.floor,face);
       }
       for(const p of points.slice(0,-1).reverse())await walkTo(p.east,p.north,.14,true);
       evidence.rimReturn=await read();expect(evidence.rimReturn.pose.height).toBeGreaterThan(10.5);

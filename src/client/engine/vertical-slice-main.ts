@@ -74,7 +74,7 @@ import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
 import {firstWinchChunk} from './world/original-first-winch-intake';
 import {loadOriginalFirstBed,originalFirstBedChunk} from './world/original-first-bed-intake';
-import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput} from './world/first-fall-landing';
+import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput,firstFallGalleryHeading} from './world/first-fall-landing';
 import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
 import { LocalWalkSim, advanceWalkFrame, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import {createUndergroundTripHud} from './player/underground-trip-hud';
@@ -882,11 +882,13 @@ async function main(): Promise<void> {
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);firstFallOwner=originalFirstBedChunk;installedBed=selection.sourceGridSurfaces.get(originalFirstBedChunk);if(!winchAnchors.length)prepareWell=selection.prepareWinch;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原首井水底资源未就绪：'+String(e));});
+    let firstFallExitYaw:number|undefined;
     let lowerReturnReady=false,returnDraw:ReturnType<typeof createReturnCageDraw>|undefined,returnVisualReady=false,returnGeometry:Parameters<typeof originalReturnPassengerCameraFoot>[0]|undefined;
     const tryLowerReturn=mountainIntakeGate(()=>loadOriginalLowerReturn(mountainAbort.signal,installedBed!),selection=>{
       if(mountainAbort.signal.aborted)return;
       if(loader.report().chunks.some(c=>c.domainId===firstFallBed.domainId&&c.chunkId!==originalFirstBedChunk))throw Error('mine already has another rock owner');
-      loader.indexVerifiedSelection(selection);sim.bindMinePosture(selection.camp.usesOriginalLow);lowerReturnReady=true;
+      loader.indexVerifiedSelection(selection);sim.bindMinePosture(selection.camp.usesOriginalLow);
+      firstFallExitYaw=firstFallGalleryHeading(selection.waypoints);lowerReturnReady=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下返井通路未就绪：'+String(e));});
     let westApproachSurfaceId:string|undefined;
     const tryWestIntake=mountainIntakeGate(()=>loadOriginalWestCraterWalk({signal:mountainAbort.signal}),m=>{
@@ -1105,7 +1107,9 @@ async function main(): Promise<void> {
         if(!seamless)input.release('non-walking-transfer');
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
-        if(!seamless)sim.restoreHeading(reply.landing.yaw);
+        // Only the first descent is a new arrival. Reconnects and other transfers
+        // retain the authoritative saved heading; the landing foot is unchanged.
+        if(!seamless)sim.restoreHeading(firstFallSettling&&firstFallExitYaw!==undefined?firstFallExitYaw:reply.landing.yaw);
         previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
         streamElapsedSeconds = 0;
         lastStreamFrame = -12;
