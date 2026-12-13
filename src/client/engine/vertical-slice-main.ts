@@ -732,6 +732,8 @@ async function main(): Promise<void> {
     let westWell:ReturnType<NonNullable<typeof prepareWell>>|undefined;
     let wellErrorRoots:readonly Entity[]|undefined;
     let worldGroundReady = false;
+    const groundTrace: unknown[] = [];
+    let lastTraceHeight: number | undefined;
     let passportProgress:SummitPassportProgress|undefined;
     let groundingMode: HostGroundingMode = 'unresolved';
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
@@ -1578,7 +1580,7 @@ async function main(): Promise<void> {
     const remotes = new RemoteAvatarHost(host.app.root);
     let remoteActorsRevision=-1;
     host.deferCleanup(() => remotes.clear());
-    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
+    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = Object.assign(state,{get groundTrace(){return groundTrace.slice();}});
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
       residency: ContainerRegistry['residencyDiagnostics'];
       residencyHistory: ContainerRegistry['residencyHistory'];
@@ -2116,6 +2118,17 @@ async function main(): Promise<void> {
         seamRetry=attempt;
         void requestPortalTransfer({portalId:seam.target==='west'||presence.currentDomain==='west'?'original-west-walk':'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08},true).then(result=>{if(result.kind==='rejected')attempt.until=performance.now()+1500;}).catch(e=>{attempt.until=performance.now()+1500;say(state,'山路衔接未通过：'+String(e));});
       }
+      // Ground-integrity trace: record the frame where the local body loses
+      // ground and why, so a restore or an eviction can be told apart.
+      {
+        const h=sim.pose.height,g=sim.pose.grounded;
+        if(lastTraceHeight!==undefined&&Math.abs(h-lastTraceHeight)>.3)groundTrace.push({at:Math.round(performance.now()),from:lastTraceHeight,to:h,grounded:g,ready:worldGroundReady,
+          covered:loader.hasTraversableChunkAt(presence.currentDomain,sim.pose.east,sim.pose.north,lastTraceHeight+.12),
+          domain:presence.currentDomain,revision:presence.domainRevisionValue,
+          chunks:loader.getChunkStatesAt(presence.currentDomain,sim.pose.east,sim.pose.north,lastTraceHeight).map(c=>c.chunkId+':'+c.state)});
+        if(groundTrace.length>40)groundTrace.shift();
+        lastTraceHeight=h;
+      }
       if (!coveredWarmAbort && !deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
@@ -2132,6 +2145,18 @@ async function main(): Promise<void> {
           domainFeet: state.domainWorksets.domainFeet(domain, streamFoot),
           predictedFeet: [{ domainId: domain, ...predicted },
             ...(followsCabin?[{domainId:domain,...pose}]:transportPrediction?[transportPrediction]:[])],
+          // The existing residency index already honours this set when it
+          // ranks and evicts; until now no caller supplied it. A foot is only
+          // as durable as the chunk that certifies it, so keep the chunks under
+          // the live (and restored) foot out of ordinary eviction. This is the
+          // shipped protection mechanism, not a second lease.
+          protectedChunkIds: (()=>{
+            const ids=new Set<string>();
+            for(const foot of [streamFoot, ...(followsCabin?[pose]:[])]){
+              for(const chunk of loader.getChunkStatesAt(domain, foot.east, foot.north, foot.height)) ids.add(chunk.chunkId);
+            }
+            return ids;
+          })(),
         });
         streamBusy = true;
         // Background streaming leaves gameplay active; keep its long frames in the active evidence.
