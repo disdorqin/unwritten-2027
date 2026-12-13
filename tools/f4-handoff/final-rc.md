@@ -55,3 +55,12 @@
 - `x01-mounted-departure-read.ts` 要求真实 `seat()`（原始泊位驾驶席）与 `lease()`（`mountAllowed:true`、`candidateOnly:false`），而 `threshold-mission.ts:35` 的 permit 只接受 `offline-candidate`；`bindAcceptedSpaceMission` 亦写死该 scope。
 - 客户端侧：`src/` 内无任何 `candidate-x01` 域，`public/` 也无该注册表项；`src/client/` 从不引用 `public/models/world-v4/space/**`；`SpaceMissionSceneLease` 无生产实现，`createSpaceMissionInput` 无调用点，`vertical-slice-main.ts:2038` 把 `ready` 硬编码为 `false`，HUD 永远停在“真实战斗场景尚未就绪”。
 - 结论：X01 舰内/泊位场景与太空战斗渲染在 4.0 客户端中尚未建造。任何“把 expedition 改真”或“装一个 runtime provider”的改动都会在没有真实座位、舰体和战斗场景的前提下放行，属于伪造，按令不做。该项保留 BLOCKED，需新增客户端内容后才能继续。
+
+## 五、自然实游（本 RC 真实浏览器，非 seed、非 checkpoint）
+
+- `202c3d395` 受管 run `run-0fa2e8dfa4fd41eba805a4cb867c3b60`：`--friend-mine --west-crater-floor --west-staged-roundtrip`，10.7 分钟 PASS。
+- 同一新访客从正式出生 E223/N180/H12 起身，西向 10 段分段实走全部 `firstNoSupport:null`，E0 跨域进 west（rev 1），落到坑底 H−24.2227，走到绞盘位；HUD `#shaft-winch` 正常出现，真实按 E 后 `open:true`（此前 C 线 `d-friend-first-mine.ts:127` 18 秒未开井的失败在合流 RC 上已不再复现）。
+- 首井受理 → 收据 → 落到 `underground/mine` rev 2，H−91.20，支撑 `original-first-bed:original-first-fall-bed-r1`；左/前/右三个朝向采样完成。
+- 返程井受理 → 收据 → 回到 west rev 3，H−24.2227；再走回出生侧，并完成 town→west→town 跨域往返（rev 1/2），`blocked:0`、`http:[]`、`errors:[]`。
+- 本段能量与夜间窗口均来自真实服务器状态，未注入存档、未用 checkpoint。仍未覆盖：第二井及以下全部深域、暗河渡船、武士城/宫殿/宝库、全装备链、前后山缆车与雪翼、天空城梦境与未央号电梯、宇宙。
+
