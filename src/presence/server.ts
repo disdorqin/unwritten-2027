@@ -23,7 +23,7 @@ import {
   fireworksCooldownMs, fireworksShowMs, fireworksSiteRangeMetres, isFireworksSeed, isFireworksTheme, publicFireworksStand, type FireworksTheme,
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
-import {candidateMotionCapability,candidateNearLimit,candidateNearRadius,writeCandidateFoot,writeCandidateNear} from './candidate-motion-wire.js';
+import {candidateMotionCapability,candidateNearLimit,candidateNearLimitFor,candidateNearLimitV1,candidateNearRadius,writeCandidateFoot,writeCandidateNear} from './candidate-motion-wire.js';
 import {planNearMotion,nearMotionBudget} from './near-motion-rotation.js';
 import { shouldPublishSnapshot, type SnapshotPublication } from './snapshot-publication.js';
 import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
@@ -298,6 +298,11 @@ type Peer = {
   version: number;
   visible: { id: number; version: number }[];
   candidateMotion?:boolean;
+  /** Per-peer fast-lane ceiling from the negotiated capability version, so a
+   * client that only understands six-record frames is never sent sixteen. */
+  candidateNearLimit?:number;
+  /** Exact advertised capability string, echoed back so a v1 client keeps v1. */
+  candidateCapability?:string;
   zodiacLease?:boolean;
   joinTimer?: ReturnType<typeof setTimeout>;
   alive: boolean;
@@ -2697,7 +2702,11 @@ export async function createPresenceServer(options: Options = {}) {
     peer.name = name;
     peer.cableScene=!!options.readCableStationScene&&'cableScene' in message&&message.cableScene===true;
     peer.cableDockHints=!!options.readCableDockOffer&&'cableDockHints' in message&&message.cableDockHints===true;
-    peer.candidateMotion=options.candidateMotion===true&&peer.transport==='ws'&&'candidateMotion' in message&&message.candidateMotion===candidateMotionCapability;
+    const advertisedNearLimit=options.candidateMotion===true&&peer.transport==='ws'&&'candidateMotion' in message
+      ?candidateNearLimitFor(message.candidateMotion):undefined;
+    peer.candidateMotion=advertisedNearLimit!==undefined;
+    peer.candidateNearLimit=advertisedNearLimit;
+    peer.candidateCapability=advertisedNearLimit!==undefined?String((message as Record<string,unknown>).candidateMotion):undefined;
     peer.zodiacLease=peer.candidateMotion&&'zodiacLease' in message&&message.zodiacLease==='zodiac-lease-v1';
     const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
     const restoredCableRide=resumed.ticket||peer.guestPrincipal?cableRideStore.get(String(peer.id))??null:null;
@@ -2716,7 +2725,7 @@ export async function createPresenceServer(options: Options = {}) {
     const resumeWorldFoot=resumeRegistration&&(resumed.ticket||restoredCableRide)&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
-      ...(peer.candidateMotion?{candidateMotion:candidateMotionCapability}:{}),
+      ...(peer.candidateMotion?{candidateMotion:peer.candidateCapability??candidateMotionCapability}:{}),
       clientLedGuestMotion:!!(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion),
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
@@ -3008,7 +3017,8 @@ export async function createPresenceServer(options: Options = {}) {
       }
       // Clean near records consume no bandwidth slot. A successful ordered
       // write advances the rotation cursor; skipped/backpressured sends don't.
-      const plan=planNearMotion(nearby,current?.cursor,Math.min(candidateNearLimit,limit));
+      // The ceiling is this peer's negotiated capability, not the wire maximum.
+      const plan=planNearMotion(nearby,current?.cursor,Math.min(p.candidateNearLimit??candidateNearLimitV1,limit));
       const changed=plan.selected;
       if(!changed.length)continue;
       if(send(p,writeCandidateNear(changed.map(q=>q.record)))){

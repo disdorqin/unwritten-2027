@@ -2,16 +2,29 @@
  * complete snapshot frame remain unchanged for legacy clients and POLL.
  * Deltas update existing AOI members only; they never change membership. */
 import {RECORD_BYTES,readRecord,writeSnapshot,type PresenceRecord} from './protocol.js';
-export const candidateMotionCapability='near-motion-v1';
+/** v1 shipped with a six-record near frame. v2 raises the ceiling to sixteen
+ * so a dense room can refresh every dirty actor inside the near radius. Keep
+ * both names: a v1 client still advertises v1 and its decoder rejects any
+ * larger frame, so the host must honour the advertised version per peer. */
+export const candidateMotionCapabilityV1='near-motion-v1';
+export const candidateMotionCapabilityV2='near-motion-v2';
+export const candidateMotionCapability=candidateMotionCapabilityV2;
 export const candidateFootPrefix=0x40;
 export const candidateNearMask=0x80;
+/** Wire ceiling. A per-peer limit may be lower; see `candidateNearLimitFor`. */
+export const candidateNearLimit=16;
+export const candidateNearLimitV1=6;
+export function candidateNearLimitFor(capability:unknown):number|undefined{
+ if(capability===candidateMotionCapabilityV2)return candidateNearLimit;
+ if(capability===candidateMotionCapabilityV1)return candidateNearLimitV1;
+ return undefined;
+}
 /** 2026-12-13: the dense-room near lane could not keep up with the near radius.
  * A 16 m radius around a full plaza holds far more than six dirty actors, so a
  * six-record frame left every co-located peer waiting several rotation cycles
  * (measured 64-guest staleness P95 361 ms). The near mask already reserves
- * seven count bits, so the per-frame ceiling moves to 16 while an empty or
- * sparse room still sends only what changed. */
-export const candidateNearLimit=16;
+ * seven count bits, so the v2 per-frame ceiling is 16 while an empty or sparse
+ * room still sends only what changed. */
 export const candidateNearRadius=16;
 export const candidateFootBytes=9+RECORD_BYTES;
 export function writeCandidateFoot(record:PresenceRecord,revision:number,version:number){
