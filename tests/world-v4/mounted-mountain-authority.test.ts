@@ -117,7 +117,9 @@ test('real mounted Node policy admits the same original candidate foot both dire
   }
   assert.equal(authority.snapshot(1).stage,'full-line');
   assert.equal(authority.flags().cableLine2Open,false);
-  const svc=readA31FrontCable(scene.front).front!.service;
+  const frontBinding=readA31FrontCable(scene.front).front;
+  assert(frontBinding?.ready===true,'original front cable service must be ready after repair');
+  const svc=frontBinding.service;
   const deck=route.registry.chunks.find(c=>c.chunkId==='original-front-base-dock')!;
   const asset=deck.assets![0]!,instance=deck.instances[0]!;
   const bytes=await readFile('public'+asset.collision.uri);
