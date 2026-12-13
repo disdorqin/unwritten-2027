@@ -125,3 +125,14 @@
 - 前山 `--mountain-approach --mountain-staged` 本轮共 13 次真实浏览器运行：6 次以 `blocked:0` 到达 E522.5/N355.5/H26 并完成除锈/手刹，7 次在中途停滞；停滞位置随运行变化（E510.25/N351.01、E499.20/N345.92、E495.00/N311.44），失败运行一律伴随 `prewarm draw set changed` 与 `已入镇 #1`。**未计入通过。**
 - 恢复高度缺陷已定位到确定链路（服务端 `restoredWorldFoot` 正确回传 H26，客户端落成 H19.70），成因是承载该脚点的分块在恢复后消失、本地 sim 继续积分重力。已试两版客户端修复（启动重试 3→10 次、脚点覆盖消失时保持），**都未能稳定通过该用例，已全部回退**，不留在候选里。
 - **放行结论不变：不放行。** 未闭合项同第十节；Muse 仍只可做只读预检。
+
+## 十二、X01 生产运行：服务端路径已落地（`4363ae91f`）
+
+- `tools/voxel-tavern/town-blockout/x01-space-mission-host.ts`：`mountedSpaceMission` 的第一个真实提供方。
+  - 构造时用 `loadX01StaticHull` 校验已钉死的 X01 源闭包（receipt/variant/GLB/侧车逐字节），漂移即抛错，不打开。
+  - 每个 principal 一份持久出发记录：fsync+rename 原子写，witness 覆盖钉死壳体图与授权字段；手写或改过的记录判 witness 不符并保持关闭；重启复用同一艘船，不重复签发。
+  - 实现 `DurableSpaceOwner`：`clearHull` 用真实静态壳体（`station.freeClear && transit.clear`），历史回放用同一摘要校验。
+- `src/presence/server.ts`：新增 `mountedSpaceDepart` 端口与 `space-mission-depart` 事件；处理时只读访客已认证脚点，已有任务占用运动时拒绝，权威返回 true 才发首个快照；不接受任何客户端字段。
+- `goal-b-mounted-policy.ts`：在 guest 目录下建主机；出发授权只依据真实服务端状态——已在用的 earned orbital 读、服务端挂载的未央远征控制台几何、以及访客在该控制台的已认证脚点。
+- 测试 12/12（新增主机套件 4 项 + 原 D22/journal/runtime 8 项）：无出发不签发；一人一船；控制/步进/journal/重连回放一致；篡改与外来记录保持关闭；畸形请求不建记录。
+- **仍未接**：客户端场景租约（`SpaceMissionSceneLease` 的生产实现）、`space-mission-depart` 的发送键、以及 `SpaceMissionPresentation` 的实际渲染。在场景租约到位前不向玩家开放出发动作，避免出现「锁住移动但没有画面」。下一步的最小实现：在 `src/client/engine/space/` 建租约模块，挂钉死壳体、按快照驱动本体与 actor/bolt，`ready()` 由真实 mounted 结果驱动，再由 `vertical-slice-main` 在 `spaceMissionLocked` 时发送出发事件。
