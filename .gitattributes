@@ -1,3 +1,5 @@
+public/models/world-v4/weiyang/original-rooms-v1/manifest.json text eol=lf
+src/shared/original-weiyang-rooms-pin.json text eol=lf
 # Exact-byte runtime resources: Windows autocrlf must not change SHA-256.
 assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json text eol=lf
 assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json text eol=lf

@@ -339,5 +339,6 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
     });
   }
 
-  return { details: detailGroups, isWalkable, dispose };
+  return { details: detailGroups, isWalkable, dispose,
+    sourceBlockers:(id:GoalBWeiyangCabinId)=>detailCollisionFootprints.filter(r=>r.id===id).map(r=>({...r})) };
 }

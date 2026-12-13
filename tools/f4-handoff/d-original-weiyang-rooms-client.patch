@@ -1,0 +1,9 @@
+diff --git a/src/client/engine/vertical-slice-main.ts b/src/client/engine/vertical-slice-main.ts
+--- a/src/client/engine/vertical-slice-main.ts
++++ b/src/client/engine/vertical-slice-main.ts
+@@ -22 +22 @@
+-import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
++import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
+@@ -856 +856 @@
+-    if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
++    if(normalMountain){loader.indexVerifiedSelection(await loadOriginalWeiyangRooms());admittedDomains.add('weiyang-hub');}

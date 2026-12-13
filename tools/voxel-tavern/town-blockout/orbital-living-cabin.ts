@@ -1,4 +1,5 @@
 import { BoxGeometry, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial } from 'three';
+import {cabinRect,roomRect,type RoomLocalSupport} from '../../../src/shared/weiyang-static-room-support';
 
 type Point = Readonly<{ x: number; n: number; ground: number }>;
 type Bounds = Readonly<{ minX: number; maxX: number; minN: number; maxN: number }>;
@@ -157,13 +158,17 @@ export function createOrbitalLivingCabin({ scale = 1 }: { scale?: number } = {})
   }
 
   const port = { frame: point(0, 0), approach: point(0, -.45), arrival: { ...point(0, .57), yaw: 0 } };
+  const sourceSupport:RoomLocalSupport={rule:'edges',floor:[
+    roomRect(living.minX*scale,living.maxX*scale,0,living.maxN*scale),
+    roomRect(-doorHalfWidth*scale,doorHalfWidth*scale,apron*scale,0)],
+    edges:edge.map(([x,n])=>[x*scale,n*scale]),blocks:obstructions.map(b=>cabinRect(scaleBounds(b)))};
   return {
     group, port, rooms: { living: scaleBounds(living) }, bunks, privateItem,
     walkRoute: [port.approach, port.frame, port.arrival, ...bunks.slice(0, 3).map(bunk => bunk.visit),
       privateItem.view, point(-1.75, 8.60), point(1.75, 8.60), ...bunks.slice(3).reverse().map(bunk => bunk.visit),
       port.arrival, port.frame, port.approach],
     collisions: obstructions.map(({ kind, ...bounds }) => ({ kind, ...scaleBounds(bounds) })),
-    floorHeightAt, isWalkable,
+    floorHeightAt, isWalkable,sourceSupport,
     dispose() {
       group.removeFromParent();
       geometry.dispose();

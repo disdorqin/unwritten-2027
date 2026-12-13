@@ -4,6 +4,7 @@ import {
 } from 'three';
 
 import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
+import {roomRect,localBoxRect,type WeiyangStaticRoom} from '../../../src/shared/weiyang-static-room-support';
 
 export type GoalBWeiyangLifeBandAnchor = Readonly<{ east: number; north: number; height: number }>;
 export type GoalBWeiyangLifeBandOptions = Readonly<{
@@ -501,5 +502,11 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     group, rooms, entry, farReturn,
     dimensions: Object.freeze({ corridorWidth, corridorLength, portalOverlap, roomWidth, roomDepth, roomHeight, doorWidth: roomDoorWidth, doorHeight: 2.4 }),
     floorHeightAt, isWalkable, blockedAt, dispose,
+    sourceSupport():WeiyangStaticRoom{
+      return {id:'life-band',...attach,yaw,axis:'z',rule:'union16',
+        floor:[roomRect(-corridorHalf,corridorHalf,-portalOverlap,corridorLength+portalOverlap),
+          ...roomSpec.map(({side,index})=>{const x=side*(roomInnerX+roomWidth/2),z=roomCenters[index]!;return roomRect(x-roomWidth/2,x+roomWidth/2,z-roomDepth/2,z+roomDepth/2)})],
+        blocks:collisions.map(localBoxRect)};
+    },
   });
 }
