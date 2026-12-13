@@ -166,6 +166,9 @@ type Options = {
   mountedGoalBTransport?:MountedGoalBTransportFactory;
   /** Optional exact D19/D22 mounted source port. Absent in the old world. */
   mountedSpaceMission?:MountedSpaceMissionRuntime;
+  /** Production X01 departure authority. Returns true only after it has written
+   * the durable departure and admitted the mission for this exact guest. */
+  mountedSpaceDepart?:(principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}})=>boolean;
   readCableStationScene?:import('./mounted-cable-policy.js').ReadCableStationScene;
   readCableDockOffer?:import('./mounted-cable-policy.js').ReadCableDockOffer;
   resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
@@ -972,6 +975,23 @@ export async function createPresenceServer(options: Options = {}) {
     try{if(spaceRuntime!.action(c,intent,now()))publishSpaceMission(p,c);}catch{spaceFault.add(p);}
   }
   let lastSpaceTick=now(),spaceFrame=0;
+  function receiveSpaceMissionDeparture(p:Peer){
+    // Server-side only: the guest's certified foot, the existing earned read
+    // inside the departure authority, and one durable departure per pilot.
+    if(!spaceRuntime||!options.mountedSpaceDepart)return;
+    const c=spaceContext(p);
+    if(!c||!c.fresh)return;
+    if(spaceFault.has(p))return;
+    try{if(spaceRuntime.blocksMotion(c))return;}catch{spaceFault.add(p);return;}
+    const domain=worldDomains.get(c.domainId);
+    const record=p.record;
+    if(!domain||!record)return;
+    const foot=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+    if(!foot)return;
+    let admitted=false;
+    try{admitted=options.mountedSpaceDepart(c.principalId,{domainId:c.domainId,domainRevision:c.domainRevision,foot});}catch{admitted=false;}
+    if(admitted)publishSpaceMission(p,c);
+  }
   function tickSpaceMissions(time:number){
     if(!spaceRuntime||time-lastSpaceTick<50)return;
     lastSpaceTick+=50;
@@ -2444,7 +2464,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action','space-mission-depart','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -2514,6 +2534,7 @@ export async function createPresenceServer(options: Options = {}) {
         void requestWorldDomainTransfer(peer, requestId, targetDomain);
         return;
       }
+      if(message.kind==='space-mission-depart'){receiveSpaceMissionDeparture(peer);return;}
       if(message.kind==='space-mission-action'){receiveSpaceMissionAction(peer,message as Record<string,unknown>);return;}
       if(spaceBlocks(peer))return;
       if(message.kind==='sky-dream-dialogue'){receiveSkyDream(peer,message as Record<string,unknown>);return;}

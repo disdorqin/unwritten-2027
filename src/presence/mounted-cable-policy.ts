@@ -58,6 +58,8 @@ export type MountedCablePolicy=Readonly<{
  }>;
  /** No owner means no accepted space mission. Only an actual durable runtime may supply this. */
  mountedSpaceMission?:import('./mounted-space-mission.js').MountedSpaceMissionRuntime;
+ /** Production X01 departure authority; absent means the launch action is not offered. */
+ spaceMissionDepart?:(principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}})=>boolean;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;
  supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
  undergroundRuntime?:MountedUndergroundRuntime;
