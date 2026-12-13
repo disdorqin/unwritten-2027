@@ -119,7 +119,16 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
  function remove(id:string){const old=live.get(id);if(!old)return;live.delete(id);old.entity.destroy();old.mesh?.destroy();}
  // Ownership changes on lease sync, not on every camera frame.
  let settled:{east:number;north:number;focus:boolean}|undefined;
+ let lastOwners:Owner[]=[];
  function setOwners(mask:typeof ridgeOwns,active:Owner[]){
+  // The streaming host calls this even on unchanged residency ticks. Only a
+  // different source mask or owner footprint invalidates settled geometry.
+  if(mask===ridgeOwns&&active.length===lastOwners.length&&active.every((o,i)=>{
+   const p=lastOwners[i]!;
+   return o.id===p.id&&o.scope.west===p.scope.west&&o.scope.east===p.scope.east&&
+    o.scope.south===p.scope.south&&o.scope.north===p.scope.north;
+  }))return;
+  lastOwners=active.map(o=>({id:o.id,scope:{...o.scope}}));
   settled=undefined;
   ridgeOwns=mask;
   for(const t of tiles){

@@ -542,9 +542,11 @@ export class DomainLoader {
 
   /** Runtime state of all chunks that can certify a point in one canonical scope. */
   getChunkStatesAt(domainId: string, east: number, north: number, height: number): ChunkRuntime[] {
-    const scope = this.getSpatialScopeAt(domainId, east, north, height);
+    if (![east,north,height].every(Number.isFinite)) return [];
+    const chunks=this.partition.chunksAt(domainId,east,north);
+    const scope=this.resolveSpatialScope(chunks,height);
     if (!scope) return [];
-    return this.partition.chunksAt(domainId,east,north).filter(chunk => chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId)
+    return chunks.filter(chunk => chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId)
       .map(chunk => this.reportChunk(this.slots.get(chunk.chunkId)!));
   }
 
@@ -576,14 +578,20 @@ export class DomainLoader {
    * agree. Conflicting overlap never selects by registry order. */
   getSpatialScopeAt(domainId: string, east: number, north: number, height: number): DomainSpatialScope | undefined {
     if (![east, north, height].every(Number.isFinite)) return undefined;
-    const horizontal = this.partition.chunksAt(domainId,east,north).map(chunk=>({chunk}));
-    const vertical = horizontal.filter(({ chunk }) => height >= chunk.bounds.min[2] && height <= chunk.bounds.max[2]);
-    const matches = vertical.length ? vertical : horizontal;
-    if (!matches.length) return undefined;
-    const key = (chunk: CompiledChunk) => stableRecord({ frameId: chunk.frameId, roomId: chunk.roomId, layerId: chunk.layerId });
-    const first = key(matches[0]!.chunk);
-    if (matches.some(({ chunk }) => key(chunk) !== first)) return undefined;
-    const { frameId, roomId, layerId } = matches[0]!.chunk;
+    return this.resolveSpatialScope(this.partition.chunksAt(domainId,east,north),height);
+  }
+
+  private resolveSpatialScope(horizontal:readonly CompiledChunk[],height:number):DomainSpatialScope|undefined {
+    // Resolve the same vertical-priority rule with one spatial lookup and no
+    // per-chunk JSON serialization. Never cache a result across index changes.
+    const first=horizontal.find(c=>height>=c.bounds.min[2]&&height<=c.bounds.max[2]);
+    const selected=first??horizontal[0];
+    if(!selected)return undefined;
+    const {frameId,roomId,layerId}=selected;
+    for(const c of horizontal){
+      if(first&&(height<c.bounds.min[2]||height>c.bounds.max[2]))continue;
+      if(c.frameId!==frameId||c.roomId!==roomId||c.layerId!==layerId)return undefined;
+    }
     return { ...(frameId ? { frameId } : {}), ...(roomId ? { roomId } : {}), ...(layerId ? { layerId } : {}) };
   }
 
@@ -592,9 +600,10 @@ export class DomainLoader {
    * (including an explicitly empty collision sidecar) is never traversal-ready. */
   hasTraversableChunkAt(domainId: string, east: number, north: number, heightH: number): boolean {
     if (![east, north, heightH].every(Number.isFinite)) return false;
-    const scope = this.getSpatialScopeAt(domainId, east, north, heightH);
+    const chunks=this.partition.chunksAt(domainId,east,north);
+    const scope=this.resolveSpatialScope(chunks,heightH);
     if (!scope) return false;
-    const chunkReady = this.partition.chunksAt(domainId,east,north).some(chunk => {
+    const chunkReady = chunks.some(chunk => {
       const slot=this.slots.get(chunk.chunkId);
       return slot?.state === 'mounted' && !!slot.mounted
         && chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId;

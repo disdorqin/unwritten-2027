@@ -363,6 +363,11 @@ export class SupportIndex {
   private readonly byCanonical = new Map<string, SupportCollider>();
   private readonly bySourceCanonical = new Map<string, Map<string, SupportCollider>>();
   private readonly traversalGates = new Map<string, TraversalGate>();
+  private readonly gateGrid = new CollisionSpatialIndex<TraversalGate>({cellSize:64});
+  // Large or non-indexable authored bounds retain exact linear fallback.
+  private readonly broadGates = new Map<string,TraversalGate>();
+  private readonly gateOrder = new Map<string,number>();
+  private nextGateOrder=0;
   private readonly replacementSurfaces = new Set<SupportSurfaceProvider>();
   private readonly walkableIds = new Set<string>();
   private readonly groundStepDomains = new Map<string,number>();
@@ -389,9 +394,40 @@ export class SupportIndex {
     return false;
   }
 
-  setTraversalGate(gate: TraversalGate): void { this.traversalGates.set(gate.id, gate); }
-  removeTraversalGate(id: string): boolean { return this.traversalGates.delete(id); }
-  clearTraversalGates(): void { this.traversalGates.clear(); }
+  private boundedGateGrid(box:Footprint):boolean {
+    const w=Math.floor(box.west/64),e=Math.floor((box.east+1e-6)/64);
+    const s=Math.floor(box.south/64),n=Math.floor((box.north+1e-6)/64);
+    return [w,e,s,n].every(Number.isSafeInteger)&&box.west<=box.east&&box.south<=box.north
+      &&(e-w+1)*(n-s+1)<=256;
+  }
+
+  setTraversalGate(gate: TraversalGate): void {
+    this.gateGrid.remove(gate.id);this.broadGates.delete(gate.id);
+    if(!this.traversalGates.has(gate.id))this.gateOrder.set(gate.id,this.nextGateOrder++);
+    // Copy the registered bounds so the spatial lease cannot be mutated behind
+    // the index; same-ID updates must come through this registration method.
+    const registered={...gate};
+    this.traversalGates.set(gate.id,registered);
+    if(this.boundedGateGrid(registered))this.gateGrid.insert(registered.id,registered,registered);
+    else this.broadGates.set(registered.id,registered);
+  }
+  removeTraversalGate(id: string): boolean {
+    this.gateGrid.remove(id);this.broadGates.delete(id);this.gateOrder.delete(id);
+    return this.traversalGates.delete(id);
+  }
+  clearTraversalGates(): void {
+    this.traversalGates.clear();this.gateGrid.clear();this.broadGates.clear();this.gateOrder.clear();this.nextGateOrder=0;
+  }
+  private gateCandidates(q:{east:number;north:number;radius:number}):Iterable<TraversalGate>{
+    if(!this.traversalGates.size)return this.traversalGates.values();
+    const box={west:q.east-q.radius,east:q.east+q.radius,south:q.north-q.radius,north:q.north+q.radius};
+    if(!this.boundedGateGrid(box))return this.traversalGates.values();
+    const local=this.gateGrid.query(box).map(ref=>this.gateGrid.value(ref.id)!);
+    for(const gate of this.broadGates.values())local.push(gate);
+    // Diagnostics historically expose registration order rather than ID order.
+    if(local.length>1)local.sort((a,b)=>this.gateOrder.get(a.id)!-this.gateOrder.get(b.id)!);
+    return local;
+  }
 
   insert(collider: SupportCollider): void {
     if (!collider.canonicalId) throw new Error('canonicalId required');
@@ -685,7 +721,7 @@ export class SupportIndex {
     // All overlapping gates ask the exact same centre-foot query. Resolve it
     // only once per call (never cache across geometry/state changes).
     let support: SupportHit | null | undefined;
-    for (const gate of this.traversalGates.values()) {
+    for (const gate of this.gateCandidates(q)) {
       if ((q.domainId && gate.domainId && q.domainId !== gate.domainId)
         || (q.roomId && gate.roomId && q.roomId !== gate.roomId)
         || (q.layerId && gate.layerId && q.layerId !== gate.layerId)) continue;

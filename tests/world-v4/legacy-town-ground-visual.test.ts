@@ -73,8 +73,11 @@ test('settled terrain invalidates on movement, domain focus, ridge lease and rem
   v.setMounted(true);settle();assert.equal(v.count(),4);assert(v.readyAt(8,8));assert(!v.readyAt(240,8));
   const tile=()=>v.root.findByName('canonical-town-terrain:0,0');
   const first=tile();assert(first);settle();assert.equal(tile(),first);
-  v.setOwners(()=>true,[{id:'ridge',scope:{west:0,east:64,south:0,north:64}}]);settle();
-  assert.notEqual(tile(),first);
+  const mask=()=>true,owners=[{id:'ridge',scope:{west:0,east:64,south:0,north:64}}];
+  v.setOwners(mask,owners);settle();
+  assert.notEqual(tile(),first);const maskedTile=tile();
+  for(let i=0;i<100;i++){v.setOwners(mask,structuredClone(owners));v.step(8,8,'town');}
+  assert.equal(tile(),maskedTile,'identical streaming lease must not rebuild settled geometry');
   v.setOwners(undefined,[]);settle();assert(v.readyAt(8,8));
   settle(240);assert(v.readyAt(240,8));assert(!v.readyAt(8,8));
   settle(240,'west');assert(!v.readyAt(240,8));settle(240);assert(v.readyAt(240,8));
