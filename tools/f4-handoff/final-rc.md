@@ -136,3 +136,12 @@
 - `goal-b-mounted-policy.ts`：在 guest 目录下建主机；出发授权只依据真实服务端状态——已在用的 earned orbital 读、服务端挂载的未央远征控制台几何、以及访客在该控制台的已认证脚点。
 - 测试 12/12（新增主机套件 4 项 + 原 D22/journal/runtime 8 项）：无出发不签发；一人一船；控制/步进/journal/重连回放一致；篡改与外来记录保持关闭；畸形请求不建记录。
 - **仍未接**：客户端场景租约（`SpaceMissionSceneLease` 的生产实现）、`space-mission-depart` 的发送键、以及 `SpaceMissionPresentation` 的实际渲染。在场景租约到位前不向玩家开放出发动作，避免出现「锁住移动但没有画面」。下一步的最小实现：在 `src/client/engine/space/` 建租约模块，挂钉死壳体、按快照驱动本体与 actor/bolt，`ready()` 由真实 mounted 结果驱动，再由 `vertical-slice-main` 在 `spaceMissionLocked` 时发送出发事件。
+
+## 十三、X01 客户端场景与远征解锁（`48e6bbb45`、`2efa18c74`、`8a59b520f`、`c0c5f953a`）
+
+- **客户端场景租约** `src/client/engine/space/x01-mission-scene.ts`：经现有容器注册表挂四份钉死的 landing-kit 壳体（expedition/interceptor/escort/transport-engineering，四个 pin 已对磁盘逐字节核对通过），在玩家船体周围 1:1000 的收敛帧内摆放 actor 与 bolt；只有身份匹配且四份壳体全部 mounted 时才发放 `SpaceMissionSceneLease`。
+- **输入**：`createSpaceMissionInput` 已实例化——仅当任务占有运动且租约匹配时捕获按键，指针手势 arm，HUD 读取真实 `ready/armed` 而非硬编码 false；追尾相机只在任务锁定时接管。`formal-presence` 增加 `requestSpaceDeparture()` 与 `spaceMissionDepartable`（仅提示），未央枢纽按 E 发起出发请求。
+- **出发权威**：`createX01DepartureAuthority` 从策略闭包里抽出单独测试——须 earned orbital 读为真、位于服务端挂载的远征控制台 3 m 内、且 `canStand` 成立；重复请求复用同一艘船（幂等），不再二次 admit。
+- **出发线** 真实验证（`tests/server/x01-space-departure-wire.test.ts`）：无已认证脚点时事件被丢弃；有脚点时权威收到的正是该已认证脚点（按 registry 局部→世界换算逐项比对），不是报文里的数字；权威拒绝→玩家继续步行；权威接受→任务占有运动；飞行中再次请求不再转发给权威。
+- **远征解锁**：`goal-b-mounted-policy` 原先对远征恒返回 false，现在读**持久任务的真实结局**——仅当该 principal 的已受理任务 `outcome==='victory'` 且目标属于六个固定落区与枢纽之间时才放行；活动中的任务不放行，他人任务不继承，无关域对始终拒绝。
+- 当前 X01 覆盖：正式 registry→V/S 挂载→SceneLease→座位/出发授权→输入→持久任务日志→重连回放。**未覆盖**：敌方波次胜利后的着陆行走与返航恢复的真机实游（服务端结局与解锁判据已就位，缺一条真实浏览器闭环）；X02–X06 尚未按同样方式各建一份站点/任务（主机与场景已通用，缺的是每站参数与内容）。
