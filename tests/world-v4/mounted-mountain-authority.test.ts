@@ -1,3 +1,7 @@
+import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../../src/presence/world-domain-registry';
+import {summitGuestPassportPosition} from '../../src/presence/summit-passport-guest';
+import {summitPassportSites} from '../../src/presence/summit-passport-authority';
+import {summitWingRackStand,isWithinSummitWingRackReach} from '../../src/shared/summit-wing-pickup';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {SupportIndex} from '../../src/client/engine/physics/support';
@@ -14,13 +18,30 @@ import {loadOriginalFrontRidgeConnector} from '../../src/client/engine/world/ori
 import {certifyOriginalRidgeGroundStep} from '../../src/client/engine/physics/legacy-front-ridge';
 
 test('real mounted Node policy admits the same original candidate foot both directions, rejects wrong gate and wrong height',{timeout:240000},async()=>{
- const now=()=>Date.now(),front=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(await readFile('public'+uri.split('?')[0])).buffer});
+ let time=Date.now();
+ const now=()=>time,front=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(await readFile('public'+uri.split('?')[0])).buffer});
  const authority=createCableLineAuthority(now);
  const scene=await createMountedPresenceCablePolicy({authority,now,dawnEpoch:now()-1000,candidateRearConnector:true});
  const source=(s:string,t:string,p:{east:number;north:number;height:number})=>scene.worldTransferPolicies!.find(x=>x.accepts(s,t))!.resolve({
    sourceDomain:s,targetDomain:t,playerId:'offline-geometry-probe',sourceRevision:0,requestId:'same-foot-geometry-probe',acceptedPose:{...p,yaw:0}
  },'not-a-network-guest');
  try{
+  // The summit wire rounds horizontal world coordinates to 4 cm. Verify
+  // the decoded stands, not just ideal unquantized points or grant fixtures.
+  for(const stand of [...Object.values(summitPassportSites(347)),{...summitWingRackStand,area:'summit' as const}]){
+   const room=stand.area==='summit'?'summit':'mountain';
+   const offset=room==='summit'?{east:300,north:676}:{east:0,north:0};
+   const local=worldFootToPresenceLocal(defaultPresenceWorldDomains.find(x=>x.id===room)!,
+    {east:stand.east+offset.east,north:stand.north+offset.north,height:stand.height})!;
+   const record={east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100)};
+   const decoded=summitGuestPassportPosition(room,record,0,0)!;
+   assert.equal(decoded.area,stand.area);
+   assert(Math.hypot(decoded.east-stand.east,decoded.north-stand.north,decoded.height-stand.height)<.03);
+   const foot={east:decoded.east+offset.east,north:decoded.north+offset.north,height:decoded.height};
+   assert(scene.mountedGuestMotion.supportsStep(room,foot,foot,0),JSON.stringify(foot));
+   assert.equal(isWithinSummitWingRackReach(decoded),stand.east===summitWingRackStand.east);
+   if(isWithinSummitWingRackReach(decoded))assert(scene.supportsSummitWingClaim(foot));
+  }
   const gate={east:300,north:668,height:347};
   assert.equal(scene.certification.seam,true);
   for(const [s,t] of [['mountain','summit'],['summit','mountain']]){
@@ -96,6 +117,51 @@ test('real mounted Node policy admits the same original candidate foot both dire
   }
   assert.equal(authority.snapshot(1).stage,'full-line');
   assert.equal(authority.flags().cableLine2Open,false);
+  const svc=readA31FrontCable(scene.front).front!.service;
+  const deck=route.registry.chunks.find(c=>c.chunkId==='original-front-base-dock')!;
+  const asset=deck.assets![0]!,instance=deck.instances[0]!;
+  const bytes=await readFile('public'+asset.collision.uri);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.collision.sha256);
+  assert.equal(createHash('sha256').update(await readFile('public'+asset.visual.lods[0]!.uri)).digest('hex'),asset.visual.lods[0]!.sha256);
+  const slab=toSupportColliders(parseCollisionSidecar(JSON.parse(bytes.toString()),asset.assetId),instance.instanceId,instance.transform,{domainId:'town'});
+  const ground=new SupportIndex();
+  for(const tile of route.surfaces.values())if(tile.domainId==='town')ground.registerSurface(tile);
+  for(const c of [...hallS.floors,...hallS.blockers])ground.insert(c);
+  const exits=([0,1] as const).map(cabin=>({east:526+(cabin?1.55:-1.55),north:351.9,height:26}));
+  const sample=(p:typeof brake)=>ground.query({...p,heightH:p.height+.43,maxDrop:5,domainId:'town'})?.topH;
+  for(const p of exits)assert(sample(p)!<25.5);
+  for(const c of [...slab.floors,...slab.blockers])ground.insert(c);
+  for(const p of exits){
+    assert.equal(sample(p),26);
+    assert.equal(actual.surfaceAt(p.east,p.north),26);
+    assert(!ground.bodyBlocked({...p,standH:26,radius:.27,domainId:'town'}));
+  }
+  // Drive the service clock only. No rider or inventory is inserted into Presence.
+  const requestRide={playerId:'probe',principalId:'a'.repeat(32),requestId:'board',domainId:'town',domainRevision:0,line:1,cabin:0} as const;
+  let ride:import('../../src/shared/cable-ride').CableRideSnapshot|undefined;
+  const stops:string[]=[];
+  for(let i=0;i<1800&&stops.at(-1)!=='summit';i++,time+=500){
+    const a=svc.ridePose({cabin:0});
+    if(!ride){
+      if(a?.station!=='base')continue;
+      const acceptedFoot={...exits[0]!,yaw:0};
+      if(scene.readCableDockOffer?.('town',0,acceptedFoot,undefined)?.action!=='board')continue;
+      const reply=await scene.resolveCableRideRequest({...requestRide,action:'board',acceptedFoot,now:time,acceptedAt:time,ride});
+      assert(reply.kind==='accepted'&&'rideEpochMs' in reply);
+      ride={rideId:'probe',domain:'town',domainRevision:0,line:1,cabin:0,boardedAt:time,rideEpochMs:reply.rideEpochMs};
+      stops.push('base');continue;
+    }
+    const pose=scene.resolveCableRidePose(ride);assert(pose);
+    const offer=scene.readCableDockOffer?.('town',0,pose,ride);
+    if(!a?.station){assert(!offer);continue;}
+    if(stops.at(-1)===a.station)continue;
+    assert.equal(offer?.action,'exit');
+    const reply=await scene.resolveCableRideRequest({...requestRide,requestId:'exit',action:'exit',acceptedFoot:pose,now:time,acceptedAt:time,ride});
+    assert(reply.kind==='accepted'&&'landing' in reply);
+    assert(Math.abs(sample(reply.landing)!-reply.landing.height)<.01);
+    stops.push(a.station);
+  }
+  assert.deepEqual(stops,['base','middle','summit']);
   console.log('ORIGINAL_LOWER_CABLE_REPAIR '+JSON.stringify({wheel,tower,frame,stage:authority.snapshot(1).stage,scope:'Node mounted route; independent stances, not a continuous walk or ride'}));
 
 

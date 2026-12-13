@@ -1,3 +1,5 @@
+import dock from './original-front-base-dock-pin.json';
+import type {Bounds,Vec3} from '../../../shared/world-v4/schema';
 import type {CompiledRegistry,CompiledChunk} from './domain-loader';
 import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
@@ -17,7 +19,8 @@ export const originalFrontRepairAnchors=Object.freeze({
  weightTower:{east:437.85,north:523.2},weightFrame:{east:440.6,north:514.9},
 });
 type Foot={east:number;north:number;height:number};
-export const mountainActivation=(domain:string,p:Foot)=>domain==='summit'||domain==='mountain'||domain==='town'&&p.north>=265&&p.east>=250&&p.east<=625;
+// Include the western grid cell of the middle-station detour on a cold resume (E249.5).
+export const mountainActivation=(domain:string,p:Foot)=>domain==='summit'||domain==='mountain'||domain==='town'&&p.north>=265&&p.east>=249&&p.east<=625;
 /** Clip only a requested grounded step that crosses an original domain plane.
  * No position injection: the ordinary walk controller still tests body, ground
  * and step at the shortened point; the server must accept that very foot. */
@@ -86,6 +89,13 @@ export async function loadMountedMountainRoute(options:Parameters<typeof loadOri
  for(const frame of [originalFixedTerraceFrame(),originalRearGateFrame()]){
   chunks.push(frame.chunk);surfaces.set(frame.chunk.chunkId,frame.surface);pins.set(frame.pin.uri,[frame.pin]);
  }
+ // The original cabin exits onto the deck, not the R2 soil underneath.
+ const {assetId,visual,collision}=dock;
+ pins.set(visual.uri,[{kind:'V',uri:visual.uri,bytes:visual.byteLength,sha256:visual.sha256}]);
+ chunks.push({chunkId:assetId,domainId:'town',bounds:dock.bounds as Bounds,
+  assets:[{assetId,kind:'fixed-static',revision:visual.sha256,visual:{materialFamily:assetId,lods:[{level:0,...visual}]},
+   collision:{...collision,supportRequired:true}}],
+  instances:[{instanceId:assetId+'.i01',assetId,chunkId:assetId,domainId:'town',transform:{position:dock.origin as Vec3,rotation:[0,0,0,1],scale:[1,1,1]}}]});
  const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-route',chunks:[...chunks,...hall.registry.chunks,...rear.flatMap(s=>s.registry.chunks)],
   sharedAssets:Object.assign({},hall.registry.sharedAssets,...rear.map(s=>s.registry.sharedAssets)),sharedAssetDigests:Object.assign({},hall.registry.sharedAssetDigests,...rear.map(s=>s.registry.sharedAssetDigests))};
  return {...front,registry,surfaces,pins};

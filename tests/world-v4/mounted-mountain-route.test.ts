@@ -17,6 +17,10 @@ test('original natural walking step is shortened only on its proper crossing pla
  assert(!mountainCrossing('summit',from,to));assert(!mountainCrossing('mountain',{...from,east:306},{...to,east:306}));assert(!mountainCrossing('mountain',{...from,height:343},to));
  assert.equal(mountainCrossing('summit',{...from,north:668},{east:300,north:667.87})?.target,'mountain');
  assert.equal(mountainCrossing('town',{...from,north:649.9},{east:300,north:650.2})?.target,'mountain');
+ // The western turn of the original middle-station detour runs along E249.5.
+ for(const foot of [{east:249.5,north:518.5,height:9.38},{east:249.5,north:650,height:8.55}]){
+  assert(mountainActivation('town',foot),'cold town intake missing at '+JSON.stringify(foot));
+ }
  assert(!mountainActivation('town',{east:190,north:180,height:12}));
  assert(!mountainActivation('underground',{east:300,north:700,height:2}));
 });
