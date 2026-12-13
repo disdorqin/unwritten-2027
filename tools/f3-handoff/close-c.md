@@ -96,4 +96,8 @@ C 单写公共客户端、地表、地下及客户端资源路由；D 单写服�
 
 本轮双 tsc（客户端及服务端）均退出 0；真实专项 `node --import tsx --test tests/world-v4/original-lower-return-intake.test.ts tests/world-v4/original-first-bed-intake.test.ts tests/world-v4/mounted-mountain-authority.test.ts` 3/3 PASS（退出 0，返井 84.0087m/678 帧、无阻步）；git diff --check PASS。保留站台/碰撞修复及已合审计，服务器无修改。后续使用受管独立正式 runner `--friend-mine --west-crater-floor --west-staged-roundtrip` 验证实帧，再串接首井→第二井→暗河→武士城→宝库自然入口；同一 RC 复跑。
 
+## 第七笔：普通访客首井→第二井→返镇验收脚本
+
+复用原始 V/S 调查算法至 tests/world-v4/original-mine-route-survey.ts，不新建地图、不注入角色位置。压缩路线仅合并同向段，保留转折。原始资源专项重跑 PASS：42805 个可达格点、6 条往返、1170.833m、0 阻挡，第二井入口距原权威脚点 0.046669m；客户端 tsc、git diff --check 均 PASS。新增 runner 参数 --friend-mine-deep，与 --friend-mine --west-crater-floor --west-staged-roundtrip 同用，普通访客以键鼠走过首井至第二井，检查真实 lift 回执、两次乘降、原路返回与 6 次连续转域（rev1..6）。本项浏览器全程尚未运行；不把离线行走专测算作自然实游通过。
+
 本轮已读 Muse 新文件：无新增。

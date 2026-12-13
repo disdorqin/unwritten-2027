@@ -69,18 +69,18 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
     expect(path.length,'continuous support around floor obstacles').toBeGreaterThan(0);
     for(const p of path)await walk(p.east,p.north,.14);
   }
-  const ride=async(kind:string,target:string,rev:number,h:number)=>{
+  const ride=async(kind:string,target:string,rev:number,h:number,label=kind)=>{
     const offer=async()=>(await read()).offers.find((o:any)=>o.kind===kind&&o.target===target)?.mode;
     await expect.poll(offer,{timeout:20000}).toMatch(/^(call|board)$/);
     if(await offer()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
     await expect.poll(offer,{timeout:40000}).toBe('board');
     await expect(button).toContainText('乘坐升降笼',{timeout:30000});
-    await mark(kind+'-board');
+    await mark(label+'-board');
     const started=Date.now();
     await button.click();
     await expect.poll(async()=>(await read()).trip,{timeout:15000}).toBe(kind);
     await expect.poll(async()=>{const x=await read();return x.locked&&x.target===target&&x.receipt===kind;},{timeout:45000}).toBe(true);
-    await mark(kind+'-receipt');
+    await mark(label+'-receipt');
     expect(Date.now()-started).toBeGreaterThanOrEqual(24500);
     await expect(button).toContainText('确认受理抵达');
     await button.click();
@@ -98,10 +98,10 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
         return {ambient:app.scene.ambientLight.toString(),key:app.root.findByName('original-town-directional-key').light.intensity};
       });
     }
-    await mark(kind+'-land');
+    await mark(label+'-land');
     if(kind==='first-shaft')expect(await page.evaluate(()=>
       (window as any).__uw4Slice.loader.getSlot('original-lower-return-mine-cut')?.state)).toBe('mounted');
-    await page.screenshot({path:resolve(dir,kind+'-land.png')});
+    await page.screenshot({path:resolve(dir,label+'-land.png')});
   };
   try{
     await mark('floor');
@@ -140,8 +140,26 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
       expect(view.ready).toBe(true);await mark('first-shaft-view-'+name);
       await page.screenshot({path:resolve(dir,'first-shaft-view-'+name+'.png')});
     }
-    for(const p of createOriginalMineReturnLink(policy,'survey').waypoints.slice(1))await walk(p.east,p.north,.14);
-    await ride('return-shaft',geometry.shaft.domainId,3,geometry.shaft.height);
+    const deep=process.env.UW4_FRIEND_MINE_DEEP==='1';
+    if(deep){
+      const {surveyOriginalMineRoutes,compactSurveyChain}=await import('../world-v4/original-mine-route-survey');
+      const survey=await surveyOriginalMineRoutes();
+      try{
+        const row=survey.rows.find(r=>r.name==='secondShaft')!;
+        expect(row.closestMetres).toBeLessThan(.2);
+        const chain=compactSurveyChain(row.chain);
+        await writeFile(resolve(dir,'first-mine-deep-aims.json'),JSON.stringify(chain,null,2));
+        // The graph only supplies keyboard aim points; no server seed or pose mutation.
+        for(const p of chain.slice(1))await walk(p.east,p.north,.09);
+        await mark('natural-second-shaft-upper');
+        await ride('lift','underground/mine-2',3,-140,'second-shaft-down');
+        await ride('lift','underground/mine',4,-91,'second-shaft-up');
+        for(const p of chain.slice(0,-1).reverse())await walk(p.east,p.north,.09);
+        await mark('natural-second-shaft-return');
+      }finally{survey.release();}
+    }
+    for(const p of route.slice(1))await walk(p.east,p.north,.14);
+    await ride('return-shaft',geometry.shaft.domainId,deep?5:3,geometry.shaft.height);
 
     await acrossFloor(floor.east,floor.north);
   }finally{await mark('last');}
