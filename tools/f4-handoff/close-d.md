@@ -35,4 +35,44 @@
 - D 域基线：`node tests/browser/d-a01-run-isolated.mjs --friend-sky-resources`（只验资产，待隔离宿主）。
 - 专测：`node --import tsx --test --test-concurrency=1 tests/world-v4/u-original-depth-portals.test.ts tests/world-v4/space/f4-original-weiyang-ring.test.ts tests/world-v4/space/f4-original-orbital-door.test.ts tests/world-v4/space/d12-facility-door-motion.test.ts tests/world-v4/space/f4-sky-dream-dialogue.test.ts tests/world-v4/space/f4-sky-dream-orbital-read.test.ts tests/world-v4/space/f4-sky-dream-visit-host.test.ts tests/world-v4/space/d-friend-resource-audit.test.ts`（基线 12/12）。
 
-（后续每笔施工、补丁、实测证据与 SHA 在下方滚动追加。）
+## 滚动施工与实测（逐项提交，SHA 见推送回执）
+
+提交序列：`1859de023`（接口清单）→ `cce8172e2`（对话框 host adapter + wire 专测 3/3）→ `071b2db2b`（真实 ledger 梦境→轨道闭环集成测试 2/2 + dialogueLocalFoot）；HEAD 与远端同步。
+
+### D1 天空城全域 / 居民梦境 / 轨道门
+- **PASS**：正式隔离 host（v4-slice.html + 真 Presence）跑 `node tests/browser/d-a01-run-isolated.mjs --friend-sky-resources`，1/1；5 件天空/未央资产字节与 SHA 与 friend-d-handoff 完全一致，S1 双向门 `original-s1-to-docking`/`original-docking-to-s1` 两端落地几何正确，`transferAttempted:false`（按令只验资产）。去敏证据 `.evidence/close-d/sky-resources.json`，SHA-256 `21986c77dd91338d0bc2ab9b7c2656d75ce39f34ade7b94b282408edb2b50a13`。
+- **PASS（机制）**：D 自有 `src/presence/sky-dream-dialogue-host.ts` 把孤立状态机接成 fail-closed 服务端 port；wire 解析严格拒多余字段；`finished` 只认服务端台词送达回执、客户端位无效。专测 3/3。
+- **PASS（闭环）**：`f4-sky-dream-close-chain.test.ts` 用真实 guest ledger + 真实 `skyCitySite.toLocal` + 新 host + `createSkyDreamOrbitalRead`：关闭态拒绝 → 激活 + 三处访问 + 三位最终台词回执 → 站长交棒（需 skyWalk=7）→ mask=15 → 三件已挣装配 → S1 enter 放行；换人/缺台词/缺步行/过期均拒绝；关账重开 mask 持久。2/2。
+- **BLOCKED（第一失败层，交 Solar/总控）**：`createSkyDreamDialogue` 的 begin/finish 在 `server.ts` **无消息分支**（全仓无 `sky-dream-dialogue` kind），`setDreamActive` **无 caller**——skyDream mask 在生产永远为 0，`skyDreamOrbitalRead` 永远拒绝，S1→未央实际不可达。接线规格见下「第一失败层」。**台词正典缺失**：`设计-天空之城梦境章` 定了三位灵魂（陈星垣/罗望舒/沈望云）与未竟之事，但 `设计-全图文字件总表` T 区仅 3 件环境字、U-03 标「缺·未定稿」——逐字台词从未定稿。按执行令不写假对话，台词注入点需总控给定；D 的 `lineDelivered` port 只传回执、不含剧情文本。
+
+### D2 未央号各层 / 舱室 / 电梯 / 往返
+- **PASS（复用基线，无新代码）**：专项 13/13——`f4-original-weiyang-ring`(三层逐层拒步)、`f4-original-orbital-door`、`f4-weiyang-elevator-roundtrip`(同客换层再返回)、`weiyang-elevator-journal`(CAS + 单轿厢 + 中断/重启/过期)、`gd-weiyang-mounted-journal`(真实磁盘 guest + 重启中途，第二人占位时拒乘)、`gd-mounted-weiyang-elevator`(三乘客权威时钟、中途 exit 拒、私有 passengerFoot、空轿厢 call)、`goal-b-weiyang-continuity`(五门连续)。占用冲突/断线恢复/反向回程均覆盖。
+- 设计正典「禁止填平井」成立：越界跨层继续 `supportsStep` 拒步，电梯是真轿厢 + 门 + 乘降足点，未造平行权限。D 不重复建造。
+
+### D3 星球大冒险 / X01–X06 / 起飞着陆 / 返航 / 存档 / 重连
+- **PASS（模型接入与字节闭包）**：`cosmos-runtime-artifacts.generated.json` 的 `worker` 49609 B `71f44fc5…`、`wasm` 50954 B `1a80d26b…` 与磁盘逐字节一致；`cosmos-selection.generated.js` on-disk SHA-256 `1f447d70…` 恰等于 pin `mainSha256`（42039 B）；`threshold-ramps.gltf` 3478 B 原字节。`.gitattributes` 已含三件 LF 规则（旧 `friend-d-lf` 补丁已合入）。**换行差异已消除，无实质漂移**。
+- **PASS（reducer 真值）**：X01–X06 六站模型目录齐备（135–186 文件）；D19 完整物理航行/stowed/单趟/threshold-v2 场景多数通过；`cosmos-pc-runtime`、`d19-original-station-envelope`、`d-friend-resource-audit` 等专项通过。
+- **PASS（D 域可运行 journal port）**：`src/presence/mounted-space-mission-journal.ts` 实现 `createMountedSpaceMissionRuntime` 所需 read/commit/hullClear 侧的**原子 CAS 磁盘日志**（严格 prior 内容 digest、单调 revision/sequence、坏格式拒绝、无已绑定条目时全闭）。专测 2/2。不含出发授权、不改 `offline-candidate` scope 门槛。
+- **BLOCKED（交 Solar，未伪造/未默认全开）**：
+  1. `mountedSpaceMission` 在生产无提供方（`bindAcceptedSpaceMission` 无 caller），服务端 `space-mission-action` wire 已在（`server.ts:913/2455`）但空转；`expand` 常量为 `scope:'offline-candidate'`，真实 departure journal owner 不存在。
+  2. `story.expedition` 在 `goal-b-mounted-policy.ts:13` 为 `()=>false`，manifest `wireEnabled:false`、`status:'candidate-unverified'`。按令保持星球逐域转域关闭，禁止全局 true。
+  3. 自然装备回执（C 的雪翼/助推器/导航芯）未在本基线出现，`skyDreamOrbitalRead` 的三件装配判据无法由普通访客满足。
+  4. `d19-threshold-v2-berth-voyage` 1 项 SHA 固定断言失败：磁盘 `d19-threshold-v2/variant.json` SHA-256 `c0ddf110…`（**三工作树逐字节一致**），receipt 固定值不符；审计 tip window-s 同样失败 → 上游 receipt/资源漂移，交 Solar 核定，不自行改 pin。
+
+## 第一失败层与接线规格（交 Solar，不自行改公共文件）
+1. **梦境 → 轨道（D1 真阻塞）**：
+   - 最后正确层：D adapter + 真实 ledger 闭环已 PASS（见上）。
+   - 第一失败层：`server.ts` 缺 `sky-dream-dialogue` 消息分支与 option port；`mounted-presence-sky.setDreamActive` 无 caller（一次性激活旗标需挂在 sky 到达，属公共到达逻辑 + 台账 schema）。
+   - 最小接线：server 增 `skyDreamDialogue?` port（`{begin(owner),finish(owner,ticket),cancel(owner)}`）+ 在 `message.kind==='sky-dream-dialogue'` 分支按 `parseSkyDreamDialogueIntent` 委托；start.ts 用 `createSkyDreamDialogueHost` 组装，context 用 `goalBContext` 的 world foot 经 `cablePolicy.sky.dialogueLocalFoot` 转换；`lineDelivered` 接总控给定台词送达回执；激活旗标由一次性 sky 到达驱动。D 不写台词文本。
+2. **宇宙出发（D3 真阻塞）**：start.ts 用 `createMountedSpaceMissionJournal` + `createMountedSpaceMissionRuntime` 组装 `mountedSpaceMission` 并交 `createPresenceServer`；departure identity 由真实起飞事件签发（尚不存在）；provider scope 由 Solar 核定后放宽，未核定前保持 `candidateOnly:true`/`authority:none`。逐域 `story.expedition` 由 Solar 按 manifest 逐域授权，禁止全局 true。
+
+## 复跑命令（同一 SHA 可复现）
+- 双 tsc：`node node_modules/typescript/bin/tsc --noEmit`；`node node_modules/typescript/bin/tsc --noEmit -p tsconfig.server.json`（均 0 错）。
+- D 域专测：`node --import tsx --test --test-concurrency=1 tests/world-v4/space/f4-sky-dream-dialogue-host.test.ts tests/world-v4/space/f4-sky-dream-close-chain.test.ts tests/world-v4/space/f4-sky-dream-dialogue.test.ts tests/world-v4/space/f4-sky-dream-orbital-read.test.ts tests/world-v4/space/f4-sky-dream-visit-host.test.ts tests/server/space-mission-journal.test.ts`（全绿）。
+- 未央闭环：`node --import tsx --test --test-concurrency=1 tests/server/f4-weiyang-elevator-roundtrip.test.ts tests/server/weiyang-elevator-journal.test.ts tests/server/gd-weiyang-mounted-journal.test.ts tests/gd-mounted-weiyang-elevator.test.ts tests/goal-b-weiyang-continuity.test.ts tests/goal-b-weiyang-runtime.test.ts`（13/13）。
+- 正式入口资产：`DEVSPACE_MANAGED_TEMP=<fresh> TMPDIR=<fresh> node tests/browser/d-a01-run-isolated.mjs --friend-sky-resources`。
+
+## 完成判定（诚实）
+本线 D 域内可独立完成的施工、真值测试、真实 host 资产证据、日志 port 全部 PASS 并逐项推送。**面向用户的「全项完成」不成立**：梦境对话 wire/激活旗标与逐字台词、宇宙出发授权与 provider 核定、C 自然装备回执、Solar 合流 RC SHA 均未闭环——按执行令保持 BLOCKED/待联调，不宣称全部完成、不发收工候选。等 Solar 串行合入并发布唯一 RC SHA 后，用同一 SHA 复跑上述命令与真实普通访客往返，再做一次真联调确认。
+
+本轮已读 Muse 新文件：无新增。
