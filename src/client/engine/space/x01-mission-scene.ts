@@ -11,15 +11,13 @@ import {Entity,Vec3,Quat,type Application} from 'playcanvas';
 import {ContainerRegistry,type LoadKey} from '../assets/registry';
 import type {SpaceMissionSceneLease} from '../player/space-mission-input';
 import type {SpaceMissionPresentation} from '../network/space-mission-bridge';
+import {x01LandingKitPins,type X01HullRole} from '../../../shared/world-v4/space/x01-landing-kit-pins';
 
-type Role='expedition'|'interceptor'|'escort'|'transport-engineering';
-/** Pinned landing-kit hulls; the same bytes the server certifies. */
-const hulls:Readonly<Record<Role,{uri:string;sha256:string;bytes:number}>>={
- expedition:{uri:'/models/world-v4/space/d19-landing-kit/expedition.glb',sha256:'9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b',bytes:5320},
- interceptor:{uri:'/models/world-v4/space/d19-landing-kit/interceptor.glb',sha256:'ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc',bytes:5320},
- escort:{uri:'/models/world-v4/space/d19-landing-kit/escort.glb',sha256:'e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079',bytes:5320},
- 'transport-engineering':{uri:'/models/world-v4/space/d19-landing-kit/transport-engineering.glb',sha256:'9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6',bytes:5320},
-};
+type Role=X01HullRole;
+/** Pinned landing-kit hulls, shared with the formal host and the package
+ * verifier so a drift fails closed in all three. */
+const hulls=x01LandingKitPins;
+
 /** The reducer works in station metres. The view keeps a 1:1 local frame
  * around the player ship, which is what the float32 scene can represent
  * exactly; the huge dock-orbit magnitude is cancelled by that subtraction, so
@@ -54,10 +52,10 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
   if(loading||disposed)return;
   loading=true;
   try{
-   for(const role of Object.keys(hulls) as Role[]){
+   for(const pin of hulls){
+    const role=pin.role;
     if(disposed)return;
     if(loaded.has(role))continue;
-    const pin=hulls[role];
     const key:LoadKey={assetId:'uw.space.d19-landing-kit.'+role,revision:pin.sha256,uri:pin.uri,contentHash:pin.sha256,
      byteLength:pin.bytes,verifiedPins:[{uri:pin.uri,sha256:pin.sha256,bytes:pin.bytes,kind:'V'}],
      decoderGeneration:'uw-x01-v1',backendGeneration:String(containers.currentGeneration),deviceGeneration:0};

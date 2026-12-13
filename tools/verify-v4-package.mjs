@@ -62,7 +62,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
       assert.deepEqual(rootRegistry.sharedAssets[id].visual.lods,[{level:0,uri:row.uri,byteLength:row.bytes,sha256:row.sha256}],id+' source V closure');
     }
   }
-  let coreChecks=0;
+  let coreChecks=0,x01Checks=0;
   for(const id of coreAssets){
     const a=rootRegistry.sharedAssets[id];assert(a,id);
     for(const lod of a.visual.lods){
@@ -164,11 +164,22 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     await exact(pin.uri,pin.kind==='V'?/^model\/gltf-binary\b/i:/^application\/json\b/i,bytes,/^no-cache$/);
   }
   await exact(tourBase+'route.json',/^application\/json\b/i,source('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'),/^no-cache$/);
+  // X01 mission scene hulls: the client mounts these four through the exact
+  // pin route, so the release package must actually serve those bytes.
+  const x01=JSON.parse(source('assets-source/world-v4/space/d19-landing-kit/variant.json'));
+  const x01Hulls=x01.assetDefinitions.filter(d=>/\.(?:expedition|interceptor|escort|transport-engineering)$/.test(d.assetId));
+  assert.equal(x01Hulls.length,4,'four X01 hulls are authored');
+  for(const hull of x01Hulls){
+    const bytes=source('public'+hull.uri);
+    assert.equal(bytes.length,hull.bytes,hull.uri);assert.equal(sha256(bytes),hull.sha256,hull.uri);
+    await exact(hull.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);
+    x01Checks++;
+  }
   const missing=await fetch(new URL('/__uw4_preflight_missing__/'+sha,url),{redirect:'error',signal:AbortSignal.timeout(10000)});
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:14+coreChecks+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:14+coreChecks+x01Checks+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
