@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {buildLegacyTownGroundTile,buildOriginalTownWaterVisual,blendTerrainSnowColors} from '../../src/client/engine/world/legacy-town-ground-visual';
+import {Application,NullGraphicsDevice} from "playcanvas";
+import {createLegacyTownGroundVisual,buildLegacyTownGroundTile,buildOriginalTownWaterVisual,blendTerrainSnowColors} from '../../src/client/engine/world/legacy-town-ground-visual';
 import {worldBounds,createTerrainGrid,layout,waterHeight} from '../../tools/voxel-tavern/town-blockout/terrain';
 import {createTownWater} from '../../tools/voxel-tavern/town-blockout/town-water';
 const W=worldBounds.width+1,D=worldBounds.depth+1;
@@ -59,4 +60,24 @@ test('authoritative snow phase whitens retained terrain relative to a clear phas
  // Roads/water/rock (zero retention) stay unchanged in either phase.
  const bare=new Uint8Array([60,60,60,255]),zero=new Uint8Array([0]);
  assert.deepEqual([...blendTerrainSnowColors(bare,zero,.483)],[...bare]);
+});
+
+test('settled terrain invalidates on movement, domain focus, ridge lease and remount',()=>{
+ const canvas={width:64,height:64,style:{},addEventListener(){},removeEventListener(){},
+  getBoundingClientRect(){return {width:64,height:64,left:0,top:0}}} as unknown as HTMLCanvasElement;
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
+ const v=createLegacyTownGroundVisual(app,{elevation:new Float32Array(W*D),surfaces:new Uint8Array(W*D)},
+  {west:0,east:256,south:0,north:64});
+ const settle=(e=8,d='town')=>{for(let i=0;i<6;i++)v.step(e,8,d);};
+ try{
+  v.setMounted(true);settle();assert.equal(v.count(),4);assert(v.readyAt(8,8));assert(!v.readyAt(240,8));
+  const tile=()=>v.root.findByName('canonical-town-terrain:0,0');
+  const first=tile();assert(first);settle();assert.equal(tile(),first);
+  v.setOwners(()=>true,[{id:'ridge',scope:{west:0,east:64,south:0,north:64}}]);settle();
+  assert.notEqual(tile(),first);
+  v.setOwners(undefined,[]);settle();assert(v.readyAt(8,8));
+  settle(240);assert(v.readyAt(240,8));assert(!v.readyAt(8,8));
+  settle(240,'west');assert(!v.readyAt(240,8));settle(240);assert(v.readyAt(240,8));
+  v.setMounted(false);assert.equal(v.count(),0);v.setMounted(true);settle(240);assert(v.readyAt(240,8));
+ }finally{v.destroy();app.destroy();}
 });

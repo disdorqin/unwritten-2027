@@ -23,7 +23,7 @@ export function blendTerrainSnowColors(colors:Uint8Array,snow:Uint8Array,cover:n
  return out;
 }
 type Rect={west:number;east:number;south:number;north:number};
-type Tile={id:string;rect:Rect};
+type Tile={id:string;rect:Rect;owners:Owner[];ownerKey:string};
 type Owner={id:string;scope:Rect};
 export function buildLegacyTownGroundTile(samples:TerrainGridSamples,rect:Rect,detailed:boolean,excluded?:(e:number,n:number)=>boolean){
  const {west,east,south,north}=rect;
@@ -112,14 +112,23 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
  waterVisual.addChild(waterEntity);
  const tiles:Tile[]=[];
  for(let n=Math.max(0,Math.floor(bounds.south/span)*span);n<Math.min(worldBounds.depth,bounds.north);n+=span)for(let e=Math.max(0,Math.floor(bounds.west/span)*span);e<Math.min(worldBounds.width,bounds.east);e+=span)
-  tiles.push({id:e+','+n,rect:{west:e,east:Math.min(e+span,worldBounds.width,Math.ceil(bounds.east)),south:n,north:Math.min(n+span,worldBounds.depth,Math.ceil(bounds.north))}});
+  tiles.push({owners:[],ownerKey:'',id:e+','+n,rect:{west:e,east:Math.min(e+span,worldBounds.width,Math.ceil(bounds.east)),south:n,north:Math.min(n+span,worldBounds.depth,Math.ceil(bounds.north))}});
  const live=new Map<string,{entity:Entity;mesh?:Mesh;rawColors?:Uint8Array;snow?:Uint8Array;detailed:boolean;ownerKey:string}>();
- let owners:Owner[]=[],ridgeOwns:((e:number,n:number)=>boolean)|undefined,enabled=false,disposed=false;
+ let ridgeOwns:((e:number,n:number)=>boolean)|undefined,enabled=false,disposed=false;
  let snowCover=0,lastAppliedSnow=0,lastWeatherAt=Date.now();
  function remove(id:string){const old=live.get(id);if(!old)return;live.delete(id);old.entity.destroy();old.mesh?.destroy();}
- function setOwners(mask:typeof ridgeOwns,active:Owner[]){ridgeOwns=mask;owners=active;}
+ // Ownership changes on lease sync, not on every camera frame.
+ let settled:{east:number;north:number;focus:boolean}|undefined;
+ function setOwners(mask:typeof ridgeOwns,active:Owner[]){
+  settled=undefined;
+  ridgeOwns=mask;
+  for(const t of tiles){
+   t.owners=active.filter(x=>overlap(x.scope,t.rect));
+   t.ownerKey=t.owners.map(x=>x.id).sort().join('|');
+  }
+ }
  function setMounted(value:boolean){
-  if(disposed||enabled===value)return;enabled=value;root.enabled=value;
+  if(disposed||enabled===value)return;settled=undefined;enabled=value;root.enabled=value;
   if(!value)for(const id of [...live.keys()])remove(id);
  }
  const tilesAt=(e:number,n:number)=>tiles.filter(t=>e>=t.rect.west&&e<=t.rect.east&&n>=t.rect.south&&n<=t.rect.north);
@@ -128,18 +137,19 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
  function step(e:number,n:number,domain:string){
   if(!enabled||disposed)return;
   const focus=domain==='town';
+  if(settled&&settled.east===e&&settled.north===n&&settled.focus===focus)return;
+  settled=undefined;
   // Select the same stable minimum as the former map/filter/sort without
   // allocating or sorting 110 per-tile rows on each render tick.
   let t:Tile|undefined,detailed=false,key='',selected:Owner[]=[],best=Infinity;
   for(const tile of tiles){
    const old=live.get(tile.id),d=distance(tile.rect,e,n),detail=focus&&(d<72||(old?.detailed===true&&d<104));
-   const touched=owners.length?owners.filter(x=>overlap(x.scope,tile.rect)):undefined;
-   const ownerKey=touched?.length?touched.map(x=>x.id).sort().join('|'):'';
+   const {owners:touched,ownerKey}=tile;
    if(old&&old.detailed===detail&&old.ownerKey===ownerKey)continue;
    const rank=(d===0?-10000:detail?-1000:0)+d;if(rank>=best)continue;
-   best=rank;t=tile;key=ownerKey;detailed=detail;selected=touched??[];
+   best=rank;t=tile;key=ownerKey;detailed=detail;selected=touched;
   }
-  if(!t)return;
+  if(!t){settled={east:e,north:n,focus};return;}
   const mask=ridgeOwns&&selected.length?(x:number,z:number)=>ridgeOwns!(x,z)&&selected.some(o=>x>=o.scope.west&&x<o.scope.east&&z>=o.scope.south&&z<o.scope.north):undefined;
   const data=buildLegacyTownGroundTile(samples,t.rect,detailed,mask),entity=new Entity('canonical-town-terrain:'+t.id);let mesh:Mesh|undefined;
   try{entity.setLocalPosition(t.rect.west,0,-t.rect.south);if(data.indices.length){
