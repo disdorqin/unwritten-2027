@@ -20,12 +20,16 @@ const hulls:Readonly<Record<Role,{uri:string;sha256:string;bytes:number}>>={
  escort:{uri:'/models/world-v4/space/d19-landing-kit/escort.glb',sha256:'e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079',bytes:5320},
  'transport-engineering':{uri:'/models/world-v4/space/d19-landing-kit/transport-engineering.glb',sha256:'9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6',bytes:5320},
 };
-/** The reducer works in station metres; the view is a 1:1000 reduced frame
- * around the player ship so both the 2.8e6 m dock orbit and the 30 m hull fit
- * one float32 scene without inventing a second coordinate system. */
-const VIEW_SCALE=1/1000;
-const HULL_SPACING_M=6;
-const BOLT_SCALE=2;
+/** The reducer works in station metres. The view keeps a 1:1 local frame
+ * around the player ship, which is what the float32 scene can represent
+ * exactly; the huge dock-orbit magnitude is cancelled by that subtraction, so
+ * no second coordinate system is invented. Offsets beyond the render radius
+ * are clamped instead of being scaled away. */
+const VIEW_SCALE=1;
+const RENDER_RADIUS_M=600;
+const HULL_SIZE_M=12;
+const BOLT_SIZE_M=2;
+const CAMERA_BACK_M=28;
 export type X01MissionScene=Readonly<{
  /** Lease for the exact accepted owner, or undefined while it is not mounted. */
  lease(current:SpaceMissionPresentation|undefined):SpaceMissionSceneLease|undefined;
@@ -63,8 +67,7 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
     template.enabled=false;
     // Pinned hull scale is authored in station metres; bring one copy into the
     // reduced view frame. Clone per actor so several interceptors coexist.
-    const scale=HULL_SPACING_M*VIEW_SCALE;
-    template.setLocalScale(scale,scale,scale);
+    template.setLocalScale(HULL_SIZE_M,HULL_SIZE_M,HULL_SIZE_M);
     loaded.set(role,template);
    }
    ready=loaded.size===Object.keys(hulls).length;
@@ -101,7 +104,8 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
    seen.add(actor.id);
    const entry=ensureActor(actor.id,roleFor(String(actor.role)));
    if(!entry)continue;
-   const dx=(actor.position.x-origin.x)*VIEW_SCALE,dy=(actor.position.y-origin.y)*VIEW_SCALE,dz=(actor.position.z-origin.z)*VIEW_SCALE;
+   const off=(v:number)=>Math.max(-RENDER_RADIUS_M,Math.min(RENDER_RADIUS_M,v*VIEW_SCALE));
+   const dx=off(actor.position.x-origin.x),dy=off(actor.position.y-origin.y),dz=off(actor.position.z-origin.z);
    entry.entity.setLocalPosition(dx,dy,dz);
    entry.entity.setLocalRotation(unary(actor.orientation));
   }
@@ -111,14 +115,15 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
    seen.add(id);
    const entry=byActor.get(id);
    if(entry){
-    entry.entity.setLocalPosition((bolt.position.x-origin.x)*VIEW_SCALE,(bolt.position.y-origin.y)*VIEW_SCALE,(bolt.position.z-origin.z)*VIEW_SCALE);
+    const clamp=(v:number)=>Math.max(-RENDER_RADIUS_M,Math.min(RENDER_RADIUS_M,v*VIEW_SCALE));
+    entry.entity.setLocalPosition(clamp(bolt.position.x-origin.x),clamp(bolt.position.y-origin.y),clamp(bolt.position.z-origin.z));
    }else{
     const template=loaded.get('interceptor');
     if(!template)continue;
     const clone=template.clone() as Entity;
     clone.name='uw-x01-bolt-'+String(bolt.id);
     clone.enabled=true;
-    clone.setLocalScale(BOLT_SCALE*VIEW_SCALE,BOLT_SCALE*VIEW_SCALE,BOLT_SCALE*VIEW_SCALE);
+    clone.setLocalScale(BOLT_SIZE_M,BOLT_SIZE_M,BOLT_SIZE_M);
     root.addChild(clone);
     byActor.set(id,{entity:clone,role:'interceptor'});
    }
@@ -141,8 +146,7 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
    if(!ship)return false;
    const p=ship.getLocalPosition();
    // Chase from behind and above the player hull in the same reduced frame.
-   const back=HULL_SPACING_M*VIEW_SCALE*2;
-   camera.setPosition(new Vec3(p.x,p.y+back*.35,p.z+back));
+   camera.setPosition(new Vec3(p.x,p.y+CAMERA_BACK_M*.35,p.z+CAMERA_BACK_M));
    camera.lookAt(new Vec3(p.x,p.y,p.z));
    return true;
   },
