@@ -111,4 +111,8 @@ SupportIndex 通行门改用 64m 空间网格，单次最多覆盖 256 格，超
 - 自然实游使用优化前固定构建 d705e3012：十段西坑自然接近、坑底、首井绞盘均无阻挡；按真实昼夜等待开启，已取得首井乘坐升降笼交互。未将中间状态当作完整第二井或装备链 PASS。
 - 已 fetch D cdca3fa2b，尚无应由 C 接入的客户端补丁；不修改 D 服务端、不部署。
 
+### 10. 首井自然实游及深井测试修复
+- 管理运行 run-9b6e77d7b49d4831b86c8487babea700，d705e3012 固定包：真实西坑入场、原定夜间开启、首井 board/receipt/land、落地朝向左右前复验全部实际完成；domain underground/mine rev2，(-119,189,-91.1999969482)，blocked=0，HTTP/JS error=0。完整 run FAIL：Playwright ESM 转换链缺 JSON import attribute，发生在加载后续深井路径调查时，不能记第二井 PASS。证据已按 managed receipt 收集、scratch 已清理。
+- 深井 survey 移至独立 tsx 子进程，在自然实游开始前运行；仅传递 72 个验证后键鼠目标点，不修改服务器/玩家状态。Playwright --list 1/1、实际子进程预检 72 点、原 1170.8m 路线调查复验通过。完整自然第二井/返程仍须重新实跑；不改变生产 JSON 加载方式。
+
 本轮已读 Muse 新文件：无新增。

@@ -4,9 +4,17 @@ import {resolve} from 'node:path';
 import {originalFirstShaftManifestPin,verifyOriginalFirstShaftManifest} from '../../src/client/engine/world/original-first-shaft';
 import {createOriginalMineReturnLink} from '../../src/client/engine/physics/original-mine-return-link';
 import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original-return-room';
+import {execFileSync} from 'node:child_process';
+type Aim={east:number;north:number;height:number};
+export function prepareDeepMineAims():Aim[]{
+  const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='secondShaft');if(!r||r.closestMetres>=.2)throw Error('second shaft route not certified');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
+  const chain=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:60_000,maxBuffer:4*1024*1024}).trim()) as Aim[];
+  if(!Array.isArray(chain)||chain.length<2||!chain.every(p=>Number.isFinite(p.east)&&Number.isFinite(p.north)&&Number.isFinite(p.height)))throw Error('invalid deep route aims');
+  return chain;
+}
 
 type Walk=(east:number,north:number,tolerance:number)=>Promise<void>;
-export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number},face:(yaw:number)=>Promise<void>){
+export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number},face:(yaw:number)=>Promise<void>,deepAims?:Aim[]){
   const button=page.locator('#scene-interact');
   const read=()=>page.evaluate(()=>{
     const s=(window as any).__uw4Slice,p=s.sim.pose,c=s.presence,d=c.currentDomain;
@@ -142,12 +150,9 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
     }
     const deep=process.env.UW4_FRIEND_MINE_DEEP==='1';
     if(deep){
-      const {surveyOriginalMineRoutes,compactSurveyChain}=await import('../world-v4/original-mine-route-survey');
-      const survey=await surveyOriginalMineRoutes();
-      try{
-        const row=survey.rows.find(r=>r.name==='secondShaft')!;
-        expect(row.closestMetres).toBeLessThan(.2);
-        const chain=compactSurveyChain(row.chain);
+      expect(deepAims?.length??0).toBeGreaterThan(1);
+      const chain=deepAims!;
+      {
         await writeFile(resolve(dir,'first-mine-deep-aims.json'),JSON.stringify(chain,null,2));
         // The graph only supplies keyboard aim points; no server seed or pose mutation.
         for(const p of chain.slice(1))await walk(p.east,p.north,.09);
@@ -156,7 +161,7 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
         await ride('lift','underground/mine',4,-91,'second-shaft-up');
         for(const p of chain.slice(0,-1).reverse())await walk(p.east,p.north,.09);
         await mark('natural-second-shaft-return');
-      }finally{survey.release();}
+      }
     }
     for(const p of route.slice(1))await walk(p.east,p.north,.14);
     await ride('return-shaft',geometry.shaft.domainId,deep?5:3,geometry.shaft.height);

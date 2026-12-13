@@ -1,5 +1,6 @@
 /** Ordinary entry, trusted input only. No seeded checkpoint or sim mutation. */
 import {installCraterTimeline} from './crater-timeline';
+import {visitFirstMine,prepareDeepMineAims} from './d-friend-first-mine';
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -15,6 +16,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
  if(deep)expect(mine).toBe(true);
  if(mine)expect(floor&&!downOnly&&process.env.UW4_WEST_STAGED_PROBE==='roundtrip'&&process.env.UW4_WEST_JUMP_SEAM!=='1').toBe(true);
  test.setTimeout(mine?2_400_000:floor?245000:240000);
+ const deepAims=deep?prepareDeepMineAims():undefined;
  const jumpSeam=process.env.UW4_WEST_JUMP_SEAM==='1';
  const reconnect=process.env.UW4_WEST_RECONNECT==='1';
  const evidence:any={legs:[],http:[],errors:[],seamControls:[]};
@@ -225,8 +227,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
       expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
       await save();if(downOnly)return;
       if(mine){
-        const {visitFirstMine}=await import('./d-friend-first-mine');
-        await visitFirstMine(page,walkTo,dir,route.floor,face);
+        await visitFirstMine(page,walkTo,dir,route.floor,face,deepAims);
       }
       for(const p of points.slice(0,-1).reverse())await walkTo(p.east,p.north,.14,true);
       evidence.rimReturn=await read();expect(evidence.rimReturn.pose.height).toBeGreaterThan(10.5);
