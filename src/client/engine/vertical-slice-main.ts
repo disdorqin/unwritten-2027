@@ -22,7 +22,9 @@ import type {TourRailRide} from './world/tour-rail-ride';
 import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalDeepInteraction} from './world/original-deep-interaction';
 import {originalOrbitalDoor} from './world/original-orbital-door';
-import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
+import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
+import {syncOriginalSkyDreamArt,originalSkyDreamOffer} from './world/original-sky-dream-art';
+import {createSkyDreamHud} from './player/sky-dream-hud';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
 import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
@@ -433,6 +435,7 @@ async function main(): Promise<void> {
         if(task.id.endsWith(':'+originalWarriorForgeRoot+':instantiate'))syncOriginalWarriorForgeArt(visual,undefined);
         if(task.id.endsWith(':original-crystal-gate-winch.scene:instantiate')&&normalMountain&&!syncOriginalMineGateArt(visual))throw Error('original mine gate hierarchy incomplete');
         if(task.id.endsWith(':'+originalCrystalDynamicRoot+':instantiate')&&!syncOriginalCrystalArt(visual))throw Error('original crystal dynamic hierarchy incomplete');
+        if(task.id.endsWith(':'+originalSkyChunk+'.scene:instantiate'))syncOriginalSkyDreamArt(visual,false);
         return visual;
       }}),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
@@ -440,7 +443,7 @@ async function main(): Promise<void> {
       assetBaseUrl: sliceBase,
       // Spawn certification depends only on the birth/walk placement's true V/S.
       // Distant terrain and the 16 MB tavern are independent transactions.
-      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
+      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk,'original-weiyang-ring-lower','original-weiyang-ring-middle','original-weiyang-ring-upper']),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -651,7 +654,7 @@ async function main(): Promise<void> {
     host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
 
     // Real input: explicit desktop entry or touch; no automatic pointer lock.
-    const input = new InputBridge({ canvas, panels:[document.getElementById('town-chat')!], stickFeedback:document.getElementById('touch-stick-feedback') });
+    const input = new InputBridge({ canvas, panels:[document.getElementById('town-chat')!,document.getElementById('sky-dream-dialogue')!], stickFeedback:document.getElementById('touch-stick-feedback') });
     const coarsePointer=matchMedia('(pointer: coarse)');
     const desktopEnter=document.querySelector<HTMLButtonElement>('#desktop-enter')!;
     const enterDesktop=(event:MouseEvent)=>{if(!desktopEnter.disabled&&!coarsePointer.matches)input.enterDesktop(event);};
@@ -868,7 +871,12 @@ async function main(): Promise<void> {
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
     if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);admittedDomains.add(secondShaftDomain);admittedDomains.add(originalCrystalDomain);}
     // Admit verified geometry metadata only; server still owns story/transfer authorization.
-    if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
+    if(normalMountain)admittedDomains.add('weiyang-hub');
+    let weiyangIndexed=false;
+    const tryWeiyangIntake=mountainIntakeGate(()=>loadOriginalWeiyangRooms(),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);weiyangIndexed=true;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});
     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);originalSkySelection=m;
@@ -1007,6 +1015,8 @@ async function main(): Promise<void> {
     state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
     const chat=createTownChatHud({canvas,release:()=>input.release(),send:(text,scope)=>presence.sendChat(text,scope),available:()=>!coverActive&&!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden});
     host.deferCleanup(chat.dispose);
+    const dreamHud=createSkyDreamHud(document.getElementById('sky-dream-dialogue')!,()=>input.release(),action=>presence.requestSkyDreamDialogue(action));
+    host.deferCleanup(dreamHud.dispose);
     const presence:FormalPresenceClient = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
@@ -1414,7 +1424,14 @@ async function main(): Promise<void> {
       const s=townLightTrail.offer(presence.currentDomain,p,legacyFinal&&worldGroundReady&&p.grounded&&!presence.legacyTransportLocked&&!sim.needsEscape);
       return s&&certifiedPortalFoot('town',p)!==undefined?s:undefined;
     };
+    const dreamRoot=()=>loader.getSlot(originalSkyChunk)?.mounted?.roots.find(r=>r.name===originalSkyChunk+'.scene');
+    const dreamOffer=()=>{
+      if(presence.currentDomain!=='sky'||!worldGroundReady||!sim.pose.grounded||presence.legacyTransportLocked||dreamHud.open())return;
+      const who=originalSkyDreamOffer(dreamRoot(),presence.skyDreamView,sim.pose);
+      return who&&certifiedPortalFoot('sky',sim.pose)!==undefined?who:undefined;
+    };
     const triggerInteraction = () => {
+      if(dreamHud.open())return false;
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.tourOffer&&(presence.tourOffer==='exit'||worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('town',sim.pose)!==undefined)&&presence.requestTourRide())return true;
       if (cableRepairAction()) return true;
@@ -1434,6 +1451,7 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      if(dreamOffer()){presence.requestSkyDreamDialogue('begin');return true;}
       const workshop=craterOffer();
       if(workshop){if(!presence.requestCraterWorkshop({kind:'operate',station:workshop.site.id},sim.pose.pitch))say(state,'工坊请求未发送。');return true;}
       if(atPlazaStand()){
@@ -1646,6 +1664,10 @@ async function main(): Promise<void> {
     };
     const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean,kind?:string): Promise<boolean> => {
       if (disposed || recoveringAuthority || deviceWasLost || document.hidden || !validateSource() || !admittedDomains.has(targetDomain) || foot.height === undefined) return false;
+      if(targetDomain==='weiyang-hub'&&!weiyangIndexed){
+        await tryWeiyangIntake(performance.now());
+        if(!weiyangIndexed||!validateSource())return false;
+      }
       if(targetDomain==='sky'&&presence.currentDomain==='weiyang-hub'&&!originalSkySelection){
         await trySkyIntake(performance.now());
         if(!originalSkySelection||!validateSource())return false;
@@ -1879,6 +1901,8 @@ async function main(): Promise<void> {
       // keyboard and touch controllable on the actual ring (no auto walk).
       if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
+      if(!recoveringAuthority&&!deviceWasLost&&!document.hidden){dreamHud.sync(presence.skyDreamConversation);syncOriginalSkyDreamArt(dreamRoot(),presence.skyDreamView?.active===true);}
+      else{dreamHud.sync(undefined);syncOriginalSkyDreamArt(dreamRoot(),false);}
       syncCrystalMouth();
       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
       if(frame%6===0){
@@ -2023,6 +2047,7 @@ async function main(): Promise<void> {
       const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
       syncOriginalCrystalArt(crystalRoot,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined,originalCrystalMonkeyAtOrigin(presence.zodiacActivity));
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
+      if(normalMountain&&!mountainAbort.signal.aborted&&presence.currentDomain==='weiyang-hub')void tryWeiyangIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
         if(installedSecondStation)void trySecondGallery(performance.now());
@@ -2063,7 +2088,7 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
-      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && palaceStateReady() ? advanceWalkFrame(sim,dt,walk,()=>!!seamAttempt) : sim.pose;
+      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && !dreamHud.open() && palaceStateReady() ? advanceWalkFrame(sim,dt,walk,()=>!!seamAttempt) : sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
       if(seam&&pose.grounded&&!sim.needsEscape&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked&&!(seamRetry&&seamRetry.domain===presence.currentDomain&&seamRetry.revision===presence.domainRevisionValue&&seamRetry.target===seam.target&&Math.hypot(seamRetry.east-pose.east,seamRetry.north-pose.north)<1&&performance.now()<seamRetry.until)){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
@@ -2139,7 +2164,7 @@ async function main(): Promise<void> {
       craterWorkshops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,performance.now(),presence.craterWorkshopDisplay);
       craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
-      const canInteract = !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && palaceStateReady();
+      const canInteract = !dreamHud.open() && !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && palaceStateReady();
       desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
       const enterLabel=canInteract?'进入小镇 · 自由转向':'正在准备游戏…';
@@ -2164,6 +2189,7 @@ async function main(): Promise<void> {
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       {
+        const resident=canInteract?dreamOffer():undefined;
         const portal = canInteract ? orbitalDoor()??crystalDoor()??depthDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
@@ -2191,7 +2217,7 @@ async function main(): Promise<void> {
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
         const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
-          deep?deep.label:
+          resident?'E · 与'+resident+'交谈':deep?deep.label:
           lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':

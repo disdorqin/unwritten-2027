@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createSkyDreamBridge} from '../../../src/client/engine/network/sky-dream-bridge';
+import {originalSkyDreamOffer,syncOriginalSkyDreamArt} from '../../../src/client/engine/world/original-sky-dream-art';
+test('private dream tickets require live domain, revision, authored state and explicit begin/finish',()=>{
+ const bridge=createSkyDreamBridge(),sent:any[]=[];
+ const send=(s:string)=>{sent.push(JSON.parse(s));return true;};
+ const state={type:'event',kind:'sky-dream-state',domainRevision:2,active:true,mask:0};
+ const lines={type:'event',kind:'sky-dream-dialogue',domainRevision:2,who:'陈星垣',handoff:false,lines:['候选一句','候选末句'],ticket:{id:'a'.repeat(48)},review:'candidate'};
+ bridge.reset('town',2);assert(!bridge.receive(state));bridge.reset('sky',2);assert(bridge.receive(state));
+ assert(!bridge.receive(lines));assert(bridge.begin(send));assert(!bridge.receive({...lines,domainRevision:1}));assert(bridge.receive(lines));
+ assert.equal(bridge.view()?.mask,0);assert(bridge.finish(send));assert.equal(bridge.view()?.mask,0);assert.deepEqual(sent.at(-1).intent,{action:'finish',ticket:lines.ticket});
+ assert(bridge.receive({...state,mask:1}));assert(!bridge.receive(state));
+ assert(bridge.begin(send));assert(bridge.receive({...lines,who:'罗望舒'}));assert(bridge.cancel(send));assert(!bridge.finish(send));
+ bridge.reset('sky',3);assert(!bridge.receive(state));assert(!bridge.receive(lines));
+});
+test('pinned original sky GLB includes all four dream groups and three original residents; only active state enables them',()=>{
+ const bytes=readFileSync('public/models/world-v4/sky/original-core-r1/original-core.glb'),json=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+ const nodes=new Map<string,{enabled:boolean;findByName:(name:string)=>any}>();
+ for(const node of json.nodes)if(node.name)nodes.set(node.name,{enabled:true,findByName:n=>nodes.get(n)??null});
+ const root={enabled:true,findByName:(n:string)=>nodes.get(n)??null};
+ assert(syncOriginalSkyDreamArt(root));assert.equal(nodes.get('sky-city-dream-resident-echoes')?.enabled,false);
+ const v={active:true,mask:0,revision:1},foot={east:-31,north:19,height:750};
+ assert.equal(originalSkyDreamOffer(root,v,foot),undefined);
+ assert(syncOriginalSkyDreamArt(root,true));assert.equal(originalSkyDreamOffer(root,v,foot),'陈星垣');
+ assert.equal(originalSkyDreamOffer(root,{...v,mask:1},foot),undefined);
+ assert.equal(originalSkyDreamOffer(root,{...v,mask:7},foot),'陈星垣');
+ assert.equal(originalSkyDreamOffer(root,v,{...foot,east:0}),undefined);
+ assert(syncOriginalSkyDreamArt(root,false));assert.equal(originalSkyDreamOffer(root,v,foot),undefined);
+});

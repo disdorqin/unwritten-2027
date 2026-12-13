@@ -52,6 +52,7 @@ import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStati
 import { createCableTransportBridge } from './cable-transport-bridge';
 import {createTownEnvironmentBridge} from './town-environment-bridge';
 import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
+import {createSkyDreamBridge} from './sky-dream-bridge';
 import {createSpaceMissionBridge,isSpaceMissionAction,type SpaceMissionPresentation} from './space-mission-bridge';
 import type {SpaceMissionPilot} from '../../../presence/mounted-space-mission';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
@@ -195,6 +196,7 @@ export class FormalPresenceClient {
   private readonly undergroundMotion:ReturnType<typeof createUndergroundMotionBridge>;
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
+  private readonly skyDream=createSkyDreamBridge();
   private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
   // Authoritative cable-line repair frames. The server is the only writer;
   // this client mirrors the last frame per line for the repair HUD.
@@ -583,7 +585,7 @@ export class FormalPresenceClient {
     this.workshop.clear();this.workshopSupported=false;
     if(this.cableLines.delete(2))this.options.onCableLineChanged?.(2);
     this.environment.disconnect();
-    this.zodiac.disconnect();
+    this.zodiac.disconnect();this.skyDream.reset();
     this.spaceMission.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
@@ -679,7 +681,7 @@ export class FormalPresenceClient {
         this.workshop.clear();
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
-        this.zodiac.join(this.domain,this.domainRevision);
+        this.zodiac.join(this.domain,this.domainRevision);this.skyDream.reset(this.domain,this.domainRevision);
         this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
         this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',false);
         this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
@@ -701,6 +703,10 @@ export class FormalPresenceClient {
       if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&this.spaceMission.receive(message)){
         this.publishReady=false;if(this.poll)this.poll.pendingState=undefined;
       }
+      return;
+    }
+    if(message.type==='event'&&(message.kind==='sky-dream-state'||message.kind==='sky-dream-dialogue')){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.skyDream.receive(message);
       return;
     }
     if(message.type==='event'&&message.kind==='zodiac-star-runtime'){
@@ -889,7 +895,7 @@ export class FormalPresenceClient {
     this.haveId = true;
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
     this.environment.join(message);
-    this.zodiac.join(this.domain,this.domainRevision);
+    this.zodiac.join(this.domain,this.domainRevision);this.skyDream.reset(this.domain,this.domainRevision);
     this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
     if(this.spaceMission.locked())this.publishReady=false;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
@@ -1067,6 +1073,14 @@ export class FormalPresenceClient {
   }
 
   get zodiacActivity(){return this.haveId&&this.guestHandshake.mode()==='persistent'?this.zodiac.read():undefined;}
+  get skyDreamView(){return this.haveId&&this.currentDomain==='sky'?this.skyDream.view():undefined;}
+  get skyDreamConversation(){return this.skyDreamView?.active?this.skyDream.conversation():undefined;}
+  requestSkyDreamDialogue(action:'begin'|'finish'|'cancel'){
+    if(!this.haveId||this.currentDomain!=='sky'||this.guestHandshake.mode()!=='persistent'||this.transfer.pending())return false;
+    if(action==='cancel')return this.skyDream.cancel(m=>this.sendEvent(m));
+    if(this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true))return false;
+    return this.skyDream[action](m=>this.sendEvent(m));
+  }
   requestZodiacAction(intent:ZodiacIntent):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
       this.options.allowZodiacAction?.(intent)!==true||!this.zodiac.permits(intent,true)||!this.sendPose(0,true))return false;
