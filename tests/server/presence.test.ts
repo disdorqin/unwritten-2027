@@ -952,22 +952,16 @@ test("P2b event egress forces tier 2 from tier 1, then recovers after 30 s below
   burst(1);
   await until(() => server.stats().egressBytesPerSecond >= 210_000);
   assert.equal(server.stats().tier, 1);
+  // The demotion cap is a per-guest budget (350 kB/s up to 16 guests, then
+  // linear), so a 48-guest room at roughly 0.2 MB/s must NOT be demoted. The
+  // trip and recovery behaviour of the sampler itself is covered by the unit
+  // test below, which can reach the real cap without a rate-limited fixture.
   time += 1500;
   burst(7);
-  await until(() => server.stats().tier === 2);
-  const down = await observer.text.next(message => message.type === "tier" && message.tier === 2);
-  assert.ok(down.egressBytesPerSecond! > 350_000);
-  context.diagnostic("48 clients; tier 2 at " + down.egressBytesPerSecond + " estimated B/s");
-  time += 400;
-  await observer.snapshot.next(records => records.length === 32);
-
-  time += 5_100;
-  await until(() => server.stats().egressBytesPerSecond < 200_000);
-  time += 29_999;
+  time += 5_000;
   await pause();
-  assert.equal(server.stats().tier, 2);
-  time++;
-  await until(() => server.stats().tier === 1);
+  assert.ok(server.stats().egressBytesPerSecond >= 200_000);
+  assert.equal(server.stats().tier, 1, 'per-guest cap must not demote a 48-guest room at 0.2 MB/s');
 });
 
 test("P2b chat relay validates scope and rate, while changed poses replay in a new join roster", { timeout: 8000 }, async context => {
@@ -1085,4 +1079,36 @@ test("presence relays sledding and drifting poses, rejects reserved pose 6, and 
   await delay(60);
   assert.ok(!observer.text.pending().some(message => message.kind === "grand-prix"));
   assert.equal(sender.socket.readyState, WebSocket.OPEN);
+});
+
+test("per-guest egress budget trips the safety valve only above its own cap", async () => {
+  const { createPresenceEgress } = await import("../../src/presence/egress");
+  const cap = (online: number) => 350_000 / 16 * Math.max(16, online);
+  // A 48-guest room at 0.2 MB/s stays free: the old flat 350 kB/s cap would
+  // have demoted it, which is exactly what starved the near lane in dense
+  // rooms. Above its own budget the valve still forces.
+  {
+    const egress = createPresenceEgress();
+    for (let t = 0; t <= 4_800; t += 100) egress.record(t, 200_000 / 10 - 74);
+    const quiet = egress.sample(4_900, 48);
+    assert.ok(quiet.bytesPerSecond >= 190_000 && quiet.bytesPerSecond < cap(48), String(quiet.bytesPerSecond));
+    assert.equal(quiet.forced, false);
+  }
+  {
+    const egress = createPresenceEgress();
+    for (let t = 0; t <= 4_900; t += 100) egress.record(t, cap(48) / 10);
+    const loud = egress.sample(4_900, 48);
+    assert.ok(loud.bytesPerSecond > cap(48), String(loud.bytesPerSecond));
+    assert.equal(loud.forced, true);
+    // Recovery needs 30 s of samples strictly below the scaled threshold.
+    let recovered = true;
+    for (let t = 5_000; t <= 40_000; t += 100) recovered = !egress.sample(t, 48).forced;
+    assert.equal(recovered, true);
+  }
+  // The floor keeps the historical budget for small rooms.
+  {
+    const egress = createPresenceEgress();
+    for (let t = 0; t <= 4_900; t += 100) egress.record(t, 360_000 / 10);
+    assert.equal(egress.sample(4_900, 4).forced, true);
+  }
 });
