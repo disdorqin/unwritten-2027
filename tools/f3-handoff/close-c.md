@@ -121,4 +121,11 @@ SupportIndex 通行门改用 64m 空间网格，单次最多覆盖 256 格，超
 - 猴石采用原晶簇座、真实站位/原点、当前私有 atOrigin；共鸣窗口及物品 revision 由既有服务器决定。专用 authoredArt 白名单仅允许 crystal monkey pickup，仍须 host 的实体 lease 与支撑校验，其他 authoredArt 默认拒绝，不能本地授物。专项与晶洞复验 7/7、client tsc PASS。commit 01b98d2da。
 - 本轮无普通访客自然晶洞/猴石通关证据；受管工具 status 仍见两个 active_or_uncertain 预留（8GiB、768MiB），遵照共享 GPU/重构建串行规则，不强占或清理其他运行。此前首井实游只到首井，第二井完整普通路线待同 RC 再跑；山域、其余星石/地表资源、全装备链、长帧及毫秒级全图性能待实际复验。当前 D 远端 6a1f45d84 无待接客户端补丁；C 未改 D 公共 authority/server/start/ledger、未部署。专用 west 静态资源入口由 C 增补。前文模块齐备不能理解为全线完成。
 
+### 12. C/D 合流、梦境/未央号正式客户端消费与固定候选复验（2026-12-13）
+- 精确合并 D `3a1b53ebe` 至 C（`1d050678a`），无冲突；D 公共服务端原提交保留。`d1fbc7c00` 接入三位原梦境居民、当前域/revision 私有对话票据、逐句确认/取消/失焦/断线清理及十个原未央号舱室按域惰性 intake。台词仍为候选，客户端不推进权威 mask。未央号三层复用唯一甲板支撑，无第二地面。`f247a6a87` 修复 D 清单 NodeNext JSON attribute/扩展名。双端 tsc、梦境/舱室联合 6/6（61576 个采样点零差异）通过。
+- 受管普通访客固定构建 `f247a6a8760a9aac33637f6a6ca18720fc9e0ebd`，1732 模块，Vite 7.33s；真实 HTTP 验包 173 项（core45），run `run-0c1f8064e3544fb0acd3cc9ec673075a`，`.evidence/managed-temp/run-0c1f8064e3544fb0acd3cc9ec673075a/result.json`，package SHA256 `afb39d078d6f5668e22ed9b640d8df3089d8eaad65c07966c1cc3d9f05006bf1`。无 seed，十段西坑接近、原盘山下降至 H−24.22、绞盘站位到达，west rev1，阻挡/HTTP/JS 错误均 0。真实 WebGL2 4096 帧西坑边缘窗口 p50/p95/p99/max=4.2/4.3/8.4/308.2ms，CPU update p95 1.2ms、GPU p95 2.174ms；局部窗口不是全图 KPI，长尾仍未闭合。
+- 自然实游 FAIL：`d-friend-first-mine.ts:127` 真实按 E 后 18s 未打开井口，最终 offer 不再显示；未确定是夜间窗口、客户端连续样本或其他动态条件。未改夜间/授权/碰撞规则，不重放旧证据为通过。first-mine.json SHA256 `fd9df1fff91158f76034437b6a719fb96dac2e34b34e8cde7bec05856396a692`，受管 scratch 已正常清理（退出 1）。该轮未到首井/第二井，旧固定版本的自然首井或种子第二井只保留原证据范围。
+- 追加修复公共跨域 intake：复用同一在飞 Promise（原 busy 分支返回 undefined，目标 preparation 可误判资源未就绪）；保留退避/唯一安装，未央号 fetch 接入 AbortSignal。mounted-mountain-route 6/6，绞盘/真实 WS/未央号支撑专项 16/16，diff check PASS。此追加源码未用于前述固定构建自然测试，须区分 SHA。
+- 尚不能签最终收工：合流候选真实深井整链、晶洞猴石、暗河渡船/战士城/宝库、地表五项缺失归属及山域普通通关、全图长帧/移动端、宇宙完整出发与返航未获统一 RC 自然证据。百倍端到端未证明；D 既有 server P95 106.6983ms 仍高于 100ms 目标。保留候选分支，不部署，不合主干。
+
 本轮已读 Muse 新文件：无新增。

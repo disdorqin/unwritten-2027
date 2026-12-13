@@ -878,7 +878,7 @@ async function main(): Promise<void> {
     let readWeiyangElevator:()=>ElevatorPacket|undefined=()=>undefined;
     if(normalMountain)admittedDomains.add('weiyang-hub');
     let weiyangIndexed=false;
-    const tryWeiyangIntake=mountainIntakeGate(()=>loadOriginalWeiyangRooms({readElevator:()=>readWeiyangElevator()}),selection=>{
+    const tryWeiyangIntake=mountainIntakeGate(()=>loadOriginalWeiyangRooms({signal:mountainAbort.signal,readElevator:()=>readWeiyangElevator()}),selection=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);weiyangIndexed=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});

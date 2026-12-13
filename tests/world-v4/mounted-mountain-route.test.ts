@@ -145,8 +145,8 @@ test('same loader indexes mountain and all 94 pinned underground chunks without 
 test('a temporary mountain intake failure retries without per-frame requests or duplicate indexing',async()=>{
  let loads=0,installs=0,errors=0;
  const take=mountainIntakeGate(async()=>{if(++loads===1)throw Error('temporary 503');return 1;},()=>{installs++;},()=>{errors++;});
- const pending=take(performance.now());assert.equal(take(performance.now()),undefined);await pending;
+ const pending=take(performance.now());assert.ok(pending);assert.equal(take(performance.now()),pending);await pending;
  for(let i=0;i<100;i++)assert.equal(take(performance.now()),undefined);
  assert.equal(loads,1);assert.equal(installs,0);assert.equal(errors,1);
- await take(performance.now()+1500);await take(performance.now()+30000);assert.equal(loads,2);assert.equal(installs,1);
+ const retry=take(performance.now()+1500);assert.ok(retry);assert.equal(take(performance.now()+1501),retry);await retry;await take(performance.now()+30000);assert.equal(loads,2);assert.equal(installs,1);
 });
