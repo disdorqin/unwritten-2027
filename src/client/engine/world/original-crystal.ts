@@ -4,6 +4,8 @@
 import type {CompiledRegistry,CompiledChunk} from './domain-loader';
 import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
+import type {ZodiacView} from '../network/zodiac-activity-bridge';
+import {undergroundZodiacSites} from '../../../shared/underground-zodiac-sites';
 import type {MineGateStage} from '../../../shared/original-crystal-winch';
 import {originalCrystalFrame as f,originalCrystalPins} from '../../../shared/original-crystal-pins';
 export {originalCrystalPins};
@@ -66,6 +68,17 @@ export async function loadOriginalCrystal(signal:AbortSignal,get=async(u:string,
  instances:visual.map(p=>({assetId:chunkId+'.'+p.id+'.asset',instanceId:chunkId+'.'+p.id,chunkId,domainId,transform}))};
  const registry:CompiledRegistry={schemaVersion:1,domainId,chunks:[chunk]};
  return {registry,visualDependencies:new Map<string,readonly VerifiedVisualPin[]>(visual.map(p=>[p.uri,[p]])),sourceGridSurfaces:new Map([[chunkId,surface]])};
+}
+/** Only the original surveyed crystal seat may consume the authenticated monkey snapshot. */
+export function originalCrystalMonkeyAtOrigin(view:ZodiacView|undefined){
+ if(view?.domainId!==originalCrystalDomain)return false;
+ const site=view.sites.find(s=>s.id==='monkey'),stone=view.stones.find(s=>s.id==='monkey');
+ if(!site||!site.authoredArt||site.steps!==0||site.reach!==.35||stone?.phase!=='origin')return false;
+ const {base,stand}=undergroundZodiacSites.monkey,b=originalCrystalFloor(base.east,base.north),s=originalCrystalFloor(stand.east,stand.north);
+ if(!b||!s)return false;
+ const match=(p:{east:number;north:number;height:number;layer:string}|undefined,q:{east:number;north:number;height:number})=>!!p&&p.layer===originalCrystalDomain&&Math.hypot(p.east-q.east,p.north-q.north,p.height-q.height)<.025;
+ const origin=originalCrystalWorld(base.east,base.north,b.height-.025),foot=originalCrystalWorld(stand.east,stand.north,s.height);
+ return match(site.origin,origin)&&match(stone.origin,origin)&&match(site.stand,foot);
 }
 type ArtNode={enabled:boolean;setLocalEulerAngles(x:number,y:number,z:number):unknown};
 type ArtRoot={findByName(name:string):ArtNode|null};

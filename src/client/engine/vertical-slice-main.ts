@@ -2,7 +2,7 @@ import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondSha
 import {loadOriginalR30Corridors} from './world/original-r30-corridors';
 import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
 import {originalDepthPortal} from './world/original-depth-portals';
-import {loadOriginalCrystal,originalCrystalChunk,originalCrystalDomain,originalCrystalDynamicRoot,syncOriginalCrystalArt} from './world/original-crystal';
+import {loadOriginalCrystal,originalCrystalChunk,originalCrystalDomain,originalCrystalDynamicRoot,syncOriginalCrystalArt,originalCrystalMonkeyAtOrigin} from './world/original-crystal';
 import {createOriginalCrystalMouthHost,originalCrystalDoor} from './world/original-crystal-portal';
 import {syncOriginalMineGateArt} from './world/original-crystal-mine-mouth';
 import {syncOriginalWarriorForgeArt} from './world/original-warrior-forge-art';
@@ -1229,8 +1229,11 @@ async function main(): Promise<void> {
       if(coverActive||disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
         presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain))return;
       const p=sim.pose;
+      const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
+      const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
+        loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
@@ -2018,7 +2021,7 @@ async function main(): Promise<void> {
       if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(approachingPool||(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine))&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===originalCrystalDomain||presence.currentDomain===firstFallBed.domainId&&presence.originalCrystalGate==='open'))void tryCrystalIntake(performance.now());
       const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
-      syncOriginalCrystalArt(crystalRoot,presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined);
+      syncOriginalCrystalArt(crystalRoot,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined,originalCrystalMonkeyAtOrigin(presence.zodiacActivity));
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
