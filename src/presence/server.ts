@@ -2993,13 +2993,14 @@ export async function createPresenceServer(options: Options = {}) {
       for(const member of p.visible){
         const other=byId.get(member.id);if(!other||other.peer.worldDomain!==p.worldDomain)continue;
         const {peer:q,record:r}=other;
+        if(previous.get(q.id)===q.version)continue;
         const distance=((state.east-r.east)*eastScale/100)**2+((state.north-r.north)*northScale/100)**2;
         if(distance>candidateNearRadius**2||Math.abs(state.height-r.height)*heightScale>1000)continue;
         nearby.push({id:q.id,peer:q,record:r,rank:Math.sqrt(distance)-(retained?.has(q.id)?.75:0)});
       }
       // Clean near records consume no bandwidth slot. A successful ordered
       // write advances the rotation cursor; skipped/backpressured sends don't.
-      const plan=planNearMotion(nearby.filter(q=>previous.get(q.id)!==q.peer.version),current?.cursor,Math.min(candidateNearLimit,limit));
+      const plan=planNearMotion(nearby,current?.cursor,Math.min(candidateNearLimit,limit));
       const changed=plan.selected;
       if(!changed.length)continue;
       if(send(p,writeCandidateNear(changed.map(q=>q.record)))){

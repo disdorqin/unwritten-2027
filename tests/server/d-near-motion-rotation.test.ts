@@ -36,3 +36,17 @@ test('near lane reduces scheduling latency without increasing the dense per-fram
  }
  assert.equal(seen.size,32);
 });
+test('bounded selector is exactly equivalent to the previous two-sort rotation',()=>{
+ const reference=(dirty:{id:number;rank:number}[],cursor:number|undefined,limit:number)=>{
+  if(dirty.length<2)return {selected:dirty.slice(),nextCursor:cursor};
+  const sorted=[...dirty].sort((a,b)=>a.rank-b.rank||a.id-b.id);
+  const priority=sorted.slice(0,Math.min(2,limit)),others=sorted.slice(priority.length).sort((a,b)=>a.id-b.id);
+  const start=cursor===undefined?0:others.findIndex(a=>a.id>cursor),i=start<0?0:start;
+  const rotated=[...others.slice(i),...others.slice(0,i)].slice(0,limit-priority.length);
+  return {selected:[...priority,...rotated],nextCursor:rotated.at(-1)?.id??cursor};
+ };
+ for(let n=0;n<=64;n++)for(const limit of [1,2,3,4,6,12,64])for(const cursor of [undefined,0,13,31,64,100]){
+  const dirty=Array.from({length:n},(_,i)=>({id:i+1,rank:((i*17+n*11)%9)-4})).reverse();
+  assert.deepEqual(planNearMotion(dirty,cursor,limit),reference(dirty,cursor,limit));
+ }
+});
