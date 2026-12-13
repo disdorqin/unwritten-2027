@@ -86,6 +86,12 @@ test('earned sky dream chain: activation + three walks + three final lines + sta
   assert(rebind);
   assert.equal(reopened.skyDreamFor(stranger,id),15,'dream mask persists across reconnect');
   assert.equal(reopened.skyDreamFor(owner,id),undefined,'old owner no longer authorized');
+  assert.equal(reopened.skyDreamActiveFor(stranger,id),true);
+  const prior=reopened.checkpointForPrincipal(id)!;
+  assert(reopened.commit(id,stranger,prior,{domain:'weiyang-hub',revision:2,foot:{east:256,north:256,height:0,yaw:0}}));
+  assert(reopened.commit(id,stranger,reopened.checkpointForPrincipal(id)!,{...prior,revision:3}));
+  assert.equal(reopened.skyDreamActiveFor(stranger,id),false,'completed dream never activates again');
+  assert.equal(reopened.skyDreamFor(stranger,id),15,'empty city retains earned orbital story receipt');
   reopened.close();
  }finally{ledger.close();rmSync(dir,{recursive:true,force:true});}
 });

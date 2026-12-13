@@ -477,6 +477,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
      frontTransportReady:front.transportReady,frontPhysical:f?.service.physical===true,
      frontReleaseReady:lines[1]?.certified()===true,rear:!!upper,rearFailure,seam},
    skyDreamVisit:sky.dreamVisitFor,
+   skyDreamGeometry:{activate:()=>sky.dreamActive()||sky.setDreamActive(true),local:sky.dialogueLocalFoot},
    lines,front,rear,westWalk,underground,sky,aircraft,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
 }

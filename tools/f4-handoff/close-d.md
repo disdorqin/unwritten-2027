@@ -1,5 +1,19 @@
 # 4.0 最终收官 · D 线（codex/v4-close-d-orbit）
 
+## 2026-12-13 最新接任 · D1 服务端首包（覆盖下文旧公共 owner 约束）
+
+用户新令：D 接任公共 Presence 与最终 RC 总装；C 独占公共客户端实际消费。已合入 Solar 固定审核 4d9d9674c，合并提交 06c114d21。保留旧 window-d 脏树；本工作树 close-d。
+
+### C 立即接入的正式消息合同（无需等待 Solar）
+
+- 访客在 sky 的真实到达或重连：私有 `{type:'event',kind:'sky-dream-state',domainRevision,active,mask}`。以 accepted revision 匹配，active 驱动原活城/空城双态；mask 不显示计数 UI。离开 sky 清理对话。已完成剧情、离岛再入时 active=false，持久 mask=15 不丢。提前离岛但未完成者可续梦，防软锁；这一点是待审核的具体产品取舍。
+- 普通显式 E/长按交互在居民站位发 `{type:'event',kind:'sky-dream-dialogue',domainRevision,intent:{action:'begin'}}`。服务端自行检查实际认证脚点、域、owner、fresh、保护运输及 mask。
+- 同一访客收到 `{type:'event',kind:'sky-dream-dialogue',domainRevision,who,handoff,lines,ticket:{id},review:'candidate'}` 后逐行展示。玩家确认最后一句才发相同 kind/revision，intent={action:'finish',ticket:{id}}；中途关闭发 action:'cancel'。不自行加 bit，不展示其他访客票据，不缓存跨 revision 的 ticket。server 只认成功发送后保存的原进程内 ticket，收到正确随机 token 并重新核对站位与状态才提交。发送不等同证明用户实际阅读，客户端仍须等实际最后一句确认。
+- 完成后等正式 sky-dream-state，mask 15 仅为叙事回执，既有装配、点火、轨道门及落地判据不变。
+- 台词见 src/presence/sky-dream-dialogue-candidate.ts，三位居民及交棒按正典拟定，明确候选待审核，不新增人物或剧情门槛。
+
+验证：双 tsc（首轮接线）、原 dream/journal 10/10、实际 WS 双访客与真实 sky mounted geometry（从隔离恢复站位，非自然首次登岛）/walk ledger 2/2。首轮真实 WS 红测定位 receiveText 私有消息白名单未包含新 kind，已修复并复跑通过。客户端未接入，普通出生全章及空城画面仍未签。宇宙 runtime、departure、hullClear、provider、正式全域与 RC 未完成。
+
 **固定基线**：`e745d90ee29f1ec6396cfb807a67fdb39855079a`（执行令 `6b03f6e0c`，审计分支 `codex/v4-p0-independent-audit`）。
 **工作树**：`.worktrees/close-d`，分支 `codex/v4-close-d-orbit`。Node v22.23.4，PlayCanvas 2.24.3。
 **边界**：天空/未央/宇宙专属模块、空天资产源、专测由 D 写；`vertical-slice-main.ts`/`server.ts`/`start.ts`/cable-policy/registry 等公共文件由 Solar 单写，D 只交可执行补丁并在隔离宿主实测。不伪造授权/脚点/存档/剧情，不直接推主干或发布，不部署。

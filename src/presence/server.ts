@@ -1,4 +1,6 @@
 import { zodiacOrbitIdleMs } from './mounted-zodiac-runtime.js';
+import {createSkyDreamDialogueHost,parseSkyDreamDialogueIntent} from './sky-dream-dialogue-host.js';
+import {skyDreamCandidateLines,skyDreamCandidateHandoff} from './sky-dream-dialogue-candidate.js';
 import {createCraterWorkshopPresence} from './crater-workshop-presence.js';
 import {craterDisplayNear,craterDisplayIntervalMs,type CraterWorkshopFrame} from '../shared/crater-workshop-display-wire.js';
 import {createCalibration,bellowsBand} from '../shared/crater-surface-play.js';
@@ -171,6 +173,7 @@ type Options = {
   mountedGuestMotion?:MountedGuestMotion;
   /** Must return zero outside this visitor's authoritative dream. */
   skyDreamVisit?:(id:string,owner:object,foot:NonNullable<GuestCheckpoint['foot']>)=>0|1|2|4;
+  skyDreamGeometry?:import('./mounted-cable-policy.js').MountedCablePolicy['skyDreamGeometry'];
   /** Opt-in relaxed locomotion for a cooperative visitor build. */
   clientLedGuestMotion?:boolean;
   undergroundRuntime?:MountedUndergroundRuntime;
@@ -755,6 +758,52 @@ export async function createPresenceServer(options: Options = {}) {
     const f=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!f)return;
     return {principalId:id,domainId:p.worldDomain,domainRevision:p.worldRevision,foot:{...f,yaw:r.yaw*Math.PI*2/65536},fresh:p.recordAt!==undefined&&now()>=p.recordAt&&now()-p.recordAt<=cableRidePoseMaxAgeMs,connected:true};
+  }
+  const dreamTickets=new WeakMap<object,{id:string;ticket:object;revision:number}>();
+  const dreamActive=(p:Peer)=>{
+    try{return !!p.guestPrincipal&&!!options.skyDreamGeometry&&goalBLedger?.skyDreamActiveFor(p,p.guestPrincipal)===true&&
+      p.worldDomain==='sky'&&p.worldRevision===p.guestCheckpoint?.revision&&options.skyDreamGeometry.activate()===true;}catch{return false;}
+  };
+  const dreamHost=createSkyDreamDialogueHost({
+    context(owner){
+      const p=owner as Peer,id=p.guestPrincipal,c=id&&goalBContext(id);
+      if(!id||!c||goalBPeer(id)!==p||!c.fresh||p.guestAir||pendingPresentation(p)||trainLocked(p)||spaceBlocks(p)||flightBlocks(p)||goalBBlocked(p)||
+        !dreamActive(p)||!options.mountedGuestMotion?.supportsStep('sky',c.foot,c.foot,0))return;
+      const local=options.skyDreamGeometry?.local(c.foot);if(!local)return;
+      return {principal:id,domain:c.domainId,revision:c.domainRevision,local,fresh:c.fresh,connected:c.connected};
+    },
+    dreamActive:owner=>dreamActive(owner as Peer),
+    readMask:(owner,id)=>goalBLedger?.skyDreamFor(owner,id),
+    commitMask:(owner,id,before,after,guard)=>goalBLedger?.commitSkyDream(owner,id,before,after,guard)===true,
+    lineDelivered:(owner,ticket)=>dreamTickets.get(owner)?.ticket===ticket,
+    walkedAll:(owner,id)=>goalBLedger?.skyWalkFor(owner,id)===7,
+  });
+  function publishSkyDream(p:Peer){
+    if(!options.skyDreamGeometry||!p.guestPrincipal||p.worldDomain!=='sky')return;
+    send(p,JSON.stringify({type:'event',kind:'sky-dream-state',domainRevision:p.worldRevision,active:dreamActive(p),mask:goalBLedger?.skyDreamFor(p,p.guestPrincipal)}));
+  }
+  function receiveSkyDream(p:Peer,m:Record<string,unknown>){
+    if(!options.skyDreamGeometry||!p.guestPrincipal||m.domainRevision!==p.worldRevision||!allowEvent(p,now()))return;
+    const intent=parseSkyDreamDialogueIntent(m.intent);if(!intent)return;
+    try{
+      if(intent.action==='cancel'){dreamHost.cancel(p);dreamTickets.delete(p);return;}
+      if(intent.action==='begin'){
+        dreamTickets.delete(p);
+        const handle=dreamHost.begin(p);if(!handle)return;
+        const id=randomBytes(24).toString('hex');
+        const lines=handle.handoff?skyDreamCandidateHandoff:skyDreamCandidateLines[handle.who];
+        if(send(p,JSON.stringify({type:'event',kind:'sky-dream-dialogue',domainRevision:p.worldRevision,who:handle.who,handoff:handle.handoff,lines,ticket:{id},review:'candidate'})))
+          dreamTickets.set(p,{id,ticket:handle.ticket,revision:p.worldRevision});
+        else dreamHost.cancel(p);
+        return;
+      }
+      const t=dreamTickets.get(p),wire=intent.ticket as Record<string,unknown>;
+      if(!t||t.revision!==p.worldRevision||Object.keys(wire).length!==1||wire.id!==t.id)return;
+      if(dreamHost.finish(p,t.ticket)){
+        dreamTickets.delete(p);
+        publishSkyDream(p);
+      }
+    }catch{dreamHost.cancel(p);dreamTickets.delete(p);}
   }
   if(options.mountedGoalBTransport&&(!goalBLedger?.wingFor||!goalBLedger.commitWing||!goalBLedger.contactsForDomain))throw Error('Mounted Goal B needs durable guest writer ports');
   let mountedGoalB:MountedGoalBTransport|undefined;
@@ -1969,6 +2018,7 @@ export async function createPresenceServer(options: Options = {}) {
             if (other.worldDomain === peer.worldDomain) send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
           }
         }
+        publishSkyDream(peer);
         refreshUnderground(peer,true);
       }
     }
@@ -2382,7 +2432,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -2454,6 +2504,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       if(message.kind==='space-mission-action'){receiveSpaceMissionAction(peer,message as Record<string,unknown>);return;}
       if(spaceBlocks(peer))return;
+      if(message.kind==='sky-dream-dialogue'){receiveSkyDream(peer,message as Record<string,unknown>);return;}
       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='sky-wing-action'||message.kind==='weiyang-elevator-action'){void receiveGoalBAction(peer,message as Record<string,unknown>);return;}
       if((flightBlocks(peer)||goalBBlocked(peer))&&message.kind!=='world-domain-transfer')return;
@@ -2684,6 +2735,7 @@ export async function createPresenceServer(options: Options = {}) {
       townOutdoorWeatherDawnEpoch: weatherFeed?.dawnEpoch,
     }));
     if(trainLocked(peer)){try{tourPort(peer,true);}catch{/* restore remains locked on failure */}}
+    publishSkyDream(peer);
     const space=spaceContext(peer);if(space&&spaceBlocks(peer))publishSpaceMission(peer,space);
     if (photo && !photo.ended && wallNow() < photo.invite.captureAt - plazaPhotoLockMs) send(peer, JSON.stringify(photo.invite));
     const bellEvent = bellStateEvent();
@@ -2887,7 +2939,7 @@ export async function createPresenceServer(options: Options = {}) {
     peer.record = record;
     peer.recordAt=time;
     const walkLedger=options.anonymousGuest,walkId=peer.guestPrincipal,wc=peer.guestCheckpoint;
-    if(peer.worldDomain==='sky'&&domain&&options.mountedGuestMotion&&options.skyDreamVisit&&walkLedger&&walkId&&wc?.domain==='sky'&&wc.revision===peer.worldRevision&&
+    if(peer.worldDomain==='sky'&&domain&&options.mountedGuestMotion&&options.skyDreamVisit&&walkLedger&&walkId&&wc?.domain==='sky'&&wc.revision===peer.worldRevision&&dreamActive(peer)&&
       priorSkyFoot&&(record.east!==priorSkyFoot.east||record.north!==priorSkyFoot.north)&&!wc.ride&&!wc.tourRail&&!peer.guestAir&&!pendingPresentation(peer)&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)){
       try{if(walkLedger.skyWalkFor(peer,walkId)!==7){const w=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
         if(w){const foot={...w,yaw:record.yaw*Math.PI*2/65536},bit=options.skyDreamVisit(walkId,peer,foot);

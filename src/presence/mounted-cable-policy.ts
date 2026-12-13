@@ -51,6 +51,11 @@ export type MountedCablePolicy=Readonly<{
  createGoalBTransport?:MountedGoalBTransportFactory;
  /** Original dream owner must be active; never grant from a client flag. */
  skyDreamVisit?: (id:string,owner:object,foot:NonNullable<import('./anonymous-guest-ledger.js').GuestCheckpoint['foot']>)=>0|1|2|4;
+ /** Geometry only. Each visitor's dream lifecycle remains in the guest ledger. */
+ skyDreamGeometry?: Readonly<{
+   activate:()=>boolean;
+   local:(foot:Foot)=>Readonly<{x:number;y:number;z:number}>|undefined;
+ }>;
  /** No owner means no accepted space mission. Only an actual durable runtime may supply this. */
  mountedSpaceMission?:import('./mounted-space-mission.js').MountedSpaceMissionRuntime;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;
