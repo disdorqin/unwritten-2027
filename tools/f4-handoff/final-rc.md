@@ -18,3 +18,40 @@
 
 ## 复验命令
 `node node_modules/typescript/bin/tsc --noEmit`；`node node_modules/typescript/bin/tsc --noEmit -p tsconfig.server.json`；`node tests/browser/d-a01-run-isolated.mjs --verify-package`（按既有规范提供唯一 DEVSPACE_MANAGED_TEMP）。负载：`D_A05_CANDIDATE_MOTION=on D_A05_SPLIT_AUTHORITY=on D_A05_RELEASE_GATE=on D_A05_LOAD_64_MS=60000 node --import tsx --test tests/server/d-a05-real-connection-load.test.ts`（Windows cmd 使用 set）。
+
+# 2026-12-13 单窗口收官续建（接任 C/D 剩余施工）
+
+唯一施工总控：原 Solar 施工项、C/D 剩余项由本窗口统一接任。分支仍为 `codex/v4-final-rc`；本条不构成发布批准，未部署、未切流、未改集成主干。
+
+## 一、统一候选（第一段完成）
+
+- `e52999969` 合入 C 最后提交 `39bcb1564`。C 提供 AbortSignal 取消、共享在飞 intake Promise；RC 提供读电梯实时权威。两处 Solar 预告冲突按“同时保留”解决，未整文件覆盖：
+  - `src/client/engine/vertical-slice-main.ts`：`loadOriginalWeiyangRooms({signal:mountainAbort.signal,readElevator:()=>readWeiyangElevator()})`。
+  - `src/client/engine/world/original-weiyang-rooms.ts`：参数签名合并 `signal?` 与 `readElevator?`，fetch 接 signal，取回后再核一次 abort。
+- 合并后双 tsc 0 错误；`mounted-mountain-route` 6/6（含在飞 Promise 同一实例断言）、未央环/静态支撑/舱室/电梯/磁盘日志 7/7。已推送。
+
+## 二、性能：64 连接严格门槛已通过
+
+- 基线在无并行构建的安静机器复测：**112.72 ms**（门槛 100 ms），与 Solar 的 113.4777 ms 一致，排除并行构建干扰。
+- 三个不同服务端配置（65 ms/4、28 ms/6、28 ms/16）在标准夹具下都落在 112 ms 附近，且 `wsInputGapP95=112.16 ms` 恒定；把夹具泵频从 100 ms 改到 25 ms 做单变量诊断后 `wsToNear` 降到 96.77 ms。据此定位真实成因不是某个常量，而是“16 m 近邻半径内的脏记录数远超单帧 6 条容量”，每个观察者对同广场玩家的刷新要等好几轮旋转（staleness P95 361.53 ms），再叠加 `egress.ts` 的 350 kB/s 全服阈值在满房被顶穿后把 `forced` 锁死，把近邻通道压回 60 ms/3 条。
+- 最小修复 `202c3d395`：
+  - `candidateNearLimit` 6→16（近邻掩码本就预留 7 个计数位，编解码同常量，兼容；空/稀疏房仍只发变化记录）。
+  - `nearMotionBudget` 保留 60 ms/3 条安全阀，满房档改为 28 ms/16 条。
+  - `egress.ts` 降级阈值改为**按在线人数计的每客预算**（16 人及以下保持历史 350 kB/s 地板），不再用一个与人数无关的全服常量。
+  - Q2 分析常量同步到 16。
+- 同机、56 WS + 8 POLL、64 人、60 s、独立服务进程、`D_A05_RELEASE_GATE=on`：**sent-to-near P95 64.44 ms（PASS）**，near staleness P95 361.53→144.52 ms，accepted echo RTT P95 14.61 ms，服务端 egress P95 323.85→386.29 kB/s（+19%），CPU 9.57→9.42 % 单核。第 65 人仍 503、持久访客重连与 POLL 回退、errors=[] 全部保持。这是 64 人近邻通道数据，不是全游戏提速。
+
+## 三、正式宿主实跑（本 RC，已过）
+
+- `202c3d395` 受管 run `run-bbfa91ee65574fba94cae189eb1f1eea`：Vite 正式构建 5.51 s；独立验包 173 项（核心 45）PASS，覆盖 HEAD/GET、构建模块、原注册表、舱室、返程井、原工作面与 Cosmos 字节及缓存策略。
+- 同 run 真实双客户端浏览器回归 1/1 PASS（53.2 s）：WS 加入、客户端领走、远端观察、事件、断线重连（WS→POLL 回退）、POLL 回退。该用例不覆盖宇宙与全部自然路线。
+
+## 四、宇宙最大阻塞：审计结论（未闭合，且不是接线问题）
+
+逐项核对后确认，X01–X06 不是“provider 没装上”而是**客户端内容不存在**，不能靠改权限或补 provider 解决，也没有按令伪造座位/泊位/回执：
+
+- `src/presence/mounted-cable-policy.ts:60` 的 `mountedSpaceMission?` 端口存在，但全仓无任何提供方；`start.ts:187` 只在 `cablePolicy.mountedSpaceMission` 存在时才转发。
+- `tools/voxel-tavern/town-blockout/goal-b-mounted-policy.ts:13` 仍是 `expedition:()=>false`；`goal-b-expedition-manifest.ts` 六个落区仍 `wireEnabled:false` / `candidate-unverified`（`goal-b-floating-garden-terrain.ts:27` 会因置真而抛错，不能直接改）。
+- `x01-mounted-departure-read.ts` 要求真实 `seat()`（原始泊位驾驶席）与 `lease()`（`mountAllowed:true`、`candidateOnly:false`），而 `threshold-mission.ts:35` 的 permit 只接受 `offline-candidate`；`bindAcceptedSpaceMission` 亦写死该 scope。
+- 客户端侧：`src/` 内无任何 `candidate-x01` 域，`public/` 也无该注册表项；`src/client/` 从不引用 `public/models/world-v4/space/**`；`SpaceMissionSceneLease` 无生产实现，`createSpaceMissionInput` 无调用点，`vertical-slice-main.ts:2038` 把 `ready` 硬编码为 `false`，HUD 永远停在“真实战斗场景尚未就绪”。
+- 结论：X01 舰内/泊位场景与太空战斗渲染在 4.0 客户端中尚未建造。任何“把 expedition 改真”或“装一个 runtime provider”的改动都会在没有真实座位、舰体和战斗场景的前提下放行，属于伪造，按令不做。该项保留 BLOCKED，需新增客户端内容后才能继续。
