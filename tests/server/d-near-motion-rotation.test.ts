@@ -26,7 +26,7 @@ test('empty and singleton updates never spend a rotation slot or alias the input
 test('near lane reduces scheduling latency without increasing the dense per-frame record cap',()=>{
  assert.deepEqual(nearMotionBudget(0,false,16),{intervalMs:50,limit:6});
  assert.deepEqual(nearMotionBudget(320000,false,64),{intervalMs:65,limit:4});
- assert.deepEqual(nearMotionBudget(350001,true,64),{intervalMs:80,limit:3});
+ assert.deepEqual(nearMotionBudget(350001,true,64),{intervalMs:60,limit:3});
  // Preserve a rotating slot in addition to the nearest two even under pressure.
  const rows=Array.from({length:32},(_,i)=>({id:i+1,rank:i}));
  let cursor:number|undefined;const seen=new Set<number>();

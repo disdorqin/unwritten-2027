@@ -22,7 +22,14 @@ import type {TourRailRide} from './world/tour-rail-ride';
 import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalDeepInteraction} from './world/original-deep-interaction';
 import {originalOrbitalDoor} from './world/original-orbital-door';
-import {originalWeiyangRingSelection} from './world/original-weiyang-ring';
+import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
+import {skyDreamOffer} from './network/sky-dream-bridge';
+import {createSkyDreamHud} from './interaction/sky-dream-hud';
+import {syncOriginalSkyDream} from './world/original-sky-dream-art';
+import {createOriginalWeiyangElevatorArt} from './world/original-weiyang-elevator-art';
+import {createWeiyangElevatorHud} from './interaction/weiyang-elevator-hud';
+import {weiyangElevatorOffers,sameElevatorIntent} from '../../shared/weiyang-elevator-presentation';
+import type {ElevatorPacket} from '../../shared/goal-b-elevator-wire';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
 import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
@@ -868,7 +875,8 @@ async function main(): Promise<void> {
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
     if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);admittedDomains.add(secondShaftDomain);admittedDomains.add(originalCrystalDomain);}
     // Admit verified geometry metadata only; server still owns story/transfer authorization.
-    if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
+    let readWeiyangElevator:()=>ElevatorPacket|undefined=()=>undefined;
+    if(normalMountain){loader.indexVerifiedSelection(await loadOriginalWeiyangRooms({readElevator:()=>readWeiyangElevator()}));admittedDomains.add('weiyang-hub');}
     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);originalSkySelection=m;
@@ -1022,6 +1030,7 @@ async function main(): Promise<void> {
       allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
       // Both launch offers require a live authority packet and a certified foot.
       allowLegacyTransport: action=>action==='controls'?pilotControlsAllowed():
+        action.kind==='weiyang-elevator'?eligibleWeiyangElevator().some(a=>sameElevatorIntent(a,action.intent)):
         action.kind==='sky-wing'?action.intent.action==='launch'&&canReturnByWing():
         action.kind==='flight'&&(action.intent.action==='place'?starportPart()===action.intent.part:
           (action.intent.action==='ignite'||action.intent.action==='launch')&&departureFromStarport()===action.intent.action),
@@ -1414,8 +1423,25 @@ async function main(): Promise<void> {
       const s=townLightTrail.offer(presence.currentDomain,p,legacyFinal&&worldGroundReady&&p.grounded&&!presence.legacyTransportLocked&&!sim.needsEscape);
       return s&&certifiedPortalFoot('town',p)!==undefined?s:undefined;
     };
+    const dreamHud=createSkyDreamHud(()=>input.release(),()=>presence.requestSkyDream('finish'),()=>{presence.requestSkyDream('cancel');});
+    host.deferCleanup(dreamHud.dispose);
+    readWeiyangElevator=()=>presence.currentDomain==='weiyang-hub'&&!deviceWasLost?presence.weiyangElevator:undefined;
+    const elevatorArt=createOriginalWeiyangElevatorArt(host.app.root);
+    const eligibleWeiyangElevator=()=>{
+      if(presence.currentDomain!=='weiyang-hub'||streamedDomain!=='weiyang-hub'||coverActive||disposed||deviceWasLost||recoveringAuthority||document.hidden||pendingTransferDomain||state.domainWorksets.pending)return [];
+      const frame=readWeiyangElevator();
+      return weiyangElevatorOffers(frame,sim.pose,worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('weiyang-hub',sim.pose)!==undefined);
+    };
+    const elevatorHud=createWeiyangElevatorHud(intent=>presence.requestLegacyTransport({kind:'weiyang-elevator',intent}),()=>input.release());
+    host.deferCleanup(()=>{elevatorArt.dispose();elevatorHud.dispose();});
+    const dreamOffer=()=>presence.currentDomain==='sky'&&worldGroundReady&&sim.pose.grounded&&
+      !presence.legacyTransportLocked&&certifiedPortalFoot('sky',sim.pose)!==undefined&&
+      loader.getSlot(originalSkyChunk)?.state==='mounted'?skyDreamOffer(presence.skyDreamState,sim.pose):undefined;
     const triggerInteraction = () => {
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if(dreamHud.open())return true;
+      const elevatorOffers=eligibleWeiyangElevator();
+      if(elevatorOffers.length){if(elevatorOffers.length===1){input.release();presence.requestLegacyTransport({kind:'weiyang-elevator',intent:elevatorOffers[0]});}else input.release();return true;}
       if(presence.tourOffer&&(presence.tourOffer==='exit'||worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('town',sim.pose)!==undefined)&&presence.requestTourRide())return true;
       if (cableRepairAction()) return true;
       const cable=eligibleCableDock();
@@ -1434,6 +1460,7 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      if(dreamOffer()){if(!presence.requestSkyDream('begin'))say(state,'居民暂未回应。');return true;}
       const workshop=craterOffer();
       if(workshop){if(!presence.requestCraterWorkshop({kind:'operate',station:workshop.site.id},sim.pose.pitch))say(state,'工坊请求未发送。');return true;}
       if(atPlazaStand()){
@@ -2023,6 +2050,11 @@ async function main(): Promise<void> {
       const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
       syncOriginalCrystalArt(crystalRoot,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined,originalCrystalMonkeyAtOrigin(presence.zodiacActivity));
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
+      syncOriginalSkyDream(loader.getSlot(originalSkyChunk)?.mounted?.roots??[],presence.currentDomain==='sky'&&!recoveringAuthority&&!deviceWasLost&&presence.skyDreamState?.active===true);
+      dreamHud.sync(presence.currentDomain==='sky'&&!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.skyDreamDialogue:undefined);
+      elevatorArt.sync(presence.currentDomain==='weiyang-hub'&&streamedDomain==='weiyang-hub'&&!deviceWasLost&&!document.hidden&&
+        ['lower','middle','upper'].some(d=>loader.getSlot('original-weiyang-ring-'+d)?.state==='mounted'),readWeiyangElevator());
+      elevatorHud.sync(eligibleWeiyangElevator());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
         if(installedSecondStation)void trySecondGallery(performance.now());
@@ -2189,12 +2221,14 @@ async function main(): Promise<void> {
         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
-        const label = tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
+        const liftOffers=eligibleWeiyangElevator();
+        const label = liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           deep?deep.label:
           lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
           mineral?(mineral.operation==='strike'?(waterlineVisible()?'E · 开采星尘 '+presence.waterlineOreView?.hits:'E · 开采矿石 '+presence.originalOreView?.hits)+'/3':'E · 拾取矿核'):
           canInteract&&minePickaxeOffer()?'E · 拾取营地旧镐':
+          canInteract&&dreamOffer()?'E · 与居民交谈':
           canInteract&&canReturnByWing()?'E · 展开雪翼返航':
           starportAction==='ignite'?'E · 点火':
           starportAction==='launch'?'E · 从云台跑道起飞':

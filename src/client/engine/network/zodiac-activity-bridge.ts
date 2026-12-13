@@ -44,10 +44,11 @@ const mayHandoff=(v:ZodiacView)=>!v.carried.length&&v.ringCount===11&&v.goatReve
 /** Original private snapshot lease. No story, inventory or permission is
  * authored here. Scope/transport changes invalidate all old offers. */
 export function createZodiacActivityBridge(now:()=>number){
- let domain='',revision=-1,view:ZodiacView|undefined,received=-Infinity;
- const clear=()=>{view=undefined;received=-Infinity};
+ let domain='',revision=-1,view:ZodiacView|undefined,received=-Infinity,leaseSequence:number|undefined;
+ const clear=()=>{view=undefined;received=-Infinity;leaseSequence=undefined};
  const join=(d:string,r:number)=>{clear();domain=d;revision=r};
- const receive=(raw:unknown)=>{const next=parseZodiacView(raw,domain,revision);if(!next)return false;view=next;received=now();return true};
+ const receive=(raw:unknown,sequence?:unknown)=>{const next=parseZodiacView(raw,domain,revision);if(!next)return false;view=next;received=now();leaseSequence=count(sequence)&&sequence>0?sequence:undefined;return true};
+ const renew=(raw:unknown)=>{if(!obj(raw)||!view||raw.domainId!==domain||raw.domainRevision!==revision||leaseSequence===undefined||raw.sequence!==leaseSequence||now()<received)return false;received=now();return true};
  const read=()=>{const age=now()-received;return age>=0&&age<=3500?view:undefined};
  const permits=(intent:ZodiacIntent,authoredSourceReady=false)=>{
   const v=read();if(!v)return false;
@@ -60,7 +61,7 @@ export function createZodiacActivityBridge(now:()=>number){
   const site=v.sites.find(x=>x.id===s.id);
   return s.phase==='origin'&&!!site?.available&&(!site.authoredArt||authoredSourceReady&&supportedAuthoredSite(site)&&intent.action==='pickup')&&(intent.action==='prepare'?mayPrepare(site):site.prepared>=site.steps);
  };
- return {join,disconnect:clear,receive,read,permits};
+ return {join,disconnect:clear,receive,renew,read,permits};
 }
 export const sameZodiacIntent=(a:ZodiacIntent|undefined,b:ZodiacIntent|undefined)=>!!a&&!!b&&a.id===b.id&&a.revision===b.revision&&a.action===b.action;
 export type ZodiacActionOffer={intent:ZodiacIntent;label:string;stand:StarStoneLocation};

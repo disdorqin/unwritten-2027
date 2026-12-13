@@ -298,6 +298,7 @@ type Peer = {
   version: number;
   visible: { id: number; version: number }[];
   candidateMotion?:boolean;
+  zodiacLease?:boolean;
   joinTimer?: ReturnType<typeof setTimeout>;
   alive: boolean;
   tokens: number;
@@ -2098,7 +2099,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(send(p,wire)){s.sequence++;s.visible=!!snapshot;}
   }
   const zodiacCheckedAt=new WeakMap<Peer,number>();
-  const zodiacPublished=new WeakMap<Peer,SnapshotPublication>();
+  const zodiacPublished=new WeakMap<Peer,SnapshotPublication&{sequence:number;fullAt:number}>();
   // The legacy client expires snapshots at 3500ms. At tier 2 (400ms
   // ticks), 2000ms + at most one 1000ms check cycle + POLL latency
   // ordinarily fits that lease; changed payloads retain the old cadence.
@@ -2119,9 +2120,15 @@ export async function createPresenceServer(options: Options = {}) {
     if(!force&&lastCheck!==undefined&&time>=lastCheck&&time-lastCheck<1000)return;
     const c=zodiacContact(peer);if(!c)return;
     zodiacCheckedAt.set(peer,time);
-    const payload=JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)});
-    if(!shouldPublishSnapshot(zodiacPublished.get(peer),payload,time,zodiacHeartbeatMs,force))return;
-    if(send(peer,payload))zodiacPublished.set(peer,{at:time,payload});
+    const state=options.mountedZodiac.snapshot(c),payload=JSON.stringify({type:'event',kind:'zodiac-star-runtime',state});
+    const prior=zodiacPublished.get(peer);
+    if(!shouldPublishSnapshot(prior,payload,time,zodiacHeartbeatMs,force))return;
+    // Ordered WS only; renew the exact previous state, never a changed view.
+    // Periodic full snapshots also recover clients that lost local presentation.
+    const compact=peer.zodiacLease&&prior&&!force&&prior.payload===payload&&time>=prior.fullAt&&time-prior.fullAt<12000;
+    const sequence=compact?prior.sequence:(prior?.sequence??0)+1;
+    const wire=compact?JSON.stringify({type:'event',kind:'zodiac-star-heartbeat',domainId:peer.worldDomain,domainRevision:peer.worldRevision,sequence}):peer.zodiacLease?JSON.stringify({type:'event',kind:'zodiac-star-runtime',state,sequence}):payload;
+    if(send(peer,wire))zodiacPublished.set(peer,{at:time,payload,sequence,fullAt:compact?prior.fullAt:time});
     else zodiacCheckedAt.delete(peer); // Backpressure must not acknowledge a lost state.
   }
   function receiveZodiacAction(peer:Peer,message:Record<string,unknown>){
@@ -2691,6 +2698,7 @@ export async function createPresenceServer(options: Options = {}) {
     peer.cableScene=!!options.readCableStationScene&&'cableScene' in message&&message.cableScene===true;
     peer.cableDockHints=!!options.readCableDockOffer&&'cableDockHints' in message&&message.cableDockHints===true;
     peer.candidateMotion=options.candidateMotion===true&&peer.transport==='ws'&&'candidateMotion' in message&&message.candidateMotion===candidateMotionCapability;
+    peer.zodiacLease=peer.candidateMotion&&'zodiacLease' in message&&message.zodiacLease==='zodiac-lease-v1';
     const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
     const restoredCableRide=resumed.ticket||peer.guestPrincipal?cableRideStore.get(String(peer.id))??null:null;
     const passportGuest=options.summitPassportGuest?.authority.bind('passportCredential' in message?message.passportCredential:undefined);

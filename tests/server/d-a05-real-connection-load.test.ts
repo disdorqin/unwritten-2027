@@ -83,7 +83,7 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
  const observeText=(g:G,t:string)=>{
   try{const m=JSON.parse(t);if(m.type==='world-domain-foot'&&m.domain==='town'&&m.revision===0)g.accepted++;
    const kind=String(m.kind??m.type??'unknown');const key=(g.poll?'poll:':'ws:')+kind;
-   if(kind==='zodiac-star-runtime'){const at=performance.now();if(g.lastZodiacAt!==undefined)g.zodiacGaps.push(at-g.lastZodiacAt);g.lastZodiacAt=at;}
+   if(kind==='zodiac-star-runtime'||kind==='zodiac-star-heartbeat'){const at=performance.now();if(g.lastZodiacAt!==undefined)g.zodiacGaps.push(at-g.lastZodiacAt);g.lastZodiacAt=at;}
    const row=textTraffic.get(key)??{frames:0,bytes:0};row.frames++;row.bytes+=Buffer.byteLength(t);textTraffic.set(key,row);
   }
   catch{errors.push('malformed server text');}

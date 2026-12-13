@@ -162,7 +162,7 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
         foot:Object.freeze({east:a.east,north:a.north,height:a.height,yaw:a.heading})});
     }
   }
-  return {join,disconnect,receive,request,control,controlOwner,release,needsRecovery,presentation,streamPoint,arrival,
+  return {join,disconnect,receive,request,control,controlOwner,release,needsRecovery,presentation,streamPoint,arrival,elevatorFresh:()=>elevator.snapshot(),
     locked:()=>exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined||!!owner()||!!acceptedOwner,
     initialHandshakeOnly:()=>connected&&awaitingInitial&&!exitRecovery&&pendingAcquireUntil===undefined&&!owner()&&!acceptedOwner,
     snapshot:()=>({domain,revision,owner:owner()??acceptedOwner??null,

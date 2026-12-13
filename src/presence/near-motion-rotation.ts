@@ -35,7 +35,7 @@ export function planNearMotion<T extends {id:number;rank:number}>(dirty:readonly
  * Egress-pressure fallback retains the original 100 ms ceiling and never
  * relaxes the existing server demotion/backpressure limits. */
 export function nearMotionBudget(bytesPerSecond:number,forced:boolean,online:number){
- if(forced||bytesPerSecond>=340000)return {intervalMs:80,limit:3};
+ if(forced||bytesPerSecond>=340000)return {intervalMs:60,limit:3};
  if(online>=49||bytesPerSecond>=250000)return {intervalMs:65,limit:4};
  return {intervalMs:50,limit:6};
 }

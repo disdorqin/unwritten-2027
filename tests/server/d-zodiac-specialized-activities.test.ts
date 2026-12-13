@@ -4,6 +4,17 @@ import {createMountedZodiacRuntime,type MountedZodiacGeometry} from '../../src/p
 import {createZodiacActivityBridge,findZodiacAction,parseZodiacView} from '../../src/client/engine/network/zodiac-activity-bridge';
 import type {StarStoneLocation,ZodiacStarStoneSave} from '../../src/shared/zodiac-star-stones';
 const p=(east:number,north=0,height=12):StarStoneLocation=>({layer:'town',east,north,height});
+test('compact zodiac heartbeat only renews the exact installed scoped snapshot',()=>{
+ let now=1000;const b=createZodiacActivityBridge(()=>now);b.join('town',3);
+ const state={domainId:'town',domainRevision:3,ringCount:0,ring:p(140),stones:[],sites:[],carried:[]};
+ const heartbeat={domainId:'town',domainRevision:3,sequence:1};
+ assert.equal(b.renew(heartbeat),false);assert.ok(b.receive(state,1));
+ now+=3400;assert.equal(b.renew({...heartbeat,sequence:2}),false);assert.ok(b.renew(heartbeat));
+ now+=3400;assert.ok(b.read());assert.equal(b.renew({...heartbeat,domainRevision:4}),false);
+ now+=200;assert.equal(b.read(),undefined);b.join('town',4);assert.equal(b.renew(heartbeat),false);
+ assert.ok(b.receive({...state,domainRevision:4}));assert.equal(b.renew({...heartbeat,domainRevision:4}),false);
+ b.disconnect();assert.equal(b.read(),undefined);
+});
 test('original guide, overnight and orbit offers use their distinct preparation anchor and authoritative state',()=>{
  let now=1795850000000,night=true,saved:ZodiacStarStoneSave|undefined;
  const guide=p(100),mouse=p(103,0,9),bed=p(110),pig=p(113),tiger=p(122,0);
