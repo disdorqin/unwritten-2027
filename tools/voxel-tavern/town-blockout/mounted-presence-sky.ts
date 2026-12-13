@@ -104,6 +104,13 @@ export function createMountedPresenceSky(){
   }
  }
  const dreamVisitFor=createSkyDreamVisitPort({active:()=>dreamActive&&!disposed,visit:(_id,_owner,foot)=>ready()?.dreamVisit({east:foot.east,north:foot.north,height:foot.height})??0});
- return {setDreamActive(active:boolean){if(disposed)return false;dreamActive=active;if(active)ready()?.dreamPresentation(true);else host?.dreamPresentation(false);return true;},dreamActive:()=>dreamActive,dreamVisitFor,
+ // District-local certified foot for the dream conversation host. Reuses the
+ // exact authored site transform as dreamVisit; never accepts a client pose.
+ const dialogueLocalFoot=(foot:Readonly<{east:number;north:number;height:number}>):Readonly<{x:number;y:number;z:number}>|undefined=>{
+  if(disposed||!dreamActive)return;
+  if(![foot.east,foot.north,foot.height].every(Number.isFinite))return;
+  return skyCityApproachSite.toLocal({east:foot.east,north:foot.north,height:foot.height});
+ };
+ return {setDreamActive(active:boolean){if(disposed)return false;dreamActive=active;if(active)ready()?.dreamPresentation(true);else host?.dreamPresentation(false);return true;},dreamActive:()=>dreamActive,dreamVisitFor,dialogueLocalFoot,
   dreamVisit:(f:AircraftPoint)=>dreamActive?ready()?.dreamVisit(f)??0:0,prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;dreamActive=false;host?.dreamPresentation(false);host?.dispose();host=undefined;root.clear();}};
 }
