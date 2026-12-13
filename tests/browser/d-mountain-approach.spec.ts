@@ -131,6 +131,16 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await page.waitForTimeout(400);await page.reload({waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
   evidence.restored=await read();expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
+  // Both lower cabin exit approaches must resolve to the deck, not the hillside.
+  await plan({east:524.45,north:351.9,height:26},true);
+  evidence.deck=await page.evaluate(()=>[524.45,527.55].map(east=>{
+    const s=(window as any).__uw4Slice;
+    const q=s.support.query({east,north:351.9,heightH:26.43,maxDrop:5,domainId:'town'});
+    return {east,id:q?.canonicalId,height:q?.topH,pose:s.sim.pose};
+  }));
+  await page.screenshot({path:resolve('.evidence','front-deck.png')});
+  for(const q of evidence.deck){expect(q.height).toBe(26);expect(q.id).toContain('original-front-base-dock');}
+  expect(Math.abs(evidence.deck[0].pose.height-26)).toBeLessThan(.01);
   // Continue from the restored, actually reached station to the real
   // surveyed railway hall. The exact planner probes the public LocalWalkSim;
   // the player still walks every leg with trusted keyboard/mouse input.
