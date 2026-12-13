@@ -1,3 +1,4 @@
+import {mountainActivation,mountainCrossing} from '../../../../src/client/engine/world/mounted-mountain-route';
 import {a31OutdoorMountainNorth} from '../../../voxel-tavern/town-blockout/town-a31-outdoor-presence';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -78,26 +79,55 @@ export async function surveyQ1FrontRoute(mode:'historic'|'middle'|'summit'='hist
   const path:Foot[]=[goal];let at:string|undefined=found.id;
   while(at){const[x,y]=at.split(',').map(Number);path.push(point(x!,y!)!);at=prev.get(at);}path.reverse();
   let length=0,samples=0,rejected=0;const failureExamples=[];
+  const transfers:{source:string;target:string;foot:Foot}[]=[];
   for(const reverse of[false,true]){
    const route=reverse?[...path].reverse():path;
+   let domain:string=domainAt(route[0]!);
+   if(fullDomain)assert(mountainActivation(domain,route[0]!));
    for(let j=1;j<route.length;j++){
     const a=route[j-1]!,b=route[j]!,d=Math.hypot(b.east-a.east,b.north-a.north),count=Math.ceil(d/.125);if(!reverse)length+=d;
     let previous=a;
     for(let i=1;i<=count;i++){
      const east=a.east+(b.east-a.east)*i/count,north=a.north+(b.north-a.north)*i/count,s=support.sample(east,north)!;
      const p={east,north,height:s.heightH};samples++;
-     if(!scene.mountedGuestMotion.supportsStep(domainAt(previous),roundFoot(previous),roundFoot(p),1/60)){rejected++;failureExamples.push({previous,p});}
+     const checkStep=(from:Foot,to:Foot)=>{
+      if(!scene.mountedGuestMotion.supportsStep(domain,roundFoot(from),roundFoot(to),1/60)){rejected++;failureExamples.push({domain,from,to});}
+     };
+     const crossing=fullDomain&&mountainCrossing(domain,previous,p);
+     if(crossing){
+      const {point,target}=crossing;
+      const height=support.sample(point.east,point.north)!.heightH;
+      assert(Math.abs(height-point.height)<=.45);
+      const foot=roundFoot({...point,height});
+      checkStep(previous,foot);
+      const policy=scene.worldTransferPolicies!.find(x=>x.accepts(domain,target));
+      assert(policy);
+      const acceptedPose={...foot,yaw:0};
+      const result=await policy.resolve({sourceDomain:domain,targetDomain:target,playerId:'offline-geometry-probe',
+       sourceRevision:transfers.length,requestId:'survey-'+transfers.length,acceptedPose},'not-a-network-guest');
+      assert(result.kind==='accepted',JSON.stringify({domain,target,foot,result}));
+      assert.equal(result.targetDomain,target);
+      assert.deepEqual(result.landing,acceptedPose);
+      transfers.push({source:domain,target,foot});
+      domain=target;
+      previous=foot;
+     }
+
+     if(fullDomain)assert(mountainActivation(domain,p),JSON.stringify({domain,p}));
+     checkStep(previous,p);
      previous=p;
     }
    }
   }
-  assert.equal(rejected,0);
+  if(mode==='middle')assert.deepEqual(transfers.map(t=>t.target),['mountain','town','mountain','town']);
+  if(fullDomain)assert.deepEqual(transfers.map(t=>t.foot),transfers.map(t=>t.foot).reverse());
+  assert.equal(rejected,0,JSON.stringify(failureExamples.slice(0,2)));
   const originalReceipt=JSON.parse(readFileSync(new URL('assets-source/world-v4/review-d6-pre/d-front-ridge-playtest-receipt.json',root),'utf8'));
   const reproduced=originalReceipt.map((r:{bad:{from:Foot;to:Foot}[]})=>r.bad.filter(({from,to})=>!scene.mountedGuestMotion.supportsStep('town',from,to,1/60)).length);
   return {schemaVersion:1,candidateOnly:true,mountAllowed:false,authority:'none',scope:'unchanged R2 source legal alternate walking centreline, offline original policy checks; no player movement, browser traversal or authority granted',
    support:{...pin},sources:[originalPath,'tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts','tools/voxel-tavern/town-blockout/town-d-r30-production-ridge.ts'].map(path=>({path,sha256LF:sha(path)})),
    oldEvidence:{declaredDirectionalRejects:originalReceipt.map((r:{deny:number})=>r.deny),savedFailureExamples:originalReceipt.map((r:{bad:unknown[]})=>r.bad.length),reproducedSavedFailures:reproduced,reason:'original endpoints may stand while a centimetre-quantized continuous step crosses an unwalkable grade; no source terrain or guard is loosened'},
-   route:{frame:'world ENH',start:path[0],end:path.at(-1),waypoints:path,metres:length,bidirectionalSamples:samples,rejected},search:{searched,edgeChecks,nodeCount:nodes.size},
+   route:{frame:'world ENH',start:path[0],end:path.at(-1),waypoints:path,metres:length,bidirectionalSamples:samples,rejected,...(fullDomain?{transfers}:{})},search:{searched,edgeChecks,nodeCount:nodes.size},
    remaining:['D normal-input player run and same-foot town/mountain boundary handoff','C same fixed source closure and actual route presentation; no cut/fill delta required'],newTerrainVertices:0,newColliders:0};
  }finally{scene.dispose?.();}
 }
@@ -105,7 +135,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  if(process.argv.includes('--full-domain')||process.argv.includes('--middle-station')){
   const {route,search}=await surveyQ1FrontRoute(process.argv.includes('--middle-station')?'middle':'summit');
   console.log(JSON.stringify({end:route.end,metres:route.metres,samples:route.bidirectionalSamples,rejected:route.rejected,
-   northMax:Math.max(...route.waypoints.map(p=>p.north)),search}));
+   transfers:route.transfers,eastMin:Math.min(...route.waypoints.map(p=>p.east)),northMax:Math.max(...route.waypoints.map(p=>p.north)),search}));
  }else{
  const output=new URL('../../../../assets-source/world-v4/legacy/q1/q1-front-route-alternative.json',import.meta.url),result=await surveyQ1FrontRoute();
  if(process.argv.includes('--write'))writeFileSync(output,JSON.stringify(result,null,2)+'\n');
