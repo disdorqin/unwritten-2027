@@ -11,14 +11,14 @@ import assert from 'node:assert/strict';
 import type {bindSelectedTerrain,SelectedSiteRef} from '../../../tools/asset-pipeline/import-source/sky-space-core/selected-terrain-bridge.ts';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 type XY=[number,number];
-const AB='b70200cb6d65540d70b9381c9a07fc1f5405dd3b',B='assets-source/world-v4/review-d6-pre/',ab=resolve(process.env.UW_B_WORKTREE??'../window-b');
+const AB='b70200cb6d65540d70b9381c9a07fc1f5405dd3b',B='assets-source/world-v4/review-d6-pre/',auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',ab=resolve(auditCurrent?'.':process.env.UW_B_WORKTREE??'../window-b');
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex'),read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
 const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const dot2=(a:XY,b:XY)=>a[0]*b[0]+a[1]*b[1];
 function distance(p:XY,a:XY,b:XY){const v:XY=[b[0]-a[0],b[1]-a[1]],q:XY=[p[0]-a[0],p[1]-a[1]],t=Math.max(0,Math.min(1,dot2(q,v)/dot2(v,v)));return Math.hypot(q[0]-t*v[0],q[1]-t*v[1]);}
 export async function walkFacilitySpur(bridge:ReturnType<typeof bindSelectedTerrain<SelectedSiteRef>>,ring:ENH[],revoke:(b:boolean)=>void,site:string,sitePackage:string){
  const sourceHashes:Record<string,string>={};
- for(const f of sourceFiles){const bytes=execFileSync('git',['show',AB+':'+f]);assert.equal(fs.readFileSync(resolve(ab,f),'utf8').replace(/\r\n/g,'\n'),bytes.toString('utf8'));sourceHashes[f]=sha(bytes);}
+ for(const f of sourceFiles){const bytes=execFileSync('git',['show',AB+':'+f]);const current=auditCurrent&&f.endsWith('/collision-index.ts')?'src/shared/world-v4/collision-index.ts':f;const actual=fs.readFileSync(resolve(ab,current),'utf8').replace(/\r\n/g,'\n');if(auditCurrent){const committed=execFileSync('git',['show','HEAD:'+current]);assert.equal(actual,committed.toString('utf8').replace(/\r\n/g,'\n'));sourceHashes[current]=sha(committed);console.log('D18_WALK_AUDIT_ONLY '+JSON.stringify({file:f,current,reviewedSha256:sha(bytes),actualSha256:sha(committed),productionAdmission:false}));}else{assert.equal(actual,bytes.toString('utf8'));sourceHashes[f]=sha(bytes);}}
  const imp=(f:string)=>import(pathToFileURL(resolve(ab,f)).href);
  const [{SupportIndex,createWorldTriangleSurfaceProvider},{LocalWalkSim,WALK_METRES_PER_SECOND}]=await Promise.all(sourceFiles.slice(0,2).map(imp));
  const spur=read(B+'d18-'+site.slice(-3)+'-facility-ring-spur-receipt.json'),R=read(B+'registry-candidate.json'),domainId=site;

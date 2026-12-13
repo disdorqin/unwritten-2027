@@ -14,6 +14,13 @@
 
 验证：双 tsc（首轮接线）、原 dream/journal 10/10、实际 WS 双访客与真实 sky mounted geometry（从隔离恢复站位，非自然首次登岛）/walk ledger 2/2。首轮真实 WS 红测定位 receiveText 私有消息白名单未包含新 kind，已修复并复跑通过。客户端未接入，普通出生全章及空城画面仍未签。宇宙 runtime、departure、hullClear、provider、正式全域与 RC 未完成。
 
+### 2026-12-13 第二批：D2 复验、D3 漂移及日志加固
+
+- D2 当前基线电梯、三层舱室连接、真实磁盘访客、乘坐中重启、占用冲突、回程等专项 9/9；不等于普通访客天空→未央→返回端到端签收。
+- D18 保留历史 C/AB 源码 pin，新增仅诊断模式 `UW_D18_PROVIDER_AUDIT=1`。在现役 D 树执行 `set UW_D18_PROVIDER_AUDIT=1&& set TSX_TSCONFIG_PATH=tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json&& node --import tsx --test --test-concurrency=1 tests/world-v4/space/d18-selected-terrain-bridge.test.ts`，5/5。原 C17 sourceDigest/meshHash/route lock 均未替换；当前 provider tree `e1a9e69f5f17deb65114d7df65a717e91c3d18bc` 相比 c8531bf1 仅改 cosmos-core WASM 注入及 runtime-exports。公共 support/walk-sim 已变，collision-index 搬到 shared 路径但内容 SHA256 仍为 `436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3`。五站真实现役 LocalWalkSim 的外廊→环路→native→原路返回，正向采样无缺失；撤销租约、错误域、旧 epoch 拒绝，残留为零。诊断模式不授予生产 mount，不替换既有审核锁，不包含 X02 与实际舰体碰撞/任务/玩家自然抵达。C 接入时可复用此诊断命令，勿将 PASS 当作放行。
+- 宇宙日志修复既有 departure identity 可改写、命令前缀可截断/替换、坏命令可能抛异常、临时文件碰撞与失败残留问题。现在校验同 owner 与原 identity，前缀只增不减、文件 fsync 后原子替换，异常返回 false 并清理本次临时文件。专项 3/3、server tsc PASS。仍只是单 writer 的持久化基础，尚未实现 typed arena read/commit、真实 departure owner 或 hullClear；不声明已接通 runtime，不打开 expedition 默认门。
+- RC 未创建：尚无已确认审核完成的 C/D 全量成果，最终构建、全域实游、性能/包闭包仍未执行。下面旧 Solar 接线职责以本轮用户新令为准，D 自己接公共服务端，不等待 Solar 施工。
+
 **固定基线**：`e745d90ee29f1ec6396cfb807a67fdb39855079a`（执行令 `6b03f6e0c`，审计分支 `codex/v4-p0-independent-audit`）。
 **工作树**：`.worktrees/close-d`，分支 `codex/v4-close-d-orbit`。Node v22.23.4，PlayCanvas 2.24.3。
 **边界**：天空/未央/宇宙专属模块、空天资产源、专测由 D 写；`vertical-slice-main.ts`/`server.ts`/`start.ts`/cable-policy/registry 等公共文件由 Solar 单写，D 只交可执行补丁并在隔离宿主实测。不伪造授权/脚点/存档/剧情，不直接推主干或发布，不部署。

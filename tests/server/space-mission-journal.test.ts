@@ -49,6 +49,21 @@ test('journal refuses malformed entries and never accepts a client boolean as hu
   assert.equal(j.valid({...entry(0),hullClearDigest:true}),false);
   assert.equal(j.valid({...entry(0),inputSequence:-1}),false);
   assert.equal(j.valid({...entry(0),commands:[{sequence:0,kind:'teleport'}]}),false);
+  assert.equal(j.valid({...entry(0),commands:[null]}),false);
   assert.equal(j.commit(undefined,{...entry(0),principal:' BAD '}),false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('accepted departure identity and command prefix are immutable',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'f4-mission-prefix-'));
+ try{
+  const j=createSpaceMissionJournal(dir),e=entry(0);
+  assert.equal(j.commit(undefined,e),true);
+  assert.equal(j.commit(e,{...e,identityHash:'c'.repeat(64)}),false);
+  assert.equal(j.commit(e,{...e,commands:[]}),false);
+  assert.equal(j.commit(e,{...e,commands:[{sequence:0,kind:'release'}]}),false);
+  const next:MissionJournalEntry={...e,inputSequence:1,commands:[...e.commands,{sequence:1,kind:'controls'}]};
+  assert.equal(j.commit(e,next),true);
+  assert.deepEqual(createSpaceMissionJournal(dir).read(pid),next);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });

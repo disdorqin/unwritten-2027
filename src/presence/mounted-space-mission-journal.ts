@@ -11,9 +11,9 @@
  * Single-writer note: this file is D domain. Solar wires it into the mounted
  * host via tools/f4-handoff/close-d-host.patch; no public file is edited here.
  */
-import {existsSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync,renameSync,openSync,closeSync,fsyncSync,unlinkSync} from 'node:fs';
 import {join} from 'node:path';
-import {createHash} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
 
 export type MissionJournalEntry=Readonly<{
   version:1;
@@ -34,11 +34,11 @@ const sha=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('he
 const valid=(e:unknown):e is MissionJournalEntry=>{
  if(!e||typeof e!=='object')return false;
  const r=e as MissionJournalEntry;
- return r.version===1&&principalPattern.test(r.principal)&&/^[a-f0-9]{64}$/.test(r.identityHash)&&
+ return r.version===1&&typeof r.principal==='string'&&principalPattern.test(r.principal)&&typeof r.identityHash==='string'&&/^[a-f0-9]{64}$/.test(r.identityHash)&&
   typeof r.domainId==='string'&&Number.isSafeInteger(r.domainRevision)&&r.domainRevision>=0&&
   Number.isSafeInteger(r.inputSequence)&&r.inputSequence>=0&&Array.isArray(r.commands)&&
-  r.commands.length<=6000&&r.commands.every(c=>Number.isSafeInteger(c.sequence)&&c.sequence>=0&&['controls','release','tick'].includes(c.kind))&&
-  (r.hullClearDigest===undefined||/^[a-f0-9]{64}$/.test(r.hullClearDigest));
+  r.commands.length<=6000&&r.commands.every(c=>!!c&&typeof c==='object'&&Number.isSafeInteger(c.sequence)&&c.sequence>=0&&['controls','release','tick'].includes(c.kind))&&
+  (r.hullClearDigest===undefined||typeof r.hullClearDigest==='string'&&/^[a-f0-9]{64}$/.test(r.hullClearDigest));
 };
 
 export function createSpaceMissionJournal(dir:string){
@@ -57,13 +57,19 @@ export function createSpaceMissionJournal(dir:string){
    if(!valid(next))return false;
    const p=pathFor(next.principal);
    let disk:MissionJournalEntry|undefined;
-   if(existsSync(p)){try{disk=JSON.parse(readFileSync(p,'utf8'));}catch{return false;}if(!valid(disk))return false;}
+   if(existsSync(p)){try{disk=JSON.parse(readFileSync(p,'utf8'));}catch{return false;}if(!valid(disk)||disk.principal!==next.principal)return false;}
+   if(prior!==undefined&&!valid(prior))return false;
    const priorDigest=prior?sha(prior):null,diskDigest=disk?sha(disk):null;
    if(priorDigest!==diskDigest)return false;
    if(next.domainRevision<(disk?.domainRevision??-1)||next.inputSequence<(disk?.inputSequence??-1))return false;
-   const tmp=p+'.'+process.pid+'.tmp';
-   writeFileSync(tmp,JSON.stringify(next),{flag:'wx'});
-   renameSync(tmp,p);return true;
+   // An existing departure cannot be silently rebound, truncated or rewritten.
+   if(disk&&(next.identityHash!==disk.identityHash||next.commands.length<disk.commands.length||disk.commands.some((c,i)=>sha(c)!==sha(next.commands[i]))))return false;
+   const tmp=p+'.'+process.pid+'.'+randomBytes(8).toString('hex')+'.tmp';
+   let fd:number|undefined,created=false;
+   try{
+    fd=openSync(tmp,'wx',0o600);created=true;writeFileSync(fd,JSON.stringify(next));fsyncSync(fd);closeSync(fd);fd=undefined;
+    renameSync(tmp,p);return true;
+   }catch{if(fd!==undefined)try{closeSync(fd);}catch{}if(created)try{unlinkSync(tmp);}catch{}return false;}
   },
   /** Type-only helper for hosts to prove a command is well formed. */
   valid,
