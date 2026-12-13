@@ -13,7 +13,7 @@ test('durable domain contacts reflect commits, offline guests, revocation, expir
  const owner={},foot={east:1,north:2,height:3,yaw:0};
  let cookie='',status=0;
  function respond(url:string,old?:string){
-  ledger.respond({method:'POST',url,headers:{'x-unwritten-guest':'1',...(old?{cookie:old}:{})}} as IncomingMessage,
+  ledger.respond({method:'POST',url,headers:{'x-unwritten-guest':'1',...(old?{cookie:old}:{})}} as unknown as IncomingMessage,
    {setHeader(k:string,v:string){if(k==='Set-Cookie')cookie=v.split(';')[0]!;},writeHead(n:number){status=n;return this;},end(){}} as unknown as ServerResponse);
   assert.equal(status,204);
  }
