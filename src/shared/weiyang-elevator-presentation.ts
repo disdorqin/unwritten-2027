@@ -1,4 +1,4 @@
-import {validElevatorPacket,type ElevatorDeck,type ElevatorPacket,type ElevatorIntent} from './goal-b-elevator-wire';
+import {validElevatorPacket,type ElevatorDeck,type ElevatorPacket,type ElevatorIntent} from './goal-b-elevator-wire.js';
 export const weiyangDeckHeights={lower:-6,middle:0,upper:6} as const;
 export const weiyangDeckNames={lower:'下层甲板',middle:'中层甲板',upper:'上层甲板'} as const;
 const decks=['lower','middle','upper'] as const;
