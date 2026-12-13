@@ -52,7 +52,16 @@ Node v22.23.4 / PlayCanvas 2.24.3 / 锁文件 SHA `a529eb4f3b70…`（复用 win
 - 首井落地实帧 `.evidence/close-c/first-shaft-land.png` SHA-256 `827c7df816e577dd1abb43b9712b3389b35d379194d575debf96b042f9626be8`：**落地正对近墙/暗空，水面与轨道不可辨**，与审计报告 `dff43d07e` 记录一致。属执行令 §2.1 要核的"转头三帧矿壁/水面/轨道/灯具"视觉项——**回交 Solar**，C 不改主控碰撞或相机朝向。
 - 受管 run `run-4b3ca8c9a3224fcfa7152be5c7760bf9`：测试 exit 0，但工具因 `--evidence evidence` 相对路径未匹配到证据标记 `EVIDENCE_MISSING_OR_UNSAFE`（证据实际齐全、已手工提取到项目目录）；scratch 现为 retained，`finish` 与 `--recover-missing-marker` 均返回 `EVIDENCE_MANIFEST_MISMATCH`（工具 fail-closed 保护，未绕过、未全盘删除）。记录归属为本线 baseline，待 Solar 核销或工具所有者处理。
 
+## 第三笔：第二井升降往返（PASS，2026-12-13）
+
+命令：`node tests/browser/d-a01-run-isolated.mjs --second-shaft-ride`。结果：**1 passed（59.7s）**。`underground/mine`(H−91) 上笼→`underground/mine-2`(H−140)→返 `underground/mine`(H−91)，tripId 1/2 各收到真实 lift receipt 与 `world-domain-transfer-result`（rev 2/3，kind=accepted）；笼体几何真实升降 eye −89.4→−138.4→−89.4，灯具随乘降开关；0 错误。这是通往 warrior-city 的必经段。
+
+- 去敏回执 `.evidence/close-c/second-shaft-ride.json` SHA-256 `942be7099bb6a9dd22820beb4845c217c5778844bb27e42f41f4182de09c6eb6`（wire UUID 明细已裁去）。
+- 下降中实帧 `.evidence/close-c/second-shaft-mid-2.png` SHA-256 `9589dda53a78a2e2032ebe934cc4e2f362731939ffdd816faeb755717a7662b5`：木笼体、井壁纹理、"黑河升降笼·运输中"进度条清晰；HUD backend=webgl2 / NVIDIA RTX 4060 Laptop GPU / chunks 99 mounted 99 failed 0。
+- **范围标注**：该用例起点是受控 operator checkpoint（fixture "saved upper operator; no trip or inventory seeded"），**非从 town 自然到达**；只证明 mine↔mine-2 升降 receipt 与几何，不证明 corridor→warrior-city→palace 自然贯通。
+- 受管 run `run-44e798f2289e4745b34b2b0422eebbff` 同基线：测试 exit 0，工具报 `EVIDENCE_MISSING_OR_UNSAFE`（相对证据路径未匹配）→ retained，finish 受 fail-closed 保护未强删；证据已手工提取到项目目录。
+
 ### 待续（本线后续提交）
-装备生产闭环自然回执（浏览器级，矿核→锻炉→守卫→导航芯→地面装配）、地下全域逐域实帧、公共接线隔离实测、合流后 RC 复验。首井单项通过不等于本线完成。
+装备生产闭环自然回执（浏览器级，矿核→锻炉→守卫→导航芯→地面装配）、corridor→warrior-city→palace 自然实帧、公共接线隔离实测、合流后 RC 复验。首井/第二井单项通过不等于本线完成。
 
 本轮已读 Muse 新文件：无新增。
