@@ -61,7 +61,30 @@ Node v22.23.4 / PlayCanvas 2.24.3 / 锁文件 SHA `a529eb4f3b70…`（复用 win
 - **范围标注**：该用例起点是受控 operator checkpoint（fixture "saved upper operator; no trip or inventory seeded"），**非从 town 自然到达**；只证明 mine↔mine-2 升降 receipt 与几何，不证明 corridor→warrior-city→palace 自然贯通。
 - 受管 run `run-44e798f2289e4745b34b2b0422eebbff` 同基线：测试 exit 0，工具报 `EVIDENCE_MISSING_OR_UNSAFE`（相对证据路径未匹配）→ retained，finish 受 fail-closed 保护未强删；证据已手工提取到项目目录。
 
-### 待续（本线后续提交）
-装备生产闭环自然回执（浏览器级，矿核→锻炉→守卫→导航芯→地面装配）、corridor→warrior-city→palace 自然实帧、公共接线隔离实测、合流后 RC 复验。首井/第二井单项通过不等于本线完成。
+## 第四笔：装备生产闭环核验 + 地下逐域清单（2026-12-13）
+
+### 装备闭环（§2.3）——服务端全链已覆盖，无需重复造测试
+逐项核验现有测试对执行令要求的实现（非新增重复测试，遵守最小改动）：
+- `gc03-forge-inventory.test.ts`（22 处链环节）：矿核→`commitForge` 造 booster（扣 2 冰晶+2 星尘）、加热/重连 replay、`claimSummitWing`、`commitVaultOpened`→`claimNavigationCore`（守卫完成不授物、需独立 claim + guard）、三件 `commitAssembly` 消费（收据一次性、防其他 principal 挪用、ignite 需装齐 3 件）、重启后 `loadout().aircraftAssembled=true`。
+- `gd-mounted-flight-ws.test.ts`：真实 WS 装配 ignite→飞行→滚动重启→持久化恢复（含 poll/WS 双通道）。
+- `gc03-flight-ledger.test.ts`：燃料/快照/落地原子持久、拒绝 replay 与错误 owner。
+- 浏览器交互 UI 接点 `original-deep-interaction.ts`：锻炉 5 插座（安装十二星石/放料/鼓风/领取/补燃料）、守卫 3 阶段（镐关节/雪球破甲/石冰双核心）、导航芯领取、晶门返程开关，均有真实 "E·" intent + mounted 实体校验。**代码闭环 100% 完整。**
+- 装备专测本轮实跑：server 7 文件 22/22 + vault 5/5 + 走廊/武士城/深度门 15/15 全绿；双 tsc 0 错误。
+
+### 地下逐域清单（§2.1-2.2）——模块与运行时齐备
+- 执行令点名的 5 个 world 模块全部存在：original-lower-return-intake / original-second-mine-gallery / original-depth-portals / original-warrior-city / original-warrior-forge-art。
+- `mounted-presence-underground.ts` 组装 7 个运行时（首井/游戏性/锻造/守卫战斗/矿战/晶洞/泵渡），域覆盖 mine / crystal / mine-2 / warrior-city / palace + 深度链接。
+- 静态 V/S 契约专测：第二井站+铁矿廊 187.6m 往返 0 阻挡（1877 采样）；武士城 483m / 4126 帧 / 0 阻挡 / 5 锻炉插座 / 8 可见资产 / 原子 V/S 闭合。
+
+### 公共接线补丁状态（§1 单写者）——零补丁
+逐行核验 `tools/start-j-a02-v4-slice.ts` → `src/presence/start.ts:150/152/153/189/197` → `mounted-presence-cable-policy.ts:121/475` → `goal-b-flight-inventory-host.ts:19`：装备生产到星港消费在同一 inventory store 上闭合，**公共接点已接通，无需 C 交接线补丁**。本线不产 `close-c-host.patch`（无可补丁内容），不碰 Solar 单写文件。隔离宿主实测已通过 runner 完成（首井/第二井真帧）。
+
+### 未验 / 交 Solar（不冒充完成）
+1. **corridor→warrior-city→palace 普通访客自然贯通**：现仅有受控检查点/隔离 CPU fixture 证据，无浏览器级自然实走（无现成 seed、无 E2E spec）。属执行令定义的跨线联调项，需 RC 后同一访客实游，不在本线造种子证据。
+2. **首井落地视觉**：正对近墙/暗空，水面轨道不可辨（见第三笔），回交 Solar 核首帧工作集与主光，C 不改主控碰撞/相机。
+3. **装备链浏览器 E2E**（矿内取材→锻炉→守卫→导航→地面装配的完整键鼠回执）：依赖上项走廊自然贯通，列为 RC 联调。
+4. 受管 run `run-4b3ca8c9…` 与 `run-44e798f2…` 因工具证据清单校验 fail-closed 处 retained，证据已提取到项目目录，待工具所有者/Solar 核销，未强删。
+
+首井/第二井单项通过不等于本线完成；合流后 RC 复验见任务 #30。
 
 本轮已读 Muse 新文件：无新增。
