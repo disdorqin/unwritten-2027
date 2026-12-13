@@ -5,7 +5,13 @@ import {RECORD_BYTES,readRecord,writeSnapshot,type PresenceRecord} from './proto
 export const candidateMotionCapability='near-motion-v1';
 export const candidateFootPrefix=0x40;
 export const candidateNearMask=0x80;
-export const candidateNearLimit=6;
+/** 2026-12-13: the dense-room near lane could not keep up with the near radius.
+ * A 16 m radius around a full plaza holds far more than six dirty actors, so a
+ * six-record frame left every co-located peer waiting several rotation cycles
+ * (measured 64-guest staleness P95 361 ms). The near mask already reserves
+ * seven count bits, so the per-frame ceiling moves to 16 while an empty or
+ * sparse room still sends only what changed. */
+export const candidateNearLimit=16;
 export const candidateNearRadius=16;
 export const candidateFootBytes=9+RECORD_BYTES;
 export function writeCandidateFoot(record:PresenceRecord,revision:number,version:number){

@@ -2,8 +2,17 @@ const WINDOW_MS = 5000;
 const BUCKET_MS = 100;
 const BUCKET_COUNT = WINDOW_MS / BUCKET_MS;
 const FRAME_OVERHEAD_BYTES = 74; // Estimated WS + TLS + TCP overhead in the load plan.
+// The demotion cap is a per-guest budget, not a flat server budget: the old
+// 350 kB/s constant was measured at 16 guests and silently became a 5 kB/s per
+// guest ceiling at 64. That latched `forced` on a full public room, which then
+// re-inflated the near lane back to 60 ms/3 records and defeated the latency
+// work it was supposed to protect. `MIN_SCALE_GUESTS` keeps the historical
+// 350 kB/s floor for small rooms and lets the cap grow linearly beyond it.
+const MIN_SCALE_GUESTS = 16;
 const DEMOTE_BYTES_PER_SECOND = 350_000;
+const DEMOTE_BYTES_PER_GUEST = DEMOTE_BYTES_PER_SECOND / MIN_SCALE_GUESTS;
 const RECOVER_BYTES_PER_SECOND = 200_000;
+const RECOVER_RATIO = RECOVER_BYTES_PER_SECOND / DEMOTE_BYTES_PER_SECOND;
 const RECOVER_MS = 30_000;
 
 export function createPresenceEgress() {
@@ -36,14 +45,17 @@ export function createPresenceEgress() {
       buckets[index] += estimated;
       bytes += estimated;
     },
-    sample(now: number) {
+    sample(now: number, online = MIN_SCALE_GUESTS) {
       advance(now);
       const bytesPerSecond = bytes / (WINDOW_MS / 1000);
-      if (bytesPerSecond > DEMOTE_BYTES_PER_SECOND) {
+      const scale = Math.max(MIN_SCALE_GUESTS, Number.isFinite(online) ? online : MIN_SCALE_GUESTS);
+      const demoteThreshold = DEMOTE_BYTES_PER_GUEST * scale;
+      const recoverThreshold = demoteThreshold * RECOVER_RATIO;
+      if (bytesPerSecond > demoteThreshold) {
         forced = true;
         belowSince = undefined;
       } else if (forced) {
-        if (bytesPerSecond < RECOVER_BYTES_PER_SECOND) {
+        if (bytesPerSecond < recoverThreshold) {
           belowSince ??= now;
           if (now - belowSince >= RECOVER_MS) {
             forced = false;

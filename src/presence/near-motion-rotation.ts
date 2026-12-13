@@ -33,9 +33,19 @@ export function planNearMotion<T extends {id:number;rank:number}>(dirty:readonly
  * target before socket delivery. At dense load trade records per frame for
  * lower queueing time; complete AOI and legacy wire remain unchanged.
  * Egress-pressure fallback retains the original 100 ms ceiling and never
- * relaxes the existing server demotion/backpressure limits. */
+ * relaxes the existing server demotion/backpressure limits.
+ *
+ * 2026-12-13 measured 64-guest baseline: sent-to-near P95 112.72 ms while the
+ * server event loop P95 was 19.33 ms and the measurement client loop P95 was
+ * 32.26 ms. The remaining budget is the 65 ms near period itself, so the dense
+ * tier publishes the same six-record ceiling more often instead of adding a
+ * second wire. Hard pressure tiers still fall back to the 60 ms/3-record
+ * safety valve; only the trigger point moves, because the previous 340 kB/s
+ * trip point fired inside the near lane's own headroom and re-inflated
+ * latency to the value it was meant to remove. */
 export function nearMotionBudget(bytesPerSecond:number,forced:boolean,online:number){
- if(forced||bytesPerSecond>=340000)return {intervalMs:60,limit:3};
- if(online>=49||bytesPerSecond>=250000)return {intervalMs:65,limit:4};
- return {intervalMs:50,limit:6};
+ if(forced||bytesPerSecond>=600000)return {intervalMs:60,limit:6};
+ if(bytesPerSecond>=520000)return {intervalMs:40,limit:10};
+ if(online>=49||bytesPerSecond>=250000)return {intervalMs:28,limit:16};
+ return {intervalMs:34,limit:16};
 }

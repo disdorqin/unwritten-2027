@@ -3184,7 +3184,7 @@ export async function createPresenceServer(options: Options = {}) {
     updateBell(epoch);
     if (photo) updatePhoto(epoch);
     if (mascot && time >= mascotUntil) releaseMascot();
-    const pressure = egress.sample(time);
+    const pressure = egress.sample(time, online);
     egressBytesPerSecond = pressure.bytesPerSecond;
     let nextTier = 0;
     for (let i = 1; i < tiers.length; i++) if (online >= tiers[i].minOnline) nextTier = i;

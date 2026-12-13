@@ -56,9 +56,9 @@ export const PRESENCE_NEAR_CADENCE_MS = 100;
 export const PRESENCE_POLL_INTERVAL_MS = 500;
 
 /** Fast-lane records per pass. Mirrors candidate-motion-wire.ts `candidateNearLimit`. */
-export const PRESENCE_NEAR_RECORD_LIMIT = 6;
+export const PRESENCE_NEAR_RECORD_LIMIT = 16;
 
-/** Of the six slots, the two closest dirty actors are refreshed on every pass. */
+/** Within one pass, the two closest dirty actors are refreshed before any rotation. */
 export const PRESENCE_NEAR_PRIORITY_SLOTS = 2;
 
 export const DEFAULT_SNAPSHOT_HZ = 10;
