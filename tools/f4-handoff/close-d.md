@@ -1,5 +1,11 @@
 # 4.0 最终收官 · D 线（codex/v4-close-d-orbit）
 
+## 2026-12-13 续建：D-A05 联机性能候选（发布门未过）
+
+- 同一工作树、真实 localhost mounted 服务独立进程、56 WS + 8 POLL、64 人阶段各约 60 秒：原调度 sent-to-near P95 115.9474ms，echo RTT P95 40.2026ms，CPU 16.84% 单核，loop P95 25.30ms，出口 P95 326929.8 B/s；候选调度分别为 106.6983ms、20.6995ms、12.63%、22.41ms、348970.2 B/s。候选匹配近邻样本 96968（原 143648），出口峰值 421202.4 B/s（原 386145.6），不能忽略覆盖率与带宽代价。
+- 根据出口压力调整近邻间隔 50/65/80ms、每帧 6/4/3 记录，保持完整 AOI、原协议、反压、最近两人优先和轮转。相关单测与真实 socket 回归 7/7；两次全负载均正确拒绝第 65 人（503）、持久访客重连成功、errors=[]。但两次均未通过严格 100ms near gate，未改阈值。仅性能候选，不签发布；无真实浏览器样本、无全域 100 倍证明。
+- 复跑：`set D_A05_CANDIDATE_MOTION=on&& set D_A05_SPLIT_AUTHORITY=on&& set D_A05_RELEASE_GATE=on&& node --import tsx --test tests/server/d-a05-real-connection-load.test.ts`。
+
 ## 2026-12-13 最新接任 · D1 服务端首包（覆盖下文旧公共 owner 约束）
 
 用户新令：D 接任公共 Presence 与最终 RC 总装；C 独占公共客户端实际消费。已合入 Solar 固定审核 4d9d9674c，合并提交 06c114d21。保留旧 window-d 脏树；本工作树 close-d。

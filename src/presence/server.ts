@@ -24,7 +24,7 @@ import {
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
 import {candidateMotionCapability,candidateNearLimit,candidateNearRadius,writeCandidateFoot,writeCandidateNear} from './candidate-motion-wire.js';
-import {planNearMotion} from './near-motion-rotation.js';
+import {planNearMotion,nearMotionBudget} from './near-motion-rotation.js';
 import { shouldPublishSnapshot, type SnapshotPublication } from './snapshot-publication.js';
 import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
@@ -2976,7 +2976,7 @@ export async function createPresenceServer(options: Options = {}) {
   /** A fast lane changes poses of already visible near WS actors only.
    * Full AOI membership and all reliable actions still use original frames.
    * Backpressure skips an unsent sample, never advances its published version. */
-  function sendNearSnapshots(){
+  function sendNearSnapshots(limit:number){
     const byId=new Map<number,{peer:Peer;record:PresenceRecord}>();
     for(const p of peers.values())if(p.name){const record=displayedRecord(p);if(record)byId.set(p.id,{peer:p,record});}
     // A synchronous publication pass has one immutable displayed foot per
@@ -2999,7 +2999,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       // Clean near records consume no bandwidth slot. A successful ordered
       // write advances the rotation cursor; skipped/backpressured sends don't.
-      const plan=planNearMotion(nearby.filter(q=>previous.get(q.id)!==q.peer.version),current?.cursor,candidateNearLimit);
+      const plan=planNearMotion(nearby.filter(q=>previous.get(q.id)!==q.peer.version),current?.cursor,Math.min(candidateNearLimit,limit));
       const changed=plan.selected;
       if(!changed.length)continue;
       if(send(p,writeCandidateNear(changed.map(q=>q.record)))){
@@ -3192,8 +3192,13 @@ export async function createPresenceServer(options: Options = {}) {
       if(time-lastTick>=1000/tier.hz)lastTick=time;
       sendSnapshots();
       lastNearTick=time;
-    }else if(options.candidateMotion&&tier.hz<10&&time-lastNearTick>=100){
-      lastNearTick=time;sendNearSnapshots();
+    }else if(options.candidateMotion&&tier.hz<10){
+      const near=nearMotionBudget(pressure.bytesPerSecond,pressure.forced,online);
+      if(time-lastNearTick>=near.intervalMs){
+        lastNearTick+=near.intervalMs;
+        if(time-lastNearTick>=near.intervalMs)lastNearTick=time;
+        sendNearSnapshots(near.limit);
+      }
     }
   }, 10);
   const heartbeat = setInterval(() => {
