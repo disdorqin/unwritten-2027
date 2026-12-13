@@ -40,13 +40,16 @@ export function mountainCrossing(domain:string,from:Foot,to:{east:number;north:n
 /** One in-flight intake per host. A temporary fetch failure may retry while the
  * player is still nearby, but never on every frame or after successful indexing. */
 export function mountainIntakeGate<T>(load:()=>Promise<T>,install:(value:T)=>void,failed:(e:unknown)=>void){
- let busy=false,installed=false,retryAt=0,delay=1000;
+ let pending:Promise<void>|undefined,installed=false,retryAt=0,delay=1000;
  return (now:number)=>{
-  if(installed||busy||now<retryAt)return;
-  busy=true;
-  return load().then(value=>{install(value);installed=true;}).catch(e=>{
+  // A transfer preparation must await the same fetch already started by the
+  // proximity prefetch, rather than falsely observing an empty target.
+  if(pending)return pending;
+  if(installed||now<retryAt)return;
+  pending=Promise.resolve().then(load).then(value=>{install(value);installed=true;}).catch(e=>{
    retryAt=performance.now()+delay;delay=Math.min(delay*2,30_000);failed(e);
-  }).finally(()=>{busy=false;});
+  }).finally(()=>{pending=undefined;});
+  return pending;
  };
 }
 

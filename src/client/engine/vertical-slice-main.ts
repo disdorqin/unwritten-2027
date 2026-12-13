@@ -873,7 +873,7 @@ async function main(): Promise<void> {
     // Admit verified geometry metadata only; server still owns story/transfer authorization.
     if(normalMountain)admittedDomains.add('weiyang-hub');
     let weiyangIndexed=false;
-    const tryWeiyangIntake=mountainIntakeGate(()=>loadOriginalWeiyangRooms(),selection=>{
+    const tryWeiyangIntake=mountainIntakeGate(()=>loadOriginalWeiyangRooms({signal:mountainAbort.signal}),selection=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);weiyangIndexed=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});

@@ -4,9 +4,10 @@ import {staticRoomSupports,staticRoomFloor,staticRoomLocal} from '../../../share
 
 /** Extend the existing ring owner; no second competing support lease, no
  * transfer/admission grant. The full deck is staged as one V/S transaction. */
-export async function loadOriginalWeiyangRooms(options:{fetchBytes?:(url:string)=>Promise<ArrayBuffer>}={}){
+export async function loadOriginalWeiyangRooms(options:{signal?:AbortSignal;fetchBytes?:(url:string)=>Promise<ArrayBuffer>}={}){
  const pin=originalWeiyangRoomsPin,url=pin.uri+'?v='+pin.sha256;
- const bytes=options.fetchBytes?await options.fetchBytes(url):await fetch(url).then(r=>{if(!r.ok)throw Error('Weiyang rooms HTTP '+r.status);return r.arrayBuffer()});
+ const bytes=options.fetchBytes?await options.fetchBytes(url):await fetch(url,{signal:options.signal}).then(r=>{if(!r.ok)throw Error('Weiyang rooms HTTP '+r.status);return r.arrayBuffer()});
+ options.signal?.throwIfAborted();
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
  if(bytes.byteLength!==pin.bytes||sha!==pin.sha256)throw Error('Weiyang rooms manifest pin mismatch');
  const manifest=parseOriginalWeiyangRooms(new Uint8Array(bytes)),selection=originalWeiyangRingSelection();
