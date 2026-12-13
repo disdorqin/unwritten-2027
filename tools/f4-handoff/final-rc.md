@@ -145,3 +145,24 @@
 - **出发线** 真实验证（`tests/server/x01-space-departure-wire.test.ts`）：无已认证脚点时事件被丢弃；有脚点时权威收到的正是该已认证脚点（按 registry 局部→世界换算逐项比对），不是报文里的数字；权威拒绝→玩家继续步行；权威接受→任务占有运动；飞行中再次请求不再转发给权威。
 - **远征解锁**：`goal-b-mounted-policy` 原先对远征恒返回 false，现在读**持久任务的真实结局**——仅当该 principal 的已受理任务 `outcome==='victory'` 且目标属于六个固定落区与枢纽之间时才放行；活动中的任务不放行，他人任务不继承，无关域对始终拒绝。
 - 当前 X01 覆盖：正式 registry→V/S 挂载→SceneLease→座位/出发授权→输入→持久任务日志→重连回放。**未覆盖**：敌方波次胜利后的着陆行走与返航恢复的真机实游（服务端结局与解锁判据已就位，缺一条真实浏览器闭环）；X02–X06 尚未按同样方式各建一份站点/任务（主机与场景已通用，缺的是每站参数与内容）。
+
+## 十四、本窗口最终联合验收（同一 SHA `441f076ec200e6eba0a9c441feac24f67a801328`）
+
+| 项目 | 命令 | 结果 |
+|---|---|---|
+| 客户端 tsc | `node node_modules/typescript/bin/tsc --noEmit` | 0 错误 |
+| 服务端 tsc | `… -p tsconfig.server.json` | 0 错误 |
+| 正式构建 + 验包 | `d-a01-run-isolated.mjs --verify-package` | 173 项（核心 45）PASS，run `run-d70ac4bcf1c54f249ba2fa7745b2ec06` |
+| 双客户端真机回归 | 同上（默认 spec） | 1/1 PASS（57.4 s） |
+| 自然西向 + 首井往返 | `--friend-mine --west-crater-floor --west-staged-roundtrip` | **PASS**（11.6 min），town→west→首井→`underground/mine`→返程井→west→town，`blocked:0`、`http:[]`、`errors:[]` |
+| 64 人严格性能门槛 | `D_A05_RELEASE_GATE=on … d-a05-real-connection-load` | **PASS**，P95 **76.79 ms**（staleness 161.02 ms、egress 382.94 kB/s） |
+| 服务端回归 | `tests/server/**/*.test.ts` | **500/500** |
+
+- 前一次 64 人跑在同一 SHA 上出现 133.47 ms，同时 echo RTT 104.15 ms、单核 CPU 45%、事件循环 P95 37.6 ms —— 是其时本机仍有其它任务在跑（同机串行规则下的机器争用），不是代码回归；安静后复跑 76.79 ms 通过。两次原始记录都保留在 `.evidence/rc-baseline/final-gate*.log`。
+
+## 十五、本轮仍未闭合（不据此放行）
+
+1. X01 战役胜利后的**着陆行走与返航**真机闭环：服务端结局、远征解锁判据、出发线均已就位并有测试，缺一条真实浏览器通关证据；X02–X06 未按站参数化（服务端静态壳体证明目前只有 X01 一份）。
+2. 前山 `--mountain-approach --mountain-staged`：站台行走已在 2/2 运行中 `blocked:0` 通过，重连恢复高度缺陷仍未修；`protectedChunkIds` 已接上但未解决恢复掉落。
+3. 地下第二井以下全域、渡船、武士城/宫殿/宝库、装备自然生产与守卫导航芯；天空梦境、未央电梯返航的普通访客连续实游。
+4. 3.6 五项资产同机位实帧对照、移动端、长帧优化。
