@@ -1,3 +1,4 @@
+import {a31OutdoorMountainNorth} from '../../../voxel-tavern/town-blockout/town-a31-outdoor-presence';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -14,22 +15,26 @@ const sha=(path:string)=>createHash('sha256').update(readFileSync(new URL(path,r
 
 /** Same pinned field, real original mounted obstacles, unchanged bidirectional
  * slope and authority predicates. Outputs route source data, never movement. */
-export async function surveyQ1FrontRoute(){
+export async function surveyQ1FrontRoute(mode:'historic'|'middle'|'summit'='historic'){
+ // The original connector detours beyond N750 before climbing back south.
+ // Keep the historical constrained fixture distinct from the full wire survey.
+ const fullDomain=mode!=='historic';
+ const domainAt=(p:Foot)=>fullDomain&&p.north>a31OutdoorMountainNorth?'mountain':'town';
  const raw=Uint8Array.from(readFileSync(new URL('public'+pin.supportUri,root))).buffer;
  const support=await prepareLegacyFrontRidgeConnectorSupport(raw,pin.reviewSha256);
  const originalPath='assets-source/world-v4/review-d6-pre/d-front-ridge-playtest-waypoints.json';
  const old:Foot[]=JSON.parse(readFileSync(new URL(originalPath,root),'utf8'));
  const now=()=>1795850001000;
  const scene=await createMountedPresenceCablePolicy({authority:createCableLineAuthority(now),now,dawnEpoch:now()-1000,candidateRearConnector:true});
- const sx=old[0]!.east,sy=old[0]!.north,goal=old.at(-1)!;
+ const sx=old[0]!.east,sy=old[0]!.north,goal=mode==='middle'?scene.front.baseToMiddleGuide.at(-1)!:old.at(-1)!;
  const step=1,key=(x:number,y:number)=>x+','+y;
  const nodes=new Map<string,Foot|null>(),edges=new Map<string,boolean>();
  let searched=0,edgeChecks=0;
  const point=(x:number,y:number)=>{
   const id=key(x,y);if(nodes.has(id))return nodes.get(id)!;
   const east=sx+x*step,north=sy+y*step,s=support.sample(east,north);
-  const p=s&&east>=270&&east<=565&&north>=340&&north<=675?{east,north,height:s.heightH}:null;
-  const accepted=p&&scene.mountedGuestMotion.supportsStep('town',p,p,0)&&!scene.front.blocked(east,north,p.height,.27)?p:null;
+  const p=s&&east>=(fullDomain?180:270)&&east<=565&&north>=340&&north<=(fullDomain?799:675)?{east,north,height:s.heightH}:null;
+  const accepted=p&&scene.mountedGuestMotion.supportsStep(domainAt(p),p,p,0)&&!scene.front.blocked(east,north,p.height,.27)?p:null;
   nodes.set(id,accepted);return accepted;
  };
  const edge=(a:Foot,b:Foot)=>{
@@ -43,8 +48,8 @@ export async function surveyQ1FrontRoute(){
    if(!s){ok=false;break;}const p={east,north,height:s.heightH};
    if(!scene.front.allowsUphill(previous,p)||!scene.front.allowsUphill(p,previous)||
      scene.front.blocked(east,north,p.height,.27)||
-     !scene.mountedGuestMotion.supportsStep('town',roundFoot(previous),roundFoot(p),1/60)||
-     !scene.mountedGuestMotion.supportsStep('town',roundFoot(p),roundFoot(previous),1/60)){ok=false;break;}
+     !scene.mountedGuestMotion.supportsStep(domainAt(previous),roundFoot(previous),roundFoot(p),1/60)||
+     !scene.mountedGuestMotion.supportsStep(domainAt(p),roundFoot(p),roundFoot(previous),1/60)){ok=false;break;}
    previous=p;
   }edges.set(k,ok);edges.set([b.east,b.north,a.east,a.north].join(','),ok);return ok;
  };
@@ -64,9 +69,9 @@ export async function surveyQ1FrontRoute(){
    if(Math.hypot(a.east-goal.east,a.north-goal.north)<=1.5&&edge(a,goal)){found=current;break;}
    if(searched>180000)break;
    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
-    const x=current.x+dx!,y=current.y+dy!,b=point(x,y);if(!b||!edge(a,b))continue;
+    const x=current.x+dx!,y=current.y+dy!,b=point(x,y);if(!b||!fullDomain&&!edge(a,b))continue;
     const id=key(x,y),distance=Math.hypot(dx!,dy!),cost=current.cost+distance+Math.abs(b.height-a.height)*.18;
-    if(cost>=(costs.get(id)??Infinity))continue;costs.set(id,cost);prev.set(id,current.id);push({x,y,id,cost,rank:cost+h(b)});
+    if(cost>=(costs.get(id)??Infinity)||fullDomain&&!edge(a,b))continue;costs.set(id,cost);prev.set(id,current.id);push({x,y,id,cost,rank:cost+h(b)});
    }
   }
   assert(found,'no legal unchanged-source front route found; '+JSON.stringify({searched,edgeChecks,nodeCount:nodes.size,closest,goal,goalStanding:scene.mountedGuestMotion.supportsStep('town',goal,goal,0)}));
@@ -81,7 +86,7 @@ export async function surveyQ1FrontRoute(){
     for(let i=1;i<=count;i++){
      const east=a.east+(b.east-a.east)*i/count,north=a.north+(b.north-a.north)*i/count,s=support.sample(east,north)!;
      const p={east,north,height:s.heightH};samples++;
-     if(!scene.mountedGuestMotion.supportsStep('town',roundFoot(previous),roundFoot(p),1/60)){rejected++;failureExamples.push({previous,p});}
+     if(!scene.mountedGuestMotion.supportsStep(domainAt(previous),roundFoot(previous),roundFoot(p),1/60)){rejected++;failureExamples.push({previous,p});}
      previous=p;
     }
    }
@@ -97,8 +102,14 @@ export async function surveyQ1FrontRoute(){
  }finally{scene.dispose?.();}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+ if(process.argv.includes('--full-domain')||process.argv.includes('--middle-station')){
+  const {route,search}=await surveyQ1FrontRoute(process.argv.includes('--middle-station')?'middle':'summit');
+  console.log(JSON.stringify({end:route.end,metres:route.metres,samples:route.bidirectionalSamples,rejected:route.rejected,
+   northMax:Math.max(...route.waypoints.map(p=>p.north)),search}));
+ }else{
  const output=new URL('../../../../assets-source/world-v4/legacy/q1/q1-front-route-alternative.json',import.meta.url),result=await surveyQ1FrontRoute();
  if(process.argv.includes('--write'))writeFileSync(output,JSON.stringify(result,null,2)+'\n');
  else assert.deepEqual(JSON.parse(readFileSync(output,'utf8')),result);
  console.log(JSON.stringify({route:result.route.metres,samples:result.route.bidirectionalSamples,reproduced:result.oldEvidence.reproducedSavedFailures,search:result.search}));
+}
 }
