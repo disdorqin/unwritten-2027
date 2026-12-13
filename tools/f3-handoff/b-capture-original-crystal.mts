@@ -9,6 +9,10 @@ import {dirname,join} from 'node:path';
 import {Box3,Color,Group,InstancedMesh,Matrix4,MeshStandardMaterial,Vector3} from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {createR30CrystalHost} from '../voxel-tavern/town-blockout/town-c-r30-crystal-host';
+import {createUndergroundCrystalGate} from '../voxel-tavern/town-blockout/underground-crystal-gate';
+import {createUndergroundMineLayout} from '../../src/shared/underground-mine-layout';
+import {spec} from '../../src/client/engine/physics/original-mine-return-link';
+import {originalMineCutMatrix} from '../../src/client/engine/world/original-first-mine-deep-works-art';
 import {crystalThreshold,crystalRouteFloor,crystalRoutePassage,crystalSideTrailNorth} from '../voxel-tavern/town-blockout/town-c-r30-crystal-support';
 import {crystalCavernToWorld,crystalCavernTrailEast,crystalCavernTrailHeight,crystalCavernPlan} from '../voxel-tavern/town-blockout/underground-crystal-cavern';
 const require=createRequire(import.meta.url),{PNG}=require(join(dirname(require.resolve('playwright-core/package.json')),'lib/utilsBundle.js'));
@@ -33,7 +37,24 @@ function pass(e:number,n:number,r:number,h:number){
  return p;
 }
 try{
- if(which==='support'){
+ if(which==='mine-gate'){
+  const gate=createUndergroundMineLayout(spec).expansion?.gate;assert(gate);
+  const art=createUndergroundCrystalGate(gate),capture=new Group();capture.name='original-mine-gate-frame';
+  capture.matrix.fromArray(originalMineCutMatrix);capture.matrixAutoUpdate=false;capture.add(art.group);
+  // Export the real closed leaf, jambs, winch and cold spill. Omit the
+  // original procedural Points/falling frost until a dedicated effect port.
+  const remove:any[]=[];art.group.traverse((o:any)=>{if(o.name==='mine-crystal-gate-cold-air'||o.name==='mine-crystal-gate-falling-frost')remove.push(o);});
+  for(const o of remove)o.removeFromParent();
+  art.group.getObjectByName('mine-crystal-gate-cold-spill')!.visible=true;
+  try{
+   const binary=Buffer.from(await new GLTFExporter().parseAsync(capture,{binary:true,onlyVisible:true}) as ArrayBuffer),len=binary.readUInt32LE(12),j=JSON.parse(binary.subarray(20,20+len).toString()),bin=binary.subarray(28+len);
+   j.buffers[0].uri='data:application/octet-stream;base64,'+bin.toString('base64');
+   const asset=JSON.stringify(j)+'\n';
+   for(const n of ['mine-crystal-gate-leaf','mine-crystal-gate-winch','crystal-gate-switch-handle','mine-crystal-gate-cold-spill'])assert(j.nodes.some((x:any)=>x.name===n));
+   console.log('B_CRYSTAL '+JSON.stringify({which,gate:{position:gate.position,width:gate.width,height:gate.height,thickness:gate.thickness},pin:{uri:base+'mine-gate.gltf',bytes:Buffer.byteLength(asset),sha256:hash(asset),kind:'V'}}));
+   if(process.argv.includes('--data'))console.log('B_DATA '+asset.trimEnd());
+  }finally{art.dispose();}
+ }else if(which==='support'){
   // Expanded capsule radius covers the entire conservative 0.20m cell.
   // At the original narrow mouths we add a 0.05m fine patch, never enlarge
   // the authored path, and retain the analytic floor, not cell-centre heights.

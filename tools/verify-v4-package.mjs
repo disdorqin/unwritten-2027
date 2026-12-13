@@ -134,6 +134,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   workfaceFiles.push(...['turnout','weighing','sorting','bellows','calibration'].map(f=>'/models/world-v4/legacy/original-crater-workshops-r1/'+f+'.json'));
   workfaceFiles.push(...['station.glb','plate.glb','cage.glb','bore.glb','travel-cage.glb','support.json','exit-support-r2.json'].map(f=>'/models/world-v4/legacy/original-second-shaft-arrival-r1/'+f));
   for(const [folder,files] of [
+    ['original-crystal-r1',['span.gltf','0.gltf','1.gltf','2.gltf','dynamic.gltf','support.json','mine-gate.gltf']],
     ['original-second-mine-gallery-r1',['gallery.glb','support.json','headroom.json']],
     ['original-river-near-r1',['bank.glb','pump.glb','support.json']],
     ['original-river-far-r1',['bank.glb','support.json']],
@@ -147,7 +148,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   const split=JSON.parse(source('public'+splitBase+'manifest.json'));
   workfaceFiles.push(splitBase+'manifest.json',...split.cells.flatMap(c=>c.pins.map(p=>p.uri)));
   for(const uri of workfaceFiles){
-    await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
+    await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:uri.endsWith('.gltf')?/^model\/gltf\+json\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
   }
   const tourBase='/models/world-v4/legacy/original-tour-r1/',tourEnvelope=source('public'+tourBase+'envelope.json'),tour=JSON.parse(tourEnvelope);
   await exact(tourBase+'envelope.json',/^application\/json\b/i,tourEnvelope,/^no-cache$/);
