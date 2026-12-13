@@ -206,6 +206,7 @@ export class FormalPresenceClient {
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
   private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
+
   // Authoritative cable-line repair frames. The server is the only writer;
   // this client mirrors the last frame per line for the repair HUD.
   private readonly cableLines = new Map<1 | 2, {
@@ -382,6 +383,15 @@ export class FormalPresenceClient {
   get initialTransportHandshakeOnly():boolean{return this.legacyTransport.initialHandshakeOnly()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.undergroundMotion.locked();}
   get spaceMissionPresentation(){return this.spaceMission.read();}
   get spaceMissionLocked(){return this.spaceMission.locked();}
+  /** Affordance only: the authority re-checks the certified foot, the earned
+  // orbital read and the mounted console before anything is written. */
+  get spaceMissionDepartable(){return this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked();}
+  requestSpaceDeparture(){
+   if(!this.spaceMissionDepartable||!this.haveId||this.domain!=='weiyang-hub'||this.guestHandshake.mode()!=='persistent'||
+     this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
+   return this.sendEvent(JSON.stringify({type:'event',kind:'space-mission-depart',domainRevision:this.domainRevision}));
+  }
+  releaseSpaceMissionControl(){return this.spaceMission.send(undefined,m=>this.sendEvent(m),false);}
   controlSpaceMission(pilot:SpaceMissionPilot):boolean{
     const s=this.spaceMission.read();if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.options.allowSpaceMissionControl?.(s)!==true)return false;
     if(this.poll?.inFlight)return false;

@@ -78,7 +78,8 @@ import { createPilotHud, createSceneInteractionHud } from './player/scene-intera
 import {createTownChatHud} from './player/town-chat-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
-import { spaceMissionHud } from './player/space-mission-input';
+import { spaceMissionHud, createSpaceMissionInput } from './player/space-mission-input';
+import { createX01MissionScene } from './space/x01-mission-scene';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
 import {firstWinchChunk} from './world/original-first-winch-intake';
@@ -1164,6 +1165,35 @@ async function main(): Promise<void> {
       admittedDomains.has(presence.currentDomain)?presence.legacyTransportControlOwner:undefined;
     const paintPilot=createPilotHud(pilotPanel);
     const pilotControlsAllowed=()=>input.state.active&&pilotHostOwner()!==undefined;
+    // Accepted X01 mission scene. It renders only the server projection and
+    // issues a lease; without a mounted, identity-matched lease the pilot input
+    // stays unarmed, so a snapshot alone can never authorize flight.
+    const missionScene=createX01MissionScene(host.app,containers,e=>say(state,'宇宙场景未就绪：'+String(e)));
+    host.deferCleanup(()=>missionScene.dispose());
+    // Space controls never reuse the walking keys: they are captured only while
+    // the accepted mission owns input and a matching scene lease is mounted.
+    const onSpaceKeyDown=(e:KeyboardEvent)=>{
+      if(e.repeat||!presence.spaceMissionLocked)return;
+      if(!missionInput.armed()&&!missionInput.keyDown(e.code))return;
+      if(missionInput.keyDown(e.code))e.preventDefault();
+    };
+    const onSpaceKeyUp=(e:KeyboardEvent)=>{if(presence.spaceMissionLocked)missionInput.keyUp(e.code);};
+    const onSpaceGesture=(e:PointerEvent)=>{
+      if(!presence.spaceMissionLocked||!e.isTrusted)return;
+      if(missionScene.lease(presence.spaceMissionPresentation))missionInput.arm();
+    };
+    window.addEventListener('keydown',onSpaceKeyDown);
+    window.addEventListener('keyup',onSpaceKeyUp);
+    canvas.addEventListener('pointerdown',onSpaceGesture);
+    host.deferCleanup(()=>{missionInput.disarm();window.removeEventListener('keydown',onSpaceKeyDown);
+      window.removeEventListener('keyup',onSpaceKeyUp);canvas.removeEventListener('pointerdown',onSpaceGesture);});
+    const missionInput=createSpaceMissionInput({
+      owner:()=>presence.spaceMissionPresentation,
+      scene:()=>missionScene.lease(presence.spaceMissionPresentation),
+      allowed:()=>presence.spaceMissionLocked&&!coverActive&&!disposed&&!document.hidden&&!recoveringAuthority&&!deviceWasLost,
+      send:pilot=>presence.controlSpaceMission(pilot)===true,
+      release:()=>presence.releaseSpaceMission()===true,
+    });
     const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
       allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
     const onPilotKeyDown=(e:KeyboardEvent)=>{
@@ -1551,6 +1581,11 @@ async function main(): Promise<void> {
       if (!acceptsGameplayKey(event,canvas) || event.repeat || event.code !== 'KeyE' || !state.input.state.active) return;
       if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
         if(winchInput.begin())event.preventDefault();return;
+      }
+      // Launch only from the exhibition console domain; the authority still
+      // re-checks the certified foot, the earned orbital read and the console.
+      if(event.isTrusted&&presence.spaceMissionDepartable){
+        if(presence.requestSpaceDeparture()){say(state,'远征出发请求已发送，等待服务端裁定…');event.preventDefault();return;}
       }
       if (triggerInteraction()) event.preventDefault();
     };
@@ -2037,7 +2072,8 @@ async function main(): Promise<void> {
       // The actual mission scene owner must supply a matching live lease first.
       if(missionPanel&&frame%6===0){
         const label=browserAllowsNewSpaceResources()&&!document.hidden&&!params.has('prepare')
-          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionPresentation,false,false):undefined;
+          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionPresentation,
+            !!missionScene.lease(presence.spaceMissionPresentation),missionInput.armed()):undefined;
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
@@ -2294,6 +2330,11 @@ async function main(): Promise<void> {
       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+      // Accepted mission state owns the view and the input while it is active.
+      if(missionScene.update(presence.spaceMissionPresentation,dt)&&presence.spaceMissionLocked){
+        missionScene.applyCamera(camera);
+        if(missionInput.armed())missionInput.update();
+      }else missionInput.sync();
       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
       if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
