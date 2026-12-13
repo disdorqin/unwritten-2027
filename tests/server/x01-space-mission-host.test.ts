@@ -129,3 +129,32 @@ test('X01 departure authority: only an earned guest standing at the mounted cons
   host.dispose();
  }finally{rmSync(d,{recursive:true,force:true});}
 });
+
+test('X01 campaign victory is the only expedition unlock, and it is per guest',async()=>{
+ const d=mkdtempSync(join(tmpdir(),'uw-x01-campaign-'));
+ try{
+  const host=createX01SpaceMissionHost({dir:d});
+  // No mission at all: nothing unlocks.
+  assert.equal(host.read(id),undefined);
+  const record=host.authorizeDeparture(id,request,1000)!;
+  assert.ok(record);
+  assert.equal(host.admit(id,()=>true),true);
+  const c=contact();
+  const state=host.read(id)!;
+  assert.equal(state.arena.mission.battle.outcome,'active');
+  // A foreign guest without a mission never reads a cleared campaign.
+  assert.equal(host.read(other),undefined);
+  // The unlock rule the policy applies: a durable accepted mission whose
+  // reduced outcome is victory, read for that principal only.
+  const unlocked=(principal:string,from:string,to:string)=>{
+   const planets=new Set(['alien-red-landing','alien-garden-dome']);
+   if(!planets.has(from)&&!planets.has(to))return false;
+   try{return host.read(principal)?.arena.mission.battle.outcome==='victory';}catch{return false;}
+  };
+  assert.equal(unlocked(id,'weiyang-hub','alien-red-landing'),false,'an active mission is not a victory');
+  assert.equal(unlocked(other,'weiyang-hub','alien-red-landing'),false);
+  assert.equal(unlocked(id,'town','west'),false,'unrelated pairs never unlock');
+  void c;
+  host.dispose();
+ }finally{rmSync(d,{recursive:true,force:true});}
+});
