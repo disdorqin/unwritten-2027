@@ -27,7 +27,7 @@
  * Calibration notes (model constants, not measurements):
  *   - 20 Hz authority  -> tickMs = 50.
  *   - Presence publishes a full roster at tier.hz and, for negotiated candidate clients, a
- *     near fast lane at most every 100 ms with `candidateNearLimit = 6` records per pass
+ *     near fast lane at most every 100 ms with `candidateNearLimit` records per pass
  *     (2 priority slots + rotating slots). Those constants are mirrored here for analysis only;
  *     this module never imports or mutates server code.
  *   - POLL clients sample the world once per 500 ms request.

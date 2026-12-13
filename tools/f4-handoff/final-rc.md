@@ -64,3 +64,21 @@
 - 返程井受理 → 收据 → 回到 west rev 3，H−24.2227；再走回出生侧，并完成 town→west→town 跨域往返（rev 1/2），`blocked:0`、`http:[]`、`errors:[]`。
 - 本段能量与夜间窗口均来自真实服务器状态，未注入存档、未用 checkpoint。仍未覆盖：第二井及以下全部深域、暗河渡船、武士城/宫殿/宝库、全装备链、前后山缆车与雪翼、天空城梦境与未央号电梯、宇宙。
 
+
+## 六、未通过项（本 RC，真实证据）
+
+- **前山自然段 FAIL**：受管 run `run-0afb510d88294af4a382f554531a176f`（`--mountain-approach --mountain-staged`，135 s）真实新访客从 E223/N180 经 9 段上山到 E500/N255 apron（H14.48）、E500/N267 activation（H13.85），前山 chunk 已 mounted；随后按原审定 26 点 approach 实走，在 **E510.256/N351.007/H24.398** 停滞，目标为 E522.5/N355.5/H26，累计 **68 次拒步**，客户端事件为 `awaiting-ground-support / certified=false`，`errors:[]`、`http:[]`。即：站台甲板 H26 支撑在最后一段没有被认证，行走者停在下层地形 H24.40。这是地形/支撑 owner 问题，不是输入或网络问题；本轮未改碰撞或放宽判据，保持 FAIL。
+- 该段此前审计也记录过同类拒步（首轮 18 帧、第二轮 0 帧），说明是与加载时序相关的不稳定支撑，不是纯常量错误。继续修复需要针对 E506–E523/N346–N356 这一小片，逐格比对前山 S owner（`loadMountedFrontRidge` / `originalFrontRepairAnchors`）与站台甲的 V/S，在服务端 `supportsStep` 单变量复现；本轮时间已用于前序闭环，未展开。
+
+## 七、3.6 继承五项核对（只核 owner/消费，未做同机位截图）
+
+| 项 | 真实 owner | 默认宿主消费 | 结论 |
+|---|---|---|---|
+| cloud-terrace-art | `main-summit-cloud-terrace-art.ts` | `q1-summit-source-provider.ts` → 客户端山顶源 | 已接，未做 3.6 同机位对照 |
+| wing-rack | `q1-summit-wing-owner.ts` / `main-summit-extras.ts` | `q1-summit-source-provider.ts`、`goal-b-cloudsea-starport.ts` | 已接 |
+| interior-dressing | `meteor-crater-interior-dressing.ts` | `meteor-crater-surface.ts` 挂载 | 已接 |
+| carry-formation | `starport-cooperation-procession.ts` | `starport-cooperation-staging.ts` | 已接 |
+| flight-site | `starport-flight-site.ts` | **生产只被测试/review world 引用**；正式宿主用的是 `src/shared/starport-assembly.ts` 的 `createFittedStarportAssemblySite`（经 `goal-b-mounted-aircraft-world.ts` → `mounted-presence-cable-policy.ts`） | 生产有等价装配站，但不是 3.6 那份 flight-site 场景；是否缺 3.6 独有外观需同机位截图判定，本轮未做 |
+
+- 首井落地：支撑为 `original-first-bed:original-first-fall-bed-r1`，H−91.20，一落地保留玩家自身 yaw（`underground-first-shaft-runtime.ts` 用 `context.foot.yaw`）。这是“落地正对近墙”的直接原因——设计上不应由服务端强制转向，故本轮未改；若要改需产品决定“首次下井是否给出朝廊道的初始朝向”。
+- 预留：`meteor-crater-interior-dressing` 无重复挂载（唯一入口在 `meteor-crater-surface.ts`）；未发现同一份 3.6 资产被两条链各挂一次。
