@@ -42,7 +42,17 @@ Node v22.23.4 / PlayCanvas 2.24.3 / 锁文件 SHA `a529eb4f3b70…`（复用 win
 - 宝库导航专测 `5/5`：town-gc03-vault-navigation / mounted-vault / mounted-guardian / mounted-mine-combat-tick。
 - 双 tsc（client + server）基线 0 错误。
 
+## 第二笔：C 基线首井自然实走（PASS，2026-12-13）
+
+命令：`node tests/browser/d-a01-run-isolated.mjs --friend-mine --west-crater-floor --west-staged-roundtrip`（受管 scratch，独立 guest ledger，headless Chrome WebGL2 硬件）。
+结果：**1 passed（7.9m）**。同一新访客从 town E223/N180/H12 普通键鼠出发，四次权威转域：`town(0)→west(1)→underground/mine(2)→west(3)→town(4)`；首井坑底 H−91.2 落地、绞盘上笼、返回井乘降全部收到 receipt。596 段行走，起点/返镇同一 principal，阻挡 0、HTTP 错误 0、脚本错误 0；末次 4096 帧 p50/p95/p99/max=4.2/4.3/8.3/299.8ms（含长尾，非全域 KPI）。
+
+- 去敏回执 `.evidence/close-c/baseline-first-mine.json` SHA-256 `39be2ffb1f6424c658e4bc0007086e04e0063bf59fd1febddd16d6171f691b1b`（596 段 legs 明细已裁去，保留转域/回执/帧数据/首井阶段）。
+- 返程井上口实帧 `.evidence/close-c/return-shaft-land.png` SHA-256 `bbc9de4c4e937f67a14bf5352d81c15842ea9ac632c2aa5f3a79ee165f95a76d`：矿洞木升降笼、暖灯、岩壁纹理清晰，"E·乘坐升降笼"提示可见。
+- 首井落地实帧 `.evidence/close-c/first-shaft-land.png` SHA-256 `827c7df816e577dd1abb43b9712b3389b35d379194d575debf96b042f9626be8`：**落地正对近墙/暗空，水面与轨道不可辨**，与审计报告 `dff43d07e` 记录一致。属执行令 §2.1 要核的"转头三帧矿壁/水面/轨道/灯具"视觉项——**回交 Solar**，C 不改主控碰撞或相机朝向。
+- 受管 run `run-4b3ca8c9a3224fcfa7152be5c7760bf9`：测试 exit 0，但工具因 `--evidence evidence` 相对路径未匹配到证据标记 `EVIDENCE_MISSING_OR_UNSAFE`（证据实际齐全、已手工提取到项目目录）；scratch 现为 retained，`finish` 与 `--recover-missing-marker` 均返回 `EVIDENCE_MANIFEST_MISMATCH`（工具 fail-closed 保护，未绕过、未全盘删除）。记录归属为本线 baseline，待 Solar 核销或工具所有者处理。
+
 ### 待续（本线后续提交）
-地下逐域清单与实游、装备生产闭环自然回执（同一访客前后差异/revision/重连/双客户端不增发）、西向首井基线实走、公共接线隔离实测。首井单项通过不等于本线完成。
+装备生产闭环自然回执（浏览器级，矿核→锻炉→守卫→导航芯→地面装配）、地下全域逐域实帧、公共接线隔离实测、合流后 RC 复验。首井单项通过不等于本线完成。
 
 本轮已读 Muse 新文件：无新增。
