@@ -44,6 +44,33 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  const active=new Map<string,{hash:string;owner:object}>();
  const principalIndex=new Map<string,string>();
  const committed=createCommittedGuestRowCache<GuestRow>();
+ // Derived occupancy metadata only, never a second authentication or write
+ // authority. Lazily rebuild under the existing exclusive writer lock.
+ type ContactRow=Readonly<{principalId:string;domainId:string;expiresAt:number;foot?:NonNullable<GuestCheckpoint['foot']>}>;
+ let domainIndex:Map<string,Map<string,ContactRow>>|undefined;
+ const indexedDomain=new Map<string,string>();
+ function indexRow(index:Map<string,Map<string,ContactRow>>,row:GuestRow,hash:string){
+  principalIndex.set(row.principal,hash);
+  const old=indexedDomain.get(row.principal);
+  if(old!==undefined){const group=index.get(old);group?.delete(row.principal);if(!group?.size)index.delete(old);indexedDomain.delete(row.principal);}
+  if(row.revoked)return;
+  const c=row.checkpoint,group=index.get(c.domain)??new Map<string,ContactRow>();
+  group.set(row.principal,{principalId:row.principal,domainId:c.domain,expiresAt:row.expiresAt,foot:c.foot&&structuredClone(c.foot)});
+  index.set(c.domain,group);indexedDomain.set(row.principal,c.domain);
+ }
+ function ensureDomainIndex(){
+  if(domainIndex)return domainIndex;
+  const next=new Map<string,Map<string,ContactRow>>();
+  // Do not fill/evict the live auth cache with every inactive guest.
+  indexedDomain.clear();
+  try{
+   for(const file of readdirSync(dir)){
+    if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
+    const key=file.slice(0,-5),row=readDisk(key);if(row)indexRow(next,row,key);
+   }
+  }catch(error){indexedDomain.clear();throw error;}
+  return domainIndex=next;
+ }
  let closed=false;
  const path=(hash:string)=>join(dir,hash+'.json');
  function read(hash:string):GuestRow|undefined{
@@ -65,6 +92,8 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   const fd=openSync(temp,'wx',0o600);
   try{try{writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);}finally{closeSync(fd);}renameSync(temp,path(hash));}catch(e){try{unlinkSync(temp);}catch{}throw e;}
   committed.publish(hash,row);
+  principalIndex.set(row.principal,hash);
+  if(domainIndex)indexRow(domainIndex,row,hash);
  }
  function verified(req:IncomingMessage){
   const token=tokenFrom(req);if(!token)return;
@@ -162,11 +191,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(closed||!principalPattern.test(principal))return;
   let hash=principalIndex.get(principal);
   if(!hash){
-   for(const file of readdirSync(dir)){
-    if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
-    const key=file.slice(0,-5),row=read(key);
-    if(row)principalIndex.set(row.principal,key);
-   }
+   ensureDomainIndex();
    hash=principalIndex.get(principal);
   }
   const row=hash&&read(hash);
@@ -207,26 +232,23 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  function contactsForDomain(domain:string){
   if(closed)return [];
   const out:{principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[]=[];
-  for(const file of readdirSync(dir)){
-   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
-   const r=read(file.slice(0,-5)),c=r?.checkpoint;
-   if(r&&!r.revoked&&r.expiresAt>now()&&c?.domain===domain&&c.foot)out.push({principalId:r.principal,domainId:domain,foot:structuredClone(c.foot)});
+  const time=now();
+  for(const r of ensureDomainIndex().get(domain)?.values()??[]){
+   if(r.expiresAt>time&&r.foot)out.push({principalId:r.principalId,domainId:domain,foot:structuredClone(r.foot)});
   }
   return out;
  }
  function acceptedDomains(){
   const ids=new Set<string>();
   if(closed)return ids;
-  for(const file of readdirSync(dir)){
-   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
-   const r=read(file.slice(0,-5));if(r&&!r.revoked&&r.expiresAt>now())ids.add(r.checkpoint.domain);
-  }
+  const time=now();
+  for(const [domain,rows] of ensureDomainIndex())for(const row of rows.values())if(row.expiresAt>time){ids.add(domain);break;}
   return ids;
  }
  return {skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,skyDreamActiveFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
-  close(){if(closed)return;closed=true;active.clear();committed.clear();closeSync(lock);unlinkSync(lockPath);}};
+  close(){if(closed)return;closed=true;active.clear();committed.clear();domainIndex?.clear();indexedDomain.clear();principalIndex.clear();closeSync(lock);unlinkSync(lockPath);}};
 }
 export type AnonymousGuestLedger=ReturnType<typeof createAnonymousGuestLedger>;

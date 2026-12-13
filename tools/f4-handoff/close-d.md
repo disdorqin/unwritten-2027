@@ -14,6 +14,12 @@
 
 验证：双 tsc（首轮接线）、原 dream/journal 10/10、实际 WS 双访客与真实 sky mounted geometry（从隔离恢复站位，非自然首次登岛）/walk ledger 2/2。首轮真实 WS 红测定位 receiveText 私有消息白名单未包含新 kind，已修复并复跑通过。客户端未接入，普通出生全章及空城画面仍未签。宇宙 runtime、departure、hullClear、provider、正式全域与 RC 未完成。
 
+### 2026-12-13 续建：公共存档占用查询热路径
+
+- 原因：每次舰内占用查询扫描所有访客文件，超过 256 行时持续淘汰缓存；改为独占 writer 下按域建立紧凑索引，写入 fsync + rename 成功后才更新，查询仍检查过期、撤销及真实存档。离线访客仍占位。启动或首次查询扫描一次，内存随历史存档数量增长，不改变鉴权。
+- 同一台机器同一基准：512 条磁盘存档、4 位舰内访客、100 次热查询。优化前 cold=978.1487ms，P50=977.1176ms，P95=1416.7001ms，total=107244.7688ms；优化后 cold=1066.051ms，P50=0.0063ms，P95=0.0077ms，total=0.6541ms。仅此查询约 184000x P95，不代表全域/网络/浏览器 100x。首次索引仍约 1s。
+- 回归：d-guest-domain-index / gd-committed-guest-row-cache / gd-weiyang-mounted-journal / f4-sky-dream-dialogue-ws 共 6/6，server tsc PASS。RC 和全域性能未放行。
+
 ### 2026-12-13 第二批：D2 复验、D3 漂移及日志加固
 
 - D2 当前基线电梯、三层舱室连接、真实磁盘访客、乘坐中重启、占用冲突、回程等专项 9/9；不等于普通访客天空→未央→返回端到端签收。
