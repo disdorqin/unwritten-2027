@@ -1,5 +1,5 @@
-import pin from './original-weiyang-rooms-pin.json';
-import type {WeiyangStaticRoom} from './weiyang-static-room-support';
+import pin from './original-weiyang-rooms-pin.json' with {type:'json'};
+import type {WeiyangStaticRoom} from './weiyang-static-room-support.js';
 export const originalWeiyangRoomsPin=Object.freeze(pin);
 export const originalWeiyangRoomPrefix='/models/world-v4/weiyang/original-rooms-v1/';
 export const originalWeiyangRoomHeights:Readonly<Record<string,number>>=Object.freeze({docking:0,bridge:6,broadcast:0,captain:6,reactor:-6,'life-band':0,'upper-west-observatory':6,'lower-west-cargo':-6,'lower-east-maintenance':-6,'expedition-port':0});
