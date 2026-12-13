@@ -7,6 +7,7 @@ import { createOrbitalObservationCabin } from './orbital-observation-cabin.js';
 import { attachGoalBWeiyangCabinDetails } from './goal-b-weiyang-cabin-details.js';
 import {mountWeiyangFinalArt} from './goal-b-weiyang-final-art';
 import {mountWeiyangCabinArt,type WeiyangArtKit} from './goal-b-weiyang-art-kit.js';
+import {cabinFixtureRect,roomRect,type RoomLocalSupport,type WeiyangStaticRoom} from '../../../src/shared/weiyang-static-room-support';
 
 export type GoalBWeiyangCabinId = 'docking' | 'bridge' | 'broadcast' | 'captain' | 'reactor';
 type Ring = ReturnType<typeof createGoalBWeiyangMainRing>;
@@ -14,6 +15,7 @@ type LegacyCabin = {
   group: Group;
   floorHeightAt(east: number, north: number): number | undefined;
   isWalkable(east: number, north: number, radius?: number): boolean;
+  sourceSupport:RoomLocalSupport;
   dispose(): void;
 };
 type CabinBlocker = Readonly<{ minX: number; maxX: number; minNorth: number; maxNorth: number }>;
@@ -150,6 +152,11 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
     cabinDetails: cabinDetails.details,
     disposeCabinDetails: cabinDetails.dispose,
     floorHeightAt, isWalkable, dispose,
+    sourceSupport():WeiyangStaticRoom[]{return slots.map(({id,port})=>{
+      const base=imported.get(id)?.sourceSupport??{rule:'inset' as const,floor:[roomRect(-2.6,2.6,0,extents[id])],blocks:[]};
+      return {...base,id,east:port.east,north:port.north,height:port.height,yaw:port.yaw+Math.PI,axis:'north',
+        blocks:[...base.blocks,...(fixtureBlockers.get(id)??[]).map(cabinFixtureRect),...cabinDetails.sourceBlockers(id).map(cabinFixtureRect)]};
+    })},
   };
 }
 

@@ -17,7 +17,7 @@ const principalPattern=/^[a-f0-9]{32}$/;
 export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot;tourRail?:OriginalTourTicket}>;
 export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
 type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
- skyWalk?:number;skyDream?:number;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
+ skyWalk?:number;skyDream?:number;skyDreamEnded?:true;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
 const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
 const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
 type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
@@ -44,6 +44,33 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  const active=new Map<string,{hash:string;owner:object}>();
  const principalIndex=new Map<string,string>();
  const committed=createCommittedGuestRowCache<GuestRow>();
+ // Derived occupancy metadata only, never a second authentication or write
+ // authority. Lazily rebuild under the existing exclusive writer lock.
+ type ContactRow=Readonly<{principalId:string;domainId:string;expiresAt:number;foot?:NonNullable<GuestCheckpoint['foot']>}>;
+ let domainIndex:Map<string,Map<string,ContactRow>>|undefined;
+ const indexedDomain=new Map<string,string>();
+ function indexRow(index:Map<string,Map<string,ContactRow>>,row:GuestRow,hash:string){
+  principalIndex.set(row.principal,hash);
+  const old=indexedDomain.get(row.principal);
+  if(old!==undefined){const group=index.get(old);group?.delete(row.principal);if(!group?.size)index.delete(old);indexedDomain.delete(row.principal);}
+  if(row.revoked)return;
+  const c=row.checkpoint,group=index.get(c.domain)??new Map<string,ContactRow>();
+  group.set(row.principal,{principalId:row.principal,domainId:c.domain,expiresAt:row.expiresAt,foot:c.foot&&structuredClone(c.foot)});
+  index.set(c.domain,group);indexedDomain.set(row.principal,c.domain);
+ }
+ function ensureDomainIndex(){
+  if(domainIndex)return domainIndex;
+  const next=new Map<string,Map<string,ContactRow>>();
+  // Do not fill/evict the live auth cache with every inactive guest.
+  indexedDomain.clear();
+  try{
+   for(const file of readdirSync(dir)){
+    if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
+    const key=file.slice(0,-5),row=readDisk(key);if(row)indexRow(next,row,key);
+   }
+  }catch(error){indexedDomain.clear();throw error;}
+  return domainIndex=next;
+ }
  let closed=false;
  const path=(hash:string)=>join(dir,hash+'.json');
  function read(hash:string):GuestRow|undefined{
@@ -53,7 +80,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  function readDisk(hash:string):GuestRow|undefined{
   if(closed||!existsSync(path(hash)))return;
   const r=JSON.parse(readFileSync(path(hash),'utf8')) as GuestRow;
-  if(r.version!==1||(r.skyWalk!==undefined&&(!Number.isInteger(r.skyWalk)||r.skyWalk<0||r.skyWalk>7))||(r.skyDream!==undefined&&!validSkyDreamMask(r.skyDream))||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
+  if(r.version!==1||(r.skyWalk!==undefined&&(!Number.isInteger(r.skyWalk)||r.skyWalk<0||r.skyWalk>7))||(r.skyDream!==undefined&&!validSkyDreamMask(r.skyDream))||(r.skyDreamEnded!==undefined&&(r.skyDreamEnded!==true||r.skyDream!==15))||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
    r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
    (r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))||
    (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision)))throw Error('Invalid guest ledger record');
@@ -65,6 +92,8 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   const fd=openSync(temp,'wx',0o600);
   try{try{writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);}finally{closeSync(fd);}renameSync(temp,path(hash));}catch(e){try{unlinkSync(temp);}catch{}throw e;}
   committed.publish(hash,row);
+  principalIndex.set(row.principal,hash);
+  if(domainIndex)indexRow(domainIndex,row,hash);
  }
  function verified(req:IncomingMessage){
   const token=tokenFrom(req);if(!token)return;
@@ -87,7 +116,8 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(expected.tourRail!==undefined||next.tourRail!==undefined)return false;
   const auth=current(principal,owner);if(!auth||!validCheckpoint(next)||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected))return false;
   if(next.revision<expected.revision||next.revision>expected.revision+1)return false;
-  write(auth.entry.hash,{...auth.row,checkpoint:structuredClone(next)});return true;
+  const endsDream=expected.domain==='sky'&&next.domain!=='sky'&&next.revision===expected.revision+1&&auth.row.skyDream===15;
+  write(auth.entry.hash,{...auth.row,checkpoint:structuredClone(next),...(endsDream?{skyDreamEnded:true as const}:{})});return true;
  }
  /** Same writer and CAS as walking; only authenticated host rail services may call this. */
  function commitTourRail(principal:string,owner:object,expected:GuestCheckpoint,next:GuestCheckpoint,guard:()=>boolean){
@@ -161,11 +191,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(closed||!principalPattern.test(principal))return;
   let hash=principalIndex.get(principal);
   if(!hash){
-   for(const file of readdirSync(dir)){
-    if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
-    const key=file.slice(0,-5),row=read(key);
-    if(row)principalIndex.set(row.principal,key);
-   }
+   ensureDomainIndex();
    hash=principalIndex.get(principal);
   }
   const row=hash&&read(hash);
@@ -174,13 +200,17 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  }
  function skyWalkFor(owner:object,id:string){const a=current(id,owner);return a?(a.row.skyWalk??0):undefined;}
  function commitSkyWalk(owner:object,id:string,prior:GuestCheckpoint,foot:NonNullable<GuestCheckpoint['foot']>,bit:number){
-  const a=current(id,owner),next={...prior,foot};if(!a||prior.domain!=='sky'||prior.ride||prior.tourRail||![1,2,4].includes(bit)||!validCheckpoint(next)||JSON.stringify(a.row.checkpoint)!==JSON.stringify(prior)||((a.row.skyWalk??0)&bit))return false;
+  const a=current(id,owner),next={...prior,foot};if(!a||a.row.skyDreamEnded===true||prior.domain!=='sky'||prior.ride||prior.tourRail||![1,2,4].includes(bit)||!validCheckpoint(next)||JSON.stringify(a.row.checkpoint)!==JSON.stringify(prior)||((a.row.skyWalk??0)&bit))return false;
   write(a.entry.hash,{...a.row,skyWalk:(a.row.skyWalk??0)|bit,checkpoint:structuredClone(next)});return true;
  }
  function skyDreamFor(owner:object,id:string){const a=current(id,owner);return a?(a.row.skyDream??0):undefined;}
+ function skyDreamActiveFor(owner:object,id:string){
+  const r=current(id,owner)?.row;
+  return !!r&&r.checkpoint.domain==='sky'&&!!r.checkpoint.foot&&!r.checkpoint.ride&&!r.checkpoint.tourRail&&r.skyDreamEnded!==true;
+ }
  function commitSkyDream(owner:object,id:string,before:number,after:number,guard:()=>boolean){
   const a=current(id,owner),c=a?.row.checkpoint,bit=after^before;
-  if(!a||!c?.foot||c.domain!=='sky'||c.ride||c.tourRail||(a.row.skyDream??0)!==before||
+  if(!a||!c?.foot||c.domain!=='sky'||c.ride||c.tourRail||a.row.skyDreamEnded===true||(a.row.skyDream??0)!==before||
    !validSkyDreamMask(after)||after<=before||(bit&(bit-1))!==0||!guard()||current(id,owner)?.row!==a.row)return false;
   write(a.entry.hash,{...a.row,skyDream:after});return true;
  }
@@ -202,26 +232,23 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  function contactsForDomain(domain:string){
   if(closed)return [];
   const out:{principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[]=[];
-  for(const file of readdirSync(dir)){
-   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
-   const r=read(file.slice(0,-5)),c=r?.checkpoint;
-   if(r&&!r.revoked&&r.expiresAt>now()&&c?.domain===domain&&c.foot)out.push({principalId:r.principal,domainId:domain,foot:structuredClone(c.foot)});
+  const time=now();
+  for(const r of ensureDomainIndex().get(domain)?.values()??[]){
+   if(r.expiresAt>time&&r.foot)out.push({principalId:r.principalId,domainId:domain,foot:structuredClone(r.foot)});
   }
   return out;
  }
  function acceptedDomains(){
   const ids=new Set<string>();
   if(closed)return ids;
-  for(const file of readdirSync(dir)){
-   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
-   const r=read(file.slice(0,-5));if(r&&!r.revoked&&r.expiresAt>now())ids.add(r.checkpoint.domain);
-  }
+  const time=now();
+  for(const [domain,rows] of ensureDomainIndex())for(const row of rows.values())if(row.expiresAt>time){ids.add(domain);break;}
   return ids;
  }
- return {skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
+ return {skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,skyDreamActiveFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
-  close(){if(closed)return;closed=true;active.clear();committed.clear();closeSync(lock);unlinkSync(lockPath);}};
+  close(){if(closed)return;closed=true;active.clear();committed.clear();domainIndex?.clear();indexedDomain.clear();principalIndex.clear();closeSync(lock);unlinkSync(lockPath);}};
 }
 export type AnonymousGuestLedger=ReturnType<typeof createAnonymousGuestLedger>;

@@ -1,5 +1,6 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
 import { goalBExpeditionManifests, type GoalBExpeditionManifest } from './goal-b-expedition-manifest.js';
+import {roomRect,type WeiyangStaticRoom} from '../../../src/shared/weiyang-static-room-support';
 
 export const goalBExpeditionGateIds = ['red-gravel', 'floating-garden', 'silent-signal'] as const;
 export type GoalBExpeditionGateId = typeof goalBExpeditionGateIds[number];
@@ -246,6 +247,11 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
   }
 
   return { group, anchor: { east, north, height, yaw }, consoleApproach, gates: goalBExpeditionGateIds, directory,
+    sourceSupport():WeiyangStaticRoom{
+      if([...states.values()].some(s=>s!=='locked'))throw Error('Static expedition support requires closed pressure leaves');
+      return {id:'expedition-port',east,north,height,yaw,axis:'z',rule:'expedition-locked',blocks:[],
+        floor:[roomRect(-2,2,-.6,6.4),roomRect(-7,7,6.4,14),...[-4.5,0,4.5].map(x=>roomRect(x-1.1,x+1.1,12,15))]};
+    },
     selectTargetDomain, selectTargetAt, clearTargetSelection, getSelectedTargetDomain,getGatePresentation,
     floorHeightAt, isWalkable, blockedAt, setGatePresentation, dispose } as const;
 }

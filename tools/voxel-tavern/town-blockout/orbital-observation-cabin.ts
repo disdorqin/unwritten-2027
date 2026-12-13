@@ -3,6 +3,7 @@ import {
   LineSegments, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Shape, ShapeGeometry, TorusGeometry,
   type Material,
 } from 'three';
+import {cabinRect,type RoomLocalSupport} from '../../../src/shared/weiyang-static-room-support';
 
 type Point = Readonly<{ x: number; n: number; ground: number }>;
 type Footprint = Readonly<{ minX: number; maxX: number; minN: number; maxN: number }>;
@@ -268,12 +269,14 @@ export function createOrbitalObservationCabin() {
   }
 
   let disposed = false;
+  const sourceSupport:RoomLocalSupport={rule:'entrance',floor:[cabinRect(room),cabinRect(entrance)],
+    blocks:solids.map(cabinRect),entranceMin:entrance.minN,entranceHeight:spec.portHeight,roomHeight:spec.height};
   return {
     group, room, entrance,
     port: { frame: point(0, 0), approach: point(0, -.85), arrival: { ...point(0, .75), yaw: 0 } },
     viewPoint: point(2.9, midN), bench: { footprint: solids.find(solid => solid.kind === 'bench')!, height: seat.ground },
     seat, seatApproach, setWindowCycle, readWindowCycle,
-    heightMarks, collisions: solids, floorHeightAt, isWalkable,
+    heightMarks, collisions: solids, floorHeightAt, isWalkable,sourceSupport,
     dispose() {
       if (disposed) return;
       disposed = true;

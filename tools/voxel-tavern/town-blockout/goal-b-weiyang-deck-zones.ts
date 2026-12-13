@@ -1,4 +1,5 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry, type BufferGeometry, type Material } from 'three';
+import {roomRect,localBoxRect,type WeiyangStaticRoom} from '../../../src/shared/weiyang-static-room-support';
 
 export type GoalBWeiyangDeckId = 'lower' | 'middle' | 'upper';
 export type GoalBWeiyangDeckZoneId = 'upper-west-observatory' | 'lower-west-cargo' | 'lower-east-maintenance';
@@ -290,5 +291,8 @@ export function createGoalBWeiyangDeckZones(options: GoalBWeiyangDeckZoneOptions
       roomWidth: roomHalfWidth * 2, roomDepth: roomEnd - roomStart, roomHeight, doorWidth, doorHeight,
       ringOverlap: Math.abs(connectorStart) }),
     floorHeightAt, isWalkable, blockedAt, dispose,
+    sourceSupport():WeiyangStaticRoom[]{return zones.map(({anchor,collisions})=>({
+      ...anchor,axis:'z',rule:'union16',floor:[roomRect(-connectorHalf,connectorHalf,connectorStart,roomStart),roomRect(-roomHalfWidth,roomHalfWidth,roomStart,roomEnd)],blocks:collisions.map(localBoxRect)
+    }))},
   });
 }

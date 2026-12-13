@@ -131,6 +131,12 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   workfaceFiles.push(...['snake','skeleton-miner','zombie-miner','snow-clump'].flatMap(name=>['json','glb'].map(ext=>'/models/world-v4/legacy/original-mine-encounter-r1/'+name+'.'+ext)));
   workfaceFiles.push(...['snow-sites.glb','mine-winch.glb'].map(f=>'/models/world-v4/legacy/original-mine-encounter-r1/'+f));
   workfaceFiles.push(...['lower','middle','upper'].map(f=>'/models/world-v4/weiyang/original-ring-v1/'+f+'.glb'));
+  const roomsPin=JSON.parse(source('src/shared/original-weiyang-rooms-pin.json'));
+  const roomsBytes=source('public'+roomsPin.uri);
+  assert.equal(roomsBytes.length,roomsPin.bytes);assert.equal(sha256(roomsBytes),roomsPin.sha256);
+  const roomManifest=JSON.parse(roomsBytes);assert.equal(roomManifest.assets.length,10);
+  workfaceFiles.push(roomsPin.uri);
+  for(const pin of roomManifest.assets){const bytes=source('public'+pin.uri);assert.equal(bytes.length,pin.bytes);assert.equal(sha256(bytes),pin.sha256);workfaceFiles.push(pin.uri);}
   workfaceFiles.push(...['turnout','weighing','sorting','bellows','calibration'].map(f=>'/models/world-v4/legacy/original-crater-workshops-r1/'+f+'.json'));
   workfaceFiles.push(...['station.glb','plate.glb','cage.glb','bore.glb','travel-cage.glb','support.json','exit-support-r2.json'].map(f=>'/models/world-v4/legacy/original-second-shaft-arrival-r1/'+f));
   for(const [folder,files] of [

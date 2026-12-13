@@ -104,6 +104,24 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
   return id===hubId?(worldFootToPresenceLocal(d,p)?p:undefined):presenceLocalFootToWorld(d,p);
  }
  function supportsStep(id:string,from:Foot,to:Foot){const p=step(id,from,to.east,to.north);return !!p&&Math.abs(p.height-to.height)<=.025;}
- return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,createElevator:(host:WeiyangElevatorHost)=>hub&&!disposed?createWeiyangElevatorAuthority(hub,host):undefined,dockingApproach:()=>hub?.dockingApproach(),atDockingApproach:(p:Foot)=>hub?.atDockingApproach(p)===true,
+ /** Read-only authored anchors for the mounted resource/route survey. No
+  * transfer, device, story or movement authority is created by this read. */
+ function hubSurvey(){
+  if(!hub||disposed)return;
+  return {
+   center:{...hub.ring.center},
+   ports:hub.ports.map(c=>({id:c.id,port:{...c.port}})),
+   life:hub.lifeBand.rooms.map(r=>({id:r.id,approach:{...r.approach},entry:{...r.entry},center:{...r.center}})),
+   lifeEntry:{...hub.lifeBand.entry},lifeReturn:{...hub.lifeBand.farReturn},
+   zones:hub.deckZones.anchors.map(a=>({...a})),
+   console:{...hub.expeditionPort.consoleApproach},
+   expedition:{...hub.expeditionPort.anchor},
+  };
+ }
+ function hubStaticSupport(){
+  if(!hub||disposed)return;
+  return [...hub.cabins.sourceSupport(),hub.lifeBand.sourceSupport(),...hub.deckZones.sourceSupport(),hub.expeditionPort.sourceSupport()];
+ }
+ return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,hubSurvey,hubStaticSupport,createElevator:(host:WeiyangElevatorHost)=>hub&&!disposed?createWeiyangElevatorAuthority(hub,host):undefined,dockingApproach:()=>hub?.dockingApproach(),atDockingApproach:(p:Foot)=>hub?.atDockingApproach(p)===true,
   dispose(){disposed=true;a.dispose();b.dispose();hubDispose?.();hub=undefined;hubDispose=undefined;}};
 }

@@ -183,6 +183,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...((cablePolicy?.originalTourRail??options.originalTourRail)?{originalTourRail:cablePolicy?.originalTourRail??options.originalTourRail}:{}),
     ...(mountedZodiac?{mountedZodiac}:{}),
     ...(cablePolicy?.skyDreamVisit?{skyDreamVisit:cablePolicy.skyDreamVisit}:{}),
+    ...(cablePolicy?.skyDreamGeometry?{skyDreamGeometry:cablePolicy.skyDreamGeometry}:{}),
     ...(cablePolicy?.mountedSpaceMission?{mountedSpaceMission:cablePolicy.mountedSpaceMission}:{}),
     ...(undergroundInventory&&cablePolicy?.craterWorkshop?{craterWorkshop:{...cablePolicy.craterWorkshop,inventory:undergroundInventory,dawnEpoch:townNight!.dawnEpoch!}}:{}),
     ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
