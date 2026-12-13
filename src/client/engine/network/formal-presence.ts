@@ -177,14 +177,14 @@ export class FormalPresenceClient {
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
   private readonly legacyTransport: ReturnType<typeof createLegacyTransportBridge>;
-  private readonly skyDream=createSkyDreamBridge(wire=>this.sendEvent(wire));
-  get skyDreamState(){return this.skyDream.state();}
-  get skyDreamDialogue(){return this.skyDream.dialogue();}
+  private readonly skyDream=createSkyDreamBridge();
+  get skyDreamState(){return this.haveId&&this.domain==='sky'?this.skyDream.view():undefined;}
+  get skyDreamDialogue(){return this.skyDreamState?.active?this.skyDream.conversation():undefined;}
   requestSkyDream(action:'begin'|'cancel'|'finish'){
-    if(!this.haveId||this.domain!=='sky'||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked)return false;
-    if(action!=='cancel'&&!this.sendPose(0,true))return false;
-    const dialogue=this.skyDream.dialogue();
-    return action==='finish'?!!dialogue&&this.skyDream.request({action,ticket:{id:dialogue.ticket}}):this.skyDream.request({action});
+    if(!this.haveId||this.domain!=='sky'||this.guestHandshake.mode()!=='persistent'||this.transfer.pending())return false;
+    if(action==='cancel')return this.skyDream.cancel(m=>this.sendEvent(m));
+    if(this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true))return false;
+    return this.skyDream[action](m=>this.sendEvent(m));
   }
   private station?:{value:CableStationScene;domain:string;revision:number;until:number};
   private stationSeq=-1;
@@ -591,7 +591,7 @@ export class FormalPresenceClient {
   }
 
   private teardown(graceful: boolean): void {
-    this.skyDream.disconnect();
+    this.skyDream.reset();
     this.workshop.clear();this.workshopSupported=false;
     if(this.cableLines.delete(2))this.options.onCableLineChanged?.(2);
     this.environment.disconnect();
@@ -692,7 +692,7 @@ export class FormalPresenceClient {
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
         this.zodiac.join(this.domain,this.domainRevision);
-        this.skyDream.join(this.domain,this.domainRevision);
+        this.skyDream.reset(this.domain,this.domainRevision);
         this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
         this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',false);
         this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
@@ -911,7 +911,7 @@ export class FormalPresenceClient {
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
     this.environment.join(message);
     this.zodiac.join(this.domain,this.domainRevision);
-    this.skyDream.join(this.domain,this.domainRevision);
+    this.skyDream.reset(this.domain,this.domainRevision);
     this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
     if(this.spaceMission.locked())this.publishReady=false;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
@@ -1226,7 +1226,7 @@ export class FormalPresenceClient {
         // Session recycled: replay safe events and re-join the room.
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
-        this.workshop.clear();this.spaceMission.disconnect();this.skyDream.disconnect();this.zodiac.disconnect();
+        this.workshop.clear();this.spaceMission.disconnect();this.skyDream.reset();this.zodiac.disconnect();
         this.transfer.disconnect();
         channel.session = '';
         this.haveId = false;

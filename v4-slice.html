@@ -49,6 +49,10 @@
     #town-chat-toggle { position:fixed; left:calc(18px + var(--safe-left)); bottom:calc(30px + var(--safe-bottom)); z-index:13; min-height:48px; padding:0 15px; display:flex; gap:8px; align-items:center; }
     #town-chat-toggle svg { width:20px; height:20px; color:var(--leaf-deep); }
     #town-chat:not([hidden]) { position:fixed; z-index:22; left:calc(18px + var(--safe-left)); bottom:calc(90px + var(--safe-bottom)); width:min(385px,calc(100vw - 36px - var(--safe-left) - var(--safe-right))); background:#fffdf5fa; border:1px solid #dfd2b3; border-radius:22px; padding:16px; box-shadow:0 6px 0 #514d3630, 0 16px 36px #243a2a30; font-size:14px; }
+    #sky-dream-dialogue:not([hidden]) { position:fixed;z-index:26;bottom:calc(95px + var(--safe-bottom));left:50%;transform:translateX(-50%);width:min(540px,calc(100vw - 36px));background:#fffdf5fa;border:1px solid #dfd2b3;border-radius:22px;padding:20px;box-shadow:var(--shadow);color:var(--ink); }
+    #sky-dream-dialogue p { min-height:3em;line-height:1.8; }
+    #sky-dream-dialogue button { padding:9px 16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#f7f1e1;color:var(--leaf-deep); }
+    #sky-dream-dialogue [data-dream-next] { background:var(--leaf);color:white; }
     #town-chat header { display:flex; justify-content:space-between; align-items:center; padding-bottom:11px; margin-bottom:8px; border-bottom:1px solid var(--line); }
     #town-chat header strong { font:700 21px var(--heading); letter-spacing:.07em; }
     #town-chat-log { height:min(150px,24dvh); overflow:auto; overflow-wrap:anywhere; line-height:1.65; padding:4px 2px; }
@@ -145,6 +149,7 @@
     <div id="town-chat-status" role="status"></div>
   </section>
   <button id="touch-jump" type="button" aria-label="跳跃"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V4m-6 6 6-6 6 6M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>跳跃</button>
+  <section id="sky-dream-dialogue" hidden role="dialog" aria-label="天空之城 · 梦境"><small>梦境 · 候选台词</small><h2 data-dream-who></h2><p data-dream-line aria-live="polite"></p><button data-dream-close type="button">离开对话</button> <button data-dream-next type="button">继续</button></section>
   <button id="scene-interact" type="button" aria-label="与场景对象交互" hidden></button>
   <aside id="crater-workshop-pack" hidden aria-label="工坊矿核背包"><div data-workshop-pack-label></div><button type="button" data-workshop-pack="stardust" hidden>星尘矿核</button><button type="button" data-workshop-pack="scrap" hidden>废矿核</button><button type="button" data-workshop-pack="rubble" hidden>碎石矿核</button><button type="button" data-workshop-pack="return" hidden>放回背包</button><button type="button" data-workshop-pack="reverse" hidden>反向校准</button></aside>
   <aside id="underground-trip" hidden><div id="underground-trip-label" role="status" aria-live="polite"></div><progress id="underground-trip-progress" max="100" value="0" aria-label="地下运输进度"></progress></aside>

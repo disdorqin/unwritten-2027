@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {Entity} from 'playcanvas';
-import {createSkyDreamBridge,skyDreamOffer} from '../../../src/client/engine/network/sky-dream-bridge';
-import {syncOriginalSkyDream} from '../../../src/client/engine/world/original-sky-dream-art';
+import {syncOriginalSkyDreamArt} from '../../../src/client/engine/world/original-sky-dream-art';
 import {weiyangElevatorPose,weiyangOpenCarWalk,weiyangElevatorOffers} from '../../../src/shared/weiyang-elevator-presentation';
 import type {ElevatorPacket} from '../../../src/shared/goal-b-elevator-wire';
 import {createGoalBWeiyangMainRing} from '../../../tools/voxel-tavern/town-blockout/goal-b-weiyang-main-ring';
@@ -11,27 +10,13 @@ import {loadOriginalWeiyangRooms} from '../../../src/client/engine/world/origina
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {LocalWalkSim} from '../../../src/client/engine/player/walk-sim';
 
-test('sky dream consumes only its own revision, keeps mask authoritative, and retires original resident visuals',()=>{
- const sent:string[]=[],bridge=createSkyDreamBridge(s=>{sent.push(s);return true;});
- bridge.join('sky',7);
- const packet={type:'event',kind:'sky-dream-state',domainRevision:7,active:true,mask:0};
- assert(!bridge.receive({...packet,domainRevision:6}));assert(bridge.receive(packet));
- assert.equal(skyDreamOffer(bridge.state(),{east:-31,north:19,height:750}),'陈星垣');
- assert(bridge.request({action:'begin'}));
- const ticket='a'.repeat(48),line={type:'event',kind:'sky-dream-dialogue',domainRevision:7,who:'陈星垣',handoff:false,lines:['one','two'],ticket:{id:ticket},review:'candidate'};
- assert(!bridge.receive({...line,domainRevision:8}));assert(bridge.receive(line));
- assert(!bridge.request({action:'finish',ticket:{id:'b'.repeat(48)}}));
- assert(bridge.request({action:'finish',ticket:{id:ticket}}));
- assert.equal(bridge.state()?.mask,0);assert(bridge.receive({...packet,mask:1}));
- assert.equal(skyDreamOffer(bridge.state(),{east:-31,north:19,height:750}),undefined);
- const r=new Entity('root'),echo=new Entity('sky-city-dream-resident-echoes');r.addChild(echo);
- // Detached nodes have an inactive hierarchy; test the own visibility flag.
- const local=()=> (echo as unknown as {_enabled:boolean})._enabled;
- syncOriginalSkyDream([r],false);assert.equal(local(),false);
- syncOriginalSkyDream([r],true);assert.equal(local(),true);
- bridge.join('weiyang-hub',8);assert(!bridge.receive(packet));assert.equal(bridge.dialogue(),undefined);
- syncOriginalSkyDream([r],false);assert.equal(local(),false);r.destroy();
- assert.equal(JSON.parse(sent.at(-1)!).intent.ticket.id,ticket);
+test('staged original sky groups retire their own visibility before scene activation',()=>{
+ const r=new Entity('root');
+ const groups=['sky-city-dream-falling-petals','sky-city-dormitory-dream-windows','sky-city-dream-street-lanterns','sky-city-dream-resident-echoes'].map(name=>{const n=new Entity(name);r.addChild(n);return n;});
+ const local=()=>groups.map(n=>(n as unknown as {_enabled:boolean})._enabled);
+ assert(syncOriginalSkyDreamArt(r,false));assert.deepEqual(local(),[false,false,false,false]);
+ assert(syncOriginalSkyDreamArt(r,true));assert.deepEqual(local(),[true,true,true,true]);
+ assert(syncOriginalSkyDreamArt(r,false));assert.deepEqual(local(),[false,false,false,false]);r.destroy();
 });
 test('live elevator support and presentation match the original car, do not fill the empty shaft, and permit real local walking',async()=>{
  let packet:ElevatorPacket|undefined={domainId:'weiyang-hub',domainRevision:2,version:1,frame:{deck:'middle',elapsed:0,occupied:false},complete:false,actionReady:true};

@@ -68,7 +68,7 @@ Node v22.23.4 / PlayCanvas 2.24.3 / 锁文件 SHA `a529eb4f3b70…`（复用 win
 - `gc03-forge-inventory.test.ts`（22 处链环节）：矿核→`commitForge` 造 booster（扣 2 冰晶+2 星尘）、加热/重连 replay、`claimSummitWing`、`commitVaultOpened`→`claimNavigationCore`（守卫完成不授物、需独立 claim + guard）、三件 `commitAssembly` 消费（收据一次性、防其他 principal 挪用、ignite 需装齐 3 件）、重启后 `loadout().aircraftAssembled=true`。
 - `gd-mounted-flight-ws.test.ts`：真实 WS 装配 ignite→飞行→滚动重启→持久化恢复（含 poll/WS 双通道）。
 - `gc03-flight-ledger.test.ts`：燃料/快照/落地原子持久、拒绝 replay 与错误 owner。
-- 浏览器交互 UI 接点 `original-deep-interaction.ts`：锻炉 5 插座（安装十二星石/放料/鼓风/领取/补燃料）、守卫 3 阶段（镐关节/雪球破甲/石冰双核心）、导航芯领取、晶门返程开关，均有真实 "E·" intent + mounted 实体校验。**代码闭环 100% 完整。**
+- 浏览器交互 UI 接点 `original-deep-interaction.ts`：锻炉 5 插座（安装十二星石/放料/鼓风/领取/补燃料）、守卫 3 阶段（镐关节/雪球破甲/石冰双核心）、导航芯领取、晶门返程开关，均有真实 "E·" intent + mounted 实体校验。该批仅核验上述模块及接口，公共客户端自然通关尚未闭合（见第十一笔晶洞缺口修复）。
 - 装备专测本轮实跑：server 7 文件 22/22 + vault 5/5 + 走廊/武士城/深度门 15/15 全绿；双 tsc 0 错误。
 
 ### 地下逐域清单（§2.1-2.2）——模块与运行时齐备
@@ -114,5 +114,11 @@ SupportIndex 通行门改用 64m 空间网格，单次最多覆盖 256 格，超
 ### 10. 首井自然实游及深井测试修复
 - 管理运行 run-9b6e77d7b49d4831b86c8487babea700，d705e3012 固定包：真实西坑入场、原定夜间开启、首井 board/receipt/land、落地朝向左右前复验全部实际完成；domain underground/mine rev2，(-119,189,-91.1999969482)，blocked=0，HTTP/JS error=0。完整 run FAIL：Playwright ESM 转换链缺 JSON import attribute，发生在加载后续深井路径调查时，不能记第二井 PASS。证据已按 managed receipt 收集、scratch 已清理。
 - 深井 survey 移至独立 tsx 子进程，在自然实游开始前运行；仅传递 72 个验证后键鼠目标点，不修改服务器/玩家状态。Playwright --list 1/1、实际子进程预检 72 点、原 1170.8m 路线调查复验通过。完整自然第二井/返程仍须重新实跑；不改变生产 JSON 加载方式。
+
+### 11. 晶洞公共宿主与猴石原始接线（2026-12-13）
+- 重新核实正式 vertical-slice-main：原晶洞模块虽然存在，但未纳入 admittedDomains、lazy intake、原门口双向 transfer 与静态资源 allowlist。按原资产/权威恢复，不新增地图。旧 window-c 的门洞 WIP 逐项比对基线后仅回收八个指定文件（原树不动）；矿壁 50646 顶点共享原 VB，仅移除原门洞 20 三角/14㎡，额外索引 101172B。矿口 stage 跟随原门实体、原 V/S 及服务端快照，关闭/半开不新增通行。晶洞已知域用于重连握手；通过实际源脚点、当前 revision 私有 crossing 与目标 staging 才发送转域。
+- 资源路由精确闭包 260→267（66,903,177B，原 5 GLTF、support 与 mine-gate），不允许任意路径；verify-v4-package 同步。晶门与晶洞等 10/10、修复 TS 后门洞 2/2、首井/返井原 V/S 2/2（84.0087m/678 帧）、晶洞 1676 采样/1762 帧/219.412m/0 阻挡/5627 实例，双 tsc 与 diff check PASS。commit 9b66b6b1d 已推送。
+- 猴石采用原晶簇座、真实站位/原点、当前私有 atOrigin；共鸣窗口及物品 revision 由既有服务器决定。专用 authoredArt 白名单仅允许 crystal monkey pickup，仍须 host 的实体 lease 与支撑校验，其他 authoredArt 默认拒绝，不能本地授物。专项与晶洞复验 7/7、client tsc PASS。commit 01b98d2da。
+- 本轮无普通访客自然晶洞/猴石通关证据；受管工具 status 仍见两个 active_or_uncertain 预留（8GiB、768MiB），遵照共享 GPU/重构建串行规则，不强占或清理其他运行。此前首井实游只到首井，第二井完整普通路线待同 RC 再跑；山域、其余星石/地表资源、全装备链、长帧及毫秒级全图性能待实际复验。当前 D 远端 6a1f45d84 无待接客户端补丁；C 未改 D 公共 authority/server/start/ledger、未部署。专用 west 静态资源入口由 C 增补。前文模块齐备不能理解为全线完成。
 
 本轮已读 Muse 新文件：无新增。
