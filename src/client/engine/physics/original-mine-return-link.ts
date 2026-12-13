@@ -4,6 +4,7 @@
 import type {SupportIndex,SupportSurfaceProvider} from './support';
 import {createUndergroundMineLayout,type UndergroundMineSpec} from '../../../shared/underground-mine-layout';
 import {createOriginalReturnRoom,type OriginalReturnRoomPolicy} from './original-return-room';
+import type {MineGateStage} from '../../../shared/original-crystal-winch';
 
 export const spec:UndergroundMineSpec={
  pool:{length:4,width:6,depth:1.2,shaftAperture:{width:2,length:2}},shoreLength:8,
@@ -17,16 +18,21 @@ const closedThinWalls:ReadonlySet<string>=new Set();
 // the first old workface. Keep the separately mounted camp's S exclusive.
 const originalWorkface=(x:number,z:number)=>x>=-12&&x<=10&&z>45&&z<=76;
 const owns=(x:number,z:number)=>(x>=-.8&&x<=.8&&z>=1&&z<=16.5)||(x>=-2.27&&x<=.8&&z>=15.3&&z<=16.3)||originalWorkface(x,z);
-export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunkId:string,blocked?:(x:number,z:number,e:number,n:number,y:number,r:number,h:number)=>boolean,lateRegion?:(x:number,z:number)=>boolean,frontier?:{contains:(x:number,z:number)=>boolean;bounds:readonly [number,number,number,number]}){
+export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunkId:string,blocked?:(x:number,z:number,e:number,n:number,y:number,r:number,h:number)=>boolean,lateRegion?:(x:number,z:number)=>boolean,frontier?:{contains:(x:number,z:number)=>boolean;bounds:readonly [number,number,number,number]},crystalStage?:()=>MineGateStage|undefined){
  const room=createOriginalReturnRoom(data),{yaw}=data.datum;
  const c=Math.cos(yaw),s=Math.sin(yaw);
  layout??=createUndergroundMineLayout(spec);
  const world=(x:number,z:number,h:number)=>room.toWorld(x,z,h);
  function lateBounds(x:number,z:number){return !!lateRegion&&x>=-13&&x<19.4&&z>76&&z<138.2;}
- const hasOwnership=(x:number,z:number)=>owns(x,z)||lateBounds(x,z)||frontier?.contains(x,z)===true;
+ const mouth=(x:number,z:number)=>!!crystalStage&&Math.abs(x)<=2&&z>=137.7&&z<=140;
+ const hasOwnership=(x:number,z:number)=>owns(x,z)||lateBounds(x,z)||frontier?.contains(x,z)===true||mouth(x,z);
  function passage(x:number,z:number,r:number,h:number){
-  if(!owns(x,z)&&!(lateBounds(x,z)&&lateRegion!(x,z))&&!frontier?.contains(x,z))return;
-  const p=layout!.queryPassage(x,z,r,h,'closed',closedThinWalls,true);
+  const stage=crystalStage?.()??'closed';
+  // No additional closed/ajar S outside the pinned original masks. Only the
+  // accepted open stage can use the original mouth's newly exposed passage.
+  if(!owns(x,z)&&!(lateBounds(x,z)&&lateRegion!(x,z))&&!frontier?.contains(x,z)&&!(mouth(x,z)&&stage==='open'))return;
+  if(mouth(x,z)&&z>=138.8&&stage!=='open')return;
+  const p=layout!.queryPassage(x,z,r,h,stage,closedThinWalls,true);
   if(p&&originalWorkface(x,z)){
     const w=world(x,z,p.floor);
     if(!blocked||blocked(x,z,w.east,w.north,p.floor,r,h))return;
@@ -35,6 +41,7 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
  }
  const corners=lateRegion?[[-13,1],[-13,138.2],[19.4,1],[19.4,138.2]]:[[-12,1],[-12,76],[10,1],[10,76]];
  if(frontier){const [west,east,south,north]=frontier.bounds;corners.push([west,south],[west,north],[east,south],[east,north]);}
+ if(crystalStage)corners.push([-2,137.7],[-2,140],[2,137.7],[2,140]);
  const worldCorners=corners.map(([x,z])=>world(x,z,-91.2));
  const provider:SupportSurfaceProvider={
   id:'original-mine-return-link:'+chunkId,domainId:'underground/mine',chunkId,

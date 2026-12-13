@@ -11,4 +11,5 @@ export const originalCrystalPins=Object.freeze({
  ]),
  support:Object.freeze({uri:base+'support.json',bytes:8926,sha256:'b7f979b8d17537da676524608b2301a0d639214acfd79cef2b1cd811ca630347',kind:'S' as const})
 });
+export const originalCrystalMineGatePin=Object.freeze({uri:base+'mine-gate.gltf',bytes:26188,sha256:'5b60fae822de2eba1fe40589b8a4ec651ab10993f7303b33bfb3f8ca3f729dee',kind:'V' as const});
 export const originalCrystalFrame=Object.freeze({east:26.310951532507644,north:158.38991400343332,height:-90.936,yaw:4.504772120660682,domainId:'underground/crystal'});

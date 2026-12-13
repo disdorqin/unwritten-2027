@@ -38,4 +38,12 @@ export function certifyFirstFallBed(owner:string|undefined,support:SupportIndex,
  return !support.bodyBlocked({domainId:firstFallBed.domainId,east:firstFallBed.east,north:firstFallBed.north,standH:firstFallPool.height,supportHeight:firstFallBed.height,radius:.27});
 }
 export const isFirstFallBed=(domain:string,p:Point)=>domain===firstFallBed.domainId&&Math.hypot(p.east-firstFallBed.east,p.north-firstFallBed.north,p.height-firstFallBed.height)<=.012;
+/** Frame the verified gallery on a fresh protected descent only. The route is
+ * obtained from the pinned lower-mine selection; no change to landing S or receipt. */
+export function firstFallGalleryHeading(waypoints:readonly Point[]):number|undefined{
+ const target=waypoints.find(p=>Math.hypot(p.east-firstFallBed.east,p.north-firstFallBed.north)>=2);
+ if(!target||![target.east,target.north,target.height].every(Number.isFinite))return undefined;
+ const yaw=Math.atan2(target.east-firstFallBed.east,target.north-firstFallBed.north);
+ return (yaw+2*Math.PI)%(2*Math.PI);
+}
 export const idleFirstFallInput=Object.freeze({forward:0,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});

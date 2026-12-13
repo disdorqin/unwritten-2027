@@ -1,5 +1,6 @@
 /** Ordinary entry, trusted input only. No seeded checkpoint or sim mutation. */
 import {installCraterTimeline} from './crater-timeline';
+import {visitFirstMine,prepareDeepMineAims} from './d-friend-first-mine';
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -11,9 +12,11 @@ const rimPublicAccessFootway=[[-40,159],[-42,160.4],[-51,160.4],[-55,162],[-66,1
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
  const trace=process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline);
  const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
- const mine=process.env.UW4_FRIEND_MINE==='1';
+ const mine=process.env.UW4_FRIEND_MINE==='1',deep=process.env.UW4_FRIEND_MINE_DEEP==='1';
+ if(deep)expect(mine).toBe(true);
  if(mine)expect(floor&&!downOnly&&process.env.UW4_WEST_STAGED_PROBE==='roundtrip'&&process.env.UW4_WEST_JUMP_SEAM!=='1').toBe(true);
  test.setTimeout(mine?2_400_000:floor?245000:240000);
+ const deepAims=deep?prepareDeepMineAims():undefined;
  const jumpSeam=process.env.UW4_WEST_JUMP_SEAM==='1';
  const reconnect=process.env.UW4_WEST_RECONNECT==='1';
  const evidence:any={legs:[],http:[],errors:[],seamControls:[]};
@@ -33,7 +36,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    if(typeof payload!=='string')return;
    if(payload.includes('world-domain-motion-status')){
     const m=JSON.parse(payload);
-    if(m.domain==='west'&&m.revision===3){
+    if(m.domain==='west'&&m.revision===(deep?5:3)){
      const events=evidence.returnMotion??=[];
      events.push({seq:m.seq,certified:m.certified,reason:m.reason,leg:evidence.legs.length});
      if(events.length>16)events.shift();
@@ -224,8 +227,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
       expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
       await save();if(downOnly)return;
       if(mine){
-        const {visitFirstMine}=await import('./d-friend-first-mine');
-        await visitFirstMine(page,walkTo,dir,route.floor);
+        await visitFirstMine(page,walkTo,dir,route.floor,face,deepAims);
       }
       for(const p of points.slice(0,-1).reverse())await walkTo(p.east,p.north,.14,true);
       evidence.rimReturn=await read();expect(evidence.rimReturn.pose.height).toBeGreaterThan(10.5);
@@ -235,10 +237,11 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   }
   await walkTo(-.6,seamNorth,.12);await cross('town',Math.PI/2);
   await walkTo(8,seamNorth);evidence.returned=await read();
-  expect(evidence.returned.revision).toBe(mine?4:2);expect(evidence.returned.id).toBe(evidence.start.id);
+  expect(evidence.returned.revision).toBe(mine?(deep?6:4):2);expect(evidence.returned.id).toBe(evidence.start.id);
   if(mine)expect(transfers).toEqual([
     {domain:'west',revision:1},{domain:'underground/mine',revision:2},
-    {domain:'west',revision:3},{domain:'town',revision:4},
+    ...(deep?[{domain:'underground/mine-2',revision:3},{domain:'underground/mine',revision:4}]:[]),
+    {domain:'west',revision:deep?5:3},{domain:'town',revision:deep?6:4},
   ]);
   if(!jumpSeam)expect(evidence.returned.blocked).toBe(evidence.start.blocked);
   else expect(evidence.seamControls.length).toBe(2);

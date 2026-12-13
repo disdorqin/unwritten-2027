@@ -94,7 +94,7 @@ export function* ridgeCableSweepSteps(field:FrontRidgeR30Field,survey:ReturnType
 export function auditRidgeCableSweep(...args:Parameters<typeof ridgeCableSweepSteps>){return finishNightBAudit(ridgeCableSweepSteps(...args));}
 type Part={m:MeshLambertMaterial;matrix:import('three').Matrix4};
 type Solid={e:number;n:number;bottom:number;top:number;w:number;d:number;yaw:number};
-export function mountRidgeCableFacilities(owner:Object3D,field:FrontRidgeR30Field,externalDock=false,closed=false,serviceExit=false){
+export function mountRidgeCableFacilities(owner:Object3D,field:FrontRidgeR30Field,externalDock=false,closed=false,serviceExit=false,inspectDeck?:(parts:readonly Part[],solids:readonly Solid[])=>void){
  const group=new Group();group.name='d-r30-front-cable-facilities';owner.add(group);
  const geometry=new BoxGeometry(),tmp=new Object3D(),parts:Part[]=[],solids:Solid[]=[];
  const stone=new MeshLambertMaterial({color:'#78818a'}),ash=new MeshLambertMaterial({color:'#9ba9af'}),wood=new MeshLambertMaterial({color:'#73523b'}),oak=new MeshLambertMaterial({color:'#ad8966'}),iron=new MeshLambertMaterial({color:'#384c58'}),brass=new MeshLambertMaterial({color:'#b9a074'}),snow=new MeshLambertMaterial({color:'#dce5eb'}),glass=new MeshLambertMaterial({color:'#7fa3a3'}),lamp=new MeshLambertMaterial({color:'#e9c58e'});
@@ -193,6 +193,7 @@ export function mountRidgeCableFacilities(owner:Object3D,field:FrontRidgeR30Fiel
  // is a separately mounted candidate; never create a duplicate base hall.
  board('S-12',522.2,324.2,28.0,0);
  if(externalDock){
+  const firstPart=parts.length,firstSolid=solids.length;
   // Separate proposed dock, not a replacement of the railway hall or gate.
   // The host must explicitly accept every bearing and the pedestrian seam.
   const p=externalCableDock,back=p.approachNorth,front=p.north+p.halfDepth;
@@ -232,6 +233,7 @@ export function mountRidgeCableFacilities(owner:Object3D,field:FrontRidgeR30Fiel
    for(const y of [.46,.96])box(iron,p.east,front-.13,p.height+y,6.8,.14,.15,true);
    for(const e of [p.east-3.35,p.east,p.east+3.35])box(iron,e,front-.13,p.height+.50,.15,.18,1.0,true);
   }
+  inspectDeck?.(parts.slice(firstPart),solids.slice(firstSolid));
  }
  const survey=surveyRidgeCableSpans(field,externalDock);
  for(const p of survey.towers){

@@ -4,9 +4,17 @@ import {resolve} from 'node:path';
 import {originalFirstShaftManifestPin,verifyOriginalFirstShaftManifest} from '../../src/client/engine/world/original-first-shaft';
 import {createOriginalMineReturnLink} from '../../src/client/engine/physics/original-mine-return-link';
 import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original-return-room';
+import {execFileSync} from 'node:child_process';
+type Aim={east:number;north:number;height:number};
+export function prepareDeepMineAims():Aim[]{
+  const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='secondShaft');if(!r||r.closestMetres>=.2)throw Error('second shaft route not certified');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
+  const chain=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:60_000,maxBuffer:4*1024*1024}).trim()) as Aim[];
+  if(!Array.isArray(chain)||chain.length<2||!chain.every(p=>Number.isFinite(p.east)&&Number.isFinite(p.north)&&Number.isFinite(p.height)))throw Error('invalid deep route aims');
+  return chain;
+}
 
 type Walk=(east:number,north:number,tolerance:number)=>Promise<void>;
-export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number}){
+export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:number;north:number},face:(yaw:number)=>Promise<void>,deepAims?:Aim[]){
   const button=page.locator('#scene-interact');
   const read=()=>page.evaluate(()=>{
     const s=(window as any).__uw4Slice,p=s.sim.pose,c=s.presence,d=c.currentDomain;
@@ -69,18 +77,18 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
     expect(path.length,'continuous support around floor obstacles').toBeGreaterThan(0);
     for(const p of path)await walk(p.east,p.north,.14);
   }
-  const ride=async(kind:string,target:string,rev:number,h:number)=>{
+  const ride=async(kind:string,target:string,rev:number,h:number,label=kind)=>{
     const offer=async()=>(await read()).offers.find((o:any)=>o.kind===kind&&o.target===target)?.mode;
     await expect.poll(offer,{timeout:20000}).toMatch(/^(call|board)$/);
     if(await offer()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
     await expect.poll(offer,{timeout:40000}).toBe('board');
     await expect(button).toContainText('乘坐升降笼',{timeout:30000});
-    await mark(kind+'-board');
+    await mark(label+'-board');
     const started=Date.now();
     await button.click();
     await expect.poll(async()=>(await read()).trip,{timeout:15000}).toBe(kind);
     await expect.poll(async()=>{const x=await read();return x.locked&&x.target===target&&x.receipt===kind;},{timeout:45000}).toBe(true);
-    await mark(kind+'-receipt');
+    await mark(label+'-receipt');
     expect(Date.now()-started).toBeGreaterThanOrEqual(24500);
     await expect(button).toContainText('确认受理抵达');
     await button.click();
@@ -98,10 +106,10 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
         return {ambient:app.scene.ambientLight.toString(),key:app.root.findByName('original-town-directional-key').light.intensity};
       });
     }
-    await mark(kind+'-land');
+    await mark(label+'-land');
     if(kind==='first-shaft')expect(await page.evaluate(()=>
       (window as any).__uw4Slice.loader.getSlot('original-lower-return-mine-cut')?.state)).toBe('mounted');
-    await page.screenshot({path:resolve(dir,kind+'-land.png')});
+    await page.screenshot({path:resolve(dir,label+'-land.png')});
   };
   try{
     await mark('floor');
@@ -124,8 +132,39 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
     await ride('first-shaft',geometry.pool.domainId,2,geometry.bed.floor);
     const bytes=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
     const policy=await verifyOriginalReturnRoom(Uint8Array.from(bytes).buffer);
-    for(const p of createOriginalMineReturnLink(policy,'survey').waypoints.slice(1))await walk(p.east,p.north,.14);
-    await ride('return-shaft',geometry.shaft.domainId,3,geometry.shaft.height);
+    const initial=await read(),route=createOriginalMineReturnLink(policy,'survey').waypoints;
+    const exit=route[1]!;
+    const expectedYaw=Math.atan2(exit.east-initial.pose.east,exit.north-initial.pose.north);
+    const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
+    expect(Math.abs(angle(initial.pose.yaw-expectedYaw)),'fresh descent faces the original gallery, not the surface shaft heading').toBeLessThan(.025);
+    // Real mouse input only. Keep the same accepted bed and capture both sides
+    // of the entrance for visual review, without mutating sim or planting a checkpoint.
+    for(const [name,delta] of [['left',-.65],['right',.65],['forward',0]] as const){
+      await face(expectedYaw+delta);
+      const view=await read();
+      expect(Math.abs(angle(view.pose.yaw-expectedYaw-delta))).toBeLessThan(.025);
+      expect(view.domain).toBe(initial.domain);expect(view.revision).toBe(initial.revision);
+      expect(Math.hypot(view.pose.east-initial.pose.east,view.pose.north-initial.pose.north)).toBeLessThan(.01);
+      expect(view.ready).toBe(true);await mark('first-shaft-view-'+name);
+      await page.screenshot({path:resolve(dir,'first-shaft-view-'+name+'.png')});
+    }
+    const deep=process.env.UW4_FRIEND_MINE_DEEP==='1';
+    if(deep){
+      expect(deepAims?.length??0).toBeGreaterThan(1);
+      const chain=deepAims!;
+      {
+        await writeFile(resolve(dir,'first-mine-deep-aims.json'),JSON.stringify(chain,null,2));
+        // The graph only supplies keyboard aim points; no server seed or pose mutation.
+        for(const p of chain.slice(1))await walk(p.east,p.north,.09);
+        await mark('natural-second-shaft-upper');
+        await ride('lift','underground/mine-2',3,-140,'second-shaft-down');
+        await ride('lift','underground/mine',4,-91,'second-shaft-up');
+        for(const p of chain.slice(0,-1).reverse())await walk(p.east,p.north,.09);
+        await mark('natural-second-shaft-return');
+      }
+    }
+    for(const p of route.slice(1))await walk(p.east,p.north,.14);
+    await ride('return-shaft',geometry.shaft.domainId,deep?5:3,geometry.shaft.height);
 
     await acrossFloor(floor.east,floor.north);
   }finally{await mark('last');}

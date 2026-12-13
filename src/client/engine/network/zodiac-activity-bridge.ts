@@ -38,6 +38,7 @@ export function parseZodiacView(raw:unknown,domain:string,revision:number):Zodia
  for(const s of raw.carried){if(!obj(s)||!id(s.id)||s.id==='goat'||!count(s.revision))return;carried.push({id:s.id,revision:s.revision})}
  return {domainId:domain,domainRevision:revision,ringCount:raw.ringCount,ring,stones,sites,carried,story,goatRevealed:raw.goatRevealed===true,firstKeyLit:raw.firstKeyLit===true};
 }
+const supportedAuthoredSite=(s:Site)=>s.id==='monkey'&&s.stand.layer==='underground/crystal'&&s.origin.layer==='underground/crystal'&&s.steps===0&&s.reach===.35;
 const mayPrepare=(s:Site)=>s.prepared<s.steps&&!s.resting&&(s.preparationKind!=='overnight'||s.canRest);
 const mayHandoff=(v:ZodiacView)=>!v.carried.length&&v.ringCount===11&&v.goatRevealed===true&&!v.firstKeyLit&&v.story?.phase==='witness'&&v.story.canHandoff;
 /** Original private snapshot lease. No story, inventory or permission is
@@ -48,7 +49,7 @@ export function createZodiacActivityBridge(now:()=>number){
  const join=(d:string,r:number)=>{clear();domain=d;revision=r};
  const receive=(raw:unknown)=>{const next=parseZodiacView(raw,domain,revision);if(!next)return false;view=next;received=now();return true};
  const read=()=>{const age=now()-received;return age>=0&&age<=3500?view:undefined};
- const permits=(intent:ZodiacIntent)=>{
+ const permits=(intent:ZodiacIntent,authoredSourceReady=false)=>{
   const v=read();if(!v)return false;
   if(intent.action==='deposit')return v.carried.some(s=>s.id===intent.id&&s.revision===intent.revision)&&v.ring.layer===domain;
   if(intent.action==='handoff')return intent.id==='goat'&&intent.revision===0&&!!mayHandoff(v);
@@ -57,7 +58,7 @@ export function createZodiacActivityBridge(now:()=>number){
   if(!s)return false;
   if(s.phase==='dropped')return intent.action==='pickup'&&!!s.drop;
   const site=v.sites.find(x=>x.id===s.id);
-  return s.phase==='origin'&&!!site?.available&&!site.authoredArt&&(intent.action==='prepare'?mayPrepare(site):site.prepared>=site.steps);
+  return s.phase==='origin'&&!!site?.available&&(!site.authoredArt||authoredSourceReady&&supportedAuthoredSite(site)&&intent.action==='pickup')&&(intent.action==='prepare'?mayPrepare(site):site.prepared>=site.steps);
  };
  return {join,disconnect:clear,receive,read,permits};
 }
@@ -67,7 +68,7 @@ export type ZodiacActionOffer={intent:ZodiacIntent;label:string;stand:StarStoneL
  * authority still checks exact reach, preparation, facing and pickup delay.
  * Specialized guide/rest/orbit, story and ring require their own mounted
  * source art, never just the presence of a server snapshot. */
-export function findZodiacAction(v:ZodiacView|undefined,foot:StarStoneLocation,sourceReady:(p:StarStoneLocation,id:ZodiacStarStoneId,kind:'drop'|'site'|'ring'|'prepare-site'|'story')=>boolean,epochMs:number|undefined):ZodiacActionOffer|undefined{
+export function findZodiacAction(v:ZodiacView|undefined,foot:StarStoneLocation,sourceReady:(p:StarStoneLocation,id:ZodiacStarStoneId,kind:'drop'|'site'|'ring'|'prepare-site'|'story')=>boolean,epochMs:number|undefined,authoredSourceReady?:(site:Site)=>boolean):ZodiacActionOffer|undefined{
  if(!v||v.domainId!==foot.layer)return;
  const candidates:ZodiacActionOffer[]=[];
  const held=v.carried[0];
@@ -83,7 +84,7 @@ export function findZodiacAction(v:ZodiacView|undefined,foot:StarStoneLocation,s
    candidates.push({intent:{action:'pickup',id:stone.id,revision:stone.revision},label:'拾回遗落星石',stand:stone.drop});continue;
   }
   const site=v.sites.find(s=>s.id===stone.id);
-  if(stone.phase!=='origin'||!site?.available||site.authoredArt)continue;
+  if(stone.phase!=='origin'||!site?.available||site.authoredArt&&(!supportedAuthoredSite(site)||!authoredSourceReady?.(site)))continue;
   const prepare=site.prepared<site.steps;
   if(prepare&&!mayPrepare(site))continue;
   const specialized=prepare&&site.preparationKind!==undefined;

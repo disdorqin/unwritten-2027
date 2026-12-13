@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {Application,NullGraphicsDevice} from "playcanvas";
-import {createLegacyTownGroundVisual,buildLegacyTownGroundTile,buildOriginalTownWaterVisual,blendTerrainSnowColors} from '../../src/client/engine/world/legacy-town-ground-visual';
+import {Application,NullGraphicsDevice,Mesh,SEMANTIC_COLOR} from "playcanvas";
+import {createLegacyTownGroundVisual,buildLegacyTownGroundTile,buildOriginalTownWaterVisual,blendTerrainSnowColors,updateTerrainSnowColors} from '../../src/client/engine/world/legacy-town-ground-visual';
 import {worldBounds,createTerrainGrid,layout,waterHeight} from '../../tools/voxel-tavern/town-blockout/terrain';
 import {createTownWater} from '../../tools/voxel-tavern/town-blockout/town-water';
 const W=worldBounds.width+1,D=worldBounds.depth+1;
@@ -62,6 +62,30 @@ test('authoritative snow phase whitens retained terrain relative to a clear phas
  assert.deepEqual([...blendTerrainSnowColors(bare,zero,.483)],[...bare]);
 });
 
+test('snow update uploads exactly the color stream, preserving all original geometry bytes',()=>{
+ const canvas={width:64,height:64,style:{},addEventListener(){},removeEventListener(){},getBoundingClientRect(){return {width:64,height:64,left:0,top:0}}} as unknown as HTMLCanvasElement;
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
+ const data=buildLegacyTownGroundTile({elevation:new Float32Array(W*D).fill(12),surfaces:new Uint8Array(W*D)},{west:192,east:256,south:128,north:192},true);
+ const make=()=>{const mesh=new Mesh(app.graphicsDevice);mesh.setPositions(data.positions);mesh.setNormals(data.normals);mesh.setColors32(data.colors);mesh.setIndices(data.indices);mesh.update();return mesh;};
+ const ref=make(),fast=make();
+ try{
+  const bytes=(mesh:Mesh)=>{const data=mesh.vertexBuffer!.lock();return ArrayBuffer.isView(data)?new Uint8Array(data.buffer,data.byteOffset,data.byteLength):new Uint8Array(data);};
+  const vb=fast.vertexBuffer!,before=bytes(fast).slice(),ib=fast.indexBuffer[0];
+  const color=vb.getFormat().elements.find(e=>e.name===SEMANTIC_COLOR)!;
+  const bounds=fast.aabb.clone(),size=vb.numBytes;
+  for(const cover of [.136,.483,.91,0]){
+   const colors=blendTerrainSnowColors(data.colors,data.snow,cover);
+   ref.setColors32(colors);ref.update();
+   const sent=updateTerrainSnowColors(fast,colors);
+   assert.equal(sent,colors.byteLength);assert.equal(fast.vertexBuffer,vb);assert.equal(fast.indexBuffer[0],ib);
+   assert.deepEqual(bytes(fast),bytes(ref));
+   assert.deepEqual(bytes(fast).subarray(0,color.offset),before.subarray(0,color.offset));
+   assert.deepEqual(fast.aabb,bounds);
+  }
+  console.log('C_TERRAIN_SNOW_UPLOAD '+JSON.stringify({vertices:vb.numVertices,fullBytes:size,changedBytes:data.colors.byteLength,reduction:size/data.colors.byteLength,scope:'vertex upload bytes only, no GPU wall-time claim'}));
+ }finally{ref.destroy();fast.destroy();app.destroy();}
+});
+
 test('settled terrain invalidates on movement, domain focus, ridge lease and remount',()=>{
  const canvas={width:64,height:64,style:{},addEventListener(){},removeEventListener(){},
   getBoundingClientRect(){return {width:64,height:64,left:0,top:0}}} as unknown as HTMLCanvasElement;
@@ -73,8 +97,11 @@ test('settled terrain invalidates on movement, domain focus, ridge lease and rem
   v.setMounted(true);settle();assert.equal(v.count(),4);assert(v.readyAt(8,8));assert(!v.readyAt(240,8));
   const tile=()=>v.root.findByName('canonical-town-terrain:0,0');
   const first=tile();assert(first);settle();assert.equal(tile(),first);
-  v.setOwners(()=>true,[{id:'ridge',scope:{west:0,east:64,south:0,north:64}}]);settle();
-  assert.notEqual(tile(),first);
+  const mask=()=>true,owners=[{id:'ridge',scope:{west:0,east:64,south:0,north:64}}];
+  v.setOwners(mask,owners);settle();
+  assert.notEqual(tile(),first);const maskedTile=tile();
+  for(let i=0;i<100;i++){v.setOwners(mask,structuredClone(owners));v.step(8,8,'town');}
+  assert.equal(tile(),maskedTile,'identical streaming lease must not rebuild settled geometry');
   v.setOwners(undefined,[]);settle();assert(v.readyAt(8,8));
   settle(240);assert(v.readyAt(240,8));assert(!v.readyAt(8,8));
   settle(240,'west');assert(!v.readyAt(240,8));settle(240);assert(v.readyAt(240,8));

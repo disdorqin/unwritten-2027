@@ -1069,7 +1069,7 @@ export class FormalPresenceClient {
   get zodiacActivity(){return this.haveId&&this.guestHandshake.mode()==='persistent'?this.zodiac.read():undefined;}
   requestZodiacAction(intent:ZodiacIntent):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
-      this.options.allowZodiacAction?.(intent)!==true||!this.zodiac.permits(intent)||!this.sendPose(0,true))return false;
+      this.options.allowZodiacAction?.(intent)!==true||!this.zodiac.permits(intent,true)||!this.sendPose(0,true))return false;
     return this.sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision:this.domainRevision,intent}));
   }
 

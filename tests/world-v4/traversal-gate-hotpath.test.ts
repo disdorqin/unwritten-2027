@@ -26,5 +26,19 @@ test('actual rear and original gate bounds preserve strict edge, scope, replacem
  assert.deepEqual(s.bodyBlockingTraversalGates(q),scan(q));assert.deepEqual(s.bodyBlockingTraversalGates({...q,radius:1e8}),scan({...q,radius:1e8}));
  remove(moved.id);assert.deepEqual(s.bodyBlockingTraversalGates(q),scan(q));set(moved);assert.deepEqual(s.bodyBlockingTraversalGates(q),scan(q));
  console.log('C_GATE_BOUNDARY_REGRESSION '+JSON.stringify({gates:gates.size,queries:points.length,exact:true}));
+ // Measure the unchanged linear reference vs the bounded index on exactly
+ // these registered real footprints. Include the deliberately oversized gate.
+ const probes=points.slice(0,5000);
+ const time=(fn:(q:Q)=>TraversalGate[])=>{let count=0;const start=performance.now();
+  for(let k=0;k<10;k++)for(const p of probes)count+=fn(p).length;
+  return {ms:performance.now()-start,count};};
+ time(scan);time(p=>s.bodyBlockingTraversalGates(p));
+ const before:number[]=[],after:number[]=[];
+ for(let i=0;i<5;i++){
+  const a=time(scan),b=time(p=>s.bodyBlockingTraversalGates(p));assert.equal(a.count,b.count);
+  before.push(a.ms);after.push(b.ms);
+ }
+ const median=(x:number[])=>[...x].sort((a,b)=>a-b)[2]!;
+ console.log('C_GATE_CPU_AB '+JSON.stringify({gates:gates.size,queries:probes.length*10,before,after,speedup:median(before)/median(after),scope:'isolated broadphase; not browser FPS'}));
  s.clearTraversalGates();assert.equal(s.diagnostics.traversalGates,0);assert.deepEqual(s.bodyBlockingTraversalGates(q),[]);
 });

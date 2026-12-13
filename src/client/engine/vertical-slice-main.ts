@@ -2,6 +2,9 @@ import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondSha
 import {loadOriginalR30Corridors} from './world/original-r30-corridors';
 import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
 import {originalDepthPortal} from './world/original-depth-portals';
+import {loadOriginalCrystal,originalCrystalChunk,originalCrystalDomain,originalCrystalDynamicRoot,syncOriginalCrystalArt,originalCrystalMonkeyAtOrigin} from './world/original-crystal';
+import {createOriginalCrystalMouthHost,originalCrystalDoor} from './world/original-crystal-portal';
+import {syncOriginalMineGateArt} from './world/original-crystal-mine-mouth';
 import {syncOriginalWarriorForgeArt} from './world/original-warrior-forge-art';
 import {loadOriginalPalace,originalPalaceChunk,originalPalaceDomain,originalPalaceDynamicRoot,syncOriginalPalaceArt} from './world/original-palace';
 import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
@@ -74,7 +77,7 @@ import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
 import {firstWinchChunk} from './world/original-first-winch-intake';
 import {loadOriginalFirstBed,originalFirstBedChunk} from './world/original-first-bed-intake';
-import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput} from './world/first-fall-landing';
+import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput,firstFallGalleryHeading} from './world/first-fall-landing';
 import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
 import { LocalWalkSim, advanceWalkFrame, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import {createUndergroundTripHud} from './player/underground-trip-hud';
@@ -428,6 +431,8 @@ async function main(): Promise<void> {
         // before the atomic V/S commit, not after the first rendered frame.
         if(task.id.endsWith(':'+originalPalaceDynamicRoot+':instantiate')&&!syncOriginalPalaceArt(visual,undefined))throw Error('original palace dynamic hierarchy incomplete');
         if(task.id.endsWith(':'+originalWarriorForgeRoot+':instantiate'))syncOriginalWarriorForgeArt(visual,undefined);
+        if(task.id.endsWith(':original-crystal-gate-winch.scene:instantiate')&&normalMountain&&!syncOriginalMineGateArt(visual))throw Error('original mine gate hierarchy incomplete');
+        if(task.id.endsWith(':'+originalCrystalDynamicRoot+':instantiate')&&!syncOriginalCrystalArt(visual))throw Error('original crystal dynamic hierarchy incomplete');
         return visual;
       }}),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
@@ -435,9 +440,12 @@ async function main(): Promise<void> {
       assetBaseUrl: sliceBase,
       // Spawn certification depends only on the birth/walk placement's true V/S.
       // Distant terrain and the 16 MB tavern are independent transactions.
-      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
+      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
+
+    const crystalMouth=createOriginalCrystalMouthHost(loader,e=>say(state,'原晶门矿口未就绪：'+String(e)));
+    host.deferCleanup(crystalMouth.dispose);
 
     // One PlayCanvas host indexes every currently manifested captured domain.
     // Authority remains per-domain/server; this only unifies legacy rendering.
@@ -557,7 +565,14 @@ async function main(): Promise<void> {
     host.deferCleanup(craterFloorLights.dispose);
     let ridgeTrees: ReturnType<typeof createRidgeTreeLeases> | undefined;
     host.deferCleanup(()=>ridgeTrees?.destroy());
+    const syncCrystalMouth=()=>{
+      const domain=state.presence?.currentDomain;
+      const active=normalMountain&&!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&
+        (domain===firstFallBed.domainId||domain===originalCrystalDomain);
+      crystalMouth.sync(active?state.presence?.originalCrystalGate:undefined,active);
+    };
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+      syncCrystalMouth();
       ridgeTrees?.sync(mountedIds);
       townGround.setMounted([...terrainScopes.keys()].some(id=>mountedIds.has(id)));
       townGround.setOwners(ridgeVisualOwnership?.ownsRidgeCell,ridgeVisualOwnership?.townRidgeOwners.filter(x=>mountedIds.has(x.id))??[]);
@@ -851,13 +866,18 @@ async function main(): Promise<void> {
     const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),undefined,domain=>loader.portalMetadataRevision(domain));
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
-    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);admittedDomains.add(secondShaftDomain);}
+    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');admittedDomains.add(firstFallBed.domainId);admittedDomains.add(secondShaftDomain);admittedDomains.add(originalCrystalDomain);}
     // Admit verified geometry metadata only; server still owns story/transfer authorization.
     if(normalMountain){loader.indexVerifiedSelection(originalWeiyangRingSelection());admittedDomains.add('weiyang-hub');}
     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
+    let crystalIndexed=false;
+    const tryCrystalIntake=mountainIntakeGate(()=>loadOriginalCrystal(mountainAbort.signal),selection=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(selection);crystalIndexed=true;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原晶洞资源未就绪：'+String(e));});
     let installedBed:import('./physics/support').SupportSurfaceProvider|undefined;
     let installedSecondStation:import('./physics/support').SupportSurfaceProvider|undefined;
     let installedSecondGallery:import('./physics/support').SupportSurfaceProvider|undefined;
@@ -882,11 +902,13 @@ async function main(): Promise<void> {
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);firstFallOwner=originalFirstBedChunk;installedBed=selection.sourceGridSurfaces.get(originalFirstBedChunk);if(!winchAnchors.length)prepareWell=selection.prepareWinch;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原首井水底资源未就绪：'+String(e));});
+    let firstFallExitYaw:number|undefined;
     let lowerReturnReady=false,returnDraw:ReturnType<typeof createReturnCageDraw>|undefined,returnVisualReady=false,returnGeometry:Parameters<typeof originalReturnPassengerCameraFoot>[0]|undefined;
-    const tryLowerReturn=mountainIntakeGate(()=>loadOriginalLowerReturn(mountainAbort.signal,installedBed!),selection=>{
+    const tryLowerReturn=mountainIntakeGate(()=>loadOriginalLowerReturn(mountainAbort.signal,installedBed!,undefined,()=>crystalMouth.readStage()),selection=>{
       if(mountainAbort.signal.aborted)return;
       if(loader.report().chunks.some(c=>c.domainId===firstFallBed.domainId&&c.chunkId!==originalFirstBedChunk))throw Error('mine already has another rock owner');
-      loader.indexVerifiedSelection(selection);sim.bindMinePosture(selection.camp.usesOriginalLow);lowerReturnReady=true;
+      loader.indexVerifiedSelection(selection);sim.bindMinePosture(selection.camp.usesOriginalLow);
+      firstFallExitYaw=firstFallGalleryHeading(selection.waypoints);lowerReturnReady=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下返井通路未就绪：'+String(e));});
     let westApproachSurfaceId:string|undefined;
     const tryWestIntake=mountainIntakeGate(()=>loadOriginalWestCraterWalk({signal:mountainAbort.signal}),m=>{
@@ -1105,7 +1127,9 @@ async function main(): Promise<void> {
         if(!seamless)input.release('non-walking-transfer');
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
-        if(!seamless)sim.restoreHeading(reply.landing.yaw);
+        // Only the first descent is a new arrival. Reconnects and other transfers
+        // retain the authoritative saved heading; the landing foot is unchanged.
+        if(!seamless)sim.restoreHeading(firstFallSettling&&firstFallExitYaw!==undefined?firstFallExitYaw:reply.landing.yaw);
         previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
         streamElapsedSeconds = 0;
         lastStreamFrame = -12;
@@ -1205,8 +1229,11 @@ async function main(): Promise<void> {
       if(coverActive||disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
         presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain))return;
       const p=sim.pose;
+      const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
+      const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
+        loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
@@ -1451,7 +1478,7 @@ async function main(): Promise<void> {
         void requestUndergroundDeparture(departure).then(sent=>say(state,sent?'运输请求已发送，等待原服务端裁定。':'运输目标或起点未就绪。')).catch(error=>say(state,'运输请求异常：'+String(error)));
         return true;
       }
-      const portal = orbitalDoor()??depthDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
+      const portal = orbitalDoor()??crystalDoor()??depthDoor()??findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
       if (portal) {
         void requestPortalTransfer(portal).then(reply => {
           if (reply.kind === 'rejected') say(state, '入口未通过：' + reply.reason);
@@ -1583,7 +1610,17 @@ async function main(): Promise<void> {
       originalOrbitalDoor(presence.currentDomain,sim.pose,sim.pose.grounded,(domain,p)=>certifiedPortalFoot(domain,p)!==undefined):undefined;
     const depthDoor=()=>normalMountain&&palaceStateReady()?originalDepthPortal({domain:presence.currentDomain,foot:sim.pose,grounded:sim.pose.grounded,locked:presence.legacyTransportLocked,
       admitted:domain=>domain===secondShaftDomain?!!installedRiverBanks:domain===firstDepthLink?depthIndexed.has(domain)&&depthIndexed.has(cityDomain)&&!!installedRiverBanks:domain===secondDepthLink?depthIndexed.has(domain)&&depthIndexed.has(cityDomain)&&depthIndexed.has(originalPalaceDomain):depthIndexed.has(domain),sourceReady:portalSourceStillReady}):undefined;
+    const crystalDoor=(sourceReady:(p:DomainPortalBinding)=>boolean=portalSourceStillReady)=>{
+      const v=presence.undergroundDeepGameplay;
+      if(!normalMountain||!worldGroundReady||!v)return;
+      return originalCrystalDoor({domain:presence.currentDomain,stage:v.crystalStage,crossing:v.crystalCrossing,
+        indexed:crystalIndexed&&lowerReturnReady,mineMouthReady:crystalMouth.ready(),grounded:sim.pose.grounded,
+        locked:presence.legacyTransportLocked,foot:sim.pose,sourceReady});
+    };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
+      // Re-read the private server offer after asynchronous target preparation.
+      // Do not allow an authored threshold alone to authorize a crystal transfer.
+      if(portal.portalId.startsWith('original-crystal/')&&crystalDoor(()=>true)?.portalId!==portal.portalId)return false;
       if((portal.portalId==='original-s1-to-docking'||portal.portalId==='original-docking-to-s1')&&orbitalDoor()?.portalId!==portal.portalId)return false;
       if (disposed || document.hidden || recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
       if (!withinPortalReach(portal, sim.pose)) return false;
@@ -1842,6 +1879,7 @@ async function main(): Promise<void> {
       // keyboard and touch controllable on the actual ring (no auto walk).
       if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
+      syncCrystalMouth();
       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
       if(frame%6===0){
         const showTrail=legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
@@ -1980,7 +2018,10 @@ async function main(): Promise<void> {
       // before stageWorkset captures the first descent, not after settling.
       const approachingPool=presence.protectedArrival?.receipt?.kind==='first-shaft'||
         presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32;
-      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(approachingPool||(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine))&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
+      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(approachingPool||(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine))&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===originalCrystalDomain||presence.currentDomain===firstFallBed.domainId&&presence.originalCrystalGate==='open'))void tryCrystalIntake(performance.now());
+      const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
+      syncOriginalCrystalArt(crystalRoot,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined,originalCrystalMonkeyAtOrigin(presence.zodiacActivity));
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive()))void trySecondShaft(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||presence.protectedArrival?.targetDomain===secondShaftDomain||depthRouteActive())){
@@ -2002,7 +2043,7 @@ async function main(): Promise<void> {
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
         syncSecondShaftRoots(lowerStation.roots,t,a?.targetDomain===secondShaftDomain&&a.receipt?.kind==='lift'&&a.receipt.tripId===t?.tripId);
         secondLiftEye=syncSecondShaftTravel(lowerStation.roots,t,presence.currentDomain,presence.domainRevisionValue,sim.pose,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.legacyTransportLocked);}
-      if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||recoveryToMine||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
+      if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
       if(prepareWell&&presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32){
         const prep=prepareWell;prepareWell=undefined;
         try{const w=prep();loader.indexVerifiedSelection(w);westWell=w;winchAnchors=w.anchors;}catch(e){say(state,'原首井设备未就绪：'+String(e));}
@@ -2123,7 +2164,7 @@ async function main(): Promise<void> {
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       {
-        const portal = canInteract ? orbitalDoor()??depthDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
+        const portal = canInteract ? orbitalDoor()??crystalDoor()??depthDoor()??findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const cable=eligibleCableDock();
@@ -2159,7 +2200,7 @@ async function main(): Promise<void> {
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
-          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
+          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
         paintInteraction(label,winch?.turns);
       }
       if(tripHud&&tripLabel&&tripProgress){

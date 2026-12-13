@@ -32,6 +32,22 @@ test('original guide, overnight and orbit offers use their distinct preparation 
  const orbit=offer(3,tiger)!;assert.equal(orbit.intent.action,'prepare');assert.ok(runtime.action(contact(3,tiger),orbit.intent));
  assert.equal(offer(3,tiger),undefined,'cannot repeatedly start active orbit');assert.equal(bridge.permits(orbit.intent),false);
 });
+test('authored crystal monkey pickup needs the exact host visual lease and live authority',()=>{
+ const domain='underground/crystal',stand={layer:domain,east:1,north:2,height:-91},origin={...stand,east:2};
+ const bridge=createZodiacActivityBridge(()=>1000);bridge.join(domain,3);
+ const raw={domainId:domain,domainRevision:3,ringCount:0,ring:p(140),carried:[],stones:[{id:'monkey',revision:7,phase:'origin',origin:{...origin,area:domain}}],sites:[{id:'monkey',origin,stand,verb:'晶簇共鸣中取猴石',steps:0,prepared:0,available:true,reach:.35,authoredArt:true}]};
+ assert.ok(bridge.receive(raw));
+ const intent={id:'monkey',revision:7,action:'pickup'} as const;
+ assert.equal(bridge.permits(intent),false);
+ assert.equal(findZodiacAction(bridge.read(),stand,()=>true,1000),undefined);
+ assert.equal(findZodiacAction(bridge.read(),stand,()=>false,1000,()=>true),undefined);
+ assert.deepEqual(findZodiacAction(bridge.read(),stand,()=>true,1000,()=>true)?.intent,intent);
+ assert.ok(bridge.permits(intent,true));
+ assert.ok(bridge.receive({...raw,sites:[{...raw.sites[0],available:false}]}));
+ assert.equal(bridge.permits(intent,true),false);
+ assert.equal(findZodiacAction(bridge.read(),stand,()=>true,1000,()=>true),undefined);
+ bridge.join('town',4);assert.equal(bridge.permits(intent,true),false);
+});
 test('handoff is only from a live server witness plus a distinct mounted story source; no key is created locally',()=>{
  const bridge=createZodiacActivityBridge(()=>0);bridge.join('town',0);
  const raw={domainId:'town',domainRevision:0,ringCount:11,goatRevealed:true,firstKeyLit:false,ring:p(140),stones:[],sites:[],carried:[],story:{phase:'witness',point:p(120),yaw:0,speed:0,canHandoff:true}};
