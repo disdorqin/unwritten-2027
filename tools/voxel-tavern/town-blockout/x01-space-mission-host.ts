@@ -175,3 +175,41 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
 /** Stable digest of the pinned hull identity, so a clearance witness cannot be
  * replayed against a different asset revision. */
 const THRESHOLD_ASSET_DIGEST=sha(['uw.space.d19-threshold-v2.x01-expedition']);
+
+/** Production departure authority. Every input is a real server-side read the
+ * caller already owns; the module itself never invents a foot, a seat or an
+ * entitlement. Kept separate from the policy closure so it can be exercised
+ * without the mounted world. */
+export type X01DeparturePorts=Readonly<{
+ host:X01SpaceMissionHost;
+ /** Existing earned orbital read (sky dream complete, assembly installed, ignited). */
+ earned:(principal:string,direction:'enter'|'return')=>boolean;
+ /** Live Weiyang expedition console anchor, from the mounted hub geometry. */
+ consoleAnchor:()=>{east:number;north:number;height:number}|undefined;
+ /** Whether that mounted hub actually stands the guest at the given foot. */
+ canStand:(domainId:string,foot:{east:number;north:number;height:number})=>boolean;
+ reachM?:number;
+ now?:()=>number;
+}>;
+export function createX01DepartureAuthority(ports:X01DeparturePorts){
+ const reach=ports.reachM??3;
+ return (principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}}):boolean=>{
+  try{
+   if(!principal||!context)return false;
+   if(context.domainId!=='weiyang-hub')return false;
+   if(ports.earned(principal,'enter')!==true)return false;
+   const anchor=ports.consoleAnchor();
+   if(!anchor||![anchor.east,anchor.north,anchor.height].every(Number.isFinite))return false;
+   if(Math.hypot(context.foot.east-anchor.east,context.foot.north-anchor.north,context.foot.height-anchor.height)>reach)return false;
+   if(!ports.canStand('weiyang-hub',context.foot))return false;
+   const record=ports.host.authorizeDeparture(principal,{domainId:'weiyang-hub',domainRevision:context.domainRevision,
+    shipId:'x01-expedition-01',missionId:'x01-defense-'+principal.slice(0,8),seed:'uw-x01-campaign-'+principal.slice(0,8)},
+    (ports.now??Date.now)());
+   if(!record)return false;
+   // An already admitted mission answers the same request with the same ship
+   // instead of trying (and failing) to admit a second journal.
+   if(ports.host.read(principal))return true;
+   return ports.host.admit(principal,()=>ports.host.hasDeparture(principal));
+  }catch{return false;}
+ };
+}

@@ -94,3 +94,38 @@ test('X01 host: malformed requests never create a departure',()=>{
   host.dispose();
  }finally{rmSync(d,{recursive:true,force:true});}
 });
+
+test('X01 departure authority: only an earned guest standing at the mounted console departs',async()=>{
+ const {createX01DepartureAuthority}=await import('../../tools/voxel-tavern/town-blockout/x01-space-mission-host');
+ const d=mkdtempSync(join(tmpdir(),'uw-x01-auth-'));
+ try{
+  const host=createX01SpaceMissionHost({dir:d});
+  let earned=false,anchor:{east:number;north:number;height:number}|undefined={east:274,north:444,height:-6},stand=true;
+  const depart=createX01DepartureAuthority({host,earned:()=>earned,consoleAnchor:()=>anchor,canStand:()=>stand,now:()=>5000});
+  const at={domainId:'weiyang-hub',domainRevision:4,foot:{east:274,north:444,height:-6}};
+  // Not earned: no departure, nothing written.
+  assert.equal(depart(id,at),false);
+  assert.equal(host.hasDeparture(id),false);
+  earned=true;
+  // Not standing on the mounted console.
+  assert.equal(depart(id,{...at,foot:{east:280,north:444,height:-6}}),false);
+  anchor=undefined;
+  assert.equal(depart(id,at),false);
+  anchor={east:274,north:444,height:-6};
+  stand=false;
+  assert.equal(depart(id,at),false);
+  stand=true;
+  // Wrong domain never departs.
+  assert.equal(depart(id,{...at,domainId:'sky'}),false);
+  assert.equal(host.hasDeparture(id),false);
+  // The real path: earned + at the console + standable.
+  assert.equal(depart(id,at),true);
+  assert.equal(host.hasDeparture(id),true);
+  assert.equal(host.mountedSpaceMission.blocksMotion(contact()),true);
+  // A second call resumes the same ship instead of minting another.
+  const first=host.read(id)!.identity.departureEventId;
+  assert.equal(depart(id,at),true);
+  assert.equal(host.read(id)!.identity.departureEventId,first);
+  host.dispose();
+ }finally{rmSync(d,{recursive:true,force:true});}
+});

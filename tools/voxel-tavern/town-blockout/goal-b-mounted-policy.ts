@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {createMountedPresenceCablePolicy} from './mounted-presence-cable-policy';
 import {createGoalBExpeditionService} from './goal-b-expedition-service';
 import {createGoalBTransportFactory} from './goal-b-transport-installation';
-import {createX01SpaceMissionHost,type X01SpaceMissionHost} from './x01-space-mission-host';
+import {createX01DepartureAuthority,createX01SpaceMissionHost,type X01SpaceMissionHost} from './x01-space-mission-host';
 type Context=Parameters<typeof createMountedPresenceCablePolicy>[0]&{guestDirectory?:string};
 type Story=Parameters<typeof createGoalBExpeditionService>[1];
 type Foot={east:number;north:number;height:number};
@@ -34,24 +34,11 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
   mkdirSync(dir,{recursive:true});
   x01=createX01SpaceMissionHost({dir});
  }catch{/* a drifted or unreadable pin leaves the launch closed, never open */}
- const spaceMissionDepart=x01?((principal:string,context:{domainId:string;domainRevision:number;foot:Foot}):boolean=>{
-   // Real server state only: the earned orbital read that already gates the
-   // starport, the mounted weiyang console, and the guest's certified foot.
-   if(context.domainId!==hub)return false;
-   if(earned?.(principal,'enter')!==true)return false;
-   let survey:ReturnType<typeof service.expedition.hubSurvey>;
-   try{survey=service.expedition.hubSurvey();}catch{return false;}
-   if(!survey)return false;
-   const console_=survey.console;
-   if(![console_?.east,console_?.north,console_?.height].every(Number.isFinite))return false;
-   if(Math.hypot(context.foot.east-console_!.east,context.foot.north-console_!.north,context.foot.height-console_!.height)>3)return false;
-   try{if(!service.expedition.canStand(hub,context.foot))return false;}catch{return false;}
-   // One durability domain per pilot; the seed is stable so a restart resumes
-   // the same campaign instead of minting a second one.
-   const record=x01!.authorizeDeparture(principal,{domainId:hub,domainRevision:context.domainRevision,
-    shipId:'x01-expedition-01',missionId:'x01-defense-'+principal.slice(0,8),seed:'uw-x01-campaign-'+principal.slice(0,8)},Date.now());
-   if(!record)return false;
-   return x01!.admit(principal,()=>x01!.hasDeparture(principal));
+ const spaceMissionDepart=x01?createX01DepartureAuthority({
+   host:x01,
+   earned:(principal,direction)=>earned?.(principal,direction)===true,
+   consoleAnchor:()=>{try{return service.expedition.hubSurvey()?.console;}catch{return undefined;}},
+   canStand:(domainId,foot)=>{try{return service.expedition.canStand(domainId,foot);}catch{return false;}},
   }):undefined;
  return {...service.policy,createGoalBTransport,prepareAcceptedDomains:service.prepareAcceptedDomains,
   ...(x01?{mountedSpaceMission:x01.mountedSpaceMission}:{}),
