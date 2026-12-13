@@ -37,20 +37,29 @@ const valid=(e:unknown):e is MissionJournalEntry=>{
  return r.version===1&&typeof r.principal==='string'&&principalPattern.test(r.principal)&&typeof r.identityHash==='string'&&/^[a-f0-9]{64}$/.test(r.identityHash)&&
   typeof r.domainId==='string'&&Number.isSafeInteger(r.domainRevision)&&r.domainRevision>=0&&
   Number.isSafeInteger(r.inputSequence)&&r.inputSequence>=0&&Array.isArray(r.commands)&&
-  r.commands.length<=6000&&r.commands.every(c=>!!c&&typeof c==='object'&&Number.isSafeInteger(c.sequence)&&c.sequence>=0&&['controls','release','tick'].includes(c.kind))&&
+  // 6000 is the reducer tick limit, not the combined tick + input log limit.
+  r.commands.length<=24000&&r.commands.every(c=>!!c&&typeof c==='object'&&Number.isSafeInteger(c.sequence)&&c.sequence>=0&&['controls','release','tick'].includes(c.kind))&&
   (r.hullClearDigest===undefined||typeof r.hullClearDigest==='string'&&/^[a-f0-9]{64}$/.test(r.hullClearDigest));
 };
 
 export function createSpaceMissionJournal(dir:string){
  const pathFor=(principal:string)=>join(dir,principal+'.mission.json');
+ function readStrict(principal:string):MissionJournalEntry|undefined{
+  if(!principalPattern.test(principal))return;
+  const p=pathFor(principal);
+  if(!existsSync(p))return;
+  const e=JSON.parse(readFileSync(p,'utf8'));
+  if(!valid(e)||e.principal!==principal)throw Error('Invalid persisted space mission journal');
+  return e;
+ }
  return {
   /** Only the bound owner's own entry; undefined means no accepted mission. */
   read(principal:string):MissionJournalEntry|undefined{
-   if(!principalPattern.test(principal))return;
-   const p=pathFor(principal);
-   if(!existsSync(p))return;
-   try{const e=JSON.parse(readFileSync(p,'utf8'));return valid(e)&&e.principal===principal?e:undefined;}catch{return;}
+   try{return readStrict(principal);}catch{return;}
   },
+  /** Mounted readers must distinguish absent state from corrupt state, so a
+   * damaged active flight never silently becomes an ordinary walking guest. */
+  readStrict,
   /** CAS: the caller passes the exact prior entry it read; atomic file replace
    * plus an in-content digest prevents a stale writer from advancing state. */
   commit(prior:MissionJournalEntry|undefined,next:MissionJournalEntry):boolean{

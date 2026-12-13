@@ -49,3 +49,6 @@ public/models/world-v4/legacy/original-town-west-seam-r1/strip.gltf text eol=lf
 src/client/engine/world/cosmos-selection.generated.js text eol=lf
 public/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf text eol=lf
 assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json text eol=lf
+assets-source/world-v4/space/d19-threshold-v2/variant.json text eol=lf
+assets-source/world-v4/review-d6-pre/d19-stowed-hull-corridors-receipt.json text eol=lf
+assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-feet.json text eol=lf

@@ -14,6 +14,12 @@
 
 验证：双 tsc（首轮接线）、原 dream/journal 10/10、实际 WS 双访客与真实 sky mounted geometry（从隔离恢复站位，非自然首次登岛）/walk ledger 2/2。首轮真实 WS 红测定位 receiveText 私有消息白名单未包含新 kind，已修复并复跑通过。客户端未接入，普通出生全章及空城画面仍未签。宇宙 runtime、departure、hullClear、provider、正式全域与 RC 未完成。
 
+### 2026-12-13 续建：X01 固定资源与类型化磁盘任务桥
+
+- 资源漂移根因为 Windows autocrlf；三处原 LF 摘要逐字节匹配历史 receipt，不改 pin：threshold-v2 variant `6c84a6103010262630bff663f2aeb293c9491010521ba61fd2b829615be1fb1f`、stowed hull receipt `df0bef8b2ed55c9a727b58eabd3f68b54e30368787b609bfaa7c9fbc21919d97`、threshold feet `96ef8fa21041f8056daa1c4518988c15fb1bed07e6baa8c0d59d85895834ed81`；.gitattributes 固定 LF。D19/D22 完整离线航行回归 3/3，247 个源资源，D22 154908 tick、609 battle tick、502 events、原泊位返回、journal replay。均为离线/host fixture 证据，不是自然访客在线全程。
+- `durable-mounted-space-mission.ts` 将现有 D22 reducer 接到原 journal：已受理出发绑定、严格读、控制/释放/物理 tick、精确运动和事件摘要、历史 hull witness 复验、持久 sequence、断线清除输入并恢复 reducer；损坏日志抛错防止走路解锁。combined command cap 24000（不是替换 reducer 6000 tick limit）。新 typed bridge + 原 mounted runtime/WS/POLL + journal 8/8，测试使用真实 X01 静态 hull 和明确隔离的在线租约 fixture。server tsc PASS。
+- 未完成：正式 X01 原泊位/驾驶席/舰体 V/S 真实 lease owner、在线物理出发到 free-flight 的持久 readback、实时动态占用 clearance、终局返航及消费和多舰/多站授权。typed bridge 不装入无真实 owner 的生产入口，不改变 manifest 锁；本包不宣称生产 runtime 放行。
+
 ### 2026-12-13 续建：公共存档占用查询热路径
 
 - 原因：每次舰内占用查询扫描所有访客文件，超过 256 行时持续淘汰缓存；改为独占 writer 下按域建立紧凑索引，写入 fsync + rename 成功后才更新，查询仍检查过期、撤销及真实存档。离线访客仍占位。启动或首次查询扫描一次，内存随历史存档数量增长，不改变鉴权。
