@@ -166,3 +166,10 @@
 2. 前山 `--mountain-approach --mountain-staged`：站台行走已在 2/2 运行中 `blocked:0` 通过，重连恢复高度缺陷仍未修；`protectedChunkIds` 已接上但未解决恢复掉落。
 3. 地下第二井以下全域、渡船、武士城/宫殿/宝库、装备自然生产与守卫导航芯；天空梦境、未央电梯返航的普通访客连续实游。
 4. 3.6 五项资产同机位实帧对照、移动端、长帧优化。
+
+## 十六、深域第二井实跑（同一 SHA，未通过，但推进到第二井往返）
+
+- 受管 run `run-71e7fab756b347d7958da84189f70baa`：`--friend-mine --friend-mine-deep --west-crater-floor --west-staged-roundtrip`。
+- **已通过的部分**：出生→西向分段→坑底→首井开井→落到 `underground/mine` H−91.20→沿 A* 目标链走到第二井（`natural-second-shaft-upper`）→乘 lift 下到 `underground/mine-2`（rev 3, H−140）→再乘 lift 回 `underground/mine`（rev 4, H−91）→原路返回首井底（`natural-second-shaft-return`，全程 `blocked:0`）。
+- **失败点**：最后从首井底乘返程井回地面时，`return-shaft` 的 `board` offer 20 秒内没有出现。该次停靠位 E−123.968/N178.623/H−89.364，而上一轮（非 deep）成功受理的点是 E−123.923/N178.659/H−89.365，相差约 0.06 m。服务端 `supports('underground/mine', p)` 要求 `|passageAt(e,n).floor − p.height| ≤ 0.035`，需针对这一小片做单变量探针确认是 `supportsDeparture` 还是 `passageAt` 在边界处不成立。
+- 这不是「第二井不可达」——第二井上下行均已真实走通；问题集中在返程井登乘位附近约 0.06 m 的判定边界。未改任何碰撞或判据。
