@@ -153,20 +153,21 @@ test('actual mounted lift roundtrip preserves the first-mine return-shaft boardi
  const host=createMountedPresenceUnderground({road,water:createUndergroundWaterState({dawnEpoch:time,now}),inventory:createUndergroundInventoryStore(dir),interlayer:{store:createInterlayerFileStore(dir),checkpoint:()=>checkpoint,now},
   firstShaft:{store:firstStore,nightWindowOpen:()=>true},returnShaft:{store:createReturnShaftFileStore(dir),supportsWest:()=>true}});
  if(host===undefined)throw Error('mounted deep-lift host unavailable');
- if(!host.transport||!host.firstShaftPolicy||!host.returnShaftPolicy)throw Error('mounted deep-lift fixture not ready');
- const runtime=composeMountedUndergroundRuntimes(host.runtime,host.firstShaftPolicy.runtime,host.returnShaftPolicy.runtime)!;
+ const mountedHost=host;
+ if(!mountedHost.transport||!mountedHost.firstShaftPolicy||!mountedHost.returnShaftPolicy)throw Error('mounted deep-lift fixture not ready');
+ const runtime=composeMountedUndergroundRuntimes(mountedHost.runtime,mountedHost.firstShaftPolicy.runtime,mountedHost.returnShaftPolicy.runtime)!;
  try{
   async function ride(from:string,to:string,revision:number,foot:typeof upper){
    const c={principalId:principal,domainId:from,domainRevision:revision,foot:{...foot,yaw:0},now:time};
-   const offers=host.transport!.runtime.protectedDepartures?.(c)??[];
+   const offers=mountedHost.transport!.runtime.protectedDepartures?.(c)??[];
    assert.ok(offers.some(x=>x.kind==='lift'&&x.mode==='board'&&x.targetDomain===to),JSON.stringify({from,to,foot,offers}));
-   assert.equal(await host.transport!.runtime.action(c,{action:'lift',operation:'depart',targetDomain:to}),true);
+   assert.equal(await mountedHost.transport!.runtime.action(c,{action:'lift',operation:'depart',targetDomain:to}),true);
    time+=25001;
-   const result=await host.transport!.transfer.resolve({playerId:'probe-peer',principalId:principal,requestId:'deep-'+revision,sourceDomain:from,sourceRevision:revision,acceptedPose:c.foot,targetDomain:to},principal);
+   const result=await mountedHost.transport!.transfer.resolve({playerId:'probe-peer',principalId:principal,requestId:'deep-'+revision,sourceDomain:from,sourceRevision:revision,acceptedPose:c.foot,targetDomain:to},principal);
    if(result.kind!=='accepted')throw Error('lift transfer rejected '+JSON.stringify(result));
-   checkpoint={domain:to,revision:revision+1,foot:result.landing};host.transport!.runtime.tick?.();
+   checkpoint={domain:to,revision:revision+1,foot:result.landing};mountedHost.transport!.runtime.tick?.();
    const arrived={principalId:principal,domainId:to,domainRevision:revision+1,foot:result.landing,now:time};
-   host.transport!.runtime.snapshot(arrived);
+   mountedHost.transport!.runtime.snapshot(arrived);
   }
   await ride('underground/mine','underground/mine-2',1,upper);
   await ride('underground/mine-2','underground/mine',2,lower);
@@ -174,7 +175,7 @@ test('actual mounted lift roundtrip preserves the first-mine return-shaft boardi
   const observed={east:-123.90391701717999,north:178.6246182205835,height:-89.36700285539132,yaw:1.952364774250477};
   const context={principalId:principal,domainId:'underground/mine',domainRevision:3,foot:observed,now:time};
   const state=runtime.snapshot(context) as any;
-  console.log('D_POST_LIFT_RETURN_GATE '+JSON.stringify({lift:state.lift,returnShaft:state.returnShaft,passageFloor:host.survey.mineFloor(observed.east,observed.north),departureSupport:host.returnPort?.supportsDeparture({...observed,domainId:'underground/mine'})}));
+  console.log('D_POST_LIFT_RETURN_GATE '+JSON.stringify({lift:state.lift,returnShaft:state.returnShaft,passageFloor:mountedHost.survey.mineFloor(observed.east,observed.north),departureSupport:mountedHost.returnPort?.supportsDeparture({...observed,domainId:'underground/mine'})}));
   assert.equal(state.returnShaft?.eligible,true);assert.equal(state.returnShaft?.boardReady,true,JSON.stringify(state.returnShaft));
- }finally{host.dispose();road.group.removeFromParent();await rm(dir,{recursive:true,force:true});}
+ }finally{mountedHost.dispose();road.group.removeFromParent();await rm(dir,{recursive:true,force:true});}
 });

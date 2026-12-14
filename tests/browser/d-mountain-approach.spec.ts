@@ -21,7 +21,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  }));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,rev:s.presence.domainRevisionValue,id:s.presence.id,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),status:s.presence.currentStatus,cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,log:s.log,front:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('front-r2/')).map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked}))};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,rev:s.presence.domainRevisionValue,id:s.presence.id,restoredWorldFoot:s.presence.restoredWorldFoot?{...s.presence.restoredWorldFoot}:null,groundTrace:s.groundTrace,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),status:s.presence.currentStatus,cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,log:s.log,front:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('front-r2/')).map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked}))};});
  const motion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
  async function face(yaw:number){
@@ -130,7 +130,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   }
   await page.waitForTimeout(400);await page.reload({waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
-  evidence.restored=await read();expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
+  evidence.restored=await read();evidence.restoreGroundTrace=evidence.restored.groundTrace;expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
   // Both lower cabin exit approaches must resolve to the deck, not the hillside.
   await plan({east:524.45,north:351.9,height:26},true);
   evidence.deck=await page.evaluate(()=>[524.45,527.55].map(east=>{
