@@ -34,6 +34,15 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   evidence.transfers=transfers;
   page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
    if(typeof payload!=='string')return;
+   if(payload.includes('"kind":"underground-runtime"'))try{
+    const packet=JSON.parse(payload),state=packet.state;
+    if(state&&typeof state.domainId==='string'&&state.domainId.startsWith('underground/')){
+     const rows=evidence.undergroundRuntime??=[];
+     rows.push({at:Date.now(),domainId:state.domainId,domainRevision:state.domainRevision,departures:state.departures,
+      returnShaft:state.returnShaft,lift:state.lift,protectedMotion:state.protectedMotion,departureAck:state.departureAck});
+     if(rows.length>100)rows.shift();
+    }
+   }catch{}
    if(payload.includes('world-domain-motion-status')){
     const m=JSON.parse(payload);
     if(m.domain==='west'&&m.revision===(deep?5:3)){
