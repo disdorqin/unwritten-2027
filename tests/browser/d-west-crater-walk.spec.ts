@@ -69,7 +69,11 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    }catch{}
    if(payload.includes('world-domain-motion-status')){
     const m=JSON.parse(payload);
-    if(m.domain?.startsWith('underground/mine')){const rows=evidence.mineMotionStatus??=[];rows.push({domain:m.domain,revision:m.revision,seq:m.seq,certified:m.certified,reason:m.reason,receivedAt:Date.now(),lastAccepted:lastAcceptedMineFoot});if(rows.length>64)rows.shift();}
+    if(m.domain?.startsWith('underground/mine')){
+     const poses=(evidence.minePoseFrames??[]).filter((x:any)=>x.source==='client-send'&&x.revision===m.revision);
+     const rows=evidence.mineMotionStatus??=[];rows.push({domain:m.domain,revision:m.revision,seq:m.seq,certified:m.certified,reason:m.reason,receivedAt:Date.now(),
+      candidate:poses.slice().reverse().find((x:any)=>x.seq===m.seq),precedingClientPoses:poses.slice(-5),lastAccepted:lastAcceptedMineFoot});if(rows.length>64)rows.shift();
+    }
     if(m.domain==='west'&&m.revision===(deep?5:3)){
      const events=evidence.returnMotion??=[];
      events.push({seq:m.seq,certified:m.certified,reason:m.reason,leg:evidence.legs.length});
