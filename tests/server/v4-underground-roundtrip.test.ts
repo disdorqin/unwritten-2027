@@ -114,6 +114,13 @@ test('actual original first shaft and return shaft authority with C exact mine w
   const naturalApproach={east:7.5152767949765416,north:149.04687964839765,height:-91,yaw:0};
   const approachOffers=host.transport!.runtime.protectedDepartures({...liftContext,foot:naturalApproach});
   assert.ok(approachOffers.some(x=>x.kind==='lift'&&x.mode==='board'&&x.targetDomain==='underground/mine-2'),JSON.stringify({naturalApproach,approachOffers}));
+  const observedReturnFoot={east:-123.90391701717999,north:178.6246182205835,height:-89.36700285539132,yaw:1.952364774250477};
+  const returnProbe={...liftContext,foot:observedReturnFoot};
+  const returnProbeSnapshot=ret.snapshot(returnProbe);
+  assert.equal(first.hasMineArrival(binding.principal),true);
+  assert.ok(Math.abs(host.survey.mineFloor(observedReturnFoot.east,observedReturnFoot.north)!-observedReturnFoot.height)<.035);
+  assert.equal(host.returnPort.supportsDeparture({...observedReturnFoot,domainId:'underground/mine'}),true);
+  assert.equal(returnProbeSnapshot?.boardReady,true,JSON.stringify({observedReturnFoot,returnProbeSnapshot}));
   const sim=new LocalWalkSim(down.landing,index);sim.setDomainId(domain);
   for(let i=0;i<120;i++){sim.update(1/60,idleFirstFallInput);if(sim.pose.grounded&&isFirstFallBed(domain,sim.pose))break;}
   assert.ok(sim.pose.grounded&&isFirstFallBed(domain,sim.pose));await sample(sim.pose);
