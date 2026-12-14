@@ -19,6 +19,7 @@ import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../../src/pr
 import {createUndergroundFirstShaftFileStore} from '../../src/presence/underground-first-shaft-runtime';
 import {createReturnShaftFileStore} from '../../src/presence/underground-return-transport';
 import {createInterlayerFileStore} from '../../src/presence/underground-interlayer-transport';
+import {createUndergroundInventoryStore} from '../../src/presence/underground-inventory-store';
 import {createUndergroundWaterState} from '../../src/presence/underground-water-state';
 import {createMountedPresenceUnderground} from '../../tools/voxel-tavern/town-blockout/mounted-presence-underground';
 import {createMountedPresenceWestWalk} from '../../tools/voxel-tavern/town-blockout/mounted-presence-west-walk';
@@ -139,4 +140,41 @@ test('actual original first shaft and return shaft authority with C exact mine w
   assert.equal(first.hasMineArrival(binding.principal),true);assert.equal(ret.dock(),'west');
   console.log('D_UNDERGROUND_ROUNDTRIP '+JSON.stringify({originalAuthority:true,westCheckpointFixture:true,firstFallMs:25000,returnMs:25000,revision:3,walked,frameCount,samples,earlyTransfersRejected:2,realBrowser:false}));
  }finally{socket?.terminate();await server?.close();for(const r of releases.reverse())r();host.dispose();assembly.dispose();ledger.close();await rm(dir,{recursive:true,force:true});}
+});
+
+test('actual mounted lift roundtrip preserves the first-mine return-shaft boarding offer',{timeout:90000},async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'uw-underground-deep-lift-'));
+ let time=1797232200000,checkpoint:any;
+ const principal='a'.repeat(32),upper=r30InterlayerLiftSite.upper.foot,lower=r30InterlayerLiftSite.lower.foot;
+ checkpoint={domain:'underground/mine',revision:1,foot:{...upper,yaw:0}};
+ const now=()=>time,firstStore=createUndergroundFirstShaftFileStore(dir);
+ firstStore.save({version:1,revision:1,lastTripId:1,entry:{well:{kind:'open',openedBy:principal,firstFallPending:false},players:[{playerId:principal,mode:'survival',hasEntered:true}]}});
+ const grid=createTerrainGrid(),port=ar30SurfacePort(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n),{unifiedStory:port.story});
+ const host=createMountedPresenceUnderground({road,water:createUndergroundWaterState({dawnEpoch:time,now}),inventory:createUndergroundInventoryStore(dir),interlayer:{store:createInterlayerFileStore(dir),checkpoint:()=>checkpoint,now},
+  firstShaft:{store:firstStore,nightWindowOpen:()=>true},returnShaft:{store:createReturnShaftFileStore(dir),supportsWest:()=>true}});
+ if(host===undefined)throw Error('mounted deep-lift host unavailable');
+ if(!host.transport||!host.firstShaftPolicy||!host.returnShaftPolicy)throw Error('mounted deep-lift fixture not ready');
+ const runtime=composeMountedUndergroundRuntimes(host.runtime,host.firstShaftPolicy.runtime,host.returnShaftPolicy.runtime)!;
+ try{
+  async function ride(from:string,to:string,revision:number,foot:typeof upper){
+   const c={principalId:principal,domainId:from,domainRevision:revision,foot:{...foot,yaw:0},now:time};
+   const offers=host.transport!.runtime.protectedDepartures?.(c)??[];
+   assert.ok(offers.some(x=>x.kind==='lift'&&x.mode==='board'&&x.targetDomain===to),JSON.stringify({from,to,foot,offers}));
+   assert.equal(await host.transport!.runtime.action(c,{action:'lift',operation:'depart',targetDomain:to}),true);
+   time+=25001;
+   const result=await host.transport!.transfer.resolve({playerId:'probe-peer',principalId:principal,requestId:'deep-'+revision,sourceDomain:from,sourceRevision:revision,acceptedPose:c.foot,targetDomain:to},principal);
+   if(result.kind!=='accepted')throw Error('lift transfer rejected '+JSON.stringify(result));
+   checkpoint={domain:to,revision:revision+1,foot:result.landing};host.transport!.runtime.tick?.();
+   const arrived={principalId:principal,domainId:to,domainRevision:revision+1,foot:result.landing,now:time};
+   host.transport!.runtime.snapshot(arrived);
+  }
+  await ride('underground/mine','underground/mine-2',1,upper);
+  await ride('underground/mine-2','underground/mine',2,lower);
+  time+=600_000; // Match the natural route's multi-minute traversal clock before the return-gate query.
+  const observed={east:-123.90391701717999,north:178.6246182205835,height:-89.36700285539132,yaw:1.952364774250477};
+  const context={principalId:principal,domainId:'underground/mine',domainRevision:3,foot:observed,now:time};
+  const state=runtime.snapshot(context) as any;
+  console.log('D_POST_LIFT_RETURN_GATE '+JSON.stringify({lift:state.lift,returnShaft:state.returnShaft,passageFloor:host.survey.mineFloor(observed.east,observed.north),departureSupport:host.returnPort?.supportsDeparture({...observed,domainId:'underground/mine'})}));
+  assert.equal(state.returnShaft?.eligible,true);assert.equal(state.returnShaft?.boardReady,true,JSON.stringify(state.returnShaft));
+ }finally{host.dispose();road.group.removeFromParent();await rm(dir,{recursive:true,force:true});}
 });
