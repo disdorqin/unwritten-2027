@@ -208,3 +208,10 @@
 - 同 SHA 跑 `tests/world-v4/space/*.test.ts`：77 项中 63 通过、14 失败。首个失败是 `d19-threshold-interlocks` 的 `THRESHOLD_PROOF` 聚合摘要与 `assets-source/world-v4/review-d6-pre/` 现有夹具不一致——即此前记录在案的 D19 源证明漂移（`close-d.md` 第 99 行：磁盘 `d19-threshold-v2/variant.json` 与 receipt 固定值不符，交 Solar 核定，不自行改 pin）。D18 场地/立足/夹具类同批。
 - 我的提交未触碰 `tests/world-v4/space/**` 既有文件（仅新增一个测试文件），这些失败在接入 X01 之前即存在；`loadX01StaticHull` 读取的自身 pin 集在主机测试中通过。
 - 仍需 Solar 裁定是否按新 provider 重钉 D19/D18，我不擅自改 pin。
+
+## 2026-12-14 Luna batch 1 — X01 query preview removal
+- Code SHA `d8ccfaef2` (`origin/codex/v4-luna-close`): removed URL-generated X01 mission projection, fake actors/bolt, preview-driven camera/input, and preview-only diagnostic lease. The formal host now updates the scene exclusively from `presence.spaceMissionPresentation` and only while server mission state owns input.
+- Added `tests/browser/x01-mission-scene.spec.ts`. Verification on the same code SHA: client `tsc --noEmit` passed; `node --import tsx --test tests/world-v4/space/x01-mission-scene.test.ts` passed 1/1; `node tests/browser/d-a01-run-isolated.mjs --x01-scene` passed 1/1 on real WebGL2 + formal Presence. Query `?x01-scene=preview` left projection absent, lease false, actors 0, scene inactive, movement unlocked, and emitted no mission frame; HTTP/page errors 0.
+- Managed run `run-760256e4c4644669bb63a77ec969193c`: `.evidence/managed-temp/run-760256e4c4644669bb63a77ec969193c/0-x01-formal-query-gate.json`, SHA-256 `1fe3224334ab8889fd320c304e43106bcb16ccfb6a8492834dee56a4d5b23e96`; `cleanup.json` CLOSED, `scratch_removed=true`, `cleanup_error=null`. No screenshot was generated in this query-guard test. Run result: `.evidence/managed-temp/run-760256e4c4644669bb63a77ec969193c/result.json`.
+- Remaining A work: separate real-GPU X01 mission-scene harness using the production `ContainerRegistry` and four HTTP-pinned GLBs, with actual render-loop/camera/pixel/input/blur/teardown checks; this batch does not claim that visual mission proof.
+- 本轮已读 Muse 新文件：无新增。
