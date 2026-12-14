@@ -21,6 +21,7 @@ const p0Reconnect=process.argv.includes('--p0-reconnect');
 if(p0SplitVisual)execFileSync(process.execPath,['tools/asset-pipeline/export-legacy/town-glb-subtree-probe.mjs','--write-split'],
   {env:{...process.env,DEVSPACE_MANAGED_TEMP:scratch},stdio:'inherit'});
 const packageVerify=packageOnly||process.argv.includes('--verify-package');
+const x01Scene=process.argv.includes('--x01-scene');
 const candidateSha=packageVerify?execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim():undefined;
 if(packageVerify&&execFileSync('git',['status','--porcelain','--untracked-files=no'],{encoding:'utf8'}).trim())throw Error('Package verification requires a clean tracked candidate');
 const rearRestored=process.argv.includes('--rear-seam-restored');
@@ -38,7 +39,9 @@ const floorRoute=(floorDown||process.argv.includes('--west-crater-floor'))?execF
 const skyCookie=skyRestored?execFileSync(process.execPath,['--import','tsx','tests/browser/d-sky-restored-seed.ts',ledger],{encoding:'utf8'}).trim():undefined;
 await build({configFile: false, publicDir: false,
   resolve: {alias: {playcanvas: join(pc, 'build/playcanvas/src/index.js')}},
-  build: {target: 'es2022', outDir, rollupOptions: {input: resolve('v4-slice.html')}},
+  build: {target: 'es2022', outDir, rollupOptions: {input: x01Scene
+    ? [resolve('v4-slice.html'),resolve('tests/browser/x01-mission-scene-harness.html')]
+    : resolve('v4-slice.html')}},
   worker: {format: 'es'}});
 console.log('D_A01_REAL_CANDIDATE_BUILD_OK');
 if (process.argv.includes('--build-only')) process.exit(0);

@@ -62,3 +62,35 @@ test('X01 preview query cannot create mission state or arm the formal scene', as
   await writeFile(resolve(out, 'x01-formal-query-gate.json'), JSON.stringify(evidence, null, 2));
   console.log('X01_FORMAL_QUERY_GATE ' + JSON.stringify(evidence));
 });
+
+test('X01 pinned GLBs mount and render through a real WebGL2 scene lease', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  const failed: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', response => { if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`); });
+  await page.goto('/tests/browser/x01-mission-scene-harness.html', { waitUntil: 'domcontentloaded' });
+  await expect.poll(() => page.evaluate(() => typeof (window as any).runX01MissionSceneGpu), { timeout: 10000 }).toBe('function');
+  const { screenshotDataUrl, ...result } = await page.evaluate(() => (window as any).runX01MissionSceneGpu());
+  expect(result.backend).toBe('webgl2');
+  expect(result.loaded).toHaveLength(4);
+  expect(result.loaded.every((asset: any) => asset.status === 200 && asset.bytes === 5320 && /^[a-f0-9]{64}$/.test(asset.sha256))).toBe(true);
+  expect(result.draws).toBeGreaterThan(0);
+  expect(result.pixels.changed).toBeGreaterThan(250);
+  expect(result.actors).toBe(5);
+  expect(result.leaseReady).toBe(true);
+  expect(result.inputSent).toHaveLength(1);
+  expect(result.blurDisarmed).toBe(true);
+  expect(result.retired).toMatchObject({ active: false, actors: 0 });
+  expect(result.registry.liveInstances).toBe(0);
+  expect(errors).toEqual([]);
+  expect(failed).toEqual([]);
+  const out = resolve(process.env.A_P0_EVIDENCE_DIR ?? '.evidence/x01-scene');
+  await mkdir(out, { recursive: true });
+  const screenshot = resolve(out, 'x01-gpu-scene.png');
+  await writeFile(screenshot, Buffer.from(String(screenshotDataUrl).replace(/^data:image\/png;base64,/, ''), 'base64'));
+  const evidence = { ...result, errors, failed, screenshot, scope: 'isolated presentation fixture only; no Presence or campaign authority' };
+  await writeFile(resolve(out, 'x01-gpu-scene.json'), JSON.stringify(evidence, null, 2));
+  console.log('X01_GPU_SCENE ' + JSON.stringify(evidence));
+});
