@@ -243,3 +243,8 @@
 - Evidence `.evidence/d18-physical-audit.log`, SHA-256 `bfab9008d2bf43ecdd6f4407bdfc17fa807502809ebad4bc80144017ec49dbac`; all output labels audit-only and state no POI/production authority. This closes a deterministic physical terrain/travel fixture only, not natural host/visitor production admission or art registration.
 - Remaining D18 failures: facility composite, X02 ridge controller, authored collar/seam review, plus any full-suite regressions. Continue exact source review and actual replay; do not blindly replace old pins.
 - 本轮已读 Muse 新文件：无新增。
+## 2026-12-14 Luna batch 6 — D18 source audit expansion
+- Code SHA `00d5d092c`: added opt-in current-provider audit paths to facility-combined, X02 ridge, DF3 terrain-bridge, and authored-site-seam tests. Default review pins remain unchanged; audit requires clean, committed provider bytes and prints `productionAdmission=false`.
+- Audit run against tree `e1a9e69f5f17deb65114d7df65a717e91c3d18bc`: **2/4 tests PASS**. DF3 physical triangle bridge and six authored charts vs actual C17 spherical boundary both passed (no implicit height overwrite). Facility combined and X02 ridge stopped before provider replay at a separate AB D18 fixture pin: `d18-indoor-fixture.mjs` expects old `src/client/engine/physics/support.ts` bytes; current registered workspace has changed support source. No expected-value digest was rewritten and no fixture admitted for production.
+- Evidence `.evidence/d18-more-audit.log`, SHA-256 `2783489912e2d010dc05a94455b58309fb40cb914a710c4b8f264a3845e55887`. Next useful step is a source-aware audit path for the AB indoor fixture, then rerun facility/X02 once; do not mask its current source provenance checks.
+- 本轮已读 Muse 新文件：无新增。
