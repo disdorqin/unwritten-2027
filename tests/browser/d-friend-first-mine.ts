@@ -26,7 +26,10 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
       offers:c.undergroundDepartureOffers.map((a:any)=>({kind:a.kind,mode:a.mode,target:a.targetDomain})),
       trip:c.undergroundProtectedTrip?.kind,receipt:c.protectedArrival?.receipt?.kind,
       target:c.protectedArrival?.targetDomain,locked:c.legacyTransportLocked,
-      label:document.getElementById('scene-interact')?.textContent};
+      label:document.getElementById('scene-interact')?.textContent,inputActive:s.input.state.active,
+      pointerLock:document.pointerLockElement?.id??null,activeElement:(document.activeElement as HTMLElement|null)?.id??null,
+      shaftButton:{hidden:!!document.getElementById('shaft-winch')?.hidden,disabled:!!(document.getElementById('shaft-winch') as HTMLButtonElement|null)?.disabled},
+      recentLogs:s.log.slice(-12)};
   });
   const steps:Record<string,unknown>={};
   const mark=async(name:string)=>{
