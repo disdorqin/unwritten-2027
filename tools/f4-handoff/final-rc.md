@@ -253,3 +253,10 @@
 - `node --import tsx --test` across six X01 Presence/server authority suites plus mission-input and scene logic: **20/20 PASS**. Includes durable departure/restart, single-ship admission, forged/stale denial, Node WS + POLL loop, per-guest victory unlock, and scene-lease/input loss release.
 - Evidence `.evidence/x01-authority-regression.log`, SHA-256 `fccc943f239e3de28c794219b5c5efe87c8b74c155f4e1fbc1201e03bc4fa738`. Still not a browser natural-player campaign→landing→walking→return→reconnect proof; those gates remain explicit.
 - 本轮已读 Muse 新文件：无新增。
+## 2026-12-14 Luna batch 8 — ordinary-browser front-mountain staged approach
+- Candidate code SHA `00d5d092c`. Ran managed headless Playwright `node tests/browser/d-a01-run-isolated.mjs --mountain-approach --mountain-staged`; **1/1 PASS**, 175.93 s, run `run-0d9538e771ea46b79748980e18477eaa`.
+- Evidence: `.evidence/managed-temp/run-0d9538e771ea46b79748980e18477eaa/0-d-mountain-approach.json`, SHA-256 `fb438300b9943c70a28bb69d8b559d289cc013b3e78c4acbdf2d621a48dd801f`, 128,733 bytes. Cleanup receipt reports `CLOSED`, `scratch_removed=true`, `cleanup_error=null`.
+- Natural browser route reached the original front station at H=26, final accepted grounded pose `(E=524.5966,N=326.6334,H=26.14)`, 112 route legs, 0 final blocked/error/HTTP; fresh page/session ID 2 restored town state. Server-side repair audit advanced one-station version 1→11 after nine E strikes, confirmed rust-brake repaired. This is not summit/snow-wing or cross-domain mountain travel proof.
+- Non-blocking observation: startup log includes `图形预热候选未通过… prewarm draw set changed; retry with current workset`; actual traversal still has zero final blockers and no HTTP/page errors. Preserve for asset/prewarm follow-up rather than suppressing it.
+- First attempt at the managed run was blocked by the manager’s default total scratch budget, not code. Checked D: 202,432,991,232 bytes free; preserved both `active_or_uncertain` 8-GiB reservations and reran with `--total-gib 32 --floor-gib 8 --max-gib 2`. No other run/worktree was touched.
+- 本轮已读 Muse 新文件：无新增。
