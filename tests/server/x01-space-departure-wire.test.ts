@@ -65,6 +65,7 @@ test('space-mission-depart reaches the authority once per guest and never while 
   accept=false;
   ws.send(JSON.stringify({type:'event',kind:'space-mission-depart',domainRevision:1}));
   await wait(()=>calls.length===1);
+  await wait(()=>frames.some(f=>f.type==='space-mission-departure-result'&&f.accepted===false&&f.reason==='console-or-orbital-prerequisite'));
   assert.equal(calls[0]!.principal,bound.principal);
   assert.equal(calls[0]!.domainId,domain);
   assert.equal(calls[0]!.domainRevision,1);
@@ -84,7 +85,8 @@ test('space-mission-depart reaches the authority once per guest and never while 
   ws.send(JSON.stringify({type:'event',kind:'space-mission-depart',domainRevision:1}));
   await delay(80);
   assert.equal(calls.length,2,'server must not forward a departure while the mission owns motion');
-  console.log('X01_DEPART_WIRE '+JSON.stringify({forwards:calls.length,footVerified:true,refusedWhileFlying:true}));
+  assert.ok(frames.some(f=>f.type==='space-mission-departure-result'&&f.accepted===false&&f.reason==='mission-active'));
+  console.log('X01_DEPART_WIRE '+JSON.stringify({forwards:calls.length,footVerified:true,refusedWhileFlying:true,rejectionReported:true}));
  }finally{
   ws?.close();
   await server.close();

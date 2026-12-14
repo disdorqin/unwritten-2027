@@ -975,22 +975,26 @@ export async function createPresenceServer(options: Options = {}) {
     try{if(spaceRuntime!.action(c,intent,now()))publishSpaceMission(p,c);}catch{spaceFault.add(p);}
   }
   let lastSpaceTick=now(),spaceFrame=0;
+  function rejectSpaceMissionDeparture(p:Peer,reason:string){
+    send(p,JSON.stringify({type:'space-mission-departure-result',domain:p.worldDomain,revision:p.worldRevision,accepted:false,reason}));
+  }
   function receiveSpaceMissionDeparture(p:Peer){
     // Server-side only: the guest's certified foot, the existing earned read
     // inside the departure authority, and one durable departure per pilot.
-    if(!spaceRuntime||!options.mountedSpaceDepart)return;
+    if(!spaceRuntime||!options.mountedSpaceDepart){rejectSpaceMissionDeparture(p,'unavailable');return;}
     const c=spaceContext(p);
-    if(!c||!c.fresh)return;
-    if(spaceFault.has(p))return;
-    try{if(spaceRuntime.blocksMotion(c))return;}catch{spaceFault.add(p);return;}
+    if(!c||!c.fresh){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
+    if(spaceFault.has(p)){rejectSpaceMissionDeparture(p,'host-fault');return;}
+    try{if(spaceRuntime.blocksMotion(c)){rejectSpaceMissionDeparture(p,'mission-active');return;}}catch{spaceFault.add(p);rejectSpaceMissionDeparture(p,'host-fault');return;}
     const domain=worldDomains.get(c.domainId);
     const record=p.record;
-    if(!domain||!record)return;
+    if(!domain||!record){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
     const foot=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
-    if(!foot)return;
+    if(!foot){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
     let admitted=false;
     try{admitted=options.mountedSpaceDepart(c.principalId,{domainId:c.domainId,domainRevision:c.domainRevision,foot});}catch{admitted=false;}
     if(admitted)publishSpaceMission(p,c);
+    else rejectSpaceMissionDeparture(p,'console-or-orbital-prerequisite');
   }
   function tickSpaceMissions(time:number){
     if(!spaceRuntime||time-lastSpaceTick<50)return;

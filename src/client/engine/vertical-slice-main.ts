@@ -1107,7 +1107,17 @@ async function main(): Promise<void> {
           (detail.certified !== undefined ? ' / certified=' + String(detail.certified) : ''));
       },
       onChat: event => {chat.receive(event);say(state, `${event.name}：${event.text}`);},
-      onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
+      onRejection: event => {
+        if(event.kind==='space-mission-departure'){
+          const reason=event.reason==='unavailable'?'远征服务暂不可用':
+            event.reason==='unconfirmed-foot'?'当前位置尚未由服务器确认，请站稳后重试':
+            event.reason==='mission-active'?'当前远征已经开始':
+            event.reason==='console-or-orbital-prerequisite'?'请完成轨道准备并靠近远征导航控制台':
+            '远征出发未获服务器确认';
+          say(state,reason);return;
+        }
+        say(state, `请求被拒（${event.kind}：${event.reason}）`);
+      },
       onMotionCorrection: foot => sim.teleport(foot),
       onWorldDomainTransferAccepted: reply => {
         // Server acceptance is the only source of this transition. Keep the

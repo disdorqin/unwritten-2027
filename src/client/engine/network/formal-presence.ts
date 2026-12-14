@@ -819,6 +819,13 @@ export class FormalPresenceClient {
       this.options.onEvent?.(message);
       return;
     }
+    if(message.type==='space-mission-departure-result'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&message.accepted===false&&
+         message.domain===this.domain&&message.revision===this.domainRevision){
+        this.options.onRejection?.({kind:'space-mission-departure',reason:String(message.reason??'not-accepted')});
+      }
+      return;
+    }
     if (message.type === 'plaza-photo-rejected' || message.type === 'fireworks-rejected' ||
         message.type === 'bell-rejected' || message.type === 'snowfight-rejected' ||
         message.type === 'personal-firework-rejected') {
