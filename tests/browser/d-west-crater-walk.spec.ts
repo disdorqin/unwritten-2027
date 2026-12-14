@@ -2,9 +2,10 @@
 import {installCraterTimeline} from './crater-timeline';
 import {visitFirstMine,prepareDeepMineAims} from './d-friend-first-mine';
 import {test,expect} from '@playwright/test';
-import {writeFile,mkdir} from 'node:fs/promises';
+import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
+import {readRecord,RECORD_BYTES} from '../../src/presence/protocol';
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 // Keep the original art footway unchanged. Its south bend clips a 45cm
 // ledge on return; the north aisle passes both server sweeps at ±20cm.
@@ -31,32 +32,44 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
  }));
  const transfers:{domain:string;revision:number}[]=[];
  if(mine){
+  let lastAcceptedMineFoot:{revision:number;foot:any;version:number;seq:number;receivedAt:number}|undefined;
   evidence.transfers=transfers;
   page.on('websocket',ws=>{
    ws.on('framesent',({payload})=>{
-    if(typeof payload==='string'||payload[0]!==candidateFootPrefix)return;
-    const a=readCandidateFoot(payload),domain=transfers.at(-1)?.domain;
-    if(!a||a.revision!==4||domain!=='underground/mine')return;
-    const d=defaultPresenceWorldDomains.find(x=>x.id===domain)!,p=presenceLocalFootToWorld(d,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
-    if(p){const rows=evidence.minePoseFrames??=[];rows.push({source:'client-send',seq:a.record.seq,foot:p});if(rows.length>200)rows.shift();}
+    // Clients upload the original 12-byte pose record; candidateFoot is a
+    // server-to-client accepted-pose echo, not the outbound wire format.
+    if(typeof payload==='string'||payload.length!==RECORD_BYTES)return;
+    const a=readRecord(payload),epoch=transfers.at(-1);
+    if(!a||!epoch||!epoch.domain.startsWith('underground/mine'))return;
+    const domain=epoch.domain;
+    const d=defaultPresenceWorldDomains.find(x=>x.id===domain)!,p=presenceLocalFootToWorld(d,{east:a.east/100,north:a.north/100,height:a.height/100});
+    if(p){const rows=evidence.minePoseFrames??=[];rows.push({source:'client-send',domain,revision:epoch.revision,seq:a.seq,receivedAt:Date.now(),wire:{eastCm:a.east,northCm:a.north,heightCm:a.height},foot:{...p,yaw:a.yaw*Math.PI*2/65536}});if(rows.length>200)rows.shift();}
    });
    ws.on('framereceived',({payload})=>{
+   if(typeof payload!=='string'&&payload[0]===candidateFootPrefix)try{
+    const a=readCandidateFoot(payload),epoch=transfers.at(-1),domain=epoch?.domain;
+    if(a&&domain?.startsWith('underground/mine')){
+     const d=defaultPresenceWorldDomains.find(x=>x.id===domain)!,foot=presenceLocalFootToWorld(d,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
+     if(foot){lastAcceptedMineFoot={revision:a.revision,foot,version:a.version,seq:a.record.seq,receivedAt:Date.now()};const rows=evidence.minePoseFrames??=[];rows.push({source:'server-accepted',domain,revision:a.revision,seq:a.record.seq,version:a.version,receivedAt:lastAcceptedMineFoot.receivedAt,foot});if(rows.length>200)rows.shift();}
+    }
+   }catch{}
    if(typeof payload!=='string')return;
    if(payload.includes('"kind":"underground-runtime"'))try{
     const packet=JSON.parse(payload),state=packet.state;
     if(state&&typeof state.domainId==='string'&&state.domainId.startsWith('underground/')){
      const rows=evidence.undergroundRuntime??=[];
-     rows.push({at:Date.now(),domainId:state.domainId,domainRevision:state.domainRevision,departures:state.departures,
+     rows.push({at:Date.now(),domainId:state.domainId,domainRevision:state.domainRevision,acceptedFoot:state.domainId.startsWith('underground/mine')?lastAcceptedMineFoot:undefined,departures:state.departures,
       returnShaft:state.returnShaft,lift:state.lift,protectedMotion:state.protectedMotion,departureAck:state.departureAck});
      if(rows.length>100)rows.shift();
     }
    }catch{}
    if(payload.includes('"type":"world-domain-foot"'))try{
     const m=JSON.parse(payload);
-    if(m.domain==='underground/mine'&&m.revision===4&&m.foot){const rows=evidence.minePoseFrames??=[];rows.push({source:'server-accepted',foot:m.foot});if(rows.length>200)rows.shift();}
+    if(m.domain?.startsWith('underground/mine')&&m.foot){lastAcceptedMineFoot={revision:m.revision,foot:m.foot,version:m.version,seq:m.seq,receivedAt:Date.now()};const rows=evidence.minePoseFrames??=[];rows.push({source:'server-accepted-text',domain:m.domain,revision:m.revision,seq:m.seq,version:m.version,receivedAt:lastAcceptedMineFoot.receivedAt,foot:m.foot});if(rows.length>200)rows.shift();}
    }catch{}
    if(payload.includes('world-domain-motion-status')){
     const m=JSON.parse(payload);
+    if(m.domain?.startsWith('underground/mine')){const rows=evidence.mineMotionStatus??=[];rows.push({domain:m.domain,revision:m.revision,seq:m.seq,certified:m.certified,reason:m.reason,receivedAt:Date.now(),lastAccepted:lastAcceptedMineFoot});if(rows.length>64)rows.shift();}
     if(m.domain==='west'&&m.revision===(deep?5:3)){
      const events=evidence.returnMotion??=[];
      events.push({seq:m.seq,certified:m.certified,reason:m.reason,leg:evidence.legs.length});
@@ -268,5 +281,5 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   if(!jumpSeam)expect(evidence.returned.blocked).toBe(evidence.start.blocked);
   else expect(evidence.seamControls.length).toBe(2);
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{evidence.final=await read().catch(()=>null);if(trace)evidence.timeline=await page.evaluate(()=>(window as any).__craterTimeline?.finish()).catch(()=>null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
+ }finally{evidence.final=await read().catch(()=>null);evidence.firstMine=await readFile(resolve(dir,'first-mine.json'),'utf8').then(x=>JSON.parse(x)).catch(()=>undefined);if(trace)evidence.timeline=await page.evaluate(()=>(window as any).__craterTimeline?.finish()).catch(()=>null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
 });

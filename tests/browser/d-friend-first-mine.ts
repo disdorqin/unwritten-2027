@@ -155,7 +155,12 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
       {
         await writeFile(resolve(dir,'first-mine-deep-aims.json'),JSON.stringify(chain,null,2));
         // The graph only supplies keyboard aim points; no server seed or pose mutation.
-        for(const p of chain.slice(1))await walk(p.east,p.north,.09);
+        // The authored survey lattice is 0.2 m; requiring a 9 cm stop at
+        // every corner is below one browser simulation step and makes a
+        // keyboard-only walker oscillate across valid points indefinitely.
+        // Keep the real capsule/support solver in charge and use the same
+        // sub-lattice tolerance as the independently traversed floor route.
+        for(const p of chain.slice(1))await walk(p.east,p.north,.14);
         await mark('natural-second-shaft-upper');
         await ride('lift','underground/mine-2',3,-140,'second-shaft-down');
         await ride('lift','underground/mine',4,-91,'second-shaft-up');

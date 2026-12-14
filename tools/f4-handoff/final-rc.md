@@ -375,6 +375,12 @@
 - Mountain browser diagnostic `run-9ba572d0c8d14cca98dd8790afad2848` reached candidate build completion but the formal server did not announce/listen within runner's 90 s startup window (`candidate server did not listen`); no browser gameplay assertions ran, no mountain verdict/evidence was produced. Manager retains D: scratch (`scratch_removed=false`); `finish --run` is correctly blocked `EVIDENCE_MANIFEST_MISMATCH`; no manual cleanup. Do not count this as a gameplay pass or fail. The mountain restored-foot issue and summit/snow-wing/cross-domain gates remain open; per short-route policy continue independent acceptance work before returning to mountain.
 - `git diff --check` PASS. No merge/deploy/cutover/release. 本轮已读 Muse 新文件：无新增。
 
+## 今晚进度
+| 卡号 | 状态 | 玩家结果/反例 | 代码 SHA | 命令与证据路径/哈希 | 下一步 |
+|---|---|---|---|---|---|
+| A 深矿返程/二井接触 | FAIL | 真实玩家在第二井上口稳定落地、碰撞支持命中，但服务端未给 lift offer（20s）；自然段复现两次。未改任何生产阈值。发现旧观测误把服务端 `candidateFoot` 回显当客户端上行；本批把采集器改为解析实际 12-byte 客户端姿态，但这次尚未重跑验证该采集。 | 待提交 | `node tests/browser/d-a01-run-isolated.mjs --friend-mine --friend-mine-deep --west-crater-floor --west-staged-roundtrip`; [run-57 证据](.evidence/managed-temp/run-57e29f3bb067407cb8685051065a4a57/0-d-west-crater-walk.json)，SHA-256 `0A76177F2396AF8A358843DD883880E848B5EEA1AC10CC93A3030DB990491141`，cleanup `CLOSED`。`node node_modules/typescript/bin/tsc --noEmit` + `git diff --check` PASS。 | 已切换到 B，不再为同一布尔值重走十分钟路线；先完成真实 X01 第一断点定位，空闲时再用一轮正确上行采集对齐 wire foot→authority contact。 |
+| B X01 本地主机/出发链 | LOCAL | X01 mounted host、campaign victory unlock 与出发 wire 7/7 PASS；这只证明服务端决策链，不代表自然访客已走完战役。 | `8b5cfa557` 基线 | `node --import tsx --test tests/server/x01-space-mission-host.test.ts tests/server/x01-space-departure-wire.test.ts`：7/7 PASS。 | 继续在默认真实宿主找首个未满足前置并验证完整玩家链。 |
+
 ## 2026-12-14 Luna batch 26 — first-height-change support provenance
 
 - Code SHA `8b5cfa557` (`origin/codex/v4-luna-close`): enriched the pre-existing bounded `groundTrace` only when a vertical transition exceeds 0.3 m. Each record now captures `dt`, actual sim foot, `groundingMode`, restored authoritative foot, spatial scope, support hit owner (`canonicalId/chunkId/instanceId/topH`), body-block check, domain revision, covered chunk states/collider counts and block reasons. The existing 40-record cap remains; no gravity, grounding, streaming, support, lease, or user-visible behavior changed. Together with batch 25 browser collection this makes the next successful restore replay discriminate stale support vs grounded replacement vs stream retirement without repeated long-route guessing.
