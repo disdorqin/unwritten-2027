@@ -1169,22 +1169,6 @@ async function main(): Promise<void> {
     // issues a lease; without a mounted, identity-matched lease the pilot input
     // stays unarmed, so a snapshot alone can never authorize flight.
     const missionScene=createX01MissionScene(host.app,containers,e=>say(state,'宇宙场景未就绪：'+String(e)));
-    // Presentation-only diagnostic: it never creates a mission, never locks
-    // movement and never arms input, because the server state stays absent.
-    const x01Preview=params.get('x01-scene')==='preview';
-    const previewProjection=()=>x01Preview?{
-      domainId:'weiyang-hub',domainRevision:1,missionId:'x01-preview-mission',shipId:'x01-expedition-01',
-      generation:1,departureEventId:'x01-preview-departure',inputSequence:0,hostTick:100,missionTick:0,
-      outcome:'active' as const,role:'expedition' as const,fuel:1000,wave:1,
-      body:{frame:'uw-system-01' as const,position:{x:0,y:0,z:0},velocity:{x:0,y:0,z:0},
-        orientation:{x:0,y:0,z:0,w:1},angularVelocity:{x:0,y:0,z:0}},
-      actors:[0,1,2,3].map(i=>({id:i?'preview-'+i:'player',
-        role:(['expedition','interceptor','escort','transport-engineering'] as const)[i]!,
-        team:(i%2?'hostile':'allied') as 'hostile'|'allied',
-        position:{x:(i%2?120:-90)*Math.sign(i||1),y:i*15,z:i*40},
-        orientation:{x:0,y:0,z:0,w:1},shield:100,hull:100})),
-      bolts:[{id:1,team:'allied' as const,position:{x:20,y:0,z:40},velocity:{x:0,y:0,z:-1}}],
-    }:undefined;
     host.deferCleanup(()=>missionScene.dispose());
     // Space controls never reuse the walking keys: they are captured only while
     // the accepted mission owns input and a matching scene lease is mounted.
@@ -1631,7 +1615,7 @@ async function main(): Promise<void> {
     const remotes = new RemoteAvatarHost(host.app.root);
     let remoteActorsRevision=-1;
     host.deferCleanup(() => remotes.clear());
-    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = Object.assign(state,{get groundTrace(){return groundTrace.slice();},get x01Scene(){return {preview:x01Preview,diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(previewProjection()??presence.spaceMissionPresentation),camera:{...camera.getPosition()}};}});
+    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = Object.assign(state,{get groundTrace(){return groundTrace.slice();},get x01Scene(){return {diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(presence.spaceMissionPresentation),camera:{...camera.getPosition()}};}});
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
       residency: ContainerRegistry['residencyDiagnostics'];
       residencyHistory: ContainerRegistry['residencyHistory'];
@@ -2347,8 +2331,8 @@ async function main(): Promise<void> {
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
       // Accepted mission state owns the view and the input while it is active.
-      const projection=presence.spaceMissionPresentation??previewProjection();
-      if(missionScene.update(projection,dt)&&(presence.spaceMissionLocked||x01Preview)){
+      const projection=presence.spaceMissionPresentation;
+      if(missionScene.update(projection,dt)&&presence.spaceMissionLocked){
         missionScene.applyCamera(camera);
         if(missionInput.armed())missionInput.update();
       }else missionInput.sync();
