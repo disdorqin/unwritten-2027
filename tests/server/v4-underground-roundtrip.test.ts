@@ -176,6 +176,9 @@ test('actual mounted lift roundtrip preserves the first-mine return-shaft boardi
   const contact=mountedHost.survey.resolveMineStep(contactFrom,contactTo,'crouching');
   assert.equal(contact?.posture,'crouching','measured return-gallery segment uses the reduced capsule');
   assert.equal(mountedHost.supportsStep('underground/mine',contactFrom,contactTo,.1),true,'actual 0.49m/100ms supported crouch step is accepted');
+  const secondContactFrom={east:-86.44,north:182.17,height:-91},secondContactTo={east:-85.82,north:182.04,height:-91};
+  assert.equal(mountedHost.survey.resolveMineStep(secondContactFrom,secondContactTo,'crouching')?.posture,'crouching','natural upper-shaft approach uses the same mounted reduced capsule');
+  assert.equal(mountedHost.supportsStep('underground/mine',secondContactFrom,secondContactTo,.1),true,'actual 0.63m/100ms supported approach at the recorded wire cadence is accepted');
   assert.equal(mountedHost.supportsStep('underground/mine',contactFrom,{...contactTo,east:contactTo.east-.6},.1),false,'crouch speed envelope still rejects an over-budget move');
   const observed={east:-123.90391701717999,north:178.6246182205835,height:-89.36700285539132,yaw:1.952364774250477};
   const context={principalId:principal,domainId:'underground/mine',domainRevision:3,foot:observed,now:time};

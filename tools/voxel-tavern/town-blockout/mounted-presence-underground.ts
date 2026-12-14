@@ -136,10 +136,12 @@ export function createMountedPresenceUnderground(options:Readonly<{
     // original crawl-speed bound rejected a measured 0.49 m valid move
     // (4.9 m/s) in the narrow return gallery, freezing the authoritative
     // foot while the same collision sweep accepts every intervening sample.
-    // Keep a finite envelope below ordinary walk speed; geometry remains the
-    // authority and still rejects unsupported/colliding segments.
+    // The client emits ordinary walking (7.5 m/s) when its local capsule
+    // geometry classifies this same surface as standing. Keep that explicit
+    // non-sprint ceiling; geometry remains the authority and still rejects
+    // unsupported/colliding segments.
     return !!step&&distance(step.foot,b)<=.035&&
-    (step.posture!=='crouching'||elapsedSeconds===undefined||distance(a,b)<=5*elapsedSeconds+.06);
+    (step.posture!=='crouching'||elapsedSeconds===undefined||distance(a,b)<=7.5*elapsedSeconds+.06);
   })===true;
  }
  function liftCertified(c:UndergroundContext){
