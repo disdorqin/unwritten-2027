@@ -39,9 +39,16 @@ assets-source/world-v4/space/d09-hatch-mount/*-collision.json text eol=lf
 assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json text eol=lf
 # D12 authored facility hinge policy inputs are pinned by exact bytes.
 assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json text eol=lf
+assets-source/world-v4/space/d12-facility-aperture-v1/entry-frame.support.json text eol=lf
+assets-source/world-v4/space/d12-facility-aperture-v1/entry-landing.support.json text eol=lf
+assets-source/world-v4/space/d12-facility-aperture-v1/rear-endcap.support.json text eol=lf
 assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json text eol=lf
 assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json text eol=lf
 assets-source/world-v4/space/d12-facility-hinge-v2/variant.json text eol=lf
+# D12 facility mesh bytes are pinned by immutable collision sidecars/receipts.
+public/models/world-v4/space/d12-facility-hinge-v2/*.gltf text eol=lf
+# D18 X02 ridge geometry is pinned byte-for-byte by its compiler receipt.
+public/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf text eol=lf
 assets-source/world-v4/review-d6-pre/d12-six-facility-hinge-v2-sweep-receipt.json text eol=lf
 # Preserve the west seam and upper tile bytes verified by the formal loader.
 public/models/world-v4/legacy/original-town-west-seam-r1/*.json text eol=lf

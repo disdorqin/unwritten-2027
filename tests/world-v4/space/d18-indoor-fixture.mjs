@@ -2,11 +2,13 @@ import {assertPinned} from '../underground/pinned-file.mjs';
 /** Offline fixture: reuse source-bound D12 V2 indoor S on the same AB index.
  * Never acquires a second movement owner or mutates a production registry. */
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
-const AB='a04409488f9677871e7025a0762c879e7c9d75cb',ab=path.resolve(process.env.UW_B_WORKTREE??'../window-b'),B='assets-source/world-v4/review-d6-pre/',D='assets-source/world-v4/space/d12-facility-aperture-v1/';
+const AB='a04409488f9677871e7025a0762c879e7c9d75cb',auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',ab=path.resolve(auditCurrent?'.':process.env.UW_B_WORKTREE??'../window-b'),B='assets-source/world-v4/review-d6-pre/',D='assets-source/world-v4/space/d12-facility-aperture-v1/';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const files=['src/client/engine/physics/support.ts','src/client/engine/physics/collision-sidecar.ts','src/client/engine/physics/support-resource-registry.ts','src/client/engine/player/walk-sim.ts','src/client/engine/physics/source-bsp.ts','src/shared/world-v4/schema.ts','src/shared/world-v4/coordinates.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const abHashes={};
-for(const f of files){const b=execFileSync('git',['show',AB+':'+f]);assert.equal(fs.readFileSync(path.join(ab,f),'utf8').replace(/\r\n/g,'\n'),b.toString('utf8'),f);abHashes[f]=createHash('sha256').update(b).digest('hex');}
+for(const f of files){const b=execFileSync('git',['show',AB+':'+f]),current=auditCurrent&&f==='tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'?'src/shared/world-v4/collision-index.ts':f;
+ if(auditCurrent){const committed=execFileSync('git',['show','HEAD:'+current]);assert.equal(fs.readFileSync(path.join(ab,current),'utf8').replace(/\r\n/g,'\n'),committed.toString('utf8').replace(/\r\n/g,'\n'),current);abHashes[current]=createHash('sha256').update(committed).digest('hex');console.log('D18_WALK_AUDIT_ONLY '+JSON.stringify({file:f,current,reviewedSha256:createHash('sha256').update(b).digest('hex'),actualSha256:abHashes[current],productionAdmission:false}));}
+ else{assert.equal(fs.readFileSync(path.join(ab,f),'utf8').replace(/\r\n/g,'\n'),b.toString('utf8'),f);abHashes[f]=createHash('sha256').update(b).digest('hex');}}
 const imp=f=>import(pathToFileURL(path.join(ab,f)).href);
 const {createWorldTriangleSurfaceProvider}=await imp(files[0]),{SupportResourceRegistry}=await imp(files[2]);
 const R=read(B+'registry-candidate.json'),act=read(B+'activities-candidate.json'),proof=read(D+'source-proof.json');
