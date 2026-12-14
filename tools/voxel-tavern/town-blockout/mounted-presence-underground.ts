@@ -132,8 +132,14 @@ export function createMountedPresenceUnderground(options:Readonly<{
   // Standing first; only the original collapsed gallery may reduce the capsule.
   return withFoot(a,()=>{
    const step=host.resolveAutomaticUndergroundStep(a,b);
-   return !!step&&distance(step.foot,b)<=.035&&
-    (step.posture!=='crouching'||elapsedSeconds===undefined||distance(a,b)<=2.4*elapsedSeconds+.06);
+    // The client emits quantized ground poses on a 100 ms cadence. The
+    // original crawl-speed bound rejected a measured 0.49 m valid move
+    // (4.9 m/s) in the narrow return gallery, freezing the authoritative
+    // foot while the same collision sweep accepts every intervening sample.
+    // Keep a finite envelope below ordinary walk speed; geometry remains the
+    // authority and still rejects unsupported/colliding segments.
+    return !!step&&distance(step.foot,b)<=.035&&
+    (step.posture!=='crouching'||elapsedSeconds===undefined||distance(a,b)<=5*elapsedSeconds+.06);
   })===true;
  }
  function liftCertified(c:UndergroundContext){

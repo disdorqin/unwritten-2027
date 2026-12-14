@@ -172,6 +172,11 @@ test('actual mounted lift roundtrip preserves the first-mine return-shaft boardi
   await ride('underground/mine','underground/mine-2',1,upper);
   await ride('underground/mine-2','underground/mine',2,lower);
   time+=600_000; // Match the natural route's multi-minute traversal clock before the return-gate query.
+  const contactFrom={east:-86.05,north:182.09,height:-91},contactTo={east:-86.53,north:182.19,height:-91};
+  const contact=mountedHost.survey.resolveMineStep(contactFrom,contactTo,'crouching');
+  assert.equal(contact?.posture,'crouching','measured return-gallery segment uses the reduced capsule');
+  assert.equal(mountedHost.supportsStep('underground/mine',contactFrom,contactTo,.1),true,'actual 0.49m/100ms supported crouch step is accepted');
+  assert.equal(mountedHost.supportsStep('underground/mine',contactFrom,{...contactTo,east:contactTo.east-.6},.1),false,'crouch speed envelope still rejects an over-budget move');
   const observed={east:-123.90391701717999,north:178.6246182205835,height:-89.36700285539132,yaw:1.952364774250477};
   const context={principalId:principal,domainId:'underground/mine',domainRevision:3,foot:observed,now:time};
   const state=runtime.snapshot(context) as any;
