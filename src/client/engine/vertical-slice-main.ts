@@ -2158,10 +2158,17 @@ async function main(): Promise<void> {
       // ground and why, so a restore or an eviction can be told apart.
       {
         const h=sim.pose.height,g=sim.pose.grounded;
-        if(lastTraceHeight!==undefined&&Math.abs(h-lastTraceHeight)>.3)groundTrace.push({at:Math.round(performance.now()),from:lastTraceHeight,to:h,grounded:g,ready:worldGroundReady,
-          covered:loader.hasTraversableChunkAt(presence.currentDomain,sim.pose.east,sim.pose.north,lastTraceHeight+.12),
-          domain:presence.currentDomain,revision:presence.domainRevisionValue,
-          chunks:loader.getChunkStatesAt(presence.currentDomain,sim.pose.east,sim.pose.north,lastTraceHeight).map(c=>c.chunkId+':'+c.state)});
+        if(lastTraceHeight!==undefined&&Math.abs(h-lastTraceHeight)>.3){
+          const foot={east:sim.pose.east,north:sim.pose.north,height:h},scope=loader.getSpatialScopeAt(presence.currentDomain,foot.east,foot.north,lastTraceHeight),
+            supportHit=support.query({domainId:presence.currentDomain,...(scope?.roomId?{roomId:scope.roomId}:{}),...(scope?.layerId?{layerId:scope.layerId}:{}),...foot,heightH:h+.01,maxDrop:12});
+          groundTrace.push({at:Math.round(performance.now()),dt,from:lastTraceHeight,to:h,foot,grounded:g,ready:worldGroundReady,
+            groundingMode,restoredWorldFoot:presence.restoredWorldFoot?{...presence.restoredWorldFoot}:undefined,
+            supportHit:supportHit&&{canonicalId:supportHit.canonicalId,chunkId:supportHit.chunkId,instanceId:supportHit.instanceId,topH:supportHit.topH,drop:supportHit.drop},
+            supportBodyBlocked:supportHit?support.bodyBlocked({domainId:presence.currentDomain,east:foot.east,north:foot.north,standH:supportHit.topH,supportHeight:supportHit.topH,radius:.27}):undefined,
+            covered:loader.hasTraversableChunkAt(presence.currentDomain,foot.east,foot.north,lastTraceHeight+.12),
+            domain:presence.currentDomain,revision:presence.domainRevisionValue,scope,
+            chunks:loader.getChunkStatesAt(presence.currentDomain,foot.east,foot.north,lastTraceHeight).map(c=>({id:c.chunkId,state:c.state,colliders:c.runtime.colliders,blocked:c.blocked}))});
+        }
         if(groundTrace.length>40)groundTrace.shift();
         lastTraceHeight=h;
       }
