@@ -197,3 +197,14 @@
 - 三次都未过 100 ms 门槛，但同机存在外部高负载：另一个 DevSpace node 进程持续占用 CPU（PID 47924，85.9 CPU·s），echo RTT 从干净环境的 14–17 ms 涨到 54–135 ms，服务端单核 CPU 从 9.4 % 涨到 55–64 %。这不是代码回归，也不能据此判失败。
 - 干净环境下的两次同 SHA 结果保留：`64.44 ms`（`202c3d395`）与 `76.79 ms`（`441f076ec`）。
 - 结论：**门槛结果依赖机器安静**，需在没有其他窗口负载时重跑三次才能定稿；本轮不据此改判，也不放宽门槛。
+
+## 十九、X01 场景逻辑已用真实 PlayCanvas 应用验证（`1dafebe89`）
+
+- 新增 `tests/world-v4/space/x01-mission-scene.test.ts`：Null 设备真实 `Application` + 只接受四份钉死 URI/SHA/字节的注册表桩。已验证：无投影不挂载不发放租约；只请求这四份；租约只在 mission/ship/generation/domainRevision 全部匹配时发放（四项各能打破）；本地帧以玩家船为原点（敌机保持真实 100/10/60 m 偏移）、bolt 实体存在；追尾相机在船体后上方；`clear()` 移除 actor 并撤销就绪。
+- 边界说明：这是场景逻辑 + 真实 PlayCanvas 实体/材质构建，**不是光栅化像素判定**；四份 GLB 的字节另由 `verify-v4-package.mjs` 通过真实 HTTP 验证（177 项）。
+
+## 二十、`tests/world-v4/space/` 14 项失败为既有漂移，非本轮引入
+
+- 同 SHA 跑 `tests/world-v4/space/*.test.ts`：77 项中 63 通过、14 失败。首个失败是 `d19-threshold-interlocks` 的 `THRESHOLD_PROOF` 聚合摘要与 `assets-source/world-v4/review-d6-pre/` 现有夹具不一致——即此前记录在案的 D19 源证明漂移（`close-d.md` 第 99 行：磁盘 `d19-threshold-v2/variant.json` 与 receipt 固定值不符，交 Solar 核定，不自行改 pin）。D18 场地/立足/夹具类同批。
+- 我的提交未触碰 `tests/world-v4/space/**` 既有文件（仅新增一个测试文件），这些失败在接入 X01 之前即存在；`loadX01StaticHull` 读取的自身 pin 集在主机测试中通过。
+- 仍需 Solar 裁定是否按新 provider 重钉 D19/D18，我不擅自改 pin。
