@@ -266,3 +266,8 @@
 - Current provider audit: D18 facility-combined X01/X03/X04/X05/X06 **5/5 PASS**; D18 X02 ridge combined interior/terrain route **1/1 PASS**. Each preserves all source pins, mounted/old-domain/stale lease denials, candidateOnly and mountAllowed=false constraints. Logs: `.evidence/d18-facility-audit4.log` SHA-256 `7afd14105fc83391fc633fb56b5da2ece9a5f4ca46bfbafb66775f8ac0b5b71c`; `.evidence/d18-x02-audit2.log` SHA-256 `f62d51cae676672775e14b7db46aad38e1bad6a371a43a68179861b87f063ab0`.
 - Client and server TypeScript checks both PASS after code SHA `7907f9ab7`. These are offline geometry/provider composition and walk-route fixtures, not production admission or a natural visitor transition.
 - 本轮已读 Muse 新文件：无新增。
+## 2026-12-14 Luna batch 10 — authored D18 six-site C17 composition audit
+- Code SHA `87418a249`: enabled current-provider mode for the D18 authored-collar semantic test while keeping the original commit-tree and source guards as the default path.
+- Against clean current provider tree `e1a9e69f5f17deb65114d7df65a717e91c3d18bc`, `verify-d18-authored-collar.test.ts` **1/1 PASS**: all six authored routes/two-site isolation and real committed D-route/POI source semantics remain consistent; current audit output is explicitly `productionAdmission=false`.
+- Evidence `.evidence/d18-collar-audit.log`, SHA-256 `68ae0714846f0bfa0b47d0c8088e073d969f59a14f19aa854b7c5c89a62ed780`. Together with batch 4/5/6/9 this resolves D18 selected terrain, physical planet routes, five facility-combined walks, X02 ridge, authored seams and collar compositions under the current provider. Remaining gaps are live host/provider registration and user-facing natural route, not these offline semantic fixtures.
+- 本轮已读 Muse 新文件：无新增。
