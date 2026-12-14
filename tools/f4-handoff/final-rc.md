@@ -248,3 +248,8 @@
 - Audit run against tree `e1a9e69f5f17deb65114d7df65a717e91c3d18bc`: **2/4 tests PASS**. DF3 physical triangle bridge and six authored charts vs actual C17 spherical boundary both passed (no implicit height overwrite). Facility combined and X02 ridge stopped before provider replay at a separate AB D18 fixture pin: `d18-indoor-fixture.mjs` expects old `src/client/engine/physics/support.ts` bytes; current registered workspace has changed support source. No expected-value digest was rewritten and no fixture admitted for production.
 - Evidence `.evidence/d18-more-audit.log`, SHA-256 `2783489912e2d010dc05a94455b58309fb40cb914a710c4b8f264a3845e55887`. Next useful step is a source-aware audit path for the AB indoor fixture, then rerun facility/X02 once; do not mask its current source provenance checks.
 - 本轮已读 Muse 新文件：无新增。
+## 2026-12-14 Luna batch 7 — X01 authority/runtime regression
+- Same code SHA `00d5d092c` (current before this doc-only update): client `node node_modules/typescript/bin/tsc --noEmit` and server `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.server.json` both PASS.
+- `node --import tsx --test` across six X01 Presence/server authority suites plus mission-input and scene logic: **20/20 PASS**. Includes durable departure/restart, single-ship admission, forged/stale denial, Node WS + POLL loop, per-guest victory unlock, and scene-lease/input loss release.
+- Evidence `.evidence/x01-authority-regression.log`, SHA-256 `fccc943f239e3de28c794219b5c5efe87c8b74c155f4e1fbc1201e03bc4fa738`. Still not a browser natural-player campaign→landing→walking→return→reconnect proof; those gates remain explicit.
+- 本轮已读 Muse 新文件：无新增。
