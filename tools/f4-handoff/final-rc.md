@@ -276,3 +276,11 @@
 - Full output `.evidence/space-suite-audit.log`, SHA-256 `8fd04cc7a24f5a8905d04ffde1d6dc104df09b4e92cea5f88a60a55c19f0ecb0`. This resolves the previously recorded 16 failures as a combination of Windows CRLF drift, stale cross-worktree source guards, and an uninstalled vendor package alias; proof constants and semantic expectations remain intact.
 - Scope remains offline space-domain tests. End-to-end formal browser journey, mountain summit, second-shaft deep return, town visual parity/mobile and performance release gates remain open.
 - 本轮已读 Muse 新文件：无新增。
+
+## 2026-12-14 Luna batch 12 — complete server-suite regression
+- Code SHA `87418a249` (`origin/codex/v4-luna-close`; only handoff documentation changed afterward): `node --import tsx --test tests/server/**/*.test.ts` — **500/500 PASS**, 0 fail/cancel/skip/todo; duration `138717.2384 ms`.
+- Full output `.evidence/server-suite-final.log`, SHA-256 `a6474067220d07d8b7d5ee76215f4591d6ca01fceff49ae2b4f46328ea700262`.
+- Managed run `run-a49e8d87a3074c61af16082b360287ab`: PASS, exit 0, elapsed 139.966 s, `scratch_removed=true`, `cleanup_error=null`; no other run/worktree was touched.
+- This closes the broad server regression for the candidate code state, not the full 4.0 acceptance. Remaining gates include ordinary natural X01 end-to-end journey and X02–X06 journeys, second-mine full return (the prior deep-mine attempt timed out at spiral index 105 and its evidence-manifest cleanup is blocked; retained untouched), mountain summit/snow-wing/cross-domain, underground/sky natural progression, 3.6 visual comparison, quiet-host three-run 64-person performance, and real mobile hardware. No deploy, cutover, integration merge, or release performed.
+- Rollback point: prior pushed Luna code SHA `87418a249`; this batch changes handoff only. Candidate remains under Solar review; Muse deployment is separate.
+- 本轮已读 Muse 新文件：无新增。
