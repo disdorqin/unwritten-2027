@@ -10,11 +10,13 @@ import type { Flight } from '../../../tools/asset-pipeline/import-source/sky-spa
 import { starMap,siteWorld,worldToSite,getFlightSite } from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import { Vec } from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
 const permit={device:'pc',scope:'offline-candidate',allow:true} as const;
-const root=resolve(process.env.UW_C_WORKTREE??'../window-c');
+const auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',root=resolve(auditCurrent?'.':process.env.UW_C_WORKTREE??'../window-c');
 const prefix='tools/asset-pipeline/import-source/space-terrain-lab';
 const pin='c4e5c1a45';
 for(const [body,profile] of [['red','red-gravel'],['garden','floating-garden'],['silent','silent-signal']] as const) test('D18 physical 500km '+body+' launch, landing, exact support walk and dock',async()=>{
- assert.equal(execFileSync('git',['-C',root,'diff',pin,'--',prefix],{encoding:'utf8'}),'','C terrain revision changed');
+ if(auditCurrent){assert.equal(execFileSync('git',['-C',root,'status','--porcelain','--',prefix],{encoding:'utf8'}),'','audit requires committed provider bytes');
+  console.log('D18_PROVIDER_AUDIT_ONLY '+JSON.stringify({reviewed:pin,actualTree:execFileSync('git',['-C',root,'rev-parse','HEAD:'+prefix],{encoding:'utf8'}).trim(),productionAdmission:false}));}
+ else assert.equal(execFileSync('git',['-C',root,'diff',pin,'--',prefix],{encoding:'utf8'}),'','C terrain revision changed');
  const c=await import(pathToFileURL(resolve(root,prefix,'candidate.ts')).href) as {createTerrainLab:(scope:string,planet:string)=>Promise<ChosenTerrain>};
  const api=await c.createTerrainLab('lab-new-d18-physical-'+body,profile);
  const x=createPhysicalExpedition(body,api),g=x.graph;
