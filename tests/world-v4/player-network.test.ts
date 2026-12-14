@@ -184,6 +184,17 @@ test('J-A01 join: persistent guest handshake + WS join message + self validation
   h2.client.close();
 });
 
+test('X01 departure rejection is surfaced only for the current Weiyang revision',async()=>{
+ const h=harness({knownDomains:new Set(['weiyang-hub'])});h.client.connect();
+ await new Promise(r=>setTimeout(r,0));
+ h.socket.deliver(selfJoin({worldDomain:'weiyang-hub',worldRevision:3,spaceMissionSupported:true}));
+ h.socket.deliver(JSON.stringify({type:'space-mission-departure-result',domain:'weiyang-hub',revision:2,accepted:false,reason:'mission-active'}));
+ assert.deepEqual(h.rejections,[],'a delayed refusal from an old domain generation must not confuse the player');
+ h.socket.deliver(JSON.stringify({type:'space-mission-departure-result',domain:'weiyang-hub',revision:3,accepted:false,reason:'console-or-orbital-prerequisite'}));
+ assert.deepEqual(h.rejections,[{kind:'space-mission-departure',reason:'console-or-orbital-prerequisite'}]);
+ h.client.close();
+});
+
 test('J-A01 restored durable checkpoint repositions the local foot (no ghost)', async () => {
   const h = harness();
   h.client.connect();
