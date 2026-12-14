@@ -18,7 +18,7 @@ import {verifyRadialMesh,ENVELOPE_SOURCE} from '../../../tools/asset-pipeline/im
 import {surveyRing} from './d18-ring-route-proof.ts';
 import {C_PROFILE} from '../../../tools/asset-pipeline/import-source/sky-space-core/terrain-bridge.ts';
 type V=[number,number,number];
-const cRoot=resolve(process.env.UW_C_WORKTREE??'../window-c'),prefix='tools/asset-pipeline/import-source/space-terrain-lab',pinned='ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7',sourceTree='7ebefd55975054bbf05f8199fb10f22e32ed120d',dRef='262cf899895266e726eea5d9a34136a9751b0cae';
+const auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',cRoot=resolve(auditCurrent?'.':process.env.UW_C_WORKTREE??'../window-c'),prefix='tools/asset-pipeline/import-source/space-terrain-lab',pinned='ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7',sourceTree='7ebefd55975054bbf05f8199fb10f22e32ed120d',dRef='262cf899895266e726eea5d9a34136a9751b0cae';
 const root='assets-source/world-v4/',review=root+'review-d6-pre/',read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8')),sha=(v:Buffer|string)=>createHash('sha256').update(v).digest('hex');
 const unit=(v:V)=>v.map(x=>x/Math.hypot(...v)) as V,dist=(a:V,b:V)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 const dot=(a:V,b:V)=>a.reduce((s,v,i)=>s+v*b[i],0);
@@ -48,8 +48,8 @@ function inputFor(s:typeof SITES[number]){
  return {input,index,dr,ground};
 }
 test('D18 consume committed C17 composition: unchanged actual authored routes and two-site isolation',async()=>{
- assert.equal(execFileSync('git',['-C',cRoot,'rev-parse',pinned+':'+prefix],{encoding:'utf8'}).trim(),sourceTree);
- assert.equal(execFileSync('git',['-C',cRoot,'diff',pinned,'--',prefix],{encoding:'utf8'}),'');
+ if(auditCurrent){assert.equal(execFileSync('git',['-C',cRoot,'status','--porcelain','--',prefix],{encoding:'utf8'}),'','audit requires committed provider bytes');console.log('D18_PROVIDER_AUDIT_ONLY '+JSON.stringify({reviewed:pinned,actualTree:execFileSync('git',['-C',cRoot,'rev-parse','HEAD:'+prefix],{encoding:'utf8'}).trim(),productionAdmission:false}));}
+ else{assert.equal(execFileSync('git',['-C',cRoot,'rev-parse',pinned+':'+prefix],{encoding:'utf8'}).trim(),sourceTree);assert.equal(execFileSync('git',['-C',cRoot,'diff',pinned,'--',prefix],{encoding:'utf8'}),'');}
  const C=await import(pathToFileURL(resolve(cRoot,prefix,'candidate.ts')).href),M=await import(pathToFileURL(resolve(cRoot,prefix,'site-composition.ts')).href);
  const cReceipt=execFileSync('git',['-C',cRoot,'show',pinned+':assets-source/world-v4/research/space-terrain-lab/c17-site-composition-test-receipt.txt'],{encoding:'utf8'});
  const expected=new Map(cReceipt.split(/\r?\n/).filter(l=>l.startsWith('SEAMS ')).map(l=>{const m=l.match(/^SEAMS (\S+) (\{.*\})$/)!;return [m[1],JSON.parse(m[2])];}));
