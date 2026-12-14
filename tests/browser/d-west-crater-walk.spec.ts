@@ -32,7 +32,15 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
  const transfers:{domain:string;revision:number}[]=[];
  if(mine){
   evidence.transfers=transfers;
-  page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
+  page.on('websocket',ws=>{
+   ws.on('framesent',({payload})=>{
+    if(typeof payload==='string'||payload[0]!==candidateFootPrefix)return;
+    const a=readCandidateFoot(payload),domain=transfers.at(-1)?.domain;
+    if(!a||a.revision!==4||domain!=='underground/mine')return;
+    const d=defaultPresenceWorldDomains.find(x=>x.id===domain)!,p=presenceLocalFootToWorld(d,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
+    if(p){const rows=evidence.minePoseFrames??=[];rows.push({source:'client-send',seq:a.record.seq,foot:p});if(rows.length>200)rows.shift();}
+   });
+   ws.on('framereceived',({payload})=>{
    if(typeof payload!=='string')return;
    if(payload.includes('"kind":"underground-runtime"'))try{
     const packet=JSON.parse(payload),state=packet.state;
@@ -42,6 +50,10 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
       returnShaft:state.returnShaft,lift:state.lift,protectedMotion:state.protectedMotion,departureAck:state.departureAck});
      if(rows.length>100)rows.shift();
     }
+   }catch{}
+   if(payload.includes('"type":"world-domain-foot"'))try{
+    const m=JSON.parse(payload);
+    if(m.domain==='underground/mine'&&m.revision===4&&m.foot){const rows=evidence.minePoseFrames??=[];rows.push({source:'server-accepted',foot:m.foot});if(rows.length>200)rows.shift();}
    }catch{}
    if(payload.includes('world-domain-motion-status')){
     const m=JSON.parse(payload);
@@ -55,7 +67,8 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    if(!payload.includes('world-domain-transfer-result'))return;
    const m=JSON.parse(payload);
    if(m.type==='world-domain-transfer-result'&&m.kind==='accepted')transfers.push({domain:m.domain,revision:m.revision});
-  }));
+   });
+  });
  }
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const save=()=>writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));

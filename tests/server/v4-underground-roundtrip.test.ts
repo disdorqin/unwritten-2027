@@ -107,12 +107,14 @@ test('actual original first shaft and return shaft authority with C exact mine w
   time+=25001;await wait(()=>latest()?.protectedMotion?.arrival??undefined);
   const down=await transfer('underground/mine','roundtrip-first-1');assert.equal(down.kind,'accepted',JSON.stringify(down));domain=down.domain;revision=down.revision;seq++; // server consumed one sequence for the accepted landing
   assert.equal(revision,2);assert.equal(down.landing.height,-90);
+  const liftRuntime=host.transport?.runtime;assert.ok(liftRuntime);
   const upper=r30InterlayerLiftSite.upper.foot;
   const liftContext={principalId:binding.principal,domainId:domain,domainRevision:revision,foot:{...upper,yaw:0},now:time};
-  const liftOffers=host.transport!.runtime.protectedDepartures(liftContext);
+  const offersAt=(foot:typeof down.landing&{yaw:number})=>liftRuntime.protectedDepartures?.({...liftContext,foot})??[];
+  const liftOffers=offersAt({...upper,yaw:0});
   assert.ok(liftOffers.some(x=>x.kind==='lift'&&x.mode==='board'&&x.targetDomain==='underground/mine-2'),JSON.stringify({upper,liftOffers}));
   const naturalApproach={east:7.5152767949765416,north:149.04687964839765,height:-91,yaw:0};
-  const approachOffers=host.transport!.runtime.protectedDepartures({...liftContext,foot:naturalApproach});
+  const approachOffers=offersAt(naturalApproach);
   assert.ok(approachOffers.some(x=>x.kind==='lift'&&x.mode==='board'&&x.targetDomain==='underground/mine-2'),JSON.stringify({naturalApproach,approachOffers}));
   const observedReturnFoot={east:-123.90391701717999,north:178.6246182205835,height:-89.36700285539132,yaw:1.952364774250477};
   const returnProbe={...liftContext,foot:observedReturnFoot};
