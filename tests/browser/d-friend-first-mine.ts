@@ -167,7 +167,11 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
         await mark('natural-second-shaft-upper');
         await ride('lift','underground/mine-2',3,-140,'second-shaft-down');
         await ride('lift','underground/mine',4,-91,'second-shaft-up');
-        for(const p of chain.slice(0,-1).reverse())await walk(p.east,p.north,.09);
+        // Return traversal has the same 20 cm survey lattice and browser
+        // integration step as the outbound leg; keep both direction stops at
+        // the same 14 cm tolerance so a reachable point cannot oscillate
+        // forever below one simulation step.
+        for(const p of chain.slice(0,-1).reverse())await walk(p.east,p.north,.14);
         await mark('natural-second-shaft-return');
       }
     }
