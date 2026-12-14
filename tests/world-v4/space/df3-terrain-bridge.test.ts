@@ -8,13 +8,14 @@ import type { ChosenTerrain } from '../../../tools/asset-pipeline/import-source/
 import { Vec,Quaternion as Q,vec3 } from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
 import { SITES,PLANETS } from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import type { BodyId } from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
-const cRoot=resolve(process.env.UW_C_WORKTREE??'../window-c');
+const auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',cRoot=resolve(auditCurrent?'.':process.env.UW_C_WORKTREE??'../window-c');
 const prefix='tools/asset-pipeline/import-source/space-terrain-lab';
 const pinned='c4e5c1a45'; // C17 exact face normal and multi-edge stitch revision
 test('D18 actual C candidate: physical triangle support, no rescaling or old-domain replacement',async()=>{
   // Read-only cross-window consumption. Require identical source subtree to
   // reviewed commit; allow C to advance unrelated underground packages.
-  assert.equal(execFileSync('git',['-C',cRoot,'diff',pinned,'--',prefix],{encoding:'utf8'}),'','C source changed since review');
+  if(auditCurrent){assert.equal(execFileSync('git',['-C',cRoot,'status','--porcelain','--',prefix],{encoding:'utf8'}),'','audit requires committed provider bytes');console.log('D18_PROVIDER_AUDIT_ONLY '+JSON.stringify({reviewed:pinned,actualTree:execFileSync('git',['-C',cRoot,'rev-parse','HEAD:'+prefix],{encoding:'utf8'}).trim(),productionAdmission:false}));}
+  else assert.equal(execFileSync('git',['-C',cRoot,'diff',pinned,'--',prefix],{encoding:'utf8'}),'','C source changed since review');
   const c=await import(pathToFileURL(resolve(cRoot,prefix,'candidate.ts')).href) as {
     createTerrainLab:(scope:string,planet:string)=>Promise<ChosenTerrain>;
     protectedLegacyHeight:(id:string)=>{heightAt(e:number,n:number):number|undefined;dispose():void}

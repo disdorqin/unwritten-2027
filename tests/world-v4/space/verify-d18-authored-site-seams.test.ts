@@ -12,10 +12,11 @@ import {bindTerrain,C_PROFILE} from '../../../tools/asset-pipeline/import-source
 import {SITES} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import {Vec,Quaternion as Q,vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
 import type {Vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
-const cRoot=resolve(process.env.UW_C_WORKTREE??'../window-c'),prefix='tools/asset-pipeline/import-source/space-terrain-lab',pinned='c4e5c1a457c64010522d5ff2e8efeb2a09562bec';
+const auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',cRoot=resolve(auditCurrent?'.':process.env.UW_C_WORKTREE??'../window-c'),prefix='tools/asset-pipeline/import-source/space-terrain-lab',pinned='c4e5c1a457c64010522d5ff2e8efeb2a09562bec';
 const root='assets-source/world-v4/',read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
 test('D18 six authored charts versus real C17 spherical boundary: no implicit height overwrite',async()=>{
- assert.equal(execFileSync('git',['-C',cRoot,'diff',pinned,'--',prefix],{encoding:'utf8'}),'');
+if(auditCurrent){assert.equal(execFileSync('git',['-C',cRoot,'status','--porcelain','--',prefix],{encoding:'utf8'}),'','audit requires committed provider bytes');console.log('D18_PROVIDER_AUDIT_ONLY '+JSON.stringify({reviewed:pinned,actualTree:execFileSync('git',['-C',cRoot,'rev-parse','HEAD:'+prefix],{encoding:'utf8'}).trim(),productionAdmission:false}));}
+else assert.equal(execFileSync('git',['-C',cRoot,'diff',pinned,'--',prefix],{encoding:'utf8'}),'');
  const C=await import(pathToFileURL(resolve(cRoot,prefix,'candidate.ts')).href);
  const rows=[];
  for(const s of SITES.filter(s=>s.kind==='candidate')){

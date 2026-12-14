@@ -9,12 +9,13 @@ import {bindSelectedTerrain} from '../../../tools/asset-pipeline/import-source/s
 import {verifyRadialMesh} from '../../../tools/asset-pipeline/import-source/sky-space-core/planet-envelope.ts';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import {walkX02Ridge} from './d18-x02-ridge-controller.ts';
-const C='c8531bf1c1537cbef12c19dbd521e3327c1fca2d',D='262cf899895266e726eea5d9a34136a9751b0cae',P='tools/asset-pipeline/import-source/space-terrain-lab',B='assets-source/world-v4/',root=resolve(process.env.UW_C_WORKTREE??'../window-c');
+const C='c8531bf1c1537cbef12c19dbd521e3327c1fca2d',D='262cf899895266e726eea5d9a34136a9751b0cae',P='tools/asset-pipeline/import-source/space-terrain-lab',B='assets-source/world-v4/',auditCurrent=process.env.UW_D18_PROVIDER_AUDIT==='1',root=resolve(auditCurrent?'.':process.env.UW_C_WORKTREE??'../window-c');
 const sha=(b:Buffer|Uint8Array)=>createHash('sha256').update(b).digest('hex'),git=(r:string,p:string)=>execFileSync('git',['show',r+':'+p],{maxBuffer:32*1024*1024}),json=(b:Buffer)=>JSON.parse(b.toString('utf8'));
 function blobs(paths:string[]){const raw=execFileSync('git',['cat-file','--batch'],{input:paths.map(p=>D+':'+p).join('\n')+'\n',maxBuffer:64*1024*1024});let at=0;return paths.map(p=>{const end=raw.indexOf(10,at),h=raw.toString('ascii',at,end).split(' ');assert.equal(h[1],'blob',p);const n=Number(h[2]),b=raw.subarray(end+1,end+1+n);at=end+2+n;return b;});}
 const cases=[['candidate-x02','alien/x02-red-plateau-power','red','red-gravel']] as const;
 for(const [siteId,sitePackage,body,planetId] of cases)test('combined interior and C17 selected '+siteId+' terrain consumed by D on one immutable lease epoch',async()=>{
- assert.equal(execFileSync('git',['-C',root,'diff',C,'--',P],{encoding:'utf8'}),'','C changed selected provider since review');
+ if(auditCurrent){assert.equal(execFileSync('git',['-C',root,'status','--porcelain','--',P],{encoding:'utf8'}),'','audit requires committed provider bytes');console.log('D18_PROVIDER_AUDIT_ONLY '+JSON.stringify({reviewed:C,actualTree:execFileSync('git',['-C',root,'rev-parse','HEAD:'+P],{encoding:'utf8'}).trim(),productionAdmission:false}));}
+ else assert.equal(execFileSync('git',['-C',root,'diff',C,'--',P],{encoding:'utf8'}),'','C changed selected provider since review');
  const imp=(p:string)=>import(pathToFileURL(resolve(root,P,p)).href);
  const [{createTerrainLab},{createSiteComposition},{createTerrainSelection},{createTerrainProvider},{digestAsync,concatBytes},{bindSelectedSiteSurface}]=await Promise.all(['candidate.ts','site-composition.ts','terrain-selection.ts','terrain-provider.ts','byte-hash.ts','selected-site-surface.ts'].map(imp));
  const dir=B+sitePackage+'/',ib=git(D,dir+'index.json'),index=json(ib),row=json(git(D,B+'review-d6-pre/d18-authored-site-seams-receipt.json')).rows.find((r:any)=>r.candidate===siteId),grid=new Float32Array(257*257).fill(NaN),refs=[];
