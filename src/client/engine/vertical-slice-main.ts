@@ -2036,7 +2036,7 @@ async function main(): Promise<void> {
           }
         }
       }
-      if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
+      if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady) {
         const restored=unresolvedAuthoritativeRestore(groundingMode,presence.currentDomain,streamedDomain,presence.restoredWorldFoot,worldGroundReady);
         if(restored){
           // Never let a temporary client V/S streaming gap apply gravity to a
@@ -2049,24 +2049,24 @@ async function main(): Promise<void> {
             worldGroundReady=true;
             state.domainWorksets.completeWhenTargetReady(presence.currentDomain,true);
           }else{sim.teleport({...sim.pose,...restored});sim.restoreHeading(saved.yaw);}
-        }else{
-        const height = resolveHostGrounding(groundingMode,
-          () => certifiedPortalFoot(presence.currentDomain, sim.pose) ?? restoredWestApproachHeight(),
-          () => {
-            // Compatibility for an unpositioned initial town join only.
-            if (presence.currentDomain !== 'town' || presence.legacyTransportLocked || !loader.hasTraversableChunkAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6)) return undefined;
-            const scope = loader.getSpatialScopeAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6);
-            const query = { east: sim.pose.east, north: sim.pose.north, domainId: 'town',
-              ...(scope?.roomId ? { roomId: scope.roomId } : {}), ...(scope?.layerId ? { layerId: scope.layerId } : {}) };
-            const hit = scope && support.query({ ...query, heightH: sim.pose.height + 6, maxDrop: 12 });
-            return hit && !support.bodyBlocked({ ...query, standH: hit.topH, supportHeight: hit.topH, radius: 0.27 }) ? hit.topH : undefined;
-          });
-        if (height !== undefined) {
-          // Never select a different deck or layer for a restored checkpoint.
-          sim.teleport({ ...sim.pose, height });
-          worldGroundReady = true;
-          state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
-        }
+        }else if(!state.domainWorksets.pending){
+          const height = resolveHostGrounding(groundingMode,
+            () => certifiedPortalFoot(presence.currentDomain, sim.pose) ?? restoredWestApproachHeight(),
+            () => {
+              // Compatibility for an unpositioned initial town join only.
+              if (presence.currentDomain !== 'town' || presence.legacyTransportLocked || !loader.hasTraversableChunkAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6)) return undefined;
+              const scope = loader.getSpatialScopeAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6);
+              const query = { east: sim.pose.east, north: sim.pose.north, domainId: 'town',
+                ...(scope?.roomId ? { roomId: scope.roomId } : {}), ...(scope?.layerId ? { layerId: scope.layerId } : {}) };
+              const hit = scope && support.query({ ...query, heightH: sim.pose.height + 6, maxDrop: 12 });
+              return hit && !support.bodyBlocked({ ...query, standH: hit.topH, supportHeight: hit.topH, radius: 0.27 }) ? hit.topH : undefined;
+            });
+          if (height !== undefined) {
+            // Never select a different deck or layer for a restored checkpoint.
+            sim.teleport({ ...sim.pose, height });
+            worldGroundReady = true;
+            state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
+          }
         }
       }
       // Freeze input while the source pose is used by an outstanding portal
