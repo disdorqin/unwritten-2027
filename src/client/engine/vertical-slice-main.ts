@@ -181,6 +181,7 @@ interface SliceState {
   report: DomainLoadReport | null;
   sliceBase: string;
   log: string[];
+  restoreJoin?: {domain:string;revision:number;foot:{east:number;north:number;height:number;yaw:number}|null;restored:boolean};
   activities: ActivityRegistry;
   anchors: Map<string, [number, number, number]>;
   nearbyInteraction: ReturnType<typeof findInteractable>;
@@ -1071,6 +1072,7 @@ async function main(): Promise<void> {
         const changedAuthority = streamedDomain !== info.worldDomain || joinedRevision !== info.worldRevision || recoveringAuthority;
         streamedDomain = info.worldDomain;
         joinedRevision = info.worldRevision;
+        state.restoreJoin={domain:info.worldDomain,revision:info.worldRevision,foot:info.restoredWorldFoot?{...info.restoredWorldFoot}:null,restored:!!info.restoredWorldFoot};
         recoveringAuthority = false;
         firstFallSettling=info.restoredWorldFoot&&(firstFallOwner||normalMountain)&&isFirstFallWater(info.worldDomain,info.restoredWorldFoot)?{revision:info.worldRevision,ack:false}:undefined;
         if (changedAuthority || info.restoredWorldFoot) {
@@ -1641,7 +1643,9 @@ async function main(): Promise<void> {
     const remotes = new RemoteAvatarHost(host.app.root);
     let remoteActorsRevision=-1;
     host.deferCleanup(() => remotes.clear());
-    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = Object.assign(state,{get groundTrace(){return groundTrace.slice();},get x01Scene(){return {diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(presence.spaceMissionPresentation),camera:{...camera.getPosition()}};}});
+    const debugSlice=Object.assign(state,{get x01Scene(){return {diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(presence.spaceMissionPresentation),camera:{...camera.getPosition()}};}});
+    Object.defineProperties(debugSlice,{groundTrace:{get:()=>groundTrace.slice()},worldGroundReady:{get:()=>worldGroundReady},groundingMode:{get:()=>groundingMode},streamedDomain:{get:()=>streamedDomain},pendingWorkset:{get:()=>state.domainWorksets.pending}});
+    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = debugSlice;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
       residency: ContainerRegistry['residencyDiagnostics'];
       residencyHistory: ContainerRegistry['residencyHistory'];

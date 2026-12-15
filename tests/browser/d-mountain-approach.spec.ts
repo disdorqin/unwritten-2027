@@ -25,7 +25,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  }));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain,scope=s.loader.getSpatialScopeAt(d,p.east,p.north,p.height);return {pose:{...p},domain:d,rev:s.presence.domainRevisionValue,id:s.presence.id,restoredWorldFoot:s.presence.restoredWorldFoot?{...s.presence.restoredWorldFoot}:null,groundTrace:s.groundTrace,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),status:s.presence.currentStatus,cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,log:s.log,restoreSupport:{scope,authored:s.support.queryAuthoredWalk({east:p.east,north:p.north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),near:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:.89,domainId:d}),lower:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:12,domainId:d}),chunks:s.loader.getChunkStatesAt(d,p.east,p.north,p.height).map((c:any)=>({id:c.chunkId,state:c.state,colliders:c.runtime.colliders,blockers:c.runtime.blockers}))},front:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('front-r2/')).map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked}))};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain,saved=s.presence.restoredWorldFoot,scope=s.loader.getSpatialScopeAt(d,p.east,p.north,p.height);return {pose:{...p},domain:d,rev:s.presence.domainRevisionValue,id:s.presence.id,restoreJoin:s.restoreJoin,restoredWorldFoot:saved?{...saved}:null,groundTrace:s.groundTrace,worldGroundReady:s.worldGroundReady,groundingMode:s.groundingMode,streamedDomain:s.streamedDomain,pendingWorkset:s.pendingWorkset,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),status:s.presence.currentStatus,cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,log:s.log,restoreSupport:{scope,authored:s.support.queryAuthoredWalk({east:p.east,north:p.north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),savedAuthored:saved?s.support.queryAuthoredWalk({east:saved.east,north:saved.north,standH:saved.height,radius:.27,maxStep:.43,domainId:d}):null,near:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:.89,domainId:d}),savedExact:saved?s.support.query({east:saved.east,north:saved.north,heightH:saved.height+.12,maxDrop:.24,domainId:d}):null,savedScope:saved?s.loader.getSpatialScopeAt(d,saved.east,saved.north,saved.height):null,lower:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:12,domainId:d}),chunks:s.loader.getChunkStatesAt(d,p.east,p.north,p.height).map((c:any)=>({id:c.chunkId,state:c.state,colliders:c.runtime.colliders,blockers:c.runtime.blockers}))},front:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('front-r2/')).map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked}))};});
  const motion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
  async function face(yaw:number){
@@ -111,7 +111,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  }
  try{
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Mountain-Approach',{waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
+  await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');
   if(staged){
     const stages=[[250,185],[280,195],[310,210],[340,225],[370,240],[400,250],[430,255],[460,255],[480,255]];
@@ -143,8 +143,14 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     finally{evidence.stationAuthority={accepted:match()??null,last:townFeet.slice(-4)};}
   }
   await page.waitForTimeout(400);await page.reload({waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
-  evidence.restored=await read();evidence.restoreGroundTrace=evidence.restored.groundTrace;expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
+  await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
+  evidence.restored=await read();evidence.restoreGroundTrace=evidence.restored.groundTrace;
+  expect(evidence.restored.restoreJoin).toMatchObject({domain:'town',revision:evidence.restored.rev,restored:true});
+  expect(Math.hypot(evidence.restored.restoreJoin.foot.east-522.5,evidence.restored.restoreJoin.foot.north-355.5)).toBeLessThan(.03);
+  expect(Math.abs(evidence.restored.restoreJoin.foot.height-26)).toBeLessThan(.03);
+  expect(evidence.restored.worldGroundReady).toBe(true);
+  expect(evidence.restored.restoreSupport.savedExact?.topH).toBe(26);
+  expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
   // Both lower cabin exit approaches must resolve to the deck, not the hillside.
   await plan({east:524.45,north:351.9,height:26},true);
   evidence.deck=await page.evaluate(()=>[524.45,527.55].map(east=>{
