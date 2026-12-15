@@ -202,6 +202,22 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     await page.keyboard.press('e');
     await expect.poll(async()=> (await cable()).cableHeight,{timeout:10000,message:'real cable-wheel interaction must move host repair state'}).toBeGreaterThan(heightBefore);
     evidence.cableWheel.afterOnePlayerAction=await cable();
+    // Alignment advances by discrete ordinary E interactions (not a held
+    // key/repeat); enforce the server's per-action 240 ms cadence.
+    for(let lift=1;lift<8;lift++){
+      const beforeLift=(await cable()).cableHeight;
+      await page.waitForTimeout(300);await page.keyboard.press('e');
+      await expect.poll(async()=> (await cable()).cableHeight,{timeout:10000,message:`ordinary E lift ${lift+1} must advance host cable state`}).toBeGreaterThan(beforeLift);
+    }
+    await expect.poll(async()=> (await cable()).cableAligned,{timeout:10000}).toBe(true);
+    for(let turn=0;turn<3;turn++){
+      await expect.poll(async()=> (await cable()).cableTurns,{timeout:10000}).toBe(turn);
+      await page.waitForTimeout(300);await page.keyboard.press('e');
+      await expect.poll(async()=> (await cable()).cableTurns,{timeout:10000,message:`ordinary E turn ${turn+1} must advance the host reducer`}).toBe(turn+1);
+    }
+    evidence.cableWheel.afterAlignmentAndTurns=await cable();
+    expect(evidence.cableWheel.afterAlignmentAndTurns.cableAligned).toBe(true);
+    expect(evidence.cableWheel.afterAlignmentAndTurns.cableTurns).toBe(3);
   }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }finally{evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, unresolvedAuthoritativeRestore, findReadyDomainPortal, withinPortalReach, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
+import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, unresolvedAuthoritativeRestore, canGroundFromPendingWorkset, findReadyDomainPortal, withinPortalReach, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
 import { DomainTransitionWorksets } from '../../../src/client/engine/world/domain-transition-worksets';
 
 const portal: DomainPortalBinding = { portalId: 'original-summit-sky', fromDomain: 'summit', toDomain: 'sky',
@@ -58,6 +58,8 @@ test('unresolved authoritative restore holds only the exact saved domain-foot un
  const saved={east:522.51,north:355.5,height:26,yaw:1.23};
  const mode=hostGroundingMode('town',0,true);
  assert.deepEqual(unresolvedAuthoritativeRestore(mode,'town','town',saved,false),saved);
+ assert.equal(canGroundFromPendingWorkset(mode,'town','town',saved,false),false,'a generic workset landing cannot replace an unresolved accepted host checkpoint');
+ assert.equal(canGroundFromPendingWorkset(mode,'town','town',saved,true),true);
  assert.equal(unresolvedAuthoritativeRestore(mode,'town','town',saved,true),undefined);
  assert.equal(unresolvedAuthoritativeRestore(mode,'mountain','town',saved,false),undefined);
  assert.equal(unresolvedAuthoritativeRestore(hostGroundingMode('town',0,false),'town','town',saved,false),undefined);

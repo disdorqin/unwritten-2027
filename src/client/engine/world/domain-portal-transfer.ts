@@ -112,6 +112,12 @@ export function unresolvedAuthoritativeRestore(mode: HostGroundingMode, domain: 
   return { ...restoredFoot };
 }
 
+/** A generic streamed landing must never supersede an unresolved host checkpoint. */
+export function canGroundFromPendingWorkset(mode: HostGroundingMode, domain: string,
+  restoredDomain: string, restoredFoot: DomainFoot2D | undefined, groundReady: boolean): boolean {
+  return unresolvedAuthoritativeRestore(mode, domain, restoredDomain, restoredFoot, groundReady) === undefined;
+}
+
 /** Validate an authored portal, prepare its predicted target workset, then
  * request the existing server authority. Rejection/transport failure cancels
  * only this speculative target; acceptance is committed by the normal

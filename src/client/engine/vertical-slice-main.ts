@@ -138,7 +138,7 @@ import {createOriginalFirstMineDeepWorksArt,originalMineCutRoot} from './world/o
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
-import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, createPortalHudLookup, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, unresolvedAuthoritativeRestore, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
+import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, createPortalHudLookup, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, unresolvedAuthoritativeRestore, canGroundFromPendingWorkset, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import {createHostWarmupOwner} from './rendering/host-warmup-owner';
@@ -2034,7 +2034,8 @@ async function main(): Promise<void> {
           firstFallSettling=undefined;recoveringAuthority=true;input.release();presence.recoverAuthority();
         }
       }
-      if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
+      const restored=unresolvedAuthoritativeRestore(groundingMode,presence.currentDomain,streamedDomain,presence.restoredWorldFoot,worldGroundReady);
+      if (canGroundFromPendingWorkset(groundingMode,presence.currentDomain,streamedDomain,presence.restoredWorldFoot,worldGroundReady)&&!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
         const landingH = certifiedPortalFoot(presence.currentDomain, sim.pose);
         if (landingH !== undefined) {
           portalLease?.commit({domainId: presence.currentDomain, ...sim.pose});
@@ -2052,7 +2053,6 @@ async function main(): Promise<void> {
         }
       }
       if (!firstFallSettling && townVisualReady && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady) {
-        const restored=unresolvedAuthoritativeRestore(groundingMode,presence.currentDomain,streamedDomain,presence.restoredWorldFoot,worldGroundReady);
         if(restored){
           // Never let a temporary client V/S streaming gap apply gravity to a
           // host-restored checkpoint. Keep the accepted foot until its exact
