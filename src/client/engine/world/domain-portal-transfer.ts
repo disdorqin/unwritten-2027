@@ -101,6 +101,17 @@ export function resolveHostGrounding(mode: HostGroundingMode, exact: () => numbe
   return height !== undefined && Number.isFinite(height) ? height : undefined;
 }
 
+/** Keep a server-restored checkpoint fixed while its exact client support is
+ * still streaming. A temporary V/S miss must not turn an accepted deck into a
+ * local gravity drop before the same checkpoint can be certified. */
+export function unresolvedAuthoritativeRestore(mode: HostGroundingMode, domain: string,
+  restoredDomain: string, restoredFoot: DomainFoot2D | undefined, groundReady: boolean): DomainFoot2D | undefined {
+  if (mode !== 'authoritative' || groundReady || domain !== restoredDomain || !restoredFoot ||
+      !Number.isFinite(restoredFoot.east) || !Number.isFinite(restoredFoot.north) ||
+      !Number.isFinite(restoredFoot.height)) return undefined;
+  return { ...restoredFoot };
+}
+
 /** Validate an authored portal, prepare its predicted target workset, then
  * request the existing server authority. Rejection/transport failure cancels
  * only this speculative target; acceptance is committed by the normal

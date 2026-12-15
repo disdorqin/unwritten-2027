@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, findReadyDomainPortal, withinPortalReach, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
+import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, unresolvedAuthoritativeRestore, findReadyDomainPortal, withinPortalReach, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
 import { DomainTransitionWorksets } from '../../../src/client/engine/world/domain-transition-worksets';
 
 const portal: DomainPortalBinding = { portalId: 'original-summit-sky', fromDomain: 'summit', toDomain: 'sky',
@@ -53,6 +53,15 @@ test('restored checkpoint never falls back to another floor, even on revision ze
   for (const mode of [hostGroundingMode('town', 1, false), hostGroundingMode('sky', 0, false), hostGroundingMode('town', NaN, true)]) {
     assert.equal(resolveHostGrounding(mode, () => {throw Error('unresolved checkpoint');}, () => {throw Error('forbidden spawn');}), undefined);
   }
+});
+test('unresolved authoritative restore holds only the exact saved domain-foot until support is ready',()=>{
+ const saved={east:522.51,north:355.5,height:26,yaw:1.23};
+ const mode=hostGroundingMode('town',0,true);
+ assert.deepEqual(unresolvedAuthoritativeRestore(mode,'town','town',saved,false),saved);
+ assert.equal(unresolvedAuthoritativeRestore(mode,'town','town',saved,true),undefined);
+ assert.equal(unresolvedAuthoritativeRestore(mode,'mountain','town',saved,false),undefined);
+ assert.equal(unresolvedAuthoritativeRestore(hostGroundingMode('town',0,false),'town','town',saved,false),undefined);
+ assert.equal(unresolvedAuthoritativeRestore(mode,'town','town',{...saved,height:NaN},false),undefined);
 });
 test('target S failure releases speculative destination without sending authority request', async () => {
   const worksets = new DomainTransitionWorksets();
