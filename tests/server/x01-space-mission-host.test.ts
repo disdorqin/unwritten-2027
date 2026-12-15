@@ -6,6 +6,7 @@ import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createX01SpaceMissionHost} from '../../tools/voxel-tavern/town-blockout/x01-space-mission-host';
+import {assistedPilot} from '../../tools/asset-pipeline/import-source/sky-space-core/combat.ts';
 
 const dir=mkdtempSync(join(tmpdir(),'uw-x01-host-')),id='a'.repeat(32),other='b'.repeat(32);
 const contact=(principal=id)=>Object.freeze({principalId:principal,domainId:'weiyang-hub',domainRevision:4,connected:true,fresh:true});
@@ -130,10 +131,10 @@ test('X01 departure authority: only an earned guest standing at the mounted cons
  }finally{rmSync(d,{recursive:true,force:true});}
 });
 
-test('X01 campaign victory is the only expedition unlock, and it is per guest',async()=>{
+test('X01 reducer victory persists per guest and is the only expedition unlock',async()=>{
  const d=mkdtempSync(join(tmpdir(),'uw-x01-campaign-'));
  try{
-  const host=createX01SpaceMissionHost({dir:d});
+  let host=createX01SpaceMissionHost({dir:d});
   // No mission at all: nothing unlocks.
   assert.equal(host.read(id),undefined);
   const record=host.authorizeDeparture(id,request,1000)!;
@@ -144,6 +145,26 @@ test('X01 campaign victory is the only expedition unlock, and it is per guest',a
   assert.equal(state.arena.mission.battle.outcome,'active');
   // A foreign guest without a mission never reads a cleared campaign.
   assert.equal(host.read(other),undefined);
+  // Drive the production reducer with bounded, schema-valid pilot inputs.
+  // assistedPilot is only a deterministic test driver; this is not player
+  // gameplay or a substitute for the browser campaign acceptance.
+  for(let sequence=1;sequence<=6000;sequence++){
+   const current=host.read(id)!;
+   if(current.arena.terminal)break;
+   const raw=assistedPilot(current.arena.mission.battle);
+   const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
+   const vector=(v:{x:number;y:number;z:number})=>({x:clamp(v.x),y:clamp(v.y),z:clamp(v.z)});
+   assert.equal(host.mountedSpaceMission.action(c,{action:'controls',missionId:record.missionId,sequence,
+    pilot:{move:vector(raw.move),turn:vector(raw.turn),fire:raw.fire}},1000+sequence*50),true);
+   assert.equal(host.mountedSpaceMission.tick(c,1000+sequence*50),true);
+  }
+  assert.equal(host.read(id)!.arena.mission.battle.outcome,'victory','the actual reducer must produce the gate-bearing terminal result');
+  const victory=host.read(id)!;
+  host.dispose();
+  host=createX01SpaceMissionHost({dir:d});
+  assert.equal(host.read(id)!.arena.mission.battle.outcome,'victory','terminal journal survives host restart');
+  assert.deepEqual(host.read(id),victory);
+  assert.equal(host.admit(id,()=>true),false,'victory must not mint a second ship/departure');
   // The unlock rule the policy applies: a durable accepted mission whose
   // reduced outcome is victory, read for that principal only.
   const unlocked=(principal:string,from:string,to:string)=>{
@@ -151,10 +172,9 @@ test('X01 campaign victory is the only expedition unlock, and it is per guest',a
    if(!planets.has(from)&&!planets.has(to))return false;
    try{return host.read(principal)?.arena.mission.battle.outcome==='victory';}catch{return false;}
   };
-  assert.equal(unlocked(id,'weiyang-hub','alien-red-landing'),false,'an active mission is not a victory');
+  assert.equal(unlocked(id,'weiyang-hub','alien-red-landing'),true,'earned victory opens the first landing gate');
   assert.equal(unlocked(other,'weiyang-hub','alien-red-landing'),false);
   assert.equal(unlocked(id,'town','west'),false,'unrelated pairs never unlock');
-  void c;
   host.dispose();
  }finally{rmSync(d,{recursive:true,force:true});}
 });

@@ -541,3 +541,9 @@
 - Confirmed the X01 camera used a fixed world-Z offset. Once the player rotated the ship, the camera stayed behind the old world axis, so turning could leave the player looking nose-on or lose chase orientation. Camera offset now rotates with the accepted player ship quaternion; the aim point remains the authoritative player position. No movement, mission or authority behavior changed.
 - Validation: focused PlayCanvas scene regression PASS 1/1 (`run-6178ed16717b4503a664a3f48c0774b1`, scratch removed); it turns the accepted ship 90° and asserts camera chase moves from Z to X. Managed `node tools/run.mjs check` PASS (`run-cb9086dda2da4332a4024755d9674f5b`, scratch removed). Full browser campaign and real flight visual check remain OPEN.
 - No deployment/cutover/merge/release. 本轮已读 Muse 新文件：无新增。
+
+## 2026-12-15 Luna batch 53 — durable X01 reducer victory regression (OPEN)
+
+- Strengthened the existing X01 host regression, which previously only defined a local `unlocked()` rule while leaving the accepted mission active. The test now drives the production durable host/reducer to terminal victory with bounded valid pilot inputs, restarts the host and verifies the exact victory journal survives, rejects duplicate admission, and checks the first landing gate is per-principal and victory-only. `assistedPilot` is explicitly a deterministic test driver, not evidence of normal player gameplay.
+- Managed focused run `run-625f207752d44c8ea8b47bbe81155897`: 6/6 PASS; 24.3s victory-loop test, `scratch_removed=true`, `cleanup_error=null`. Natural player piloting, first planet landing/walk/facility/return/reconnect remain OPEN; no gameplay acceptance inferred from this reducer test.
+- No deployment/cutover/merge/release. 本轮已读 Muse 新文件：无新增。
