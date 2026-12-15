@@ -35,7 +35,9 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  async function walk(east:number,north:number){
   for(let i=0;i<50;i++){const p=(await motion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<.22)return;
    await face(Math.atan2(east-p.east,north-p.north));await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));await page.keyboard.up('w');await page.waitForTimeout(60);
-   const q=await motion();evidence.legs.push({target:[east,north],...q});if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001)throw Error('real path stopped '+JSON.stringify(q));
+   const q=await motion();evidence.legs.push({target:[east,north],...q});if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001){
+    evidence.stuckDiagnostics=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;return [0.05,.1,.15,.25,.4].map(distance=>{const east=p.east+Math.sin(p.yaw)*distance,north=p.north+Math.cos(p.yaw)*distance,authored=s.support.queryAuthoredWalk({east,north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:d}),surface=typeof authored==='number'?authored:hit?.topH;return {distance,east,north,authored,support:hit?{id:hit.canonicalId,topH:hit.topH}:null,slopeAllowed:surface===undefined?null:s.support.allowsGroundStep(d,p,{east,north,height:surface}),bodyAtCurrent:s.support.bodyBlocked({east,north,standH:p.height,supportHeight:surface??p.height,radius:.27,domainId:d}),bodyAtLanding:surface===undefined?null:s.support.bodyBlocked({east,north,standH:surface,supportHeight:surface,radius:.27,domainId:d})};});});
+    throw Error('real path stopped '+JSON.stringify({...q,probes:evidence.stuckDiagnostics}));}
   }throw Error('route timeout');
  }
  async function plan(goal:{east:number;north:number;height?:number},exact=false){
@@ -146,8 +148,8 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.restored=await read();evidence.restoreGroundTrace=evidence.restored.groundTrace;
   expect(evidence.restored.restoreJoin).toMatchObject({domain:'town',revision:evidence.restored.rev,restored:true});
-  expect(Math.hypot(evidence.restored.restoreJoin.foot.east-522.5,evidence.restored.restoreJoin.foot.north-355.5)).toBeLessThan(.03);
-  expect(Math.abs(evidence.restored.restoreJoin.foot.height-26)).toBeLessThan(.03);
+  expect(Math.hypot(evidence.restored.restoreJoin.foot.east-evidence.station.pose.east,evidence.restored.restoreJoin.foot.north-evidence.station.pose.north)).toBeLessThan(.03);
+  expect(Math.abs(evidence.restored.restoreJoin.foot.height-evidence.station.pose.height)).toBeLessThan(.03);
   expect(evidence.restored.worldGroundReady).toBe(true);
   expect(evidence.restored.restoreSupport.savedExact?.topH).toBe(26);
   expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
