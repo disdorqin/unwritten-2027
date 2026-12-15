@@ -10,10 +10,10 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
  test.setTimeout(120000);
  const a=await browser.newContext(),b=await browser.newContext({hasTouch:true,viewport:{width:1000,height:700}});
  const pa=await a.newPage(),pb=await b.newPage();
- const errors:string[]=[],httpErrors:string[]=[],pilotFrames:string[]=[];
+ const errors:string[]=[],httpErrors:string[]=[],pilotFrames:string[]=[],interactionFrames:string[]=[];
  for(const p of [pa,pb]){
   p.on('pageerror',e=>errors.push(String(e)));
-  p.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload==='string'&&/"kind":"(?:flight|sky-wing|space-mission)-action"/.test(f.payload))pilotFrames.push(f.payload);}));
+  p.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload!=='string')return;try{const m=JSON.parse(f.payload);if(/"kind":"(?:flight|sky-wing|space-mission)-action"/.test(f.payload))pilotFrames.push(f.payload);if(m.type==='event'||m.type==='world-domain-transfer'||m.type==='space-mission-depart')interactionFrames.push(f.payload);}catch{}}));
   p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+r.url())});
  }
  const out=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(out,{recursive:true});
@@ -61,6 +61,14 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   await expect(pb.locator('#legacy-pilot-controls')).toBeHidden();
   await expect(pa.locator('#space-mission-status')).toBeHidden();
   await expect(pb.locator('#space-mission-status')).toBeHidden();
+  await pa.locator('#app-canvas').click({position:{x:600,y:300}});
+  await expect.poll(async()=>(await info(pa))?.active).toBe(true);
+  const emptyBefore=(await info(pa))!;
+  await pa.keyboard.press('e');await pa.waitForTimeout(250);
+  const emptyAfter=(await info(pa))!;
+  evidence.emptyGroundE={before:emptyBefore.pose,after:emptyAfter.pose,label:await pa.locator('#scene-interact').textContent(),visible:await pa.locator('#scene-interact').isVisible()};
+  expect(Math.hypot(emptyAfter.pose.east-emptyBefore.pose.east,emptyAfter.pose.north-emptyBefore.pose.north)).toBeLessThan(.01);
+  expect(interactionFrames).toEqual([]);
   await pa.keyboard.press('Digit3');expect(pilotFrames).toEqual([]);
   // Select a short real traversable segment at the server-issued checkpoint.
   // Use actual support and body clearance, never mutate pose to reach it.
@@ -119,11 +127,11 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   evidence.touchAir=await info(pb);
   await expect.poll(async()=>(await info(pb))?.pose.grounded,{timeout:7000}).toBe(true);
   evidence.after={aa:await info(pa),bb:await info(pb),direction,ground};
-  expect(errors).toEqual([]);expect(httpErrors).toEqual([]);expect(pilotFrames).toEqual([]);
+  expect(errors).toEqual([]);expect(httpErrors).toEqual([]);expect(pilotFrames).toEqual([]);expect(interactionFrames).toEqual([]);
  }finally{
   evidence.final={aa:await info(pa).catch(()=>null),bb:await info(pb).catch(()=>null)};
   await writeFile(resolve(out,'d-a02-mounted-host-smoke.json'),JSON.stringify({evidence,errors,httpErrors,pilotFrames},null,2));
-  console.log('D_A02_MOUNTED_HOST '+JSON.stringify({evidence,errors,httpErrors,pilotFrames}));
+  console.log('D_A02_MOUNTED_HOST '+JSON.stringify({evidence,errors,httpErrors,pilotFrames,interactionFrames}));
   await a.close();await b.close();
  }
 });
