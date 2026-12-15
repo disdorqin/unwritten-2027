@@ -143,8 +143,12 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
    const ship=byActor.get('player')?.entity;
    if(!ship)return false;
    const p=ship.getLocalPosition();
-   // Chase from behind and above the player hull in the same reduced frame.
-   camera.setPosition(new Vec3(p.x,p.y+CAMERA_BACK_M*.35,p.z+CAMERA_BACK_M));
+   // Chase from behind and above in the ship's orientation frame. A fixed
+   // world-Z camera becomes a nose-on spectator as soon as the pilot turns.
+   const rotation=ship.getLocalRotation();
+   const back=rotation.transformVector(new Vec3(0,0,CAMERA_BACK_M));
+   const above=rotation.transformVector(new Vec3(0,CAMERA_BACK_M*.35,0));
+   camera.setPosition(new Vec3(p.x+back.x+above.x,p.y+back.y+above.y,p.z+back.z+above.z));
    camera.lookAt(new Vec3(p.x,p.y,p.z));
    return true;
   },

@@ -108,6 +108,9 @@ test('X01 scene mounts the exact pinned hulls, issues a matching lease and follo
   assert.equal(scene.applyCamera(camera),true);
   const cam=camera.getPosition();
   assert.ok(cam.z>0.5&&cam.y>0.5,String(cam));
+  const turned=projection({actors:p.actors.map(a=>a.id==='player'?{...a,orientation:{x:0,y:Math.SQRT1_2,z:0,w:Math.SQRT1_2}}:a)});
+  assert.equal(scene.update(turned,1/60),true);assert.equal(scene.applyCamera(camera),true);
+  const turnedCam=camera.getPosition();assert.ok(turnedCam.x>20&&Math.abs(turnedCam.z)<1,String(turnedCam));
   // A terminal outcome still owns its lease; only the identity changes it.
   assert.ok(scene.lease({...p,outcome:'victory'}));
 
