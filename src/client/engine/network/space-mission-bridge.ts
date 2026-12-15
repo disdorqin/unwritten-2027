@@ -9,6 +9,11 @@ export type SpaceMissionPresentation=Readonly<{
  domainId:string;domainRevision:number;missionId:string;shipId:string;generation:number;departureEventId:string;inputSequence:number;hostTick:number;missionTick:number;
  outcome:'active'|'victory'|'defeat';role:'expedition';fuel:number;body:Readonly<{frame:'uw-system-01';position:SpaceMissionVector;velocity:SpaceMissionVector;orientation:Quaternion;angularVelocity:SpaceMissionVector}>;actors:readonly Actor[];bolts:readonly Bolt[];wave:number
 }>;
+export function spaceMissionDepartureOffer(o:{enabled:boolean;domain:string;anchor:Readonly<{east:number;north:number;height:number}>|undefined;foot:Readonly<{east:number;north:number;height:number}>;worldGroundReady:boolean;grounded:boolean;certified:boolean}){
+ return o.enabled&&o.domain==='weiyang-hub'&&!!o.anchor&&o.worldGroundReady&&o.grounded&&o.certified&&
+  [o.anchor.east,o.anchor.north,o.anchor.height,o.foot.east,o.foot.north,o.foot.height].every(Number.isFinite)&&
+  Math.hypot(o.anchor.east-o.foot.east,o.anchor.north-o.foot.north,o.anchor.height-o.foot.height)<=3;
+}
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const id=(v:unknown):v is string=>typeof v==='string'&&/^[a-zA-Z0-9_.:-]{1,128}$/.test(v);
 const nat=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;

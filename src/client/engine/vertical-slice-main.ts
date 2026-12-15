@@ -79,6 +79,7 @@ import {createTownChatHud} from './player/town-chat-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud, createSpaceMissionInput } from './player/space-mission-input';
+import { spaceMissionDepartureOffer } from './network/space-mission-bridge';
 import { createX01MissionScene } from './space/x01-mission-scene';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
@@ -1479,6 +1480,9 @@ async function main(): Promise<void> {
       const frame=readWeiyangElevator();
       return weiyangElevatorOffers(frame,sim.pose,worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('weiyang-hub',sim.pose)!==undefined);
     };
+    const eligibleSpaceMissionDeparture=()=>spaceMissionDepartureOffer({enabled:presence.spaceMissionDepartable,domain:presence.currentDomain,
+      anchor:presence.spaceMissionConsoleAnchor,foot:sim.pose,worldGroundReady,grounded:sim.pose.grounded,
+      certified:certifiedPortalFoot('weiyang-hub',sim.pose)!==undefined});
     const elevatorHud=createWeiyangElevatorHud(intent=>presence.requestLegacyTransport({kind:'weiyang-elevator',intent}),()=>input.release());
     host.deferCleanup(()=>{elevatorArt.dispose();elevatorHud.dispose();});
     const dreamRoot=()=>loader.getSlot(originalSkyChunk)?.mounted?.roots.find(r=>r.name===originalSkyChunk+'.scene');
@@ -1560,6 +1564,10 @@ async function main(): Promise<void> {
         }).catch(error => say(state, '入口异常：' + String(error)));
         return true;
       }
+      if(eligibleSpaceMissionDeparture()){
+        if(presence.requestSpaceDeparture())say(state,'远征出发请求已发送，等待服务端裁定…');
+        return true;
+      }
       const zodiac=eligibleZodiac();
       if(zodiac){
         const {action,id,revision}=zodiac.intent;
@@ -1594,9 +1602,6 @@ async function main(): Promise<void> {
       }
       // Launch only from the exhibition console domain; the authority still
       // re-checks the certified foot, the earned orbital read and the console.
-      if(event.isTrusted&&presence.spaceMissionDepartable){
-        if(presence.requestSpaceDeparture()){say(state,'远征出发请求已发送，等待服务端裁定…');event.preventDefault();return;}
-      }
       if (triggerInteraction()) event.preventDefault();
     };
     window.addEventListener('keydown', interactDown);
@@ -2308,6 +2313,7 @@ async function main(): Promise<void> {
         const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
         const tourOffer=(!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!pendingTransferDomain&&!state.domainWorksets.pending)?presence.tourOffer:undefined;
+        const missionDeparture=canInteract&&eligibleSpaceMissionDeparture();
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
         const liftOffers=eligibleWeiyangElevator();
@@ -2323,7 +2329,7 @@ async function main(): Promise<void> {
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
-          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
+          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : missionDeparture?'E · 远征出发':zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
         paintInteraction(label,winch?.turns);
       }
       if(tripHud&&tripLabel&&tripProgress){

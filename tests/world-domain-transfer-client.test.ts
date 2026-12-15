@@ -65,3 +65,17 @@ test('accepted transfer response must match the exact requested domain', async (
   assert.equal(client.pending(), 0);
   assert.equal(JSON.parse(sent[0]!).targetDomain, 'mountain');
 });
+
+test('X01 console approach is read-only transfer metadata for the matching hub, never another domain',async()=>{
+ const client=createWorldDomainTransferClient(()=>true,{requestId:()=> 'world-xfer-hub-0001',timeoutMs:100});
+ const pending=client.request('weiyang-hub'),anchor={east:254,north:209.1,height:0};
+ assert.deepEqual(client.receive({type:'world-domain-transfer-result',requestId:'world-xfer-hub-0001',kind:'accepted',domain:'weiyang-hub',revision:2,
+  landing:{east:256,north:218,height:0,yaw:0},spaceMissionConsoleAnchor:anchor}),
+  {kind:'accepted',requestId:'world-xfer-hub-0001',domain:'weiyang-hub',revision:2,landing:{east:256,north:218,height:0,yaw:0},spaceMissionConsoleAnchor:anchor});
+ await pending;
+ const away=createWorldDomainTransferClient(()=>true,{requestId:()=> 'world-xfer-away-0001',timeoutMs:100}),next=away.request('town');
+ assert.deepEqual(away.receive({type:'world-domain-transfer-result',requestId:'world-xfer-away-0001',kind:'accepted',domain:'town',revision:3,
+  landing:{east:223,north:180,height:12,yaw:0},spaceMissionConsoleAnchor:anchor}),
+  {kind:'accepted',requestId:'world-xfer-away-0001',domain:'town',revision:3,landing:{east:223,north:180,height:12,yaw:0}});
+ await next;
+});

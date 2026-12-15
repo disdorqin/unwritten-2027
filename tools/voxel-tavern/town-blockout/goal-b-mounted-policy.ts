@@ -54,5 +54,6 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
   }):undefined;
  return {...service.policy,createGoalBTransport,prepareAcceptedDomains:service.prepareAcceptedDomains,
   ...(x01?{mountedSpaceMission:x01.mountedSpaceMission}:{}),
+  ...(x01?{spaceMissionConsoleAnchor:()=>{try{return service.expedition.hubSurvey()?.console;}catch{return undefined;}}}:{}),
   ...(spaceMissionDepart?{spaceMissionDepart}:{})};
 }

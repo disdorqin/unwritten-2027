@@ -85,6 +85,7 @@ export interface SelfJoinInfo {
   worldRevision: number;
   worldResumeToken?: string;
   restoredWorldFoot?: PresencePose;
+  spaceMissionConsoleAnchor?:Readonly<{east:number;north:number;height:number}>;
   epochMs?: number;
   fireworks: boolean;
   bell: boolean;
@@ -206,6 +207,8 @@ export class FormalPresenceClient {
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
   private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
+  private spaceMissionConsole?:Readonly<{east:number;north:number;height:number}>;
+  get spaceMissionConsoleAnchor(){return this.spaceMissionConsole?{...this.spaceMissionConsole}:undefined;}
 
   // Authoritative cable-line repair frames. The server is the only writer;
   // this client mirrors the last frame per line for the repair HUD.
@@ -701,6 +704,7 @@ export class FormalPresenceClient {
         this.workshop.clear();
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        this.spaceMissionConsole=reply.domain==='weiyang-hub'&&reply.spaceMissionConsoleAnchor?{...reply.spaceMissionConsoleAnchor}:undefined;
         this.zodiac.join(this.domain,this.domainRevision);
         this.skyDream.reset(this.domain,this.domainRevision);
         this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
@@ -930,6 +934,10 @@ export class FormalPresenceClient {
     this.zodiac.join(this.domain,this.domainRevision);
     this.skyDream.reset(this.domain,this.domainRevision);
     this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
+    const missionConsole=message.spaceMissionConsoleAnchor as {east?:unknown;north?:unknown;height?:unknown}|undefined;
+    this.spaceMissionConsole=message.spaceMissionSupported===true&&missionConsole&&typeof missionConsole==='object'&&
+      [missionConsole.east,missionConsole.north,missionConsole.height].every(v=>typeof v==='number'&&Number.isFinite(v))
+      ?{east:missionConsole.east as number,north:missionConsole.north as number,height:missionConsole.height as number}:undefined;
     if(this.spaceMission.locked())this.publishReady=false;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
@@ -951,6 +959,7 @@ export class FormalPresenceClient {
       worldRevision: this.domainRevision,
       worldResumeToken: this.worldResumeToken,
       restoredWorldFoot: this.restoredFoot ? { ...this.restoredFoot } : undefined,
+      spaceMissionConsoleAnchor:this.spaceMissionConsole?{...this.spaceMissionConsole}:undefined,
       epochMs: typeof message.epochMs === 'number' ? message.epochMs : undefined,
       fireworks: message.fireworks === true,
       bell: message.bell === true,

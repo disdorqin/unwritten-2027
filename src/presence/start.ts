@@ -186,6 +186,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(cablePolicy?.skyDreamGeometry?{skyDreamGeometry:cablePolicy.skyDreamGeometry}:{}),
     ...(cablePolicy?.mountedSpaceMission?{mountedSpaceMission:cablePolicy.mountedSpaceMission}:{}),
     ...(cablePolicy?.spaceMissionDepart?{mountedSpaceDepart:cablePolicy.spaceMissionDepart}:{}),
+    ...(cablePolicy?.spaceMissionConsoleAnchor?{spaceMissionConsoleAnchor:cablePolicy.spaceMissionConsoleAnchor}:{}),
     ...(undergroundInventory&&cablePolicy?.craterWorkshop?{craterWorkshop:{...cablePolicy.craterWorkshop,inventory:undergroundInventory,dawnEpoch:townNight!.dawnEpoch!}}:{}),
     ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),

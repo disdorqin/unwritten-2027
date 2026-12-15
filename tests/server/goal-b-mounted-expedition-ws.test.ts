@@ -34,6 +34,7 @@ test('GD02 original tower to ship and six planetary landings and returns through
   ledger=createAnonymousGuestLedger(dir,{secureCookie:false});
   server=await createPresenceServer({host:'127.0.0.1',port:0,now:()=>now,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',
    worldDomainEndpoints:[{path:'/presence-red-test',domainId:red}],anonymousGuest:ledger,mountedGuestMotion:service.policy.mountedGuestMotion,
+   spaceMissionConsoleAnchor:()=>service.expedition.hubSurvey()?.console,
    resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,policies:service.policy.worldTransferPolicies,principalForPeer:()=>undefined,authenticatedPrincipal:true}),connectionLog(){}});
  };
  const base=()=> 'http://127.0.0.1:'+server!.address().port;
@@ -63,6 +64,7 @@ test('GD02 original tower to ship and six planetary landings and returns through
   assert.equal(service.expedition.ready(hub),false);
   allow=true;
   const arrived=await transfer(hub,'gd-open-s1');assert.equal(arrived.kind,'accepted',JSON.stringify(arrived));assert.equal(arrived.revision,2);seq++;
+  assert.deepEqual(arrived.spaceMissionConsoleAnchor,service.expedition.hubSurvey()?.console,'accepted hub transfer carries the read-only console offer point');
   assert.ok(service.expedition.atDockingApproach(arrived.landing));
   let p:Foot=arrived.landing,metres=0,steps=0;
   async function walk(d:string,e:number,n:number){

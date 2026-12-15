@@ -5,7 +5,7 @@ export type WorldDomainTransferLanding = Readonly<{
   east: number; north: number; height: number; yaw: number;
 }>;
 export type WorldDomainTransferReply =
-  | Readonly<{ kind: 'accepted'; requestId: string; domain: string; revision: number; landing: WorldDomainTransferLanding }>
+  | Readonly<{ kind: 'accepted'; requestId: string; domain: string; revision: number; landing: WorldDomainTransferLanding; spaceMissionConsoleAnchor?:Readonly<{east:number;north:number;height:number}> }>
   | Readonly<{ kind: 'rejected'; requestId: string; reason: string }>;
 export type WorldDomainTransferRequest = Readonly<{ requestId: string; targetDomain: string }>;
 
@@ -19,6 +19,10 @@ const finiteLanding = (value: unknown): value is WorldDomainTransferLanding => {
   if (!value || typeof value !== 'object') return false;
   const point = value as Record<string, unknown>;
   return [point.east, point.north, point.height, point.yaw].every(v => typeof v === 'number' && Number.isFinite(v));
+};
+const finiteAnchor=(value:unknown):value is Readonly<{east:number;north:number;height:number}>=>{
+  if(!value||typeof value!=='object')return false;const p=value as Record<string,unknown>;
+  return [p.east,p.north,p.height].every(v=>typeof v==='number'&&Number.isFinite(v));
 };
 
 /**
@@ -78,7 +82,8 @@ export function createWorldDomainTransferClient(
         return settle({ kind: 'rejected', requestId: result.requestId, reason: 'domain-mismatch' });
       }
       const accepted = { kind: 'accepted' as const, requestId: result.requestId, domain: result.domain,
-        revision: result.revision as number, landing: { ...result.landing } };
+        revision: result.revision as number, landing: { ...result.landing },
+        ...(result.domain==='weiyang-hub'&&finiteAnchor(result.spaceMissionConsoleAnchor)?{spaceMissionConsoleAnchor:{...result.spaceMissionConsoleAnchor}}:{}) };
       try {
         if (validate && validate(accepted) !== true) {
           return settle({ kind: 'rejected', requestId: result.requestId, reason: 'invalid-accepted-result' });

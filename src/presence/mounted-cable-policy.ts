@@ -60,6 +60,8 @@ export type MountedCablePolicy=Readonly<{
  mountedSpaceMission?:import('./mounted-space-mission.js').MountedSpaceMissionRuntime;
  /** Production X01 departure authority; absent means the launch action is not offered. */
  spaceMissionDepart?:(principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}})=>boolean;
+ /** Read-only approach used to offer X01 on the same keyboard/touch interaction path. */
+ spaceMissionConsoleAnchor?:()=>Foot|undefined;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;
  supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
  undergroundRuntime?:MountedUndergroundRuntime;

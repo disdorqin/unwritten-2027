@@ -169,6 +169,8 @@ type Options = {
   /** Production X01 departure authority. Returns true only after it has written
    * the durable departure and admitted the mission for this exact guest. */
   mountedSpaceDepart?:(principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}})=>boolean;
+ /** Read-only current mounted console approach; never grants departure. */
+ spaceMissionConsoleAnchor?:()=>Readonly<{east:number;north:number;height:number}>|undefined;
   readCableStationScene?:import('./mounted-cable-policy.js').ReadCableStationScene;
   readCableDockOffer?:import('./mounted-cable-policy.js').ReadCableDockOffer;
   resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
@@ -2024,7 +2026,8 @@ export async function createPresenceServer(options: Options = {}) {
         }
         return { type: 'world-domain-transfer-result', requestId, kind: 'accepted',
           domain: targetDomain, revision: peer.worldRevision,
-          landing: { east: landing.east, north: landing.north, height: landing.height, yaw: landing.yaw } };
+          landing: { east: landing.east, north: landing.north, height: landing.height, yaw: landing.yaw },
+          ...(targetDomain==='weiyang-hub'?(()=>{try{const a=options.spaceMissionConsoleAnchor?.();return a&&[a.east,a.north,a.height].every(Number.isFinite)?{spaceMissionConsoleAnchor:a}:{};}catch{return {};}})():{}) };
       });
     } catch (error) {
       reply = { type: 'world-domain-transfer-result', requestId, kind: 'rejected',
@@ -2764,6 +2767,7 @@ export async function createPresenceServer(options: Options = {}) {
       // accepted owner snapshot in one of these domains. Older viewers
       // ignore this additive field; it grants no permission.
       ...(peer.guestPrincipal&&spaceRuntime?{spaceMissionSupported:true,spaceMissionActive:spaceBlocks(peer)}:{}),
+      ...(peer.guestPrincipal&&spaceRuntime?(()=>{try{const a=options.spaceMissionConsoleAnchor?.();return a&&[a.east,a.north,a.height].every(Number.isFinite)?{spaceMissionConsoleAnchor:a}:{};}catch{return {};}})():{}),
       ...(peer.guestPrincipal ? {protectedTransportDomains:[
         ...(mountedFlight?['mountain']:[]),
         ...(mountedGoalB?['sky','weiyang-hub']:[]),

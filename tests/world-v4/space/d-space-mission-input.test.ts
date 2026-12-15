@@ -3,8 +3,20 @@ import {test} from 'node:test';
 import {createSpaceMissionInput,spaceMissionSceneReady,spaceMissionHud,type SpaceMissionSceneLease} from '../../../src/client/engine/player/space-mission-input';
 import type {SpaceMissionPresentation} from '../../../src/client/engine/network/space-mission-bridge';
 import type {SpaceMissionPilot} from '../../../src/presence/mounted-space-mission';
+import {spaceMissionDepartureOffer} from '../../../src/client/engine/network/space-mission-bridge';
 
 const z={x:0,y:0,z:0},q={...z,w:1};
+test('X01 launch affordance requires the live hub console, certified grounded foot and server support',()=>{
+ const base={enabled:true,domain:'weiyang-hub',anchor:{east:254,north:209.1,height:0},foot:{east:254,north:209.1,height:0},worldGroundReady:true,grounded:true,certified:true};
+ assert.equal(spaceMissionDepartureOffer(base),true);
+ assert.equal(spaceMissionDepartureOffer({...base,domain:'town'}),false);
+ assert.equal(spaceMissionDepartureOffer({...base,enabled:false}),false);
+ assert.equal(spaceMissionDepartureOffer({...base,foot:{east:257.01,north:209.1,height:0}}),false);
+ assert.equal(spaceMissionDepartureOffer({...base,worldGroundReady:false}),false);
+ assert.equal(spaceMissionDepartureOffer({...base,grounded:false}),false);
+ assert.equal(spaceMissionDepartureOffer({...base,certified:false}),false);
+ assert.equal(spaceMissionDepartureOffer({...base,anchor:undefined}),false);
+});
 const makeOwner=():SpaceMissionPresentation=>({domainId:'weiyang-hub',domainRevision:1,missionId:'m1',shipId:'s1',generation:1,departureEventId:'d1',outcome:'active',inputSequence:0,hostTick:10,missionTick:1,role:'expedition',fuel:12,body:{frame:'uw-system-01',position:z,velocity:z,orientation:q,angularVelocity:z},actors:[{id:'player',role:'expedition',team:'allied',position:z,orientation:q,shield:7,hull:20}],bolts:[],wave:1});
 function setup(){
  let owner:SpaceMissionPresentation|undefined=makeOwner(),scene:SpaceMissionSceneLease|undefined={...owner,ready:()=>true},allowed=true,releases=0;
