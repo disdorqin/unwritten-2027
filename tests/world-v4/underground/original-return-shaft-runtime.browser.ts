@@ -1,4 +1,4 @@
-import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
+import {Application,Color,Entity,StandardMaterial,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {ContainerRegistry,type LoadKey} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../../src/client/engine/player/walk-sim';
@@ -42,7 +42,25 @@ export async function runOriginalReturnShaft(){
     check(Math.abs(pose.height-row.height)<1e-10&&Math.abs(actual-row.height)<1e-4&&v.hatch.enabled===row.hatch&&v.guard.enabled===row.guard&&v.gates.every((g,i)=>g.enabled===row.gates[i]),'source clock visual mismatch '+JSON.stringify({row,actual,pose}));
    }
    const view=async(e:number,n:number,h:number,look:Vec3)=>{camera.setPosition(e,h,-n);camera.lookAt(look);await capture();const frame=await capture();check(frame.draws>0&&frame.pixels.some((p,i)=>p!==blank[i]),'blank shaft view');return frame};
-   v.apply('up',0);const a=m.geometry.lower,lower=await view(a.east,a.north,a.height+1.6,new Vec3(m.geometry.axis.east,a.height+1,-m.geometry.axis.north));
+   v.apply('up',0);const a=m.geometry.lower,look=new Vec3(m.geometry.axis.east,a.height+1,-m.geometry.axis.north),lower=await view(a.east,a.north,a.height+1.6,look);
+   const mineRoot=staged.parent.findByName('original-return-mine-cut') as Entity;
+   const mineComponents=mineRoot.findComponents('render') as RenderComponent[];
+   const mineInstance=mineComponents.flatMap(r=>r.meshInstances??[])[0];
+   const sourceMaterial=mineInstance?.material;
+   const mineMaterialAudit=sourceMaterial instanceof StandardMaterial?{type:sourceMaterial.constructor.name,name:sourceMaterial.name,useLighting:sourceMaterial.useLighting,
+    useMetalness:sourceMaterial.useMetalness,metalness:sourceMaterial.metalness,gloss:sourceMaterial.gloss,
+    diffuse:[sourceMaterial.diffuse.r,sourceMaterial.diffuse.g,sourceMaterial.diffuse.b],
+    emissive:[sourceMaterial.emissive.r,sourceMaterial.emissive.g,sourceMaterial.emissive.b],
+    diffuseMap:!!sourceMaterial.diffuseMap,normalMap:!!sourceMaterial.normalMap,lightMap:!!sourceMaterial.lightMap}:undefined;
+   let materialTrial:{changedPixelFraction:number;png:string}|undefined;
+   if(sourceMaterial instanceof StandardMaterial&&mineInstance){
+    const candidate=sourceMaterial.clone();candidate.gloss=0;candidate.metalness=0;candidate.specular.set(0,0,0);candidate.update();mineInstance.material=candidate;
+    try{const frame=await view(a.east,a.north,a.height+1.6,look);let changed=0;
+     for(let i=0;i<lower.pixels.length;i+=4)if(Math.max(Math.abs(lower.pixels[i]!-frame.pixels[i]!),Math.abs(lower.pixels[i+1]!-frame.pixels[i+1]!),Math.abs(lower.pixels[i+2]!-frame.pixels[i+2]!))>8)changed++;
+     materialTrial={changedPixelFraction:changed/(lower.pixels.length/4),png:canvas.toDataURL('image/png')};
+    }finally{mineInstance.material=sourceMaterial;candidate.destroy();}
+   }
+   if(!mineMaterialAudit)throw Error('missing mine material audit');
    v.apply('up',.5);const midY=v.cage.getPosition().y,mid=await view(m.geometry.axis.east+.1,m.geometry.axis.north,midY+1.6,new Vec3(m.geometry.axis.east+.8,midY+.9,-m.geometry.axis.north));
    v.apply('up',1);const b=m.geometry.upper,upper=await view(b.east,b.north,b.height+1.6,new Vec3(m.geometry.axis.east,b.height+1,-m.geometry.axis.north));
    // Check decoded V rather than merely source geometry or a box. Only the
@@ -147,7 +165,7 @@ export async function runOriginalReturnShaft(){
      const a=route[i],b=route[j];linkViews.push((await view(a.east,a.north,a.height+1.6,new Vec3(b.east,b.height+1,-b.north))).draws);
     }
    }finally{releaseLink();containers.disposeInstance(poolContainer,poolEntity);containers.release(poolKey);containers.unload(poolKey)}
-   const stats={renderer,renders:renders.length,clock:clock.length,maxError,views:[lower.draws,mid.draws,upper.draws],holeRays,topResidual,floorSamples,maxFloorResidual,metres,frames,upperFrames,upperMetres,maxUpperResidual,linkFrames,linkMetres,fallFrames,linkSamples,maxLinkResidual,linkViews,blocked:0,authority:'none'};
+   const stats={renderer,renders:renders.length,clock:clock.length,maxError,views:[lower.draws,mid.draws,upper.draws],holeRays,topResidual,floorSamples,maxFloorResidual,metres,frames,upperFrames,upperMetres,maxUpperResidual,linkFrames,linkMetres,fallFrames,linkSamples,maxLinkResidual,linkViews,mineMaterialAudit,materialTrial,blocked:0,authority:'none'};
    staged.release();await capture();check(support.diagnostics.analyticSurfaces===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===roots,'return retirement leaked');
    const extraBuffers=[...device.buffers].filter(b=>!buffers.has(b)),extraTextures=[...device.textures].filter(t=>!textures.has(t));
    // Actual second preparation: partial S conflict must roll back only the

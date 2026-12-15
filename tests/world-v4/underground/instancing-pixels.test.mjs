@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createServer} from 'node:http';import {readFile,stat} from 'node:fs/promises';
+import {createServer} from 'node:http';import {readFile,stat,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';import {build} from 'esbuild';import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -207,7 +207,9 @@ test('actual WebGL2 original first shaft visual and source clock',{timeout:18000
 }));
 test('actual WebGL2 original B C return shaft visual and source clock',{timeout:180000},async()=>{
  const p=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
- await withBrowser(async(page,missing)=>{const result=await page.evaluate(()=>window.runOriginalReturnShaft());console.log('C_ORIGINAL_RETURN_SHAFT '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.clock,502);assert.equal(result.extraTextures,0);assert.ok(result.extraBuffers<=1);assert.deepEqual(missing,[])},new Map([['/models/world-v4/legacy/c-original-return-room-policy-r1.json',{bytes:p,type:'application/json'}]]));
+ await withBrowser(async(page,missing)=>{const result=await page.evaluate(()=>window.runOriginalReturnShaft());
+  assert.ok(result.materialTrial);if(process.env.DEVSPACE_PHASE_EVIDENCE_DIR){const out=path.join(process.env.DEVSPACE_PHASE_EVIDENCE_DIR,'evidence');await mkdir(out,{recursive:true});await writeFile(path.join(out,'mine-rough-material-trial.png'),Buffer.from(result.materialTrial.png.split(',')[1],'base64'));}
+  delete result.materialTrial.png;console.log('C_ORIGINAL_RETURN_SHAFT '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.clock,502);assert.equal(result.extraTextures,0);assert.ok(result.extraBuffers<=1);assert.deepEqual(missing,[])},new Map([['/models/world-v4/legacy/c-original-return-room-policy-r1.json',{bytes:p,type:'application/json'}]]));
 });
 test('actual WebGL2 D fixed original sky core and C source policy routes',{timeout:180000},async()=>{
  const uri='/models/world-v4/sky/original-core-r1/original-core.glb',policyUri='/models/world-v4/legacy/c-original-sky-core-policy-r1.json';
