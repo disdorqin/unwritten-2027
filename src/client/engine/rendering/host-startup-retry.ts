@@ -12,7 +12,12 @@ export async function retryHostStartup<T>(run:(remainingMs:number)=>Promise<T>,o
   catch(e){
    // Never retry cancellation, driver error, or an unproven GPU fence.
    if(attempt>=3||options.signal.aborted||!options.guard()||
-     !(e instanceof Error)||e.message!=='prewarm draw set changed; retry with current workset')throw e;
+     !isCoveredDrawSetChanged(e))throw e;
   }
  }
+}
+
+/** A streamed instance replacement invalidates this warm candidate, not the playable world. */
+export function isCoveredDrawSetChanged(error:unknown):boolean{
+ return error instanceof Error&&error.message==='prewarm draw set changed; retry with current workset';
 }

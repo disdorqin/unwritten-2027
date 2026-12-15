@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {retryHostStartup} from '../../src/client/engine/rendering/host-startup-retry';
+import {retryHostStartup,isCoveredDrawSetChanged} from '../../src/client/engine/rendering/host-startup-retry';
 const changed=()=>Error('prewarm draw set changed; retry with current workset');
+test('streamed draw-set replacement invalidates a warm candidate, not the playable world',()=>{
+ assert.equal(isCoveredDrawSetChanged(changed()),true);
+ assert.equal(isCoveredDrawSetChanged(Error('GPU fence failed')),false);
+ assert.equal(isCoveredDrawSetChanged('prewarm draw set changed; retry with current workset'),false);
+});
 test('startup re-plans after transient growth with one bounded wall deadline',async()=>{
  let n=0,t=0;
  const ms:number[]=[];

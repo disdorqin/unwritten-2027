@@ -72,6 +72,7 @@ import {createTerrainGrid} from '../../../tools/voxel-tavern/town-blockout/terra
 import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
+import { isCoveredDrawSetChanged } from './rendering/host-startup-retry';
 import { InputBridge, releaseOnTouchRotation, reloadCachedTouchHost, acceptsGameplayKey, admitWalkKey } from './player/input';
 import {createCraterWorkshopHud} from './player/crater-workshop-hud';
 import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
@@ -2274,7 +2275,7 @@ async function main(): Promise<void> {
                 state.startupPrewarm={status:'ready',steps:result.prewarm.steps.length,wallMs:performance.now()-started,result};
               }).catch(error=>{
                 state.startupPrewarm={status:'failed',steps:state.startupPrewarm?.steps??0,wallMs:performance.now()-started,error:String(error)};
-                if(!disposed){showStartupRecovery();say(state,'图形预热候选未通过，等待实际世界画面：'+String(error));}
+                if(!disposed&&!isCoveredDrawSetChanged(error)){showStartupRecovery();say(state,'图形预热未完成：'+String(error));}
               }).finally(()=>{
                 clearTimeout(timer);coveredWarmAbort=undefined;end();closeCover();
                 if(!disposed){adaptiveBudget.resetWindow();sampler.reset();renderDiag(state);}
