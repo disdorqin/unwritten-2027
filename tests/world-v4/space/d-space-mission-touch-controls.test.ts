@@ -13,7 +13,7 @@ class Button{
  fire(type:string,event:Record<string,unknown>){for(const fn of this.handlers.get(type)??[])fn(event);}
  replaceWith(){}
 }
-const codes=['KeyA','KeyW','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'];
+const codes=['KeyA','KeyW','KeyS','KeyD','KeyR','KeyF','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyZ','KeyX','Space'];
 test('mobile flight buttons hold only while the accepted scene is active and release on cancellation/teardown',()=>{
  const buttons=codes.map(code=>new Button(code));let touch=true;
  const root={hidden:true,querySelectorAll:()=>buttons,remove(){}} as unknown as HTMLElement;

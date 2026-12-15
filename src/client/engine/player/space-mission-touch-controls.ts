@@ -1,6 +1,6 @@
 /** Small held-key adapter for touch screens. Visibility is controlled by the
  * caller's authoritative scene lease; this element never grants mission input. */
-const codes=['KeyA','KeyW','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'] as const;
+const codes=['KeyA','KeyW','KeyS','KeyD','KeyR','KeyF','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyZ','KeyX','Space'] as const;
 export function createSpaceMissionTouchControls(root:HTMLElement|null,input:{keyDown:(code:string)=>boolean;keyUp:(code:string)=>boolean},touch:()=>boolean){
  if(!root)return {update(_active:boolean){},destroy(){}};
  const container=root;
