@@ -19,7 +19,7 @@ test('X01 preview query cannot create mission state or arm the formal scene', as
     }
   }));
 
-  await page.goto('/?backend=webgl2&prewarm=off&x01-scene=preview&diag=1', { waitUntil: 'domcontentloaded' });
+  await page.goto('/?backend=webgl2&x01-scene=preview&diag=1', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#loading-cover')).toBeHidden({ timeout: 60000 });
   await expect.poll(() => page.evaluate(() => {
     const state = (window as any).__uw4Slice;
@@ -40,6 +40,8 @@ test('X01 preview query cannot create mission state or arm the formal scene', as
       fakeActor: slice.host.app.root.findByName('uw-x01-actor-player') !== null,
       hudHidden: document.querySelector<HTMLElement>('#space-mission-status')?.hidden ?? true,
       inputActive: slice.input.state.active,
+      startupPrewarm: slice.startupPrewarm ?? null,
+      falseWarmupWarning: document.body.innerText.includes('图形预热候选未通过'),
     };
   });
   expect(state.context).toBe(true);
@@ -51,6 +53,9 @@ test('X01 preview query cannot create mission state or arm the formal scene', as
   expect(state.scene?.lease).toBe(false);
   expect(state.fakeActor).toBe(false);
   expect(state.hudHidden).toBe(true);
+  if (state.startupPrewarm?.error?.includes('prewarm draw set changed; retry with current workset')) {
+    expect(state.falseWarmupWarning).toBe(false);
+  }
   expect(missionFrames).toEqual([]);
   expect(errors).toEqual([]);
   expect(badResponses).toEqual([]);
