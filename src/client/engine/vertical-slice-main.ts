@@ -79,6 +79,7 @@ import {createTownChatHud} from './player/town-chat-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud, createSpaceMissionInput, spaceMissionSceneReady } from './player/space-mission-input';
+import { createSpaceMissionTouchControls } from './player/space-mission-touch-controls';
 import { spaceMissionDepartureOffer } from './network/space-mission-bridge';
 import { createX01MissionScene } from './space/x01-mission-scene';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
@@ -1211,6 +1212,10 @@ async function main(): Promise<void> {
       send:pilot=>presence.controlSpaceMission(pilot)===true,
       release:()=>presence.releaseSpaceMission()===true,
     });
+    const touchPointer=matchMedia('(pointer: coarse)');
+    const missionTouchControls=createSpaceMissionTouchControls(document.getElementById('space-mission-controls'),missionInput,
+      ()=>touchPointer.matches);
+    host.deferCleanup(()=>missionTouchControls.destroy());
     const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
       allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
     const onPilotKeyDown=(e:KeyboardEvent)=>{
@@ -2112,6 +2117,8 @@ async function main(): Promise<void> {
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
+      missionTouchControls.update(presence.spaceMissionLocked&&!coverActive&&!disposed&&!document.hidden&&!recoveringAuthority&&!deviceWasLost&&
+        spaceMissionSceneReady(presence.spaceMissionPresentation,missionScene.lease(presence.spaceMissionPresentation)));
       warmMountain(presence.currentDomain,sim.pose);
       const wingLanding=presence.currentDomain==='sky'?presence.protectedArrival:undefined;
       if(normalMountain&&wingLanding&&!mountainAbort.signal.aborted){

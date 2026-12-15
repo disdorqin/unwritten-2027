@@ -68,6 +68,11 @@
     .touch-hint, #touch-stick-feedback, #touch-reticle { display:none; }
     #touch-stick-feedback, #touch-reticle { position:fixed; pointer-events:none; z-index:9; }
     #underground-trip, #space-mission-status { position:fixed; left:50%; bottom:calc(90px + var(--safe-bottom)); transform:translateX(-50%); z-index:12; width:max-content; max-width:min(360px,84vw); padding:13px 17px; background:#fff9ebf5; border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); color:var(--ink); font-size:14px; line-height:1.55; pointer-events:none; white-space:pre-line; }
+    #space-mission-controls { position:fixed; inset:auto 14px calc(20px + var(--safe-bottom)); z-index:15; display:grid; grid-template-columns:repeat(4,minmax(54px,68px)); grid-template-rows:repeat(3,54px); gap:7px; justify-content:space-between; pointer-events:none; touch-action:none; }
+    #space-mission-controls[hidden] { display:none; }
+    #space-mission-controls button { border:1px solid #ffffff85; border-radius:16px; background:#10233ddd; color:#fff8e8; font:700 18px system-ui; box-shadow:0 4px 14px #0006; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; }
+    #space-mission-controls button[data-space-code="Space"] { grid-column:4; grid-row:1 / span 3; background:#7b5736ed; font-size:14px; }
+    @media (pointer:fine) { #space-mission-controls { display:none !important; } }
     #underground-trip progress { width:100%; height:8px; accent-color:var(--leaf); margin-top:8px; }
     #shaft-winch { position:fixed; left:50%; bottom:calc(90px + var(--safe-bottom)); transform:translateX(-50%); z-index:12; border-color:#d0a45e; padding:13px 18px; font-size:15px; }
     #legacy-pilot-controls { position:fixed; right:calc(18px + var(--safe-right)); bottom:calc(112px + var(--safe-bottom)); z-index:12; border:1px solid var(--line); border-radius:17px; padding:11px; background:#fff9ebf5; color:var(--ink); font-size:13px; box-shadow:var(--shadow); }
@@ -156,6 +161,13 @@
   <button id="shaft-winch" type="button" aria-label="长按转动首井绞盘" hidden></button>
   <div id="legacy-pilot-controls" hidden><span class="desktop-hint">W/S 俯仰 · A/D 转向</span><span class="touch-hint">左摇杆操控飞行</span><br /><button type="button" data-throttle="off"><span class="desktop-hint">1 </span>滑翔</button><button type="button" data-throttle="cruise"><span class="desktop-hint">2 </span>巡航</button><button type="button" data-throttle="full"><span class="desktop-hint">3 </span>全功率</button></div>
   <aside id="space-mission-status" role="status" hidden></aside>
+  <nav id="space-mission-controls" aria-label="宇宙飞船触屏控制" hidden>
+    <button type="button" data-space-code="KeyA" aria-label="左移">◀</button><button type="button" data-space-code="KeyW" aria-label="前进">▲</button>
+    <button type="button" data-space-code="KeyS" aria-label="后退">▼</button><button type="button" data-space-code="KeyD" aria-label="右移">▶</button>
+    <button type="button" data-space-code="ArrowLeft" aria-label="左转">↶</button><button type="button" data-space-code="ArrowRight" aria-label="右转">↷</button>
+    <button type="button" data-space-code="ArrowUp" aria-label="抬头">⤴</button><button type="button" data-space-code="ArrowDown" aria-label="低头">⤵</button>
+    <button type="button" data-space-code="Space" aria-label="开火">开火</button>
+  </nav>
   <button id="desktop-enter" type="button" disabled>正在准备游戏…</button>
   <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
   <div id="game-fullscreen-status" role="status" hidden></div>
