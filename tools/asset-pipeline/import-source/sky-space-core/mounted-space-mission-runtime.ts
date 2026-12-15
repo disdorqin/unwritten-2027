@@ -59,7 +59,9 @@ export function createMountedSpaceMissionRuntime(port:MountedSpaceMissionPort):M
   return port.commit(c.principalId,s,{...s,arena:r.state},r.events,{kind:'tick',packet});
  }
  return {
-  blocksMotion(c:SpaceMissionContact){return !!read(c);},action,tick,
+  // A durable terminal result releases the player's world movement owner;
+  // the journal remains available for campaign unlock and reconnect.
+  blocksMotion(c:SpaceMissionContact){const s=read(c);return !!s&&!s.arena.terminal;},action,tick,
   snapshot(c:SpaceMissionContact){
    const s=read(c);if(!s)return;
    const b=s.arena.mission.battle,f=s.arena.flight;

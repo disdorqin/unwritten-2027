@@ -78,7 +78,7 @@ import { createPilotHud, createSceneInteractionHud } from './player/scene-intera
 import {createTownChatHud} from './player/town-chat-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
-import { spaceMissionHud, createSpaceMissionInput } from './player/space-mission-input';
+import { spaceMissionHud, createSpaceMissionInput, spaceMissionSceneReady } from './player/space-mission-input';
 import { spaceMissionDepartureOffer } from './network/space-mission-bridge';
 import { createX01MissionScene } from './space/x01-mission-scene';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
@@ -1037,6 +1037,11 @@ async function main(): Promise<void> {
       originalTourArtReady:()=>!!originalTourArtFor(host.app.root),
       observeOriginalTourClock:(ms,receipt)=>{originalTourArtFor(host.app.root)?.observe(ms,receipt);},
       allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
+      // FormalPresenceClient fails closed without this callback. Keep the
+      // public wire action behind the same mounted, identity-matched scene
+      // lease as the local pilot-input controller.
+      allowSpaceMissionControl:projection=>presence.spaceMissionLocked&&!coverActive&&!disposed&&!document.hidden&&
+        !recoveringAuthority&&!deviceWasLost&&spaceMissionSceneReady(projection,missionScene.lease(projection)),
       // Both launch offers require a live authority packet and a certified foot.
       allowLegacyTransport: action=>action==='controls'?pilotControlsAllowed():
         action.kind==='weiyang-elevator'?eligibleWeiyangElevator().some(a=>sameElevatorIntent(a,action.intent)):
@@ -1180,6 +1185,7 @@ async function main(): Promise<void> {
     // issues a lease; without a mounted, identity-matched lease the pilot input
     // stays unarmed, so a snapshot alone can never authorize flight.
     const missionScene=createX01MissionScene(host.app,containers,e=>say(state,'宇宙场景未就绪：'+String(e)));
+    let announcedMissionTerminal='';
     host.deferCleanup(()=>missionScene.dispose());
     // Space controls never reuse the walking keys: they are captured only while
     // the accepted mission owns input and a matching scene lease is mounted.
@@ -2369,7 +2375,14 @@ async function main(): Promise<void> {
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
       // Accepted mission state owns the view and the input while it is active.
       const projection=presence.spaceMissionPresentation;
-      if(missionScene.update(projection,dt)&&presence.spaceMissionLocked){
+      if(projection&&projection.outcome!=='active'){
+        missionScene.clear();
+        const terminalKey=projection.missionId+':'+projection.outcome;
+        if(announcedMissionTerminal!==terminalKey){
+          announcedMissionTerminal=terminalKey;
+          say(state,projection.outcome==='victory'?'X01胜利已保存；远征权限已开放，返回未央枢纽可继续行星探索。':'X01任务已结束；已返回未央枢纽，可继续游览。');
+        }
+      }else if(missionScene.update(projection,dt)&&presence.spaceMissionLocked){
         missionScene.applyCamera(camera);
         if(missionInput.armed())missionInput.update();
       }else missionInput.sync();

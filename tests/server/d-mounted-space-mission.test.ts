@@ -66,6 +66,8 @@ test('accepted mounted combat reaches terminal once, with actual impacts and ord
  const end=f.states.get(owner)!;assert.ok(end.arena.terminal);assert.equal(end.arena.flight.tick-100,end.arena.mission.battle.tick);
  assert.ok(f.events.some(e=>e.event.kind==='impact'));assert.equal(f.events.filter(e=>e.event.kind==='terminal').length,1);assert.equal(new Set(f.events.map(e=>e.eventId)).size,f.events.length);
  assert.ok(f.events.every(e=>e.owner===owner&&e.hostTick===100+e.event.tick));assert.equal(f.runtime.tick(c,400000),false);assert.equal(f.states.get(owner),end);
+ assert.equal(f.runtime.blocksMotion(c),false,'server-persisted terminal outcome returns the guest to world walking');
+ assert.equal(f.runtime.action(c,{action:'controls',missionId:end.identity.header.missionId,sequence:end.inputSequence+1,pilot:{move:zero,turn:zero,fire:false}},400050),false,'terminal mission cannot accept more pilot input');
  console.log('D22_MOUNTED_TERMINAL '+JSON.stringify({outcome:end.arena.mission.battle.outcome,ticks:end.arena.mission.battle.tick,events:f.events.length,playerHits:end.arena.mission.battle.playerHits,fixtureHullAndCAS:true}));
 });
 test('snapshot bridge denies stale/wrong generation and never releases walking on expiry',()=>{

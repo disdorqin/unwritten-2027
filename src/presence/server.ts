@@ -2782,7 +2782,10 @@ export async function createPresenceServer(options: Options = {}) {
     }));
     if(trainLocked(peer)){try{tourPort(peer,true);}catch{/* restore remains locked on failure */}}
     publishSkyDream(peer);
-    const space=spaceContext(peer);if(space&&spaceBlocks(peer))publishSpaceMission(peer,space);
+    // Publish an existing terminal receipt on resume too: it is no longer a
+    // movement lock, but the client still needs the durable victory/defeat to
+    // suppress a duplicate launch offer and show the right campaign state.
+    const space=spaceContext(peer);if(space)publishSpaceMission(peer,space);
     if (photo && !photo.ended && wallNow() < photo.invite.captureAt - plazaPhotoLockMs) send(peer, JSON.stringify(photo.invite));
     const bellEvent = bellStateEvent();
     if (bellEvent) send(peer, JSON.stringify(bellEvent));

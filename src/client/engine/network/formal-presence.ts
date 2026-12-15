@@ -388,7 +388,7 @@ export class FormalPresenceClient {
   get spaceMissionLocked(){return this.spaceMission.locked();}
   /** Affordance only: the authority re-checks the certified foot, the earned
   // orbital read and the mounted console before anything is written. */
-  get spaceMissionDepartable(){return this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked();}
+  get spaceMissionDepartable(){return this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked()&&this.spaceMission.terminal()===undefined;}
   requestSpaceDeparture(){
    if(!this.spaceMissionDepartable||!this.haveId||this.domain!=='weiyang-hub'||this.guestHandshake.mode()!=='persistent'||
      this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
