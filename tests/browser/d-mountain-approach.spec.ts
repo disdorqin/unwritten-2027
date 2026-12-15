@@ -9,11 +9,15 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  test.setTimeout(245000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const staged=process.env.UW4_MOUNTAIN_STAGED==='1';
- const evidence:any={legs:[],routes:[],errors:[],http:[]};
+ const evidence:any={legs:[],routes:[],errors:[],http:[],hostFoot:[],motionStatus:[]};
  const town=defaultPresenceWorldDomains.find(d=>d.id==='town')!;
  const townFeet:{east:number;north:number;height:number}[]=[];
  if(staged)page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
-  if(typeof payload==='string'||payload[0]!==candidateFootPrefix)return;
+  if(typeof payload==='string'){
+   try{const m=JSON.parse(payload);if(m.type==='world-domain-foot')evidence.hostFoot.push(m);if(m.type==='world-domain-motion-status')evidence.motionStatus.push(m);}catch{}
+   return;
+  }
+  if(payload[0]!==candidateFootPrefix)return;
   const a=readCandidateFoot(payload);
   if(!a||a.revision!==0||a.record.id!==evidence.start?.id)return;
   const foot=presenceLocalFootToWorld(town,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
@@ -21,7 +25,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  }));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,rev:s.presence.domainRevisionValue,id:s.presence.id,restoredWorldFoot:s.presence.restoredWorldFoot?{...s.presence.restoredWorldFoot}:null,groundTrace:s.groundTrace,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),status:s.presence.currentStatus,cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,log:s.log,front:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('front-r2/')).map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked}))};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain,scope=s.loader.getSpatialScopeAt(d,p.east,p.north,p.height);return {pose:{...p},domain:d,rev:s.presence.domainRevisionValue,id:s.presence.id,restoredWorldFoot:s.presence.restoredWorldFoot?{...s.presence.restoredWorldFoot}:null,groundTrace:s.groundTrace,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),status:s.presence.currentStatus,cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,log:s.log,restoreSupport:{scope,authored:s.support.queryAuthoredWalk({east:p.east,north:p.north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),near:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:.89,domainId:d}),lower:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:12,domainId:d}),chunks:s.loader.getChunkStatesAt(d,p.east,p.north,p.height).map((c:any)=>({id:c.chunkId,state:c.state,colliders:c.runtime.colliders,blockers:c.runtime.blockers}))},front:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('front-r2/')).map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked}))};});
  const motion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
  async function face(yaw:number){
@@ -60,15 +64,16 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     }return p;
    };
    const step=exact?.5:3,key=(i:number,j:number)=>i+','+j,start={i:0,j:0,p:origin as P,g:0,f:dist(origin,goal),prev:null as string|null};
+   const wheelLeg=exact&&goal.east===483&&goal.north===424.5;
    const nodes=new Map<string,typeof start>([['0,0',start]]),open=new Set(['0,0']),closed=new Set<string>();
    let end:string|undefined,finish:P|undefined;
-   while(open.size&&closed.size<20000){
+   while(open.size&&closed.size<(wheelLeg?70000:20000)){
     let best='',cost=Infinity;for(const k of open){const q=nodes.get(k)!;if(q.f<cost){cost=q.f;best=k}}
     const cur=nodes.get(best)!;open.delete(best);closed.add(best);
     if(dist(cur.p,goal)<(exact?2:9)){const p=seg(cur.p,goal);if(p&&(goal.height===undefined||Math.abs(p.height-goal.height)<.08)){end=best;finish=p;break}}
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
      const i=cur.i+di,j=cur.j+dj,k=key(i,j),east=origin.east+i*step,north=origin.north+j*step;
-     if(closed.has(k)||(exact?(east<505||east>540||north<315||north>370):(east<80||east>610||north<110||north>400)))continue;
+     if(closed.has(k)||(exact?(wheelLeg?(east<470||east>540||north<315||north>440):(east<505||east>540||north<315||north>370)):(east<80||east>610||north<110||north>400)))continue;
      const g=cur.g+step*Math.hypot(di,dj);if(g>=(nodes.get(k)?.g??Infinity))continue;
      const p=seg(cur.p,{east,north});if(!p)continue;
      nodes.set(k,{i,j,p,g,f:g+dist(p,goal)*1.05,prev:best});open.add(k);
@@ -172,6 +177,26 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await page.waitForTimeout(2400);await page.keyboard.press('e');
   await expect.poll(async()=> (await cable()).brakePulled,{timeout:10000}).toBe(true);
   evidence.brakeAuthority={before,after:await cable(),scope:'original server, fresh contact, nine E strikes and brake'};
+  if(process.env.UW4_MOUNTAIN_CABLE==='1'){
+    // New continuation: use the same mounted collision planner, then ordinary
+    // trusted keyboard input from the accepted brake to the actual cable wheel.
+    // Capture both client pose and host-issued feet/status; local affordance is
+    // not treated as proof that the mounted host certified the repair location.
+    await plan({east:483,north:424.5},true);
+    evidence.cableWheel=await page.evaluate(()=>{
+      const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;
+      return {pose:{...p},support:{authored:s.support.queryAuthoredWalk({east:p.east,north:p.north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),
+        near:s.support.query({east:p.east,north:p.north,heightH:p.height+.43,maxDrop:.89,domainId:d}),
+        chunks:s.loader.getChunkStatesAt(d,p.east,p.north,p.height).map((c:any)=>({id:c.chunkId,state:c.state,colliders:c.runtime.colliders}))},
+        label:document.getElementById('scene-interact')?.textContent,repair:s.presence.getCableLineState(1)};
+    });
+    expect(Math.hypot(evidence.cableWheel.pose.east-483,evidence.cableWheel.pose.north-424.5)).toBeLessThan(2.25);
+    await expect(page.locator('#scene-interact')).toContainText('拉紧缆索');
+    const heightBefore=evidence.cableWheel.repair.cableHeight;
+    await page.keyboard.press('e');
+    await expect.poll(async()=> (await cable()).cableHeight,{timeout:10000,message:'real cable-wheel interaction must move host repair state'}).toBeGreaterThan(heightBefore);
+    evidence.cableWheel.afterOnePlayerAction=await cable();
+  }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{evidence.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
+ }finally{evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
 });
