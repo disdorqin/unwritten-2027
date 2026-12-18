@@ -1,0 +1,94 @@
+import { test, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+
+const eye = [223, 13.62, -180];
+const views = [
+  ...[[0, 0, -1], [90, 1, 0], [180, 0, 1], [270, -1, 0]].map(([yaw, dx, dz]) => ({
+    id: 'birth-' + yaw, eye, target: [eye[0] + dx, eye[1], eye[2] + dz],
+  })),
+  { id: 'tavern-exterior', eye: [159, 18, -246], target: [159, 20, -230] },
+  { id: 'tavern-interior', eye: [159, 17.6, -228], target: [157, 17.6, -233] },
+];
+
+test('Daot formal host baseline: fixed A cameras, unmodified render layers', async ({ page }) => {
+  test.skip(!process.env.JA02_EVIDENCE_DIR, 'Requires isolated official Presence and managed evidence directory');
+  test.setTimeout(150_000);
+  const out = resolve(process.env.JA02_EVIDENCE_DIR!);
+  await mkdir(out, { recursive: true });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.addInitScript(() => Object.defineProperty(HTMLCanvasElement.prototype, 'requestPointerLock', { value: undefined, configurable: true }));
+  const errors: string[] = [];
+  const captures: unknown[] = [];
+  const started = Date.now();
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(response.status() + ' ' + new URL(response.url()).pathname);
+  });
+  const capture = async (id: string, camera: unknown, fullPage = false) => {
+    const options = { path: resolve(out, id + '.png') };
+    const png = fullPage ? await page.screenshot(options) : await page.locator('#app-canvas').screenshot(options);
+    captures.push({ id, camera, elapsedMs: Date.now() - started, sha256: createHash('sha256').update(png).digest('hex') });
+  };
+  try {
+    await page.goto('/?backend=webgl2', { waitUntil: 'domcontentloaded' });
+    await capture('cold', null, true);
+    await expect.poll(() => page.evaluate(() => {
+      const s = (window as any).__uw4Slice;
+      return !!(s && s.sim.pose.grounded && s.presence.currentStatus === 'connected'
+        && document.getElementById('loading-cover')?.hidden && s.loader.getSlot('town-core-tavern-captured')?.mounted);
+    }), { timeout: 95_000 }).toBe(true);
+    for (const view of views) {
+      const camera = await page.evaluate(async v => {
+        const s = (window as any).__uw4Slice;
+        const app = s.host.app;
+        const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
+        const owner = (id: string) => {
+          const node = app.root.findByName(id);
+          return node ? { enabled: node.enabled, name: node.name } : null;
+        };
+        const hook = () => {
+          cam.entity.setPosition(...v.eye);
+          cam.entity.lookAt(...v.target);
+          cam.fov = 58;
+        };
+        const g = window as any;
+        if (g.__daotFixedCamera) app.off('prerender', g.__daotFixedCamera);
+        g.__daotFixedCamera = hook;
+        app.on('prerender', hook);
+        await new Promise<void>(done => app.once('frameend', done));
+        const canvas = app.graphicsDevice.canvas;
+        const gl = app.graphicsDevice.gl;
+        const renderer = gl?.getExtension('WEBGL_debug_renderer_info');
+        const culled = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
+        return {
+          worldMatrix: Array.from(cam.entity.getWorldTransform().data),
+          fov: cam.fov, horizontalFov: cam.horizontalFov, near: cam.nearClip, far: cam.farClip,
+          canvas: [canvas.width, canvas.height], dpr: devicePixelRatio,
+          backend: s.host.backend, gpu: renderer ? gl.getParameter(renderer.UNMASKED_RENDERER_WEBGL) : null,
+          phase: s.townEnvironment?.phase, pose: s.sim.pose,
+          floor: s.presence.currentDomain,
+          drawCount: (culled?.opaque?.length ?? 0) + (culled?.transparent?.length ?? 0),
+          terrain: s.loader.getSlot('town-core')?.mounted?.roots.length,
+          landmarks: s.loader.getSlot('town-landmark')?.mounted?.roots.map((r: any) => r.name),
+          tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
+          tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
+        };
+      }, view);
+      expect(camera.drawCount).toBeGreaterThan(0);
+      expect(camera.horizontalFov).toBe(false);
+      expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
+      await capture(view.id, { ...camera, intended: view });
+    }
+    expect(errors).toEqual([]);
+  } finally {
+    await page.evaluate(() => {
+      const g = window as any;
+      if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
+      delete g.__daotFixedCamera;
+    }).catch(() => {});
+    await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ entry: '/?backend=webgl2', captures, errors,
+      scope: 'official render with a diagnostic camera only, no natural traversal signoff' }, null, 2));
+  }
+});
