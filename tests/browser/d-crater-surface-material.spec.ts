@@ -30,10 +30,10 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   const length=v.getUint32(12,true);
   const gltf=JSON.parse(new TextDecoder().decode(raw.subarray(20,length+20))),a=gltf.meshes[0].primitives[0].attributes;
   const n=gltf.accessors[a.POSITION].count;
-  const buffer=mounted.roots.flatMap((r:any)=>r.findComponents('render'))
-   .flatMap((r:any)=>r.meshInstances).map((m:any)=>m.mesh?.vertexBuffer)
-   .find((vb:any)=>vb?.numVertices===n&&vb.format.elements.some((e:any)=>e.name==='NORMAL')&&
-    vb.format.elements.some((e:any)=>e.name==='COLOR'));
+  const mesh=mounted.roots.flatMap((r:any)=>r.findComponents('render'))
+   .flatMap((r:any)=>r.meshInstances).map((m:any)=>m.mesh)
+   .find((m:any)=>m?.vertexBuffer?.numVertices===n&&m.vertexBuffer.format.elements.some((e:any)=>e.name==='NORMAL')&&m.vertexBuffer.format.elements.some((e:any)=>e.name==='COLOR'));
+  const buffer=mesh?.vertexBuffer;
   Object.assign((window as any).__craterColourObservation,{uri:item.key.uri,verts:n,
    rooted:mounted.roots.map((root:any)=>({name:root.name,verts:root.findComponents('render').flatMap((r:any)=>r.meshInstances.map((m:any)=>m.mesh?.vertexBuffer?.numVertices))}))});
   if(!buffer)return;
@@ -52,12 +52,25 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    }
    results.push({semantic,sampled,bad,normalized:element.normalize});
   }
-  return {uri:item.key.uri,results,vertices:n,pose:s.sim.pose,roots:mounted.roots.length};
+  const pos=gltf.accessors[a.POSITION],pv=gltf.bufferViews[pos.bufferView],elem=buffer.format.elements.find((e:any)=>e.name==='POSITION');
+  const sourcePos=length+28+(pv.byteOffset??0)+(pos.byteOffset??0),gpuPos=new DataView(actual.buffer,actual.byteOffset,actual.byteLength);
+  const ind=gltf.accessors[gltf.meshes[0].primitives[0].indices],iv=gltf.bufferViews[ind.bufferView],ib=mesh.indexBuffer[0],indices=ib.lock();
+  const gpuInd=ArrayBuffer.isView(indices)?new DataView(indices.buffer,indices.byteOffset,indices.byteLength):new DataView(indices);
+  if(ind.componentType!==5125||gpuInd.byteLength!==ind.count*4)throw Error('unexpected crater index layout: '+gpuInd.byteLength);
+  let positionDiff=0,indexDiff=0,prefix=0;
+  for(let i=0;i<n;i+=Math.max(1,Math.floor(n/1700))){
+   for(let k=0;k<3;k++)if(gpuPos.getUint32(elem.offset+i*elem.stride+k*4,true)!==v.getUint32(sourcePos+i*(pv.byteStride??12)+k*4,true))positionDiff++;
+   prefix++;
+  }
+  const indexByte=length+28+(iv.byteOffset??0)+(ind.byteOffset??0);
+  for(let i=0;i<ind.count;i++)if(v.getUint32(indexByte+i*4,true)!==gpuInd.getUint32(i*4,true))indexDiff++;
+  return {uri:item.key.uri,results,vertices:n,geometry:{positionDiff,indexDiff,positionSamples:prefix,indexCount:ind.count},pose:s.sim.pose,roots:mounted.roots.length};
  });
  let receipt:Awaited<ReturnType<typeof collect>>;
  try{
   await expect.poll(async()=>{receipt=await collect();return !!receipt;},{timeout:36000}).toBe(true);
   expect(receipt!.results.every(x=>x.sampled>200&&x.bad===0&&x.normalized)).toBe(true);
+  expect(receipt!.geometry).toMatchObject({positionDiff:0,indexDiff:0});
   // The foot and first tile can be ready while the visible crater wall is
   // still being streamed. Wait for the real neighbouring owners for the photo.
   await expect.poll(()=>page.evaluate(()=>{
@@ -69,7 +82,18 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   expect(errors).toEqual([]);expect(http).toEqual([]);
  }finally{
   observation=await page.evaluate(()=>{const x=(window as any).__uw4Slice;
-   return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10)};}).catch(()=>null);
+   const map=new Map<string,{count:number;maximum:number}>();
+   for(const layer of x?.host.app.scene.layers.layerList??[]){
+    const c=layer.getCulledInstances(x.camera.camera.camera);
+    for(const m of [...c.opaque,...c.transparent]){
+     let node=m.node,root=node;for(let i=0;node?.parent&&i<18;i++,node=node.parent){
+      if(!node.name)continue;if(/crater|terrain|ridge|skyline|mine-cut/.test(node.name))root=node;
+     }
+     const key=layer.name+'/'+(root?.name??'<unnamed>');const row=map.get(key)??{count:0,maximum:0};
+     row.count++;row.maximum=Math.max(row.maximum,m.mesh?.vertexBuffer?.numVertices??0);map.set(key,row);
+    }
+   }
+   return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10),visible:[...map].sort((a,b)=>b[1].maximum-a[1].maximum).slice(0,40)};}).catch(()=>null);
   await mkdir(evidence,{recursive:true});
   await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')}).catch(()=>{});
   await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,resources,errors,http},null,2));
