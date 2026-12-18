@@ -38,8 +38,8 @@ function matchLiveRig(x:any,host:typeof import('../../src/client/engine/world/to
 }
 
 /** First-bed camera diagnostic only. Fresh isolated ledger seed; no natural
- * descent, fake support, clock patch, or authority granted. One browser tab,
- * one cookie and one actual 4.0 host, with the production flag off/on/off. */
+ * descent, fake support, clock patch, or authority granted. One uninterrupted
+ * authenticated session: real reload in a mine invokes survival recovery. */
 export async function runRestoredMineRockProof(page:Page,context:BrowserContext){
  // Load the real host through tsx only inside this case: its original sources
  // use Vite JSON imports that Playwright's default loader cannot load.
@@ -52,7 +52,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  await page.setViewportSize({width:1280,height:800});
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,
   url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const evidence:any={fixture:true,naturalRoute:false,clockControl:'live server clock only; require measured mine rig to match production at each arm and bound comparison to the same live weather/phase',errors:[],http:[],arms:{},stability:{}};
+ const evidence:any={fixture:true,naturalRoute:false,mode:'one uninterrupted Presence session; proof-only visual off/on/off; no navigation between arms',clockControl:'live server clock only; require measured mine rig to match production at each arm and bound comparison to the same live weather/phase',errors:[],http:[],arms:{},stability:{}};
  const responses:Response[]=[];
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{
@@ -77,7 +77,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   const vec=(v:any)=>v?[v.x,v.y,v.z]:null,rgb=(v:any)=>v?[v.r,v.g,v.b]:null;
   const rawKey={enabled:light?.enabled??null,power:light?.light?.intensity??null,
    color:rgb(light?.light?.color),position:vec(light?.getPosition()),axis:vec(light?.up),transform:vec(light?.getEulerAngles())};
-  return {domain:d,rev:s.presence.domainRevisionValue,principal:!!s.presence.id,
+  return {domain:d,rev:s.presence.domainRevisionValue,sessionId:s.presence.id??null,navEpoch:performance.timeOrigin,
    status:s.presence.currentStatus,env:{epochMs:env?.epochMs??null,dawnEpoch:env?.dawnEpoch??null,weather:env?.weather??null},
    // A disabled key is not submitted to rendering. Its raw stored settings
    // remain in evidence, but its actual contribution is explicitly zero.
@@ -88,7 +88,8 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    neighbors:['original-first-fall-bed-r1','original-lower-return-mine-cut','original-lower-return-receiving-room','original-mine-camp-recovery-r1']
     .map(id=>({id,state:s.loader.getSlot(id)?.state??null})),
    pose:{...p},join:s.restoreJoin??null,cover:!document.getElementById('loading-cover')?.hidden,
-   locked:s.presence.legacyTransportLocked,bed:hit?{id:hit.canonicalId,height:hit.topH}:null,
+   locked:s.presence.legacyTransportLocked,receipt:s.presence.protectedArrival?.receipt?.kind??null,
+   trip:s.presence.undergroundProtectedTrip?.kind??null,bed:hit?{id:hit.canonicalId,height:hit.topH}:null,
    ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),owner:mine?.state,
    source:shell?{visible:shell.m.visible,inFrame:!!shell.m.visibleThisFrame,indexed:!!shell.m.mesh.primitive[0].indexed,
     count:shell.m.mesh.primitive[0].count,meshVertices:shell.m.mesh.vertexBuffer.numVertices,matrix:Array.from(shell.r.entity.getWorldTransform().data)}:null,
@@ -97,14 +98,17 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  });
  async function shot(name:string,on:boolean){
   const before=responses.length;
-  // The read-only browser hooks exist without the diagnostic overlay.
-  await page.goto('/?backend=webgl2'+(on?'&daotMineRock=on':''),{waitUntil:'domcontentloaded'});
+  await page.evaluate(on=>{
+   const set=(window as any).__uw4Slice?.daotSetMineRockProof;
+   if(typeof set!=='function')throw new Error('loopback-only mine presentation proof hook unavailable');
+   set(on);
+  },on);
   let previous='',streak=0;
   const samples=8;
   await expect.poll(async()=>{
    await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
    const x=await read();
-   const atBed=x?.domain===bed.domainId&&x.rev===1&&x.status==='connected'&&x.ready&&x.pose.grounded&&!x.cover&&
+   const atBed=x?.domain===bed.domainId&&x.rev===1&&x.sessionId!=null&&x.status==='connected'&&x.ready&&x.pose.grounded&&!x.cover&&!x.locked&&!x.receipt&&!x.trip&&
     x.owner==='mounted'&&x.bed?.id.startsWith('original-first-bed:')&&x.source&&x.candidate===on&&x.source.visible!==on;
    const liveRig=matchLiveRig(x,rigHost);
    const settled=atBed&&x.streamedDomain===bed.domainId&&x.worldGroundReady&&!x.pendingWorkset&&
@@ -114,11 +118,15 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
     camera:x.camera,bed:x.bed,candidate:x.candidate}):'';
    streak=signature?(signature===previous?streak+1:1):0;previous=signature;
    evidence.stability[name]={streak,samples,atBed:!!atBed,scope:x?.scope,neighbors:x?.neighbors,
-    pendingWorkset:x?.pendingWorkset,lighting:x?.lighting,rawKey:x?.rawKey,env:x?.env,liveRig};
+    pendingWorkset:x?.pendingWorkset,locked:x?.locked,receipt:x?.receipt,trip:x?.trip,sessionId:x?.sessionId,
+    lighting:x?.lighting,rawKey:x?.rawKey,env:x?.env,liveRig};
    return streak;
   },{timeout:50000,intervals:[70],message:'eight real settled mine samples, complete first-bed workset and clock-authenticated production rig'}).toBe(samples);
   const x=await read();
   if(!x?.source)throw new Error('mine rock source disappeared before settled capture');
+  expect(x.locked).toBe(false);
+  expect(x.receipt).toBeNull();
+  expect(x.trip).toBeNull();
   const liveRig=matchLiveRig(x,rigHost);
   evidence.arms[name]={...x,liveRig};
   expect(liveRig,'pre-capture measured ambient and directional key must match the current real mine rig').not.toBeNull();
@@ -146,8 +154,16 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   return {...x,source:x.source,liveRig:liveRig!};
  }
  try{
+  // Never reload a mine guest between arms: that can issue an authentic
+  // reconnect-fire receipt, lock walking and disable the synchronized rig.
+  await page.goto('/?backend=webgl2&daotMineRock=proof',{waitUntil:'domcontentloaded'});
+  await expect.poll(()=>page.evaluate(()=>typeof (window as any).__uw4Slice?.daotSetMineRockProof),
+   {timeout:45000,message:'dedicated loopback mine presentation proof hook'}).toBe('function');
   const stock=await shot('stock',false),candidate=await shot('candidate',true),restored=await shot('restored',false);
+  expect(stock.sessionId).not.toBeNull();
   for(const other of [candidate,restored]){
+   expect(other.sessionId).toBe(stock.sessionId);
+   expect(other.navEpoch).toBe(stock.navEpoch);
    expect(other.pose).toEqual(stock.pose);expect(other.bed).toEqual(stock.bed);
    expect(other.source.matrix).toEqual(stock.source.matrix);
    expect(other.source.indexed).toBe(stock.source.indexed);expect(other.source.count).toBe(stock.source.count);
