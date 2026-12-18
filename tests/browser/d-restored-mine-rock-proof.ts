@@ -4,11 +4,47 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {originalMineProductionRockPin as pin} from '../../src/shared/original-mine-production-rock-pin';
 import {firstFallBed as bed} from '../../src/client/engine/world/first-fall-landing';
+import {tsImport} from 'tsx/esm/api';
+import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
+
+/** QA reads the host after rendering, while the Presence clock keeps moving.
+ * Search the preceding 70ms, at 1ms intervals, for one common rig sample.
+ * This tolerates frame scheduling and rounded palette transitions without
+ * allowing independent channel tolerances to excuse the wrong rig. */
+function matchLiveRig(x:any,host:typeof import('../../src/client/engine/world/town-environment-host')){
+ const {epochMs,dawnEpoch,weather}=x?.env??{};
+ const light=x?.lighting;
+ if(![epochMs,dawnEpoch,weather?.startedAt,weather?.nextChangeAt].every(Number.isFinite)||
+  epochMs<weather.startedAt||epochMs>=weather.nextChangeAt||
+  light?.key.enabled!==true||light.fog!=='none'||light.exposure!==1)return null;
+ const same=(actual:number[]|null,expected:number[],epsilon:number)=>actual?.length===expected.length&&
+  expected.every((v,i)=>Math.abs(v-actual[i]!)<=epsilon);
+ for(let lag=0;lag<=70;lag++){
+  const at=epochMs-lag;
+  if(at<weather.startedAt)break;
+  const rig=host.domainLightRig(x.domain,at,dawnEpoch);
+  if(!rig)continue;
+  const {ambient,key,intensity}=host.outdoorLightLevels(rig);
+  if(same(light.ambient,[ambient.r,ambient.g,ambient.b],.0001)&&
+   same(light.key.color,[key.r,key.g,key.b],.0001)&&Math.abs(light.key.power-intensity)<=.0001&&
+   same(light.key.position,rig.sunDirection.map(v=>v*300),.025)&&
+   // The installed key's world +Y points back toward its position; the light emits along -Y.
+   same(light.key.axis,Array.from(rig.sunDirection),.00013)){
+   const {dayIndex,phaseName}=townNightWeatherAt(at,dawnEpoch);
+   return {at,dawnEpoch,dayIndex,phaseName,lag,weatherSince:weather.startedAt};
+  }
+ }
+ return null;
+}
 
 /** First-bed camera diagnostic only. Fresh isolated ledger seed; no natural
  * descent, fake support, clock patch, or authority granted. One browser tab,
  * one cookie and one actual 4.0 host, with the production flag off/on/off. */
 export async function runRestoredMineRockProof(page:Page,context:BrowserContext){
+ // Load the real host through tsx only inside this case: its original sources
+ // use Vite JSON imports that Playwright's default loader cannot load.
+ const rigHost:typeof import('../../src/client/engine/world/town-environment-host')=
+  await tsImport('../../src/client/engine/world/town-environment-host.ts',import.meta.url);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);
  await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
@@ -16,7 +52,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  await page.setViewportSize({width:1280,height:800});
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,
   url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const evidence:any={fixture:true,naturalRoute:false,clockControl:'same live server; require row-for-row identical settled render light signature',errors:[],http:[],arms:{},stability:{}};
+ const evidence:any={fixture:true,naturalRoute:false,clockControl:'live server clock only; require measured mine rig to match production at each arm and bound comparison to the same live weather/phase',errors:[],http:[],arms:{},stability:{}};
  const responses:Response[]=[];
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{
@@ -26,7 +62,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  });
  const read=()=>page.evaluate(()=>{
   const s=(window as any).__uw4Slice;if(!s)return null;
-  const p=s.sim.pose,d=s.presence.currentDomain,app=s.host.app,scene=app.scene,
+  const p=s.sim.pose,d=s.presence.currentDomain,app=s.host.app,scene=app.scene,env=s.presence.townEnvironment,
    mine=s.loader.getSlot('original-lower-return-mine-cut');
   const source=mine?.mounted?.roots.find((r:any)=>r.name==='original-lower-return-mine-cut.scene');
   const shell=source?.findComponents('render').flatMap((r:any)=>r.meshInstances.map((m:any)=>({r,m})))
@@ -40,9 +76,9 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    light=app.root.findByName('original-town-directional-key'),camera=app.root.findByName('slice:camera');
   const vec=(v:any)=>v?[v.x,v.y,v.z]:null,rgb=(v:any)=>v?[v.r,v.g,v.b]:null;
   const rawKey={enabled:light?.enabled??null,power:light?.light?.intensity??null,
-   color:rgb(light?.light?.color),transform:vec(light?.getEulerAngles())};
+   color:rgb(light?.light?.color),position:vec(light?.getPosition()),axis:vec(light?.up),transform:vec(light?.getEulerAngles())};
   return {domain:d,rev:s.presence.domainRevisionValue,principal:!!s.presence.id,
-   status:s.presence.currentStatus,clock:s.presence.townEnvironment?.epochMs??null,
+   status:s.presence.currentStatus,env:{epochMs:env?.epochMs??null,dawnEpoch:env?.dawnEpoch??null,weather:env?.weather??null},
    // A disabled key is not submitted to rendering. Its raw stored settings
    // remain in evidence, but its actual contribution is explicitly zero.
    lighting:{ambient:rgb(scene.ambientLight),fog:scene.fog?.type??null,fogColor:rgb(scene.fog?.color),exposure:scene.exposure,
@@ -70,20 +106,21 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    const x=await read();
    const atBed=x?.domain===bed.domainId&&x.rev===1&&x.status==='connected'&&x.ready&&x.pose.grounded&&!x.cover&&
     x.owner==='mounted'&&x.bed?.id.startsWith('original-first-bed:')&&x.source&&x.candidate===on&&x.source.visible!==on;
+   const liveRig=matchLiveRig(x,rigHost);
    const settled=atBed&&x.streamedDomain===bed.domainId&&x.worldGroundReady&&!x.pendingWorkset&&
-    x.neighbors.every((v:any)=>v.state==='mounted')&&
-    x.lighting.key.enabled===false&&x.lighting.fog==='none'&&x.lighting.exposure===1&&
-    x.lighting.ambient?.every((v:number,i:number)=>v===[.22,.24,.28][i]);
-   const signature=settled?JSON.stringify({lighting:x.lighting,scope:x.scope,neighbors:x.neighbors,
+    x.neighbors.every((v:any)=>v.state==='mounted')&&liveRig;
+   const signature=settled?JSON.stringify({phase:liveRig.phaseName,day:liveRig.dayIndex,dawn:liveRig.dawnEpoch,
+    weatherSince:liveRig.weatherSince,scope:x.scope,neighbors:x.neighbors,
     camera:x.camera,bed:x.bed,candidate:x.candidate}):'';
    streak=signature?(signature===previous?streak+1:1):0;previous=signature;
    evidence.stability[name]={streak,samples,atBed:!!atBed,scope:x?.scope,neighbors:x?.neighbors,
-    pendingWorkset:x?.pendingWorkset,lighting:x?.lighting,rawKey:x?.rawKey};
+    pendingWorkset:x?.pendingWorkset,lighting:x?.lighting,rawKey:x?.rawKey,env:x?.env,liveRig};
    return streak;
-  },{timeout:50000,intervals:[70],message:'eight real settled mine samples, complete first-bed workset and unmodified dark rig'}).toBe(samples);
-  const x=await read();
-  if(!x?.source)throw Error('original R1 render owner missing after settling');
-  evidence.arms[name]=x;
+  },{timeout:50000,intervals:[70],message:'eight real settled mine samples, complete first-bed workset and clock-authenticated production rig'}).toBe(samples);
+  const x=(await read())!;
+  const liveRig=matchLiveRig(x,rigHost);
+  evidence.arms[name]={...x,liveRig};
+  expect(liveRig,'pre-capture measured ambient and directional key must match the current real mine rig').not.toBeNull();
   expect((await context.cookies()).find(c=>c.name==='unwritten_guest_v1')?.value).toBe(cookie.split('=')[1]);
   expect(Math.hypot(x.pose.east-bed.east,x.pose.north-bed.north,x.pose.height-bed.height)).toBeLessThan(.035);
   expect(Math.abs(x.pose.yaw-1.7784131865189075)).toBeLessThan(.002);
@@ -105,7 +142,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    evidence.candidate={bytes:bytes.byteLength,sha256:pin.sha256};
   }else expect(responses.length).toBe(before);
   await page.screenshot({path:resolve(dir,'first-bed-rock-'+name+'.png')});
-  return {...x,source:x.source};
+  return {...x,liveRig:liveRig!};
  }
  try{
   const stock=await shot('stock',false),candidate=await shot('candidate',true),restored=await shot('restored',false);
@@ -113,7 +150,12 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    expect(other.pose).toEqual(stock.pose);expect(other.bed).toEqual(stock.bed);
    expect(other.source.matrix).toEqual(stock.source.matrix);
    expect(other.source.indexed).toBe(stock.source.indexed);expect(other.source.count).toBe(stock.source.count);
-   expect(other.lighting).toEqual(stock.lighting);
+   expect(other.lighting.fogColor).toEqual(stock.lighting.fogColor);
+   expect(other.liveRig.dawnEpoch).toBe(stock.liveRig.dawnEpoch);
+   expect(other.liveRig.dayIndex).toBe(stock.liveRig.dayIndex);
+   expect(other.liveRig.phaseName).toBe(stock.liveRig.phaseName);
+   expect(other.liveRig.weatherSince).toBe(stock.liveRig.weatherSince);
+   expect(Math.abs(other.liveRig.at-stock.liveRig.at),'comparable close-time capture, in addition to per-arm exact rig match').toBeLessThan(15000);
    expect(other.scope).toEqual(stock.scope);expect(other.neighbors).toEqual(stock.neighbors);
    expect(other.canvas).toEqual(stock.canvas);
    expect(other.camera).toEqual(stock.camera);
