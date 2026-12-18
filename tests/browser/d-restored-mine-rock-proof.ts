@@ -33,7 +33,8 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    .find(({m}:any)=>m.mesh?.vertexBuffer?.numVertices===50646);
   const candidate=source?.findByName('original-mine-production-rock-r1');
   const candidateDraws=candidate?.findComponents('render').flatMap((r:any)=>
-   r.meshInstances.map((m:any)=>({enabled:r.enabled,visible:m.visible,texture:!!m.material?.diffuseMap,indexed:!!m.mesh?.primitive[0]?.indexed})))??[];
+   r.meshInstances.map((m:any)=>({enabled:r.enabled,visible:m.visible,inFrame:!!m.visibleThisFrame,
+    texture:!!m.material?.diffuseMap,indexed:!!m.mesh?.primitive[0]?.indexed})))??[];
   const hit=s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),
    light=app.root.findByName('original-town-directional-key'),camera=app.root.findByName('slice:camera');
   const vec=(v:any)=>v?[v.x,v.y,v.z]:null,rgb=(v:any)=>v?[v.r,v.g,v.b]:null;
@@ -45,7 +46,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    pose:{...p},join:s.restoreJoin??null,cover:!document.getElementById('loading-cover')?.hidden,
    locked:s.presence.legacyTransportLocked,bed:hit?{id:hit.canonicalId,height:hit.topH}:null,
    ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),owner:mine?.state,
-   source:shell?{visible:shell.m.visible,indexed:!!shell.m.mesh.primitive[0].indexed,
+   source:shell?{visible:shell.m.visible,inFrame:!!shell.m.visibleThisFrame,indexed:!!shell.m.mesh.primitive[0].indexed,
     meshVertices:shell.m.mesh.vertexBuffer.numVertices,matrix:Array.from(shell.r.entity.getWorldTransform().data)}:null,
    candidate:!!candidate?.enabled,actualDraws:candidateDraws,canvas:[app.graphicsDevice.width,app.graphicsDevice.height,window.devicePixelRatio],
    camera:camera?.camera?{matrix:Array.from(camera.getWorldTransform().data),fov:camera.camera.fov,near:camera.camera.nearClip,far:camera.camera.farClip}:null};
@@ -71,6 +72,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   expect(x.actualDraws).toHaveLength(on?3:0);
   if(on){
    expect(x.actualDraws.every((m:any)=>m.enabled&&m.visible&&m.texture)).toBe(true);
+   expect(x.actualDraws.some((m:any)=>m.inFrame)).toBe(true);
    expect(responses.length-before).toBe(1);
    const response=responses.at(-1)!;
    expect(response.status()).toBe(200);
