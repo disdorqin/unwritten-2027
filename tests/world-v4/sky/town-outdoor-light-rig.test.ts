@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {townNightWeatherAt,townNightWeatherDayMs} from '../../../src/shared/town-night-weather-cycle';
-import {Application,Entity,NullGraphicsDevice} from 'playcanvas';
+import {Application,Entity,NullGraphicsDevice,FOG_LINEAR} from 'playcanvas';
 import {townOutdoorWeatherAt} from '../../../src/presence/town-outdoor-weather';
 import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels} from '../../../src/client/engine/world/town-environment-host';
 test('day/night retains original tint, continuous key and readable ambient instead of compounded darkness',()=>{
@@ -37,7 +37,7 @@ test('original calendar preserves a single authoritative key through the ceremon
  const canvas={id:'ceremony-light-test',width:64,height:64,style:{},addEventListener(){},removeEventListener(){},getBoundingClientRect(){return {width:64,height:64,left:0,top:0}}} as unknown as HTMLCanvasElement;
  const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
  const camera=new Entity('main-camera');camera.addComponent('camera');app.root.addChild(camera);
- const originalClear=camera.camera!.clearColor.clone();
+ const originalClear=camera.camera!.clearColor.clone(),originalFog=app.scene.fog.type;
  const host=createTownEnvironmentHost(app,camera),key=app.root.findByName('original-town-directional-key');
  assert(key instanceof Entity&&key.light);
  const foot={east:223,north:180,height:12},midnight=Date.parse('2027-01-01T00:00:00+08:00');
@@ -64,6 +64,17 @@ test('original calendar preserves a single authoritative key through the ceremon
   const scene=env(midnight-1000);
   host.apply(scene,'town',foot,true);assert.notDeepEqual(camera.camera!.clearColor,originalClear);
   host.apply(scene,'west',foot,true);assert.equal(key.enabled,true);assert.deepEqual(camera.camera!.clearColor,originalClear,'town sky never follows the guest to west');
+  const skySample=townNightWeatherAt(scene.epochMs,dawn),hex=(c:{r:number;g:number;b:number})=>Math.round(c.r*255)*65536+Math.round(c.g*255)*256+Math.round(c.b*255);
+  host.apply(scene,'sky',{...foot,height:750},true);
+  assert.equal(hex(camera.camera!.clearColor),skySample.skyColor);
+  assert.equal(hex(app.scene.fog.color),skySample.fogColor);
+  assert.equal(app.scene.fog.type,FOG_LINEAR);
+  assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[360,1300]);
+  assert.equal(host.current(),undefined,'sky does not claim town snow/weather');
+  host.apply(scene,'town',foot,true);assert.equal(app.scene.fog.type,originalFog,'sky fog does not follow into the ceremony');
+  host.apply(scene,'sky',{...foot,height:750},true);
+  host.apply(scene,'underground/mine',foot,true);assert.deepEqual(camera.camera!.clearColor,originalClear);
+  assert.equal(app.scene.fog.type,originalFog,'sky fog does not follow into the mine');
   host.apply(scene,'town',foot,true,'tavern');assert.equal(key.enabled,false,'interior has no outdoor override');
   host.apply(scene,'town',foot,false);assert.equal(key.enabled,false,'owner not ready');
   host.apply(scene,'town',{...foot,east:NaN},true);assert.equal(key.enabled,false,'invalid position');
