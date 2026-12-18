@@ -193,6 +193,12 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   for(const [uri,file] of skyEast){
     await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source(file),/^no-cache$/);
   }
+  const eastCliff=JSON.parse(source('src/shared/world-v4/original-rear-east-cliff-pins.json'));
+  for(const pin of eastCliff.pins){
+    const bytes=source('public'+pin.uri);
+    assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
+    await exact(pin.uri,pin.uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,bytes,/^no-cache$/);
+  }
   // X01 mission scene hulls: the client mounts these four through the exact
   // pin route, so the release package must actually serve those bytes.
   const x01=JSON.parse(source('assets-source/world-v4/space/d19-landing-kit/variant.json'));

@@ -10,7 +10,7 @@ import { mountC2EastVegetation } from './town-night-c2-summit-east-vegetation';
 import { mountC2EastSled } from './town-night-c2-summit-east-sled';
 import { mountC2EastBench } from './town-night-c2-summit-east-bench';
 import { mountC2EastSwitchback } from './town-night-c2-summit-east-switchback';
-import { mountC2EastCliffWalkway } from './town-night-c2-summit-east-cliff-walkway';
+import { c2CliffWalkwayFootprint, mountC2EastCliffWalkway, type CliffWalkwayPiece } from './town-night-c2-summit-east-cliff-walkway';
 import { mountC2EastAvalancheChute } from './town-night-c2-summit-east-avalanche-chute';
 import { mountC2EastShelter } from './town-night-c2-summit-east-shelter';
 import { mountC2EastSummitRock } from './town-night-c2-summit-east-summit-rock';
@@ -163,7 +163,13 @@ export function createC2EastProduction(options: Readonly<{
   }
 
   const pieces: EastPiece[] = [];
-  for (const { handle } of mounted) pieces.push(...handle.pieces);
+  const cliffDeckFootprints = new Map<EastPiece, ReturnType<typeof c2CliffWalkwayFootprint>>();
+  for (const { id, handle } of mounted) {
+    pieces.push(...handle.pieces);
+    if (id === 'E08-cliff-walkway') {
+      for (const p of handle.pieces as readonly CliffWalkwayPiece[]) cliffDeckFootprints.set(p, c2CliffWalkwayFootprint(p));
+    }
+  }
 
   function install(parent: Group) {
     if (disposed) throw new Error('C2 east production is disposed.');
@@ -193,8 +199,9 @@ export function createC2EastProduction(options: Readonly<{
       const top = piece.y + piece.h;
       if (top <= best + 1e-9 || top > support + MAX_STEP_UP) continue;
       const halfWidth = (piece.w ?? 0) / 2, halfDepth = (piece.d ?? 0) / 2;
-      if (Math.abs(east - piece.east) > halfWidth + .27 ||
-          Math.abs(north - piece.north) > halfDepth + .27) continue;
+      const cliff = cliffDeckFootprints.get(piece);
+      if (cliff ? cliff.distance(east, north) > .27 :
+          Math.abs(east - piece.east) > halfWidth + .27 || Math.abs(north - piece.north) > halfDepth + .27) continue;
       if (blocked(east, north, top + 1e-3)) continue;
       best = top;
     }

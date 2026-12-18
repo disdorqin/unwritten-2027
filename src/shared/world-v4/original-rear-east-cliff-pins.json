@@ -1,0 +1,27 @@
+{
+  "selectionId": "original-rear-east-e08-r1",
+  "chunkId": "original-rear-props/east-e08",
+  "assetId": "uw.summit.original-rear.e08-cliff-walkway",
+  "pins": [
+    {
+      "uri": "/models/world-v4/legacy/original-rear-east-e08-r1/envelope.json",
+      "bytes": 876,
+      "sha256": "963f8164fb8ab218307d7d36cc263553a3ebfe441f2fd9314178f0133ee27ec7"
+    },
+    {
+      "uri": "/models/world-v4/legacy/original-rear-east-e08-r1/registry.json",
+      "bytes": 1355,
+      "sha256": "bf729ed29504384aed6435ff4f17b40f3a44f5014975e00eb91326ea1c1a1eef"
+    },
+    {
+      "uri": "/models/world-v4/legacy/original-rear-east-e08-r1/east-cliff-walkway.glb",
+      "bytes": 5848,
+      "sha256": "43639a9bf60a7de5ac9b15d059af91022f7ebf2981d21af08d7547acf0e4a242"
+    },
+    {
+      "uri": "/models/world-v4/legacy/original-rear-east-e08-r1/east-cliff-walkway.support.json",
+      "bytes": 13068,
+      "sha256": "8e182374e31fc7842466e6ca5abc887339b85408b2edbe7cd0fb24c600dbb46e"
+    }
+  ]
+}
