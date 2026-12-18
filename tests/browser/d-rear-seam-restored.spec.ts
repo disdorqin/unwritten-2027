@@ -57,6 +57,16 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
   await expect.poll(async()=>({locked:(await read())?.locked,active:(await read())?.active})).toEqual({locked:false,active:true});
   if(permit){
    ev.scope='same ordinary guest starts at the prior accepted front seam, no profile, item or gameplay state seeded';expect(await stage()).toBe(0);
+   if(cloudArt){
+    // The foot can be released before nearby optional art streams. Plan
+    // from the live original bodies, not a view that still lacks the rail.
+    await expect.poll(()=>page.evaluate(()=>{
+     const s=(window as any).__uw4Slice,app=s.host.app;
+     return ['original-cloud-terrace:world','original-cloud-registration:world'].every(id=>!!app.root.findByName(id)?.children.length)&&
+      s.support.bodyBlockingSurfaces({domainId:'mountain',east:304.375,north:659.64,standH:347,radius:.27,bodyHeight:1.8})
+       .some((surface:any)=>surface.id==='original-cloud-terrace');
+    }),{timeout:15000}).toBe(true);
+   }
    await walkRouted({east:306,north:659,height:347},'mountain',1);
    if(cloudArt){
     await face(0);
