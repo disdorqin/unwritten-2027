@@ -13,6 +13,11 @@
 - Managed status now shows 20 GiB held by four other active/uncertain runs. Verified live owners include the `window-s` worktree process and Dot's `daot-5` mine runs; a separate daot-rc reservation lacks a live PID. None is Luna-owned; left all untouched. No independent browser/replay was started after the admission denial.
 - Focused source tests and TypeScript remain green on the already-pushed WIP; visual and audio acceptance still pending. Resume the exact-source WebGL2 comparison only after the managed runner admits a fresh run.
 
+### 2026-12-18 21:52 CST retained-slot recovery attempt
+
+- The same managed-capacity blocker persists. To avoid a new scratch reservation, inspected this worktree's ten retained PASS receipts and selected the latest. `managed_temp.py run --reuse-retained run-0ee77649aee84bfd93ed34fa67ca8197 ...` rejected with `BLOCKED/FileNotFoundError`: that receipt's D-drive scratch root has already been reclaimed (`cleanup.json` exists in its durable receipt), so it is evidence-retained, not a reusable execution slot. No scratch or evidence was modified by this attempt.
+- No safe reuse slot remains in the retained receipts; do not bypass admission or recreate a project copy. Resume only on capacity release or a new explicitly managed slot. Candidate remains WIP pending actual rendered review.
+
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
