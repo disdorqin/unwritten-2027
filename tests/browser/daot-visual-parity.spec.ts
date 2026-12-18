@@ -113,6 +113,87 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(restored.draws).toBe(1);
       expect(restored.camera).toEqual(shown.camera);
       await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
+      if (process.env.DAOT_WINDOW_SHADER_ABLATION !== '1') return;
+      for (const arm of ['hidden-control', 'black-emission', 'blue-emission'] as const) {
+        const receipt = await page.evaluate(async arm => {
+          const s = (window as any).__uw4Slice, app = s.host.app, device = app.graphicsDevice;
+          const gl = device.gl as WebGL2RenderingContext;
+          if (!gl || typeof gl.drawElementsInstanced !== 'function') throw Error('Requires actual WebGL2');
+          const pane = app.root.findByName('uw.town.town-core.tavern-captured.01.i01')
+            ?.findByName('tavern')?.findByName('可开启窗扇');
+          const mi = pane?.render?.meshInstances?.[0], old = mi?.material;
+          const count = mi?.instancingData?.count;
+          if (!pane?.enabled || !old || count !== 28) throw Error('Expected one captured 28-pane draw');
+          const originalEnabled = pane.enabled;
+          const clone = arm === 'hidden-control' ? undefined : old.clone();
+          if (clone) {
+            clone.name = 'diagnostic original pane ' + arm;
+            clone.onUpdateShader = undefined;
+            clone.emissiveVertexColor = false;
+            clone.emissive.set(0, 0, arm === 'blue-emission' ? 1 : 0);
+            clone.emissiveIntensity = arm === 'blue-emission' ? 1 : 0;
+            clone.update();
+          }
+          const calls: unknown[] = [];
+          const observe = (kind: string, n: number) => {
+            if (n !== count || calls.length >= 24) return;
+            const program = gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram | null;
+            const uniform = (name: string) => {
+              const location = program && gl.getUniformLocation(program, name);
+              if (!location || !program) return null;
+              const value = gl.getUniform(program, location);
+              return ArrayBuffer.isView(value) ? Array.from(value as Float32Array) : value;
+            };
+            const defaultRead = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING) === null;
+            const defaultDraw = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING) === null;
+            const sample = new Uint8Array(4);
+            if (defaultRead && defaultDraw) {
+              const x = Math.floor(987 * gl.drawingBufferWidth / 1280);
+              const y = gl.drawingBufferHeight - 1 - Math.floor(92 * gl.drawingBufferHeight / 720);
+              gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, sample);
+            }
+            calls.push({ kind, n, emission: uniform('material_emissive'), intensity: uniform('material_emissiveIntensity'),
+              meshColor: uniform('mesh_color'), defaultRead, defaultDraw, rightPixel: defaultRead && defaultDraw ? [...sample] : null });
+          };
+          const oldDrawElements = gl.drawElementsInstanced, oldDrawArrays = gl.drawArraysInstanced;
+          const elementsOwn = Object.getOwnPropertyDescriptor(gl, 'drawElementsInstanced');
+          const arraysOwn = Object.getOwnPropertyDescriptor(gl, 'drawArraysInstanced');
+          try {
+            gl.drawElementsInstanced = function (...args: Parameters<WebGL2RenderingContext['drawElementsInstanced']>) {
+              oldDrawElements.apply(this, args); observe('elements', args[4]);
+            };
+            gl.drawArraysInstanced = function (...args: Parameters<WebGL2RenderingContext['drawArraysInstanced']>) {
+              oldDrawArrays.apply(this, args); observe('arrays', args[3]);
+            };
+            pane.enabled = arm !== 'hidden-control';
+            if (clone) mi.material = clone;
+            const canvas = await new Promise<string>((resolveFrame, reject) => {
+              const onFrame = () => {
+                clearTimeout(timer);
+                try { resolveFrame(device.canvas.toDataURL('image/png')); } catch (e) { reject(e); }
+              };
+              const timer = setTimeout(() => { app.off('frameend', onFrame); reject(Error('Shader diagnostic frame timeout')); }, 2000);
+              app.once('frameend', onFrame);
+            });
+            return { arm, count, calls, canvas };
+          } finally {
+            if (elementsOwn) Object.defineProperty(gl, 'drawElementsInstanced', elementsOwn);
+            else Reflect.deleteProperty(gl, 'drawElementsInstanced');
+            if (arraysOwn) Object.defineProperty(gl, 'drawArraysInstanced', arraysOwn);
+            else Reflect.deleteProperty(gl, 'drawArraysInstanced');
+            pane.enabled = originalEnabled;
+            mi.material = old;
+            clone?.destroy();
+          }
+        }, arm);
+        const prefix = 'data:image/png;base64,';
+        expect(receipt.canvas.startsWith(prefix)).toBe(true);
+        const bytes = Buffer.from(receipt.canvas.slice(prefix.length), 'base64');
+        const id = 'diagnostic-pane-shader-' + arm;
+        await writeFile(resolve(out, id + '.png'), bytes);
+        captures.push({ id, camera: shown.camera, diagnostic: 'single-frame shader sentinel, match 28-instance calls against hidden control',
+          count: receipt.count, calls: receipt.calls, sha256: createHash('sha256').update(bytes).digest('hex') });
+      }
     };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
       const camera = await page.evaluate(async ({ v, forestCells }) => {
