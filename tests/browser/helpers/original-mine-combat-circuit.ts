@@ -60,7 +60,27 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
     await page.waitForTimeout(190);await page.keyboard.press('e');
     const got=await expect.poll(async()=>(await o.frame()).snow,{timeout:2100}).toBeGreaterThan(start).then(()=>true,()=>false);
     await o.save({action:'gather',id,got,pose:(await o.frame()).pose});
-    if(got)return;
+    if(got){
+     // Real players can stock a few rounds at one source. The authority's
+     // own visible cooldown governs each press; never seed or advance time.
+     if(all&&process.env.UW4_MINE_BATCHED_SNOW==='1'){
+      for(let extra=0;extra<2;extra++){
+       const ready=await expect.poll(async()=>{
+        const f=await o.frame();
+        return f.domain==='underground/mine'&&f.ready&&far(f.pose,site)<1.9&&(await avail()).includes(id);
+       },{timeout:12500}).toBe(true).then(()=>true,()=>false);
+       if(!ready)break;
+       await face(site);
+       if(!(await button.textContent())?.includes('收集雪球'))break;
+       const ammo=(await o.frame()).snow??0;
+       await page.keyboard.press('e');
+       const stocked=await expect.poll(async()=>(await o.frame()).snow,{timeout:2200}).toBe(ammo+1).then(()=>true,()=>false);
+       await o.save({action:'stock-visible-snow',id,stocked,ammo:(await o.frame()).snow});
+       if(!stocked)break;
+      }
+     }
+     return;
+    }
    }
   }
   throw Error('No visible original snow source was accepted before the ordinary collection deadline');
