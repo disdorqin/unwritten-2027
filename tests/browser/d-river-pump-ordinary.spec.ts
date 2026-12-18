@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-test('a visitor operates and releases the original real pump from its certified work face',async({page,context})=>{
+test('a visitor operates, releases and jams the original real pump; water opens the passage from its certified work face',async({page,context})=>{
  test.setTimeout(95000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
@@ -32,6 +32,25 @@ test('a visitor operates and releases the original real pump from its certified 
   out.released=await read();
   const settled=out.released.p.pumpedMs;await page.waitForTimeout(1400);
   expect((await read())?.p?.pumpedMs).toBe(settled);
+
+  // New milestone, not a substitute for the later authoritative repair loop.
+  // Run a second hold from the already-proved released state until the
+  // unmodified production rules open the passage and then jam the pump.
+  expect(out.released.p.passageOpen).toBe(false);
+  await page.keyboard.down('e');
+  try{
+   await expect.poll(async()=>{
+    const x=await read();return x?.p?.passageOpen===true&&x.p.water<=.55;
+   },{timeout:10000}).toBe(true);
+   out.passage=await read();
+   await expect.poll(async()=>(await read())?.p?.stage,{timeout:12000}).toBe('jammed');
+   out.jammed=await read();
+   expect(out.jammed.p.pumpedMs).toBe(5200);
+   expect(out.jammed.p.repairedJams).toBe(0);
+   expect(out.jammed.p.own).toBe(false);
+   await page.screenshot({path:resolve(dir,'original-river-pump-jammed.png')});
+  }finally{await page.keyboard.up('e');}
+
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{out.final=await read().catch(()=>null);await writeFile(resolve(dir,'original-river-pump.json'),JSON.stringify(out,null,2));}
 });
