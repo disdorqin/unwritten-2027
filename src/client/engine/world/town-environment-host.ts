@@ -33,6 +33,8 @@ export function sampleTownEnvironment(env:Environment,domain:string,foot:Foot,so
  return {weather:source.weather.weather,phase:sky.phaseName,skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,blend),
   fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,blend),
   snowCover:weather.targetCover,snowPilingRate:weather.pilingRate,daylight:sky.daylight,
+  fallingSnow:{intensity:weather.intensity,visibilityMeters:weather.visibilityMeters,windEast:weather.windEast,
+   windNorth:weather.windNorth,windStrength:weather.windStrength,exposure:townWeatherExposureFor(area)},
   fogNear:Math.min(fogFar-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar,
   ambientColor:sky.ambientColor,ambientIntensity:sky.ambientIntensity*sky.exposure,
   sunColor:sky.sunColor,sunDirection:sky.sunDirection,sunIntensity:sky.sunIntensity*sky.exposure,
