@@ -46,19 +46,29 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  }
  async function walk(east:number,north:number,tolerance=.22){
   for(let i=0;i<50;i++){const p=(await motion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
-   await face(Math.atan2(east-p.east,north-p.north));await page.keyboard.down('w');
-   try{
-    if(tolerance>=.18)await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));
-    else{
-     let best=d;const until=Date.now()+Math.max(90,d*150);
-     do{
-      await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));
-      const p=(await motion()).pose,left=Math.hypot(east-p.east,north-p.north);
-      if(left<tolerance||left>best+.03)break;
-      best=Math.min(best,left);
-     }while(Date.now()<until);
-    }
-   }finally{await page.keyboard.up('w');}
+   await face(Math.atan2(east-p.east,north-p.north));
+   if(tolerance<.18&&d<.44){
+    // One trusted, short keypress near a precise original corner. Waiting
+    // for a frame and then reading it in a second CDP round trip caused
+    // .37m oscillations across the target, without a collision.
+    await page.keyboard.press('w',{delay:12});
+   }else{
+    await page.keyboard.down('w');
+    try{
+     if(tolerance>=.18)await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));
+     else{
+      let best=d;const until=Date.now()+Math.max(90,d*150);
+      do{
+       const left=await page.evaluate(({east,north})=>new Promise<number>(r=>requestAnimationFrame(()=>{
+        const p=(window as any).__uw4Slice.sim.pose;
+        r(Math.hypot(east-p.east,north-p.north));
+       })),{east,north});
+       if(left<tolerance||left>best+.03)break;
+       best=Math.min(best,left);
+      }while(Date.now()<until);
+     }
+    }finally{await page.keyboard.up('w');}
+   }
    await page.waitForTimeout(60);
    const q=await motion();evidence.legs.push({target:[east,north],...q});if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001){
     evidence.stuckDiagnostics=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;return [0.05,.1,.15,.25,.4].map(distance=>{const east=p.east+Math.sin(p.yaw)*distance,north=p.north+Math.cos(p.yaw)*distance,authored=s.support.queryAuthoredWalk({east,north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:d}),surface=typeof authored==='number'?authored:hit?.topH;return {distance,east,north,authored,support:hit?{id:hit.canonicalId,topH:hit.topH}:null,slopeAllowed:surface===undefined?null:s.support.allowsGroundStep(d,p,{east,north,height:surface}),bodyAtCurrent:s.support.bodyBlocked({east,north,standH:p.height,supportHeight:surface??p.height,radius:.27,domainId:d}),bodyAtLanding:surface===undefined?null:s.support.bodyBlocked({east,north,standH:surface,supportHeight:surface,radius:.27,domainId:d})};});});
