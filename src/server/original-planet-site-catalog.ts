@@ -13,7 +13,7 @@ type VisualPin=Pin&Readonly<{uri:string;externalDependencies?:readonly string[]}
 type Sidecar=Readonly<{source:Pin;sourceReferences:readonly string[];v2Candidate:Pin|null;category:string;mountAllowed:false}>;
 type Definition=Readonly<{visual:{lods:readonly {uri:string}[]};dependencies:readonly string[]}>;
 type Manifest=Readonly<{chunks:readonly string[];index:string;indexSha256:string;frame:{candidateDomain:string;legacyReferenceOnly:string;approved:boolean}}>;
-type Placement=Readonly<{package:string;sourceChunk:string;assetId:string;compiledTransform:{position:readonly number[];rotation:readonly number[];scale:readonly number[]}}>;
+type Placement=Readonly<{package:string;sourceChunk:string;sourceInstanceId:string;assetId:string;compiledTransform:{position:readonly number[];rotation:readonly number[];scale:readonly number[]}}>;
 type FrozenSource=Readonly<{candidateOnly:true;mountAllowed:false;packages:Record<string,Manifest>;placements:Record<string,Placement>;
  domainPartitions:Record<string,readonly string[]>;assetDefinitions:Record<string,Definition>;sidecarIndex:Record<string,Sidecar>;resourceIndex:Record<string,VisualPin>}>;
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
@@ -77,5 +77,29 @@ export function createOriginalPlanetSiteCatalog(projectRoot:string){
    chunks:p.chunks,placements,visual: [...visual.values()],notices:[...notices.values()],support:[...support],index,
    authority:'none',mountAllowed:false,entryAllowed:false} as const;
  }
- return {select,read} as const;
+ /** Resolve the exported pad top, not a guessed level or legacy anchor.
+  * Only return source geometry; the gameplay host has not accepted a landing. */
+ function readAuthoredPad(site:string){
+  const district=select(site);if(!district)return;
+  const placed=district.placements.filter(r=>r.sourceInstanceId==='landing-pad');
+  const landmark=JSON.parse(read(district.index).toString('utf8'));
+  const pad=placed[0],support=district.support.find(([id])=>id===pad?.assetId)?.[1];
+  const triplet=(x:unknown):x is [number,number,number]=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite);
+  const t=pad?.compiledTransform;
+  if(placed.length!==1||!t||!support||landmark.domainId!==site||!triplet(t.position)||
+   t.rotation.join()!=='0,0,0,1'||t.scale.join()!=='1,1,1')throw Error('original landing pad placement mismatch');
+  const s=JSON.parse(read(support.source).toString('utf8'));
+  const top=s.polygon;
+  if(s.kind!=='pad'||!Array.isArray(top)||top.length!==4||!top.every(triplet)||top.some(p=>p[2]!==top[0]![2]))
+   throw Error('original landing pad support mismatch');
+  const source=t.position;
+  const world=top.map(p=>[source[0]+p[0],source[1]+p[1],source[2]+p[2]] as const);
+  const a=landmark.landingCandidateENH,b=landmark.returnCandidateENH;
+  if(!triplet(a)||!triplet(b)||[a,b].some(p=>Math.abs(p[2]-world[0]![2])>1e-6||
+   p[0]<Math.min(...world.map(q=>q[0]))||p[0]>Math.max(...world.map(q=>q[0]))||
+   p[1]<Math.min(...world.map(q=>q[1]))||p[1]>Math.max(...world.map(q=>q[1]))))
+   throw Error('original landing/return anchor is outside its authored pad');
+  return {site,assetId:pad!.assetId,arrive:a,returnFrom:b,world,authority:'none',mountAllowed:false} as const;
+ }
+ return {select,read,readAuthoredPad} as const;
 }

@@ -18,6 +18,12 @@ test('the same closed catalog selects exactly six independent world districts, n
   for(const v of s.visual)catalog.read(v);
   for(const [,side] of s.support){catalog.read(side.source);if(side.v2Candidate)catalog.read(side.v2Candidate);}
  }
+ const heights=[22.07,31.07,21.07,28.07,26.07,25.07];
+ for(const [i,h] of heights.entries()){
+  const pad=catalog.readAuthoredPad('candidate-x0'+(i+1))!;
+  assert.deepEqual(pad.arrive,[64,64,h]);assert.deepEqual(pad.returnFrom,[64,64,h]);
+  assert.equal(pad.mountAllowed,false);
+ }
  for(const wrong of ['alien-red-landing','x01','candidate-x07','candidate-x01/../x02','candidate-x1'])assert.equal(catalog.select(wrong),undefined);
 });
 test('X01 canyon exact V/S and visual dependencies really exist; raw heightfields do not grant support',()=>{
