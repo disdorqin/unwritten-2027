@@ -1,7 +1,13 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {runRestoredMineRockProof} from './d-restored-mine-rock-proof';
 test('original second shaft lower dock restored guest mounts actual ground and reconnects',async({page,context})=>{
+ if(process.env.UW4_DAOT_MINE_ROCK_PROOF==='1'){
+  test.setTimeout(210000);
+  await runRestoredMineRockProof(page,context);
+  return;
+ }
  test.setTimeout(110000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
