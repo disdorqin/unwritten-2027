@@ -1,8 +1,10 @@
 import {test,expect} from '@playwright/test';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
+import {createMainSummitRegistrationLandmarks} from '../../tools/voxel-tavern/town-blockout/main-summit-registration';
+import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {resolve} from 'node:path';
 test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
- test.setTimeout(180000);
+ const permit=process.env.UW4_SUMMIT_WING_JOURNEY==='1';test.setTimeout(permit?620000:180000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
@@ -16,6 +18,35 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
   finally{await page.keyboard.up(key);}
   const s=await ready(d,rev);expect(s.locked).toBe(false);expect(s.active).toBe(true);expect(Math.abs(s.p.east-300)).toBeLessThan(.25);ev.legs.push(s);
  };
+ const face=async(yaw:number)=>{
+  for(let i=0;i<11;i++){
+   const a=yaw-(await read())!.p.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(d)<.015)return;
+   await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-420,Math.min(420,Math.round(-d/.002))),400,{steps:4});await page.mouse.up();
+  }throw Error('official passport hike aim did not settle');
+ };
+ const walk=async(target:{east:number;north:number;height:number},d:string,rev:number,stop=.24)=>{
+  const until=Date.now()+55000;
+  for(;;){
+   const s=(await read())!,p=s.p,e=target.east-p.east,n=target.north-p.north,left=Math.hypot(e,n);
+   if(s.domain!==d||s.rev!==rev||Date.now()>until)throw Error('passport route stopped '+JSON.stringify({target,p,d,rev}));
+   if(left<stop&&p.grounded&&Math.abs(p.height-target.height)<1.25){(ev.passportRoute??=[]).push({target,p});return;}
+   await face(Math.atan2(e,n));if(left>7)await page.keyboard.down('Shift');
+   try{await page.keyboard.press('w',{delay:Math.max(16,Math.min(left>7?650:155,Math.round((left-.07)*(left>7?95:133))))});}finally{if(left>7)await page.keyboard.up('Shift');}
+  }
+ };
+ const walkRouted=async(target:{east:number;north:number;height:number},dom:string,rev:number)=>{
+  const steps=await planOriginalPumpWalk(page,target,.18,.38,58,18000,3.0);
+  for(const p of steps)await walk(p,dom,rev,.145);
+  await walk(target,dom,rev,.20);
+ };
+ const ledger=resolve(process.env.DEVSPACE_MANAGED_TEMP!,'guest-ledger'),passport=resolve(ledger,'summit-passports');
+ const stage=async()=>{const files=(await readdir(passport)).filter(n=>/^[a-f0-9]{64}\.json$/.test(n));
+  return files.length===1?JSON.parse(await readFile(resolve(passport,files[0]!),'utf8')).stage:0;
+ };
+ const stamp=async(label:string,n:number)=>{
+  await expect(page.locator('#scene-interact')).toContainText(label,{timeout:12000});await page.keyboard.press('e');
+  await expect.poll(stage,{timeout:8500}).toBe(n);(ev.stamps??=[]).push({label,stage:n,at:(await read())?.p});
+ };
  try{
   await page.setViewportSize({width:1280,height:800});
   await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
@@ -23,9 +54,30 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
   ev.start=await ready('mountain',1);expect(Math.abs(ev.start.p.north-665)).toBeLessThan(.1);
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
   await expect.poll(async()=>({locked:(await read())?.locked,active:(await read())?.active})).toEqual({locked:false,active:true});
+  if(permit){
+   ev.scope='same ordinary guest starts at the prior accepted front seam, no profile, item or gameplay state seeded';expect(await stage()).toBe(0);
+   await walkRouted({east:306,north:659,height:347},'mountain',1);await stamp('云台护照盖章',1);
+   await walkRouted({east:300,north:665,height:347},'mountain',1);await face(0);
+  }
   await go('w','summit',2,672,1);
   await go('w','summit',2,710,1);
   await page.screenshot({path:resolve(dir,'rear-entry.png')});
+  if(permit){
+   const src=JSON.parse(await readFile('assets-source/world-v4/legacy/q1/q1-public-summit-route.json','utf8'));expect(src.hiking.waypoints).toHaveLength(34);
+   for(const p of src.hiking.waypoints.slice(1))await walk({east:src.hikingFrame.worldEastOffset+p.east,north:src.hikingFrame.worldNorthOffset+p.north,height:p.height},'summit',2,.27);
+   const survey=createMainSummitRegistrationLandmarks().summit.routes.fromTrail;
+   for(const t of survey){const q={east:t.east+300,north:t.north+676,height:t.height};await walkRouted(q,'summit',2);
+    if(t.east===50&&t.north===998)await stamp('山顶护照盖章',2);
+   }
+   await stamp('山顶护照登记',3);
+   for(const q of [{east:365.55,north:1690,height:800},{east:365.55,north:1692.1,height:800},{east:366.62,north:1692.1,height:800}])await walkRouted(q,'summit',2);
+   await face(Math.PI/2);await expect(page.locator('#scene-interact')).toContainText('领取雪翼');await page.keyboard.press('e');
+   const item=async()=>{try{const d=JSON.parse(await readFile(resolve(ledger,'underground-inventory-v1.json'),'utf8'));
+    const people=Object.entries(d.players);return people.length===1&&(people[0]![1] as any).snowWingReceipt==='summit-wing/'+people[0]![0];}catch{return false;}};
+   await expect.poll(item,{timeout:8000}).toBe(true);ev.wingClaimed=true;
+   await page.screenshot({path:resolve(dir,'original-summit-passport-and-snow-wing.png')});
+   expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);return;
+  }
   await go('s','mountain',3,665,-1);
   expect(ev.legs.at(-1).blocked).toBe(ev.start.blocked);expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);
  }catch(e){ev.failure=String(e);throw e;}finally{ev.final=await read().catch(()=>null);await writeFile(resolve(dir,'rear-seam-restored.json'),JSON.stringify(ev,null,2));await page.screenshot({path:resolve(dir,'rear-seam-final.png')}).catch(()=>{});console.log('F7_REAR_SEAM '+JSON.stringify({start:ev.start?.p,legs:ev.legs.map((s:any)=>({p:s.p,domain:s.domain,rev:s.rev,locked:s.locked,blocked:s.blocked})),failure:ev.failure,final:ev.final?.p,log:ev.final?.log,errors:ev.errors,http:ev.http}));}
