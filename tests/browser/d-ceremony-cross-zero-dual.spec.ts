@@ -25,8 +25,8 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    p.on('console',m=>{if(m.type()==='error')log.consoleErrors.push({text:m.text(),location:m.location()});});
    p.on('response',r=>{if(r.status()===404)log.http404.push({url:r.url(),status:r.status()});});
    await p.addInitScript(()=>{
-    const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[];
-    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;w.__ceremonySpriteProbe=null;
+    const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[],perf:unknown[]=[];
+    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;w.__ceremonySpriteProbe=null;w.__lunaPerf=perf;
     const zero=Date.parse('2027-01-01T00:00:00+08:00');
     const Audio=w.AudioContext;
     if(Audio){
@@ -41,6 +41,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
       return osc;
      };
     }
+    let perfFrame=0;
     function observeRender(){
      const app=w.__uw4Slice?.host.app,t=w.__uw4Slice?.presence.townEnvironment?.epochMs;
      const renderer=app?.root?.findByName?.('luna-ceremony-fireworks');
@@ -53,6 +54,11 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
      if(indices>384&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
       const sec=String(Math.floor((t-zero)/1000));
       bursts[sec]=Math.max(bursts[sec]??0,indices/6);
+     }
+     if(Number.isFinite(t)&&t>=zero+14000&&t<zero+42000&&++perfFrame%6===0&&perf.length<1400){
+      const stats=app?.stats,frame=stats?.frame;
+      if(frame)perf.push({relativeMs:t-zero,fps:frame.fps,frameMs:frame.ms,dtMs:frame.dt*1000,
+       renderMs:frame.renderTime,drawCalls:stats.drawCalls?.total,sprites:indices/6});
      }
      requestAnimationFrame(observeRender); // server-time replay can outlast wall-clock estimates
     }
@@ -148,6 +154,20 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   await Promise.all(pages.map(async(p,i)=>{
    await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
    const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
+   log.performance??=[];log.performance[i]=await p.evaluate(()=>{
+    const rows=((window as any).__lunaPerf as Array<{relativeMs:number;fps:number;frameMs:number;dtMs:number;renderMs:number;drawCalls:number;sprites:number}>);
+    const summarize=(values:number[])=>{
+     const sorted=values.filter(Number.isFinite).sort((a,b)=>a-b);
+     if(!sorted.length)return {count:0,p50:null,p95:null};
+     return {count:sorted.length,p50:sorted[Math.floor((sorted.length-1)*.5)],p95:sorted[Math.floor((sorted.length-1)*.95)]};
+    };
+    const peak=rows.filter(r=>r.relativeMs>=15000&&r.relativeMs<24000),tail=rows.filter(r=>r.relativeMs>=28000&&r.relativeMs<35000),idle=rows.filter(r=>r.relativeMs>=36000);
+    const pack=(samples:typeof rows)=>({frames:samples.length,fps:summarize(samples.map(r=>r.fps)),
+     frameMs:summarize(samples.map(r=>r.frameMs)),dtMs:summarize(samples.map(r=>r.dtMs)),
+     renderMs:summarize(samples.map(r=>r.renderMs)),drawCalls:summarize(samples.map(r=>r.drawCalls)),
+     visibleSprites:summarize(samples.map(r=>r.sprites))});
+    return {peak:pack(peak),afterglow:pack(tail),idleAfterScore:pack(idle)};
+   });
    const start=s.traces.find((x:any)=>x.shown);
    const close=s.traces.find((x:any)=>!x.shown&&x.authoritative>start.authoritative);
    expect(s.banner).toBe('');expect(s.shown).toBe(false);expect(s.bannerWidth).toBe(0);

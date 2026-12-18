@@ -30,6 +30,11 @@ export function linearizeThreeSrgbChannels(color: Color) {
   const channel = (value: number) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
   color.r = channel(color.r); color.g = channel(color.g); color.b = channel(color.b);
 }
+// Layer-specific bursts carry jewel-toned companion sparks, so each flower
+// reads as colored firework rather than a white particle cloud.
+const finaleChromas = ['#ff5573', '#ffc86a', '#6bf0d4', '#6ebdff', '#d89bff'].map(hex => {
+  const color = new Color(); color.fromString(hex); linearizeThreeSrgbChannels(color); return color;
+});
 const spriteShader = {
   uniqueName: 'luna-original-ceremony-point-sprites-v1',
   attributes: { vertex_position: SEMANTIC_POSITION, vertex_color: SEMANTIC_COLOR,
@@ -261,7 +266,9 @@ export function createCeremonyFireworks(
         const inner = i % (burst.layer === 'fountain' ? 7 : 6) === 0;
         if (pointSprites) {
           const pulse = burst.layer === 'fountain' && (i % 5 === 0) ? .72 + .28 * Math.abs(Math.sin(t * 18 + jitter * 8)) : 1;
-          pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer,
+          const hue = finaleChromas[(i + (burst.seed >>> 3)) % finaleChromas.length]!;
+          const sparkColor = inner ? palette.inner : i % 3 === 0 ? palette.outer : hue;
+          pointSprites.append(px, py, pz, sparkColor,
             fade * (1 - trail * .19) * pulse, trail ? 5.2
               : burst.layer === 'fountain' ? 9.4 : burst.layer === 'sky-flower' ? 9.2 : 8.2,
             tx, ty, tz, trail ? 1.15 : 1.85);
