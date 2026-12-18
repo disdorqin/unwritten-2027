@@ -17,6 +17,13 @@ type Track = { cue: CeremonyFireworksCue; at: number; score: VisualScore; previo
 type Lines = { outer: Float32Array; inner: Float32Array; rocket: Float32Array; capacity: number };
 const palette = { outer: new Color(), inner: new Color(), rocket: new Color(1, .94, .78) };
 const lineBuffer = (vertices: number) => new Float32Array(vertices * 3);
+// The original Three.js Color(hex) converts authored sRGB hex values to linear
+// channels before its tone-mapped shader. PlayCanvas Color.fromString keeps
+// them sRGB, so convert at this adapter boundary before uploading vertex data.
+export function linearizeThreeSrgbChannels(color: Color) {
+  const channel = (value: number) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+  color.r = channel(color.r); color.g = channel(color.g); color.b = channel(color.b);
+}
 const spriteShader = {
   uniqueName: 'luna-original-ceremony-point-sprites-v1',
   attributes: { vertex_position: SEMANTIC_POSITION, vertex_color: SEMANTIC_COLOR, vertex_attrib1: SEMANTIC_ATTR1 },
@@ -186,6 +193,7 @@ export function createCeremonyFireworks(
     const ring = burst.shape === 'ring' || burst.shape === 'double-ring';
     const trailSpacing = willow ? .105 : burst.shape === 'chrysanthemum' ? .03 : .055;
     palette.outer.fromString(burst.outer); palette.inner.fromString(burst.inner);
+    linearizeThreeSrgbChannels(palette.outer); linearizeThreeSrgbChannels(palette.inner);
     const fade = Math.pow(Math.max(0, 1 - age / life), 1.28);
     for (let i = 0; i < count; i++) {
       const angle = i * 2.399963 + burst.x;

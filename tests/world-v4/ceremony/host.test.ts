@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Color as PlayCanvasColor } from 'playcanvas';
+import { Color as ThreeColor } from 'three';
 import { playTowerBell } from '../../../tools/voxel-tavern/tower-chime';
-import { createCeremonyFireworks } from '../../../src/client/engine/world/ceremony/fireworks';
+import { createCeremonyFireworks, linearizeThreeSrgbChannels } from '../../../src/client/engine/world/ceremony/fireworks';
 import {
   ceremonyBellCue, daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs, originalTowerBellWorldPosition,
 } from '../../../src/client/engine/world/ceremony/host';
@@ -9,6 +11,16 @@ import { createCeremonyTimeline } from '../../../src/client/engine/world/ceremon
 
 const beijing = (year: number, month: number, day: number, hour = 0, minute = 0, second = 0) =>
   Date.UTC(year, month - 1, day, hour - 8, minute, second);
+
+test('PlayCanvas fireworks colors match the original Three.js sRGB-hex linear channels', () => {
+  for (const hex of ['#ffc26b', '#fff1c7', '#ff5767', '#f599df', '#7ad9ff', '#76f6db', '#b48cff']) {
+    const playcanvas = new PlayCanvasColor(); playcanvas.fromString(hex); linearizeThreeSrgbChannels(playcanvas);
+    const three = new ThreeColor(hex);
+    assert.ok(Math.abs(playcanvas.r - three.r) < 1e-7, `${hex} red`);
+    assert.ok(Math.abs(playcanvas.g - three.g) < 1e-7, `${hex} green`);
+    assert.ok(Math.abs(playcanvas.b - three.b) < 1e-7, `${hex} blue`);
+  }
+});
 
 test('opening board follows Beijing calendar boundaries and preserves original wording', () => {
   assert.equal(daysUntilTownOpening(beijing(2026, 12, 30, 23, 59, 59)), 1);
