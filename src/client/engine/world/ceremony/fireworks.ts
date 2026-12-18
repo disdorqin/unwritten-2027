@@ -4,15 +4,21 @@ import {
   type Application, type Entity as PcEntity,
 } from 'playcanvas';
 import {
-  burstEchoes, burstEnd, burstLifetime, burstSparks, ceremonyCueOffsets, makeCeremonyScores,
-  scorePeak, showFlightSeconds, showPointLimit,
+  burstEchoes, burstLifetime, burstSparks, ceremonyCueOffsets, makeCeremonyScores,
+  showFlightSeconds, showPointLimit,
   type CelebrationBurst, type CelebrationScore, type CeremonyFireworksCue,
 } from '../../../../../tools/voxel-tavern/town-blockout/celebration-fireworks-score';
 import { createCeremonyFireworksDispatch } from '../../../../../tools/voxel-tavern/town-blockout/ceremony-fireworks-clock';
 import { createFireworksAudio, fireworksBed, type FireworksSoundEvent } from '../../../../../tools/voxel-tavern/town-blockout/celebration-fireworks-audio';
 import { ceremonyEveYear, ceremonyMidnight, type CeremonyCue } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
+import {
+  estimateFinalePeak, finaleBurstEchoes, finaleBurstLifetime, finaleBurstSparks, makeFinaleLayerBursts,
+  type CeremonyScores, type FinaleBurst,
+} from './finale-layers';
+import { createFinaleAudio, type SpatialFirecracker } from './finale-audio';
 
-type VisualScore = CelebrationScore & { bursts: readonly CelebrationBurst[] };
+type VisualBurst = CelebrationBurst | FinaleBurst;
+type VisualScore = CelebrationScore & { bursts: readonly VisualBurst[] };
 type Track = { cue: CeremonyFireworksCue; at: number; score: VisualScore; previousAge: number };
 type Lines = { outer: Float32Array; inner: Float32Array; rocket: Float32Array; capacity: number };
 const palette = { outer: new Color(), inner: new Color(), rocket: new Color(1, .94, .78) };
@@ -141,14 +147,22 @@ export function createCeremonyFireworks(
   getAudioContext: () => AudioContext | undefined = () => undefined,
   parent?: PcEntity,
 ) {
-  const { scores } = makeCeremonyScores(groundHeightAt);
-  const peak = scorePeak(Object.entries(scores).flatMap(([key, score]) => score.bursts.map(burst =>
-    ({ ...burst, time: burst.time + ceremonyCueOffsets[key as CeremonyFireworksCue] }))));
-  if (peak.points > showPointLimit || peak.blooms > 20) throw new Error('Original ceremony fireworks score exceeds its authored budget');
+  const authored = makeCeremonyScores(groundHeightAt);
+  const accompaniment = makeFinaleLayerBursts(groundHeightAt);
+  const scores: CeremonyScores = {
+    ...authored.scores,
+    'fireworks-main': {
+      ...authored.scores['fireworks-main'], duration: 35,
+      launchPoints: [...authored.scores['fireworks-main'].launchPoints, ...accompaniment.launchPoints],
+      bursts: [...authored.scores['fireworks-main'].bursts, ...accompaniment.bursts],
+    },
+  };
+  const peak = estimateFinalePeak(scores);
+  if (peak.points > showPointLimit) throw new Error('Ceremony score exceeds its verified show point budget');
   // ImmediateBatch copies input vertices synchronously. Reuse one bounded pair
   // of vectors instead of caching per-burst Vec3 objects across the whole show.
   const maxBurstSparks = Math.max(...Object.values(scores).flatMap(score => score.bursts.map(burst =>
-    burstSparks(burst) * burstEchoes(burst))));
+    finaleBurstSparks(burst) * finaleBurstEchoes(burst))));
   const capacity = maxBurstSparks * 2;
   const lines: Lines = { outer: lineBuffer(capacity), inner: lineBuffer(capacity), rocket: lineBuffer(12), capacity };
   const pointSprites = parent && app.graphicsDevice.isWebGL2 ? createPointSpriteBatch(app, parent) : undefined;
@@ -186,7 +200,60 @@ export function createCeremonyFireworks(
     app.drawLineArrays(points as unknown as number[], palette.rocket);
   }
 
-  function drawBurst(burst: CelebrationBurst, age: number, reducedMotion: boolean) {
+  function drawFinaleBurst(burst: FinaleBurst, age: number, reducedMotion: boolean) {
+    const count = reducedMotion ? Math.min(28, burst.sparks) : burst.sparks;
+    const echoCount = reducedMotion ? 1 : burst.echoes;
+    let outerLength = 0, innerLength = 0;
+    const life = finaleBurstLifetime(burst);
+    palette.outer.fromString(burst.outer); palette.inner.fromString(burst.inner);
+    linearizeThreeSrgbChannels(palette.outer); linearizeThreeSrgbChannels(palette.inner);
+    const fade = Math.pow(Math.max(0, 1 - age / life), burst.layer === 'mountain-willow' ? .92 : 1.18);
+    for (let i = 0; i < count; i++) {
+      const u = (i + .5) / count;
+      let state = (burst.seed + Math.imul(i + 1, 0x9e3779b9)) >>> 0;
+      state = (Math.imul(state ^ (state >>> 16), 0x7feb352d) + 0x846ca68b) >>> 0;
+      const jitter = (state >>> 8) / 0x1000000;
+      const shimmer = ((Math.imul(state, 1664525) + 1013904223) >>> 8) / 0x1000000;
+      const phi = burst.layer === 'sky-flower' || burst.layer === 'mountain-willow'
+        ? burst.facing + i * 2.399963 + burst.seed * .000001
+        : burst.facing + (u - .5) * burst.spread + (jitter - .5) * .12;
+      let lift: number;
+      if (burst.layer === 'fountain') lift = .40 + .55 * jitter;
+      else if (burst.layer === 'roof-fan') lift = .10 + .55 * jitter;
+      else if (burst.layer === 'mountain-willow') lift = .18 + .82 * jitter;
+      else lift = 1 - 2 * u;
+      const horizontal = Math.sqrt(Math.max(0, 1 - lift * lift));
+      const dx = Math.sin(phi) * horizontal, dy = lift, dz = -Math.cos(phi) * horizontal;
+      const speed = burst.radius * (.76 + .24 * shimmer);
+      const gravity = burst.layer === 'fountain' ? 1.0 : burst.layer === 'roof-fan' ? 1.55 : burst.layer === 'mountain-willow' ? 3.35 : 1.15;
+      for (let trail = 0; trail < echoCount; trail++) {
+        const t = age - trail * burst.echoSpacing;
+        if (t < 0 || t > life) continue;
+        const radius = speed * (1 - Math.exp(-t * (burst.layer === 'fountain' ? 1.85 : 1.52)));
+        const px = burst.x + dx * radius, py = burst.y + dy * radius - t * t * gravity, pz = burst.z + dz * radius;
+        const inner = i % (burst.layer === 'fountain' ? 7 : 6) === 0;
+        if (pointSprites) {
+          const pulse = burst.layer === 'fountain' && (i % 5 === 0) ? .72 + .28 * Math.abs(Math.sin(t * 18 + jitter * 8)) : 1;
+          pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer,
+            fade * (1 - trail * .19) * pulse, trail ? 4.8 : burst.layer === 'fountain' ? 8.4 : 7.6);
+          continue;
+        }
+        const points = inner ? lines.inner : lines.outer;
+        const index = (inner ? innerLength : outerLength) * 3;
+        points[index] = px; points[index + 1] = py; points[index + 2] = pz;
+        points[index + 3] = px - dx * .14; points[index + 4] = py - dy * .14; points[index + 5] = pz - dz * .14;
+        if (inner) innerLength += 2; else outerLength += 2;
+      }
+    }
+    if (pointSprites) return;
+    palette.outer.r *= fade; palette.outer.g *= fade; palette.outer.b *= fade;
+    palette.inner.r *= fade; palette.inner.g *= fade; palette.inner.b *= fade;
+    if (outerLength) app.drawLineArrays(lines.outer.subarray(0, outerLength * 3) as unknown as number[], palette.outer);
+    if (innerLength) app.drawLineArrays(lines.inner.subarray(0, innerLength * 3) as unknown as number[], palette.inner);
+  }
+
+  function drawBurst(burst: VisualBurst, age: number, reducedMotion: boolean) {
+    if ('layer' in burst) { drawFinaleBurst(burst, age, reducedMotion); return; }
     const sparks = burstSparks(burst), echoes = burstEchoes(burst);
     const count = reducedMotion ? Math.min(32, sparks) : sparks;
     const echoCount = reducedMotion ? 1 : echoes;
@@ -234,10 +301,13 @@ export function createCeremonyFireworks(
     if (innerLength) app.drawLineArrays(lines.inner.subarray(0, innerLength * 3) as unknown as number[], palette.inner);
   }
 
-  function draw(now: number, visible: boolean, reducedMotion = false, listener = { x: 224, y: 13.7, z: -188 }) {
+  const spatialAudio = createFinaleAudio(getAudioContext);
+  function draw(now: number, visible: boolean, reducedMotion = false,
+    listener: { x: number; y: number; z: number; rightX?: number; rightZ?: number } = { x: 224, y: 13.7, z: -188 }) {
     if (disposed || !Number.isFinite(now)) return;
     pointSprites?.begin();
     const sounds: FireworksSoundEvent[] = [];
+    const firecrackers: SpatialFirecracker[] = [];
     const eveYear = ceremonyEveYear(now, 480);
     const ceremonyTime = (now - ceremonyMidnight(eveYear, 480)) / 1000;
     for (let i = tracks.length - 1; i >= 0; i--) {
@@ -257,6 +327,13 @@ export function createCeremonyFireworks(
           if (burst.time >= previous && burst.time < elapsed) {
             sounds.push({ kind: 'boom', offset: burst.time - elapsed,
               distance: distanceTo(burst.x, burst.y, burst.z), grade: burst.grade, seed });
+            if ('layer' in burst) {
+              const dx = burst.x - listener.x, dz = burst.z - listener.z;
+              const horizontal = Math.hypot(dx, dz) || 1;
+              firecrackers.push({ at: burst.time - elapsed, distance: distanceTo(burst.x, burst.y, burst.z),
+                pan: (dx * (listener.rightX ?? 1) + dz * (listener.rightZ ?? 0)) / horizontal,
+                seed: burst.seed, layer: burst.layer });
+            }
           }
         }
       }
@@ -264,7 +341,7 @@ export function createCeremonyFireworks(
       if (!visible || elapsed < 0) continue;
       for (const burst of track.score.bursts) {
         const age = elapsed - burst.time;
-        if (age < -showFlightSeconds || age > burstEnd(burst) - burst.time) continue;
+        if (age < -showFlightSeconds || age > finaleBurstLifetime(burst) + .22) continue;
         if (age < 0) drawRocket(burst, age, track.score); else drawBurst(burst, age, reducedMotion);
       }
     }
@@ -273,6 +350,7 @@ export function createCeremonyFireworks(
       bedThrough = ceremonyTime;
     } else bedThrough = undefined;
     audio.play(visible ? sounds : []);
+    spatialAudio.play(visible ? firecrackers : []);
     const musicLevel = ceremonyTime >= -10 && ceremonyTime < 30 ? .3 : 1;
     audio.music(visible ? ceremonyTime : undefined, musicLevel);
     pointSprites?.flush();
@@ -281,8 +359,9 @@ export function createCeremonyFireworks(
   return {
     accept, draw,
     mountSettings(parent: HTMLElement) { audio.mountSettings(parent); },
-    destroy() { disposed = true; tracks.length = 0; pointSprites?.destroy(); },
+    destroy() { if (disposed) return; disposed = true; tracks.length = 0; pointSprites?.destroy(); spatialAudio.destroy(); },
     activeTracks() { return tracks.length; },
+    activeAudioVoices() { return spatialAudio.activeVoices; },
     cueOffsets: ceremonyCueOffsets,
   };
 }
