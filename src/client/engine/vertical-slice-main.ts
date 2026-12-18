@@ -43,7 +43,7 @@ import {originalCloudRunwayStart} from '../../shared/original-cloud-runway';
 import {createFittedStarportAssemblySite,type StarportAssemblyPart} from '../../shared/starport-assembly';
 import {readSummitPassportReply,type SummitPassportProgress} from '../../shared/summit-passport';
 import {campRecoveryChunk} from './world/original-mine-camp-recovery';
-import {prepareOriginalMineRecovery} from './world/prepare-original-mine-recovery';
+import {prepareOriginalMineRecovery,originalMineRecoveryCommitMatches} from './world/prepare-original-mine-recovery';
 import {originalReturnPassengerCameraFoot} from './world/original-return-shaft';
 import {createReturnCageDraw,returnShaftInstance,originalReturnWestChunk} from './world/original-upper-tile';
 import {loadOriginalLowerReturn,lowerReturnChunks} from './world/original-lower-return-intake';
@@ -67,7 +67,7 @@ import {upperSite,repairStep,upperRepairAnchors} from './world/upper-cable-affor
  * This is a candidate, not the live entry. It does not claim full-map FPS,
  * mobile parity or G2 completeness. Those gates need the real world + devices.
  */
-import {activeGameplayLink,confirmedCabinView,firstWorldFrame} from './rendering/first-world-frame';
+import {activeGameplayLink,confirmedCabinView,firstWorldFrame,mayRevealStartupFrame} from './rendering/first-world-frame';
 import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Ray, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
@@ -116,7 +116,7 @@ import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
 import {createRidgeTreeLeases} from './world/original-front-forest-runtime';
 import {loadOriginalRearEastCliff,nearOriginalRearEastCliff} from './world/original-rear-entry';
-import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors,originalFrontDockRestoreNeedsOwner,originalFrontDockRestoreOwner} from './world/mounted-mountain-route';
+import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors,originalFrontDockRestoreNeedsOwner,originalFrontDockRestoreOwner,rebindOriginalMiddleStation} from './world/mounted-mountain-route';
 import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
 import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
 import {loadQ1RearArt} from './world/rear-art-intake';
@@ -505,7 +505,7 @@ async function main(): Promise<void> {
     // Candidate metadata is not a permission. On a mobile viewer never index
     // new PC-only space chunks or their V/S resource dependencies.
     if(!pcSpaceResources)registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
-    if(normalMountain)registry=retireOriginalCloudTerracePreview(registry);
+    if(normalMountain)registry=rebindOriginalMiddleStation(retireOriginalCloudTerracePreview(registry));
     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
     if(legacyFinal)registry=includeMirrorIceEdge(registry);
     // Operator-selected formal candidate, not a query-parameter travel bypass.
@@ -1212,8 +1212,9 @@ async function main(): Promise<void> {
       },
       onMotionCorrection: foot => sim.teleport(foot),
       onWorldDomainTransferAccepted: reply => {
-        if(originalFerryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply)&&portalLease?.ready()&&portalLease.commit({domainId:reply.domain,...reply.landing})){
-          normalWarmup.cancel();joinedRevision=reply.revision;groundingMode='authoritative';input.release('ferry-landing');
+        const campCommit=originalMineRecoveryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply);
+        if((campCommit||originalFerryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply))&&portalLease?.ready()&&portalLease.commit({domainId:reply.domain,...reply.landing})){
+          normalWarmup.cancel();joinedRevision=reply.revision;groundingMode='authoritative';input.release(campCommit?'camp-landing':'ferry-landing');
           sim.setDomainId(reply.domain);sim.teleport(reply.landing);sim.restoreHeading(reply.landing.yaw);
           previousStreamPose={east:reply.landing.east,north:reply.landing.north,height:reply.landing.height};
           streamElapsedSeconds=0;lastStreamFrame=-12;worldGroundReady=false;releasePortalLease();return;
@@ -2707,7 +2708,10 @@ async function main(): Promise<void> {
         const recoveryOffer=eligibleProtectedArrival();
         const recoveryPrompt=recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryOffer.targetDomain==='underground/mine'||
           recoveryOffer?.receipt?.kind==='wake'&&recoveryOffer.targetDomain==='town';
-        if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked&&!recoveryPrompt||!worldGroundReady||!sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
+        const protectedCampPrompt=!!(recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryPrompt&&
+          presence.legacyTransportLocked&&loader.getSlot(campRecoveryChunk)?.state==='mounted');
+        if(!mayRevealStartupFrame(!!rider,protectedCampPrompt,!!(passiveDisplay||startupRecovery),
+          presence.legacyTransportLocked&&!recoveryPrompt,worldGroundReady&&sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
         // Ground is intentionally NOT a prerequisite for an accepted protected rider.
         if(!passiveDisplay&&!host.app.autoRender){host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;}
         const frame=sampler.latestFrame;

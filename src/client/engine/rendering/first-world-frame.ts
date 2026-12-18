@@ -26,3 +26,10 @@ export function confirmedCabinView(
 
 /** An accepted POLL fallback is a live gameplay link, just like joined WS. */
 export const activeGameplayLink=(status:string)=>status==='connected'||status==='polling';
+
+
+// A locked reconnect may be waiting for the player's recovery consent before
+// it can ever have a certified walking foot. Reveal just the protected view;
+// rendering and the real arrival/landing checks remain separately mandatory.
+export const mayRevealStartupFrame=(rider:boolean,campPrompt:boolean,waiting:boolean,locked:boolean,grounded:boolean)=>
+ rider||campPrompt||waiting&&!locked&&grounded;

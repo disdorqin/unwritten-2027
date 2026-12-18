@@ -13,6 +13,21 @@ import {loadOriginalRearEntry,loadOriginalRearNorthWall} from './original-rear-e
 import {a31GateFoot,a31GateNorth} from '../../../../tools/voxel-tavern/town-blockout/town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from '../../../../tools/voxel-tavern/town-blockout/town-a31-outdoor-presence';
 
+/** The original H140 middle platform is on the town side of the authoritative
+ * front-line boundary. Rebind the single pinned V/S owner, not a duplicate
+ * scene and not the old preview's broad procedural support. */
+export function rebindOriginalMiddleStation(registry:CompiledRegistry):CompiledRegistry{
+ const id='uw.mountain.north-ridge.middle-station.01';
+ const pin='cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f';
+ if(registry.sharedAssets?.[id]?.visual.lods[0]?.sha256!==pin)return registry;
+ const chunks=registry.chunks.map(c=>{
+  if(c.chunkId!=='north-ridge'||c.domainId!=='mountain'||c.bounds.max[1]>=a31OutdoorMountainNorth||
+     c.instances.length!==1||c.instances[0]!.assetId!==id||c.instances[0]!.domainId!=='mountain')return c;
+  return {...c,domainId:'town',instances:[{...c.instances[0]!,domainId:'town'}]};
+ });
+ return {...registry,chunks};
+}
+
 /** Surveyed from the installed original frontRepair.anchors, not the old proposed sites. */
 export const originalFrontRepairAnchors=Object.freeze({
  brake:{east:525.65,north:326.6},cableWheel:{east:481.7,north:424.5},

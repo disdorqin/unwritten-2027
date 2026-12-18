@@ -7,7 +7,7 @@ import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
 import {LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE as pin} from '../../src/client/engine/physics/legacy-front-ridge';
-import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from '../../src/client/engine/world/mounted-mountain-route';
+import {loadMountedFrontRidge,loadMountedMountainRoute,rebindOriginalMiddleStation,mountainIntakeGate,mountainActivation,mountainCrossing} from '../../src/client/engine/world/mounted-mountain-route';
 import {loadCandidateRegistry,loadCandidateVisualDependencies} from '../../src/client/engine/world/candidate-registry';
 import {FULL_UNDERGROUND_PIN} from '../../src/client/engine/world/closed-full-underground-intake';
 test('original natural walking step is shortened only on its proper crossing plane and direction',()=>{
@@ -23,6 +23,17 @@ test('original natural walking step is shortened only on its proper crossing pla
  }
  assert(!mountainActivation('town',{east:190,north:180,height:12}));
  assert(!mountainActivation('underground',{east:300,north:700,height:2}));
+});
+test('original middle platform follows the H140 authority domain without changing the pinned V/S',async()=>{
+ const original=JSON.parse(await readFile('assets-source/world-v4/legacy/legacy-world.registry.json','utf8'));
+ const old=original.chunks.find((c:{chunkId:string})=>c.chunkId==='north-ridge');
+ const bound=rebindOriginalMiddleStation(original);
+ const found=bound.chunks.filter(c=>c.chunkId==='north-ridge');
+ assert.equal(found.length,1);assert.equal(old.domainId,'mountain');
+ assert.equal(found[0]?.domainId,'town');assert.equal(found[0]?.instances[0]?.domainId,'town');
+ assert.deepEqual(found[0]?.instances[0]?.transform,old.instances[0].transform);
+ assert.strictEqual(found[0]?.bounds,old.bounds);assert.strictEqual(bound.sharedAssets,original.sharedAssets);
+ assert.strictEqual(rebindOriginalMiddleStation({...original,sharedAssets:{}}).chunks.find(c=>c.chunkId==='north-ridge'),old);
 });
 test('ordinary host combines pinned original V and S; two wire domains share unchanged ridge cells, and distant entry fetches no geometry',async()=>{
  const reads:string[]=[];

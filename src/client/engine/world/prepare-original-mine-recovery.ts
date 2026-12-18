@@ -21,3 +21,16 @@ export async function prepareOriginalMineRecovery(a:ProtectedArrival,options:{
   const r=await options.request(a);accepted=r.kind==='accepted';return r;
  }finally{if(!accepted)options.release();}
 }
+
+
+/** Same-domain camp recovery has a new authoritative revision, but is not
+ * a cross-domain portal. Commit only that exact newly accepted foot. The
+ * survival offer omits heading (the client wraps it with zero); preserve
+ * the actual finite heading sent by the original authority. */
+export function originalMineRecoveryCommitMatches(a:ProtectedArrival|undefined,domain:string,revision:number,reply:WorldDomainTransferReply){
+ return domain==='underground/mine'&&!!a&&a.sourceDomain===domain&&a.targetDomain===domain&&a.sourceRevision===revision&&
+  a.receipt?.kind==='reconnect-fire'&&Number.isSafeInteger(a.receipt.tripId)&&a.receipt.tripId>0&&
+  reply.kind==='accepted'&&reply.domain===domain&&reply.revision===revision+1&&
+  Math.hypot(a.foot.east-reply.landing.east,a.foot.north-reply.landing.north,a.foot.height-reply.landing.height)<=.025&&
+  Number.isFinite(reply.landing.yaw);
+}

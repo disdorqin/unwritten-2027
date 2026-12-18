@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Entity} from 'playcanvas';
-import {activeGameplayLink,confirmedCabinView,firstWorldFrame} from '../../src/client/engine/rendering/first-world-frame';
+import {activeGameplayLink,confirmedCabinView,firstWorldFrame,mayRevealStartupFrame} from '../../src/client/engine/rendering/first-world-frame';
 test('a no-render tick, other domain, HUD, or indexed yet invisible world cannot end the loading screen',()=>{
  const world=new Entity('mounted-town'),child=new Entity('world-mesh'),hud=new Entity('avatar');world.addChild(child);
  const drawn={rendered:true,draws:4},buckets={opaque:[{node:hud}],transparent:[{node:child}]};
@@ -27,4 +27,14 @@ test('only a matching presentable accepted restored cabin admits the protected v
 test('only live WS and joined POLL permit recovery, neither grants a cabin',()=>{
  for(const s of ['connected','polling']) {assert.equal(activeGameplayLink(s),true);assert.equal(confirmedCabinView({ride:null,pending:false,recovery:false},undefined,'town',0),false);}
  for(const s of ['idle','connecting','reconnecting','closed','error','disconnected'])assert.equal(activeGameplayLink(s),false);
+});
+
+
+test('an authenticated mounted camp prompt can appear without authorizing walking',()=>{
+ assert.equal(mayRevealStartupFrame(false,true,true,true,false),true);
+ assert.equal(mayRevealStartupFrame(false,true,false,true,false),true);
+ assert.equal(mayRevealStartupFrame(false,false,true,true,false),false);
+ assert.equal(mayRevealStartupFrame(false,false,true,true,true),false);
+ assert.equal(mayRevealStartupFrame(false,false,true,false,false),false);
+ assert.equal(mayRevealStartupFrame(false,false,true,false,true),true);
 });
