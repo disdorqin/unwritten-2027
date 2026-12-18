@@ -19,14 +19,15 @@ try{
  assert.equal(response.status,204);
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!,owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  const source=JSON.parse(readFileSync('public/models/world-v4/legacy/original-second-shaft-arrival-r1/support.json','utf8'));
- const upper=process.argv.includes('--upper'),nearPier=process.argv.includes('--near-pier'),pump=process.argv.includes('--pump-bench');
+ const craterSurface=process.argv.includes('--crater-surface-material'),upper=process.argv.includes('--upper'),nearPier=process.argv.includes('--near-pier'),pump=process.argv.includes('--pump-bench');
  const socket=originalPumpSockets.pump;
  const pumpFoot={...socket.foot,yaw:Math.atan2(socket.aim.east-socket.foot.east,socket.aim.north-socket.foot.north)};
  const rockProof=process.env.UW4_DAOT_MINE_ROCK_PROOF==='1';
  const pickaxe=process.argv.includes('--first-mine-pickaxe'),firstBed=rockProof||pickaxe;
  assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,
-  domain:firstBed?firstFallBed.domainId:upper?'underground/mine':'underground/mine-2',revision:1,
-  foot:firstBed?{east:firstFallBed.east,north:firstFallBed.north,height:firstFallBed.height,yaw:1.7784131865189075}:pump?pumpFoot:nearPier?{...secondMineToWorld({east:0,north:124.6,height:0}),yaw:-secondMineWorldFrame.yaw}:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
+  domain:craterSurface?'west':firstBed?firstFallBed.domainId:upper?'underground/mine':'underground/mine-2',revision:1,
+  // Durable shaft arrival from a genuine same-guest repair/return witness.
+  foot:craterSurface?{east:-124.8922405728251,north:178.91014327552406,height:-24.22269,yaw:1.9144372352752264}:firstBed?{east:firstFallBed.east,north:firstFallBed.north,height:firstFallBed.height,yaw:1.7784131865189075}:pump?pumpFoot:nearPier?{...secondMineToWorld({east:0,north:124.6,height:0}),yaw:-secondMineWorldFrame.yaw}:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
  // The restricted local fixture exercises the ferry after prior descent.
  // No production path receives this checkpoint or its admission state.
  if(nearPier||pump||pickaxe)createUndergroundFirstShaftFileStore(resolve(process.argv[2]!)).save({version:1,revision:1,lastTripId:1,

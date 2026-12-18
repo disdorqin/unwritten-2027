@@ -32,6 +32,7 @@ import {
 import {decodedContainerMountWeight,estimateDecodedAdmission,inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
 import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
 import {createLegacyInstanceColorPort} from './legacy-instance-color';
+import {createLegacyCraterStridePort,isLegacyPackedCrater} from './legacy-crater-attribute-stride';
 
 export interface DecoderConfig {
   draco?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
@@ -425,7 +426,9 @@ export class ContainerRegistry {
       // The pinned GLB parser consumes image.preprocess; Asset's public
       // declaration narrows its options to crossOrigin despite this hook.
       const instanceColors=createLegacyInstanceColorPort(this.app.graphicsDevice);
-      const parserOptions = { ...instanceColors.hooks, image: {preprocess:(image:{uri?:string})=>{
+      const craterStride=isLegacyPackedCrater(key.uri)?createLegacyCraterStridePort():undefined;
+      const parserOptions = { global:{...instanceColors.hooks.global,...craterStride?.global},
+        bufferView:{...instanceColors.hooks.bufferView,...craterStride?.bufferView}, image: {preprocess:(image:{uri?:string})=>{
         if(verifiedInputs){if(image.uri&&!image.uri.startsWith('data:'))image.uri=verifiedInputs.imageUrl(image.uri)}
         else if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
       }}};
