@@ -135,6 +135,55 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       }finally{
         await page.evaluate(()=>{delete (window as any).__daotOcclusionRendered;});
       }
+      if(findings.length===0){
+        // The broadphase ray is only a hint (e.g. instanced AABBs and transient
+        // draws). Verify visibility at the real framebuffer, not newer boxes.
+        const groups=await page.evaluate(()=>{
+          const w=window as any,app=w.__uw4Slice.host.app,cam=app.root.findComponents('camera').find((x:any)=>x.enabled);
+          const active=new Set();
+          for(const layer of app.scene.layers.layerList){
+            const c=layer.getCulledInstances(cam.camera);
+            for(const m of [...c.opaque,...c.transparent])if(m.mesh&&m.node&&m.visible)active.add(m);
+          }
+          const map=new Map<any,any[]>();
+          for(const rc of app.root.findComponents('render')){
+            if(!rc.enabled||!rc.entity.enabled||!rc.meshInstances.some((m:any)=>active.has(m)))continue;
+            let top=rc.entity;while(top.parent&&top.parent!==app.root)top=top.parent;
+            const related=map.get(top)??[];related.push(rc);map.set(top,related);
+          }
+          w.__daotRootDrawGroups=[...map.values()];
+          return [...map].map(([root,rows])=>({name:root.name,count:rows.length}));
+        });
+        const setHidden=async(indices:number[])=>{
+          await page.evaluate(async indices=>{
+            const w=window as any,app=w.__uw4Slice.host.app,all=w.__daotRootDrawGroups;
+            const picked=new Set(indices);
+            for(let i=0;i<all.length;i++)for(const render of all[i])render.enabled=!picked.has(i);
+            await new Promise<void>(resolve=>app.once('frameend',()=>app.once('frameend',resolve)));
+          },indices);
+          const png=await page.locator('#app-canvas').screenshot();
+          return {png,rgb:await sample(png)};
+        };
+        const diff=(rgb:number[])=>Math.max(...rgb.map((x,i)=>Math.abs(x-initial[i]!)));
+        const detail=[];
+        try{
+          const all=groups.map((_,i)=>i),whole=await setHidden(all);
+          detail.push({name:'all visible render groups',rgb:whole.rgb});
+          for(const [i,group] of groups.entries()){
+            const one=await setHidden([i]);
+            const delta=diff(one.rgb);
+            detail.push({...group,rgb:one.rgb,delta});
+            if(delta>22){
+              const image='left-window-without-root-'+i+'.png';
+              await writeFile(resolve(out,image),one.png);
+              findings.push({name:group.name,rgb:one.rgb,image});
+            }
+          }
+        }finally{
+          await setHidden([]);await page.evaluate(()=>{delete (window as any).__daotRootDrawGroups;});
+        }
+        await writeFile(resolve(out,'left-window-root-groups.json'),JSON.stringify({initial,groups,detail,findings},null,2));
+      }
       await writeFile(resolve(out,'left-window-occlusion.json'),JSON.stringify({initial,candidates,findings},null,2));
       expect(candidates.length).toBeGreaterThan(0);
     };
