@@ -12,7 +12,7 @@ import {createMountedZodiacRuntime} from '../../src/presence/mounted-zodiac-runt
 import type {ZodiacStarStoneSave} from '../../src/shared/zodiac-star-stones';
 import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {createZodiacActivityBridge,findZodiacAction,parseZodiacView} from '../../src/client/engine/network/zodiac-activity-bridge';
-import {originalDragonOrigin,originalDragonStand} from '../../src/client/engine/interaction/zodiac-drop-visual';
+import {originalDragonOrigin,originalDragonStand,originalRabbitStand,originalSharedOrigin} from '../../src/client/engine/interaction/zodiac-drop-visual';
 const foot={east:223,north:180,height:12,yaw:0},p={...foot,layer:'town'},ring={...p,east:224};
 const raw={domainId:'town',domainRevision:0,ringCount:0,ring,carried:[],sites:[],stones:[{id:'ox',revision:2,phase:'dropped',dropPosition:{area:'town',...foot},pickupLockedUntilMs:100}]};
 test('original zodiac wire: scope, revision, time, unique action, and explicit mounted source gate',()=>{
@@ -47,6 +47,20 @@ test('shared dragon is restricted to its surveyed starport origin and still need
  assert.equal(originalDragonOrigin(parse({...snapshot,stones:[{...stone,phase:'held'}]})),undefined);
  assert.equal(findZodiacAction(view,stand,()=>false,0),undefined);
  assert.deepEqual(findZodiacAction(view,stand,(_,id,kind)=>id==='dragon'&&kind==='site',0)?.intent,{id:'dragon',action:'pickup',revision:1});
+});
+test('original rabbit requires the supported half-mountain platform and keeps its original prepare beat',()=>{
+ const stand=originalRabbitStand,origin={...stand,east:stand.east+.65};
+ const {layer:area,...point}=origin;
+ const site={id:'rabbit',origin,stand,verb:'拂去观景坪积雪',available:true,authoredArt:false,reach:1,steps:1,prepared:0};
+ const stone={id:'rabbit',revision:3,phase:'origin',origin:{area,...point}};
+ const snap={...raw,sites:[site],stones:[stone]};
+ const view=parseZodiacView(snap,'town',0);
+ assert.deepEqual(originalSharedOrigin(view,'rabbit'),origin);
+ assert.equal(originalSharedOrigin(parseZodiacView({...snap,sites:[{...site,steps:0}]},'town',0),'rabbit'),undefined);
+ assert.equal(findZodiacAction(view,stand,()=>false,0),undefined);
+ assert.equal(findZodiacAction(view,stand,()=>true,0)?.intent.action,'prepare');
+ const prepared=parseZodiacView({...snap,sites:[{...site,prepared:1}]},'town',0);
+ assert.equal(findZodiacAction(prepared,stand,()=>true,0)?.intent.action,'pickup');
 });
 async function until(f:()=>boolean,ms=9000){const end=Date.now()+ms;while(Date.now()<end){if(f())return;await delay(30)}throw Error('wait timed out')}
 test('original Node zodiac runtime: actual persistent WS pickup, drop on disconnect, POLL pickup and deposit',{timeout:35000},async()=>{
