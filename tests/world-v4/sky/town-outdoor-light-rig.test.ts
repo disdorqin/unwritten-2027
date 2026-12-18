@@ -4,7 +4,7 @@ import {mixTownSkyColor,townNightWeatherAt,townNightWeatherDayMs} from '../../..
 import {Application,Entity,NullGraphicsDevice,FOG_LINEAR} from 'playcanvas';
 import {townOutdoorWeatherAt} from '../../../src/presence/town-outdoor-weather';
 import {sampleSouthRegionalWeather} from '../../../tools/voxel-tavern/town-blockout/town-night-a-summit-weather-field';
-import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels,sampleSummitAtmosphere} from '../../../src/client/engine/world/town-environment-host';
+import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels,sampleSummitAtmosphere,sampleTownEnvironment} from '../../../src/client/engine/world/town-environment-host';
 test('day/night retains original tint, continuous key and readable ambient instead of compounded darkness',()=>{
  const dawn=Date.UTC(2026,0,1);
  const levels=(phase:number)=>{const s=townNightWeatherAt(dawn+phase*townNightWeatherDayMs,dawn);return outdoorLightLevels({...s,ambientIntensity:s.ambientIntensity*s.exposure,sunIntensity:s.sunIntensity*s.exposure});};
@@ -98,6 +98,18 @@ test('original calendar preserves a single authoritative key through the ceremon
    assert.equal(host.current(),undefined,'summit baseline does not activate town regional snow');
    host.apply(summit,'summit',{east:876,north:1778,height:567},true,'indoor-ridge-room');
    assert.deepEqual(camera.camera!.clearColor,originalClear);assert.equal(app.scene.fog.type,originalFog);
+  }
+  const ridgeFoot={east:306,north:659,height:347},ridgeDawn=Date.UTC(2026,5,1);
+  for(const phase of [.2,.82]){
+   const epochMs=ridgeDawn+phase*townNightWeatherDayMs,ridge={...env(epochMs),dawnEpoch:ridgeDawn,weather:townOutdoorWeatherAt(epochMs,ridgeDawn)};
+   const source=sampleTownEnvironment(ridge,'town',ridgeFoot,true);
+   assert.ok(source);
+   host.apply(ridge,'mountain',ridgeFoot,true);
+   assert.equal(hex(camera.camera!.clearColor),source.skyColor,'original front ridge shares the active town sky');
+   assert.equal(hex(app.scene.fog.color),source.fogColor);
+   assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[source.fogNear,source.fogFar]);
+   assert.equal(host.current(),undefined,'ridge does not write town ground snow');
+   host.apply(ridge,'mountain',ridgeFoot,true,'locked-room');assert.deepEqual(camera.camera!.clearColor,originalClear);
   }
   host.apply(scene,'sky',{...foot,height:750},true);
   assert.equal(hex(camera.camera!.clearColor),skySample.skyColor);

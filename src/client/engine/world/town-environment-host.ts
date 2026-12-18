@@ -99,7 +99,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   fogType:app.scene.fog.type,fogColor:app.scene.fog.color.clone(),fogStart:app.scene.fog.start,fogEnd:app.scene.fog.end};
  let last:ReturnType<typeof sampleTownEnvironment>;
  let applied=false;
- let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|'summit'|undefined;
+ let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|'summit'|'front-ridge'|undefined;
  function reset(){
   if(applied){
    component.clearColor=original.clear.clone();app.scene.ambientLight=original.ambient.clone();
@@ -116,7 +116,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   const rig=next??ceremonySky??(ready&&[foot.east,foot.north,foot.height].every(Number.isFinite)
     ?domainLightRig(domain,env?.epochMs??NaN,env?.dawnEpoch):undefined);
   if(!rig){reset();return;}
-  const skyline=domain==='sky'?'sky-city':domain==='summit'&&!roomId?'summit':undefined;
+  const skyline=domain==='sky'?'sky-city':roomId?undefined:domain==='summit'?'summit':domain==='mountain'?'front-ridge':undefined;
   const skyBackdrop=skyline&&'fogNearScale' in rig?rig:undefined;
   const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?skyline:undefined;
   if(applied&&mode!==atmosphere)reset();
@@ -127,10 +127,10 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
     townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
   }else if(ceremonySky)component.clearColor=color(ceremonySky.skyColor);
   else if(skyBackdrop){
-    // The original summit route owns a separate 170/1400m fog volume
-    // scaled by the shared clock, not the sky city's fixed 360/1300m fog
-    // or town's regional snow. No extra light, weather owner or post pass.
-    const regional=skyline==='summit'?sampleSummitAtmosphere(env,foot):undefined;
+    // The front ridge is outdoors in the original main scene, unlike the
+    // separate summit and sky city volumes. Copy only its sky and fog.
+    const regional=skyline==='summit'?sampleSummitAtmosphere(env,foot):
+      skyline==='front-ridge'?sampleTownEnvironment(env,'town',foot,ready):undefined;
     component.clearColor=color(regional?.skyColor??skyBackdrop.skyColor);
     app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(regional?.fogColor??skyBackdrop.fogColor));
     app.scene.fog.start=regional?.fogNear??(skyline==='summit'?170*skyBackdrop.fogNearScale:360);
