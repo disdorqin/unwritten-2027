@@ -118,7 +118,7 @@ try {
   for(let i=0;i<900&&!origin;i++){if(server.exitCode!==null)throw Error('candidate server exited');await new Promise(r=>setTimeout(r,100));}
   if(!origin)throw Error('candidate server did not listen');
   if(packageVerify){
-    const receipt=await verifyV4Package(origin,outDir,candidateSha,p=>execFileSync('git',['show',candidateSha+':'+p],{maxBuffer:32*1024*1024}));
+    const receipt=await verifyV4Package(origin,outDir,candidateSha,p=>execFileSync('git',['show',candidateSha+':'+p],{maxBuffer:32*1024*1024}),env.UW4_MOUNTED_RELEASE==='on');
     await mkdir(join(scratch,'evidence'),{recursive:true});
     await writeFile(join(scratch,'evidence','exact-v4-package.json'),JSON.stringify(receipt,null,2));
     console.log(JSON.stringify(receipt));
