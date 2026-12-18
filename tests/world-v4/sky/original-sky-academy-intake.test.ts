@@ -4,7 +4,7 @@ import {createServer} from 'node:http';
 import {createOriginalSkyAcademyStatic} from '../../../src/server/original-sky-academy-static';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {originalSkyAcademySelection} from '../../../src/client/engine/world/original-sky-academy-intake';
+import {originalSkyAcademySelection,originalSkyAnnexNeighbourhoodSelection} from '../../../src/client/engine/world/original-sky-academy-intake';
 import {originalSkyAnnexLinkPieces} from '../../../src/shared/original-sky-annex-link-pins';
 
 test('registers the complete original closed academy against the regular pinned loader contract',()=>{
@@ -20,7 +20,8 @@ test('registers the complete original closed academy against the regular pinned 
  assert.equal(visualDependencies.size,15);
  assert(!instances.some(i=>i.assetId==='uw.sky.annex.terrain-0-0'),'incoming original tile already has support');
  for(const a of assets){
-  assert(a.collision.supportRequired&&(a.collision.byteLength??0)>0);
+  assert((a.collision.byteLength??0)>0&&a.collision.sha256);
+  assert.equal(a.collision.supportRequired,a.assetId==='uw.sky.academy.decks'||a.assetId.startsWith('uw.sky.annex.terrain-'));
   for(const v of a.visual.lods){
    const bytes=readFileSync('public'+v.uri);
    assert.equal(bytes.length,v.byteLength);
@@ -34,8 +35,8 @@ test('registers the complete original closed academy against the regular pinned 
  assert(registry.chunks.every(c=>!Object.hasOwn(c,'portals')),'geometry never grants travel');
 });
 
-test('isolated academy asset router serves exactly the proof pins and keeps neighboring assets out',async()=>{
- const serve=createOriginalSkyAcademyStatic(process.cwd());
+for(const neighborhood of [false,true])test('isolated sky router serves exactly '+(neighborhood?154:30)+' reviewed V/S routes',async()=>{
+ const serve=createOriginalSkyAcademyStatic(process.cwd(),neighborhood);
  const server=createServer((req,res)=>{
   const uri=new URL(req.url??'/','http://127.0.0.1').pathname;
   if(!serve(req,res,uri))res.writeHead(404).end();
@@ -43,9 +44,11 @@ test('isolated academy asset router serves exactly the proof pins and keeps neig
  await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
  const address=server.address();assert(address&&typeof address==='object');
  const base='http://127.0.0.1:'+address.port;
- const {registry}=originalSkyAcademySelection();
+ const {registry}=neighborhood?originalSkyAnnexNeighbourhoodSelection():originalSkyAcademySelection();
+ const assets=new Map([...Object.values(registry.sharedAssets??{}),...registry.chunks.flatMap(c=>c.assets??[])].map(a=>[a.assetId,a]));
+ assert.equal(assets.size,neighborhood?77:15);
  try{
-  for(const a of registry.chunks.flatMap(c=>c.assets??[])){
+  for(const a of assets.values()){
    for(const info of [{uri:a.collision.uri,bytes:a.collision.byteLength,sha:a.collision.sha256,mime:'application/json'},
      ...a.visual.lods.map(v=>({uri:v.uri,bytes:v.byteLength,sha:v.sha256,mime:'model/gltf-binary'}))]){
     const response=await fetch(base+info.uri);assert.equal(response.status,200,info.uri);
