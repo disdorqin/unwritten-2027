@@ -64,7 +64,16 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
    if(far((await o.frame()).pose,a)>7)await go(id);
    const fresh=(await actors()).find(a=>a.id===id)!;
    const pose=(await o.frame()).pose,current=far(pose,fresh);
-   if(current>(isSnow(a)?5:1.95)||current<(isSnow(a)?1.3:.6)){
+   // These actors charge during navigation. For the first encounter move
+   // back into the already walked firing corridor, not toward a stale
+   // snapshot on the far side of the pack. Rotate across real alternatives.
+   const firstSnow=isSnow(a)&&room==='mine1/90-A-05';
+   const pockets=[{east:-48.65,north:152.16},{east:-49.25,north:152.75},
+    {east:-47.95,north:152.8},{east:-48.65,north:153.35}];
+   if(firstSnow&&!await near({...pockets[i]!,height:pose.height},.18,24)){
+    await o.save({action:'blocked-firing-pocket',id,attempt:i,p: (await o.frame()).pose});continue;
+   }
+   if(!firstSnow&&(current>(isSnow(a)?5:1.95)||current<(isSnow(a)?1.3:.6))){
     const heading=Math.atan2(pose.east-fresh.east,pose.north-fresh.north);
     let walked=false;
     for(const bend of [0,.65,-.65,1.2,-1.2]){
@@ -75,7 +84,9 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
    }
    if(isSnow(a))await aimAtOriginalMineCreature(page,id);else await face((await actors()).find(x=>x.id===id)!);
    const label=isSnow(a)?'投掷雪球':id.includes('/90-D-')?'挥镐击退岩蛇':id.includes('/90-B-')?'挥镐击退骷髅矿工':'挥镐击退僵尸矿工';
-   if(!(await button.textContent())?.includes(label))continue;
+   const offered=await expect.poll(()=>button.textContent(),{timeout:650}).toContain(label).then(()=>true,()=>false);
+   if(!offered){await o.save({action:'no-offer',id,attempt:i,label:await button.textContent(),
+    frame:await o.frame(),actors:(await actors()).filter(x=>x.id.startsWith(room+'/'))});continue;}
    const inRoom=(list:Actor[])=>list.filter(x=>x.id.startsWith(room+'/')).reduce((n,x)=>n+x.hits,0);
    const prev=inRoom(before);await page.keyboard.press('e');
    progressed=await expect.poll(async()=>inRoom(await actors()),{timeout:2150}).toBeLessThan(prev).then(()=>true,()=>false);
