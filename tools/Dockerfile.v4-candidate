@@ -31,6 +31,7 @@ COPY public/licenses/ ./public/licenses/
 
 FROM authority AS web
 COPY v4-slice.html vite.config.ts ./
+COPY public/favicon.svg ./public/
 COPY tools/voxel-tavern/tower-chime.ts ./tools/voxel-tavern/
 COPY src/client/ ./src/client/
 RUN node --input-type=module -e 'import {build} from "vite"; await build({publicDir:false,build:{rollupOptions:{input:"v4-slice.html"}}})'
