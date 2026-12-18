@@ -93,5 +93,47 @@ const ground=index.query(localFoot(0,0,.1));
 assert(ground&&Math.abs(ground.topH-750.1)<.001);
 assert.equal(index.query(localFoot(0,0,12)),null,'never grant roof standing support');
 assert(index.bodyBlocked({domainId:'sky',east:224,north:96.3768,standH:750.1,radius:.27}),'both closed leaves still obstruct the central doorway');
-console.log(JSON.stringify({assemblySha:sha(assemblyRaw),pieces:chunk.length,proof,builtMs:performance.now()-started,
+
+const terrainRoot='assets-source/world-v4/sky/residential-island-main-link-v2/';
+const terrainProof=[];
+for(const cell of ['0-0','0-1','1-0','1-1']){
+ const assetId='uw.sky.annex.terrain-'+cell;
+ const path=terrainRoot+'terrain-'+cell+'-support.json',bytes=readFileSync(path),s=JSON.parse(bytes.toString('utf8'));
+ assert.equal(s.kind,'planar-support-with-perimeter-guards');assert.equal(s.cliffVisualOnly,true);
+ const authored=JSON.parse(readFileSync(terrainRoot+'sky-v4-annex-'+cell+'.chunk.json','utf8'));
+ const p=authored.instances.find((p:any)=>p.assetId===assetId);
+ const v=authored.assets.find((p:any)=>p.assetId===assetId).visual.lods[0];
+ assert.deepEqual(p.transform.rotation,[0,0,0,1]);
+ const sidecar:CollisionSidecar={schemaVersion:2,assetId,frame,source:path+'#sha256='+sha(bytes),floors:[],
+  surfaces:[convex('original-terrain',s.polygon)],colliders:s.guardBoxes.map(box)};
+ const parsed=parseCollisionSidecar(sidecar,assetId);
+ const compiled=toSupportColliders(parsed,p.instanceId,p.transform,{domainId:'sky'});
+ for(const c of [...compiled.floors,...compiled.blockers])index.insert({...c,chunkId:authored.chunkId});
+ for(const c of compiled.surfaces)index.registerSurface({...c,chunkId:authored.chunkId,instanceId:p.instanceId});
+ const glb=readFileSync('public'+v.uri);
+ terrainProof.push({cell,position:p.transform.position,v:{uri:v.uri,bytes:glb.length,sha:sha(glb)},s:{path,sha:sha(bytes)}});
+}
+const route:[[number,number],[number,number],[number,number],[number,number],[number,number]]=[
+ [135,32],[176,32],[192,45],[209,66],[224,94.5]];
+function verifyTerrainApproach(points:readonly [number,number][]){
+ let samples=0,last:number|undefined;const bad=[];
+ for(let i=1;i<points.length;i++){
+  const [a,b]=[points[i-1]!,points[i]!],steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.10);
+  for(let j=0;j<=steps;j++){
+   const t=j/steps,east=a[0]+t*(b[0]-a[0]),north=a[1]+t*(b[1]-a[1]),q={domainId:'sky',east,north};
+   const hit=index.query({...q,heightH:750.45,maxDrop:.86});samples++;
+   if(!hit||index.bodyBlocked({...q,standH:hit.topH,supportHeight:hit.topH,radius:.27})||(last!==undefined&&Math.abs(last-hit.topH)>.43)){
+     if(bad.length<12)bad.push({east,north,hit:hit?.topH,blockers:index.bodyBlockingColliders({...q,standH:750,supportHeight:750,radius:.27}).map(x=>x.canonicalId)});
+   }
+   last=hit?.topH;
+  }
+ }
+ return {samples,last,bad};
+}
+const terrainForward=verifyTerrainApproach(route),terrainBack=verifyTerrainApproach([...route].reverse());
+assert.deepEqual(terrainForward.bad,[],'authored aperture not connected to the chosen approach');
+assert.deepEqual(terrainBack.bad,[],'authored return aperture blocked');
+assert.equal(index.query({domainId:'sky',east:126,north:100,heightH:750.2,maxDrop:.4}),null,'no support outside residential cliff');
+
+console.log(JSON.stringify({terrainProof,terrainForward,terrainBack,assemblySha:sha(assemblyRaw),pieces:chunk.length,proof,builtMs:performance.now()-started,
  analytics:index.diagnostics,ground:ground.topH,scope:'closed exact support conversion witness; no admission, open doors or browser claim'},null,2));
