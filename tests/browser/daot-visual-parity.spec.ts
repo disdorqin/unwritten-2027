@@ -72,13 +72,15 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
     });
-    const ablateRightPane = async () => {
-      const paneFrame = (enabled: boolean | null) => page.evaluate(async enabled => {
+    const ablatePane = async (side: "right" | "left") => {
+      const prefix = side === "left" ? "diagnostic-left-pane" : "diagnostic-pane";
+      const paneFrame = (enabled: boolean | null) => page.evaluate(async ({ enabled, side }) => {
         const app = (window as any).__uw4Slice.host.app;
         const captured = app.root.findByName('uw.town.town-core.tavern-captured.01.i01')?.findByName('tavern');
-        const pane = captured?.findByName('可开启窗扇');
-        const mi = pane?.render?.meshInstances?.[0];
-        if (!pane || !mi || pane.render.meshInstances.length !== 1) throw Error('Missing unique captured tavern pane draw');
+        const pane = side === 'left' ? captured?.children.find((node: any) => node.name === '酒馆 · amberGlass') : captured?.findByName('可开启窗扇');
+        const owned = pane?.render?.meshInstances ?? [];
+        const mi = owned[0];
+        if (!pane || !mi || (side === 'right' && owned.length !== 1)) throw Error('Missing captured tavern pane draw: ' + side);
         if (enabled !== null) pane.enabled = enabled;
         await new Promise<void>((resolve, reject) => {
           const onFrame = () => { clearTimeout(timer); resolve(); };
@@ -90,32 +92,33 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         });
         const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
         const layer = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
-        const draws = [...(layer?.opaque ?? []), ...(layer?.transparent ?? [])].filter(d => d === mi).length;
+        const draws = [...(layer?.opaque ?? []), ...(layer?.transparent ?? [])].filter(d => owned.includes(d)).length;
         const m = mi.material;
         return { enabled: pane.enabled, draws, name: pane.name, instances: mi.instancingData?.count ?? 0,
           material: { name: m.name, useLighting: m.useLighting, vertexColorGamma: m.vertexColorGamma,
             emissiveVertexColor: m.emissiveVertexColor, emissive: [m.emissive.r, m.emissive.g, m.emissive.b],
             emissiveIntensity: m.emissiveIntensity, instanceFields: mi.instancingData?.vertexBuffer?.format.elements.map((e: any) => e.name) },
           camera: Array.from(cam.entity.getWorldTransform().data) };
-      }, enabled);
+      }, { enabled, side });
       const shown = await paneFrame(null);
       expect(shown.enabled).toBe(true);
-      expect(shown.draws).toBe(1);
+      expect(shown.draws).toBeGreaterThan(0);
+      if (side === 'right') expect(shown.draws).toBe(1);
       let before: Buffer, absent: Buffer;
       try {
-        before = await capture('diagnostic-pane-shown-before', { ...shown, diagnostic: 'one pane owner' });
+        before = await capture(prefix + '-shown-before', { ...shown, diagnostic: 'one pane owner' });
         const hidden = await paneFrame(false);
         expect(hidden.draws).toBe(0);
         expect(hidden.camera).toEqual(shown.camera);
-        absent = await capture('diagnostic-pane-hidden', { ...hidden, diagnostic: 'one pane temporarily held hidden over screenshot frames' });
+        absent = await capture(prefix + '-hidden', { ...hidden, diagnostic: 'one pane temporarily held hidden over screenshot frames' });
       } finally {
         await paneFrame(shown.enabled);
       }
       const restored = await paneFrame(null);
-      expect(restored.draws).toBe(1);
+      expect(restored.draws).toBe(shown.draws);
       expect(restored.camera).toEqual(shown.camera);
-      const after = await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
-      if (process.env.DAOT_WINDOW_AMBER_PROOF === '1') {
+      const after = await capture(prefix + '-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
+      if (side === 'left' || process.env.DAOT_WINDOW_AMBER_PROOF === '1') {
         // Decode the saved composed screenshot, not a GL tap or material color.
         const sample = (png: Buffer) => page.evaluate(async encoded => {
           const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
@@ -134,6 +137,19 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const [stock, hidden, restoredPixels] = await Promise.all([sample(before), sample(absent), sample(after)]);
         const gold = [213,145,84]; // Original 3.6 fixed-camera 11×11 right-pane ROI.
         const maxDelta = (a: number[], b: number[]) => Math.max(...a.map((c, i) => Math.abs(c-b[i])));
+        if (side === 'left') {
+          await writeFile(resolve(out, 'daot-left-pane-owner-proof.json'), JSON.stringify({
+            stock, hidden, restored: restoredPixels, owner: shown.name, drawn: [shown.draws, 0, restored.draws],
+            originalLeft: [251,161,67], unchangedRightReference: [213,145,84], viewport: [1280,720],
+            roi: { right: [987,92], left: [372,77], size: 11 }, camera: shown.camera,
+          }, null, 2));
+          expect(maxDelta(hidden.left, stock.left), 'Exact left child affects composed left ROI').toBeGreaterThan(12);
+          expect(maxDelta(restoredPixels.left, stock.left), 'Left ROI recovers after restoring its owner').toBeLessThanOrEqual(4);
+          expect(maxDelta(stock.right, gold), 'Independent right amber remains on 3.6 reference').toBeLessThanOrEqual(3);
+          expect(maxDelta(hidden.right, stock.right), 'Right ROI unchanged while left child hidden').toBeLessThanOrEqual(4);
+          expect(maxDelta(restoredPixels.right, stock.right), 'Right ROI unchanged after left child restored').toBeLessThanOrEqual(4);
+          return;
+        }
         await writeFile(resolve(out, 'daot-window-amber-proof.json'), JSON.stringify({
           original: 'dbd2c6e018a0fa989d333f3818a748050cdfc37b', gold, originalLeft: [251,161,67], stock, hidden, restored: restoredPixels,
           viewport: [1280,720], roi: { right: [987,92], left: [372,77], size: 11 }, visibleInstances: [shown.instances, restored.instances],
@@ -323,7 +339,8 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           expect(camera.forest.some(f => f.enabled && f.draws > 0), 'Forest draws actually in the northward camera').toBe(true);
           expect([...new Set(forestResponses.filter(r => r.status === 200 && r.path.endsWith('-wide.glb')).map(r => r.path))].length).toBe(4);
         }
-        if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
+        if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablatePane('right');
+        if (id === 'tavern-exterior' && process.env.DAOT_LEFT_PANE_ABLATION === '1') await ablatePane('left');
       } finally {
         await releaseCamera();
       }
