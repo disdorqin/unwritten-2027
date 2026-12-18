@@ -162,7 +162,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
    const targetActor=view[0]!;
    for(let attempt=0;attempt<7;attempt++){
     const aim=await page.evaluate(id=>{
-     const s=(window as any).__uw4Slice,p=s.sim.pose,e=s.host.app.root.findByName(id);
+     const s=(window as any).__uw4Slice,p=s.sim.pose,e=s.host.app.root.findByTag('original-mine-creature:'+id)[0];
      const m=e?.findComponents('render').flatMap((r:any)=>r.meshInstances??[]).filter((m:any)=>m.visible)
       .sort((a:any,b:any)=>b.aabb.halfExtents.lengthSq()-a.aabb.halfExtents.lengthSq())[0];
      const center=m?.aabb.center;if(!center)return;
