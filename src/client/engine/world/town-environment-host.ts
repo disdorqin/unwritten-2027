@@ -1,5 +1,5 @@
 import {Color,Entity,FOG_LINEAR,LAYERID_WORLD,type Application} from 'playcanvas';
-import {townNightWeatherAt,mixTownSkyColor} from '../../../shared/town-night-weather-cycle';
+import {townNightWeatherAt} from '../../../shared/town-night-weather-cycle';
 import {townOutdoorWeatherFieldAt} from '../../../../tools/voxel-tavern/town-blockout/town-weather-field-outdoor';
 import {townWeatherAreaAt,townWeatherExposureFor} from '../../../../tools/voxel-tavern/town-blockout/town-weather-exposure';
 import {ceremonyStateAt} from '../../../../tools/voxel-tavern/town-blockout/town-ceremony';
@@ -10,6 +10,17 @@ type Environment=ReturnType<ReturnType<typeof createTownEnvironmentBridge>['snap
 type Foot={east:number;north:number;height:number};
 const exposed=new Set(['plaza','open-ground','mirror-lake','pine-forest','meteor-rim','meteor-bottom','summit','front-mountain','mountain-pass','clocktower-lookout']);
 const color=(n:number)=>new Color((n>>16&255)/255,(n>>8&255)/255,(n&255)/255);
+// The 3.6 Three.Color fog/background interpolates after sRGB decoding.
+const srgbToLinear=(v:number)=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+const linearToSrgb=(v:number)=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
+export function mixTownWhiteout(from:number,blend:number){
+ if(blend===0)return from;
+ const channel=(shift:number)=>{
+  const a=srgbToLinear((from>>shift&255)/255),b=srgbToLinear((0xd8e2e9>>shift&255)/255);
+  return Math.round(255*linearToSrgb(a+(b-a)*blend));
+ };
+ return (channel(16)<<16)|(channel(8)<<8)|channel(0);
+}
 /** Apply the original continuous sky and regional fog to the one existing
  * camera/scene. Only certified exposed town feet in ordinary hours qualify.
  * Do not add a renderer, another world clock, a gameplay modifier or new light
@@ -27,8 +38,8 @@ export function sampleTownEnvironment(env:Environment,domain:string,foot:Foot,so
  const weather=townOutdoorWeatherFieldAt(env.weather,{east:foot.east,north:foot.north,elevation:foot.height,edgeDistance},{exposure:townWeatherExposureFor(area),nightFogFar:Infinity});
  const blend=weather.skyColor ? .35+.5*weather.severity : 0;
  const fogFar=Math.max(.1,weather.fogFar*sky.fogFarScale);
- return {weather:env.weather.weather,phase:sky.phaseName,skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,blend),
-  fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,blend),
+ return {weather:env.weather.weather,phase:sky.phaseName,skyColor:mixTownWhiteout(sky.skyColor,blend),
+  fogColor:mixTownWhiteout(sky.fogColor,blend),
   snowCover:weather.targetCover,snowPilingRate:weather.pilingRate,daylight:sky.daylight,
   fogNear:Math.min(fogFar-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar,
   ambientColor:sky.ambientColor,ambientIntensity:sky.ambientIntensity*sky.exposure,
