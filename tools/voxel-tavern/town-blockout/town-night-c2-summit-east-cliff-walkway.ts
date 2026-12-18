@@ -56,6 +56,21 @@ export type CliffWalkwayPiece = Readonly<{
   yaw: number; shade: number;
 }>;
 
+/** Match the actual BoxGeometry yaw in east/north coordinates. Rail length
+ * must not become width when testing a player capsule against a plank. */
+export function c2CliffWalkwayFootprint(p: CliffWalkwayPiece) {
+  const c = Math.cos(p.yaw), s = Math.sin(p.yaw), w = p.w / 2, d = p.d / 2;
+  const e = Math.abs(c) * w + Math.abs(s) * d, n = Math.abs(s) * w + Math.abs(c) * d;
+  return {
+    west: p.east - e, east: p.east + e, south: p.north - n, north: p.north + n,
+    bottom: p.y, top: p.y + p.h,
+    distance(east: number, north: number) {
+      const de = east - p.east, dn = north - p.north;
+      return Math.hypot(Math.max(0, Math.abs(c * de + s * dn) - w), Math.max(0, Math.abs(-s * de + c * dn) - d));
+    },
+  };
+}
+
 function inSector(e: number, n: number) {
   return e >= c2EastCliffWalkwaySpec.sectorWest && n >= c2EastCliffWalkwaySpec.sectorSouth;
 }
@@ -218,16 +233,12 @@ export function mountC2EastCliffWalkway(
   mesh.computeBoundingSphere();
   group.add(mesh);
 
-  const colliders = pieces.map(p => ({
-    west: p.east - Math.max(p.w, p.d) / 2, east: p.east + Math.max(p.w, p.d) / 2,
-    south: p.north - Math.max(p.w, p.d) / 2, north: p.north + Math.max(p.w, p.d) / 2,
-    bottom: p.y, top: p.y + p.h,
-  }));
+  const colliders = pieces.map(c2CliffWalkwayFootprint);
   function blocked(east: number, north: number, feet: number, radius = .27, body = 1.8) {
     for (const c of colliders) {
-      const dx = Math.max(c.west - east, 0, east - c.east);
-      const dn = Math.max(c.south - north, 0, north - c.north);
-      if (Math.hypot(dx, dn) < radius && feet + body > c.bottom && feet < c.top) return true;
+      if (feet + body <= c.bottom || feet >= c.top || east < c.west - radius || east > c.east + radius ||
+          north < c.south - radius || north > c.north + radius) continue;
+      if (c.distance(east, north) < radius) return true;
     }
     return false;
   }

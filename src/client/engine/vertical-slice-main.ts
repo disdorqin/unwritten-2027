@@ -108,6 +108,7 @@ import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
 import {createRidgeTreeLeases} from './world/original-front-forest-runtime';
+import {loadOriginalRearEastCliff,nearOriginalRearEastCliff} from './world/original-rear-entry';
 import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors,originalFrontDockRestoreNeedsOwner,originalFrontDockRestoreOwner} from './world/mounted-mountain-route';
 import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
 import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
@@ -1027,12 +1028,18 @@ async function main(): Promise<void> {
       if(presence.currentDomain!=='summit')throw Error('已离开山顶');
       loader.indexVerifiedSelection(selection);
     },e=>{if(!mountainAbort.signal.aborted&&presence.currentDomain==='summit')say(state,'山顶检修房未就绪：'+String(e));});
+    const tryEastCliff=mountainIntakeGate(()=>loadOriginalRearEastCliff({signal:mountainAbort.signal}),selection=>{
+      mountainAbort.signal.throwIfAborted();
+      if(presence.currentDomain!=='summit')throw Error('已离开山顶');
+      loader.indexVerifiedSelection(selection);
+    },e=>{if(!mountainAbort.signal.aborted&&presence.currentDomain==='summit')say(state,'东崖栈道未就绪：'+String(e));});
     let rearArtReady=false,rearArtBusy=false,rearArtRetryAt=0;
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
       if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
       else if(normalMountain&&legacyFinal&&domain==='town'&&state.startupViewGate==='released'&&
         worldGroundReady&&!deviceWasLost&&!document.hidden&&!mountainAbort.signal.aborted)void tryFrontRidge(performance.now());
       if(normalMountain&&domain==='summit'&&ownsMountainStep&&!mountainAbort.signal.aborted)void tryWorkshopIntake(performance.now());
+      if(normalMountain&&domain==='summit'&&ownsMountainStep&&!mountainAbort.signal.aborted&&nearOriginalRearEastCliff(p))void tryEastCliff(performance.now());
       if(!normalMountain||domain!=='summit'||!ownsMountainStep||rearArtReady||rearArtBusy||mountainAbort.signal.aborted||performance.now()<rearArtRetryAt)return;
       rearArtBusy=true;
       void loadQ1RearArt({signal:mountainAbort.signal}).then(async selection=>{
