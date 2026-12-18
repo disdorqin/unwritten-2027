@@ -105,6 +105,8 @@ import {originalSkyNeighborhoodStatusUri} from '../../shared/original-sky-annex-
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
+import {createOriginalSummitDockScene} from './world/original-summit-dock-scene';
+import {streetLampNight} from './world/original-street-lamps';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
@@ -1052,6 +1054,8 @@ async function main(): Promise<void> {
         rearArtReady=true;
       }).catch(e=>{rearArtRetryAt=performance.now()+30_000;if(!mountainAbort.signal.aborted)say(state,'后山美术未就绪：'+String(e));}).finally(()=>{rearArtBusy=false;});
     }
+    const originalSummitDocks=createOriginalSummitDockScene(host.app,containers,support,e=>say(state,'原山顶缆车站台未就绪：'+String(e)));
+    host.deferCleanup(originalSummitDocks.destroy);
     const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
     let cabinNight=false,cabinWasVisible=false;
     const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
@@ -2504,6 +2508,7 @@ async function main(): Promise<void> {
         cabinNight=phase==='nightfall'||phase==='deep-night';
       }
       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
+      if(frame%6===0)originalSummitDocks.update(showCabins&&presence.currentDomain==='summit'&&(worldGroundReady||cabin)?cabin??pose:undefined,streetLampNight(presence.townEnvironment)===true);
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
       const ferryView=presence.undergroundFerry;
       const ferryFoot=presence.currentDomain===secondShaftDomain?syncOriginalFerryArt(loader.getSlot(originalFerryChunk)?.mounted?.roots,ferryView):undefined;
