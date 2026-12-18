@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {originalWaterlineSite} from '../../src/client/engine/world/original-workface-ore';
+import {snowSites} from '../../src/shared/original-mine-encounter-pins';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
 import {prepareDeepMineAims} from './d-friend-first-mine';
 import {secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
@@ -14,6 +15,7 @@ import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
+ const snowNatural=process.env.UW4_MINE_SNOW_NATURAL==='1';
  const bendScout=process.env.UW4_MINE_BEND_SCOUT==='1';
  const zombieFollow=process.env.UW4_FIRST_MINE_ZOMBIE_FOLLOW==='1';
  const allWaterline=zombieFollow||process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
@@ -39,7 +41,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
   const s=(window as any).__uw4Slice;if(!s)return null;
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
-   waterline:s.presence.waterlineOreView,
+   waterline:s.presence.waterlineOreView,snow:s.presence.originalSnow?.ammo,
    rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
    trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
    text:document.getElementById('scene-interact')?.textContent};
@@ -114,6 +116,44 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
+  if(snowNatural){
+   const site=snowSites['mine1/snow/90-A-05'],target={east:site[0],north:site[1]+.46,height:-91};
+   const path=await planOriginalPumpWalk(page,target,.2,.32,110,28000,1.2);
+   expect(path.length).toBeGreaterThan(0);for(const q of path)await walk(q,.09);await walk(target,.13);
+   const button=page.locator('#scene-interact');
+   const snapshot=()=>page.evaluate(()=>((window as any).__uw4Slice.presence.originalSnakeViews)
+    .filter((a:any)=>a.id.startsWith('mine1/90-A-05/')).map((a:any)=>({id:String(a.id),east:Number(a.east),north:Number(a.north),hits:Number(a.hits),phase:String(a.phase)}))) as
+    Promise<Array<{id:string;east:number;north:number;hits:number;phase:string}>>;
+   const attempts:unknown[]=[];out.snowAttempts=attempts;
+   const before=await snapshot();expect(before).toHaveLength(3);expect(before.every(x=>x.hits===1)).toBe(true);
+   for(let i=0;i<4;i++){
+    const p=(await read())!.pose;await face(Math.atan2(site[0]-p.east,site[1]-p.north));
+    await expect(button).toContainText('收集雪球',{timeout:12000});await page.keyboard.press('e');
+    await expect.poll(async()=>(await read())?.snow,{timeout:6500}).toBe(1);
+    const living=(await snapshot()).filter(a=>a.hits>0).sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north));
+    const a=living[0]!;
+    await face(Math.atan2(a.east-p.east,a.north-p.north));
+    for(let j=0;j<5;j++){
+     const q=(await read())!.pose;
+     const point=await page.evaluate(id=>{
+      const s=(window as any).__uw4Slice,e=s.host.app.root.findByName(id),m=e?.findComponents('render').flatMap((r:any)=>r.meshInstances??[]).find((x:any)=>x.visible);
+      return m?.aabb?.center?.y??s.sim.pose.height+.4;
+     },a.id);
+     const d=Math.atan2(point-q.height-1.65,Math.hypot(a.east-q.east,a.north-q.north))-q.pitch;
+     if(Math.abs(d)<.018)break;
+     await page.mouse.move(640,400);await page.mouse.down();
+     await page.mouse.move(640,400+Math.max(-330,Math.min(330,Math.round(d/.002))),{steps:4});await page.mouse.up();
+    }
+    await expect(button).toContainText('投掷雪球',{timeout:8000});
+    if(i===0)await page.screenshot({path:resolve(dir,'original-mine-snowball-target.png')});
+    await page.keyboard.press('e');await expect.poll(async()=>(await read())?.snow,{timeout:6000}).toBe(0);
+    await expect.poll(async()=>{out.snowAfter=await snapshot();return out.snowAfter.filter((r:any)=>r.phase==='defeated').length;},{timeout:850}).toBeGreaterThan(0).catch(()=>{});
+    attempts.push({a,pose:(await read())?.pose,result:out.snowAfter});
+    if(out.snowAfter?.some((r:any)=>r.phase==='defeated'&&r.hits===0))break;
+   }
+   expect(out.snowAfter?.some((r:any)=>r.phase==='defeated'&&r.hits===0)).toBe(true);
+   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);return;
+  }
   if(process.env.UW4_FIRST_MINE_STARDUST==='1'){
    // Both guides come from the same exact mine collision, not a debug
    // teleport. Learn the route through the first accepted bed, then aim

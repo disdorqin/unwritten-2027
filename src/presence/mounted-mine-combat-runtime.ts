@@ -33,9 +33,8 @@ export function createMountedMineCombatRuntime(o:Readonly<{
  let pending:{playerId:string;tick:number;sequence:number}|undefined;
  const contacts=new Map<string,UndergroundContext>(),motion=new Map<string,Frame['player']['action']>();
  const noise=new Map<string,{action:Frame['player']['action'];until:number}>(),lastHit=new Map<string,number>();
- // A valid tap can land between autonomous 100ms ticks. Give it the
- // next slot instead of silently dropping it; do not add any combat ticks.
- const strikes=new Map<string,{target:string;context:UndergroundContext;at:number}>();
+ // Both tools share the existing bounded slot; never add autonomous ticks.
+ const queued=new Map<string,{intent:Input;context:UndergroundContext;at:number}>();
  const encounter=createUndergroundMineEncounter({spawns:o.spawns,host:o.host,survival:o.survival,maxHealth:100,
   damageByBand:{light:100*mineEncounterDamageFraction.light,medium:100*mineEncounterDamageFraction.medium},
   readAcceptedEncounter:id=>id===frameId?frame:undefined});
@@ -58,7 +57,7 @@ export function createMountedMineCombatRuntime(o:Readonly<{
    const speed=old&&dt>0?dist(old.foot,c.foot)/dt:0;
    motion.set(c.principalId,speed>4?'run':speed>.1?'walk':'quiet');
   }
-  for(const id of prev.keys())if(!contacts.has(id)){noise.delete(id);motion.delete(id);lastHit.delete(id);strikes.delete(id);}
+  for(const id of prev.keys())if(!contacts.has(id)){noise.delete(id);motion.delete(id);lastHit.delete(id);queued.delete(id);}
  }
  function strike(c:UndergroundContext,target:string){
   const actor=encounter.snapshot().find(a=>a.id===target&&a.phase!=='defeated');
@@ -66,16 +65,30 @@ export function createMountedMineCombatRuntime(o:Readonly<{
   if(!step(c,'mine',{target:actor.id,tool:'pickaxe'},undefined,actor.room))return false;
   lastHit.set(c.principalId,o.now());return true;
  }
+ const aligned=(c:UndergroundContext,d:GuardianPoint)=>{
+  const flat=Math.hypot(d.east,d.north);
+  return flat<=.1||(d.east*Math.sin(c.foot.yaw)+d.north*Math.cos(c.foot.yaw))/flat>=Math.cos(.55);
+ };
+ function execute(c:UndergroundContext,i:Input){
+  if(i.action==='combat')return strike(c,i.targetId);
+  if(!aligned(c,i.direction)||!(o.inventory.inventory(c.principalId)?.snowballs??0))return false;
+  const hit=o.throwTarget(c,i.direction);
+  if(!o.inventory.spendSnowball(c.principalId,()=>alive(c)))return false;
+  lastHit.set(c.principalId,o.now());
+  const actor=encounter.snapshot().find(a=>a.id===hit.target&&a.phase!=='defeated');
+  const room=actor?.room??roomAt(hit.landing??c.foot);
+  return step(c,'throw-snowball',actor?{target:actor.id,tool:'snowball'}:undefined,hit.landing?{room,at:hit.landing}:undefined,room);
+ }
  function advance(){
   if(pending){encounter.advance(pending);pending=undefined;return;}
   const now=o.now();if(now<nextAt)return;
-  for(const [id,q] of strikes){
-   strikes.delete(id);
+  for(const [id,q] of queued){
+   queued.delete(id);
    const c=contacts.get(id),age=now-q.at,asked=q.context.foot;
    if(!c||age<0||age>350||c.domainRevision!==q.context.domainRevision||!alive(c)||
      dist(c.foot,asked)>.20||Math.abs(c.foot.height-asked.height)>.12||Math.cos(c.foot.yaw-asked.yaw)<Math.cos(.15)||
      now-(lastHit.get(id)??-Infinity)<650)continue;
-   if(strike(c,q.target))return;
+   if(execute(c,q.intent))return;
   }
   const rows=[...contacts.values()].filter(alive);if(!rows.length)return;
   const c=rows[(turn++)%rows.length],n=noise.get(c.principalId);
@@ -88,20 +101,13 @@ export function createMountedMineCombatRuntime(o:Readonly<{
   action(c,value){
    const i=parseMineCombatIntent(value),id=c.principalId,now=o.now();
    if(!i||!alive(c)||pending||now-(lastHit.get(id)??-Infinity)<650)return false;
-   if(i.action==='combat'){
-    if(now>=nextAt){strikes.delete(id);return strike(c,i.targetId);}
-    if(strikes.has(id)||strikes.size>=64||!contacts.has(id)||!o.inventory.inventory(id)?.pickaxe||
-      !encounter.snapshot().some(a=>a.id===i.targetId&&a.phase!=='defeated'))return false;
-    strikes.set(id,{target:i.targetId,context:c,at:now});return true;
-   }
-   if(now<nextAt)return false;
-   const actors=encounter.snapshot(),d=i.direction,flat=Math.hypot(d.east,d.north);
-   if(flat>.1&&(d.east*Math.sin(c.foot.yaw)+d.north*Math.cos(c.foot.yaw))/flat<Math.cos(.55))return false;
-   const hit=o.throwTarget(c,d);
-   if(!o.inventory.spendSnowball(id,()=>alive(c)))return false;
-   lastHit.set(id,now);
-   const actor=actors.find(a=>a.id===hit.target&&a.phase!=='defeated'),room=actor?.room??roomAt(hit.landing??c.foot);
-   return step(c,'throw-snowball',actor?{target:actor.id,tool:'snowball'}:undefined,hit.landing?{room,at:hit.landing}:undefined,room);
+   if(queued.has(id))return false;
+   if(now>=nextAt)return execute(c,i);
+   if(queued.size>=64||!contacts.has(id))return false;
+   const stock=o.inventory.inventory(id);
+   if(i.action==='combat'?!stock?.pickaxe||!encounter.snapshot().some(a=>a.id===i.targetId&&a.phase!=='defeated'):
+      !stock?.snowballs||!aligned(c,i.direction))return false;
+   queued.set(id,{intent:i,context:c,at:now});return true;
   },
   snapshot:c=>c.domainId===mine?{encounters:{rooms:o.rooms,actors:encounter.snapshot()}}:{},
   blocksMotion:()=>false,allowsTransfer:()=>true,
