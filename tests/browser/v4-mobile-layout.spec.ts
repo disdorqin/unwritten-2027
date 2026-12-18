@@ -366,3 +366,23 @@ test('ordinary touch entrance releases its own cover on a grounded rendered town
     }
   }finally{await ctx.close();}
 });
+
+test('desktop entry does not intercept actions in a narrow no-primary-pointer viewport', async ({page})=>{
+ await page.setViewportSize({width:704,height:448});
+ await showLayout(page,'after-release');
+ const entry=page.locator('#desktop-enter'),action=page.locator('#scene-interact'),winch=page.locator('#shaft-winch');
+ await entry.evaluate(button=>{(button as HTMLButtonElement).hidden=false;(button as HTMLButtonElement).disabled=false;});
+ await action.evaluate(button=>{(button as HTMLButtonElement).hidden=false;button.textContent='E · 挥镐击退骷髅矿工';});
+ await winch.evaluate(button=>{(button as HTMLButtonElement).hidden=false;button.textContent='长按 E · 绞盘';});
+ for(const compactEntryOffset of [undefined,'110px']){
+  if(compactEntryOffset)await page.evaluate(b=>document.documentElement.style.setProperty('--desktop-entry-bottom',b),compactEntryOffset);
+  const [enter,interact,hold]=await Promise.all([entry.boundingBox(),action.boundingBox(),winch.boundingBox()]);
+  expect(enter).not.toBeNull();expect(interact).not.toBeNull();expect(hold).not.toBeNull();
+  expect(interact!.y+interact!.height).toBeLessThanOrEqual(enter!.y-8);
+  expect(hold!.y+hold!.height).toBeLessThanOrEqual(interact!.y-6);
+  const hit=await action.evaluate(el=>{const b=el.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.id;});
+  expect(hit).toBe('scene-interact');
+ }
+ await entry.evaluate(button=>(button as HTMLButtonElement).hidden=true);
+ expect(await action.evaluate(el=>getComputedStyle(el).bottom)).toBe('28px');
+});
