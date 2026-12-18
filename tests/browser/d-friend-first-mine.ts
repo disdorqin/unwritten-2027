@@ -151,6 +151,51 @@ export async function visitFirstMine(page:Page,walk:Walk,dir:string,floor:{east:
       expect(view.ready).toBe(true);await mark('first-shaft-view-'+name);
       await page.screenshot({path:resolve(dir,'first-shaft-view-'+name+'.png')});
     }
+    if(process.env.UW4_MINE_OWNER_PROBE==='1'){
+      const inventory=await page.evaluate(()=>{
+        const s=(window as any).__uw4Slice, app=s.host.app;
+        return app.root.findComponents('render').flatMap((r:any)=>{
+          if(!r.enabled||!r.entity.enabled)return [];
+          const ancestry:string[]=[];
+          for(let e=r.entity;e;e=e.parent){
+            if(!e.enabled)return [];
+            ancestry.unshift(e.name);
+          }
+          return [{ancestry,meshes:r.meshInstances.filter((m:any)=>m.visible).map((m:any)=>({
+            material:m.material.name, type:m.material.constructor.name,
+            center:[m.aabb.center.x,m.aabb.center.y,m.aabb.center.z],
+            extent:[m.aabb.halfExtents.x,m.aabb.halfExtents.y,m.aabb.halfExtents.z]
+          }))}];
+        });
+      });
+      await writeFile(resolve(dir,'first-shaft-render-owners.json'),JSON.stringify(inventory,null,2));
+      for(const [label,name] of [['mine-cut','original-lower-return-mine-cut.scene'],['room','original-lower-return-receiving-room.scene']] as const){
+        const changed=await page.evaluate(name=>{
+          const app=(window as any).__uw4Slice.host.app;
+          const owner=app.root.findByName(name);
+          if(!owner?.enabled)return false;
+          (window as any).__uw4MineOwnerProbe=owner;
+          owner.enabled=false;
+          return true;
+        },name);
+        if(!changed)continue;
+        try{
+          await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+          await page.screenshot({path:resolve(dir,'first-shaft-without-'+label+'.png')});
+        }finally{
+          await page.evaluate(()=>{
+            const w=window as any;
+            w.__uw4MineOwnerProbe.enabled=true;
+            delete w.__uw4MineOwnerProbe;
+          });
+        }
+      }
+      const after=await read();
+      expect(after.domain).toBe(initial.domain);
+      expect(after.revision).toBe(initial.revision);
+      expect(Math.hypot(after.pose.east-initial.pose.east,after.pose.north-initial.pose.north)).toBeLessThan(.01);
+      expect(Math.abs(after.pose.height-initial.pose.height)).toBeLessThan(.025);
+    }
     const deep=process.env.UW4_FRIEND_MINE_DEEP==='1';
     if(deep){
       expect(deepAims?.length??0).toBeGreaterThan(1);
