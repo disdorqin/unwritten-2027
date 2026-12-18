@@ -1,0 +1,62 @@
+/** Closed academy and original annex ground only. This provides verified
+ * geometry metadata, not a door, checkpoint, story permission or release
+ * switch. Package host must pin and serve its support bytes before use. */
+import pack from '../../../../assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json';
+import type {Bounds,Transform,Vec3} from '../../../shared/world-v4/schema';
+import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
+import type {CompiledAsset,CompiledRegistry} from './domain-loader';
+
+const supportRoot='/models/world-v4/sky/academy-intake-v1/support/';
+const sky='sky';
+const tuple3=(v:number[]):Vec3=>{
+ if(v.length!==3||!v.every(Number.isFinite))throw Error('original academy coordinates');
+ return [v[0]!,v[1]!,v[2]!];
+};
+const bounds=(v:{min:number[];max:number[]}):Bounds=>{
+ const min=tuple3(v.min),max=tuple3(v.max);
+ if(min.some((m,i)=>m>=max[i]!))throw Error('original academy bounds');
+ return {min,max};
+};
+const placement=(v:{position:number[];rotation:number[];scale:number[]}):Transform=>{
+ const {rotation:q}=v;
+ const scale=tuple3(v.scale);
+ if(q.length!==4||!q.every(Number.isFinite)||Math.abs(Math.hypot(...q)-1)>.001||scale.some(n=>n<=0))throw Error('original academy placed transform');
+ return {position:tuple3(v.position),rotation:[q[0]!,q[1]!,q[2]!,q[3]!],scale};
+};
+/** Existing player-requested receiving terrain already owns 0-0. No duplicate
+ * geometry or support owner is created by this selection. The original shell
+ * (with both closed leaves) and each terrain tile remain separate leases. */
+export function originalSkyAcademySelection(){
+ if(pack.format!==1||pack.academy.instances.length!==63||pack.academy.visual.length!==12||pack.terrain.length!==4||
+  new Set(pack.pins.map(p=>p.id)).size!==16)throw Error('original academy pin manifest identity');
+ const support=new Map(pack.pins.map(p=>[p.id,p.support]));
+ const visualDependencies=new Map<string,VerifiedVisualPin[]>();
+ const digest=/^[0-9a-f]{64}$/;
+ const asset=(id:string,v:{uri:string;bytes:number;sha:string}):CompiledAsset=>{
+  const s=support.get(id);
+  if(!s||s.file!==id+'.json'||!digest.test(s.sha256)||!digest.test(v.sha)||!v.uri.startsWith('/models/world-v4/sky/')||
+   v.uri.includes('..')||!Number.isSafeInteger(s.bytes)||s.bytes<=0||!Number.isSafeInteger(v.bytes)||v.bytes<=0)
+   throw Error('invalid original academy resource pin '+id);
+  visualDependencies.set(v.uri,[{uri:v.uri,bytes:v.bytes,sha256:v.sha}]);
+  return {assetId:id,kind:'fixed-static',revision:v.sha,visual:{materialFamily:'sky',lods:[{level:0,uri:v.uri,byteLength:v.bytes,sha256:v.sha}]},
+   collision:{uri:supportRoot+s.file,sha256:s.sha256,byteLength:s.bytes,supportRequired:true}};
+ };
+ const chunks:CompiledRegistry['chunks']=[];
+ for(const row of pack.terrain){
+  if(row.cell==='0-0')continue;
+  const chunkId='original-sky-academy-approach-'+row.cell;
+  chunks.push({chunkId,domainId:sky,bounds:bounds(row.bounds),assets:[asset(row.assetId,row.v)],
+   instances:[{instanceId:row.instanceId,assetId:row.assetId,domainId:sky,chunkId,transform:placement(row.transform)}]});
+ }
+ const chunkId='original-sky-academy-closed-r1',assets=pack.academy.visual.map(v=>asset(v.assetId,v));
+ const ids=new Set(assets.map(x=>x.assetId));
+ if(!ids.has('uw.sky.academy.door-left')||!ids.has('uw.sky.academy.door-right')||!ids.has('uw.sky.academy.shell'))throw Error('original academy shell/leaf gate missing');
+ const keys=new Set<string>();
+ const instances=pack.academy.instances.map(row=>{
+  if(!ids.has(row.assetId)||row.domainId!==sky||keys.has(row.instanceId))throw Error('original academy instance ownership');
+  keys.add(row.instanceId);
+  return {instanceId:row.instanceId,assetId:row.assetId,domainId:sky,chunkId,transform:placement(row.transform)};
+ });
+ chunks.push({chunkId,domainId:sky,bounds:bounds(pack.academy.bounds),assets,instances});
+ return {registry:{schemaVersion:1,domainId:sky,chunks} satisfies CompiledRegistry,visualDependencies};
+}

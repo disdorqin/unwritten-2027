@@ -1,0 +1,1 @@
+{"schemaVersion":2,"assetId":"uw.sky.academy.door-left","source":"assets-source/world-v4/sky/academy-full-v1/door-left-collision.json#sha256=edb3634d3677b5f9dc4ab0254ea8d637776d726d0bd3b11a773119dbb0aa4dff","frame":{"space":"instance-local","axes":"ENH"},"floors":[],"colliders":[{"min":[0,-0.195,0],"max":[1.2329999999999999,0.09,4.5]}]}
