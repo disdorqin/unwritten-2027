@@ -1,11 +1,14 @@
 /** Shared narrow intent and private accepted combat view. No client damage,
  * stage, ammo, pose, hit or door-opening claim is accepted. */
+export type GuardianPlate='left'|'right';
 export type GuardianPoint=Readonly<{east:number;north:number;height:number}>;
 export type GuardianView=Readonly<{
  pose:'kneeling'|'rising'|'fighting'|'transitioning'|'yielding'|'yielded';
  stage:1|2|3;stageRemaining:number;stageHealth:number;handCue:boolean;
  coreWindow:'stone'|'ice'|'both'|'neither';
  warning?:Readonly<{id:string;kind:'sweep'|'throw';readyAt:number;impact?:readonly [number,number,number]}>;
+ /** The original joint is exposed only by an authoritative broken plate. */
+ brokenArmour?:readonly GuardianPlate[];
  vaultDoorOpen:boolean;coreChamberDoorOpen:false;
 }>;
 export const guardianBody={east:0,north:123,height:-2.4} as const;
@@ -18,6 +21,19 @@ export const guardianTargets=[
  {id:'guardian/ice-core',kind:'ice-core',east:.54,north:121.42,height:-.72},
 ] as const;
 export type GuardianTarget=typeof guardianTargets[number];
+export function guardianJointPlate(target:GuardianTarget):GuardianPlate|undefined{
+ return target.id==='guardian/joint-left'?'left':target.id==='guardian/joint-right'?'right':undefined;
+}
+export function isGuardianTargetActive(view:GuardianView|undefined,target:GuardianTarget):boolean{
+ if(view?.pose!=='fighting')return false;
+ if(view.stage===1)return target.kind==='joint';
+ if(view.stage===2){
+  if(target.kind==='armour')return !view.brokenArmour?.includes(target.plateId);
+  const plate=guardianJointPlate(target);
+  return !!plate&&view.brokenArmour?.includes(plate)===true;
+ }
+ return target.kind==='stone-core'||target.kind==='ice-core';
+}
 export type GuardianIntent=Readonly<{action:'guardian';operation:'strike';targetId:string}>|Readonly<{action:'snow-combat';operation:'throw';direction:GuardianPoint}>;
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 export function parseGuardianIntent(value:unknown):GuardianIntent|undefined{
@@ -28,5 +44,7 @@ export function parseGuardianIntent(value:unknown):GuardianIntent|undefined{
 }
 export function validGuardianView(v:unknown):v is GuardianView{
  if(!object(v)||!['kneeling','rising','fighting','transitioning','yielding','yielded'].includes(String(v.pose))||![1,2,3].includes(Number(v.stage))||typeof v.stageRemaining!=='number'||typeof v.stageHealth!=='number'||!Number.isFinite(v.stageRemaining)||!Number.isFinite(v.stageHealth)||v.stageHealth<=0||v.stageRemaining<0||v.stageRemaining>v.stageHealth||typeof v.handCue!=='boolean'||!['stone','ice','both','neither'].includes(String(v.coreWindow))||typeof v.vaultDoorOpen!=='boolean'||v.coreChamberDoorOpen!==false)return false;
+ if(v.brokenArmour!==undefined&&(!Array.isArray(v.brokenArmour)||v.brokenArmour.length>2||
+    !v.brokenArmour.every(p=>p==='left'||p==='right')||new Set(v.brokenArmour).size!==v.brokenArmour.length))return false;
  const w=v.warning;return w===undefined||object(w)&&typeof w.id==='string'&&Number.isFinite(w.readyAt)&&(w.kind==='sweep'||w.kind==='throw'&&Array.isArray(w.impact)&&w.impact.length===3&&w.impact.every(Number.isFinite));
 }

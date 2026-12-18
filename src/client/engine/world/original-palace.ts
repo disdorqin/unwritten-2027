@@ -7,7 +7,7 @@ import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {DeepGameplayView} from '../network/underground-deep-gameplay';
 import {r30DeepFrames,r30LayerLocal,r30LayerWorld} from '../../../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
-import {guardianBody,guardianTargets} from '../../../shared/vault-guardian-protocol';
+import {isGuardianTargetActive,guardianBody,guardianTargets} from '../../../shared/vault-guardian-protocol';
 import {originalPalacePins} from '../../../shared/original-palace-pins';
 export {originalPalacePins};
 const frame=r30DeepFrames.minus190,h=frame.worldOffset.height;
@@ -96,9 +96,8 @@ export function syncOriginalPalaceArt(root:ArtRoot|undefined,view:DeepGameplayVi
  for(const [i,n] of ['guardian/arm-0','guardian/arm-1'].entries())node(n).setLocalEulerAngles(0,0,g?.warning?.kind==='sweep'?(i===0?-.85:.85)*180/Math.PI:0);
  const stage=g?.stage??1;
  for(const t of guardianTargets){
-  const active=stage===1?t.kind==='joint':stage===2?t.kind==='armour':t.kind==='stone-core'||t.kind==='ice-core';
   const target=node(t.id);
-  target.enabled=!yielded&&g?.pose==='fighting'&&active;
+  target.enabled=!yielded&&isGuardianTargetActive(g,t);
   const lit=stage!==3||g?.coreWindow==='both'||g?.coreWindow===(t.kind==='stone-core'?'stone':'ice');
   // Reuse the original dark/bright materials per mesh instance, never mutate
   // shared decoded materials or create a material per snapshot/frame.

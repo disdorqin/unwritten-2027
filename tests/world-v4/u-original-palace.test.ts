@@ -118,6 +118,9 @@ test('real named guardian art uses accepted open/closed, warning and stage state
  assert(syncOriginalPalaceArt(root,fighting));assert(rows.get('guardian/joint-left').enabled);assert(!rows.get('guardian/armour-left').enabled);assert(rows.get('guardian/sweep-warning').enabled);
  const stage2=view(false,{...guardian,stage:2,warning:{id:'2',kind:'throw',readyAt:11,impact:[4,113,-2.4]}});
  assert(syncOriginalPalaceArt(root,stage2));assert(!rows.get('guardian/joint-left').enabled);assert(rows.get('guardian/armour-left').enabled);assert(rows.get('guardian/throw-warning').enabled);assert.deepEqual(rows.get('guardian/throw-warning').pos,[4,-2.34,-113]);
+ assert(syncOriginalPalaceArt(root,view(false,{...guardian,stage:2,brokenArmour:['left']})));
+ assert(rows.get('guardian/joint-left').enabled);assert(!rows.get('guardian/armour-left').enabled);
+ assert(!rows.get('guardian/joint-right').enabled);assert(rows.get('guardian/armour-right').enabled);
  assert(syncOriginalPalaceArt(root,view(false,{...guardian,stage:3,coreWindow:'stone'})));assert.equal(rows.get('guardian/stone-core').render.meshInstances[0].material,bright);assert.equal(rows.get('guardian/ice-core').render.meshInstances[0].material,dark);
  assert(syncOriginalPalaceArt(root,view(false,{...guardian,stage:3,coreWindow:'ice'})));assert.equal(rows.get('guardian/stone-core').render.meshInstances[0].material,dark);assert.equal(rows.get('guardian/ice-core').render.meshInstances[0].material,bright);
  assert(syncOriginalPalaceArt(root,view(true,{...guardian,pose:'yielded',vaultDoorOpen:true})));assert(!rows.get('palace-vault-blind-backing').enabled);assert(rows.get('r30-vault-interior').enabled);assert.deepEqual(rows.get('guardian/body').pos,[5,-2.4,-123]);assert(guardianTargets.every(t=>!rows.get(t.id).enabled));

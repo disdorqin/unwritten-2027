@@ -227,7 +227,9 @@ export function createUndergroundVaultGuardian(options: Options) {
     updateOccupancy, hit, warnAttack, releaseAttack, summonPlan, retryAfterPartyWipe, confirmYielded,
     snapshot() {
       advance(time());
+      const brokenArmour=stage===2?(['left','right'] as const).filter(p=>(armour.get(p)??0)>=armourBreakHits):[];
       return { pose, stage, stageRemaining, stageHealth, handCue: pose === 'rising' && handCue,
+        ...(brokenArmour.length?{brokenArmour}:{}),
         coreWindow: pose === 'fighting' && stage === 3 ? options.readCoreWindow() : 'neither',
         warning,
         vaultDoorOpen: pose === 'yielded', coreChamberDoorOpen: false as const };

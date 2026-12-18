@@ -3,7 +3,7 @@ import {createInventoryBoundVaultGuardian} from './mounted-vault-navigation-runt
 import {settleUndergroundVaultGuardianDamage} from './underground-vault-guardian.js';
 import type {createUndergroundInventoryStore} from './underground-inventory-store.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
-import {guardianBody,guardianTargets,parseGuardianIntent,type GuardianTarget,type GuardianPoint,type GuardianView} from '../shared/vault-guardian-protocol.js';
+import {guardianJointPlate,isGuardianTargetActive,guardianBody,guardianTargets,parseGuardianIntent,type GuardianTarget,type GuardianPoint,type GuardianView} from '../shared/vault-guardian-protocol.js';
 
 type Inventory=ReturnType<typeof createUndergroundInventoryStore>;
 const palace='underground/palace',maxHealth=100;
@@ -120,7 +120,7 @@ export function createMountedVaultCombatRuntime(o:Readonly<{
   let target:GuardianTarget|undefined;
   if(i.action==='guardian'){
    if(!o.inventory.inventory(id)?.pickaxe)return false;
-   target=o.pickTarget(c,i.targetId);if(!target)return false;
+   target=o.pickTarget(c,i.targetId);if(!target||!isGuardianTargetActive(view(),target))return false;
   }else{
    const d=i.direction,flat=Math.hypot(d.east,d.north);
    if(flat>.1&&(d.east*Math.sin(c.foot.yaw)+d.north*Math.cos(c.foot.yaw))/flat<Math.cos(.55))return false;
@@ -129,7 +129,9 @@ export function createMountedVaultCombatRuntime(o:Readonly<{
   }
   lastHit.set(id,now);
   if(!target)return true; // a real thrown snowball was consumed on a miss
-  const hit=guardian.hit({id:'hit-'+(++hitSequence),actorId:id,tool:i.action==='guardian'?'pickaxe':'snowball',target:target.kind,plateId:'plateId'in target?target.plateId:undefined});
+  const exposed=i.action==='guardian'&&view().stage===2?guardianJointPlate(target):undefined;
+  const hit=guardian.hit({id:'hit-'+(++hitSequence),actorId:id,tool:i.action==='guardian'?'pickaxe':'snowball',
+   target:exposed?'exposed-stone':target.kind,plateId:exposed??('plateId'in target?target.plateId:undefined)});
   return hit.kind!=='ignored'&&hit.kind!=='duplicate';
  }
  function disconnect(id:string){

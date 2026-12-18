@@ -1,5 +1,5 @@
 import {BoxGeometry,Group,Mesh,MeshLambertMaterial,MeshBasicMaterial,RingGeometry,DoubleSide} from 'three';
-import {guardianBody,guardianTargets,type GuardianView} from '../../../src/shared/vault-guardian-protocol.js';
+import {guardianBody,isGuardianTargetActive,guardianTargets,type GuardianView} from '../../../src/shared/vault-guardian-protocol.js';
 /** Palace-local geometry, reused by browser and server ray caster. */
 export function mountR30VaultGuardian(parent:Group,read:()=>GuardianView|undefined,readOpen:()=>boolean){
  const root=new Group();root.name='vault-guardian';parent.add(root);
@@ -51,7 +51,7 @@ export function mountR30VaultGuardian(parent:Group,read:()=>GuardianView|undefin
   body.rotation.y=yielded?-.36:0;
   const stage=v?.stage??1;stone.color.setHex(stage===1?0x596570:stage===2?0x728e9d:0x4d5863);
   for(const {t,m} of targets){
-   m.visible=!yielded&&v?.pose==='fighting'&&(stage===1?t.kind==='joint':stage===2?t.kind==='armour':t.kind==='stone-core'||t.kind==='ice-core');
+   m.visible=!yielded&&isGuardianTargetActive(v,t);
    m.material=t.kind==='joint'||t.kind==='stone-core'?gold:ice;
    const lit=stage!==3||v?.coreWindow==='both'||v?.coreWindow===(t.kind==='stone-core'?'stone':'ice');
    if(stage===3&&m.visible&&!lit)m.material=dark;

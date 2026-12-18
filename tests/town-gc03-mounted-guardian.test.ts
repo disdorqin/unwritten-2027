@@ -75,7 +75,12 @@ test('real palace guardian art, accepted hit rays, dual-core combat and persiste
  for(let i=0;i<30;i++){now+=850;assert.equal(await pick('guardian/joint-left'),true,'stone strike '+i);}
  assert.equal(g.view().stage,2);assert.equal(inv.guardianStage(),2);
  now+=3201;g.runtime.tick?.();
- for(let i=0;i<30;i++){now+=850;assert.equal(await snow('guardian/armour-left'),true,'ice shot '+i);}
+ now+=850;assert.equal(await pick('guardian/joint-left'),false,'covered joint cannot be selected');
+ for(let i=0;i<3;i++){now+=850;assert.equal(await snow('guardian/armour-left'),true,'ice shot '+i);}
+ assert.deepEqual(g.view().brokenArmour,['left']);assert.equal(g.view().stageRemaining,27);
+ now+=850;assert.equal(await pick('guardian/joint-right'),false,'only broken plate exposes its original joint');
+ for(let i=0;i<27;i++){now+=850;assert.equal(await pick('guardian/joint-left'),true,'exposed joint '+i);}
+ assert.equal(inv.inventory(principalId)?.snowballs,45,'no additional snow spend on exposed stone');
  assert.equal(g.view().stage,3);assert.equal(inv.guardianStage(),3);
  now+=3201;g.runtime.tick?.();
  // Wait for the actual alternating core window, and aim at its real mesh.
@@ -95,5 +100,5 @@ test('real palace guardian art, accepted hit rays, dual-core combat and persiste
  g.runtime.tick?.();now+=1601;g.runtime.tick?.();
  assert.equal(inv.vaultOpened(),true,'actual doorway clear plus original guardian receipt');
  assert.equal(createUndergroundInventoryStore(dir).vaultOpened(),true);
- assert.equal(inv.inventory(principalId)?.snowballs,3);
+ assert.equal(inv.inventory(principalId)?.snowballs,30);
 });

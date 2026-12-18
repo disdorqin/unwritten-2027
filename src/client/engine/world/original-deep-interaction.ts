@@ -1,7 +1,7 @@
 /** Original source sockets, local-only presentation. The authenticated
  * underground action bridge and mounted server remain the only action owners. */
 import {r30DeepFrames,r30LayerWorld} from '../../../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
-import {guardianTargets} from '../../../shared/vault-guardian-protocol';
+import {guardianTargets,isGuardianTargetActive} from '../../../shared/vault-guardian-protocol';
 import {currentForgeOperation,type DeepGameplayView,type DeepGameplayIntent} from '../network/underground-deep-gameplay';
 import type {ForgeOperation} from '../../../shared/underground-gameplay-protocol';
 type Point=Readonly<{east:number;north:number;height:number}>;
@@ -58,9 +58,9 @@ export function originalDeepInteraction(o:{
   const targets=guardianTargets.map(t=>{
    const w=r30LayerWorld(r30DeepFrames.minus190,t),de=w.east-p.east,dn=w.north-p.north,dh=w.height-p.height-1.65,length=Math.hypot(de,dn,dh);
    return {t,w,length,alignment:length>0?(de*d.east+dn*d.north+dh*d.height)/length:-1};
-  }).filter(t=>t.alignment>=Math.cos(.14)&&o.mounted(t.t.id,t.w)).sort((a,b)=>b.alignment-a.alignment);
+  }).filter(t=>t.alignment>=Math.cos(.14)&&isGuardianTargetActive(g,t.t)&&o.mounted(t.t.id,t.w)).sort((a,b)=>b.alignment-a.alignment);
   for(const {t,w,length} of targets){
-   const pick=(g.stage===1&&t.kind==='joint'||g.stage===3&&t.kind==='stone-core'&&(g.coreWindow==='stone'||g.coreWindow==='both'));
+   const pick=((g.stage===1||g.stage===2)&&t.kind==='joint'||g.stage===3&&t.kind==='stone-core'&&(g.coreWindow==='stone'||g.coreWindow==='both'));
    const snow=(g.stage===2&&t.kind==='armour'||g.stage===3&&t.kind==='ice-core'&&(g.coreWindow==='ice'||g.coreWindow==='both'));
    if(pick&&v.heldPickaxe&&aim(p,w,2.6)&&length<=2.6)return {label:'E · 挥镐攻击守卫',intent:{action:'guardian',operation:'strike',targetId:t.id}};
    if(snow&&(v.ammo??0)>0&&aim(p,w,18,.55))return {label:'E · 投掷雪球',intent:{action:'snow-combat',operation:'throw',direction:d}};
