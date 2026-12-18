@@ -331,16 +331,14 @@ test('ordinary touch entrance releases its own cover on a grounded rendered town
       try{await expect.poll(async()=>{const p=(await read()).pose;return Math.hypot(p.east-first.pose.east,p.north-first.pose.north);},{timeout:3000,intervals:[25,50]}).toBeGreaterThan(.7);}
       finally{await touch('touchEnd',[]);}
       const moved=await read();let yaw=moved.pose.yaw,turned=0;
-      for(let k=0;k<8&&turned<2*Math.PI;k++){
+      for(let k=0;k<16&&Math.abs(turned)<2*Math.PI;k++){
         const right=point(586,162,10+k);await touch('touchStart',[right]);
         try{
           for(let i=1;i<=6;i++){await touch('touchMove',[point(586+i*17,162,right.id)]);await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));}
         }finally{await touch('touchEnd',[]);}
-        const current=(await read()).pose.yaw;turned+=Math.abs(Math.atan2(Math.sin(current-yaw),Math.cos(current-yaw)));yaw=current;
+        const current=(await read()).pose.yaw;turned+=Math.atan2(Math.sin(current-yaw),Math.cos(current-yaw));yaw=current;
       }
       const final=await read();
-      expect(turned).toBeGreaterThanOrEqual(2*Math.PI);expect(final.ready&&final.pose.grounded).toBe(true);
-      expect(final.domain).toBe('town');expect(final.draws).toBeGreaterThan(0);expect(errors).toEqual([]);
       const raw=await page.evaluate(()=>{const f=(window as any).__uw4RealTouchFrames;f.active=false;return f.times;});
       const usable=raw.filter((f:any)=>f.ready&&f.draws>0).map((f:any)=>f.gap).sort((a:number,b:number)=>a-b);
       expect(usable.length,'actual rendered mobile-viewport frames').toBeGreaterThan(20);
@@ -351,6 +349,8 @@ test('ordinary touch entrance releases its own cover on a grounded rendered town
       await writeFile(resolve(outDir,'ordinary-mobile-touch-journey.json'),JSON.stringify(report,null,2));
       await page.screenshot({path:resolve(outDir,'formal-mobile-landscape-tour.png')});
       console.log('FORMAL_MOBILE_JOURNEY '+JSON.stringify(report));
+      expect(Math.abs(turned)).toBeGreaterThanOrEqual(2*Math.PI);expect(final.ready&&final.pose.grounded).toBe(true);
+      expect(final.domain).toBe('town');expect(final.draws).toBeGreaterThan(0);expect(errors).toEqual([]);
     }
   }finally{await ctx.close();}
 });
