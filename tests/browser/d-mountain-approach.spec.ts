@@ -2,22 +2,26 @@
  * input only; A* reads mounted S/body/grade to choose legal walking aims. */
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import {resolve} from 'node:path';
 import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 test('ordinary visitor walks from spawn to the original front mountain station',async({page})=>{
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
  const continueWeights=weights==='approach'||weights==='first'||weights==='all';
- test.setTimeout(continueWeights?540000:245000);
+ const viaSurvey=continueWeights&&process.env.UW4_MOUNTAIN_WEIGHT_ROUTE==='survey';
+ test.setTimeout(viaSurvey?1050000:continueWeights?540000:245000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const staged=process.env.UW4_MOUNTAIN_STAGED==='1';
  if(continueWeights&&(!staged||process.env.UW4_MOUNTAIN_CABLE!=='1'))throw Error('weight continuation requires --mountain-staged --mountain-cable');
  const evidence:any={legs:[],routes:[],errors:[],http:[],hostFoot:[],motionStatus:[]};
  const town=defaultPresenceWorldDomains.find(d=>d.id==='town')!;
  const townFeet:{east:number;north:number;height:number}[]=[];
+ const transfers:{domain:string;revision:number;landing?:{east:number;north:number;height:number}}[]=[];
  if(staged)page.on('websocket',ws=>ws.on('framereceived',({payload})=>{
   if(typeof payload==='string'){
-   try{const m=JSON.parse(payload);if(m.type==='world-domain-foot')evidence.hostFoot.push(m);if(m.type==='world-domain-motion-status')evidence.motionStatus.push(m);}catch{}
+   try{const m=JSON.parse(payload);if(m.type==='world-domain-transfer-result'&&m.kind==='accepted')transfers.push(m);if(m.type==='world-domain-foot')evidence.hostFoot.push(m);if(m.type==='world-domain-motion-status')evidence.motionStatus.push(m);}catch{}
    return;
   }
   if(payload[0]!==candidateFootPrefix)return;
@@ -115,6 +119,69 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   expect(route.length,'mounted source path '+JSON.stringify(goal)).toBeGreaterThan(1);
   for(const p of route.slice(1))await walk(p.east,p.north);
  }
+ async function walkSurveyToMiddle(){
+  // Separate Node process provides native loader support for the original
+  // survey; this is a read-only list of aims and original server predicates.
+  const script="import('./tools/asset-pipeline/export-legacy/q1/q1-front-route-survey.ts').then(async m=>{const x=await m.surveyQ1FrontRoute('middle');console.log('WEIGHT_SURVEY '+JSON.stringify(x.route))}).catch(e=>{console.error(e);process.exitCode=1})";
+  const {stdout}=await promisify(execFile)(process.execPath,['--import','tsx','-e',script],{timeout:240000,maxBuffer:1024*1024});
+  const line=stdout.split(/\r?\n/).find(s=>s.startsWith('WEIGHT_SURVEY '));
+  if(!line)throw Error('missing original middle route survey receipt');
+  type P={east:number;north:number;height:number};
+  const route=JSON.parse(line.slice(14)) as {waypoints:P[];rejected:number;transfers:{target:string;foot:P}[];metres:number};
+  expect(route.rejected).toBe(0);
+  expect(route.transfers.map(t=>t.target)).toEqual(['mountain','town','mountain','town']);
+  evidence.weightApproach={scope:'original route, one continuous trusted-input journey',metres:route.metres,expectedTransfers:route.transfers,checkpoints:[]};
+  // First walk back from the wheel over its actual mounted route, then
+  // rejoin the old survey at base. This is not a new seeded/loaded save.
+  for(const goal of [[483,424.5],[524.6,326.6]]){
+   const completed=evidence.routes.findLast((v:any)=>v.goal.east===goal[0]&&v.goal.north===goal[1]);
+   expect(completed,'prior ordinary route to retrace').toBeTruthy();
+   const back=completed.route.length>1?completed.route.slice(0,-1).reverse():[completed.from.pose];
+   for(const p of back)await walk(p.east,p.north);
+  }
+  const start=route.waypoints[0]!;
+  await plan(start,true);
+  evidence.weightApproach.base=await read();
+  const before=transfers.length,initialRevision=evidence.weightApproach.base.rev;
+  const awaits=route.transfers.slice(0,2);
+  let border=0,lastCheckpoint=0;
+  for(let i=1;i<route.waypoints.length;i++){
+   // Join only identical lattice directions (up to 4 steps), never cut
+   // round a corner or combine across a wire-domain crossing.
+   const previous=route.waypoints[i-1]!,initial=route.waypoints[i]!,expected=awaits[border];
+   const de=initial.east-previous.east,dn=initial.north-previous.north;
+   if(expected===undefined||Math.abs(initial.north-expected.foot.north)>6)
+    for(let k=1;k<4&&i+1<route.waypoints.length;k++){
+     const here=route.waypoints[i]!,next=route.waypoints[i+1]!;
+     if(next.east-here.east!==de||next.north-here.north!==dn)break;
+     i++;
+    }
+   const p=route.waypoints[i]!;
+   await walk(p.east,p.north);
+   if(expected&&((expected.target==='mountain'&&p.north>expected.foot.north+.24)||(expected.target==='town'&&p.north<expected.foot.north-.24))){
+    evidence.weightApproach.pendingBorder={index:i,foot:p,expected};
+    await expect.poll(()=>transfers[before+border]?.domain,{timeout:15000,message:'Presence must accept ordinary '+expected.target+' crossing'}).toBe(expected.target);
+    const landed=transfers[before+border]!.landing!;
+    expect(Math.hypot(landed.east-expected.foot.east,landed.north-expected.foot.north)).toBeLessThan(1.25);
+    expect(Math.abs(landed.height-expected.foot.height)).toBeLessThan(.5);
+    await page.screenshot({path:resolve(dir,'middle-crossing-'+expected.target+'.png')});
+    border++;
+   }
+   if(i-lastCheckpoint>=50||i+1===route.waypoints.length){
+    lastCheckpoint=i;
+    const at=await motion();
+    evidence.weightApproach.checkpoints.push({index:i,at,transfers:transfers.slice(before)});
+    console.log('D_MOUNTAIN_SURVEY '+JSON.stringify(evidence.weightApproach.checkpoints.at(-1)));
+   }
+  }
+  const arrived=(await read())!,end=route.waypoints.at(-1)!;
+  expect(arrived.pose.grounded).toBe(true);expect(arrived.ready).toBe(true);
+  expect(arrived.domain).toBe('town');expect(arrived.rev).toBe(initialRevision+2);
+  expect(Math.abs(arrived.pose.height-end.height)).toBeLessThan(.17);
+  expect(transfers.slice(before).map(t=>[t.domain,t.revision])).toEqual([['mountain',initialRevision+1],['town',initialRevision+2]]);
+  evidence.weightApproach.actualTransfers=transfers.slice(before);
+  return arrived;
+ }
  async function finishWeights(){
   const state=()=>page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));
   // Authored second control in middleSouthRoadControls (town-d-r30-upper-roadbed.ts).
@@ -122,10 +189,15 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   // The A source calls this a separate south exit section, not a certified
   // connection to the base. Reuse the existing mounted-support planner to
   // find a legal approach, and report failure rather than inject a foot.
-  evidence.weightApproach={scope:'authored middle-south road, live terrain planner, ordinary inputs',goal:upperRoad};
   console.log('D_MOUNTAIN_WEIGHTS wheel-to-middle start');
-  await plan(upperRoad,false,{west:401,east:521,south:410,north:534});
-  evidence.weightApproach.road=await read();
+  if(viaSurvey){
+   const arrived=await walkSurveyToMiddle();
+   evidence.weightApproach.road=arrived;
+  }else{
+   evidence.weightApproach={scope:'authored middle-south road, live terrain planner, ordinary inputs',goal:upperRoad};
+   await plan(upperRoad,false,{west:401,east:521,south:410,north:534});
+   evidence.weightApproach.road=await read();
+  }
   expect(evidence.weightApproach.road.pose.grounded).toBe(true);
   expect(evidence.weightApproach.road.domain).toBe('town');
   const go=async(anchor:{east:number;north:number})=>{
