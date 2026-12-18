@@ -23,9 +23,9 @@ export const originalFrontDockRestoreOwner=dock.assetId;
 /** The signed H26 dock seam overlaps a lower canonical hillside. A saved
  * foot in this exact authored footprint must not start gravity on a ridge-
  * only provisional frame before the matching dock lease is resident. */
-export function originalFrontDockRestoreNeedsOwner(domain:string,p:Foot){
+export function originalFrontDockRestoreNeedsOwner(domain:string,p:{east:number;north:number;height?:number}){
  const {min,max}=dock.bounds;
- return domain==='town'&&Math.abs(p.height-dock.origin[2]!)<=.035&&
+ return domain==='town'&&p.height!==undefined&&Math.abs(p.height-dock.origin[2]!)<=.035&&
   p.east>=min[0]!&&p.east<=max[0]!&&p.north>=min[1]!&&p.north<=max[1]!;
 }
 // Include the western grid cell of the middle-station detour on a cold resume (E249.5).

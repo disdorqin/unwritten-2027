@@ -223,6 +223,7 @@ test('only the authored H26 dock seam retains its saved foot until the dock leas
  const foot={east:522.33,north:355.44,height:26};
  assert(originalFrontDockRestoreNeedsOwner('town',foot));
  assert(!originalFrontDockRestoreNeedsOwner('town',{...foot,height:19.7745}));
+ assert(!originalFrontDockRestoreNeedsOwner('town',{east:foot.east,north:foot.north}));
  assert(!originalFrontDockRestoreNeedsOwner('town',{...foot,north:358}));
  assert(!originalFrontDockRestoreNeedsOwner('mountain',foot));
 });
