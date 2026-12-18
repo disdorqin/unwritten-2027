@@ -17,7 +17,12 @@ try{
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!;
  const owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  let foot={east:254.06,north:172.31,height:11.39,yaw:0};
- const dock=process.argv[3]==='--town-dock-restore';
+ const dock=process.argv[3]==='--town-dock-restore',approach=process.argv[3]==='--town-station-approach';
+ if(approach){
+  // Earlier accepted ordinary activation point, before the whole ascent.
+  // Intentionally do not preset H26 or any station/rail state.
+  foot={east:499.9946639309133,north:266.8751449549705,height:13.848354975908878,yaw:.004};
+ }
  if(process.argv[3]==='--town-overhang-204'||dock){
   const east=dock?522.42:362.2,north=dock?355.47:507.1;
   const src=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(readFileSync('public'+uri.split('?')[0])).buffer});

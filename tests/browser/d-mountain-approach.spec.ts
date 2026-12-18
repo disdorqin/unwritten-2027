@@ -10,7 +10,7 @@ import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidat
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 test('ordinary visitor walks from spawn to the original front mountain station',async({page,context})=>{
  const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE,dockCookie=process.env.UW4_MOUNTAIN_DOCK_TEST_COOKIE;
- const fixtureCookie=seamCookie??dockCookie;
+ const approachCookie=process.env.UW4_MOUNTAIN_APPROACH_TEST_COOKIE,fixtureCookie=seamCookie??dockCookie??approachCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
  const continueWeights=weights==='approach'||weights==='first'||weights==='all';
@@ -327,12 +327,18 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
    return;
   }
-  if(staged){
+  if(staged&&!approachCookie){
     const stages=[[250,185],[280,195],[310,210],[340,225],[370,240],[400,250],[430,255],[460,255],[480,255]];
     for(const [east,north] of stages)await plan({east,north});
   }
-  await plan({east:500,north:255});evidence.apron=await read();
-  await plan({east:500,north:267});evidence.activation=await read();
+  if(!approachCookie){
+   await plan({east:500,north:255});evidence.apron=await read();
+   await plan({east:500,north:267});
+  }else{
+   expect(Math.hypot(evidence.start.pose.east-500,evidence.start.pose.north-267)).toBeLessThan(.25);
+   evidence.mode='isolated previous activation foot then naturally walked to station';
+  }
+  evidence.activation=await read();
   await expect.poll(async()=> (await read())?.front.filter((c:any)=>c.state==='mounted').length,{timeout:25000}).toBeGreaterThan(0);
   // Both route halves independently surveyed against the original mounted
   // Node supportsStep in both directions at <= .125m; never use the lower
