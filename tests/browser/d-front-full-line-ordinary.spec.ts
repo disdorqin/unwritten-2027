@@ -12,7 +12,7 @@ test('ordinary guest boards the repaired front ropeway at the middle platform an
  const read=()=>page.evaluate(()=>{
   const s=(window as any).__uw4Slice;if(!s)return null;
   return {p:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,gate:s.startupViewGate,ready:s.worldGroundReady,
-   line:s.presence.getCableLineState(1),ride:s.presence.cableRideState,offer:s.presence.cableDockOffer,log:s.log};
+   line:s.presence.getCableLineState(1),ride:s.presence.cableRideState,car:s.presence.occupiedCableCabin,eyeY:s.camera.getPosition().y,offer:s.presence.cableDockOffer,log:s.log};
  });
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push(r.status()+' '+r.url());});
@@ -54,7 +54,8 @@ test('ordinary guest boards the repaired front ropeway at the middle platform an
   await page.screenshot({path:resolve(dir,'front-full-line-board-offer.png')});await page.keyboard.press('e');
   await expect.poll(async()=>{const r=(await read())?.ride;return r?.ride?.line===1&&r.ride.cabin===0&&r.locked;},{timeout:9000}).toBe(true);
   out.boarded=await read();
-  await expect.poll(async()=>Math.abs(((await read())?.ride?.carView?.height??140)-140),{timeout:45000}).toBeGreaterThan(4);
+  await expect.poll(async()=>{const x=await read();return !!(x?.car&&x.car.rideId===out.boarded.ride.ride.rideId&&
+   Math.abs(x.car.height-140)>4&&Math.abs(x.eyeY-(x.car.height+1.6))<.45);},{timeout:50000}).toBe(true);
   out.moving=await read();await page.screenshot({path:resolve(dir,'front-full-line-moving.png')});
   await expect(button).not.toContainText('到站下车');
   await expect(button).toContainText('到站下车',{timeout:135000});
