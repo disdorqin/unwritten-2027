@@ -119,7 +119,10 @@ test('a player walks from the previously accepted first mine bed and claims the 
    out.stardustBefore=await read();expect(out.stardustBefore.waterline).toMatchObject({hits:0,pickaxe:true});
    out.stardustHits=[];
    for(let i=1;i<=3;i++){
-    await expect(button).toContainText('开采星尘');
+    // The preceding render can still show the old strike prompt. Wait for
+    // the matching new rock mesh and respect the original 350ms host beat.
+    if(i>1)await new Promise(resolve=>setTimeout(resolve,370));
+    await expect(button).toContainText('开采星尘 '+(i-1)+'/3');
     await page.keyboard.press('e');
     await expect.poll(async()=>(await read())?.waterline?.hits,{timeout:8500}).toBe(i);
     out.stardustHits.push(await read());
