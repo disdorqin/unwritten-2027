@@ -107,7 +107,7 @@ import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
 import {createRidgeTreeLeases} from './world/original-front-forest-runtime';
-import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors} from './world/mounted-mountain-route';
+import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors,originalFrontDockRestoreNeedsOwner,originalFrontDockRestoreOwner} from './world/mounted-mountain-route';
 import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
 import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
 import {loadQ1RearArt} from './world/rear-art-intake';
@@ -2143,7 +2143,12 @@ async function main(): Promise<void> {
           // Never let a temporary client V/S streaming gap apply gravity to a
           // host-restored checkpoint. Keep the accepted foot until its exact
           // support is mounted; this does not certify contact or enable input.
-          const height=certifiedPortalFoot(presence.currentDomain,restored);
+          const needsDock=normalMountain&&originalFrontDockRestoreNeedsOwner(presence.currentDomain,restored);
+          // Ridge support at the saved center can be present a frame before
+          // the dock (and its capsule rim). Keep the old signed foot until
+          // the whole deck is mounted, then apply the unchanged certification.
+          const height=needsDock&&!loader.getSlot(originalFrontDockRestoreOwner)?.mounted
+            ?undefined:certifiedPortalFoot(presence.currentDomain,restored);
           const saved=presence.restoredWorldFoot!;
           if(height!==undefined){
             sim.teleport({...sim.pose,...restored,height});sim.restoreHeading(saved.yaw);
