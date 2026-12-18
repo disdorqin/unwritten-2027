@@ -597,8 +597,10 @@ async function main(): Promise<void> {
     const originalTavernNpc=createOriginalTavernNpc(host.app);
     host.deferCleanup(originalTavernNpc.destroy);
     let streetLampTownActive=false;
-    const streetLampReady=(e:number,n:number,h:number)=>legacyFinal&&streetLampTownActive&&
-      townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
+    const sceneryTerrainReady=(e:number,n:number)=>legacyFinal&&streetLampTownActive&&townGround.readyAt(e,n);
+    const streetLampReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
+    // The original poles block their own footprint; mounting must not require that footprint to be walkable.
+    const clocktowerLanternReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasMountedGroundAt('town',e,n,h+.12);
     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
@@ -2600,7 +2602,7 @@ async function main(): Promise<void> {
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('clocktower-wings','clocktower',originalTownActive,originalClocktowerWings.attach);
       originalClocktowerWings.update(towerEye);
-      clocktowerLanterns.update(streetLampReady);
+      clocktowerLanterns.update(clocktowerLanternReady);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&

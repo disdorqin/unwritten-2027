@@ -1,3 +1,5 @@
+import {clocktowerLanternPosts} from '../../src/client/engine/world/original-clocktower-lanterns';
+import clocktowerLanternPin from '../../src/shared/original-clocktower-east-lanterns-pin.json';
 /**
  * A-R01/R02/R03 runtime tests against B's REAL 140d6a3a asset export.
  * These are not CLI counters: they assert coordinate conversion, sidecar support,
@@ -25,7 +27,7 @@ import {
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
 import { createSourceBspCellProvider, createSourceBspModelProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
-import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
+import { createLegacyTownTerrainSupportFactory,legacyTownTerrainOwnedSources } from '../../src/client/engine/physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from '../../src/client/engine/physics/north-ridge-terrain';
 import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
@@ -1533,7 +1535,27 @@ test('real legacy town S reports stay exact through mount, same-source LOD swap 
   assert.equal(check().runtime.colliders,before.runtime.colliders);
   assert.equal(d.loader.hasTraversableChunkAt('town',159,220.9,16),true);
   assert.equal(d.loader.hasTraversableChunkAt('wrong',159,220.9,16),false);
+  const terrainFactory=createLegacyTownTerrainSupportFactory();
+  const retireTerrain=chunks.flatMap(c=>{
+    const sources=legacyTownTerrainOwnedSources(c.chunkId,c.assets?.map(a=>a.assetId)??c.assetIds??[]);
+    if(!sources.length)return [];
+    const {min,max}=c.bounds;
+    return [d.support.registerSurface(terrainFactory({chunkId:c.chunkId,
+      bounds:{west:min[0],east:max[0],south:min[1],north:max[1],bottomH:min[2],topH:max[2]},sourceCanonicalIds:sources}))];
+  });
+  const poleGround=(p:typeof clocktowerLanternPin.posts[number])=>d.loader.hasMountedGroundAt('town',p.east,p.north,p.ground+.12);
+  for(const p of clocktowerLanternPin.posts)assert.equal(poleGround(p),true,'exact original pole ground must be resident');
+  const retirePoles=clocktowerLanternPosts.map(p=>d.support.registerSurface(p));
+  try {
+    for(const p of clocktowerLanternPin.posts){
+      assert.equal(d.loader.hasTraversableChunkAt('town',p.east,p.north,p.ground+.12),false,'ordinary landing must remain obstructed');
+      assert.equal(poleGround(p),true,'resident ground must outlive the matching pole blocker');
+      assert.equal(d.loader.hasMountedGroundAt('wrong',p.east,p.north,p.ground+.12),false);
+    }
+  }finally{for(const retire of retirePoles)retire();}
   d.loader.exitDomain('town');
+  for(const p of clocktowerLanternPin.posts)assert.equal(poleGround(p),false);
+  for(const retire of retireTerrain)retire();
   assert.equal(check().runtime.colliders,0);assert.equal(d.support.size,0);
   assert.equal(d.loader.hasTraversableChunkAt('town',159,220.9,16),false);
 });
