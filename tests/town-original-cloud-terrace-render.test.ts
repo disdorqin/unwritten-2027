@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {Group} from 'three';
 import {mountCloudTerraceArt} from '../tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art';
+import {retireOriginalCloudTerracePreview} from '../src/client/engine/world/original-cloud-terrace-scene';
+import type {CompiledRegistry} from '../src/client/engine/world/domain-loader';
 import {originalCloudTerrace as pin,originalCloudTerraceBlocks as blocks} from '../src/shared/original-cloud-terrace-pin';
 
 test('the original deck reuses the unmodified B visual, preserving instance colors and three authored lamps',()=>{
@@ -29,4 +31,14 @@ test('cloud terrace collision preserves the native predicate, including the open
  assert.equal(blocks(289,661,347,.27,1.8),true);
  assert.equal(blocks(300,665,347,.27,1.8),false);
  assert.equal(blocks(306,659,347,.27,1.8),false);
+});
+
+test('formal ownership retires only the two known uncompilable demo placements',()=>{
+ const r=JSON.parse(readFileSync('assets-source/world-v4/legacy/legacy-world.registry.json','utf8')) as CompiledRegistry;
+ const old=r.chunks.find(c=>c.chunkId==='main-summit');assert.equal(old?.instances.length,2);
+ const pruned=retireOriginalCloudTerracePreview(r);
+ assert.deepEqual(pruned.chunks,r.chunks.filter(c=>c!==old));assert.equal(r.chunks.includes(old!),true);
+ const changed=structuredClone(r),asset=changed.sharedAssets?.['uw.mountain.main-summit.wing-rack.01']!;
+ asset.collision.uri='new-reviewed-collision.json';
+ assert.equal(retireOriginalCloudTerracePreview(changed),changed);
 });

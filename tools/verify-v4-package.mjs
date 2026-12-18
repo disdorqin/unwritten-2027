@@ -110,10 +110,11 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   const rackSource=source('assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb');
   assert.equal(sha256(rackSource),wingRack.sha256);assert.equal(rackSource.length,wingRack.bytes);
   await exact(wingRack.uri,/^model\/gltf-binary\b/i,rackSource,/^no-cache$/);
+  let registrationChecks=0;
   for(const area of ['summit','cloud']){
     const pin=JSON.parse(source(`src/shared/original-${area}-registration-pin.json`));
     const bytes=source('public'+pin.uri);assert.equal(sha256(bytes),pin.sha256);assert.equal(bytes.length,pin.bytes);
-    await exact(pin.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);
+    await exact(pin.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);registrationChecks++;
   }
   const terrace=JSON.parse(source('src/shared/original-cloud-terrace-pin.json'));
   const terraceBytes=source('public'+terrace.uri);assert.equal(sha256(terraceBytes),terrace.sha256);assert.equal(terraceBytes.length,terrace.bytes);
@@ -232,7 +233,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:18+upperDockPins.length+forestPins.length+coreChecks+x01Checks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:17+registrationChecks+1+upperDockPins.length+forestPins.length+coreChecks+x01Checks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));

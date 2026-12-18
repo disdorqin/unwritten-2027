@@ -107,7 +107,7 @@ import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridg
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createOriginalSummitDockScene} from './world/original-summit-dock-scene';
 import {createOriginalSummitWingScene} from './world/original-summit-wing-scene';
-import {createOriginalCloudTerraceScene} from './world/original-cloud-terrace-scene';
+import {createOriginalCloudTerraceScene,retireOriginalCloudTerracePreview} from './world/original-cloud-terrace-scene';
 import {createOriginalSummitRegistrationScene} from './world/original-summit-registration-scene';
 import {streetLampNight} from './world/original-street-lamps';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
@@ -499,6 +499,7 @@ async function main(): Promise<void> {
     // Candidate metadata is not a permission. On a mobile viewer never index
     // new PC-only space chunks or their V/S resource dependencies.
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
+    if(normalMountain)registry=retireOriginalCloudTerracePreview(registry);
     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
     if(legacyFinal)registry=includeMirrorIceEdge(registry);
     // Operator-selected formal candidate, not a query-parameter travel bypass.

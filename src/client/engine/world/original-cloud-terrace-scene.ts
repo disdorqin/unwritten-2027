@@ -1,8 +1,26 @@
 import {Entity,Texture,StandardMaterial,PIXELFORMAT_SRGBA8,FILTER_LINEAR,CULLFACE_NONE,type Application,type LightComponent} from 'playcanvas';
 import {originalCloudTerrace as pin,originalCloudTerraceBlocks} from '../../../shared/original-cloud-terrace-pin';
 import {paintOriginalCloudTerraceBoard} from '../../../shared/paint-original-cloud-terrace-board';
+import type {CompiledRegistry} from './domain-loader';
+import {originalWingRackPin} from '../../../shared/original-summit-wing-frame';
 import type {SupportIndex} from '../physics/support';
 import {createPinnedHorizonVisual,type PinnedHorizonPool} from './pinned-horizon-visual';
+const replaced=new Map([
+ ['uw.mountain.main-summit.cloud-terrace-art.01',pin.sha256],
+ ['uw.mountain.main-summit.wing-rack.01',originalWingRackPin.sha256],
+]);
+/** Retire only the two exact B previews whose original space and body are now owned
+ * by the independent live mount. Leave handmade/modified chunks fail-closed. */
+export function retireOriginalCloudTerracePreview(registry:CompiledRegistry):CompiledRegistry{
+ const stamped=(id:string)=>{
+  const a=registry.sharedAssets?.[id];return !!a&&a.visual.lods.length===1&&a.visual.lods[0]?.sha256===replaced.get(id)&&
+   a.collision.supportRequired&&a.collision.uri==='unresolved://legacy-collision/'+id;
+ };
+ if(![...replaced.keys()].every(stamped))return registry;
+ const chunks=registry.chunks.filter(c=>!(c.chunkId==='main-summit'&&c.domainId==='mountain'&&
+  c.instances.length===2&&c.instances.every(i=>i.instanceId===i.assetId+'.i01'&&replaced.has(i.assetId))&&new Set(c.instances.map(i=>i.assetId)).size===2));
+ return chunks.length===registry.chunks.length?registry:{...registry,chunks};
+}
 type Foot={east:number;north:number;height:number};
 export function createOriginalCloudTerraceScene(app:Application,pool:PinnedHorizonPool,index:SupportIndex,report:(e:unknown)=>void){
  const id='original-cloud-terrace',root=new Entity(id+':world',app);

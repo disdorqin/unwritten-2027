@@ -51,7 +51,7 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
  try{
   await page.setViewportSize({width:1280,height:800});
   await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
-  await page.goto('/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
+  await page.goto(cloudArt?'/?prewarm=off':'/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
   ev.start=await ready('mountain',1);expect(Math.abs(ev.start.p.north-665)).toBeLessThan(.1);
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
   await expect.poll(async()=>({locked:(await read())?.locked,active:(await read())?.active})).toEqual({locked:false,active:true});
@@ -82,10 +82,10 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
        for(let n=m.node;n;n=n.parent)if(n===root)return true;return false;
       });
       const marker=root?.findByName('cloud-terrace-printed-chinese-inscription');
-      return {draws:draws.length,instances:draws.reduce((n:number,d:any)=>n+(d.instancingData?.count??0),0),
+      return {previewBlocked:!!s.loader.getSlot('main-summit'),draws:draws.length,instances:draws.reduce((n:number,d:any)=>n+(d.instancingData?.count??0),0),
        lights:root?.findComponents('light').length??0,inscription:!!marker?.render?.meshInstances[0]?.material.emissiveMap};
      });
-     return ev.terrace?.draws>0&&ev.terrace?.instances>0&&ev.terrace?.lights===3&&ev.terrace?.inscription===true;
+     return ev.terrace?.previewBlocked===false&&ev.terrace?.draws>0&&ev.terrace?.instances>0&&ev.terrace?.lights===3&&ev.terrace?.inscription===true;
     },{timeout:15000}).toBe(true);
     await page.screenshot({path:resolve(dir,'original-cloud-terrace-ring-and-furnishings.png')});
     expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);return;
