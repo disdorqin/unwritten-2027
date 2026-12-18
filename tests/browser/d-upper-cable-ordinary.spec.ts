@@ -58,7 +58,7 @@ test('honest upper cable traveller boards at the summit and exits at the cloud d
   await page.keyboard.press('e');
   await expect.poll(async()=>{const r=(await read())?.ride;return r?.ride?.line===2&&r.ride.cabin===cabin&&r.locked;},{timeout:10000}).toBe(true);
   ev.boarded=await read();
-  await expect.poll(async()=>{const s=await read();return s?.car?.rideId===ev.boarded.ride.ride.rideId&&s.car.height<795&&Math.abs(s.eyeY-(s.car.height+1.6))<.45;},{timeout:85000}).toBe(true);
+  await expect.poll(async()=>{const s=await read();return !!s?.car&&s.car.rideId===ev.boarded.ride.ride.rideId&&s.car.height<795&&Math.abs(s.eyeY-(s.car.height+1.6))<.45;},{timeout:85000}).toBe(true);
   ev.moving=await read();await page.screenshot({path:resolve(dir,'upper-ropeway-ordinary-moving.png')});
   await expect(action).toContainText('到站下车',{timeout:325000});
   ev.exitOffer=await read();expect(ev.exitOffer.offer).toMatchObject({line:2,cabin,action:'exit'});
@@ -74,7 +74,7 @@ test('honest upper cable traveller boards at the summit and exits at the cloud d
    await page.keyboard.press('e');
    await expect.poll(async()=>{const r=(await read())?.ride;return r?.ride?.line===2&&r.ride.cabin===cabin&&r.locked;},{timeout:10000}).toBe(true);
    ev.returnBoarded=await read();expect(ev.returnBoarded.ride.ride.rideId).not.toBe(ev.boarded.ride.ride.rideId);
-   await expect.poll(async()=>{const s=await read();return s?.car?.rideId===ev.returnBoarded.ride.ride.rideId&&s.car.height>352&&Math.abs(s.eyeY-(s.car.height+1.6))<.45;},{timeout:95000}).toBe(true);
+   await expect.poll(async()=>{const s=await read();return !!s?.car&&s.car.rideId===ev.returnBoarded.ride.ride.rideId&&s.car.height>352&&Math.abs(s.eyeY-(s.car.height+1.6))<.45;},{timeout:95000}).toBe(true);
    ev.returnMoving=await read();await page.screenshot({path:resolve(dir,'upper-ropeway-ordinary-return-moving.png')});
    await expect(action).toContainText('到站下车',{timeout:325000});
    ev.returnExitOffer=await read();expect(ev.returnExitOffer.offer).toMatchObject({line:2,cabin,action:'exit'});
