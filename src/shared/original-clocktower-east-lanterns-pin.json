@@ -1,0 +1,29 @@
+{
+  "source": "original streetscape at clocktower east",
+  "sourceCoordinate": [
+    251,
+    219
+  ],
+  "counts": {
+    "Street box": 48,
+    "Street globe": 6,
+    "Street light": 6
+  },
+  "posts": [
+    {
+      "east": 251,
+      "north": 215,
+      "ground": 11.862323760986328,
+      "radius": 0.27
+    },
+    {
+      "east": 251,
+      "north": 223,
+      "ground": 11.513306617736816,
+      "radius": 0.27
+    }
+  ],
+  "bytes": 90284,
+  "sha256": "85b12e72159a827f570c78ecba4ca16fefc6221c6e80b2ca8d53d340e7e08d2b",
+  "uri": "/models/world-v4/legacy/original-clocktower-east-lanterns-r1.glb"
+}

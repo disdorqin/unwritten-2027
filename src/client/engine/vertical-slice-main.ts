@@ -148,6 +148,7 @@ import {createOriginalClocktowerWings} from './world/original-clocktower-wings';
 import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
+import {createOriginalClocktowerLanterns} from './world/original-clocktower-lanterns';
 import {createOriginalFrontRopes} from './world/original-front-ropes';
 import {createOriginalFarCableTowers} from './world/original-far-cable-towers';
 import {createOriginalTownBirthForestCells} from './world/original-town-birth-forest-cells';
@@ -582,6 +583,8 @@ async function main(): Promise<void> {
     host.deferCleanup(originalStreetLamps.destroy);
     const originalPlazaScenery=createOriginalPlazaScenery(host.app,support);
     host.deferCleanup(originalPlazaScenery.destroy);
+    const clocktowerLanterns=createOriginalClocktowerLanterns(host.app,support,e=>say(state,'钟楼灯串未就绪：'+String(e)));
+    host.deferCleanup(clocktowerLanterns.dispose);
     let frontSurveyRopes:ReturnType<typeof createOriginalFrontRopes>|undefined,frontSurveyRopesFailed=false;
     host.deferCleanup(()=>frontSurveyRopes?.destroy());
     const farCableTowers=createOriginalFarCableTowers(host.app.root,containers,e=>say(state,'原前山远景塔架未就绪：'+String(e)));
@@ -594,8 +597,10 @@ async function main(): Promise<void> {
     const originalTavernNpc=createOriginalTavernNpc(host.app);
     host.deferCleanup(originalTavernNpc.destroy);
     let streetLampTownActive=false;
-    const streetLampReady=(e:number,n:number,h:number)=>legacyFinal&&streetLampTownActive&&
-      townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
+    const sceneryTerrainReady=(e:number,n:number)=>legacyFinal&&streetLampTownActive&&townGround.readyAt(e,n);
+    const streetLampReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
+    // The original poles block their own footprint; mounting must not require that footprint to be walkable.
+    const clocktowerLanternReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasMountedGroundAt('town',e,n,h+.12);
     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
@@ -817,6 +822,7 @@ async function main(): Promise<void> {
       contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();craterWorkshops.clear();
       townLightTrail.syncMounted(()=>false);
       streetLampTownActive=false;originalStreetLamps.syncMounted(()=>false);originalPlazaScenery.syncMounted(()=>false);
+      clocktowerLanterns.update(()=>false);
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
       loader.cancelVisualRecovery();
@@ -2606,6 +2612,7 @@ async function main(): Promise<void> {
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('clocktower-wings','clocktower',originalTownActive,originalClocktowerWings.attach);
       originalClocktowerWings.update(towerEye);
+      clocktowerLanterns.update(clocktowerLanternReady);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&

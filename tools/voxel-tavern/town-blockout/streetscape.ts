@@ -19,7 +19,8 @@ const red = '#933338';
 const gold = '#f5ac63';
 const stone = '#61788c';
 
-export function addStreetscape(parent: Group, grid: Ground, keepClear: (x: number, n: number, radius: number) => boolean) {
+export function addStreetscape(parent: Group, grid: Ground, keepClear: (x: number, n: number, radius: number) => boolean,
+  review?:{onlyFestiveLine:readonly [east:number,north:number]}) {
   const group = new Group();
   group.name = 'Riverside and roadside scenery';
   parent.add(group);
@@ -37,12 +38,15 @@ export function addStreetscape(parent: Group, grid: Ground, keepClear: (x: numbe
   const footprints: { x: number; n: number; radius: number }[] = [];
   const colliders: typeof footprints = [];
   let seed = 716784;
+  let inSelectedFestiveLine = false;
+  const selectedPosts: {east:number;north:number;ground:number;radius:number}[] = [];
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
 
   function part(shape: Shape, x: number, y: number, n: number, size: Dimensions, color: string, yaw = 0, pitch = 0, roll = 0) {
+    if (review && !inSelectedFestiveLine) return;
     const batch = batches.get(shape) ?? [];
     if (!batches.has(shape)) batches.set(shape, batch);
     batch.push({ x, y, n, size, color, yaw, pitch, roll });
@@ -288,13 +292,16 @@ export function addStreetscape(parent: Group, grid: Ground, keepClear: (x: numbe
       return protectedArea(east, north, .5) || isWater(east, north);
     })) return;
     if (!reserve(ax, an, .65) || !reserve(bx, bn, .65)) return;
+    inSelectedFestiveLine=review?.onlyFestiveLine[0]===x&&review?.onlyFestiveLine[1]===n;
     for (const [xx, nn, yy] of [[ax, an, ay], [bx, bn, by]]) {
+      if(inSelectedFestiveLine)selectedPosts.push({east:xx,north:nn,ground:yy,radius:.27});
       box(xx, yy + 1.97, nn, [.22, 3.94, .22], timber);
       box(xx, yy + .22, nn, [.55, .44, .55], stone);
       box(xx, yy + 4.02, nn, [.36, .16, .35], snow);
       colliders.push({ x: xx, n: nn, radius: .27 });
     }
     festivalString(ax, ay + 3.88, an, bx, by + 3.88, bn, .75);
+    inSelectedFestiveLine=false;
   }
 
   // Strings and benches follow the open edge of the square instead of crossing its paths.
@@ -558,6 +565,7 @@ export function addStreetscape(parent: Group, grid: Ground, keepClear: (x: numbe
   }
 
   return {
+    selectedPosts,
     count: footprints.length + (batches.get('floe')?.length ?? 0),
     infillPlaced,
     occupied: (x: number, n: number, radius: number) => footprints.some((other, index) =>

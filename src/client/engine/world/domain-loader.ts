@@ -601,6 +601,15 @@ export class DomainLoader {
    * provides a real, clear landing in the same domain. Visual-only coverage
    * (including an explicitly empty collision sidecar) is never traversal-ready. */
   hasTraversableChunkAt(domainId: string, east: number, north: number, heightH: number): boolean {
+    return this.hasMountedGround(domainId,east,north,heightH,true);
+  }
+
+  /** Residency for props that occupy their own support point. Not a clear player landing. */
+  hasMountedGroundAt(domainId: string, east: number, north: number, heightH: number): boolean {
+    return this.hasMountedGround(domainId,east,north,heightH,false);
+  }
+
+  private hasMountedGround(domainId:string,east:number,north:number,heightH:number,requireBodyClear:boolean):boolean {
     if (![east, north, heightH].every(Number.isFinite)) return false;
     const chunks=this.partition.chunksAt(domainId,east,north);
     const scope=this.resolveSpatialScope(chunks,heightH);
@@ -613,9 +622,9 @@ export class DomainLoader {
     if (!chunkReady) return false;
     const landing = this.deps.support.query({ east, north, heightH, maxDrop: 6, domainId,
       ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
-    return !!landing && !this.deps.support.bodyBlocked({ east, north, radius: 0.27,
+    return !!landing && (!requireBodyClear || !this.deps.support.bodyBlocked({ east, north, radius: 0.27,
       standH: landing.topH, supportHeight: landing.topH, domainId,
-      ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
+      ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) }));
   }
 
   /**
