@@ -41,6 +41,7 @@ await build({root:old,configFile:resolve(old,'vite.config.ts'),mode:'town-previe
 await mkdir(report,{recursive:true});
 const pageFiles=sirv(out,{dev:true,extensions:[]}),sourceFiles=sirv(resolve(checkout,'public'),{dev:true,extensions:[]});
 const server=createServer((q,r)=>{
+ if(q.url==='/healthz'){r.writeHead(200,{'content-type':'text/plain','cache-control':'no-store'}).end('town-preview '+fixed);return;}
  if(q.url?.startsWith('/presence')){r.writeHead(503,{'cache-control':'no-store'}).end();return;}
  if(q.url?.startsWith('/?'))q.url='/town-blockout.html'+q.url.slice(1);
  pageFiles(q,r,()=>sourceFiles(q,r,()=>r.writeHead(404).end()));
@@ -56,7 +57,7 @@ try{
  page.on('pageerror',e=>receipt.errors.push(String(e)));
  const eye=await page.goto('http://127.0.0.1:'+server.address().port+'/?profile&pAuditLightClock=day&s12Audit&yaw=.202&pitch=-.44',{waitUntil:'domcontentloaded'});
  if(!eye?.ok())throw Error('The original static entry did not load');
- try{await page.waitForFunction(()=>window.__s12Reference?.facilities&&window.__s12Reference?.draws>20,{},{timeout:70000});}
+ try{await page.waitForFunction(()=>!document.body.classList.contains('town-entry-pending')&&window.__s12Reference?.facilities&&window.__s12Reference?.draws>20,{},{timeout:70000});}
  finally{
   const state=await page.evaluate(()=>window.__s12Reference??null).catch(()=>null);
   await page.screenshot({path:resolve(report,'original-v36-s12-toward-line.png')});
