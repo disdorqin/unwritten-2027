@@ -125,8 +125,10 @@ test('four spatial finale layers coexist around the plaza under the shared 26k p
   assert.deepEqual(first, second, 'identical seed/time input must produce byte-stable event data');
   assert.deepEqual(new Set(first.bursts.map(burst => burst.layer)),
     new Set(['fountain', 'roof-fan', 'sky-flower', 'mountain-willow']));
-  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 48).length, 9,
-    'nine delayed micro-shells create deterministic second-stage fragmentation');
+  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 48).length, 20,
+    'each even broad-shell cue creates a delayed micro-shell for second-stage fragmentation');
+  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 224).length, 40,
+    'the high-shell cadence must sustain an overlapping canopy instead of isolated blooms');
   const authored = makeCeremonyScores(ground);
   const scores = {
     ...authored.scores,

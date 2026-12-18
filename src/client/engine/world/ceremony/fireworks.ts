@@ -32,7 +32,7 @@ export function linearizeThreeSrgbChannels(color: Color) {
 }
 // Layer-specific bursts carry jewel-toned companion sparks, so each flower
 // reads as colored firework rather than a white particle cloud.
-const finaleChromas = ['#ff5573', '#ffc86a', '#6bf0d4', '#6ebdff', '#d89bff'].map(hex => {
+const finaleChromas = ['#ff3157', '#ffb126', '#12d9ae', '#287dff', '#b443ff', '#ff3db9'].map(hex => {
   const color = new Color(); color.fromString(hex); linearizeThreeSrgbChannels(color); return color;
 });
 const spriteShader = {
@@ -79,7 +79,7 @@ const spriteShader = {
       float core = 1.0 - smoothstep(0.08, 0.43, d);
       // Keep the heart warm, but let each shell's authored hue survive the
       // tone-map. The previous 58% white mix erased the four-layer palette.
-      vec3 rgb = mix(vColor.rgb, vec3(1.0, 0.96, 0.84), core * 0.22);
+      vec3 rgb = mix(vColor.rgb, vec3(1.0, 0.96, 0.84), core * 0.08);
       // Fireworks are emissive, not lit scene materials: retain jewel-channel
       // energy and let SRC_ALPHA+ONE handle opacity instead of crushing hues.
       gl_FragColor = vec4(gammaCorrectOutput(rgb), vColor.a * (halo * 0.41 + core * 0.59));
@@ -91,7 +91,7 @@ const spriteShader = {
       let d = length(input.vCorner) * 2.0;
       let halo = 1.0 - smoothstep(0.2, 1.0, d);
       let core = 1.0 - smoothstep(0.08, 0.43, d);
-      let rgb = mix(input.vColor.rgb, vec3f(1.0, 0.96, 0.84), core * 0.22);
+      let rgb = mix(input.vColor.rgb, vec3f(1.0, 0.96, 0.84), core * 0.08);
       var output: FragmentOutput;
       output.color = vec4f(gammaCorrectOutput(rgb), input.vColor.a * (halo * 0.41 + core * 0.59));
       return output;
@@ -263,13 +263,15 @@ export function createCeremonyFireworks(
         const px = burst.x + dx * radius, py = burst.y + dy * radius - t * t * gravity, pz = burst.z + dz * radius;
         const tx = burst.x + dx * tailRadius, ty = burst.y + dy * tailRadius - tailT * tailT * gravity;
         const tz = burst.z + dz * tailRadius;
-        const inner = i % (burst.layer === 'fountain' ? 7 : 6) === 0;
+        // Reserve warm white for the fine inner filament; coloring every shell
+        // independently makes additive overdraw wash the whole canopy to white.
+        const inner = i % (burst.layer === 'fountain' ? 9 : 11) === 0;
         if (pointSprites) {
           const pulse = burst.layer === 'fountain' && (i % 5 === 0) ? .72 + .28 * Math.abs(Math.sin(t * 18 + jitter * 8)) : 1;
-          const hue = finaleChromas[(i + (burst.seed >>> 3)) % finaleChromas.length]!;
-          const sparkColor = inner ? palette.inner : i % 3 === 0 ? palette.outer : hue;
+          const accent = finaleChromas[(burst.seed >>> 3) % finaleChromas.length]!;
+          const sparkColor = inner ? palette.inner : i % 7 === 0 ? accent : palette.outer;
           pointSprites.append(px, py, pz, sparkColor,
-            fade * (1 - trail * .19) * pulse, trail ? 5.2
+            fade * (1 - trail * .19) * pulse * (trail ? .20 : .28), trail ? 5.2
               : burst.layer === 'fountain' ? 9.4 : burst.layer === 'sky-flower' ? 9.2 : 8.2,
             tx, ty, tz, trail ? 1.15 : 1.85);
           continue;

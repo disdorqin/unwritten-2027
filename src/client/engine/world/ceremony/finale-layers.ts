@@ -82,13 +82,15 @@ export function makeFinaleLayerBursts(groundHeightAt: (east: number, north: numb
 
   // High shells form the readable colored canopy. The stagger leaves dark gaps
   // between flowers so the tower silhouette and architecture remain legible.
-  const highTimes = [1.56, 4.15, 6.75, 8.65, 10.6, 12.55, 14.12, 15.45, 16.78, 18.1,
-    19.42, 20.74, 22.06, 23.38, 24.7, 26.02, 27.25];
+  // A dome reads as a continuous canopy only when several shells coexist.
+  // Keep each individual flower legible, but tighten the broad-shell cadence
+  // so the audience sees a 4–5 bloom arc instead of isolated punctuation.
+  const highTimes = Array.from({ length: 40 }, (_, i) => 1.42 + i * .72);
   highTimes.forEach((t, i) => {
     const site = s.sky[(i * 5 + 3) % s.sky.length]!;
     const shape = i % 4 === 0 ? 'double-ring' : i % 3 === 0 ? 'chrysanthemum' : 'peony';
-    add('sky-flower', site, t, i + 79, rad(i * 31), Math.PI * 2, 224, 4, 2.8, .06,
-      i > 11 && i % 2 ? 'XL' : 'L', shape, i % 3 === 0 ? 37 : 31);
+    add('sky-flower', site, t, i + 79, rad(i * 31), Math.PI * 2, 224, 4, 3.45, .06,
+      i > 11 && i % 2 ? 'XL' : 'L', shape, i % 3 === 0 ? 42 : 37);
     // Timed micro-shells crack from the large flower's core about a second
     // later: visible second-stage break-up, not merely denser simultaneous dots.
     if (i % 2 === 0) add('sky-flower', site, t + 1.08, i + 157, rad(i * 31 + 11), Math.PI * 2,
