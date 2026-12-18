@@ -305,6 +305,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    });
    expect(evidence.heldDeck.length).toBeGreaterThan(30);
    expect(evidence.heldDeck.every((f:any)=>Math.abs(f.h-26)<.08),'accepted H26 must not fall while the deck arrives').toBe(true);
+   expect(evidence.heldDeck.every((f:any)=>!f.ready||f.deck==='mounted'),'ridge-only contact may not release the saved player').toBe(true);
    releaseDeck?.();
    await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&Math.abs(x.pose.height-26)<.08);},{timeout:35000}).toBe(true);
    evidence.beforeDockReload=await read();
@@ -315,7 +316,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     await page.screenshot({path:resolve(dir,'station-dock-restored.png')});
     expect(evidence.afterDockReload.restoredWorldFoot?.height).toBe(26);
     expect(Math.abs(evidence.afterDockReload.pose.height-26)).toBeLessThan(.08);
-    expect(Math.hypot(evidence.afterDockReload.pose.east-522.42,evidence.afterDockReload.pose.north-355.47)).toBeLessThan(.12);
+    expect(Math.hypot(evidence.afterDockReload.pose.east-522.33,evidence.afterDockReload.pose.north-355.44)).toBeLessThan(.12);
    }finally{evidence.reconnectPhases=await page.evaluate(()=>(window as any).__dockRestorePhases??[]).catch(()=>[]);}
    expect(evidence.reconnectPhases.every((f:any)=>!f.ready||Math.abs(f.h-26)<.08),'post-reload H26 must not drop after readiness').toBe(true);
    expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);

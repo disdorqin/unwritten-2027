@@ -24,7 +24,7 @@ try{
  if(process.argv[3]==='--rail-return-stop')foot={east:338.25,north:242.5,height:25.76,yaw:6.241192583111217};
  const dock=process.argv[3]==='--town-dock-restore';
  if(process.argv[3]==='--town-overhang-204'||dock){
-  const east=dock?522.42:362.2,north=dock?355.47:507.1;
+  const east=dock?522.33:362.2,north=dock?355.44:507.1;
   const src=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(readFileSync('public'+uri.split('?')[0])).buffer});
   const height=src.support.sample(east,north)?.heightH;
   assert(height!==undefined&&Number.isFinite(height)&&(dock?height===26:Math.abs(height-9.15)<.6),'pinned ridge support at diagnostic checkpoint');
