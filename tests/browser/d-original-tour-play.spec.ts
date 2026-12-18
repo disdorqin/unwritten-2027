@@ -79,21 +79,19 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
    const s=(window as any).__uw4Slice,start=s.sim.pose,goal={east:271.5,north:180,height:15.91};
    type P={east:number;north:number;height:number};const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
    function seg(a:P,b:P):P|undefined{
-    let h=a.height,last=a;const count=Math.max(1,Math.ceil(dist(a,b)/.125));
-    for(let i=1;i<=count;i++){
-     const e=a.east+(b.east-a.east)*i/count,n=a.north+(b.north-a.north)*i/count;
-     const authored=s.support.queryAuthoredWalk({east:e,north:n,standH:h,radius:.27,maxStep:.43,domainId:'town'});
-     let top=authored;
-     if(authored===undefined){
-      const hits=[[0,0],[-.27,0],[.27,0],[0,-.27],[0,.27]].map(([de,dn],k)=>s.support.query({east:e+de,north:n+dn,heightH:h+.43,maxDrop:.89,domainId:'town',rim:k!==0}));
-      hits.push(s.support.queryWalkableContact({east:e,north:n,heightH:h+.43,maxDrop:.89,radius:.27,domainId:'town'}));
-      top=Math.max(-Infinity,...hits.filter(Boolean).map(v=>v.topH));
-     }
-     if(top===null||!Number.isFinite(top)||s.support.bodyBlocked({east:e,north:n,standH:top,supportHeight:top,radius:.27,domainId:'town'})||!s.support.allowsGroundStep('town',last,{east:e,north:n,height:top}))return;
-     h=top;last={east:e,north:n,height:h};
-    }return {...b,height:h};
+    // Use the engine's exact walk rules for pathfinding only. Real movement
+    // below still comes exclusively from trusted keys and original Presence.
+    const probe=new s.sim.constructor(a,s.support);probe.setDomainId('town');
+    for(let i=0;i<Math.ceil(dist(a,b)/.125)+5;i++){
+     const p: P=probe.pose,remaining=dist(p,b);
+     if(remaining<.001)return {...b,height:p.height};
+     const amp=Math.sqrt(Math.min(1,remaining/.125));
+     const q=probe.update(1/60,{forward:(b.north-p.north)/remaining*amp,right:(b.east-p.east)/remaining*amp,
+      lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+     if(!q.grounded||probe.blockedCount)return;
+    }
    }
-   const step=1.5,origin={...start},key=(i:number,j:number,h:number)=>i+','+j+','+Math.round(h*2);
+   const step=.75,origin={...start},key=(i:number,j:number,h:number)=>i+','+j+','+Math.round(h*2);
    const initial={i:0,j:0,p:origin as P,g:0,f:dist(origin,goal),prev:null as string|null};
    const id=key(0,0,origin.height),nodes=new Map([[id,initial]]),open=new Set([id]),closed=new Set<string>();
    let finish:P|undefined,end:string|undefined;
@@ -121,11 +119,15 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
    }
    const rev:P[]=[finish];for(let k:string|null=end;k!==null;k=nodes.get(k)!.prev)rev.push(nodes.get(k)!.p);
    const full=rev.reverse(),route:P[]=[full[0]!];let i=0;
-   while(i<full.length-1){let j=Math.min(full.length-1,i+6);while(j>i+1){const p=seg(full[i]!,full[j]!);if(p&&Math.abs(p.height-full[j]!.height)<.05)break;j--;}route.push(full[j]!);i=j;}
+   while(i<full.length-1){const stair=full[i]!.east>259&&full[i]!.east<272&&full[i]!.north<177;
+    let j=Math.min(full.length-1,i+(stair?1:6));while(j>i+1){const p=seg(full[i]!,full[j]!);if(p&&Math.abs(p.height-full[j]!.height)<.05)break;j--;}route.push(full[j]!);i=j;}
    return {expanded:closed.size,route,goal};
   });
   evidence.plan=plan;await save();expect(plan.route.length,'native station support route').toBeGreaterThan(1);
-  for(const [i,p] of plan.route.slice(1).entries())await walk(p.east,p.north,i<plan.route.length-2);
+  for(const [i,p] of plan.route.slice(1).entries()){
+   const stair=p.east>259&&p.east<272&&p.north<177;
+   await walk(p.east,p.north,!stair&&i<plan.route.length-2,stair?.105:.20);
+  }
   await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<.5&&Math.abs(p.pose.height-15.91)<.06);},{timeout:5000}).toBe(true);
   evidence.atStation=await read();await save();
   await expect.poll(()=>evidence.acceptedFeet.some((p:any)=>p.revision===0&&Math.hypot(p.east-evidence.atStation.pose.east,p.north-evidence.atStation.pose.north)<.28&&Math.abs(p.height-15.91)<.06),{timeout:5000}).toBe(true);
