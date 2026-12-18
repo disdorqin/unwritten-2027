@@ -1,6 +1,7 @@
+import { showPointLimit } from '../../../tools/voxel-tavern/town-blockout/celebration-fireworks-score';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Color as PlayCanvasColor } from 'playcanvas';
+import { Application, Color as PlayCanvasColor, Entity, NullGraphicsDevice } from 'playcanvas';
 import { Color as ThreeColor } from 'three';
 import { playTowerBell } from '../../../tools/voxel-tavern/tower-chime';
 import { createCeremonyFireworks, linearizeThreeSrgbChannels } from '../../../src/client/engine/world/ceremony/fireworks';
@@ -171,4 +172,46 @@ test('the authoritative ceremony state uses UTC+8 regardless of host timezone', 
     assert.equal(timeline.advance(beijing(year, month, day, hour, minute, second), false).phase, phase,
       `${year}-${month}-${day} ${hour}:${minute}:${second} Beijing`);
   }
+});
+
+test('fixed quad indices upload once while the live draw range follows the fireworks score', () => {
+  const canvas = { width:64,height:64,style:{}, addEventListener(){}, removeEventListener(){},
+    getBoundingClientRect(){return {width:64,height:64,left:0,top:0};} } as unknown as HTMLCanvasElement;
+  const device = new NullGraphicsDevice(canvas);
+  Object.defineProperty(device,'isWebGL2',{value:true});
+  const app = new Application(canvas,{graphicsDevice:device});
+  const root = new Entity('ceremony-index-test'); app.root.addChild(root);
+  const fireworks = createCeremonyFireworks(app,()=>15,()=>undefined,root);
+  try {
+    const entity = root.findByName('luna-ceremony-fireworks') as Entity;
+    const mesh = entity.render!.meshInstances[0]!.mesh;
+    assert(mesh);
+    const index = mesh.indexBuffer[0];
+    assert(index);
+    const raw = index.lock();
+    const pinned = ArrayBuffer.isView(raw)
+      ? new Uint32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4) : new Uint32Array(raw);
+    let drawUploads=0;
+    const write = index.writeData.bind(index);
+    index.writeData = (data, count) => { drawUploads++; write(data,count); };
+    const start = beijing(2027,1,1);
+    const cue = {type:'fireworks-main',at:start} as const;
+    fireworks.accept(cue,start,start-16);
+    const counts:number[]=[];
+    for(const elapsed of [500,3500,10500,15150,15850,22500,35750]){
+      fireworks.draw(start+elapsed,true);
+      const prim:{indexed?:boolean;count:number}=mesh.primitive[0]!;
+      assert.equal(mesh.indexBuffer[0],index);
+      assert.equal(prim.indexed,true);
+      assert.equal(prim.count%6,0);
+      assert(prim.count<=showPointLimit*6);
+      counts.push(prim.count);
+    }
+    assert(counts.some(n=>n>384));
+    assert(new Set(counts).size>=3);
+    assert.equal(counts.at(-1),0);
+    assert.equal(entity.enabled,false);
+    assert.deepEqual(Array.from(pinned.slice(0,12)),[0,1,2,0,2,3,4,5,6,4,6,7]);
+    assert.equal(drawUploads,0,'draw may only change the range of the fixed index buffer');
+  } finally { fireworks.destroy(); app.destroy(); }
 });

@@ -88,7 +88,7 @@ function createPointSpriteBatch(app: Application, parent: PcEntity) {
     for (let c = 0; c < 4; c++) { const offset = (v + c) * 3; styles[offset + 1] = corners[c]![0]; styles[offset + 2] = corners[c]![1]; }
   }
   const mesh = new Mesh(app.graphicsDevice);
-  mesh.clear(true, true, maxVertices, maxIndices);
+  mesh.clear(true, false, maxVertices, maxIndices);
   mesh.setPositions(positions, 3, maxVertices); mesh.setColors(colors, 4, maxVertices);
   mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, maxVertices); mesh.setIndices(indices, maxIndices);
   mesh.update(PRIMITIVE_TRIANGLES, false);
@@ -121,8 +121,10 @@ function createPointSpriteBatch(app: Application, parent: PcEntity) {
       viewport[0] = app.graphicsDevice.width; viewport[1] = app.graphicsDevice.height;
       material.setParameter('viewportSize', viewport);
       mesh.setPositions(positions, 3, activeVertices); mesh.setColors(colors, 4, activeVertices);
-      mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, activeVertices); mesh.setIndices(indices, activeIndices);
-      mesh.update(PRIMITIVE_TRIANGLES, false); entity.enabled = true;
+      mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, activeVertices);
+      // Quad topology is fixed; change the drawn prefix without re-uploading it.
+      mesh.update(PRIMITIVE_TRIANGLES, false);
+      mesh.primitive[0]!.count = activeIndices; entity.enabled = true;
     },
     destroy() { if (disposed) return; disposed = true; entity.destroy(); material.destroy(); if (mesh.refCount < 1) mesh.destroy(); },
     get count() { return count; },
