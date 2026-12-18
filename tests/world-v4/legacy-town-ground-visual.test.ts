@@ -45,10 +45,30 @@ test('original terrain snow retention is baked per vertex and blends like the 3.
  assert(buildLegacyTownGroundTile(road,rect,true).snow.every(v=>v===0));
  const raw=new Uint8Array([100,100,100,255,0,0,0,255]),mask=new Uint8Array([255,0]);
  const half=blendTerrainSnowColors(raw,mask,.5);
- assert.deepEqual([...half.subarray(0,4)],[169,173,178,255]);
+ assert.deepEqual([...half.subarray(0,4)],[192,195,198,255]);
  assert.deepEqual([...half.subarray(4,8)],[0,0,0,255]);
  assert.throws(()=>blendTerrainSnowColors(raw,new Uint8Array([1]),.5));
 });
+test('legacy linear snow mix preserves unretained bytes and quantizes only output',()=>{
+ const channel=(byte:number)=>byte<=10?byte/(255*12.92):((byte/255+.055)/1.055)**2.4;
+ const raw=new Uint8Array([0,127,255,38,150,135,120,255,140,120,100,17]);
+ const mask=new Uint8Array([255,219,0]);
+ for(const cover of [.136,.483,1,0,.483]){
+  const colors=blendTerrainSnowColors(raw,mask,cover);
+  if(cover===0)assert.deepEqual(colors,raw);
+  for(let i=0;i<3;i++){
+   assert.equal(colors[4*i+3],raw[4*i+3]);
+   for(let c=0;c<3;c++){
+    const j=i*4+c,t=mask[i]!/255*cover;
+    const original=channel(raw[j]!)*(1-t)+[.93,.96,1][c]!*t;
+    assert.ok(Math.abs(channel(colors[j]!)-original)<.0045,'nearest sRGB/UNORM8 quantization bound');
+    if(!t)assert.equal(colors[j],raw[j]);
+   }
+  }
+  if(cover===1)assert.deepEqual([...colors.subarray(0,4)],[247,250,255,38]);
+ }
+});
+
 test('authoritative snow phase whitens retained terrain relative to a clear phase at the same foot',()=>{
  // Same retained natural-snow vertex, two authoritative covers from the real
  // outdoor weather table: clear-snow (0.136) vs wind (0.483). The snow phase

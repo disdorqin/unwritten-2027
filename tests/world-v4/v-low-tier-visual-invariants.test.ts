@@ -38,7 +38,7 @@ test('restored snow and water colours are tier-independent presentation values',
  // input reaches the colour function at all.
  const raw=new Uint8Array([150,135,120,255]),mask=new Uint8Array([219]);
  const covered=blendTerrainSnowColors(raw,mask,.483);
- assert.deepEqual([...covered],[186,181,176,255]);
+ assert.deepEqual([...covered],[198,194,192,255]);
  // Original 3.x water palette: #315975 -> (49,89,117), unlit emissive.
  const water=[0x31,0x59,0x75];
  assert.deepEqual(water,[49,89,117]);
@@ -46,5 +46,5 @@ test('restored snow and water colours are tier-independent presentation values',
  // colour arrays we just computed.
  createMobileTierPlan(lowPhone);
  createMobileTierPlan({...lowPhone,deviceMemoryGb:8,coarsePointer:false,screenWidth:1920,screenHeight:1080});
- assert.deepEqual([...covered],[186,181,176,255]);
+ assert.deepEqual([...covered],[198,194,192,255]);
 });
