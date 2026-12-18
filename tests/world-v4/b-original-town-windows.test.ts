@@ -69,10 +69,17 @@ test('native PlayCanvas leases: source hierarchy, range/height gating, partial u
   const materials:StandardMaterial[]=[];
   for(const [name,mats,rgb] of [['可开启窗框',g.frameMatrices,g.frameRgb],['可开启窗扇',g.glassMatrices,g.glassRgb]] as const){
    const n=new Entity(name),mat=new StandardMaterial(),m=new MeshInstance(createBox(device,{}),mat,n);materials.push(mat);
+   if(name==='可开启窗扇'){mat.useLighting=false;mat.emissive.set(1,1,1);mat.emissiveVertexColor=true;}
    const b=new VertexBuffer(device,fmt,mats.length/16,{data:interleaveInstanceRgb(mats,rgb)});oldBuffers.push(b);m.setInstancing(b,true);m.instancingData!._destroyVertexBuffer=true;n.addComponent('render',{meshInstances:[m]});tavern.addChild(n);
   }
   windows.attach('tavern',tavern);assert.equal(tavern.children.length,2);
+  assert.equal((tavern.children[0] as Entity).render!.meshInstances[0]!.material,materials[0]);
+  const pane=(tavern.children[1] as Entity).render!.meshInstances[0]!.material as StandardMaterial;
+  assert.notEqual(pane,materials[1]);
+  assert.deepEqual([pane.emissive.r,pane.emissive.g,pane.emissive.b],[213/255,145/255,84/255]);
+  assert.equal(pane.emissiveVertexColor,false);
   windows.attach('tavern',undefined);assert.equal(tavern.children.length,2);
+  assert.equal((tavern.children[1] as Entity).render!.meshInstances[0]!.material,materials[1]);
   for(const [i,n] of tavern.children.entries())assert.equal((n as Entity).render!.meshInstances[0]!.instancingData!.vertexBuffer,oldBuffers[i]);
   tavern.destroy();for(const m of materials)m.destroy();
   windows.destroy();assert.deepEqual(new Set(device.buffers),initial);
