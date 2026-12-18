@@ -29,15 +29,32 @@ test('original snowfall submits one real linked draw and hides without changing 
    const s=(window as any).__uw4Slice,app=s.host.app,gl=app.graphicsDevice.gl as WebGL2RenderingContext|undefined;
    const n=app.root.findByName('original-town-falling-snow');
    const count=n?.findComponents('render')[0]?.meshInstances?.[0]?.mesh.primitive[0].count;
-   if(!gl||!n||!count)throw Error('actual WebGL2 snow geometry unavailable');
-   const original=gl.drawElements,draws:number[]=[];let current=0;
-   gl.drawElements=function(...args:Parameters<WebGL2RenderingContext['drawElements']>){
-    if(args[0]===gl.TRIANGLES&&args[1]===count){
-     const p=gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram|null;
-     if(p&&gl.getUniformLocation(p,'snowClock')!==null)current++;
-    }
-    return original.apply(gl,args);
-   };
+   if(!n||!count)throw Error('snow geometry unavailable');
+   const device=app.graphicsDevice,rawWebGPU=device.wgpu;
+   const draws:number[]=[];let current=0;let restore=()=>{};
+   if(gl){
+    const original=gl.drawElements;
+    gl.drawElements=function(...args:Parameters<WebGL2RenderingContext['drawElements']>){
+     if(args[0]===gl.TRIANGLES&&args[1]===count){
+      const p=gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram|null;
+      if(p&&gl.getUniformLocation(p,'snowClock')!==null)current++;
+     }
+     return original.apply(gl,args);
+    };
+    restore=()=>{gl.drawElements=original;};
+   }else{
+    if(!device.isWebGPU||!rawWebGPU)throw Error('requested active GPU backend unavailable');
+    const original=device.draw;
+    device.draw=function(...args:any[]){
+     const shader=device.shader,source=shader?.definition?.vshader??'';
+     const before=device._drawCallsPerFrame;
+     const r=original.apply(device,args);
+     if(args[0]?.count===count&&shader?.ready&&!shader.failed&&source.includes('snowClock')&&device._drawCallsPerFrame>before)current++;
+     return r;
+    };
+    restore=()=>{device.draw=original;};
+    rawWebGPU.pushErrorScope('validation');
+   }
    const frames=(enabled:boolean)=>new Promise<number[]>(resolve=>{
     n.enabled=enabled;current=0;let total=0;
     const record=()=>{draws.push(current);current=0;if(++total<3)return;app.off('frameend',record);resolve(draws.splice(0));};
@@ -45,13 +62,15 @@ test('original snowfall submits one real linked draw and hides without changing 
    });
    try{
     const on=await frames(true),off=await frames(false),returned=await frames(true);
-    return {on,off,returned,indices:count,flakes:count/6,glError:gl.getError()};
-   }finally{gl.drawElements=original;n.enabled=true;}
+    const gpuError=rawWebGPU?(await rawWebGPU.popErrorScope())?.message??null:null;
+    return {on,off,returned,indices:count,flakes:count/6,glError:gl?.getError()??0,gpuError};
+   }finally{restore();n.enabled=true;}
   });
   expect(evidence.gpu.on).toEqual([1,1,1]);
   expect(evidence.gpu.off).toEqual([0,0,0]);
   expect(evidence.gpu.returned).toEqual([1,1,1]);
   expect(evidence.gpu.glError).toBe(0);
+  expect(evidence.gpu.gpuError).toBeNull();
   evidence.end=await read();
   expect(evidence.end.pose).toEqual(evidence.active.pose);
   expect(evidence.console.filter((s:string)=>/shader|compile|link|wgsl/i.test(s))).toEqual([]);
