@@ -184,7 +184,11 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     [skyBase+'core-link-r3/east-overpass-lod0.glb','public'+skyBase+'core-link-r3/east-overpass-lod0.glb'],
     [skyBase+'main-island-r2/main-terrain-1--1-lod0.glb','public'+skyBase+'main-island-r2/main-terrain-1--1-lod0.glb'],
     [skyBase+'east-link-exact-r1/bridge.json',skySidecars+'uw.sky.core-link-r3.east-overpass.json'],
-    [skyBase+'east-link-exact-r1/east-apron.json',skySidecars+'uw.sky.main-island-r2.main-terrain-1--1.json']
+    [skyBase+'east-link-exact-r1/east-apron.json',skySidecars+'uw.sky.main-island-r2.main-terrain-1--1.json'],
+    ...['main-island-r2/main-terrain-1-0-lod0.glb','functional-islands-v1/bridge-lod0.glb','residential-island-main-link-v2/terrain-0-0.glb'].map(path=>[skyBase+path,'public'+skyBase+path]),
+    [skyBase+'annex-link-exact-r1/main-north.json',skySidecars+'uw.sky.main-island-r2.main-terrain-1-0.json'],
+    [skyBase+'annex-link-exact-r1/bridge.json',skySidecars+'uw.sky.annex.bridge64.json'],
+    [skyBase+'annex-link-exact-r1/receiving-terrain.json',skySidecars+'uw.sky.annex.terrain-0-0.json']
   ];
   for(const [uri,file] of skyEast){
     await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source(file),/^no-cache$/);

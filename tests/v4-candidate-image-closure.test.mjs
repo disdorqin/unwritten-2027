@@ -16,7 +16,7 @@ test('4.0 image carries the verifier literal source files outside its web-only s
   const sourceFiles=[...verifier.matchAll(/\bsource\('([^']+)'\)/g)].map(m=>m[1]);
   assert.ok(sourceFiles.includes('assets-source/world-v4/space/d19-landing-kit/variant.json'));
   const skyDir='assets-source/world-v4/sky/d-p01-closed-runtime-v1/';
-  sourceFiles.push(...['uw.sky.core-link-r3.east-overpass.json','uw.sky.main-island-r2.main-terrain-1--1.json'].map(s=>skyDir+s));
+  sourceFiles.push(...['uw.sky.core-link-r3.east-overpass.json','uw.sky.main-island-r2.main-terrain-1--1.json','uw.sky.main-island-r2.main-terrain-1-0.json','uw.sky.annex.bridge64.json','uw.sky.annex.terrain-0-0.json'].map(s=>skyDir+s));
   const engineDir='src/client/engine/physics/';
   sourceFiles.push(...['original-sky-core.ts','original-sky-east-support.ts','collision-sidecar.ts','support.ts'].map(s=>engineDir+s));
   for(const file of sourceFiles) {
@@ -41,6 +41,9 @@ test('only the exact additional sky sidecars and space verifier manifest enter t
     'assets-source/world-v4/sky/d-p01-closed-runtime-v1/*',
     '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.core-link-r3.east-overpass.json',
     '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1--1.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1-0.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.bridge64.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.terrain-0-0.json',
     '!assets-source/world-v4/space/',
     'assets-source/world-v4/space/*',
     '!assets-source/world-v4/space/d19-landing-kit/',

@@ -99,7 +99,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-intake';
-import {createOriginalSkyEastRimSupport,originalSkyEastLinkSelection} from './world/original-sky-east-link';
+import {createOriginalSkyEastRimSupport,originalSkyAnnexLinkSelection,originalSkyEastLinkSelection} from './world/original-sky-east-link';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
@@ -919,7 +919,8 @@ async function main(): Promise<void> {
     const skyEastRimSupport=createOriginalSkyEastRimSupport(support,id=>!!loader.getSlot(id)?.mounted);
     const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal,rimSupport:skyEastRimSupport}),m=>{
       if(mountainAbort.signal.aborted)return;
-      loader.indexVerifiedSelection(m);loader.indexVerifiedSelection(originalSkyEastLinkSelection());originalSkySelection=m;
+      loader.indexVerifiedSelection(m);loader.indexVerifiedSelection(originalSkyEastLinkSelection());
+      loader.indexVerifiedSelection(originalSkyAnnexLinkSelection());originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
     let crystalIndexed=false;
     const tryCrystalIntake=mountainIntakeGate(()=>loadOriginalCrystal(mountainAbort.signal),selection=>{
