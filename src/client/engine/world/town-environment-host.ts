@@ -95,7 +95,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
     ?domainLightRig(domain,env?.epochMs??NaN,env?.dawnEpoch):undefined);
   if(!rig){reset();return;}
   const skyline=domain==='sky'?'sky-city':domain==='summit'&&!roomId?'summit':undefined;
-  const skyBackdrop=skyline&&'skyColor' in rig?rig:undefined;
+  const skyBackdrop=skyline&&'fogNearScale' in rig?rig:undefined;
   const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?skyline:undefined;
   if(applied&&mode!==atmosphere)reset();
   if(next){
