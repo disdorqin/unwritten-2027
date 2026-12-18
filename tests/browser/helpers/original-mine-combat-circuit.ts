@@ -20,7 +20,19 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
  const actors=()=>page.evaluate(()=>((window as any).__uw4Slice.presence.originalSnakeViews)
   .map((a:any)=>({id:String(a.id),east:Number(a.east),north:Number(a.north),hits:Number(a.hits),phase:String(a.phase)}))) as Promise<Actor[]>;
  const avail=()=>page.evaluate(()=>Array.from(((window as any).__uw4Slice.presence.originalSnow?.gatherSiteIds??[]) as Set<string>));
- const go=async(id:string)=>approachOriginalMineSite(page,o.atlas,(await o.frame()).pose,id,o.walk);
+ const go=async(id:string)=>{
+  const from=(await o.frame()).pose;
+  if(/90-(D-01|D-03|C-02)/.test(id)&&from.east<7&&Math.abs(from.north-162.48)<12){
+   // The generic nearest fork cuts across the waterline wall here. Reuse
+   // the actual, separately walked southern bend before rejoining the atlas.
+   const entry={east:4.27,north:162.48,height:-91},south={east:5.30,north:161.45,height:-91};
+   const east={east:11.30,north:157.21,height:-91};
+   if(!await near(entry,.16,68)||!await near(south,.14,26)||!await near(east,.19,39))
+    throw Error('Original southern waterline passage could not be reached at '+JSON.stringify((await o.frame()).pose));
+   await o.save({action:'waterline-south-branch',id,at:(await o.frame()).pose});
+  }
+  return approachOriginalMineSite(page,o.atlas,(await o.frame()).pose,id,o.walk);
+ };
  const face=async(to:Pick<P,'east'|'north'>)=>{const p=(await o.frame()).pose;await o.face(Math.atan2(to.east-p.east,to.north-p.north));};
  const near=async(q:P,r=.2,extent=21)=>{
   const path=await planOriginalPumpWalk(page,q,r,.27,extent,6500,1.25);
