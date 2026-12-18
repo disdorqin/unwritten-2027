@@ -94,6 +94,13 @@ function batch(parent: Group, geometry: BufferGeometry, material: MeshLambertMat
 }
 
 const forestRenderCell = 96;
+/** The newer district seed introduced exactly one snow-covered boulder in
+ * the old tavern forecourt, absent in 3.6. Reserve its source point rather
+ * than hiding the grove: both render tiers and server collision use it.
+ * The existing reserve logic preserves RNG and spacing for neighbors. */
+export function originalTavernForecourtReserve(east:number,north:number){
+  return Math.abs(east-159.83944702148438)<.001&&Math.abs(north-244.00747680664062)<.001;
+}
 
 export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepClear, reserve?: KeepClear) {
   let seed = 47831;

@@ -1,7 +1,7 @@
 /** CPU-only extraction of the original forest banks in the birth north camera. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {Color,Group,InstancedMesh,Matrix4} from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -12,14 +12,14 @@ import {buildPineCamp} from '../../voxel-tavern/town-blockout/town-pine-camp';
 import {addScenery} from '../../voxel-tavern/town-blockout/scenery';
 import {addDistrictHousing} from '../../voxel-tavern/town-blockout/district-layout';
 import {addStreetscape} from '../../voxel-tavern/town-blockout/streetscape';
-import {addForestDensity} from '../../voxel-tavern/town-blockout/forest-density';
+import {addForestDensity,originalTavernForecourtReserve} from '../../voxel-tavern/town-blockout/forest-density';
 import {extensionRoadClearance,extensionStreetClearance} from '../../voxel-tavern/town-blockout/town-extension';
 import {mascotPatrolKeepClear} from '../../voxel-tavern/town-blockout/mascot-patrol-sites';
 
 const sha=(data:Buffer)=>createHash('sha256').update(data).digest('hex');
 const cells={west:new Set(['1,2','1,3']),east:new Set(['3,2','3,3'])};
 type Side=keyof typeof cells;
-function authoredForest(canonical:boolean){
+function authoredForest(canonical:boolean,forecourt=canonical){
   const grid=createTerrainGrid(),rail=createTownRailway(grid,()=>0),landscape=new Group();
   const pine=buildPineCamp(grid);
   const old=Object.getOwnPropertyDescriptor(globalThis,'document');
@@ -36,7 +36,7 @@ function authoredForest(canonical:boolean){
   const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear,undefined,relocations);
   const streets=addStreetscape(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||extensionRoadClearance(e,n,r)||pine.keepClear(e,n,r));
   const forest=addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),
-    (e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r)||canonical&&mascotPatrolKeepClear(e,n,r));
+    (e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r)||canonical&&mascotPatrolKeepClear(e,n,r)||forecourt&&originalTavernForecourtReserve(e,n));
   forest.setPanoramaAt(223,180);
   const wide=landscape.getObjectByName('Snow forest panorama');
   if(!wide?.visible)throw Error('expected authored birth panorama');
@@ -70,7 +70,7 @@ function select(parent:Group,wide:ReturnType<typeof authoredForest>['wide'],side
   return {counts,matrices:matrices.digest('hex'),colors:colors.digest('hex')};
 }
 
-async function buildCellAssets(write:boolean){
+async function buildCellAssets(write:boolean,repairTavern=false){
   const b=authoredForest(true),pack=[];
   const path='public/models/world-v4/legacy/original-town-birth-forest-cells';
   const encode=async(owner:Group,name:string)=>{
@@ -107,12 +107,51 @@ async function buildCellAssets(write:boolean){
     for(const asset of pack)writeFileSync(asset.file,asset.bytes,{flag:'wx'});
     writeFileSync('src/client/engine/world/original-town-birth-forest-cells-pin.json',JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
   }
+  if(repairTavern){
+    const meta='src/client/engine/world/original-town-birth-forest-cells-pin.json';
+    const before=JSON.parse(readFileSync(meta,'utf8')) as typeof manifest;
+    const files=new Map(pack.map(p=>['/'+p.file.slice(7),p]));
+    const updates=[];
+    for(const cell of manifest.cells){
+      const previous=before.cells.find(c=>c.id===cell.id)!;
+      for(const tier of ['near','far'] as const){
+        const next=cell[tier],old=previous[tier],stored=files.get(old.uri)!;
+        assert.equal(next.uri,old.uri);
+        assert.equal(sha(readFileSync(stored.file)),old.sha256);
+        if(cell.id!=='1,2'){assert.deepEqual(next,old);continue;}
+        assert.deepEqual(next.instances,[...old.instances.slice(0,-1),old.instances.at(-1)!-2]);
+        assert.notEqual(next.sha256,old.sha256);
+        updates.push(stored);
+      }
+    }
+    assert.equal(updates.length,2);
+    for(const p of updates)writeFileSync(p.file,p.bytes);
+    writeFileSync(meta,JSON.stringify(manifest,null,2)+'\n');
+  }
   console.log(JSON.stringify(manifest));
 }
-if(process.argv.includes('--inspect-cells')||process.argv.includes('--write-cells')){
-  await buildCellAssets(process.argv.includes('--write-cells'));
+if(process.argv.includes('--tavern-stone-attribution')){
+ const matrix=new Matrix4();
+ const expected=[159.83944702148438,-244.00747680664062];
+ for(const [canonical,corrected] of [[false,false],[true,false],[true,true]]){
+  const f=authoredForest(canonical,corrected),detail=f.landscape.getObjectByName('Forest detailed cell [1,2]')!;
+  const nearby=[];
+  for(const child of detail.children){
+   const mesh=child as InstancedMesh;
+   for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,matrix);
+    const p=matrix.elements;
+    if(Math.hypot(p[12]!-expected[0]!,p[14]!-expected[1]!)>3)continue;
+    nearby.push({name:mesh.name,index:i,position:[p[12],p[13],p[14]],radius:Math.hypot(p[0]!,p[1]!,p[2]!)});
+   }
+  }
+  console.log(JSON.stringify({canonical,corrected,nearby}));
+ }
+}else if(process.argv.includes('--inspect-cells')||process.argv.includes('--write-cells')||process.argv.includes('--repair-tavern-cell')){
+  await buildCellAssets(process.argv.includes('--write-cells'),process.argv.includes('--repair-tavern-cell'));
 }else{
-const a=authoredForest(false),b=authoredForest(true),candidate=new Group();
+// This whole-panorama receipt is historical; per-cell output above includes the correction.
+const a=authoredForest(false),b=authoredForest(true,false),candidate=new Group();
 candidate.name='Original town birth forest banks';
 const report={counterfactualA:{trees:a.count,west:select(new Group(),a.wide,'west'),east:select(new Group(),a.wide,'east')},
   canonicalB:{trees:b.count,west:select(candidate,b.wide,'west'),east:select(candidate,b.wide,'east')}};

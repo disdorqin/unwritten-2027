@@ -14,26 +14,26 @@
       "n": 2,
       "far": {
         "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/west-1-2-wide.glb",
-        "bytes": 33256,
-        "sha256": "c8f27a9223fef410247d58567f9f07c40b3cfef6079ff1759ff276460bf72fd8",
-        "gzip": 13027,
+        "bytes": 33152,
+        "sha256": "cbfbc82e4c666f2feaad1611f4a32221b170aace1c0185152d2dae8dacf40a89",
+        "gzip": 12947,
         "instances": [
           160,
           106,
           106,
-          37
+          35
         ]
       },
       "near": {
         "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/west-1-2-detail.glb",
-        "bytes": 34860,
-        "sha256": "9c9056e31ae06af15946000b6e849021fd9fe53ad56202183b8fed74569723bb",
-        "gzip": 14165,
+        "bytes": 34756,
+        "sha256": "3a1d89bc72e0aef5e71faec7264a9762f367a62b5c9cb771e1bd5b3ee3f68ad2",
+        "gzip": 14091,
         "instances": [
           160,
           106,
           106,
-          37
+          35
         ]
       }
     },
