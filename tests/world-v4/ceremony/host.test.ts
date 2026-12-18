@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { playTowerBell } from '../../../tools/voxel-tavern/tower-chime';
 import {
   ceremonyBellCue, daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs, originalTowerBellWorldPosition,
 } from '../../../src/client/engine/world/ceremony/host';
@@ -21,6 +22,22 @@ test('scheduled chimes reuse original 3.6 bell voices and strike counts', () => 
   assert.deepEqual(ceremonyBellCue({ type: 'grand-strike', at: 3, index: 12, total: 12 }), { voice: 'grand', strikes: 1 });
   assert.equal(ceremonyBellCue({ type: 'new-year', at: 4 }), undefined);
   assert.deepEqual(originalTowerBellWorldPosition(), [226.65, 98.51875, -222.35]);
+});
+
+test('late ceremony audio skips already missed strikes instead of replaying them', () => {
+  const scheduled: number[] = [];
+  const node = () => ({ connect() { return this; }, disconnect() {}, start(at: number) { scheduled.push(at); },
+    stop() {}, frequency: { value: 0 }, onended: null as (() => void) | null,
+    gain: { value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {} } });
+  const context = { state: 'running', currentTime: 100, destination: {},
+    createBiquadFilter: node, createGain: node, createOscillator: node } as unknown as AudioContext;
+  assert.equal(playTowerBell(context, 'small', 0, 3, 2200), true);
+  const fundamentals = scheduled.filter((_time, index) => index % 6 === 1);
+  assert.equal(fundamentals.length, 1);
+  assert.ok(Math.abs(fundamentals[0]! - (100.045 + 1.84)) < 1e-9);
+  scheduled.length = 0;
+  assert.equal(playTowerBell(context, 'tick', 0, 1, 81), false);
+  assert.deepEqual(scheduled, []);
 });
 
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {
