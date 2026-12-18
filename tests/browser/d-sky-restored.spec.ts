@@ -36,12 +36,20 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    expect(result.start.restoredFoot?.east).toBeCloseTo(134.87,1);
    const academy=()=>page.evaluate(()=>{
     const s=(window as any).__uw4Slice,l=s.loader.getSlot('original-sky-academy-closed-r1');
-    return {mounted:!!l?.mounted,roots:l?.mounted?.roots?.map((r:any)=>({name:r.name,draws:r.findComponents('render').length}))??[]};
+    return {mounted:!!l?.mounted,state:l?.state??'not-indexed',error:l?.error,blocked:l?.blocked,
+      roots:l?.mounted?.roots?.map((r:any)=>({name:r.name,draws:r.findComponents('render').length}))??[],
+      neighbouring:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('original-sky-')).map((c:any)=>({id:c.chunkId,state:c.state,error:c.error})),
+      requests:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>p.includes('academy')||p.includes('neighbourhood'))};
    });
    for(const [e,n] of [[156,32],[176,32],[192,45],[209,66],[224,94.5]])await walk(e!,n!);
    result.academy=await read();
    expect(result.academy.pose.height).toBeCloseTo(750,1);
-   await expect.poll(async()=>(await academy()).mounted,{timeout:25000}).toBe(true);
+   result.academyMountStates=[];
+   await expect.poll(async()=>{
+    const sample=await academy();
+    if(JSON.stringify(result.academyMountStates.at(-1))!==JSON.stringify(sample))result.academyMountStates.push(sample);
+    return sample.mounted;
+   },{timeout:25000}).toBe(true);
    result.academySource=await academy();expect(result.academySource.roots.length).toBeGreaterThan(35);
    expect(result.academySource.roots.some((x:any)=>x.draws>0)).toBe(true);
    await page.screenshot({path:resolve(dir,'sky-academy-original-approach.png')});
