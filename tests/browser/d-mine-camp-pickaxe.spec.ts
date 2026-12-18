@@ -191,6 +191,18 @@ test('a player walks from the previously accepted first mine bed and claims the 
     if(allWaterline){
      const ids=['mine1/90-D-02/1','mine1/90-D-03/1'];out.waterlineAdditional=[];
      for(const id of ids){
+      if(id==='mine1/90-D-02/1'){
+       // Indexed mine support and actual controls both verified this side of
+       // the junction separately from combat, on the witnessed H-91 floor.
+       const entry={east:4.27,north:162.48,height:-91};
+       const approach=await planOriginalPumpWalk(page,entry,.16,.3,68,15000,1.1);
+       for(const q of approach)await walk(q,.07);
+       await walk(entry,.08);
+       await walk({east:5.30,north:161.45,height:-91},.075);
+       const side={east:11.30,north:157.21,height:-91};
+       const path=await planOriginalPumpWalk(page,side,.19,.3,39,13000,1.2);
+       expect(path.length).toBeGreaterThan(0);for(const q of path)await walk(q,.085);
+      }
       const attempts:any[]=[];let settled=false;
       for(let i=0;i<12;i++){
        const before=(await actors()).find(a=>a.id===id)!;
