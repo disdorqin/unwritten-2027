@@ -53,12 +53,18 @@ test('a player walks from the previously accepted first mine bed and claims the 
    const p=(await read())!.pose,e=goal.east-p.east,n=goal.north-p.north,d=Math.hypot(e,n);
    if(d<tolerance){out.legs.push({goal,at:p});break;}
    if(Date.now()>deadline)throw Error('normal mine walk stopped at '+JSON.stringify({goal,pose:p}));
-   await face(Math.atan2(e,n));await page.keyboard.down('w');
+   await face(Math.atan2(e,n));
+   if(tolerance<.12&&d<.4){
+    await page.keyboard.press('w',{delay:12});
+    continue;
+   }
+   await page.keyboard.down('w');
    try{
     let best=d;const until=Date.now()+Math.min(300,Math.max(100,d*130));
     do{
-     await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve())));
-     const at=(await read())!.pose,left=Math.hypot(goal.east-at.east,goal.north-at.north);
+     const left=await page.evaluate(({east,north})=>new Promise<number>(resolve=>requestAnimationFrame(()=>{
+      const at=(window as any).__uw4Slice.sim.pose;resolve(Math.hypot(east-at.east,north-at.north));
+     })),goal);
      if(left<tolerance||left>best+.045)break;best=Math.min(best,left);
     }while(Date.now()<until);
    }finally{await page.keyboard.up('w');}
@@ -119,7 +125,10 @@ test('a player walks from the previously accepted first mine bed and claims the 
     for(const n of [2,12,22,32,42,52,62,72,82,92,102,112.8])await walk(secondMineToWorld({east:0,north:n,height:0}));
     for(const q of proved.waypoints.slice(1)){
      const from=(await read())!.pose,n=Math.ceil(Math.hypot(q.east-from.east,q.north-from.north)/7);
-     for(let i=1;i<=n;i++)await walk({east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height});
+     // A real corner at e132.73/n153.45 was cut by the ordinary 14cm
+     // stop radius. Keep that authored 90° walkway, including both walls.
+     const bend=q.east>132&&q.east<133&&q.north>153&&q.north<154.5;
+     for(let i=1;i<=n;i++)await walk({east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height},bend&&i===n ? .075 : .14);
     }
     out.crank=await read();
     const aimAt=async(key:keyof typeof originalPumpSockets)=>{
