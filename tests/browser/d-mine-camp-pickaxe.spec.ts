@@ -160,6 +160,31 @@ test('a player walks from the previously accepted first mine bed and claims the 
     await aimAt('reset-lever');await expect(button).toContainText('压下复位杆');await page.keyboard.press('e');
     await expect.poll(async()=>{const v=(await read())?.pump;return v?.stage==='running'&&v.repairedJams===1;},{timeout:6500}).toBe(true);
     out.reset=await read();await page.screenshot({path:resolve(dir,'original-pump-repaired.png')});
+    if(process.env.UW4_FIRST_MINE_PUMP_RETURN==='1'){
+     // Same legitimate guest takes the original corridor in reverse and
+     // uses the registered lift; keep the tool and repaired state in the
+     // recorded receipt, with no synthetic return landing.
+     const pumpReturn=await planOriginalPumpWalk(page,originalPumpSockets.pump.foot);
+     out.pumpReturn=pumpReturn;expect(pumpReturn.length).toBeGreaterThan(0);
+     for(let i=0;i<pumpReturn.length;i++)await walk(pumpReturn[i],i===pumpReturn.length-1?.11:.065);
+     for(const q of proved.waypoints.slice(0,-1).reverse()){
+      const from=(await read())!.pose,n=Math.ceil(Math.hypot(q.east-from.east,q.north-from.north)/7);
+      const bend=q.east>132&&q.east<133&&q.north>153&&q.north<154.5;
+      for(let i=1;i<=n;i++)await walk({east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height},bend&&i===n?.075:.14);
+     }
+     for(const n of [102,92,82,72,62,52,42,32,22,12,2])await walk(secondMineToWorld({east:0,north:n,height:0}));
+     await walk(out.lower.pose);
+     const mine='underground/mine',returnMode=async()=>(await read())?.offers.find((a:any)=>a.kind==='lift'&&a.target===mine)?.mode;
+     await expect.poll(returnMode,{timeout:22000}).toMatch(/^(call|board)$/);
+     if(await returnMode()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
+     await expect.poll(returnMode,{timeout:40000}).toBe('board');
+     await expect(button).toContainText('乘坐升降笼');await button.click();
+     await expect.poll(async()=>(await read())?.arrival,{timeout:45000}).toBe('lift');
+     await expect(button).toContainText('确认受理抵达');await button.click();
+     await expect.poll(async()=>{const x=await read();return x?.domain===mine&&x.rev===out.lower.rev+1&&x.ready&&x.pose.grounded&&Math.abs(x.pose.height-out.upper.pose.height)<.12;},{timeout:45000}).toBe(true);
+     out.returned=await read();await page.screenshot({path:resolve(dir,'original-pump-guest-returned-to-upper-shaft.png')});
+    }
+
    }
   }
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
