@@ -1,4 +1,4 @@
-import type {Entity} from 'playcanvas';
+import type {Entity,Ray,RenderComponent} from 'playcanvas';
 import type {ContainerRegistry} from '../assets/registry';
 import {originalSnakePose,originalSnakeVisual} from '../../../shared/original-workface-pins';
 import {snowResourceLimit} from '../../../shared/snow-stock';
@@ -57,6 +57,7 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
  const species=meleeSpecies(id),{visual}=assets(species);
  const key={assetId:'original-mine-shared-'+species,uri:visual.uri,contentHash:visual.sha256,byteLength:visual.bytes,verifiedPins:[visual]};
  let active:AbortController|undefined,release:(()=>void)|undefined,entity:Entity|undefined,poses:Record<string,PoseRow[]>|undefined,want=false,nextTry=0,phase='',old:SnakeView|undefined;
+ let renders:readonly RenderComponent[]=[];
  function show(s:SnakeView|undefined,h?:number){
   want=!!s&&s.hits>0&&h!==undefined;
   if(!want){old=undefined;active?.abort();active=undefined;if(entity)entity.enabled=false;return;}
@@ -65,7 +66,7 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
    void Promise.all([pool.load(key,{signal:a.signal}),poseTable(species)]).then(([entry,frames])=>{
     if(a.signal.aborted||!want)return;if(!pool.acquire(key))throw Error('missing snake container');
     release=()=>{if(entity)pool.disposeInstance(entry,entity);pool.release(key);};
-    entity=entry.instantiate(id);entity.tags.add('original-mine-creature:'+id);entity.enabled=false;root.addChild(entity);poses=frames;
+    entity=entry.instantiate(id);entity.tags.add('original-mine-creature:'+id);entity.enabled=false;root.addChild(entity);renders=entity.findComponents('render') as RenderComponent[];poses=frames;
    }).catch(e=>{if(!a.signal.aborted){release?.();release=undefined;entity=undefined;nextTry=performance.now()+5000;warn(e);}}).finally(()=>{if(active===a)active=undefined;});
   }
   if(!entity||!s||h===undefined||!poses?.[s.phase])return;
@@ -75,7 +76,11 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
   for(const [name,p,q,k,visible]of poses[s.phase]!){const o=entity.findByName(name) as Entity|undefined;if(o){o.setLocalPosition(...p);o.setLocalRotation(...q);o.setLocalScale(...k);o.enabled=visible;}}
   phase=s.phase;
  }
- return {show,visible:()=>!!entity?.enabled&&phase!=='',dispose(){show(undefined);release?.();release=undefined;entity=undefined;}};
+ // Presentation only. The server still resolves the first actual ray hit.
+ const visible=()=>!!entity?.enabled&&phase!=='';
+ const aimed=(ray:Ray)=>visible()&&renders.some(r=>r.enabled&&r.entity.enabled&&
+   r.meshInstances.some(m=>m.visible&&m.aabb.intersectsRay(ray)));
+ return {show,visible,aimed,dispose(){show(undefined);release?.();release=undefined;entity=undefined;renders=[];}};
 }
 
 export type MineSnowState=Readonly<{ammo:number;gatherSiteIds:ReadonlySet<string>}>;
