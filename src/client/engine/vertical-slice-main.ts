@@ -2578,7 +2578,9 @@ async function main(): Promise<void> {
           !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
-      fallingSnow.update(legacyFinal&&presence.currentDomain==='town'&&pageVisible&&worldGroundReady&&
+      // WebGL2 has a linked-draw and real screenshot witness. Do not enable
+      // a new effect on WebGPU until a hardware run does not fall back.
+      fallingSnow.update(legacyFinal&&host.backend==='webgl2'&&presence.currentDomain==='town'&&pageVisible&&worldGroundReady&&
         !deviceWasLost&&!recoveringAuthority&&!transportLocked&&townEnvironmentFrame?.weather
         ?state.townEnvironment?.fallingSnow:undefined,dt,performance.now());
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
