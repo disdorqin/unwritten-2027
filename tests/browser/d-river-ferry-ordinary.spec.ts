@@ -25,7 +25,7 @@ test('an isolated ordinary visitor takes the original ferry to both piers',async
  },originalFerryChunk);
  out.wire=[];
  page.on('websocket',socket=>{
-  socket.on('framesent',({payload})=>{if(typeof payload==='string'&&payload.includes('"action":"ferry"')){try{const raw=JSON.parse(payload);const m=raw.value??raw.request??raw;out.wire.push({kind:raw.kind,action:m.action,operation:m.operation});}catch{}}});
+  socket.on('framesent',({payload})=>{if(typeof payload==='string'&&payload.includes('"action":"ferry"')){try{const raw=JSON.parse(payload);const m=raw.intent??raw.value??raw.request??raw;out.wire.push({kind:raw.kind,action:m.action,operation:m.operation});}catch{}}});
  });
  const interaction=page.locator('#scene-interact');
  const click=async(label:RegExp)=>{
@@ -51,6 +51,7 @@ test('an isolated ordinary visitor takes the original ferry to both piers',async
   await expect.poll(async()=>{const x=await read();return !!(x&&x.ready&&x.owner==='mounted'&&!x.covered&&x.status==='connected');},{timeout:45000}).toBe(true);
   out.start=await read();expect(out.start.ferry.state).toBe('near-docked');expect(out.start.art[0].draws).toBeGreaterThan(0);
   await round('far',2);await round('near',3);
+  expect(out.wire.map((m:{operation:string})=>m.operation)).toEqual(['board','pole','travel','disembark','board','pole','travel','disembark']);
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{
   out.final=await read().catch(()=>null);
