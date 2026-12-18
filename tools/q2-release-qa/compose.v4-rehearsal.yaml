@@ -22,4 +22,6 @@ services:
     tmpfs: ["/tmp:rw,nosuid,nodev,mode=1777"]
     environment:
       UW4_MOUNTED_RELEASE: "on"
+      # The intended full candidate certifies every original station at boot.
+      UW4_ORIGINAL_TOUR: "on"
       PRESENCE_TIERS: "${PRESENCE_TIERS:?copy exact verified candidate tiers}"
