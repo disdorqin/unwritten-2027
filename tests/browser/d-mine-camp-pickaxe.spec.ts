@@ -1,16 +1,22 @@
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {originalWaterlineSite} from '../../src/client/engine/world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
 import {prepareDeepMineAims} from './d-friend-first-mine';
 import {secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
 import {originalPumpSockets} from '../../src/client/engine/world/original-pump-interaction';
+import {originalFirstShaftManifestPin,verifyOriginalFirstShaftManifest} from '../../src/client/engine/world/original-first-shaft';
+import {createOriginalMineReturnLink} from '../../src/client/engine/physics/original-mine-return-link';
+import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original-return-room';
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
- test.setTimeout(360000);
+ const allWaterline=process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
+ const returnToSurface=process.env.UW4_FIRST_MINE_PUMP_SURFACE==='1';
+ test.setTimeout(returnToSurface||allWaterline?540000:360000);
  const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
@@ -31,6 +37,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
   const s=(window as any).__uw4Slice;if(!s)return null;
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
+   waterline:s.presence.waterlineOreView,
    rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
    trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
    text:document.getElementById('scene-interact')?.textContent};
@@ -91,6 +98,110 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
+  if(process.env.UW4_FIRST_MINE_STARDUST==='1'){
+   // Both guides come from the same exact mine collision, not a debug
+   // teleport. Learn the route through the first accepted bed, then aim
+   // at the actual visible waterline material using regular mouse input.
+   const plan="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='waterline');if(!r||r.closestMetres>=.23)throw Error('waterline stand not located in authoritative support');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
+   const toStardust=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',plan],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[];
+   expect(toStardust.length).toBeGreaterThan(1);
+   const retreat=route.slice(0,-1).reverse();
+   // Keep the certified pickaxe corner instead of cutting through its wall.
+   await walk(retreat[0]!,.065);
+   for(const p of retreat.slice(1))await walk(p);
+   for(let i=1;i<toStardust.length;i++){
+    const p=toStardust[i]!,a=toStardust[i-1]!,b=toStardust[i+1];
+    const bend=b&&Math.abs(Math.atan2(p.east-a.east,p.north-a.north)-Math.atan2(b.east-p.east,b.north-p.north))>.4;
+    await walk(p,bend?.070:.14);
+   }
+   const faceOre=async(to:P)=>{const p=(await read())!.pose;await face(Math.atan2(to.east-p.east,to.north-p.north));};
+   await faceOre(originalWaterlineSite.face);
+   const button=page.locator('#scene-interact');
+   out.stardustBefore=await read();expect(out.stardustBefore.waterline).toMatchObject({hits:0,pickaxe:true});
+   out.stardustHits=[];
+   for(let i=1;i<=3;i++){
+    // The preceding render can still show the old strike prompt. Wait for
+    // the matching new rock mesh and respect the original 350ms host beat.
+    if(i>1)await new Promise(resolve=>setTimeout(resolve,370));
+    await expect(button).toContainText('开采星尘 '+(i-1)+'/3');
+    await page.keyboard.press('e');
+    await expect.poll(async()=>(await read())?.waterline?.hits,{timeout:8500}).toBe(i);
+    out.stardustHits.push(await read());
+   }
+   await expect.poll(async()=>!!(await read())?.waterline?.coreId,{timeout:9000}).toBe(true);
+   await faceOre(originalWaterlineSite.stand);
+   await expect(button).toContainText('拾取矿核');
+   await page.screenshot({path:resolve(dir,'original-star-dust-core-before-pickup.png')});
+   await page.keyboard.press('e');
+   await expect.poll(async()=>(await read())?.waterline?.coreId,{timeout:8500}).toBeUndefined();
+   const ledger=resolve(process.env.DEVSPACE_MANAGED_TEMP!,'guest-ledger','underground-inventory-v1.json');
+   const inventory=JSON.parse(await readFile(ledger,'utf8')).players;
+   const stardust=Object.values(inventory).map((p:any)=>({held:p.pickaxe,stardust:p.cores.stardust??0}));
+   expect(stardust).toEqual([{held:true,stardust:2}]);
+   out.stardustOwned=stardust[0];out.stardustAfter=await read();
+   await page.screenshot({path:resolve(dir,'original-star-dust-picked-up.png')});
+   if(process.env.UW4_FIRST_MINE_WATERLINE_COMBAT==='1'){
+    const actors=()=>page.evaluate(()=>((window as any).__uw4Slice.presence.originalSnakeViews)
+      .map((x:any)=>({id:String(x.id),east:Number(x.east),north:Number(x.north),hits:Number(x.hits),phase:String(x.phase)}))) as
+     Promise<Array<{id:string;east:number;north:number;hits:number;phase:string}>>;
+    const encounter=await actors();
+    expect(encounter).toHaveLength(28);
+    const id='mine1/90-D-01/1';
+    out.waterlineCombat={first:encounter.find(a=>a.id===id),receipt:[]};
+    expect(out.waterlineCombat.first).toMatchObject({id,hits:1});
+    for(let i=0;i<8;i++){
+     const a=(await actors()).find(s=>s.id===id)!;if(!a.hits)break;
+     const p=(await read())!.pose,dist=Math.hypot(p.east-a.east,p.north-a.north);
+     if(dist>1.85){
+      // Walk a near-side approach using the live capsule, never move the
+      // actual guest with the probe or override a combat or sight decision.
+      const approach={east:a.east+(p.east-a.east)*1.54/dist,north:a.north+(p.north-a.north)*1.54/dist,height:p.height};
+      const path=await planOriginalPumpWalk(page,approach,.18);
+      if(path.length)for(const q of path)await walk(q,.085);
+     }
+     const before=(await actors()).find(s=>s.id===id)!;if(!before.hits)break;
+     await faceOre({...before,height:-91});
+     if(!(await button.textContent())?.includes('挥镐击退岩蛇')){
+      await new Promise(resolve=>setTimeout(resolve,250));continue;
+     }
+     const file=i===0?'original-waterline-snake-offer.png':undefined;
+     if(file)await page.screenshot({path:resolve(dir,file)});
+     await page.keyboard.press('e');
+     await new Promise(resolve=>setTimeout(resolve,700));
+     out.waterlineCombat.receipt.push((await actors()).find(s=>s.id===id));
+    }
+    out.waterlineCombat.final=(await actors()).find(s=>s.id===id);
+    expect(out.waterlineCombat.final).toMatchObject({phase:'defeated',hits:0});
+    expect((await actors()).filter(a=>a.hits===0).length).toBeGreaterThanOrEqual(1);
+    if(allWaterline){
+     const ids=['mine1/90-D-02/1','mine1/90-D-03/1'];out.waterlineAdditional=[];
+     for(const id of ids){
+      const attempts:any[]=[];let settled=false;
+      for(let i=0;i<12;i++){
+       const before=(await actors()).find(a=>a.id===id)!;
+       if(before.hits===0){settled=true;break;}
+       const p=(await read())!.pose,dx=p.east-before.east,dn=p.north-before.north,d=Math.hypot(dx,dn);
+       if(d>1.75){
+        let route:P[]=[];
+        for(const turn of [0,.70,-.70,1.40,-1.40]){
+         const heading=Math.atan2(dx,dn)+turn;
+         const target={east:before.east+1.35*Math.sin(heading),north:before.north+1.35*Math.cos(heading),height:p.height};
+         route=await planOriginalPumpWalk(page,target,.18,.30,70,16000);if(route.length)break;
+        }
+        for(const q of route)await walk(q,.10);
+       }
+       const at=(await actors()).find(a=>a.id===id)!;await faceOre({...at,height:-91});
+       const text=(await button.textContent())??'';attempts.push({i,at,text,pose:(await read())?.pose});
+       if(text.includes('挥镐击退岩蛇'))await page.keyboard.press('e');
+       await new Promise(resolve=>setTimeout(resolve,720));
+      }
+      const end=(await actors()).find(a=>a.id===id);out.waterlineAdditional.push({id,end,attempts});
+      expect(end).toMatchObject({phase:'defeated',hits:0});expect(settled||end?.hits===0).toBe(true);
+     }
+     await page.screenshot({path:resolve(dir,'original-waterline-three-snakes-cleared.png')});
+    }
+   }
+  }
   if(continueToSecondShaft){
    const aims=prepareDeepMineAims();
    // Same authenticated guest and real first-mine inventory. Return to
@@ -190,6 +301,24 @@ test('a player walks from the previously accepted first mine bed and claims the 
      await expect(button).toContainText('确认受理抵达');await button.click();
      await expect.poll(async()=>{const x=await read();return x?.domain===mine&&x.rev===out.lower.rev+1&&x.ready&&x.pose.grounded&&Math.abs(x.pose.height-out.upper.pose.height)<.12;},{timeout:45000}).toBe(true);
      out.returned=await read();await page.screenshot({path:resolve(dir,'original-pump-guest-returned-to-upper-shaft.png')});
+     if(returnToSurface){
+      for(const point of aims.slice(0,-1).reverse())await walk(point);
+      const raw=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
+      const room=await verifyOriginalReturnRoom(Uint8Array.from(raw).buffer);
+      for(const p of createOriginalMineReturnLink(room,'survey').waypoints.slice(1))await walk(p);
+      const rawShaft=await readFile('public'+originalFirstShaftManifestPin.uri);
+      const {geometry}=await verifyOriginalFirstShaftManifest(Uint8Array.from(rawShaft).buffer);
+      const target=geometry.shaft.domainId,floor=geometry.shaft.height;
+      const offered=async()=>(await read())?.offers.find((a:any)=>a.kind==='return-shaft'&&a.target===target)?.mode;
+      await expect.poll(offered,{timeout:20000}).toMatch(/^(call|board)$/);
+      if(await offered()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
+      await expect.poll(offered,{timeout:40000}).toBe('board');
+      await expect(button).toContainText('乘坐升降笼');await button.click();
+      await expect.poll(async()=>(await read())?.arrival,{timeout:45000}).toBe('return-shaft');
+      await expect(button).toContainText('确认受理抵达');await button.click();
+      await expect.poll(async()=>{const x=await read();return x?.domain===target&&x.rev===out.returned.rev+1&&x.ready&&x.pose.grounded&&Math.abs(x.pose.height-floor)<.12;},{timeout:45000}).toBe(true);
+      out.surface=await read();await page.screenshot({path:resolve(dir,'original-pump-guest-returned-to-surface.png')});
+     }
     }
 
    }
