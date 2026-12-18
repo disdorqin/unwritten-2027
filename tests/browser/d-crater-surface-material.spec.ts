@@ -90,6 +90,23 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    return new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
   },disable);
   await toggle(true);try{await page.screenshot({path:resolve(evidence,'crater-original-attributes-no-shadows.png')});}finally{await toggle(false);}
+  if(process.env.UW4_CRATER_WALL_OWNER==='1'){
+   // Leave collision and residency alone. Suppress only the single already
+   // drawn large mesh of one cell, then restore it before inspecting the next.
+   await page.screenshot({path:resolve(evidence,'crater-wall-owner-baseline.png')});
+   for(const cell of ['0:-1','0:0','-1:-1']){
+    const changed=await page.evaluate(cell=>{
+     const w=window as any,s=w.__uw4Slice,slot=s.loader.getSlot('original-west/q1-crater/'+cell);
+     const ids=new Set<any>();for(const root of slot?.mounted?.roots??[])for(const c of root.findComponents('render'))for(const m of c.meshInstances){
+      if(m.visible&&m.mesh?.vertexBuffer?.numVertices>60000)ids.add(m);
+     }
+     w.__craterWallOwnerHidden=[...ids];for(const m of ids)m.visible=false;
+     return new Promise<number>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(ids.size))));
+    },cell);
+    try{expect(changed).toBeGreaterThan(0);await page.screenshot({path:resolve(evidence,'crater-wall-owner-without-'+cell.replace(':','_')+'.png')});}
+    finally{await page.evaluate(()=>{const w=window as any;for(const m of w.__craterWallOwnerHidden??[])m.visible=true;delete w.__craterWallOwnerHidden;});}
+   }
+  }
  }finally{
   observation=await page.evaluate(()=>{const x=(window as any).__uw4Slice;
    const map=new Map<string,{count:number;maximum:number}>();
