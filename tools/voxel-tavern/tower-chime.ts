@@ -42,8 +42,9 @@ export function playIcePalaceBell(context: AudioContext, note: 'low' | 'mid' | '
 export type TowerBellVoice = 'small' | 'tick' | 'grand';
 
 /** A single source at the tower. Returns true only when sound was actually scheduled. */
-export function playTowerBell(context: AudioContext, voice: TowerBellVoice, distance: number, strikes = 1) {
-  if (context.state !== 'running' || !Number.isFinite(strikes) || strikes < 1) return false;
+export function playTowerBell(context: AudioContext, voice: TowerBellVoice, distance: number, strikes = 1, elapsedMs = 0) {
+  if (context.state !== 'running' || !Number.isInteger(strikes) || strikes < 1 ||
+      !Number.isFinite(elapsedMs) || elapsedMs < 0) return false;
   const grand = voice === 'grand';
   const range = grand ? 400 : 95;
   const meters = Number.isFinite(distance) ? Math.max(0, distance) : 0;
@@ -58,12 +59,19 @@ export function playTowerBell(context: AudioContext, voice: TowerBellVoice, dist
   const start = context.currentTime + .045;
   const decay = grand ? 1.42 : voice === 'tick' ? .56 : 1;
   const weight = grand ? .42 : voice === 'tick' ? .15 : .36;
+  let scheduled = 0;
   for (let i = 0; i < strikes; i++) {
-    const time = start + i * strikeSpacing;
+    const strikeOffset = i * strikeSpacing - elapsedMs / 1000;
+    // Presence/render frame delivery has small jitter. Keep a short grace
+    // window, but never replay a missed strike after a hitch or reconnect.
+    if (strikeOffset < -.08) continue;
+    scheduled++;
+    const time = start + Math.max(0, strikeOffset);
     const onComplete = i === strikes - 1 ? disconnect : undefined;
     playBellTone(context, filter, time, bellFrequency, weight, decay, grand ? undefined : onComplete);
     if (grand) playBellTone(context, filter, time, bellFrequency / 2, .14, decay, onComplete);
   }
+  if (scheduled === 0) { disconnect(); return false; }
   return true;
 
   function disconnect() {

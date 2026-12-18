@@ -220,7 +220,7 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
     const bell = ceremonyBellCue(cue);
     if (bell && audio?.state === 'running') {
       const distance = camera.getPosition().distance(bellPoint);
-      playTowerBell(audio, bell.voice, distance, bell.strikes);
+      playTowerBell(audio, bell.voice, distance, bell.strikes, Math.max(0, authoritativeEpoch! - cue.at));
     }
     for (const listener of [...cueListeners]) listener(cue);
   });
