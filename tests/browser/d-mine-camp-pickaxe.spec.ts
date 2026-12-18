@@ -14,8 +14,9 @@ import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
+ const allWaterline=process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
  const returnToSurface=process.env.UW4_FIRST_MINE_PUMP_SURFACE==='1';
- test.setTimeout(returnToSurface?540000:360000);
+ test.setTimeout(returnToSurface||allWaterline?540000:360000);
  const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
@@ -172,6 +173,33 @@ test('a player walks from the previously accepted first mine bed and claims the 
     out.waterlineCombat.final=(await actors()).find(s=>s.id===id);
     expect(out.waterlineCombat.final).toMatchObject({phase:'defeated',hits:0});
     expect((await actors()).filter(a=>a.hits===0).length).toBeGreaterThanOrEqual(1);
+    if(allWaterline){
+     const ids=['mine1/90-D-02/1','mine1/90-D-03/1'];out.waterlineAdditional=[];
+     for(const id of ids){
+      const attempts:any[]=[];let settled=false;
+      for(let i=0;i<12;i++){
+       const before=(await actors()).find(a=>a.id===id)!;
+       if(before.hits===0){settled=true;break;}
+       const p=(await read())!.pose,dx=p.east-before.east,dn=p.north-before.north,d=Math.hypot(dx,dn);
+       if(d>1.75){
+        let route:P[]=[];
+        for(const turn of [0,.70,-.70,1.40,-1.40]){
+         const heading=Math.atan2(dx,dn)+turn;
+         const target={east:before.east+1.35*Math.sin(heading),north:before.north+1.35*Math.cos(heading),height:p.height};
+         route=await planOriginalPumpWalk(page,target,.18,.30,70,16000);if(route.length)break;
+        }
+        for(const q of route)await walk(q,.10);
+       }
+       const at=(await actors()).find(a=>a.id===id)!;await faceOre({...at,height:-91});
+       const text=(await button.textContent())??'';attempts.push({i,at,text,pose:(await read())?.pose});
+       if(text.includes('挥镐击退岩蛇'))await page.keyboard.press('e');
+       await new Promise(resolve=>setTimeout(resolve,720));
+      }
+      const end=(await actors()).find(a=>a.id===id);out.waterlineAdditional.push({id,end,attempts});
+      expect(end).toMatchObject({phase:'defeated',hits:0});expect(settled||end?.hits===0).toBe(true);
+     }
+     await page.screenshot({path:resolve(dir,'original-waterline-three-snakes-cleared.png')});
+    }
    }
   }
   if(continueToSecondShaft){
