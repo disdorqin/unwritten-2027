@@ -113,6 +113,9 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   const lodge=JSON.parse(source('src/shared/original-summit-registration-pin.json'));
   const lodgeBytes=source('public'+lodge.uri);assert.equal(sha256(lodgeBytes),lodge.sha256);assert.equal(lodgeBytes.length,lodge.bytes);
   await exact(lodge.uri,/^model\/gltf-binary\b/i,lodgeBytes,/^no-cache$/);
+  const terrace=JSON.parse(source('src/shared/original-cloud-terrace-pin.json'));
+  const terraceBytes=source('public'+terrace.uri);assert.equal(sha256(terraceBytes),terrace.sha256);assert.equal(terraceBytes.length,terrace.bytes);
+  await exact(terrace.uri,/^model\/gltf-binary\b/i,terraceBytes,/^no-cache$/);
   const farCable='/models/world-v4/legacy/original-front-cable-far.glb';
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
   const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));

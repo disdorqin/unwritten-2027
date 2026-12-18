@@ -107,6 +107,7 @@ import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridg
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createOriginalSummitDockScene} from './world/original-summit-dock-scene';
 import {createOriginalSummitWingScene} from './world/original-summit-wing-scene';
+import {createOriginalCloudTerraceScene} from './world/original-cloud-terrace-scene';
 import {createOriginalSummitRegistrationScene} from './world/original-summit-registration-scene';
 import {streetLampNight} from './world/original-street-lamps';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
@@ -1062,6 +1063,8 @@ async function main(): Promise<void> {
     host.deferCleanup(originalSummitWing.destroy);
     const originalSummitLodge=createOriginalSummitRegistrationScene(host.app,containers,support,e=>say(state,'原护照屋未就绪：'+String(e)));
     host.deferCleanup(originalSummitLodge.destroy);
+    const originalCloudTerrace=createOriginalCloudTerraceScene(host.app,containers,support,e=>say(state,'原云海台未就绪：'+String(e)));
+    host.deferCleanup(originalCloudTerrace.destroy);
     const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
     let cabinNight=false,cabinWasVisible=false;
     const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
@@ -2521,6 +2524,8 @@ async function main(): Promise<void> {
         const foot=presence.currentDomain==='summit'&&worldGroundReady&&!presence.legacyTransportLocked?pose:undefined;
         originalSummitWing.update(foot,passportProgress?.snowWingClaimed===true);
         originalSummitLodge.update(foot);
+        const cloud=normalMountain&&worldGroundReady&&!presence.legacyTransportLocked&&(presence.currentDomain==='mountain'||presence.currentDomain==='summit')?pose:undefined;
+        originalCloudTerrace.update(cloud,presence.currentDomain,streetLampNight(presence.townEnvironment)===true);
         const t=performance.now();
         if(foot?.grounded&&passportProgress?.snowWingClaimed===undefined&&t>passportReadAt&&Math.abs(foot.height-800)<2&&Math.hypot(foot.east-366.62,foot.north-1692.10)<28){
           passportReadAt=t+5000;passivePassportRead=presence.sendSummitPassport('status');

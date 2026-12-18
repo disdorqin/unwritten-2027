@@ -1,3 +1,4 @@
+import {paintOriginalCloudTerraceBoard} from '../../../src/shared/paint-original-cloud-terrace-board';
 import {
   BoxGeometry, CanvasTexture, Color, DoubleSide, Group, InstancedMesh, Mesh,
   MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, PointLight,
@@ -48,12 +49,7 @@ function labelTexture():CanvasTexture|undefined{
   canvas.width=512;canvas.height=208;
   const context=canvas.getContext('2d');
   if(!context)return;
-  context.fillStyle='#4b3426';context.fillRect(0,0,512,208);
-  context.strokeStyle='#caa572';context.lineWidth=8;context.strokeRect(15,15,482,178);
-  context.textAlign='center';context.textBaseline='middle';
-  context.fillStyle='#f3dfbe';context.font='bold 53px sans-serif';
-  context.fillText('云海台',256,77);
-  context.font='27px sans-serif';context.fillText('休憩 · 观景 · 旅人留物',256,147);
+  paintOriginalCloudTerraceBoard(context);
   const texture=new CanvasTexture(canvas);texture.colorSpace=SRGBColorSpace;
   return texture;
 }
@@ -250,6 +246,7 @@ export function buildCloudTerraceFurnishings(){
   }
   return{
     group, lanterns,blocked,interact,setNight,
+    collisionLayout:()=>colliders.map(c=>({...c})),
     count:pieces.length,
     draws:batches.length+2,
     layout:terraceFurnishingLayout,
