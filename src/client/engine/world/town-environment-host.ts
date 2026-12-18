@@ -1,7 +1,7 @@
 import {Color,Entity,FOG_LINEAR,LAYERID_WORLD,type Application} from 'playcanvas';
 import {townNightWeatherAt,mixTownSkyColor} from '../../../shared/town-night-weather-cycle';
 import {townOutdoorWeatherFieldAt} from '../../../../tools/voxel-tavern/town-blockout/town-weather-field-outdoor';
-import {sampleSouthRegionalWeather} from '../../../../tools/voxel-tavern/town-blockout/town-night-a-summit-weather-field';
+import {townWeatherMapWidth,townWeatherMapDepth} from '../../../shared/town-weather-field';
 import {townWeatherAreaAt,townWeatherExposureFor} from '../../../../tools/voxel-tavern/town-blockout/town-weather-exposure';
 import {ceremonyStateAt,dimLevelAt} from '../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 import type {createTownEnvironmentBridge} from '../network/town-environment-bridge';
@@ -50,7 +50,14 @@ export function sampleSummitAtmosphere(env:Environment,foot:Foot){
    env.epochMs<env.weather.startedAt||env.epochMs>=env.weather.nextChangeAt||
    ceremonyStateAt(env.epochMs,480).phase!=='ordinary')return;
  const sky=townNightWeatherAt(env.epochMs,env.dawnEpoch);
- const {weather}=sampleSouthRegionalWeather(env.weather,foot.east,foot.north,foot.height,true);
+ // Physical C-01 summit footprint: (300,676) + original
+ // [-1100,1100] × [-10,1790]. The old town slab overlaps the entrance.
+ // Keep this read-only projection out of the legacy scene-builder graph.
+ const {east,north,height:elevation}=foot;
+ const town=Math.min(east+240,townWeatherMapWidth-east,north,townWeatherMapDepth-north);
+ const summit=Math.min(east+800,1400-east,north-666,2466-north);
+ const weather=townOutdoorWeatherFieldAt(env.weather,{east,north,elevation,edgeDistance:Math.max(0,town,summit)},
+  {exposure:townWeatherExposureFor('open-ground'),nightFogFar:Infinity});
  const tint=weather.skyColor?.length ? .35+.5*weather.severity : 0;
  const fogFar=Math.max(.1,weather.fogFar*sky.fogFarScale);
  return {skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,tint),fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,tint),

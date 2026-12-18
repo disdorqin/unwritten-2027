@@ -4,7 +4,7 @@ import {mixTownSkyColor,townNightWeatherAt,townNightWeatherDayMs} from '../../..
 import {Application,Entity,NullGraphicsDevice,FOG_LINEAR} from 'playcanvas';
 import {townOutdoorWeatherAt} from '../../../src/presence/town-outdoor-weather';
 import {sampleSouthRegionalWeather} from '../../../tools/voxel-tavern/town-blockout/town-night-a-summit-weather-field';
-import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels} from '../../../src/client/engine/world/town-environment-host';
+import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels,sampleSummitAtmosphere} from '../../../src/client/engine/world/town-environment-host';
 test('day/night retains original tint, continuous key and readable ambient instead of compounded darkness',()=>{
  const dawn=Date.UTC(2026,0,1);
  const levels=(phase:number)=>{const s=townNightWeatherAt(dawn+phase*townNightWeatherDayMs,dawn);return outdoorLightLevels({...s,ambientIntensity:s.ambientIntensity*s.exposure,sunIntensity:s.sunIntensity*s.exposure});};
@@ -32,6 +32,20 @@ test('original shared domains keep the synchronized key, not town snow or a fabr
  assert.equal(domainLightRig('town',t,dawn),undefined);
  assert.equal(domainLightRig('other',t,dawn),undefined);
  assert.deepEqual(domainLightRig('weiyang-hub',t,undefined)?.sunDirection,[12,24,8]);
+});
+
+test('lightweight summit weather agrees with original assembly at both sides and the shared entrance',()=>{
+ const dawnEpoch=Date.UTC(2026,5,1);
+ for(const phase of [.15,.5,.82]){
+  const epochMs=dawnEpoch+phase*townNightWeatherDayMs,env={epochMs,dawnEpoch,weather:townOutdoorWeatherAt(epochMs,dawnEpoch),night:undefined,warning:undefined};
+  const sky=townNightWeatherAt(epochMs,dawnEpoch);
+  for(const [east,north,height] of [[300,650,347],[300,676,347],[-798,1100,440],[1398,1100,440],[400,2463,490],[876,1778,567],[332,1669,800]]){
+   const {weather}=sampleSouthRegionalWeather(env.weather,east,north,height,true),actual=sampleSummitAtmosphere(env,{east,north,height})!;
+   const tint=weather.skyColor ? .35+.5*weather.severity : 0,far=Math.max(.1,weather.fogFar*sky.fogFarScale);
+   assert.deepEqual(actual,{skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,tint),fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,tint),
+    fogNear:Math.min(far-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar:far});
+  }
+ }
 });
 
 test('original calendar preserves a single authoritative key through the ceremony without carrying regional weather into rooms',()=>{
