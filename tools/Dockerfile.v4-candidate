@@ -17,6 +17,7 @@ COPY tools/fixtures/main-summit-snow-belt-survey.json ./tools/fixtures/
 COPY docs/p0-layout-draft.json ./docs/
 COPY assets-source/goal-world/ ./assets-source/goal-world/
 COPY assets-source/world-v4/legacy/ ./assets-source/world-v4/legacy/
+COPY assets-source/world-v4/space/d19-landing-kit/variant.json ./assets-source/world-v4/space/d19-landing-kit/
 COPY public/models/ ./public/models/
 COPY public/images/goal-world/ ./public/images/goal-world/
 COPY public/licenses/ ./public/licenses/
