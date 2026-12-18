@@ -103,3 +103,27 @@ test('a destroyed cached touch host reboots exactly once on history restore, nev
     assert.equal(reloads,1);
   } finally { Reflect.deleteProperty(globalThis,'window'); }
 });
+
+test('desktop entry still focuses and resumes drag and physical keys without Pointer Lock', () => {
+  const win = Object.assign(new EventTarget(), { innerWidth: 448 });
+  const doc = Object.assign(new EventTarget(), { hidden: false });
+  let focused = 0;
+  const canvas = Object.assign(new EventTarget(), { focus(){++focused;} });
+  Object.assign(globalThis,{window:win,document:doc});
+  const input=new InputBridge({canvas:canvas as unknown as HTMLCanvasElement});
+  try {
+    input.release('startup-cover-closed');
+    assert.equal(input.supportsPointerLock,false);
+    input.enterDesktop({isTrusted:false} as Event);
+    assert.equal(input.state.active,false);
+    input.enterDesktop({isTrusted:true} as Event);
+    assert.equal(focused,1);
+    assert.equal(input.state.active,true);
+    assert.equal(input.pointerLocked,false);
+    assert.equal(input.keyboardDown('KeyW'),true);
+  } finally {
+    input.destroy();
+    Reflect.deleteProperty(globalThis,'window');
+    Reflect.deleteProperty(globalThis,'document');
+  }
+});

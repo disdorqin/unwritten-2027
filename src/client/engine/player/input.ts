@@ -115,11 +115,12 @@ export class InputBridge {
   /** Bounded last actual release, no key text, identity or pointer data. */
   get releaseDiagnostic(){return this.lastRelease;}
   get pointerLocked(){return document.pointerLockElement===this.canvas;}
+  get supportsPointerLock(){return typeof this.canvas.requestPointerLock==='function';}
   /** User-selected FPS mode; retain ordinary drag as the fallback. */
   enterDesktop(event:Event):void{
-    if(!event.isTrusted||this.disposed||document.hidden||!this.canvas.requestPointerLock||this.panels.some(p=>!p.hidden&&p.getClientRects().length>0))return;
+    if(!event.isTrusted||this.disposed||document.hidden||this.panels.some(p=>!p.hidden&&p.getClientRects().length>0))return;
     this.canvas.focus({preventScroll:true});this.resumeFromUserGesture();
-    if(!this.state.active||this.pointerLocked)return;
+    if(!this.state.active||this.pointerLocked||!this.supportsPointerLock)return;
     try{const request=this.canvas.requestPointerLock();if(request&&typeof request.catch==='function')void request.catch(()=>{});}catch{/* drag remains available */}
   }
 

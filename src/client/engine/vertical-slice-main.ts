@@ -2465,9 +2465,9 @@ async function main(): Promise<void> {
       craterFloorLights.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&westReady,presence.currentDomain,presence.townEnvironment);
       if(presence.currentDomain==='west'&&frame%12===0)state.craterWorkshops=craterWorkshops.diagnostics();
       const canInteract = !dreamHud.open() && !sim.needsEscape && townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && palaceStateReady();
-      desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||!document.getElementById('town-chat')?.hidden||transportLocked;
+      desktopEnter.hidden=coarsePointer.matches||input.pointerLocked||(!input.supportsPointerLock&&input.state.active)||!document.getElementById('town-chat')?.hidden||transportLocked;
       desktopEnter.disabled=!canInteract||startupRecovery;
-      const enterLabel=canInteract?'进入小镇 · 自由转向':'正在准备游戏…';
+      const enterLabel=!canInteract?'正在准备游戏…':input.supportsPointerLock?'进入小镇 · 自由转向':'进入小镇 · 拖动转向';
       if(desktopEnter.textContent!==enterLabel)desktopEnter.textContent=enterLabel;
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
