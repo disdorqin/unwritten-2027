@@ -1,0 +1,45 @@
+// CPU audit of the original plaza lamp and the locked engines' direct point-light term.
+// This is not a rendered brightness or an approval to change global light shaders.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+const require = createRequire(import.meta.url);
+const legacyRequire = createRequire(resolve('tools/voxel-tavern/package.json'));
+const root = name => resolve(dirname((name === 'three' ? legacyRequire : require).resolve(name)), '..');
+const read = path => readFileSync(path, 'utf8');
+const pkg = name => JSON.parse(read(resolve(root(name), 'package.json')));
+const source = (ref, path) => execFileSync('git', ['show', ref + ':' + path], { encoding: 'utf8' });
+const A = 'dbd2c6e018a0fa989d333f3818a748050cdfc37b', B = 'f4561c3ca';
+const old = source(A, 'tools/voxel-tavern/town-blockout/scenery.ts');
+const host = source(B, 'src/client/engine/vertical-slice-main.ts');
+const port = source(B, 'src/client/engine/world/original-street-lamps.ts');
+assert.match(old, /length: 3.*PointLight\('#ffb469', 0, 13, 2\)/);
+assert.match(old, /night && walking && candidate \? 62 : 0/);
+assert.match(old, /night \? \.85 : \.18/);
+assert.match(port, /night\?\.85:\.18/);
+assert.match(port, /range:13,falloffMode:LIGHTFALLOFF_INVERSESQUARED/);
+assert.match(port, /l\.light!\.intensity=62/);
+assert.match(host, /clusteredLighting: true/);
+assert.equal(pkg('three').version, '0.183.2');
+assert.equal(pkg('playcanvas').version, '2.24.3');
+const three = read(resolve(root('three'), 'src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js'));
+const pc = read(require.resolve('playcanvas'));
+assert.match(three, /1\.0 \/ max\( pow\( lightDistance, decayExponent \), 0\.01 \)/);
+assert.match(three, /pow2\( saturate\( 1\.0 - pow4\( lightDistance \/ cutoffDistance \) \) \)/);
+assert.match(pc, /falloffAttenuation = getFalloffInvSquared\(light\.range, lightDirW\)/);
+assert.match(pc, /falloff = 1\.0 \/ \(sqrDist \+ 1\.0\);\s*float invRadius = 1\.0 \/ lightRadius;\s*falloff \*= 16\.0;\s*falloff \*= square\(saturate\(1\.0 - square\(sqrDist \* square\(invRadius\)\)\)\)/);
+const manifest = JSON.parse(source(B, 'src/client/engine/world/original-street-lamp-sites.json'));
+assert.equal(manifest.source, A);
+const lamp = manifest.lamps.find(site => site.id === 'original-plaza-lamp:01');
+assert.deepEqual([lamp.east, lamp.north, lamp.glowH], [216.5, 157, 12.44]);
+const round = v => +v.toFixed(6);
+const rows = [0, 1, 2, 4, 8, 12].map(east => {
+ const d = Math.hypot(east, .44), sharedWindow = Math.max(0, 1 - (d / 13) ** 4) ** 2;
+ const three = 62 * sharedWindow / Math.max(d*d, .01);
+ const pc = 62 * 16 * sharedWindow / (d*d + 1);
+ return {foot:[lamp.east+east,lamp.north,12],distance:round(d),triangleIndependentThreeTerm:round(three),triangleIndependentPlayCanvasTerm:round(pc),ratio:round(pc/three)};
+});
+assert.deepEqual(rows.map(r=>r.ratio), [2.595174,8.706054,12.919285,15.069421,15.754577,15.889802]);
+console.log(JSON.stringify({ A, B, lamp, rows, limitation:'Raw attenuation times numeric intensity only. Material BRDF, geometry, indirect light, exposure, and display transfer not compared. No GPU.' }, null, 2));
