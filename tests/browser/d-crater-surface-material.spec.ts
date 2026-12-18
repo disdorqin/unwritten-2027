@@ -10,10 +10,12 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:origin.origin,httpOnly:true,sameSite:'Lax'}]);
  const errors:string[]=[],http:string[]=[],resources:string[]=[];
- let observation:unknown;
+ let observation:unknown,cloudObservation:unknown;
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('response',r=>{const u=new URL(r.url());if(r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))http.push(r.status()+' '+u.pathname);if(/q1-crater|workshop-split/.test(u.pathname)&&u.pathname.endsWith('.glb'))resources.push(u.pathname);});
  await page.setViewportSize({width:1280,height:800});
+ const clouds=process.env.UW4_CRATER_ORIGINAL_CLOUDS==='1';
+ if(clouds)await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
  await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
  const collect=()=>page.evaluate(async()=>{
   const s=(window as any).__uw4Slice;
@@ -94,6 +96,51 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    return new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
   },disable);
   await toggle(true);try{await page.screenshot({path:resolve(evidence,'crater-original-attributes-no-shadows.png')});}finally{await toggle(false);}
+  if(clouds){
+   // Preserve the actual accepted foot. Ordinary mouse input looks from the
+   // live crater at the original smelter rather than altering the camera rig.
+   const aim=()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice,p=s.sim.pose,dx=-160-p.east,dn=107-p.north,dy=74-p.height-1.65;
+    const y=Math.atan2(dx,dn)-p.yaw;
+    return {yaw:Math.atan2(Math.sin(y),Math.cos(y)),pitch:Math.atan2(dy,Math.hypot(dx,dn))-p.pitch};
+   });
+   await page.locator('#app-canvas').click({position:{x:640,y:400}});
+   for(let i=0;i<8;i++){
+    const d=await aim();if(Math.abs(d.yaw)<.02&&Math.abs(d.pitch)<.02)break;
+    await page.mouse.move(640,400);await page.mouse.down();
+    await page.mouse.move(640+Math.max(-440,Math.min(440,Math.round(-d.yaw/.002))),
+     400+Math.max(-325,Math.min(325,Math.round(d.pitch/.002))),{steps:4});await page.mouse.up();
+   }
+   const cloudsRendered=()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice,root=s.host.app.root.findByName('original-town-sky-clouds');
+    return {visible:!!root?.enabled,domain:s.presence.currentDomain,pose:s.sim.pose,
+     batches:root?.children.filter((e:any)=>e.enabled).length??0};
+   });
+   await expect.poll(cloudsRendered,{timeout:8500}).toMatchObject({visible:true,domain:'west',batches:2});
+   const img=async(name:string)=>page.locator('#app-canvas').screenshot({path:resolve(evidence,name+'.png')});
+   const live=await img('original-crater-smoke-live');
+   const set=async(on:boolean)=>page.evaluate(on=>{
+    const s=(window as any).__uw4Slice,root=s.host.app.root.findByName('original-town-sky-clouds');
+    // Mask only this local visual batch on prerender, after the live update.
+    const w=window as any;if(w.__craterCloudMask)s.host.app.off('prerender',w.__craterCloudMask);
+    w.__craterCloudMask=on?undefined:()=>{root.enabled=false;};
+    if(w.__craterCloudMask)s.host.app.on('prerender',w.__craterCloudMask);
+    return new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+   },on);
+   let hidden:Buffer;
+   await set(false);try{hidden=await img('original-crater-smoke-masked');}finally{await set(true);}
+   const pixels=await page.evaluate(async serialized=>{
+    async function get(src:string){
+     const img=await createImageBitmap(new Blob([Uint8Array.from(atob(src),c=>c.charCodeAt(0))],{type:'image/png'}));
+     const canvas=new OffscreenCanvas(img.width,img.height),ctx=canvas.getContext('2d')!;
+     ctx.drawImage(img,0,0);img.close();return ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    }
+    const [a,b]=await Promise.all(serialized.map(get));let changed=0;
+    for(let i=0;i<a!.length;i+=4)if(Math.max(Math.abs(a![i]!-b![i]!),Math.abs(a![i+1]!-b![i+1]!),Math.abs(a![i+2]!-b![i+2]!))>7)changed++;
+    return changed;
+   },[live.toString('base64'),hidden!.toString('base64')]);
+   cloudObservation={...(await cloudsRendered()),changedPixels:pixels};expect(pixels).toBeGreaterThan(100);
+  }
   if(process.env.UW4_CRATER_WALL_OWNER==='1'){
    // Leave collision and residency alone. Suppress only the single already
    // drawn large mesh of one cell, then restore it before inspecting the next.
@@ -127,6 +174,6 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10),shadowLights:(window as any).__craterShadowAuditCount,visible:[...map].sort((a,b)=>b[1].maximum-a[1].maximum).slice(0,40)};}).catch(()=>null);
   await mkdir(evidence,{recursive:true});
   await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')}).catch(()=>{});
-  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,resources,errors,http},null,2));
+  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,cloudObservation,resources,errors,http},null,2));
  }
 });
