@@ -1,6 +1,7 @@
 // Build only the real D candidate entry and reuse the frozen AB dependency.
 // No map copies, no npm install, no production server or browser profile.
 import { build } from 'vite';
+import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { verifyV4Package } from '../../tools/verify-v4-package.mjs';
