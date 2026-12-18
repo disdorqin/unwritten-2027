@@ -1224,10 +1224,11 @@ export class FormalPresenceClient {
   }
 
   private async pollJoin(channel: NonNullable<FormalPresenceClient['poll']>): Promise<boolean> {
-    const deadline = this.pollDeadline();
+    let deadline:ReturnType<FormalPresenceClient['pollDeadline']>|undefined;
     try {
       await this.guestHandshake.ensure();
       if (this.poll !== channel || this.socketJoined) return false;
+      deadline=this.pollDeadline();
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_JOIN_URL, {
         method: 'POST', headers: { 'content-type': 'application/json' }, signal:deadline.signal,
         body: JSON.stringify({
@@ -1243,7 +1244,7 @@ export class FormalPresenceClient {
       this.setStatus('polling');
       return this.haveId;
     } catch { return false; }
-    finally { deadline.dispose(); }
+    finally { deadline?.dispose(); }
   }
 
   private async startPoll(): Promise<void> {
@@ -1304,7 +1305,15 @@ export class FormalPresenceClient {
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
       }
-    } finally { deadline.dispose(); channel.inFlight = false; }
+    } finally {
+      deadline.dispose(); channel.inFlight = false;
+      // Resume from the network task instead of waiting for another renderer-delayed tick.
+      if(deadline.signal.aborted&&this.poll===channel&&channel.session){
+        if(channel.timer!==undefined)clearInterval(channel.timer);
+        channel.timer=setInterval(()=>void this.flushPoll(channel),pollIntervalMs);
+        queueMicrotask(()=>void this.flushPoll(channel));
+      }
+    }
   }
 }
 
