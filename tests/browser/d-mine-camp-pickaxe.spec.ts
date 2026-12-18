@@ -14,6 +14,7 @@ import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
+ const bendScout=process.env.UW4_MINE_BEND_SCOUT==='1';
  const allWaterline=process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
  const returnToSurface=process.env.UW4_FIRST_MINE_PUMP_SURFACE==='1';
  test.setTimeout(returnToSurface||allWaterline?540000:360000);
@@ -22,7 +23,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
  expect(url.hostname).toBe('127.0.0.1');expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
- const out:any={scope:'only prior first-shaft admission and bed point; no item, server state or pickup preseed',errors:[],http:[],legs:[],inventory:[]};
+ const out:any={scope:bendScout?'one previously accepted mine junction foot, no inventory or action seeded':'only prior first-shaft admission and bed point; no item or pickup preseed',errors:[],http:[],legs:[],inventory:[]};
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push(r.status()+' '+r.url());});
  page.on('websocket',ws=>ws.on('framereceived',f=>{
@@ -43,8 +44,8 @@ test('a player walks from the previously accepted first mine bed and claims the 
    text:document.getElementById('scene-interact')?.textContent};
  });
  const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='pickaxe');if(!r||r.closestMetres>=.23)throw Error('original pickaxe not reachable in support survey');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
- const route=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[];
- expect(route.length).toBeGreaterThan(1);
+ const route=bendScout?[]:JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[];
+ if(!bendScout)expect(route.length).toBeGreaterThan(1);
  await page.setViewportSize({width:1280,height:800});
  const face=async(yaw:number)=>{
   for(let i=0;i<10;i++){
@@ -81,8 +82,22 @@ test('a player walks from the previously accepted first mine bed and claims the 
  try{
   await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.gate==='released'&&x.domain==='underground/mine'&&x.pose.grounded);},{timeout:50000}).toBe(true);
-  out.start=await read();expect(Math.hypot(out.start.pose.east-route[0]!.east,out.start.pose.north-route[0]!.north)).toBeLessThan(.35);
+  out.start=await read();
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
+  if(bendScout){
+   expect(Math.hypot(out.start.pose.east-4.27,out.start.pose.north-162.48)).toBeLessThan(.08);
+   // Native 24-direction sweep found 75–120 degrees blocked, but 135
+   // clear. Take the actual south-side exit rather than widening the wall.
+   const turn={east:5.30,north:161.45,height:-91};await walk(turn,.075);
+   const goal={east:11.30,north:157.21,height:-91};
+   const routes=await planOriginalPumpWalk(page,goal,.19,.3,39,13000,1.2);expect(routes.length).toBeGreaterThan(0);
+   for(const q of routes)await walk(q,.09);
+   out.witness=await read();expect(out.witness.pose.grounded).toBe(true);
+   expect(Math.hypot(out.witness.pose.east-goal.east,out.witness.pose.north-goal.north)).toBeLessThan(.28);
+   await page.screenshot({path:resolve(dir,'mine-junction-south-route.png')});
+   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);return;
+  }
+  expect(Math.hypot(out.start.pose.east-route[0]!.east,out.start.pose.north-route[0]!.north)).toBeLessThan(.35);
   for(const target of route.slice(1))await walk(target);
   out.approach=await read();
   await expect(page.locator('#scene-interact')).toHaveText(/拾取营地旧镐/,{timeout:8000});
