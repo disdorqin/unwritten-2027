@@ -306,19 +306,29 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     expect(Math.hypot(at.pose.east-anchor.east,at.pose.north-anchor.north)).toBeLessThan(.35);
     return at;
   };
-  const {weightTower,weightFrame}=originalFrontRepairAnchors;
+  // These are physically certified approach feet, not the centers of
+  // the actual props (the mounted authority rejects those solid centers).
+  const weightTower={east:436.8,north:523.2},weightFrame={east:439.98,north:515.98};
+  const awaitFoot=async(p:{east:number;north:number})=>{
+   if(surveyRoad)await expect.poll(()=>{const f=townFeet.at(-1);return !!f&&Math.hypot(f.east-p.east,f.north-p.north)<.44;},
+    {timeout:6000,message:'mounted server accepted repair foot'}).toBe(true);
+  };
   const button=page.locator('#scene-interact');
   evidence.weightApproach.tower=await go(weightTower);
+  await awaitFoot(weightTower);
+  const eye=evidence.weightApproach.tower.pose,physical=originalFrontRepairAnchors.weightTower;
+  await face(Math.atan2(physical.east-eye.east,physical.north-eye.north));
   await expect(button).toContainText('取下配重');
   await page.screenshot({path:resolve(dir,'front-weight-tower.png')});
   if(weights==='approach')return;
   evidence.weightRepairs=[];
   for(let i=0;i<(weights==='first'?1:4);i++){
-    if(i>0)await go(weightTower);
+    if(i>0){await go(weightTower);await awaitFoot(weightTower);}
     await expect(button).toContainText('取下配重');
     await page.keyboard.press('e');
     await expect.poll(()=>state().then(s=>[s.carriedWeight,s.carriedBySelf]),{timeout:10000}).toEqual([i,true]);
     const took=await state(),frame=await go(weightFrame);
+    await awaitFoot(weightFrame);
     await expect(button).toContainText('挂上配重');
     await page.keyboard.press('e');
     await expect.poll(()=>state().then(s=>[s.weightMounted[i],s.carriedWeight]),{timeout:10000}).toEqual([true,null]);
