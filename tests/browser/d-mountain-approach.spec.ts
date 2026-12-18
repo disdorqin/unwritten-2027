@@ -12,6 +12,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  const resumeCookie=process.env.UW4_MOUNTAIN_REPAIR_RESUME_COOKIE;
  const surveyWitness=process.env.UW4_CABLE_SURVEY_WITNESS==='1';
  const surveyNext=process.env.UW4_CABLE_SURVEY_NEXT==='1';
+ const surveyReturn=process.env.UW4_CABLE_SURVEY_RETURN==='1';
  const fixtureCookie=seamCookie??dockCookie??resumeCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
@@ -72,7 +73,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    }
    await page.waitForTimeout(60);
    const q=await motion();evidence.legs.push({target:[east,north],...q});if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001){
-    evidence.stuckDiagnostics=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;return [0.05,.1,.15,.25,.4].map(distance=>{const east=p.east+Math.sin(p.yaw)*distance,north=p.north+Math.cos(p.yaw)*distance,authored=s.support.queryAuthoredWalk({east,north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:d}),surface=typeof authored==='number'?authored:hit?.topH;return {distance,east,north,authored,support:hit?{id:hit.canonicalId,topH:hit.topH}:null,slopeAllowed:surface===undefined?null:s.support.allowsGroundStep(d,p,{east,north,height:surface}),bodyAtCurrent:s.support.bodyBlocked({east,north,standH:p.height,supportHeight:surface??p.height,radius:.27,domainId:d}),bodyAtLanding:surface===undefined?null:s.support.bodyBlocked({east,north,standH:surface,supportHeight:surface,radius:.27,domainId:d})};});});
+    evidence.stuckDiagnostics=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;return [0.05,.1,.15,.25,.4].map(distance=>{const east=p.east+Math.sin(p.yaw)*distance,north=p.north+Math.cos(p.yaw)*distance,authored=s.support.queryAuthoredWalk({east,north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:d}),surface=typeof authored==='number'?authored:hit?.topH;return {distance,east,north,authored,support:hit?{id:hit.canonicalId,topH:hit.topH}:null,slopeAllowed:surface===undefined?null:s.support.allowsGroundStep(d,p,{east,north,height:surface}),bodyOwners:s.support.bodyBlockingSurfaces({east,north,standH:surface??p.height,supportHeight:surface??p.height,radius:.27,domainId:d}).map((x:any)=>({id:x.id,instance:x.instanceId,chunk:x.chunkId})),bodyAtCurrent:s.support.bodyBlocked({east,north,standH:p.height,supportHeight:surface??p.height,radius:.27,domainId:d}),bodyAtLanding:surface===undefined?null:s.support.bodyBlocked({east,north,standH:surface,supportHeight:surface,radius:.27,domainId:d})};});});
     throw Error('real path stopped '+JSON.stringify({...q,probes:evidence.stuckDiagnostics}));}
   }throw Error('route timeout');
  }
@@ -168,10 +169,10 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   let startIndex=0;
   if(surveyWitness){
    evidence.weightApproach.scope='resumed exact prior accepted foot and unchanged shared repair save; ordinary input thereafter';
-   startIndex=route.waypoints.findIndex((q,i)=>surveyNext?q.east===478.5&&q.north===744.5:q.east===491.5&&q.north===751.5&&route.waypoints[i-1]?.east===490.5);
+   startIndex=route.waypoints.findIndex((q,i)=>surveyReturn?q.east===509.5&&q.north===534.5:surveyNext?q.east===478.5&&q.north===744.5:q.east===491.5&&q.north===751.5&&route.waypoints[i-1]?.east===490.5);
    expect(startIndex).toBeGreaterThan(0);
    const q=route.waypoints[startIndex]!;
-   await walk(q.east,q.north,surveyNext?.09:.055);
+   if(!surveyReturn)await walk(q.east,q.north,surveyNext?.09:.055);
   }else{
    // Retrace the genuine wheel approach before rejoining survey at base.
    for(const goal of [[483,424.5],[524.6,326.6]]){
@@ -185,7 +186,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   }
   evidence.weightApproach.base=await read();
   const before=transfers.length,initialRevision=evidence.weightApproach.base.rev;
-  const awaits=route.transfers.slice(surveyWitness?1:0,2);
+  const awaits=route.transfers.slice(surveyReturn?2:surveyWitness?1:0,2);
   let border=0,lastCheckpoint=startIndex;
   for(let i=startIndex+1;i<route.waypoints.length;i++){
    // Join only identical lattice directions (up to 4 steps), never cut
@@ -200,7 +201,8 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     }
    const p=route.waypoints[i]!;
    const live=await motion();
-   const ridge=live.domain==='mountain'&&p.north>660&&live.pose.north>660;
+   const ridge=(live.domain==='mountain'&&Math.min(p.north,live.pose.north)>660)||
+     (live.domain==='town'&&Math.max(p.north,live.pose.north)<642&&Math.min(p.north,live.pose.north)>495);
    if(!ridge)await walk(p.east,p.north);
    else{
     // The real saved foot may be a fraction of a metre off the surveyed
@@ -395,7 +397,9 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.start=await read();
   if(surveyWitness){
-   expect(evidence.start.restoreJoin).toMatchObject({restored:true,domain:'mountain',foot:surveyNext?{east:478.72,north:744.5,height:69.55}:{east:491.38,north:751.62,height:56.52}});
+   const checkpoint=surveyReturn?{domain:'town',foot:{east:508.99,north:534.05,height:143.1}}:
+    {domain:'mountain',foot:surveyNext?{east:478.72,north:744.5,height:69.55}:{east:491.38,north:751.62,height:56.52}};
+   expect(evidence.start.restoreJoin).toMatchObject({restored:true,...checkpoint});
    const line=await page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));
    expect(line).toMatchObject({version:22,impacts:9,brakePulled:true,cableTurns:3,weightMounted:[false,false,false,false]});
    evidence.restoredRealCable=line;
