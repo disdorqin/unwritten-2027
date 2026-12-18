@@ -608,7 +608,7 @@ export class RenderPipeline {
   async warmCoveredFirstTurn(camera:Entity, options:CoveredPrewarmOptions){
     if(!camera.camera||!camera.enabled)throw Error('covered first turn requires active camera');
     return this.withCoveredPreparation(options,async(guarded,remaining)=>{
-      const prewarm=await runCoveredPrewarm(this.app,{...guarded,mountedDelta:false,timeoutMs:remaining()});
+      const prewarm=await runCoveredPrewarm(this.app,{...guarded,mountedDelta:false,rebaseStartupDraws:true,timeoutMs:remaining()});
       guarded.signal.throwIfAborted();if(!guarded.isLoadingCovered())throw Error('loading guard lost before full frame');
       this.coveredFinalFrame=true;
       let pending:Promise<ShaderWarmupResult>;

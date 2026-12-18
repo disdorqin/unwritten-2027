@@ -206,3 +206,31 @@ test('explicit mobile covered cap bounds every cheap draw step without dropping 
  assert.ok(result.steps.every(s=>s.groups<=2));
  assert.equal(result.drain.status,'drained');
 });
+
+for(const late of ['next-draw','gpu-fence'] as const)test('startup replaces a retired draw at '+late+' without repeating a surviving group',async t=>{
+ const {host,app,instances,draws,events,queue}=fixture();
+ host.render=function(){const live=host.scene.layers.layerList[0]!.meshInstancesSet;
+  draws.push(instances.flatMap((m,i)=>m.visible&&live.has(m)?[i]:[]));host.graphicsDevice._drawCallsPerFrame=draws.at(-1)!.length;};
+ let replaced=false,fenced=0;
+ const replace=()=>{
+  if(replaced)return;replaced=true;
+  const live=host.scene.layers.layerList[0]!.meshInstancesSet;
+  live.delete(instances[1]!);
+  const next={...instances[0]!,material:{id:92}};
+  instances.push(next);live.add(next);
+ };
+ queue.onSubmittedWorkDone=()=>{fenced++;if(late==='gpu-fence')replace();return Promise.resolve();};
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ const timer=setInterval(()=>host.tick(),2);
+ t.after(()=>{clearInterval(timer);Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const r=await runCoveredPrewarm(app,{signal:new AbortController().signal,isLoadingCovered:()=>true,
+  rebaseStartupDraws:true,budget:{maxGroups:1},strictGroupBudget:true,timeoutMs:400,
+  onStep:()=>{if(late==='next-draw')replace();}});
+ assert.deepEqual(draws,late==='next-draw'?[[0],[3]]:[[0],[1],[3]],
+  'never redraw a surviving warmed group or submit a retired group again');
+ assert.ok(fenced>=(late==='gpu-fence'?2:1));
+ assert.equal(r.instances,2);assert.equal(r.retiredInstances,1);
+ assert.equal(r.uncoveredAtEnd,0);assert.equal(r.drain.status,'drained');assert.ok(fenced>=1);
+ assert.equal(events.listenerCount('frameend'),0);assert.equal(host.autoRender,true);
+});
