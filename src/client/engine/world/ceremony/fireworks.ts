@@ -148,7 +148,7 @@ export function createCeremonyFireworks(
     burstSparks(burst) * burstEchoes(burst))));
   const capacity = maxBurstSparks * 2;
   const lines: Lines = { outer: lineBuffer(capacity), inner: lineBuffer(capacity), rocket: lineBuffer(12), capacity };
-  const pointSprites = parent && !app.graphicsDevice.isNull ? createPointSpriteBatch(app, parent) : undefined;
+  const pointSprites = parent && app.graphicsDevice.isWebGL2 ? createPointSpriteBatch(app, parent) : undefined;
   const dispatch = createCeremonyFireworksDispatch(showFlightSeconds);
   const audio = createFireworksAudio(getAudioContext, false);
   const tracks: Track[] = [];
