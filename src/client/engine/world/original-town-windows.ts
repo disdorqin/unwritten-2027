@@ -68,7 +68,7 @@ export function createOriginalWindowGeometry(defs:readonly Definition[]){
   }};
 }
 const attrs=[SEMANTIC_ATTR11,SEMANTIC_ATTR12,SEMANTIC_ATTR14,SEMANTIC_ATTR15];
-type Binding={mi:MeshInstance;vb:VertexBuffer;data:Float32Array;stride:number;offsets:number[];old?:VertexBuffer;oldCull?:boolean;oldOwned?:boolean;root?:Entity};
+type Binding={mi:MeshInstance;vb:VertexBuffer;data:Float32Array;stride:number;offsets:number[];old?:VertexBuffer;oldCull?:boolean;oldOwned?:boolean;root?:Entity;oldMaterial?:StandardMaterial;scopedMaterial?:StandardMaterial};
 function layout(vb:VertexBuffer){
  const fmt=vb.format,stride=fmt.size/4,offsets=attrs.map(a=>{
   const e=fmt.elements.find(x=>x.name===a);
@@ -102,13 +102,17 @@ export function createOriginalTownWindows(app:Application){
  const states=new Map<string,State>(),remembered=new Map<string,Set<number>>();
  let disposed=false,uploads=0;
  function release(b:Binding){
+  if(b.scopedMaterial){
+   if(b.oldMaterial&&b.mi.material===b.scopedMaterial)b.mi.material=b.oldMaterial;
+   b.scopedMaterial.destroy();
+  }
   if(b.old){
    if(b.mi.instancingData?.vertexBuffer===b.vb){b.mi.setInstancing(b.old,b.oldCull);b.mi.instancingData!._destroyVertexBuffer=b.oldOwned??false;b.mi.setCustomAabb(null);b.vb.destroy();}
    else if(b.oldOwned)b.old.destroy();
   }else b.root?.destroy();
  }
  function detach(id:string){const s=states.get(id);if(!s)return;states.delete(id);release(s.frame);release(s.glass);}
- function bind(source:Entity,row:Row,name:string,mats:Float32Array,colors:Float32Array,material:StandardMaterial):Binding{
+ function bind(source:Entity,row:Row,name:string,mats:Float32Array,colors:Float32Array,material:StandardMaterial,verifiedTavernPair=false):Binding{
   const existing=source.findByName(name) as Entity|null;
   if(existing){
    const mi=existing.render?.meshInstances?.[0],old=mi?.instancingData?.vertexBuffer;
@@ -123,7 +127,24 @@ export function createOriginalTownWindows(app:Application){
    }
    const vb=new VertexBuffer(app.graphicsDevice,old.format,old.numVertices,{usage:BUFFER_DYNAMIC,data}),oldCull=mi.cull,oldOwned=mi.instancingData!._destroyVertexBuffer;
    mi.setInstancing(vb,true);mi.instancingData!._destroyVertexBuffer=true;mi.setCustomAabb(bounds(row.definitions));
-   return {mi,vb,data,...l,old,oldCull,oldOwned};
+   const source=mi.material,color=old.format.elements.find(e=>e.name===SEMANTIC_COLOR);
+   let scopedMaterial:StandardMaterial|undefined;
+   // Zeroing both base terms and emitting the authored color matches the
+   // original A image. The captured panes all share one authored tint.
+   if(verifiedTavernPair&&row.id==='tavern'&&name==='可开启窗扇'&&source instanceof StandardMaterial&&!source.useLighting&&
+    !source.emissiveMap&&source.emissiveVertexColor&&source.emissiveIntensity===1&&
+    source.emissive.r===1&&source.emissive.g===1&&source.emissive.b===1&&
+    color&&color.numComponents>=3&&color.dataType===TYPE_FLOAT32&&color.stride===old.format.size&&color.offset%4===0&&
+    colors.length===old.numVertices*3&&old.numVertices>0&&color.offset/4+2<l.stride&&data.length===old.numVertices*l.stride&&
+    colors.every((c,i)=>Math.abs(c-data[Math.floor(i/3)*l.stride+color.offset/4+i%3]!)<1e-5)){
+    scopedMaterial=source.clone();scopedMaterial.name='original tavern pane emission only';
+    scopedMaterial.onUpdateShader=undefined;scopedMaterial.emissiveVertexColor=false;
+    scopedMaterial.diffuse.set(0,0,0);scopedMaterial.ambient.set(0,0,0);
+    const tint=styles.tavern.glass;
+    scopedMaterial.emissive.set(((tint>>16)&255)/255,((tint>>8)&255)/255,(tint&255)/255);
+    scopedMaterial.update();mi.material=scopedMaterial;
+   }
+   return {mi,vb,data,...l,old,oldCull,oldOwned,scopedMaterial,oldMaterial:scopedMaterial?source as StandardMaterial:undefined};
   }
   if(row.id==='tavern')throw Error('captured tavern window missing; refuse duplicate geometry');
   const root=new Entity(name),mi=new MeshInstance(mesh,material,root),data=interleaveInstanceRgb(mats,colors);
@@ -131,13 +152,13 @@ export function createOriginalTownWindows(app:Application){
   try{mi.setInstancing(vb,true);mi.instancingData!._destroyVertexBuffer=true;mi.setCustomAabb(bounds(row.definitions));root.addComponent('render',{meshInstances:[mi],castShadows:false,receiveShadows:true});source.addChild(root);return {mi,vb,data,...layout(vb),root};}
   catch(e){root.destroy();if(vb.device.buffers.has(vb))vb.destroy();throw e;}
  }
- function attach(id:string,source:Entity|undefined){
+ function attach(id:string,source:Entity|undefined,verifiedTavernPair=false){
   if(disposed||states.get(id)?.source===source)return;
   detach(id);if(!source)return;
   const row=originalWindowSites.find(r=>r.id===id);if(!row)throw Error('unknown source window building '+id);
   const geo=createOriginalWindowGeometry(row.definitions);
   let frame:Binding|undefined,glass:Binding|undefined;
-  try{frame=bind(source,row,'可开启窗框',geo.frameMatrices,geo.frameRgb,frameMaterial);glass=bind(source,row,'可开启窗扇',geo.glassMatrices,geo.glassRgb,glassMaterial);
+  try{frame=bind(source,row,'可开启窗框',geo.frameMatrices,geo.frameRgb,frameMaterial);glass=bind(source,row,'可开启窗扇',geo.glassMatrices,geo.glassRgb,glassMaterial,verifiedTavernPair);
    states.set(id,{source,geo,frame,glass,row});for(const i of remembered.get(id)??[])geo.setOpen(i,true);
   }catch(e){if(glass)release(glass);if(frame)release(frame);throw e;}
  }
