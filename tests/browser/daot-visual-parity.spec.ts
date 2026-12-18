@@ -359,7 +359,8 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
       const earlyEye = id==='tavern-exterior' && process.env.DAOT_TAVERN_LEVEL_PROOF === '1';
-      const camera = await page.evaluate(async ({ v, forestCells, earlyEye }) => {
+      const clockSide=id==='clocktower-west'||id==='clocktower-east';
+      const camera = await page.evaluate(async ({ v, forestCells, earlyEye,clockSide }) => {
         const s = (window as any).__uw4Slice;
         const app = s.host.app;
         const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
@@ -376,7 +377,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if (g.__daotFixedCamera) app.off('prerender', g.__daotFixedCamera);
         g.__daotFixedCamera = hook;
         app.on('prerender', hook);
-        if(earlyEye){
+        if(earlyEye||clockSide){
           // A late prerender override alone leaves the host's LOD choice
           // sampling the actual player camera instead of the golden camera.
           // Stabilize both phases in this diagnostics-only browser context.
@@ -384,7 +385,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           cam.entity.setPosition=function(){return native.apply(this,v.eye);};
           g.__daotEarlyPositionRestore=()=>{cam.entity.setPosition=native;};
           hook();
-          await new Promise<void>((resolve,reject)=>{
+          if(earlyEye)await new Promise<void>((resolve,reject)=>{
             const start=performance.now();
             function ready(){
               const near=app.root.findByName('original-town-forest-1-2-near');
@@ -442,10 +443,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
             return { id: c.chunkId, state: c.state, error: c.error, blocked: c.blocked,
               roots: slot?.mounted?.roots.map((root: any) => ({ name: root.name, enabled: root.enabled })) };
           }),
+          clockWings: ['Clocktower · west exhibition','Clocktower · east stair and overlook'].map(owner),
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
-      }, { v: view, forestCells, earlyEye });
+      }, { v: view, forestCells, earlyEye,clockSide });
       expect(camera.drawCount).toBeGreaterThan(0);
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
@@ -453,6 +455,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if(id==='ceremony-board'){
           expect(camera.ceremonyDraws).toEqual(expect.arrayContaining(['original-3.6-ceremony:board:clocktower','original-3.6-ceremony:west:clocktower','original-3.6-ceremony:east:clocktower']));
         }
+        if(clockSide)expect(camera.clockWings.map(w=>w?.enabled)).toEqual([false,false]);
         const shot=await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
