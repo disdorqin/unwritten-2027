@@ -203,7 +203,8 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
   const banner = document.createElement('div');banner.dataset.lunaCue='new-year';banner.hidden=true;
   banner.style.cssText = 'position:absolute;left:50%;top:calc(18vh + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(92vw,42rem);padding:.7em 1.2em;border:2px solid #cf955b;border-radius:.35em;background:linear-gradient(180deg,#581f2cf2,#351622ee);font-size:clamp(1.25rem,5vw,3rem);font-weight:700;white-space:nowrap;';
   const audioSettings = document.createElement('div');
-  audioSettings.style.cssText = 'position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));pointer-events:auto;padding:.45rem .65rem;border:1px solid #c89563;border-radius:.4rem;background:#251b18dd;color:#ffe8c3;font:12px system-ui;';
+  audioSettings.dataset.lunaAudio = 'true';
+  audioSettings.style.cssText = 'position:absolute;right:var(--luna-audio-right,calc(10px + env(safe-area-inset-right)));bottom:var(--luna-audio-bottom,calc(10px + env(safe-area-inset-bottom)));left:var(--luna-audio-left,auto);top:var(--luna-audio-top,auto);pointer-events:auto;padding:.45rem .65rem;border:1px solid #c89563;border-radius:.4rem;background:#251b18dd;color:#ffe8c3;font:12px system-ui;';
   overlay.append(countdown, banner, audioSettings);
   app.graphicsDevice.canvas.parentElement?.appendChild(overlay);
   let bannerUntil = -Infinity;

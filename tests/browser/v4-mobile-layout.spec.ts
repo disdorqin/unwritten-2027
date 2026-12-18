@@ -339,18 +339,30 @@ test('ordinary touch entrance releases its own cover on a grounded rendered town
         const current=(await read()).pose.yaw;turned+=Math.atan2(Math.sin(current-yaw),Math.cos(current-yaw));yaw=current;
       }
       const final=await read();
+      // The lazily loaded ceremony audio panel used to cover this hit target
+      // after the early first-frame taps had already passed.
+      await expect(page.locator('[data-luna-audio]')).toBeVisible();
+      const overlap=await page.evaluate(()=>{
+        const box=document.querySelector('[data-luna-audio]')!.getBoundingClientRect();
+        const jump=document.getElementById('touch-jump')!,j=jump.getBoundingClientRect();
+        return {jumpOccluded:!(box.right<=j.left||box.left>=j.right||box.bottom<=j.top||box.top>=j.bottom),
+         hit:jump.contains(document.elementFromPoint(j.x+j.width/2,j.y+j.height/2)),
+         volumeVisible:!!document.querySelector('[data-luna-audio] input[type=range]'),
+         volumeFits:box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight};
+      });
       const raw=await page.evaluate(()=>{const f=(window as any).__uw4RealTouchFrames;f.active=false;return f.times;});
       const usable=raw.filter((f:any)=>f.ready&&f.draws>0).map((f:any)=>f.gap).sort((a:number,b:number)=>a-b);
       expect(usable.length,'actual rendered mobile-viewport frames').toBeGreaterThan(20);
       const report={scope:'formal loopback game; Chromium touch emulation on desktop GPU, not handset performance',viewport:{width:854,height:393},
         first,moved,final,turnedRadians:turned,firstRelease:actual,realJumpMax:jump.max,screen,
-        frames:usable.length,p50Ms:usable[Math.floor(usable.length*.5)],p95Ms:usable[Math.floor(usable.length*.95)],
+        jumpAndVolume:overlap,frames:usable.length,readyFrames:raw.filter((f:any)=>f.ready).length,nonDrawFrames:raw.filter((f:any)=>f.ready&&f.draws===0).length,p50Ms:usable[Math.floor(usable.length*.5)],p95Ms:usable[Math.floor(usable.length*.95)],
         p99Ms:usable[Math.floor(usable.length*.99)],over50Ms:usable.filter((ms:number)=>ms>50).length,errors};
       await writeFile(resolve(outDir,'ordinary-mobile-touch-journey.json'),JSON.stringify(report,null,2));
       await page.screenshot({path:resolve(outDir,'formal-mobile-landscape-tour.png')});
       console.log('FORMAL_MOBILE_JOURNEY '+JSON.stringify(report));
       expect(Math.abs(turned)).toBeGreaterThanOrEqual(2*Math.PI);expect(final.ready&&final.pose.grounded).toBe(true);
       expect(final.domain).toBe('town');expect(final.draws).toBeGreaterThan(0);expect(errors).toEqual([]);
+      expect(overlap).toEqual({jumpOccluded:false,hit:true,volumeVisible:true,volumeFits:true});
     }
   }finally{await ctx.close();}
 });
