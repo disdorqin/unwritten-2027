@@ -7,7 +7,8 @@ import {createHash} from 'node:crypto';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar';
 import {createOriginalSkyCorePolicy} from '../../../src/client/engine/physics/original-sky-core';
-import {originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from '../../../src/client/engine/world/original-sky-east-link';
+import {LocalWalkSim} from '../../../src/client/engine/player/walk-sim';
+import {createOriginalSkyEastRimSupport,originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from '../../../src/client/engine/world/original-sky-east-link';
 import {createMountedPresenceSky} from '../../../tools/voxel-tavern/town-blockout/mounted-presence-sky';
 import {loadOriginalSkyEastSupport} from '../../../src/client/engine/physics/original-sky-east-support';
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
@@ -29,8 +30,8 @@ test('the exact authored sky bridge and receiving apron form a bounded pair rath
  const data=JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8'));
  const core=createOriginalSkyCorePolicy(data);
  let apronMounted=true;
- const [recovered]=createOriginalSkyCorePolicy(data,q=>originalSkyEastLinkOwnsRimFoot({...q,bridgeMounted:true,apronMounted,
-   hit:index.query({domainId:'sky',east:q.east,north:q.north,heightH:q.standH+.035,maxDrop:.07})})).providers('sky','original-sky-core-r1');
+ const rim=createOriginalSkyEastRimSupport(index,id=>id===originalSkyEastLinkPieces[0].chunkId||apronMounted);
+ const providers=createOriginalSkyCorePolicy(data,rim).providers('sky','original-sky-core-r1'),[recovered]=providers;
  const [old]=core.providers('sky','original-sky-core-r1');
  assert(core.supports(42.5,5),'original west anchor is still a real walkable foot');
  for(const e of [43.2,45,50,60,65,69,72,90,94.9,95.08,97]){
@@ -53,6 +54,15 @@ test('the exact authored sky bridge and receiving apron form a bounded pair rath
   }
   if(e===97)assert.equal(hit.chunkId,originalSkyEastLinkPieces[1].chunkId,'receiving terrain is the other exact owner');
  }
+ for(const p of providers)index.registerSurface(p);
+ const sim=new LocalWalkSim({east:42.6,north:-5,height:750},index);
+ const input={forward:1,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false};
+ sim.setDomainId('sky');sim.restoreHeading(Math.PI/2);
+ for(let k=0;k<510&&sim.pose.east<98;k++)sim.update(1/60,input);
+ assert(sim.pose.grounded&&sim.pose.east>=98,'production locomotion takes the authored treads, not the legacy flat selector: '+JSON.stringify(sim.pose));
+ sim.restoreHeading(3*Math.PI/2);
+ for(let k=0;k<510&&sim.pose.east>42.7;k++)sim.update(1/60,input);
+ assert(sim.pose.grounded&&sim.pose.east<=42.7,'production locomotion returns onto the original island: '+JSON.stringify(sim.pose));
 });
 
 test('the same immutable S pair accepts the real bridge stairs in both directions and no off-bridge flight',async()=>{
