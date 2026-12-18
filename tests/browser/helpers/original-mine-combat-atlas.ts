@@ -1,4 +1,6 @@
+import type {Page} from '@playwright/test';
 import type {P} from '../../world-v4/original-mine-route-survey';
+import {planOriginalPumpWalk} from './original-pump-walk';
 
 /** A route guide only. Every saved edge was measured with the original capsule;
  * it never moves the player or grants the server any runtime state. */
@@ -28,4 +30,19 @@ export function walkBetweenMineSites(atlas:MineRouteAtlas,source:P,target:string
   if(corner||!last||i===full.length-1||dist(last,p)>=1.6)path.push(p);
  }
  return {join:near[k]!,joinDistance:d,path};
+}
+
+/** The real walk, not the survey, certifies destination use. Joining the
+ * graph is also a real capsule check: the nearest point can be across a wall. */
+export async function approachOriginalMineSite(page:Page,atlas:MineRouteAtlas,source:P,target:string,
+  ordinaryWalk:(point:P,tolerance:number)=>Promise<void>){
+ const route=walkBetweenMineSites(atlas,source,target);
+ if(!route)throw Error('No certified original connector for '+target+' from '+JSON.stringify(source));
+ if(route.joinDistance>.10){
+  const join=await planOriginalPumpWalk(page,route.join,.12,.20,26,3200,1.1);
+  if(!join.length)throw Error('Actual capsule cannot join original route for '+target);
+  for(const p of join)await ordinaryWalk(p,.075);
+ }
+ for(let i=0;i<route.path.length;i++)await ordinaryWalk(route.path[i]!,i===0?.10:.075);
+ return route.path.length;
 }

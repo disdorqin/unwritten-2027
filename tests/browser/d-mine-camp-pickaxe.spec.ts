@@ -1,4 +1,7 @@
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
+import {continueOriginalMineCombat} from './helpers/original-mine-combat-circuit';
+import type {MineRouteAtlas} from './helpers/original-mine-combat-atlas';
+import {aimAtOriginalMineCreature} from './helpers/original-mine-snow-aim';
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -15,12 +18,13 @@ import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
+ const circuitMode=process.env.UW4_MINE_COMBAT_CIRCUIT;
  const snowNatural=process.env.UW4_MINE_SNOW_NATURAL==='1';
  const bendScout=process.env.UW4_MINE_BEND_SCOUT==='1';
  const zombieFollow=process.env.UW4_FIRST_MINE_ZOMBIE_FOLLOW==='1';
  const allWaterline=zombieFollow||process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
  const returnToSurface=process.env.UW4_FIRST_MINE_PUMP_SURFACE==='1';
- test.setTimeout(returnToSurface||allWaterline?540000:360000);
+ test.setTimeout(circuitMode==='full'?1100000:returnToSurface||allWaterline?540000:360000);
  const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
@@ -64,7 +68,10 @@ test('a player walks from the previously accepted first mine bed and claims the 
    text:document.getElementById('scene-interact')?.textContent};
  });
  const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='pickaxe');if(!r||r.closestMetres>=.23)throw Error('original pickaxe not reachable in support survey');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
- const route=bendScout?[]:JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[];
+ const build="import{buildOriginalMineCombatSchedule as load}from'./tests/world-v4/original-mine-combat-schedule.ts';console.log(JSON.stringify(await load()));";
+ const schedule=circuitMode?JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',build],
+  {encoding:'utf8',timeout:90000,maxBuffer:24*1024*1024})) as {routes:MineRouteAtlas;pickup:P[];members:string[]}:undefined;
+ const route=bendScout?[]:schedule?.pickup??(JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[]);
  if(!bendScout)expect(route.length).toBeGreaterThan(1);
  await page.setViewportSize({width:1280,height:800});
  const face=async(yaw:number)=>{
@@ -160,22 +167,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
    const view=(await snapshot()).filter(a=>a.hits>0).sort((a,b)=>
     Math.hypot(a.east-shelter.east,a.north-shelter.north)-Math.hypot(b.east-shelter.east,b.north-shelter.north));
    const targetActor=view[0]!;
-   for(let attempt=0;attempt<7;attempt++){
-    const aim=await page.evaluate(id=>{
-     const s=(window as any).__uw4Slice,p=s.sim.pose,e=s.host.app.root.findByTag('original-mine-creature:'+id)[0];
-     const m=e?.findComponents('render').flatMap((r:any)=>r.meshInstances??[]).filter((m:any)=>m.visible)
-      .sort((a:any,b:any)=>b.aabb.halfExtents.lengthSq()-a.aabb.halfExtents.lengthSq())[0];
-     const center=m?.aabb.center;if(!center)return;
-     const dx=center.x-p.east,dn=-center.z-p.north,yaw=Math.atan2(dx,dn)-p.yaw;
-     return {yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),pitch:Math.atan2(center.y-p.height-1.65,Math.hypot(dx,dn))-p.pitch};
-    },targetActor.id);
-    expect(aim,'rendered original actor for audiovisual aiming').toBeTruthy();
-    if(Math.abs(aim!.yaw)<.019&&Math.abs(aim!.pitch)<.019)break;
-    await page.mouse.move(640,400);await page.mouse.down();
-    await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-aim!.yaw/.002))),
-     400+Math.max(-330,Math.min(330,Math.round(aim!.pitch/.002))),{steps:4});
-    await page.mouse.up();
-   }
+   await aimAtOriginalMineCreature(page,targetActor.id);
    await expect(button).toContainText('投掷雪球',{timeout:8000});
    attempts.push({targetActor,pose:(await read())?.pose});
    await page.keyboard.press('e');
@@ -184,6 +176,12 @@ test('a player walks from the previously accepted first mine bed and claims the 
     {timeout:2200}).toBeGreaterThan(0).catch(()=>{});
    await page.screenshot({path:resolve(dir,'original-mine-snowball-firing-result.png')});
    expect(out.snowAfter?.some((r:any)=>r.phase==='defeated'&&r.hits===0)).toBe(true);
+   if(schedule){
+    out.circuit=[];
+    await continueOriginalMineCombat({page,atlas:schedule.routes,members:schedule.members,frame:async()=>(await read())!,
+     face,walk,save:async row=>{out.circuit.push(row);await writeFile(resolve(dir,'mine-camp-pickaxe.json'),JSON.stringify(out,null,2));}},circuitMode==='full');
+    await page.screenshot({path:resolve(dir,'original-mine-combat-circuit-final.png')});
+   }
    expect(out.errors).toEqual([]);expect(out.http).toEqual([]);return;
   }
   if(process.env.UW4_FIRST_MINE_STARDUST==='1'){
