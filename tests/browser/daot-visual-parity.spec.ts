@@ -95,7 +95,9 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         for(const layer of app.scene.layers.layerList){
           const culled=layer.getCulledInstances(cam.camera);
           for(const mesh of [...culled.opaque,...culled.transparent]){
-            if(results.has(mesh)||!mesh.visible||!mesh.aabb)continue;
+            // A prior cull list can retain disposed immediate/streamed draws.
+            // Only live meshes with a transform can be ablated.
+            if(results.has(mesh)||!mesh.visible||!mesh.mesh||!mesh.node)continue;
             const {center,halfExtents:h}=mesh.aabb;
             let a=0,b=11.7;
             for(const k of ['x','y','z'] as const){
