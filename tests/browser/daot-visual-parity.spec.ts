@@ -114,10 +114,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(restored.camera).toEqual(shown.camera);
       await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
       if (process.env.DAOT_WINDOW_SHADER_ABLATION !== '1') return;
-      const lightTerm = process.env.DAOT_WINDOW_LIGHT_TERM_ABLATION === '1';
-      const arms = lightTerm
-        ? ['hidden-control', 'black-emission', 'black-albedo-ambient', 'amber-albedo-ambient'] as const
-        : ['hidden-control', 'black-emission', 'blue-emission'] as const;
+      const arms = ['hidden-control', 'black-emission', 'blue-emission', 'black-albedo-ambient', 'amber-albedo-ambient'] as const;
       for (const arm of arms) {
         const receipt = await page.evaluate(async arm => {
           const s = (window as any).__uw4Slice, app = s.host.app, device = app.graphicsDevice;
