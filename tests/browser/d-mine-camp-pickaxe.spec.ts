@@ -3,10 +3,12 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
+import {prepareDeepMineAims} from './d-friend-first-mine';
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
  test.setTimeout(360000);
+ const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
  expect(url.hostname).toBe('127.0.0.1');expect(cookie).toMatch(/^unwritten_guest_v1=/);
@@ -26,6 +28,8 @@ test('a player walks from the previously accepted first mine bed and claims the 
   const s=(window as any).__uw4Slice;if(!s)return null;
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
+   rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
+   trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
    text:document.getElementById('scene-interact')?.textContent};
  });
  const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='pickaxe');if(!r||r.closestMetres>=.23)throw Error('original pickaxe not reachable in support survey');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
@@ -78,6 +82,30 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
+  if(continueToSecondShaft){
+   const aims=prepareDeepMineAims();
+   // Same authenticated guest and real first-mine inventory. Return to
+   // the bed's already certified fork before joining the existing shaft path.
+   const bed=route[0]!,start=aims[0]!;
+   expect(Math.hypot(bed.east-start.east,bed.north-start.north,bed.height-start.height)).toBeLessThan(.15);
+   for(const target of route.slice(0,-1).reverse())await walk(target);
+   for(const target of aims.slice(1))await walk(target);
+   out.upper=await read();
+   const mode=async()=>(await read())?.offers.find((a:any)=>a.kind==='lift'&&a.target==='underground/mine-2')?.mode;
+   const button=page.locator('#scene-interact');
+   await expect.poll(mode,{timeout:20000}).toMatch(/^(call|board)$/);
+   if(await mode()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
+   await expect.poll(mode,{timeout:40000}).toBe('board');
+   await expect(button).toContainText('乘坐升降笼');await button.click();
+   await expect.poll(async()=>(await read())?.arrival,{timeout:45000}).toBe('lift');
+   await expect(button).toContainText('确认受理抵达');await button.click();
+   await expect.poll(async()=>{
+    const x=await read();
+    return x?.domain==='underground/mine-2'&&x.rev===out.upper.rev+1&&x.ready&&x.pose.grounded&&x.pose.height===-140&&x.pump?.heldPickaxe===true;
+   },{timeout:45000}).toBe(true);
+   out.lower=await read();
+   await page.screenshot({path:resolve(dir,'second-shaft-with-original-pickaxe.png')});
+  }
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{out.final=await read().catch(()=>null);await writeFile(resolve(dir,'mine-camp-pickaxe.json'),JSON.stringify(out,null,2));}
 });
