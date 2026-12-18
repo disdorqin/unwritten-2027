@@ -251,7 +251,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     const active = domain === 'town' && worldReady && visible && hasEpoch;
     mount.enabled = active;
     overlay.style.display = active ? 'block' : 'none';
-    if (!hasEpoch) { epochDiscontinuity = true; countdown.textContent = ''; return; }
+    if (!hasEpoch) { epochDiscontinuity = true; fireworks.suspendSpatialAudio(); countdown.textContent = ''; return; }
     previousEpoch = authoritativeEpoch;
     authoritativeEpoch = epochMs!;
     const beijingDay = Math.floor((epochMs! + BEIJING_OFFSET_MS) / DAY_MS);

@@ -164,13 +164,15 @@ test('four spatial finale layers coexist around the plaza under the shared 26k p
 
 test('spatial crackle bus waits for a running gesture context and bounds panned burst voices', () => {
   const pans: number[] = [], started: number[] = [];
+  let stopped = 0;
+  const gains: { value: number }[] = [];
   const param = () => ({ value: 0, setValueAtTime(value: number) { this.value = value; },
-    setTargetAtTime(value: number) { this.value = value; }, exponentialRampToValueAtTime(value: number) { this.value = value; } });
+    setTargetAtTime(value: number) { this.value = value; }, cancelScheduledValues() {}, exponentialRampToValueAtTime(value: number) { this.value = value; } });
   const node = () => ({ connect() { return this; }, disconnect() {}, gain: param(), pan: param(), Q: param(), frequency: param(),
     threshold: param(), knee: param(), ratio: param(), attack: param(), release: param(),
-    start(at: number) { started.push(at); }, stop() {}, onended: null as (() => void) | null, buffer: null as AudioBuffer | null, loop: false });
+    start(at: number) { started.push(at); }, stop(at?: number) { if (at === undefined) stopped++; }, onended: null as (() => void) | null, buffer: null as AudioBuffer | null, loop: false });
   const context = { state: 'suspended', currentTime: 100, sampleRate: 8_000, destination: {},
-    createDynamicsCompressor: node, createGain: node, createBiquadFilter: node,
+    createDynamicsCompressor: node, createGain() { const g = node(); gains.push(g.gain); return g; }, createBiquadFilter: node,
     createStereoPanner() { const p = node(); const set = p.pan.setValueAtTime.bind(p.pan); p.pan.setValueAtTime = (v: number) => { pans.push(v); set(v); }; return p; },
     createBuffer(_channels: number, length: number) { const data = new Float32Array(length); return { getChannelData: () => data } as unknown as AudioBuffer; },
     createBufferSource: node } as unknown as AudioContext;
@@ -184,6 +186,26 @@ test('spatial crackle bus waits for a running gesture context and bounds panned 
   assert.equal(started.length, 6, 'burst scheduler caps starts per 100 ms');
   assert.equal(bus.activeVoices, 6);
   assert.deepEqual(pans, events.slice(0, 6).map(event => event.pan));
+  bus.setSettings({ muted: false, volume: 25 });
+  assert(Math.abs(gains[0]!.value - .07) < 1e-8);
+  bus.setSettings({ muted: true, volume: 25 });
+  assert.equal(gains[0]!.value, 0, 'mute cuts currently playing tails immediately');
+  assert.equal(stopped, 6);
+  bus.play(events);
+  assert.equal(started.length, 6);
+  bus.setSettings({ muted: false, volume: 25 });
+  bus.play(events.slice(0, 1));
+  assert.equal(started.length, 6, 'unmute cannot reset the burst rate cap');
+  (context as unknown as { currentTime: number }).currentTime = 100.12;
+  bus.play(events.slice(0, 1));
+  assert.equal(started.length, 7);
+  bus.setAudible(false);
+  assert.equal(gains[0]!.value, 0);
+  assert.equal(stopped, 7, 'hidden/out-of-domain cancels already scheduled crackles');
+  bus.play(events);
+  assert.equal(started.length, 7);
+  bus.setAudible(true);
+  assert.equal(started.length, 7, 'return does not replay old bursts');
   bus.destroy(); assert.equal(bus.activeVoices, 0);
 });
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {

@@ -394,7 +394,8 @@ export function createCeremonyFireworks(
       bedThrough = ceremonyTime;
     } else bedThrough = undefined;
     audio.play(visible ? sounds : []);
-    spatialAudio.play(visible ? firecrackers : []);
+    spatialAudio.setAudible(visible);
+    if (visible) spatialAudio.play(firecrackers);
     const musicLevel = ceremonyTime >= -10 && ceremonyTime < 30 ? .3 : 1;
     audio.music(visible ? ceremonyTime : undefined, musicLevel);
     pointSprites?.flush();
@@ -402,7 +403,8 @@ export function createCeremonyFireworks(
 
   return {
     accept, draw,
-    mountSettings(parent: HTMLElement) { audio.mountSettings(parent); },
+    mountSettings(parent: HTMLElement) { audio.mountSettings(parent, spatialAudio.setSettings); },
+    suspendSpatialAudio() { spatialAudio.setAudible(false); },
     destroy() { if (disposed) return; disposed = true; tracks.length = 0; pointSprites?.destroy(); spatialAudio.destroy(); },
     activeTracks() { return tracks.length; },
     activeAudioVoices() { return spatialAudio.activeVoices; },

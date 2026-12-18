@@ -6,17 +6,9 @@ export type SpatialFirecracker = {
   layer: 'fountain' | 'roof-fan' | 'sky-flower' | 'mountain-willow';
 };
 
-const settingsKey = 'unwritten.fireworks-audio.v1';
 const maxVoices = 12;
 const maxStartsPerTenth = 6;
-
-function audioSettings() {
-  try {
-    const value = JSON.parse(localStorage.getItem(settingsKey) ?? 'null');
-    return { muted: value?.muted === true, volume: Number.isFinite(value?.volume)
-      ? Math.max(0, Math.min(100, value.volume)) / 100 : 1 };
-  } catch { return { muted: false, volume: 1 }; }
-}
+type SoundSettings = Readonly<{ muted: boolean; volume: number }>;
 
 function random(seed: number) {
   let x = seed >>> 0;
@@ -31,15 +23,39 @@ export function createFinaleAudio(getContext: () => AudioContext | undefined) {
   let graph: Graph | undefined;
   const active = new Set<AudioBufferSourceNode>();
   const starts = new Map<number, number>();
-  let destroyed = false;
+  let destroyed = false, audible = true;
+  let settings: SoundSettings = { muted: false, volume: 100 };
+  const level = () => audible && !settings.muted ? Math.max(0, Math.min(100, settings.volume)) * .0028 : 0;
+  function syncLevel() {
+    if (!graph) return;
+    const now = graph.context.currentTime;
+    graph.master.gain.cancelScheduledValues(now);
+    if (level() === 0) graph.master.gain.setValueAtTime(0, now);
+    else graph.master.gain.setTargetAtTime(level(), now, .045);
+  }
+  function stopVoices() {
+    for (const source of active) { try { source.stop(); } catch { /* already ended */ } }
+    active.clear();
+  }
+  function setAudible(value: boolean) {
+    if (audible === value) return;
+    audible = value;
+    if (!value) stopVoices();
+    syncLevel();
+  }
+  function setSettings(value: SoundSettings) {
+    settings = { muted: value.muted, volume: Number.isFinite(value.volume) ? value.volume : 100 };
+    if (level() === 0) stopVoices();
+    syncLevel();
+  }
 
   function ensureGraph(context: AudioContext) {
     if (graph?.context === context) return graph;
-    if (graph && graph.context !== context) { graph.master.disconnect(); graph.compressor.disconnect(); graph = undefined; }
+    if (graph && graph.context !== context) { stopVoices(); starts.clear(); graph.master.disconnect(); graph.compressor.disconnect(); graph = undefined; }
     const compressor = context.createDynamicsCompressor();
     compressor.threshold.value = -18; compressor.knee.value = 18; compressor.ratio.value = 8;
     compressor.attack.value = .004; compressor.release.value = .18;
-    const master = context.createGain(); master.gain.value = 1; master.connect(compressor).connect(context.destination);
+    const master = context.createGain(); master.gain.value = level(); master.connect(compressor).connect(context.destination);
     const noise = context.createBuffer(1, Math.max(1, Math.floor(context.sampleRate * .48)), context.sampleRate);
     const samples = noise.getChannelData(0), next = random(0x7134a91);
     for (let i = 0; i < samples.length; i++) samples[i] = next() * 2 - 1;
@@ -48,13 +64,10 @@ export function createFinaleAudio(getContext: () => AudioContext | undefined) {
   }
 
   function play(events: readonly SpatialFirecracker[]) {
-    if (destroyed || !events.length) return;
+    if (destroyed || !events.length || level() <= 0) return;
     const context = getContext();
     if (!context || context.state !== 'running') return;
-    const settings = audioSettings();
-    if (settings.muted || settings.volume <= 0) return;
     const audio = ensureGraph(context), now = context.currentTime;
-    audio.master.gain.setTargetAtTime(settings.volume * .28, now, .045);
     for (const [bucket, count] of starts) if (bucket < Math.floor(now * 10) - 1 || count === 0) starts.delete(bucket);
     for (const event of events) {
       const at = now + Math.max(0, event.at), bucket = Math.floor(at * 10);
@@ -93,10 +106,9 @@ export function createFinaleAudio(getContext: () => AudioContext | undefined) {
   function destroy() {
     if (destroyed) return;
     destroyed = true;
-    for (const source of active) { try { source.stop(); } catch { /* already ended */ } }
-    active.clear(); starts.clear();
+    stopVoices(); starts.clear();
     graph?.master.disconnect(); graph?.compressor.disconnect(); graph = undefined;
   }
 
-  return { play, destroy, get activeVoices() { return active.size; } };
+  return { play, destroy, setAudible, setSettings, get activeVoices() { return active.size; } };
 }
