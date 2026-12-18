@@ -106,6 +106,7 @@ import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createOriginalSummitDockScene} from './world/original-summit-dock-scene';
+import {createOriginalSummitWingScene} from './world/original-summit-wing-scene';
 import {streetLampNight} from './world/original-street-lamps';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
@@ -776,7 +777,7 @@ async function main(): Promise<void> {
     let worldGroundReady = false;
     const groundTrace: unknown[] = [];
     let lastTraceHeight: number | undefined;
-    let passportProgress:SummitPassportProgress|undefined;
+    let passportProgress:SummitPassportProgress|undefined,passportReadAt=0,passivePassportRead=false;
     let groundingMode: HostGroundingMode = 'unresolved';
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
     let streamElapsedSeconds = 0;
@@ -1056,6 +1057,8 @@ async function main(): Promise<void> {
     }
     const originalSummitDocks=createOriginalSummitDockScene(host.app,containers,support,e=>say(state,'原山顶缆车站台未就绪：'+String(e)));
     host.deferCleanup(originalSummitDocks.destroy);
+    const originalSummitWing=createOriginalSummitWingScene(host.app,containers,support,e=>say(state,'原山顶雪翼架未就绪：'+String(e)));
+    host.deferCleanup(originalSummitWing.destroy);
     const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
     let cabinNight=false,cabinWasVisible=false;
     const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
@@ -1159,6 +1162,7 @@ async function main(): Promise<void> {
         const passport=readSummitPassportReply(event);
         if(passport){
           passportProgress=passport.progress;
+          if(passivePassportRead&&passport.action==='status'){passivePassportRead=false;return;}
           say(state,passport.result==='ok'?'护照进度已由服务端确认。':'护照请求未受理：'+passport.result);
           return;
         }
@@ -1661,6 +1665,7 @@ async function main(): Promise<void> {
       }
       const passport=passportOffer();
       if(passport){
+        passivePassportRead=false;
         if(!presence.sendSummitPassport(passport[1]))say(state,'连接未就绪，护照请求未发送。');
         return true;
       }
@@ -2509,6 +2514,14 @@ async function main(): Promise<void> {
       }
       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
       if(frame%6===0)originalSummitDocks.update(showCabins&&presence.currentDomain==='summit'&&(worldGroundReady||cabin)?cabin??pose:undefined,streetLampNight(presence.townEnvironment)===true);
+      if(frame%6===0){
+        const foot=presence.currentDomain==='summit'&&worldGroundReady&&!presence.legacyTransportLocked?pose:undefined;
+        originalSummitWing.update(foot,passportProgress?.snowWingClaimed===true);
+        const t=performance.now();
+        if(foot?.grounded&&passportProgress?.snowWingClaimed===undefined&&t>passportReadAt&&Math.abs(foot.height-800)<2&&Math.hypot(foot.east-366.62,foot.north-1692.10)<28){
+          passportReadAt=t+5000;passivePassportRead=presence.sendSummitPassport('status');
+        }
+      }
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
       const ferryView=presence.undergroundFerry;
       const ferryFoot=presence.currentDomain===secondShaftDomain?syncOriginalFerryArt(loader.getSlot(originalFerryChunk)?.mounted?.roots,ferryView):undefined;

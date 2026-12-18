@@ -1,3 +1,4 @@
+import {originalWingRackFrameBlocks} from '../../../src/shared/original-summit-wing-frame';
 import type {A32CanonicalWire} from './town-a32-canonical-wire';
 import { Box3, Group, Vector3, type BufferGeometry, type Mesh } from 'three';
 import { createMainSummitBlock, mainSummitLayout } from './main-summit-block';
@@ -306,6 +307,7 @@ export function createTownD2R30ProductionHost(options: TownD2ProductionHostOptio
     // workshop walls all block a walking player, not just the cable audit.
     if(assembly.northWall?.blocked(east,north,height,radius,bodyHeight))return true;
     if(east>=48&&east<=71&&north>=996&&north<=1021&&registrationBoxes.some(b=>height+.025<b.max[1]!&&height+bodyHeight-.025>b.min[1]!&&Math.hypot(Math.max(b.min[0]!-east,east-b.max[0]!,0),Math.max(b.min[2]!+north,-north-b.max[2]!,0))<radius))return true;
+    if(registrationBoxes.length&&originalWingRackFrameBlocks(east+300,north+676,height,radius,bodyHeight))return true;
     return cablePackage?.blocked(east,north,height,radius,bodyHeight)===true;
   }
 

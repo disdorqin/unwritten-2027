@@ -106,6 +106,10 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes,/^no-cache$/);
     assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
   }
+  const wingRack=JSON.parse(source('src/shared/original-summit-wing-frame.json'));
+  const rackSource=source('assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb');
+  assert.equal(sha256(rackSource),wingRack.sha256);assert.equal(rackSource.length,wingRack.bytes);
+  await exact(wingRack.uri,/^model\/gltf-binary\b/i,rackSource,/^no-cache$/);
   const farCable='/models/world-v4/legacy/original-front-cable-far.glb';
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
   const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));
