@@ -17,12 +17,13 @@ export function originalFerrySelection(){
  instances:[{assetId,instanceId:originalFerryRoot,domainId,chunkId,transform:{position:[initial.east,initial.north,initial.height],rotation:[0,0,Math.sin(frame.yaw/2),Math.cos(frame.yaw/2)],scale:[1,1,1]}}]}]};
  return {registry,visualDependencies:new Map<string,readonly VerifiedVisualPin[]>([[p.uri,[p]]])};
 }
-type Part={setLocalEulerAngles(x:number,y:number,z:number):unknown;light?:{enabled:boolean}|null};
-type Root={name:string;enabled:boolean;setLocalPosition(x:number,y:number,z:number):unknown;findByName(name:string):Part|null};
-const parts=new WeakMap<Root,{pole:Part|null;lamp:Part['light']}>();
+type Part={setLocalEulerAngles(x:number,y:number,z:number):unknown};
+type Lamp={enabled:boolean;entity:{name:string}};
+type Root={name:string;enabled:boolean;setLocalPosition(x:number,y:number,z:number):unknown;findByName(name:string):Part|null;findComponents?(name:'light'):readonly Lamp[]};
+const parts=new WeakMap<Root,{pole:Part|null;lamp:Lamp|undefined}>();
 function ferryParts(boat:Root){
  let found=parts.get(boat);
- if(!found){found={pole:boat.findByName('single-pole-ferry/pole-pivot'),lamp:boat.findByName('single-pole-ferry/only-real-light')?.light};parts.set(boat,found);}
+ if(!found){found={pole:boat.findByName('single-pole-ferry/pole-pivot'),lamp:boat.findComponents?.('light').find(l=>l.entity.name==='single-pole-ferry/only-real-light')};parts.set(boat,found);}
  return found;
 }
 export function syncOriginalFerryArt(roots:readonly Root[]|undefined,v:FerryView|undefined){
