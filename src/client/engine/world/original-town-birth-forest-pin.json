@@ -1,0 +1,76 @@
+{
+  "pin": {
+    "uri": "/models/world-v4/legacy/original-town-birth-forest.glb",
+    "sha256": "3564950b359522b7f5eb2daaa29940da7c16ac8c230eb93e4a320a773a2f7f33",
+    "bytes": 150668
+  },
+  "source": {
+    "referenceA": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+    "canonicalB": "f070aa92b357ef4ce3db797404ece5d27d3f6815",
+    "builder": "tools/voxel-tavern/town-blockout/forest-density.ts",
+    "authorityInput": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+    "counterfactualA": "A-equivalent call inputs, not captured A pixels: reset lot 70:229 and omit mascot reserve",
+    "authoredSeed": 47831
+  },
+  "cells": {
+    "west": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "east": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "cellSizeM": 96,
+  "alwaysWideBeyondM": 26,
+  "referencePoseEN": [
+    223,
+    180
+  ],
+  "report": {
+    "A": {
+      "trees": 982,
+      "west": {
+        "trunks": 428,
+        "crowns": 395,
+        "snow": 395,
+        "stones": 64
+      },
+      "east": {
+        "trunks": 448,
+        "crowns": 323,
+        "snow": 323,
+        "stones": 60
+      }
+    },
+    "B": {
+      "trees": 987,
+      "west": {
+        "trunks": 447,
+        "crowns": 453,
+        "snow": 453,
+        "stones": 67
+      },
+      "east": {
+        "trunks": 466,
+        "crowns": 305,
+        "snow": 305,
+        "stones": 84
+      }
+    }
+  },
+  "proofScope": "Only four birth-view wide-tier cells, cloned source instance matrices/linear colors, not all forest. V only; no traversal/support or authority changes, not default wired; real visual parity unverified."
+}
