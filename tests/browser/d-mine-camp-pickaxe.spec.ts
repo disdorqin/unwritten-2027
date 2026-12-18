@@ -104,8 +104,15 @@ test('a player walks from the previously accepted first mine bed and claims the 
    const plan="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='waterline');if(!r||r.closestMetres>=.23)throw Error('waterline stand not located in authoritative support');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
    const toStardust=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',plan],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[];
    expect(toStardust.length).toBeGreaterThan(1);
-   for(const p of route.slice(0,-1).reverse())await walk(p);
-   for(const p of toStardust.slice(1))await walk(p);
+   const retreat=route.slice(0,-1).reverse();
+   // Keep the certified pickaxe corner instead of cutting through its wall.
+   await walk(retreat[0]!,.065);
+   for(const p of retreat.slice(1))await walk(p);
+   for(let i=1;i<toStardust.length;i++){
+    const p=toStardust[i]!,a=toStardust[i-1]!,b=toStardust[i+1];
+    const bend=b&&Math.abs(Math.atan2(p.east-a.east,p.north-a.north)-Math.atan2(b.east-p.east,b.north-p.north))>.4;
+    await walk(p,bend?.070:.14);
+   }
    const faceOre=async(to:P)=>{const p=(await read())!.pose;await face(Math.atan2(to.east-p.east,to.north-p.north));};
    await faceOre(originalWaterlineSite.face);
    const button=page.locator('#scene-interact');
