@@ -1,6 +1,8 @@
 /** CPU-only extraction of the original forest banks in the birth north camera. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
 import {Color,Group,InstancedMesh,Matrix4} from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import './b-legacy-common.mjs'; // shared headless binary FileReader
@@ -38,10 +40,10 @@ function authoredForest(canonical:boolean){
   forest.setPanoramaAt(223,180);
   const wide=landscape.getObjectByName('Snow forest panorama');
   if(!wide?.visible)throw Error('expected authored birth panorama');
-  return {wide,count:forest.count};
+  return {wide,landscape,count:forest.count};
 }
 
-function select(parent:Group,wide:ReturnType<typeof authoredForest>['wide'],side:Side){
+function select(parent:Group,wide:ReturnType<typeof authoredForest>['wide'],side:Side,wanted=cells[side]){
   const m=new Matrix4(),rgb=new Color();
   const counts:Record<string,number>={},matrices=createHash('sha256'),colors=createHash('sha256');
   for(const child of wide.children){
@@ -52,7 +54,7 @@ function select(parent:Group,wide:ReturnType<typeof authoredForest>['wide'],side
       node.getMatrixAt(i,m);
       if(m.elements[0]===0&&m.elements[1]===0&&m.elements[2]===0)continue; // source hidden tier
       const cell=Math.floor(m.elements[12]!/96)+','+Math.floor(-m.elements[14]!/96);
-      if(cells[side].has(cell))keep.push(i);
+      if(wanted.has(cell))keep.push(i);
     }
     if(!keep.length)continue;
     const out=new InstancedMesh(node.geometry,node.material,keep.length);out.name=side+' '+node.name;
@@ -68,6 +70,48 @@ function select(parent:Group,wide:ReturnType<typeof authoredForest>['wide'],side
   return {counts,matrices:matrices.digest('hex'),colors:colors.digest('hex')};
 }
 
+async function buildCellAssets(write:boolean){
+  const b=authoredForest(true),pack=[];
+  const path='public/models/world-v4/legacy/original-town-birth-forest-cells';
+  const encode=async(owner:Group,name:string)=>{
+    const bytes=Buffer.from(await new GLTFExporter().parseAsync(owner,{binary:true}) as ArrayBuffer);
+    const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+    const instances:number[]=doc.nodes.filter((n:any)=>n.mesh!==undefined).map((n:any)=>{
+      const attrs=n.extensions?.EXT_mesh_gpu_instancing?.attributes;
+      if(!attrs||attrs._COLOR_0===undefined)throw Error('cell lost original forest instance colors');
+      return doc.accessors[attrs._COLOR_0].count;
+    });
+    const entry={uri:path.slice(6)+'/'+name+'.glb',bytes:bytes.length,sha256:sha(bytes),gzip:gzipSync(bytes).length,instances};
+    pack.push({file:path+'/'+name+'.glb',bytes});
+    return entry;
+  };
+  const compiled=[];
+  for(const side of ['west','east'] as const)for(const id of cells[side]){
+    const [x,n]=id.split(',').map(Number);
+    const name=side+'-'+x+'-'+n;
+    const detail=b.landscape.getObjectByName('Forest detailed cell ['+id+']') as Group|undefined;
+    if(!detail?.isGroup||!detail.children.length)throw Error('original detailed forest cell missing: '+id);
+    const wide=new Group(),near=new Group();
+    wide.name='Original wide bank cell '+id;near.name='Original detailed bank cell '+id;
+    select(wide,b.wide,side,new Set([id]));
+    const copy=detail.clone(true);copy.visible=true;near.add(copy);
+    const farPin=await encode(wide,name+'-wide'),nearPin=await encode(near,name+'-detail');
+    assert.deepEqual(farPin.instances,nearPin.instances);
+    compiled.push({id,side,x,n,far:farPin,near:nearPin});
+  }
+  const manifest={cellSizeM:96,nearBelowM:14,wideAboveM:26,sourceRevision:'f070aa92b357ef4ce3db797404ece5d27d3f6815',
+    sourceA:'dbd2c6e018a0fa989d333f3818a748050cdfc37b',sourceBuilder:'tools/voxel-tavern/town-blockout/forest-density.ts',
+    authorityInput:'tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts',cells:compiled};
+  if(write){
+    mkdirSync(path,{recursive:true});
+    for(const asset of pack)writeFileSync(asset.file,asset.bytes,{flag:'wx'});
+    writeFileSync('src/client/engine/world/original-town-birth-forest-cells-pin.json',JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+  }
+  console.log(JSON.stringify(manifest));
+}
+if(process.argv.includes('--inspect-cells')||process.argv.includes('--write-cells')){
+  await buildCellAssets(process.argv.includes('--write-cells'));
+}else{
 const a=authoredForest(false),b=authoredForest(true),candidate=new Group();
 candidate.name='Original town birth forest banks';
 const report={counterfactualA:{trees:a.count,west:select(new Group(),a.wide,'west'),east:select(new Group(),a.wide,'east')},
@@ -89,3 +133,4 @@ if(process.argv.includes('--verify')){
 }
 if(process.argv.includes('--emit-base64'))console.log(bytes.toString('base64'));
 else console.log(JSON.stringify(receipt));
+}
