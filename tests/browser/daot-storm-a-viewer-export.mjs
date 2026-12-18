@@ -33,6 +33,23 @@ const probe = `  // Daot diagnostic archive only; reads actual simulation and re
       sun:{color:sun.color.getHex(),intensity:sun.intensity,xyz:sun.position.toArray()},
     });
   }
+  // Capture the lamp pool selected by the ordinary update, not by the QA camera.
+  if (previewOptions.has('daotLightProbe') && ['127.0.0.1','localhost'].includes(location.hostname)) {
+    const token=Reflect.get(window,'__daotLampRequest');
+    if (typeof token==='number' && Number.isSafeInteger(token) && Reflect.get(window,'__daotLampA')?.token!==token) {
+      const lamps:{xyz:number[];intensity:number;range:number;decay:number;shadow:boolean}[]=[];
+      scene.traverseVisible(node=>{
+        if (node instanceof PointLight && node.intensity>0 && node.color.getHex()===0xffb469 && node.distance===13 && node.decay===2) {
+          lamps.push({xyz:node.getWorldPosition(new Vector3()).toArray(),intensity:node.intensity,
+            range:node.distance,decay:node.decay,shadow:node.castShadow});
+        }
+      });
+      Reflect.set(window,'__daotLampA',{token,lamps,walking,night:nightMode,ceremony:ceremonyState.phase,
+        fixedAuditClock:localLightingReview&&reviewNight!==undefined,epochMs:presence.serverNow(),dawnEpoch:weatherDawnEpoch,
+        weather:outdoorWeather,foot:[shedEast,shedNorth,shedFeet],
+        camera:{eye:camera.position.toArray(),rotation:camera.quaternion.toArray(),fov:camera.fov,near:camera.near,far:camera.far}});
+    }
+  }
 `;
 const exported = text.replace(anchor, () => anchor + probe);
 if (!check) writeFileSync(args[1], exported, { flag: 'wx' }); // Never overwrite an existing archive/runtime file.
