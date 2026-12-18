@@ -72,6 +72,7 @@ import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Vec3 } from 'playcan
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
 import {createOriginalTownLightTrail} from './world/original-town-light-trail';
+import {createOriginalFrontRepairArt} from './world/original-front-repair-art';
 import {createTerrainGrid} from '../../../tools/voxel-tavern/town-blockout/terrain';
 import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, legacyTownTerrainOwnedSources, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
@@ -428,6 +429,8 @@ async function main(): Promise<void> {
     secondShaftLamp.addComponent('light',{type:'omni',color:new Color(1,.86,.66),intensity:2.2,range:8,castShadows:false,layers:[LAYERID_WORLD]});
     host.app.root.addChild(secondShaftLamp);host.deferCleanup(()=>secondShaftLamp.destroy());
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+    const frontRepairArt=createOriginalFrontRepairArt(host.app,support);
+    host.deferCleanup(()=>frontRepairArt.destroy());
     host.deferCleanup(townEnvironmentHost.destroy);
     const fallingSnow=createOriginalTownSnowfall(host.app,()=>Math.min(1,(state.mobileQuality?.controller?.budget.particles.maxCount??originalSnowCapacity)/originalSnowCapacity));
     host.deferCleanup(fallingSnow.destroy);
@@ -1146,7 +1149,7 @@ async function main(): Promise<void> {
         }
       },
       onAnnounce: text => say(state, text),
-      onCableLineChanged:line=>{if(line===2)upperParts?.present(presence.getCableLineState(2));},
+      onCableLineChanged:line=>{if(line===1)frontRepairArt.present(presence.getCableLineState(1));else upperParts?.present(presence.getCableLineState(2));},
       onEvent: event => {
         if(event.kind==='fireworks'&&plazaShow.accept(event,presence.cableServerNow()??Date.now()))return;
         const passport=readSummitPassportReply(event);
@@ -2524,6 +2527,7 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
+      if(frame%6===0)frontRepairArt.sync(originalTownActive&&worldGroundReady&&!recoveringAuthority&&!document.hidden,pose);
       const showStampMarkers=originalTownActive&&worldGroundReady&&!recoveringAuthority&&!document.hidden;
       if(showStampMarkers&&!stampMarkers&&!stampMarkersFailed){
         try{stampMarkers=createOriginalTownStampMarkers(host.app,trailGrid.heightAt,trailStorage);}catch(e){stampMarkersFailed=true;say(state,'原盖戳牌显示未就绪：'+String(e));}
