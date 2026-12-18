@@ -114,7 +114,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(restored.camera).toEqual(shown.camera);
       await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
       if (process.env.DAOT_WINDOW_SHADER_ABLATION !== '1') return;
-      for (const arm of ['hidden-control', 'black-emission', 'blue-emission'] as const) {
+      const lightTerm = process.env.DAOT_WINDOW_LIGHT_TERM_ABLATION === '1';
+      const arms = lightTerm
+        ? ['hidden-control', 'black-emission', 'black-albedo-ambient', 'amber-albedo-ambient'] as const
+        : ['hidden-control', 'black-emission', 'blue-emission'] as const;
+      for (const arm of arms) {
         const receipt = await page.evaluate(async arm => {
           const s = (window as any).__uw4Slice, app = s.host.app, device = app.graphicsDevice;
           const gl = device.gl as WebGL2RenderingContext;
@@ -132,6 +136,14 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
             clone.emissiveVertexColor = false;
             clone.emissive.set(0, 0, arm === 'blue-emission' ? 1 : 0);
             clone.emissiveIntensity = arm === 'blue-emission' ? 1 : 0;
+            if (arm === 'black-albedo-ambient' || arm === 'amber-albedo-ambient') {
+              clone.diffuse.set(0, 0, 0);
+              clone.ambient.set(0, 0, 0);
+              if (arm === 'amber-albedo-ambient') {
+                clone.emissive.set(213 / 255, 145 / 255, 84 / 255);
+                clone.emissiveIntensity = 1;
+              }
+            }
             clone.update();
           }
           const calls: unknown[] = [];
@@ -153,7 +165,10 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
               gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, sample);
             }
             calls.push({ kind, n, emission: uniform('material_emissive'), intensity: uniform('material_emissiveIntensity'),
-              meshColor: uniform('mesh_color'), defaultRead, defaultDraw, rightPixel: defaultRead && defaultDraw ? [...sample] : null });
+              diffuse: uniform('material_diffuse'), ambient: uniform('material_ambient'), globalAmbient: uniform('light_globalAmbient'),
+              meshColor: uniform('mesh_color'), defaultRead, defaultDraw, rightPixel: defaultRead && defaultDraw ? [...sample] : null,
+              relatedUniforms: program ? Array.from({ length: Math.min(96, gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS)) }, (_, i) =>
+                gl.getActiveUniform(program, i)?.name).filter(name => name && /ambient|emiss|diffuse|mesh_color/i.test(name)) : [] });
           };
           const oldDrawElements = gl.drawElementsInstanced, oldDrawArrays = gl.drawArraysInstanced;
           const elementsOwn = Object.getOwnPropertyDescriptor(gl, 'drawElementsInstanced');
@@ -175,7 +190,9 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
               const timer = setTimeout(() => { app.off('frameend', onFrame); reject(Error('Shader diagnostic frame timeout')); }, 2000);
               app.once('frameend', onFrame);
             });
-            return { arm, count, calls, canvas };
+            const color = (c: { r: number; g: number; b: number }) => [c.r, c.g, c.b];
+            return { arm, count, calls, canvas, control: clone ? { diffuse: color(clone.diffuse), ambient: color(clone.ambient),
+              emission: color(clone.emissive), intensity: clone.emissiveIntensity } : null };
           } finally {
             if (elementsOwn) Object.defineProperty(gl, 'drawElementsInstanced', elementsOwn);
             else Reflect.deleteProperty(gl, 'drawElementsInstanced');
@@ -192,7 +209,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const id = 'diagnostic-pane-shader-' + arm;
         await writeFile(resolve(out, id + '.png'), bytes);
         captures.push({ id, camera: shown.camera, diagnostic: 'single-frame shader sentinel, match 28-instance calls against hidden control',
-          count: receipt.count, calls: receipt.calls, sha256: createHash('sha256').update(bytes).digest('hex') });
+          count: receipt.count, calls: receipt.calls, control: receipt.control, sha256: createHash('sha256').update(bytes).digest('hex') });
       }
     };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
