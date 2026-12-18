@@ -209,7 +209,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
   let bannerUntil = -Infinity;
   const audioDriver = createTownAudioDriverPrime(() => new AudioContext());
   let audio: AudioContext | undefined;
-  const fireworks = createCeremonyFireworks(app, groundHeightAt, () => audio);
+  const fireworks = createCeremonyFireworks(app, groundHeightAt, () => audio, mount);
   fireworks.mountSettings(audioSettings);
   const controls = audioSettings.firstElementChild as HTMLElement | null;
   if (controls) controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;';
@@ -279,11 +279,10 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     },
     destroy() {
       if (destroyed) return;
-      destroyed = true; mount.destroy(); overlay.remove();
+      destroyed = true; fireworks.destroy(); mount.destroy(); overlay.remove();
       window.removeEventListener('pointerdown', enableAudio);
       window.removeEventListener('keydown', enableAudio);
       cueListeners.clear();
-      fireworks.destroy();
       for (const item of owned) { item.mesh.destroy(); item.material.destroy(); item.texture.destroy(); }
       if (audio && audio.state !== 'closed') void audio.close().catch(() => {});
     },

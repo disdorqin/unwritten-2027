@@ -1,4 +1,8 @@
-import { Color, type AppBase } from 'playcanvas';
+import {
+  BLEND_ADDITIVE, CULLFACE_NONE, Color, Entity, Mesh, MeshInstance,
+  PRIMITIVE_TRIANGLES, SEMANTIC_ATTR1, SEMANTIC_COLOR, SEMANTIC_POSITION, ShaderMaterial,
+  type Application, type Entity as PcEntity,
+} from 'playcanvas';
 import {
   burstEchoes, burstEnd, burstLifetime, burstSparks, ceremonyCueOffsets, makeCeremonyScores,
   scorePeak, showFlightSeconds, showPointLimit,
@@ -13,14 +17,119 @@ type Track = { cue: CeremonyFireworksCue; at: number; score: VisualScore; previo
 type Lines = { outer: Float32Array; inner: Float32Array; rocket: Float32Array; capacity: number };
 const palette = { outer: new Color(), inner: new Color(), rocket: new Color(1, .94, .78) };
 const lineBuffer = (vertices: number) => new Float32Array(vertices * 3);
+const spriteShader = {
+  uniqueName: 'luna-original-ceremony-point-sprites-v1',
+  attributes: { vertex_position: SEMANTIC_POSITION, vertex_color: SEMANTIC_COLOR, vertex_attrib1: SEMANTIC_ATTR1 },
+  vertexGLSL: `
+    attribute vec3 vertex_position; attribute vec4 vertex_color; attribute vec3 vertex_attrib1;
+    uniform mat4 matrix_model; uniform mat4 matrix_viewProjection; uniform vec2 viewportSize;
+    varying vec4 vColor; varying vec2 vCorner;
+    void main() {
+      vec4 clipPosition = matrix_viewProjection * matrix_model * vec4(vertex_position, 1.0);
+      float size = clamp(vertex_attrib1.x * sqrt(105.0 / max(14.0, clipPosition.w)), 1.8, 15.0);
+      vCorner = vertex_attrib1.yz; vColor = vertex_color;
+      clipPosition.xy += vertex_attrib1.yz * (2.0 * size / viewportSize) * clipPosition.w;
+      gl_Position = clipPosition;
+    }`,
+  vertexWGSL: `
+    attribute vertex_position: vec3f; attribute vertex_color: vec4f; attribute vertex_attrib1: vec3f;
+    uniform matrix_model: mat4x4f; uniform matrix_viewProjection: mat4x4f; uniform viewportSize: vec2f;
+    varying vColor: vec4f; varying vCorner: vec2f;
+    @vertex fn vertexMain(input: VertexInput) -> VertexOutput {
+      var output: VertexOutput;
+      var clipPosition = uniform.matrix_viewProjection * uniform.matrix_model * vec4f(input.vertex_position, 1.0);
+      let size = clamp(input.vertex_attrib1.x * sqrt(105.0 / max(14.0, clipPosition.w)), 1.8, 15.0);
+      output.vCorner = input.vertex_attrib1.yz; output.vColor = input.vertex_color;
+      clipPosition = vec4f(clipPosition.xy + input.vertex_attrib1.yz * (2.0 * size / uniform.viewportSize) * clipPosition.w, clipPosition.zw);
+      output.position = clipPosition;
+      return output;
+    }`,
+  fragmentGLSL: `
+    #include "gammaPS"
+    #include "tonemappingPS"
+    varying vec4 vColor; varying vec2 vCorner;
+    void main() {
+      float d = length(vCorner) * 2.0;
+      float halo = 1.0 - smoothstep(0.2, 1.0, d);
+      float core = 1.0 - smoothstep(0.08, 0.43, d);
+      vec3 rgb = mix(vColor.rgb, vec3(1.0, 0.96, 0.84), core * 0.58);
+      gl_FragColor = vec4(gammaCorrectOutput(toneMap(rgb)), vColor.a * (halo * 0.41 + core * 0.59));
+    }`,
+  fragmentWGSL: `
+    #include "gammaPS"
+    #include "tonemappingPS"
+    varying vColor: vec4f; varying vCorner: vec2f;
+    @fragment fn fragmentMain(input: FragmentInput) -> FragmentOutput {
+      let d = length(input.vCorner) * 2.0;
+      let halo = 1.0 - smoothstep(0.2, 1.0, d);
+      let core = 1.0 - smoothstep(0.08, 0.43, d);
+      let rgb = mix(input.vColor.rgb, vec3f(1.0, 0.96, 0.84), core * 0.58);
+      var output: FragmentOutput;
+      output.color = vec4f(gammaCorrectOutput(toneMap(rgb)), input.vColor.a * (halo * 0.41 + core * 0.59));
+      return output;
+    }`,
+};
+
+function createPointSpriteBatch(app: Application, parent: PcEntity) {
+  const maxPoints = showPointLimit, maxVertices = maxPoints * 4, maxIndices = maxPoints * 6;
+  const positions = new Float32Array(maxVertices * 3), colors = new Float32Array(maxVertices * 4);
+  const styles = new Float32Array(maxVertices * 3), indices = new Uint32Array(maxIndices);
+  const corners = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]] as const;
+  for (let point = 0; point < maxPoints; point++) {
+    const v = point * 4, i = point * 6;
+    indices.set([v, v + 1, v + 2, v, v + 2, v + 3], i);
+    for (let c = 0; c < 4; c++) { const offset = (v + c) * 3; styles[offset + 1] = corners[c]![0]; styles[offset + 2] = corners[c]![1]; }
+  }
+  const mesh = new Mesh(app.graphicsDevice);
+  mesh.clear(true, true, maxVertices, maxIndices);
+  mesh.setPositions(positions, 3, maxVertices); mesh.setColors(colors, 4, maxVertices);
+  mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, maxVertices); mesh.setIndices(indices, maxIndices);
+  mesh.update(PRIMITIVE_TRIANGLES, false);
+  const material = new ShaderMaterial(spriteShader);
+  material.blendType = BLEND_ADDITIVE; material.depthWrite = false; material.cull = CULLFACE_NONE;
+  const viewport = new Float32Array([app.graphicsDevice.width, app.graphicsDevice.height]);
+  material.setParameter('viewportSize', viewport); material.update();
+  const entity = new Entity('luna-ceremony-fireworks');
+  const draw = new MeshInstance(mesh, material, entity); draw.cull = false;
+  entity.addComponent('render', { meshInstances: [draw], castShadows: false, receiveShadows: false });
+  parent.addChild(entity); entity.enabled = false;
+  let count = 0, disposed = false;
+  function append(x: number, y: number, z: number, color: Color, strength: number, radius: number) {
+    if (count >= maxPoints) throw new Error('Original ceremony fireworks exceed the verified point budget');
+    const v = count * 4, colorAlpha = Math.max(0, Math.min(1, strength));
+    for (let c = 0; c < 4; c++) {
+      const vertex = v + c, p = vertex * 3, rgba = vertex * 4, style = vertex * 3;
+      positions[p] = x; positions[p + 1] = y; positions[p + 2] = z;
+      colors[rgba] = color.r; colors[rgba + 1] = color.g; colors[rgba + 2] = color.b; colors[rgba + 3] = colorAlpha;
+      styles[style] = radius;
+    }
+    count++;
+  }
+  return {
+    append,
+    begin() { count = 0; },
+    flush() {
+      const activeVertices = count * 4, activeIndices = count * 6;
+      if (!activeVertices) { entity.enabled = false; mesh.primitive[0]!.count = 0; return; }
+      viewport[0] = app.graphicsDevice.width; viewport[1] = app.graphicsDevice.height;
+      material.setParameter('viewportSize', viewport);
+      mesh.setPositions(positions, 3, activeVertices); mesh.setColors(colors, 4, activeVertices);
+      mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, activeVertices); mesh.setIndices(indices, activeIndices);
+      mesh.update(PRIMITIVE_TRIANGLES, false); entity.enabled = true;
+    },
+    destroy() { if (disposed) return; disposed = true; entity.destroy(); material.destroy(); if (mesh.refCount < 1) mesh.destroy(); },
+    get count() { return count; },
+  };
+}
 
 /** PlayCanvas adapter for the authored 3.6 ceremony score. No Presence event is
  * synthesized: this is a deterministic visual cue on each client using the
  * already-authenticated shared environment epoch. */
 export function createCeremonyFireworks(
-  app: Pick<AppBase, 'drawLineArrays'>,
+  app: Application,
   groundHeightAt: (east: number, north: number) => number = () => 15,
   getAudioContext: () => AudioContext | undefined = () => undefined,
+  parent?: PcEntity,
 ) {
   const { scores } = makeCeremonyScores(groundHeightAt);
   const peak = scorePeak(Object.entries(scores).flatMap(([key, score]) => score.bursts.map(burst =>
@@ -32,6 +141,7 @@ export function createCeremonyFireworks(
     burstSparks(burst) * burstEchoes(burst))));
   const capacity = maxBurstSparks * 2;
   const lines: Lines = { outer: lineBuffer(capacity), inner: lineBuffer(capacity), rocket: lineBuffer(12), capacity };
+  const pointSprites = parent && !app.graphicsDevice.isNull ? createPointSpriteBatch(app, parent) : undefined;
   const dispatch = createCeremonyFireworksDispatch(showFlightSeconds);
   const audio = createFireworksAudio(getAudioContext, false);
   const tracks: Track[] = [];
@@ -59,6 +169,7 @@ export function createCeremonyFireworks(
       const u = Math.max(0, (age + showFlightSeconds - i * .025) / showFlightSeconds);
       const offset = i * 6;
       const px = x + (burst.x - x) * u * u, py = y + (burst.y - y) * u, pz = z + (burst.z - z) * u;
+      if (pointSprites) { pointSprites.append(px, py, pz, palette.rocket, (6 - i) / 6, 8 - i * .65); continue; }
       points[offset] = px; points[offset + 1] = py; points[offset + 2] = pz;
       points[offset + 3] = px; points[offset + 4] = py - .7; points[offset + 5] = pz;
     }
@@ -74,6 +185,8 @@ export function createCeremonyFireworks(
     const willow = burst.shape === 'willow' || brocade;
     const ring = burst.shape === 'ring' || burst.shape === 'double-ring';
     const trailSpacing = willow ? .105 : burst.shape === 'chrysanthemum' ? .03 : .055;
+    palette.outer.fromString(burst.outer); palette.inner.fromString(burst.inner);
+    const fade = Math.pow(Math.max(0, 1 - age / life), 1.28);
     for (let i = 0; i < count; i++) {
       const angle = i * 2.399963 + burst.x;
       const height = 1 - 2 * (i + .5) / count;
@@ -89,16 +202,21 @@ export function createCeremonyFireworks(
         if (t < 0 || t > life) continue;
         const spread = speed * (1 - Math.exp(-t * 1.52));
         const gravity = t * t * (brocade ? 2.6 : willow ? 2.1 : 1.15);
+        const px = burst.x + dx * spread, py = burst.y + dy * spread - gravity, pz = burst.z + dz * spread;
+        if (pointSprites) {
+          const intensity = Math.pow(1 - age / life, 1.28) * (1 - trail * .23);
+          const flicker = age < .35 || i % 4 !== 0 || Math.sin(i * 8 + age * 24) > -.43 ? 1 : .3;
+          pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer, intensity * flicker, trail ? 4.7 : 7.8);
+          continue;
+        }
         const points = inner ? lines.inner : lines.outer;
         const index = (inner ? innerLength : outerLength) * 3;
-        const px = burst.x + dx * spread, py = burst.y + dy * spread - gravity, pz = burst.z + dz * spread;
         points[index] = px; points[index + 1] = py; points[index + 2] = pz;
         points[index + 3] = px - dx * .10; points[index + 4] = py - dy * .10; points[index + 5] = pz - dz * .10;
         if (inner) innerLength += 2; else outerLength += 2;
       }
     }
-    palette.outer.fromString(burst.outer); palette.inner.fromString(burst.inner);
-    const fade = Math.pow(Math.max(0, 1 - age / life), 1.28);
+    if (pointSprites) return;
     palette.outer.r *= fade; palette.outer.g *= fade; palette.outer.b *= fade;
     palette.inner.r *= fade; palette.inner.g *= fade; palette.inner.b *= fade;
     if (outerLength) app.drawLineArrays(lines.outer.subarray(0, outerLength * 3) as unknown as number[], palette.outer);
@@ -107,6 +225,7 @@ export function createCeremonyFireworks(
 
   function draw(now: number, visible: boolean, reducedMotion = false, listener = { x: 224, y: 13.7, z: -188 }) {
     if (disposed || !Number.isFinite(now)) return;
+    pointSprites?.begin();
     const sounds: FireworksSoundEvent[] = [];
     const eveYear = ceremonyEveYear(now, 480);
     const ceremonyTime = (now - ceremonyMidnight(eveYear, 480)) / 1000;
@@ -145,12 +264,13 @@ export function createCeremonyFireworks(
     audio.play(visible ? sounds : []);
     const musicLevel = ceremonyTime >= -10 && ceremonyTime < 30 ? .3 : 1;
     audio.music(visible ? ceremonyTime : undefined, musicLevel);
+    pointSprites?.flush();
   }
 
   return {
     accept, draw,
     mountSettings(parent: HTMLElement) { audio.mountSettings(parent); },
-    destroy() { disposed = true; tracks.length = 0; },
+    destroy() { disposed = true; tracks.length = 0; pointSprites?.destroy(); },
     activeTracks() { return tracks.length; },
     cueOffsets: ceremonyCueOffsets,
   };

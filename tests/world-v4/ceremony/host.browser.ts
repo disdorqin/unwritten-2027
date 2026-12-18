@@ -25,6 +25,18 @@ async function runCeremonyHostBrowser() {
       frame(host, epochMs, clientA.domain ?? 'town', clientA.visible ?? true);
       secondHost.update({ epochMs, domain: 'town', worldReady: true, visible: true, dt: 1 / 60 });
     };
+    const phase = (epochMs: number, expected: string) => {
+      both(epochMs);
+      check(host.state()?.phase === expected, `first client phase mismatch at ${new Date(epochMs).toISOString()}`);
+      check(secondHost.state()?.phase === expected, `second client phase mismatch at ${new Date(epochMs).toISOString()}`);
+    };
+    phase(beijing(2026, 12, 30, 23, 59, 59), 'ordinary');
+    phase(beijing(2026, 12, 31, 0, 0, 0), 'standby');
+    phase(beijing(2026, 12, 31, 19, 59, 50), 'standby');
+    phase(beijing(2026, 12, 31, 20, 0, 0), 'mailbox');
+    phase(beijing(2026, 12, 31, 21, 30, 0), 'evening');
+    phase(beijing(2026, 12, 31, 23, 0, 0), 'converge');
+    phase(beijing(2026, 12, 31, 23, 50, 0), 'approach');
     both(beijing(2026, 12, 31, 23, 59, 49));
     check(townRoot.children.length === 1 && secondTownRoot.children.length === 1, 'ceremony root not mounted exactly once per client');
     check(document.querySelectorAll('[data-luna-ceremony="true"]').length === 2, 'countdown overlays missing/duplicated');
@@ -48,6 +60,9 @@ async function runCeremonyHostBrowser() {
     both(beijing(2027, 1, 1, 0, 0, 2)); // scheduled main show draws through PlayCanvas on both clients
     both(beijing(2027, 1, 1, 0, 0, 10));
     check(banner.hidden && banner.getBoundingClientRect().width===0 && banner.textContent === '', 'New Year banner chrome did not close after its authored nine-second hold');
+    phase(beijing(2027, 1, 1, 0, 0, 30), 'afterglow');
+    phase(beijing(2027, 1, 1, 0, 59, 59), 'afterglow');
+    phase(beijing(2027, 1, 1, 1, 0, 0), 'ordinary');
     return { clientALabels: townRoot.children[0]?.children.length ?? 0, clientBLabels: secondTownRoot.children[0]?.children.length ?? 0,
       overlayCount: document.querySelectorAll('[data-luna-ceremony="true"]').length, countdown: '10', cuesA: events, cuesB: secondEvents };
   } finally {

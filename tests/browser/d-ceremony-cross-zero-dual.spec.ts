@@ -5,22 +5,27 @@ import {resolve} from 'node:path';
 test('independent ordinary WS and POLL guests see the complete authored show at the server boundary',async({browser})=>{
  test.setTimeout(185000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
- const contexts=await Promise.all([browser.newContext({viewport:{width:1280,height:800}}),browser.newContext({viewport:{width:800,height:600}})]);
+ const contexts=await Promise.all([
+  browser.newContext({viewport:{width:1280,height:800},timezoneId:'Asia/Shanghai'}),
+  browser.newContext({viewport:{width:800,height:600},timezoneId:'America/Los_Angeles'}),
+ ]);
  const pages=await Promise.all(contexts.map(c=>c.newPage()));
- const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[]};
+ const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[],consoleErrors:[],http404:[]};
  const read=(page:Page)=>page.evaluate(()=>{
   const w=window as any,s=w.__uw4Slice,clock=s?.presence.townEnvironment;
   const root=document.querySelector('[data-luna-ceremony]'),count=root?.querySelector('[data-luna-cue=countdown]'),banner=root?.querySelector('[data-luna-cue=new-year]');
   return {time:clock?.epochMs,id:s?.presence.id,transport:s?.presence.transportKind,release:s?.startupViewGate,domain:s?.presence.currentDomain,
    vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,bannerWidth:banner?.getBoundingClientRect().width,shown:banner instanceof HTMLElement&&!banner.hidden&&!!banner.textContent?.trim(),
-   traces:w.__ceremonyObserved??[],bursts:w.__ceremonyBursts??{},audio:w.__ceremonyAudio??[]};
+   traces:w.__ceremonyObserved??[],bursts:w.__ceremonyBursts??{},audio:w.__ceremonyAudio??[],spriteProbe:w.__ceremonySpriteProbe};
  });
  try{
   for(const p of pages){
    p.on('pageerror',e=>log.errors.push(String(e)));
+   p.on('console',m=>{if(m.type()==='error')log.consoleErrors.push({text:m.text(),location:m.location()});});
+   p.on('response',r=>{if(r.status()===404)log.http404.push({url:r.url(),status:r.status()});});
    await p.addInitScript(()=>{
     const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[];
-    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;
+    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;w.__ceremonySpriteProbe=null;
     const zero=Date.parse('2027-01-01T00:00:00+08:00');
     const Audio=w.AudioContext;
     if(Audio){
@@ -36,16 +41,19 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
      };
     }
     function observeRender(){
-     const app=w.__uw4Slice?.host.app;if(!app){if(performance.now()<40000)requestAnimationFrame(observeRender);return;}
-     const original=app.drawLineArrays;
-     app.drawLineArrays=function(positions:ArrayLike<number>,...args:unknown[]){
-      const t=w.__uw4Slice?.presence.townEnvironment?.epochMs;
-      if(positions.length>36&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
-       const sec=String(Math.floor((t-zero)/1000));
-       bursts[sec]=Math.max(bursts[sec]??0,positions.length/3);
-      }
-      return original.call(this,positions,...args);
-     };
+     const app=w.__uw4Slice?.host.app,t=w.__uw4Slice?.presence.townEnvironment?.epochMs;
+     const renderer=app?.root?.findByName?.('luna-ceremony-fireworks');
+     const indices=renderer?.render?.meshInstances?.[0]?.mesh?.primitive?.[0]?.count??0;
+     if(indices>384&&!w.__ceremonySpriteProbe){
+      const mesh=renderer.render.meshInstances[0].mesh,color=new Float32Array(8),style=new Float32Array(6);
+      mesh.getColors(color);mesh.getVertexStream('ATTR1',style);
+      w.__ceremonySpriteProbe={color:Array.from(color),style:Array.from(style)};
+     }
+     if(indices>384&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
+      const sec=String(Math.floor((t-zero)/1000));
+      bursts[sec]=Math.max(bursts[sec]??0,indices/6);
+     }
+     requestAnimationFrame(observeRender); // server-time replay can outlast wall-clock estimates
     }
     observeRender();
     let old='';
@@ -54,13 +62,15 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
      const count=screen.querySelector('[data-luna-cue=countdown]')?.textContent??'',banner=screen.querySelector<HTMLElement>('[data-luna-cue=new-year]')??undefined;
      const shown=!!banner&&!banner.hidden&&!!banner.textContent,sample=JSON.stringify({count,shown});
      if(old===sample)return;old=sample;
-     if(rows.length<60)rows.push({count,shown,authoritative:(window as any).__uw4Slice?.presence.townEnvironment?.epochMs});
+     if(rows.length<100)rows.push({count,shown,authoritative:(window as any).__uw4Slice?.presence.townEnvironment?.epochMs});
     }).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
    });
   }
   await pages[1]!.routeWebSocket(/\/presence$/,ws=>ws.close());
   await Promise.all(pages.map((p,i)=>p.goto('/?name=Rehearsal-'+(i+1)+'&backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'})));
   await Promise.all(pages.map((p,i)=>expect.poll(async()=>{const a=await read(p);return a.release==='released'&&a.domain==='town'&&a.transport===(i?'poll':'ws');},{timeout:45000}).toBe(true)));
+  expect(await Promise.all(pages.map(p=>p.evaluate(()=>Intl.DateTimeFormat().resolvedOptions().timeZone))))
+   .toEqual(['Asia/Shanghai','America/Los_Angeles']);
   const before=await Promise.all(pages.map(read));
   expect(before[0]!.id).not.toBe(before[1]!.id);
   expect(before.map(x=>x.bannerWidth)).toEqual([0,0]); // no empty banner chrome outside its cue
@@ -85,6 +95,8 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   expect(Math.abs(log.clients[0].time-log.clients[1].time)).toBeLessThan(1800);
   await Promise.all(pages.map(async(p,i)=>{
    await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
+   await expect.poll(async()=>(await read(p)).time,{timeout:20000}).toBeGreaterThan(midnight+9_000);
+   await p.screenshot({path:resolve(dir,'ceremony-fireworks-peak-'+i+'.png')});
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
    await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
    const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
@@ -100,6 +112,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    expect(s.audio.some((n:number)=>n>=0)).toBe(true);
   }));
   expect(log.errors).toEqual([]);
+  expect(log.consoleErrors.filter((x:any)=>/shader program|shader compilation/i.test(x.text))).toEqual([]);
  }finally{
   log.end=await Promise.all(pages.map(p=>read(p).catch(()=>null)));
   await writeFile(resolve(dir,'ceremony-cross-zero-dual.json'),JSON.stringify(log,null,2));
