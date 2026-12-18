@@ -39,6 +39,14 @@ async function runCeremonyHostBrowser() {
     phase(beijing(2026, 12, 31, 23, 50, 0), 'approach');
     both(beijing(2026, 12, 31, 23, 59, 49));
     check(townRoot.children.length === 1 && secondTownRoot.children.length === 1, 'ceremony root not mounted exactly once per client');
+    const labelsA = townRoot.children[0]!.children, labelsB = secondTownRoot.children[0]!.children;
+    for (const [client, labels] of [['A', labelsA], ['B', labelsB]] as const) {
+      check(labels.length === 9, `client ${client} did not mount the opening board and all eight couplet faces`);
+      check(labels.filter(label => label.name.includes(':board:')).length === 1, `client ${client} opening board count`);
+      check(labels.filter(label => label.name.includes(':east:')).length === 4, `client ${client} east couplet face count`);
+      check(labels.filter(label => label.name.includes(':west:')).length === 4, `client ${client} west couplet face count`);
+      check(labels.every(label => label instanceof Entity && !!label.render?.meshInstances?.length), `client ${client} ceremony label missing render mesh`);
+    }
     check(document.querySelectorAll('[data-luna-ceremony="true"]').length === 2, 'countdown overlays missing/duplicated');
     check(document.querySelectorAll('[data-luna-ceremony="true"] input[type="range"]').length === 2, 'firework audio controls missing per client');
     both(beijing(2026, 12, 31, 23, 59, 50));
