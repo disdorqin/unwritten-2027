@@ -1,5 +1,6 @@
 /** Normal entrance and original mountain station approach. Actual browser
  * input only; A* reads mounted S/body/grade to choose legal walking aims. */
+import {observeFirstStationContact} from './d-station-first-contact-trace';
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
@@ -355,6 +356,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     try{await expect.poll(()=>!!match(),{timeout:8000,message:'station foot must be accepted by Presence'}).toBe(true);}
     finally{evidence.stationAuthority={accepted:match()??null,last:townFeet.slice(-4)};}
   }
+  await page.addInitScript(observeFirstStationContact);
   await page.waitForTimeout(400);await page.reload({waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.restored=await read();evidence.restoreGroundTrace=evidence.restored.groundTrace;
@@ -449,5 +451,5 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     if(continueWeights)await finishWeights();
   }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{releaseDeck?.();evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,weightRoad:evidence.weightApproach?.road?.pose,weightTower:evidence.weightApproach?.tower?.pose,weightRepairs:evidence.weightRepairs?.length,weightStage:evidence.weightFinal?.stage,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
+ }finally{releaseDeck?.();evidence.naturalStationFirstContact=await page.evaluate(()=>(window as any).__dockFirstContact??[]).catch(()=>[]);evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,weightRoad:evidence.weightApproach?.road?.pose,weightTower:evidence.weightApproach?.tower?.pose,weightRepairs:evidence.weightRepairs?.length,weightStage:evidence.weightFinal?.stage,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
 });
