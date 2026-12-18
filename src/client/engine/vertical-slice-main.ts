@@ -330,7 +330,8 @@ async function main(): Promise<void> {
   try {
     const params = new URLSearchParams(location.search);
     const localMineRockMode=['127.0.0.1','[::1]','localhost'].includes(location.hostname)?params.get('daotMineRock'):null;
-    let mineRockProof=localMineRockMode==='on';
+    // Exact verified V-only art is the ordinary version. The local proof starts with the original shell.
+    let mineRockRequested=localMineRockMode!=='proof';
     // Q2 measured the real desktop entry with covered startup (893f5da24).
     // Default only this startup path in the candidate; keep mobile and portal
     // prewarm explicitly opt-in until their own route/device evidence passes.
@@ -1666,7 +1667,7 @@ async function main(): Promise<void> {
     Object.defineProperties(debugSlice,{groundTrace:{get:()=>groundTrace.slice()},worldGroundReady:{get:()=>worldGroundReady},groundingMode:{get:()=>groundingMode},streamedDomain:{get:()=>streamedDomain},pendingWorkset:{get:()=>state.domainWorksets.pending}});
     // Same-visit A/B keeps the real guest transport ticket and light rig unchanged.
     if(localMineRockMode==='proof')Object.defineProperty(debugSlice,'daotSetMineRockProof',{
-      value:(on:boolean)=>{mineRockProof=on===true;},
+      value:(on:boolean)=>{mineRockRequested=on===true;},
     });
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = debugSlice;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
@@ -2472,13 +2473,15 @@ async function main(): Promise<void> {
         try{originalDeepWorksArt.attach(deepWorksRoot);}catch(e){say(state,'原矿井深作区纹理恢复失败：'+String(e));}
       }
       originalDeepWorksArt.updateFirstFrame(!!nextDeepWorksRoot&&worldGroundReady&&!document.hidden&&!recoveringAuthority);
-      const nextMineRock=mineRockProof&&worldGroundReady&&!document.hidden&&!recoveringAuthority?nextDeepWorksRoot:undefined;
+      const nextMineRock=mineRockRequested&&worldGroundReady&&crystalMouth.ready()&&!document.hidden&&!recoveringAuthority?nextDeepWorksRoot:undefined;
       if(nextMineRock!==mineRockOwner){
         mineRockAbort?.abort();mineRockOwner=nextMineRock;
         if(nextMineRock){
           const controller=new AbortController();mineRockAbort=controller;
           void mountOriginalMineProductionRock({app:host.app,containers,owner:nextMineRock,signal:controller.signal,
-            identity:{backendGeneration:host.backend,deviceGeneration}}).catch(e=>{if(!controller.signal.aborted)say(state,'正式岩壁候选未就绪：'+String(e));});
+            identity:{backendGeneration:host.backend,deviceGeneration},onSourceChange:()=>{
+              if(mineRockAbort===controller&&!controller.signal.aborted)mineRockOwner=undefined;
+            }}).catch(e=>{if(!controller.signal.aborted&&mineRockOwner===nextMineRock)say(state,'原矿井岩壁未就绪：'+String(e));});
         }
       }
       // Do not contaminate closed resource diagnostics or another world's look.

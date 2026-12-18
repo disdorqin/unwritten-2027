@@ -36,7 +36,10 @@ const rearCookie=rearRestored?execFileSync(process.execPath,['--import','tsx','t
 const skyRestored=process.argv.includes('--sky-restored');
 const daotMobile=daotSet&&process.argv.includes('--daot-mobile');
 const daotMine=daotSet&&process.argv.includes('--daot-mine');
+const daotMineDefault=process.argv.includes('--daot-mine-default');
+if(daotMineDefault&&!daotMine)throw Error('--daot-mine-default requires the official isolated Daot mine proof');
 if(daotMine)process.env.UW4_DAOT_MINE_ROCK_PROOF='1';
+if(daotMineDefault)process.env.UW4_DAOT_MINE_DEFAULT='1';
 const shaftRide=process.argv.includes('--second-shaft-ride');
 const shaftRestored=process.argv.includes('--second-shaft-restored')||shaftRide||daotMine;
 const workshopRestored=process.argv.includes('--workshop-restored');
