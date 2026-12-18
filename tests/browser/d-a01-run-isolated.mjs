@@ -64,8 +64,9 @@ const daotMineDefault=process.argv.includes('--daot-mine-default');
 if(daotMineDefault&&!daotMine)throw Error('--daot-mine-default requires the official isolated Daot mine proof');
 if(daotMine)process.env.UW4_DAOT_MINE_ROCK_PROOF='1';
 if(daotMineDefault)process.env.UW4_DAOT_MINE_DEFAULT='1';
+const craterFixedDay=process.argv.includes('--crater-fixed-day');
 const craterWallOwner=process.argv.includes('--crater-wall-owner');
-const craterMaterial=craterWallOwner||process.argv.includes('--crater-surface-material');
+const craterMaterial=craterFixedDay||craterWallOwner||process.argv.includes('--crater-surface-material');
 const shaftRide=process.argv.includes('--second-shaft-ride');
 const minePumpSurface=process.argv.includes('--mine-tools-pump-surface');
 const minePumpReturn=minePumpSurface||process.argv.includes('--mine-tools-pump-return');
@@ -123,10 +124,10 @@ const prepare=joinedHost||coreVisual||both||station||hlod||full||process.argv.in
 const fallingSnow=process.argv.includes('--falling-snow');
 const lightReview=fallingSnow||process.argv.includes('--lighting-review')||process.argv.includes('--lighting-day');
 const waterReview=process.argv.includes('--water-bridge-review')||process.argv.includes('--water-bridge-day');
-const reviewPhase=rearCliff||process.argv.includes('--lighting-day')||process.argv.includes('--water-bridge-day')?.20:.77;
+const reviewPhase=craterFixedDay||rearCliff||process.argv.includes('--lighting-day')||process.argv.includes('--water-bridge-day')?.20:.77;
 const witnessDawn=Date.now()+75000;
 const upperDawn=upperRide?witnessDawn-(Math.ceil((witnessDawn-upperRideWake)/600000)+1)*600000:undefined;
-const reviewSchedule=upperRide||lightReview||waterReview||riverFerry||riverPump||rearCliff?JSON.stringify({dawnEpoch:upperDawn??(Date.now()-Math.round((riverFerry?1.10:riverPump?.10:reviewPhase)*600000)),beaconOffsetsAfterDusk:Array.from({length:12},(_,i)=>50000+i*11000),cueFreshnessMs:60000}):undefined;
+const reviewSchedule=upperRide||lightReview||waterReview||riverFerry||riverPump||rearCliff||craterFixedDay?JSON.stringify({dawnEpoch:upperDawn??(Date.now()-Math.round((riverFerry?1.10:riverPump?.10:reviewPhase)*600000)),beaconOffsetsAfterDusk:Array.from({length:12},(_,i)=>50000+i*11000),cueFreshnessMs:60000}):undefined;
 const env = {...process.env,...(reviewSchedule?{TOWN_NIGHT_SCHEDULE:reviewSchedule}:{}), UW4_ORIGINAL_TOUR:process.argv.includes('--original-tour')?'on':'off', UW4_CANDIDATE_OFFICE:officeRuntime?'on':'off', UW4_CANDIDATE_LEGACY_FINAL:mirrorRuntime?'on':'off', PRESENCE_CANDIDATE_MOTION:process.env.PRESENCE_CANDIDATE_MOTION??(prepare&&!mountedPrepare?'off':'on'), UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_STATION_EXACT:exactStation?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_CANDIDATE_JOINED:joinedHost?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
   PRESENCE_LOCAL_WEB_DIR:outDir, PRESENCE_LOCAL_ASSET_DIR:resolve('assets-source/world-v4/legacy'),
