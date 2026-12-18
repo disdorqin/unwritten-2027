@@ -133,6 +133,7 @@ import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
 import {createOriginalFrontRopes} from './world/original-front-ropes';
+import {createOriginalTownStampMarkers} from './world/original-town-stamp-markers';
 import {createOriginalTavernNpc} from './world/original-town-npc';
 import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
 import {createOriginalTownClouds} from './world/original-town-clouds';
@@ -543,6 +544,8 @@ async function main(): Promise<void> {
     let trailStorage:Storage|undefined;try{trailStorage=localStorage;}catch{/* original local progress is optional */}
     const townLightTrail=createOriginalTownLightTrail(host.app,support,trailGrid.heightAt,trailStorage);
     host.deferCleanup(townLightTrail.destroy);
+    let stampMarkers:ReturnType<typeof createOriginalTownStampMarkers>|undefined,stampMarkersFailed=false;
+    host.deferCleanup(()=>stampMarkers?.destroy());
     const originalStreetLamps=createOriginalStreetLamps(host.app,support,camera);
     host.deferCleanup(originalStreetLamps.destroy);
     const originalPlazaScenery=createOriginalPlazaScenery(host.app,support);
@@ -2406,6 +2409,11 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
+      const showStampMarkers=originalTownActive&&worldGroundReady&&!recoveringAuthority&&!document.hidden;
+      if(showStampMarkers&&!stampMarkers&&!stampMarkersFailed){
+        try{stampMarkers=createOriginalTownStampMarkers(host.app,trailGrid.heightAt,trailStorage);}catch(e){stampMarkersFailed=true;say(state,'原盖戳牌显示未就绪：'+String(e));}
+      }
+      stampMarkers?.update(camera.getPosition(),showStampMarkers);
       // The two reviewed V versions occupy the same author space. Keep the
       // raw street shard only until exact textured V/S has been committed.
       if(originalTownActive&&knownTavernPair){
