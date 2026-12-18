@@ -1,7 +1,7 @@
 /** Diagnostic V only. Export the verified first R30 crossbeam cohort from the
  * real A builder, leaving all low sleepers/rail parts and later frames out.
  * No helper mounts this in the game until same-foot visual/physics review. */
-import {Color,Group,InstancedMesh,Matrix4} from 'three';
+import {Color,Group,InstancedMesh,Matrix4,Quaternion,Vector3} from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mountR30MainGallery} from '../../voxel-tavern/town-blockout/town-c-r30-main-gallery';
 import {undergroundMineSpec} from '../../voxel-tavern/town-blockout/underground-domain-host';
@@ -36,14 +36,32 @@ async function captureFirstFrame(){
   const glb=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true}) as ArrayBuffer;
   const b=new Uint8Array(glb),n=new DataView(glb).getUint32(12,true);
   const j=JSON.parse(new TextDecoder().decode(b.subarray(20,20+n)));
-  const batches=j.nodes.filter((v:any)=>v.extensions?.EXT_mesh_gpu_instancing);
-  if(batches.length!==3||batches.some((v:any)=>{
-   const a=v.extensions.EXT_mesh_gpu_instancing.attributes;
-   return a._COLOR_0===undefined||j.accessors[a._COLOR_0].count!==j.accessors[a.TRANSLATION].count;
-  }))throw Error('exact author colors were not retained');
+  const batches=j.nodes.filter((v:any)=>v.extensions?.EXT_mesh_gpu_instancing),view=new DataView(glb);
+  if(batches.length!==candidate.length)throw Error('authored instance groups were not retained');
+  const rows=(index:number,width:number,count:number)=>{
+   const a=j.accessors[index],v=j.bufferViews[a?.bufferView],stride=v?.byteStride??4*width;
+   if(a?.componentType!==5126||a.count!==count||a.type!=='VEC'+width||a.sparse||a.normalized||!v||
+    stride<4*width||(a.byteOffset??0)+(count-1)*stride+4*width>v.byteLength)throw Error('invalid first-frame accessor');
+   const start=28+n+(v.byteOffset??0)+(a.byteOffset??0);
+   return Array.from({length:count},(_,i)=>Array.from({length:width},(_,c)=>view.getFloat32(start+i*stride+c*4,true)));
+  };
+  const p=new Vector3(),q=new Quaternion(),s=new Vector3(),decoded=new Matrix4();
+  const families=batches.map((node:any)=>{
+   const original=candidate.find(c=>c.name===node.name);
+   if(!original)throw Error('export changed selected owner name');
+   const a=node.extensions.EXT_mesh_gpu_instancing.attributes,count=original.count;
+   const position=rows(a.TRANSLATION,3,count),rotation=rows(a.ROTATION,4,count),scale=rows(a.SCALE,3,count),rgb=rows(a._COLOR_0,3,count);
+   for(let i=0;i<count;i++){
+    original.getMatrixAt(i,matrix);original.getColorAt(i,color);
+    decoded.compose(p.fromArray(position[i]!),q.fromArray(rotation[i]!),s.fromArray(scale[i]!));
+    if(decoded.elements.some((v,c)=>!Number.isFinite(v)||Math.abs(v-matrix.elements[c]!)>2e-6)||
+     ![color.r,color.g,color.b].every((v,c)=>v===rgb[i]![c]))throw Error('export changed an original instance matrix or color');
+   }
+   return {node:node.name,count,sourceMatrixChannels:count*16,sourceColorChannels:count*3};
+  });
   let binary='';for(let i=0;i<b.length;i+=32768)binary+=String.fromCharCode(...b.subarray(i,i+32768));
   return {base64:btoa(binary),kind:'diagnostic-v-only',authority:'none',defaultMount:false,frameZ,counts,
-   localFrame:'original-mine-cut',scope:'first frame and rivets, not floor inlays or later gallery'};
+   localFrame:'original-mine-cut',scope:'first frame and rivets, not floor inlays or later gallery',families};
  }finally{for(const x of candidate)x.dispose();owner.dispose();}
 }
 Object.assign(window,{captureFirstFrame});
