@@ -1,14 +1,17 @@
 /** Normal entrance and original mountain station approach. Actual browser
  * input only; A* reads mounted S/body/grade to choose legal walking aims. */
 import {test,expect} from '@playwright/test';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 test('ordinary visitor walks from spawn to the original front mountain station',async({page})=>{
- test.setTimeout(245000);
+ const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
+ const continueWeights=weights==='approach'||weights==='first'||weights==='all';
+ test.setTimeout(continueWeights?540000:245000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const staged=process.env.UW4_MOUNTAIN_STAGED==='1';
+ if(continueWeights&&(!staged||process.env.UW4_MOUNTAIN_CABLE!=='1'))throw Error('weight continuation requires --mountain-staged --mountain-cable');
  const evidence:any={legs:[],routes:[],errors:[],http:[],hostFoot:[],motionStatus:[]};
  const town=defaultPresenceWorldDomains.find(d=>d.id==='town')!;
  const townFeet:{east:number;north:number;height:number}[]=[];
@@ -40,8 +43,9 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     throw Error('real path stopped '+JSON.stringify({...q,probes:evidence.stuckDiagnostics}));}
   }throw Error('route timeout');
  }
- async function plan(goal:{east:number;north:number;height?:number},exact=false){
-  const route=await page.evaluate(({goal,exact})=>{
+ type PlanBounds={west:number;east:number;south:number;north:number};
+ async function plan(goal:{east:number;north:number;height?:number},exact=false,bounds?:PlanBounds){
+  const route=await page.evaluate(({goal,exact,bounds})=>{
    const s=(window as any).__uw4Slice,origin=s.sim.pose;
    type P={east:number;north:number;height:number};
    const dist=(a:P,b:{east:number;north:number})=>Math.hypot(a.east-b.east,a.north-b.north);
@@ -75,7 +79,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     if(dist(cur.p,goal)<(exact?2:9)){const p=seg(cur.p,goal);if(p&&(goal.height===undefined||Math.abs(p.height-goal.height)<.08)){end=best;finish=p;break}}
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
      const i=cur.i+di,j=cur.j+dj,k=key(i,j),east=origin.east+i*step,north=origin.north+j*step;
-     if(closed.has(k)||(exact?(wheelLeg?(east<470||east>540||north<315||north>440):(east<505||east>540||north<315||north>370)):(east<80||east>610||north<110||north>400)))continue;
+     if(closed.has(k)||(bounds?(east<bounds.west||east>bounds.east||north<bounds.south||north>bounds.north):exact?(wheelLeg?(east<470||east>540||north<315||north>440):(east<505||east>540||north<315||north>370)):(east<80||east>610||north<110||north>400)))continue;
      const g=cur.g+step*Math.hypot(di,dj);if(g>=(nodes.get(k)?.g??Infinity))continue;
      const p=seg(cur.p,{east,north});if(!p)continue;
      nodes.set(k,{i,j,p,g,f:g+dist(p,goal)*1.05,prev:best});open.add(k);
@@ -85,7 +89,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    const rev:P[]=[finish];for(let k:string|null=end;k!==null;k=nodes.get(k)!.prev)rev.push(nodes.get(k)!.p);
    const full=rev.reverse(),out:P[]=[full[0]!];let i=0;
    while(i<full.length-1){let j=Math.min(full.length-1,i+8);while(j>i+1&&!seg(full[i]!,full[j]!))j--;out.push(full[j]!);i=j}return out;
-  },{goal,exact});
+  },{goal,exact,bounds});
   evidence.routes.push({goal,route,from:await motion()});
   if(route.length<=1){
     evidence.frontier=await page.evaluate(goal=>{
@@ -110,6 +114,61 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   }
   expect(route.length,'mounted source path '+JSON.stringify(goal)).toBeGreaterThan(1);
   for(const p of route.slice(1))await walk(p.east,p.north);
+ }
+ async function finishWeights(){
+  const state=()=>page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));
+  // Authored second control in middleSouthRoadControls (town-d-r30-upper-roadbed.ts).
+  const upperRoad={east:440,north:510};
+  // The A source calls this a separate south exit section, not a certified
+  // connection to the base. Reuse the existing mounted-support planner to
+  // find a legal approach, and report failure rather than inject a foot.
+  evidence.weightApproach={scope:'authored middle-south road, live terrain planner, ordinary inputs',goal:upperRoad};
+  console.log('D_MOUNTAIN_WEIGHTS wheel-to-middle start');
+  await plan(upperRoad,false,{west:401,east:521,south:410,north:534});
+  evidence.weightApproach.road=await read();
+  expect(evidence.weightApproach.road.pose.grounded).toBe(true);
+  expect(evidence.weightApproach.road.domain).toBe('town');
+  const go=async(anchor:{east:number;north:number})=>{
+    await plan(anchor,true,{west:425,east:451,south:506,north:534});
+    const at=(await read())!;
+    expect(at.pose.grounded).toBe(true);
+    expect(at.domain).toBe('town');
+    expect(Math.hypot(at.pose.east-anchor.east,at.pose.north-anchor.north)).toBeLessThan(.35);
+    return at;
+  };
+  // Keep live UI anchor coordinates single-sourced without importing the
+  // browser-only host module (native Playwright Node cannot load its JSON).
+  const source=await readFile('src/client/engine/world/mounted-mountain-route.ts','utf8');
+  const anchors=source.split('export const originalFrontRepairAnchors=Object.freeze({')[1]?.split('});')[0]??'';
+  const anchor=(id:'weightTower'|'weightFrame')=>{
+    const line=anchors.split('\n').find(row=>row.trimStart().startsWith(id+':'))??'';
+    const parts=line.match(/east:\s*([\d.]+),\s*north:\s*([\d.]+)/);
+    if(!parts)throw Error('installed anchor unavailable: '+id);
+    return {east:Number(parts[1]),north:Number(parts[2])};
+  };
+  const weightTower=anchor('weightTower'),weightFrame=anchor('weightFrame');
+  const button=page.locator('#scene-interact');
+  evidence.weightApproach.tower=await go(weightTower);
+  await expect(button).toContainText('取下配重');
+  await page.screenshot({path:resolve(dir,'front-weight-tower.png')});
+  if(weights==='approach')return;
+  evidence.weightRepairs=[];
+  for(let i=0;i<(weights==='first'?1:4);i++){
+    if(i>0)await go(weightTower);
+    await expect(button).toContainText('取下配重');
+    await page.keyboard.press('e');
+    await expect.poll(()=>state().then(s=>[s.carriedWeight,s.carriedBySelf]),{timeout:10000}).toEqual([i,true]);
+    const took=await state(),frame=await go(weightFrame);
+    await expect(button).toContainText('挂上配重');
+    await page.keyboard.press('e');
+    await expect.poll(()=>state().then(s=>[s.weightMounted[i],s.carriedWeight]),{timeout:10000}).toEqual([true,null]);
+    const hung=await state();
+    evidence.weightRepairs.push({index:i,took,frame,hung});
+    console.log('D_MOUNTAIN_WEIGHTS mounted '+(i+1));
+    if(i===0)await page.screenshot({path:resolve(dir,'front-weight-first.png')});
+  }
+  if(weights==='all')await expect.poll(()=>state().then(s=>s.stage),{timeout:10000}).toBe('full-line');
+  evidence.weightFinal=await state();
  }
  try{
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Mountain-Approach',{waitUntil:'domcontentloaded'});
@@ -160,7 +219,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     const q=s.support.query({east,north:351.9,heightH:26.43,maxDrop:5,domainId:'town'});
     return {east,id:q?.canonicalId,height:q?.topH,pose:s.sim.pose};
   }));
-  await page.screenshot({path:resolve('.evidence','front-deck.png')});
+  await page.screenshot({path:resolve(dir,'front-deck.png')});
   for(const q of evidence.deck){expect(q.height).toBe(26);expect(q.id).toContain('original-front-base-dock');}
   expect(Math.abs(evidence.deck[0].pose.height-26)).toBeLessThan(.01);
   // Continue from the restored, actually reached station to the real
@@ -220,7 +279,8 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     evidence.cableWheel.afterAlignmentAndTurns=await cable();
     expect(evidence.cableWheel.afterAlignmentAndTurns.cableAligned).toBe(true);
     expect(evidence.cableWheel.afterAlignmentAndTurns.cableTurns).toBe(3);
+    if(continueWeights)await finishWeights();
   }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
+ }finally{evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,weightRoad:evidence.weightApproach?.road?.pose,weightTower:evidence.weightApproach?.tower?.pose,weightRepairs:evidence.weightRepairs?.length,weightStage:evidence.weightFinal?.stage,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
 });
