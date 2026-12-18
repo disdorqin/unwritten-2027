@@ -35,3 +35,36 @@ test('desktop controls use fresh keys and drag only, release on focus and ignore
  await page.locator('#game').click({position:{x:100,y:100}});
  expect((await read()).mouse).toEqual([0,0]);expect((await read()).locked).toBe(false);
 });
+
+test('pointer-lock acquisition cannot send its browser cursor warp into the view',async({page})=>{
+ await page.setViewportSize({width:1024,height:640});
+ await page.setContent('<canvas id="game" tabindex="0" style="position:fixed;inset:0;width:100%;height:100%"></canvas><button id="enter" style="position:fixed;left:480px;top:560px;width:100px;height:60px">Enter</button>');
+ const b=await build({stdin:{contents:`
+   import {InputBridge,admitWalkKey} from './src/client/engine/player/input';
+   import {KeyboardMouseSource} from 'playcanvas';
+   const canvas=document.getElementById('game'),input=new InputBridge({canvas});
+   let confirmed=false;
+   window.rows=[];
+   document.getElementById('enter').onclick=e=>input.enterDesktop(e);
+   window.addEventListener('keydown',e=>admitWalkKey(e,canvas,input,true));
+   document.addEventListener('pointerlockchange',()=>{confirmed=document.pointerLockElement===canvas;});
+   document.addEventListener('mousemove',e=>{
+    if(e.isTrusted&&document.pointerLockElement===canvas){
+      input.update(); // sample at the native event edge, even before lockchange
+      window.rows.push({confirmed,raw:[e.movementX,e.movementY],look:input.state.mouse.slice()});
+    }
+   });
+   window.readInput=()=>{input.update();return {active:input.state.active,forward:input.state.keys[KeyboardMouseSource.keyCode.W],locked:input.pointerLocked};};
+ `,resolveDir:process.cwd(),loader:'js'},bundle:true,write:false,platform:'browser'});
+ await page.addScriptTag({content:b.outputFiles[0].text});
+ await page.locator('#enter').click();
+ await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id)).toBe('game');
+ await page.mouse.move(660,550,{steps:4});
+ const rows=await page.evaluate(()=>(window as any).rows as {confirmed:boolean;raw:number[];look:number[]}[]);
+ const early=rows.filter(r=>!r.confirmed);
+ for(const sample of early)expect(sample.look).toEqual([0,0]);
+ const read=()=>page.evaluate(()=>(window as any).readInput());
+ await page.keyboard.down('w');expect((await read()).forward).toBe(1);await page.keyboard.up('w');
+ await page.keyboard.press('Escape');await expect.poll(async()=>(await read()).locked).toBe(false);
+ expect((await read()).active).toBe(false);
+});

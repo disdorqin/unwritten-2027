@@ -248,7 +248,8 @@ export class InputBridge {
     const onFocus = (event:FocusEvent) => {if(event.target!==this.canvas&&event.target!==document.body)this.release('ui-focus');};
     const onLeave = (event:PointerEvent) => {if(!this.pointerLocked&&event.pointerType!=='touch'&&event.pointerType!=='pen')this.release('pointer-leave');};
     const onLockChange=()=>{const locked=this.pointerLocked;this.lockedLook=[0,0];if(locked&&!this.state.active){document.exitPointerLock();return;}if(this.hadPointerLock&&!locked){this.hadPointerLock=false;this.release('pointer-unlocked');}else this.hadPointerLock=locked;};
-    const onLockedMouse=(event:MouseEvent)=>{if(event.isTrusted&&this.state.active&&this.pointerLocked){this.lockedLook[0]+=event.movementX;this.lockedLook[1]+=event.movementY;}};
+    // Chromium can recenter the cursor before notifying the lock change.
+    const onLockedMouse=(event:MouseEvent)=>{if(event.isTrusted&&this.state.active&&this.hadPointerLock&&this.pointerLocked){this.lockedLook[0]+=event.movementX;this.lockedLook[1]+=event.movementY;}};
     document.addEventListener('pointerlockchange',onLockChange);
     document.addEventListener('mousemove',onLockedMouse);
     const onKeyUp=(event:KeyboardEvent)=>this.keyboardUp(event.code);
