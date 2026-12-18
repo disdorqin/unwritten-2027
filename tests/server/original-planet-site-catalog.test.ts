@@ -88,3 +88,40 @@ test('four actual pad edges per district step onto authored terrain and back wit
  }
  assert.equal(catalog.surveyPadExits('alien-red-landing'),undefined);
 });
+
+test('both shipped pad LODs visibly contain the same four authored support corners and solid floor triangles',()=>{
+ for(let i=1;i<=6;i++){
+  const id='candidate-x0'+i,site=catalog.select(id)!,pad=catalog.readAuthoredPad(id)!;
+  const matches=site.visual.filter(x=>/\/landing-pad-lod[01]\.glb$/.test(x.uri));
+  assert.equal(matches.length,2);
+  for(const v of matches){
+   const bytes=catalog.read(v),len=bytes.readUInt32LE(12),start=28+len;
+   const j=JSON.parse(bytes.subarray(20,20+len).toString('utf8'));
+   assert.equal(j.meshes.length,1);assert.equal(j.meshes[0].primitives.length,1);
+   assert(j.nodes.every((n:Record<string,unknown>)=>!n.matrix&&!n.translation&&!n.rotation&&!n.scale));
+   const p=j.meshes[0].primitives[0];
+   const accessor=(i:number)=>{
+    const a=j.accessors[i],w=j.bufferViews[a.bufferView];assert(!w.byteStride&&!a.sparse);
+    return {a,offset:start+(w.byteOffset??0)+(a.byteOffset??0)};
+   };
+   const pos=accessor(p.attributes.POSITION),idx=accessor(p.indices);
+   assert.equal(pos.a.componentType,5126);assert.equal(pos.a.type,'VEC3');assert.equal(idx.a.componentType,5125);
+   const coordinates=(k:number)=>[0,4,8].map(o=>bytes.readFloatLE(pos.offset+k*12+o)) as [number,number,number];
+   const deck=new Set<string>(),faces:Set<string>[]=[];
+   let area=0;
+   for(let k=0;k<idx.a.count;k+=3){
+    const points=[0,1,2].map(p=>coordinates(bytes.readUInt32LE(idx.offset+(k+p)*4)));
+    // Post bottoms are coplanar decorative triangles, not deck coverage.
+    if(!points.every(([x,y,z])=>Math.abs(y-.07)<1e-6&&Math.abs(x)===10&&Math.abs(z)===10))continue;
+    const [a,b,c]=points;
+    const face=new Set(points.map(([x,y,z])=>[x+pad.arrive[0],-z+pad.arrive[1],(y+pad.arrive[2]-.07).toFixed(4)].join(',')));
+    faces.push(face);for(const corner of face)deck.add(corner);
+    area+=Math.abs((b![0]-a![0])*(c![2]-a![2])-(b![2]-a![2])*(c![0]-a![0]))/2;
+   }
+   assert.equal(faces.length,2,v.uri+' top triangle count');
+   assert.equal([...faces[0]!].filter(x=>faces[1]!.has(x)).length,2);
+   assert.equal(area,400,v.uri+' visible top area');
+   for(const [e,n,h] of pad.world)assert(deck.has([e,n,h.toFixed(4)].join(',')),v.uri+' visible S corner');
+  }
+ }
+});
