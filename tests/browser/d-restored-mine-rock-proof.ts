@@ -16,7 +16,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  await page.setViewportSize({width:1280,height:800});
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,
   url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const evidence:any={fixture:true,naturalRoute:false,clockControl:'same live server; require identical underground light signature',errors:[],http:[],arms:{}};
+ const evidence:any={fixture:true,naturalRoute:false,clockControl:'same live server; require row-for-row identical settled render light signature',errors:[],http:[],arms:{},stability:{}};
  const responses:Response[]=[];
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{
@@ -36,13 +36,21 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    r.meshInstances.map((m:any)=>({enabled:r.enabled,visible:m.visible,inFrame:!!m.visibleThisFrame,
     texture:!!m.material?.diffuseMap,indexed:!!m.mesh?.primitive[0]?.indexed,count:m.mesh?.primitive[0]?.count})))??[];
   const hit=s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),
+   scope=s.loader.getSpatialScopeAt(d,p.east,p.north,p.height),
    light=app.root.findByName('original-town-directional-key'),camera=app.root.findByName('slice:camera');
   const vec=(v:any)=>v?[v.x,v.y,v.z]:null,rgb=(v:any)=>v?[v.r,v.g,v.b]:null;
+  const rawKey={enabled:light?.enabled??null,power:light?.light?.intensity??null,
+   color:rgb(light?.light?.color),transform:vec(light?.getEulerAngles())};
   return {domain:d,rev:s.presence.domainRevisionValue,principal:!!s.presence.id,
    status:s.presence.currentStatus,clock:s.presence.townEnvironment?.epochMs??null,
-   lighting:{ambient:rgb(scene.ambientLight),fog:scene.fog?.type??null,fogColor:rgb(scene.fog?.color),
-    exposure:scene.exposure,keyEnabled:light?.enabled??null,keyPower:light?.light?.intensity??null,
-    keyColor:rgb(light?.light?.color),keyTransform:vec(light?.getEulerAngles())},
+   // A disabled key is not submitted to rendering. Its raw stored settings
+   // remain in evidence, but its actual contribution is explicitly zero.
+   lighting:{ambient:rgb(scene.ambientLight),fog:scene.fog?.type??null,fogColor:rgb(scene.fog?.color),exposure:scene.exposure,
+    key:rawKey.enabled===false?{enabled:false}:rawKey},
+   rawKey,scope:scope?{roomId:scope.roomId??null,layerId:scope.layerId??null}:null,
+   pendingWorkset:!!s.domainWorksets.pending,streamedDomain:s.streamedDomain,worldGroundReady:s.worldGroundReady===true,
+   neighbors:['original-first-fall-bed-r1','original-lower-return-mine-cut','original-lower-return-receiving-room','original-mine-camp-recovery-r1']
+    .map(id=>({id,state:s.loader.getSlot(id)?.state??null})),
    pose:{...p},join:s.restoreJoin??null,cover:!document.getElementById('loading-cover')?.hidden,
    locked:s.presence.legacyTransportLocked,bed:hit?{id:hit.canonicalId,height:hit.topH}:null,
    ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),owner:mine?.state,
@@ -53,13 +61,26 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  });
  async function shot(name:string,on:boolean){
   const before=responses.length;
-  await page.goto('/?backend=webgl2&diag=1'+(on?'&daotMineRock=on':''),{waitUntil:'domcontentloaded'});
+  // The read-only browser hooks exist without the diagnostic overlay.
+  await page.goto('/?backend=webgl2'+(on?'&daotMineRock=on':''),{waitUntil:'domcontentloaded'});
+  let previous='',streak=0;
+  const samples=8;
   await expect.poll(async()=>{
+   await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
    const x=await read();
-   return !!(x?.domain===bed.domainId&&x.rev===1&&x.status==='connected'&&x.ready&&x.pose.grounded&&!x.cover&&
-    x.owner==='mounted'&&x.bed?.id.startsWith('original-first-bed:')&&x.source&&x.candidate===on&&x.source.visible!==on);
-  },{timeout:45000,message:'real accepted first-bed, mounted support and exclusive visible rock owner'}).toBe(true);
-  await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+   const atBed=x?.domain===bed.domainId&&x.rev===1&&x.status==='connected'&&x.ready&&x.pose.grounded&&!x.cover&&
+    x.owner==='mounted'&&x.bed?.id.startsWith('original-first-bed:')&&x.source&&x.candidate===on&&x.source.visible!==on;
+   const settled=atBed&&x.streamedDomain===bed.domainId&&x.worldGroundReady&&!x.pendingWorkset&&
+    x.neighbors.every((v:any)=>v.state==='mounted')&&
+    x.lighting.key.enabled===false&&x.lighting.fog==='none'&&x.lighting.exposure===1&&
+    x.lighting.ambient?.every((v:number,i:number)=>v===[.22,.24,.28][i]);
+   const signature=settled?JSON.stringify({lighting:x.lighting,scope:x.scope,neighbors:x.neighbors,
+    camera:x.camera,bed:x.bed,candidate:x.candidate}):'';
+   streak=signature?(signature===previous?streak+1:1):0;previous=signature;
+   evidence.stability[name]={streak,samples,atBed:!!atBed,scope:x?.scope,neighbors:x?.neighbors,
+    pendingWorkset:x?.pendingWorkset,lighting:x?.lighting,rawKey:x?.rawKey};
+   return streak;
+  },{timeout:50000,intervals:[70],message:'eight real settled mine samples, complete first-bed workset and unmodified dark rig'}).toBe(samples);
   const x=await read();
   if(!x?.source)throw Error('original R1 render owner missing after settling');
   evidence.arms[name]=x;
@@ -93,6 +114,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    expect(other.source.matrix).toEqual(stock.source.matrix);
    expect(other.source.indexed).toBe(stock.source.indexed);expect(other.source.count).toBe(stock.source.count);
    expect(other.lighting).toEqual(stock.lighting);
+   expect(other.scope).toEqual(stock.scope);expect(other.neighbors).toEqual(stock.neighbors);
    expect(other.canvas).toEqual(stock.canvas);
    expect(other.camera).toEqual(stock.camera);
   }
