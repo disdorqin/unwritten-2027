@@ -85,7 +85,7 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   await mkdir(evidence,{recursive:true});
   const toggle=(disable:boolean)=>page.evaluate(disable=>{
    const win=window as any,root=win.__uw4Slice.host.app.root;
-   if(disable){win.__craterShadowAudit=root.findComponents('light').filter((l:any)=>l.castShadows);for(const l of win.__craterShadowAudit)l.castShadows=false;}
+   if(disable){win.__craterShadowAudit=root.findComponents('light').filter((l:any)=>l.castShadows);win.__craterShadowAuditCount=win.__craterShadowAudit.length;for(const l of win.__craterShadowAudit)l.castShadows=false;}
    else{for(const l of win.__craterShadowAudit??[])l.castShadows=true;delete win.__craterShadowAudit;}
    return new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
   },disable);
@@ -103,7 +103,7 @@ test('ordinary crater return draws the original packed normal and RGB data witho
      row.count++;row.maximum=Math.max(row.maximum,m.mesh?.vertexBuffer?.numVertices??0);map.set(key,row);
     }
    }
-   return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10),visible:[...map].sort((a,b)=>b[1].maximum-a[1].maximum).slice(0,40)};}).catch(()=>null);
+   return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10),shadowLights:(window as any).__craterShadowAuditCount,visible:[...map].sort((a,b)=>b[1].maximum-a[1].maximum).slice(0,40)};}).catch(()=>null);
   await mkdir(evidence,{recursive:true});
   await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')}).catch(()=>{});
   await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,resources,errors,http},null,2));
