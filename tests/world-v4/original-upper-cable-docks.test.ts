@@ -3,6 +3,7 @@ import test from 'node:test';
 import {Box3,Group} from 'three';
 import {readFileSync} from 'node:fs';
 import {createTownD2R30Ropeway} from '../../tools/voxel-tavern/town-blockout/town-d2-r30-ropeway';
+import {summitDockFloor,summitDockRail} from '../../src/shared/summit-dock-shape';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {leaseOriginalUpperCableDocks} from '../../src/client/engine/physics/original-upper-cable-docks';
 
@@ -39,6 +40,8 @@ test('the fixed upper cable supports both terminal approaches and blocks origina
           const e=d.east+x*Math.cos(d.yaw)+z*Math.sin(d.yaw);
           const n=d.north+x*Math.sin(d.yaw)-z*Math.cos(d.yaw);
           const oracle=source.blocked(e,n,h,.27,1.8);
+          if(summitDockRail(d,e,n,h,.27,1.8))assert(oracle,'fixed public rail not in the 3.6 source');
+          const publicFloor=summitDockFloor(d,e,n);if(publicFloor!==undefined)assert.equal(source.supportAt(e,n),publicFloor);
           assert.equal(index.bodyBlocked({east:E+e,north:N+n,standH:h,radius:.27,domainId:'summit'}),oracle);
           if(oracle)blocked++;else open++;
           const support=source.supportAt(e,n);

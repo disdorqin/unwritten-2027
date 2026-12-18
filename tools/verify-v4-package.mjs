@@ -100,6 +100,11 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes,/^no-cache$/);
     assert.equal(bytes.length,pin.bytes,pin.uri); assert.equal(sha256(bytes),pin.sha256,pin.uri);
   }
+  for(const pin of JSON.parse(source('src/client/engine/world/original-upper-dock-visual-pins.json')).docks){
+    assert.match(pin.uri,/^\/models\/world-v4\/legacy\/original-upper-docks-r1\/(?:summit|cloud-deck)-[01]\.glb$/);
+    const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes,/^no-cache$/);
+    assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
+  }
   const farCable='/models/world-v4/legacy/original-front-cable-far.glb';
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
   const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));
