@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
 import ts from 'typescript';
 
@@ -303,5 +304,65 @@ test('ordinary touch entrance releases its own cover on a grounded rendered town
     expect(screen.native||screen.explanation).toBe(true);
     await expect(page.locator('#touch-jump')).toBeVisible();
     console.log('ORDINARY_MOBILE_TAP '+JSON.stringify({start,max:jump.max,landed:true,screen}));
+    if(process.env.DAOT_FORMAL_TOUCH_JOURNEY==='1'&&browser.browserType().name()==='chromium'){
+      // Ordinary game + actual Chromium touch events, not a DOM-only HUD
+      // fixture. This measures the emulator/desktop GPU, not a phone.
+      if(screen.native)await page.evaluate(async()=>{if(document.fullscreenElement)await document.exitFullscreen();});
+      const cdp=await ctx.newCDPSession(page),outDir=resolve(process.env.JA02_EVIDENCE_DIR!);
+      await mkdir(outDir,{recursive:true});
+      const point=(x:number,y:number,id:number)=>({x,y,id});
+      const touch=(type:'touchStart'|'touchMove'|'touchEnd',touchPoints:ReturnType<typeof point>[])=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+      const read=()=>page.evaluate(()=>{
+        const s=(window as any).__uw4Slice,gd=s.host.app.graphicsDevice,gl=gd.gl,ext=gl?.getExtension('WEBGL_debug_renderer_info');
+        return {pose:s.sim.pose,ready:s.worldGroundReady,domain:s.presence.currentDomain,draws:s.sampler.latestFrame?.draws??0,
+          renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gd.renderer,backend:s.host.backend};
+      });
+      const first=await read(),errors:string[]=[];
+      page.on('pageerror',e=>errors.push(String(e)));
+      await page.evaluate(()=>{
+        const g=window as any;g.__uw4RealTouchFrames={active:true,times:[]};
+        let t=performance.now();
+        const frame=(n:number)=>{const s=g.__uw4Slice;if(!g.__uw4RealTouchFrames.active)return;
+          g.__uw4RealTouchFrames.times.push({gap:n-t,draws:s.sampler.latestFrame?.draws??0,ready:s.worldGroundReady});t=n;requestAnimationFrame(frame);};
+        requestAnimationFrame(frame);
+      });
+      const left=point(150,270,1);
+      await touch('touchStart',[left]);await touch('touchMove',[point(150,207,1)]);
+      try{await expect.poll(async()=>{const p=(await read()).pose;return Math.hypot(p.east-first.pose.east,p.north-first.pose.north);},{timeout:3000,intervals:[25,50]}).toBeGreaterThan(.7);}
+      finally{await touch('touchEnd',[]);}
+      const moved=await read();let yaw=moved.pose.yaw,turned=0;
+      for(let k=0;k<16&&Math.abs(turned)<2*Math.PI;k++){
+        const right=point(586,162,10+k);await touch('touchStart',[right]);
+        try{
+          for(let i=1;i<=6;i++){await touch('touchMove',[point(586+i*17,162,right.id)]);await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));}
+        }finally{await touch('touchEnd',[]);}
+        const current=(await read()).pose.yaw;turned+=Math.atan2(Math.sin(current-yaw),Math.cos(current-yaw));yaw=current;
+      }
+      const final=await read();
+      // The lazily loaded ceremony audio panel used to cover this hit target
+      // after the early first-frame taps had already passed.
+      await expect(page.locator('[data-luna-audio]')).toBeVisible();
+      const overlap=await page.evaluate(()=>{
+        const box=document.querySelector('[data-luna-audio]')!.getBoundingClientRect();
+        const jump=document.getElementById('touch-jump')!,j=jump.getBoundingClientRect();
+        return {jumpOccluded:!(box.right<=j.left||box.left>=j.right||box.bottom<=j.top||box.top>=j.bottom),
+         hit:jump.contains(document.elementFromPoint(j.x+j.width/2,j.y+j.height/2)),
+         volumeVisible:!!document.querySelector('[data-luna-audio] input[type=range]'),
+         volumeFits:box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight};
+      });
+      const raw=await page.evaluate(()=>{const f=(window as any).__uw4RealTouchFrames;f.active=false;return f.times;});
+      const usable=raw.filter((f:any)=>f.ready&&f.draws>0).map((f:any)=>f.gap).sort((a:number,b:number)=>a-b);
+      expect(usable.length,'actual rendered mobile-viewport frames').toBeGreaterThan(20);
+      const report={scope:'formal loopback game; Chromium touch emulation on desktop GPU, not handset performance',viewport:{width:854,height:393},
+        first,moved,final,turnedRadians:turned,firstRelease:actual,realJumpMax:jump.max,screen,
+        jumpAndVolume:overlap,frames:usable.length,readyFrames:raw.filter((f:any)=>f.ready).length,nonDrawFrames:raw.filter((f:any)=>f.ready&&f.draws===0).length,p50Ms:usable[Math.floor(usable.length*.5)],p95Ms:usable[Math.floor(usable.length*.95)],
+        p99Ms:usable[Math.floor(usable.length*.99)],over50Ms:usable.filter((ms:number)=>ms>50).length,errors};
+      await writeFile(resolve(outDir,'ordinary-mobile-touch-journey.json'),JSON.stringify(report,null,2));
+      await page.screenshot({path:resolve(outDir,'formal-mobile-landscape-tour.png')});
+      console.log('FORMAL_MOBILE_JOURNEY '+JSON.stringify(report));
+      expect(Math.abs(turned)).toBeGreaterThanOrEqual(2*Math.PI);expect(final.ready&&final.pose.grounded).toBe(true);
+      expect(final.domain).toBe('town');expect(final.draws).toBeGreaterThan(0);expect(errors).toEqual([]);
+      expect(overlap).toEqual({jumpOccluded:false,hit:true,volumeVisible:true,volumeFits:true});
+    }
   }finally{await ctx.close();}
 });
