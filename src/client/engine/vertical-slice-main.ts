@@ -1,4 +1,5 @@
 import { validName } from '../../shared/presence-name';
+import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
 import {loadOriginalR30Corridors} from './world/original-r30-corridors';
 import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
@@ -2226,7 +2227,9 @@ async function main(): Promise<void> {
           // the dock (and its capsule rim). Keep the old signed foot until
           // the whole deck is mounted, then apply the unchanged certification.
           const height=needsDock&&!loader.getSlot(originalFrontDockRestoreOwner)?.mounted
-            ?undefined:(certifiedPortalFoot(presence.currentDomain,restored)??officeContactHeight(presence.currentDomain,restored));
+            ?undefined:(certifiedPortalFoot(presence.currentDomain,restored)??officeContactHeight(presence.currentDomain,restored)??
+              (presence.currentDomain==='town'&&originalTourSelection&&loader.getSlot(originalTourTrackChunk)?.state==='mounted'
+                ?originalTourRestoreHeight(restored,support):undefined));
           const saved=presence.restoredWorldFoot!;
           if(height!==undefined){
             sim.teleport({...sim.pose,...restored,height});sim.restoreHeading(saved.yaw);
