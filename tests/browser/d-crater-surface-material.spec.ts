@@ -21,7 +21,9 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  const traceTurn=nativeTurn&&process.env.UW4_CRATER_NATIVE_TURN_TRACE==='1';
  if(traceTurn)await page.addInitScript(installCraterTimeline,50);
  if(clouds||nativeTurn)await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
- await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
+ const prewarm=nativeTurn?process.env.UW4_CRATER_NATIVE_TURN_PREWARM??'off':'off';
+ const url='/?backend=webgl2'+(prewarm==='default'?'':'&prewarm='+prewarm);
+ await page.goto(url,{waitUntil:'domcontentloaded'});
  if(nativeTurn){
   await expect.poll(()=>page.evaluate(()=>{
    const s=(window as any).__uw4Slice;
@@ -40,7 +42,10 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   const measure=()=>page.evaluate(()=>{
    const w=window as any,s=w.__uw4Slice;
    s.host.app.off('frameend',w.__reviewTurnObserver);delete w.__reviewTurnObserver;
-   const endMs=performance.now();return {endMs,rotation:w.__reviewTurn.rotation,pose:s.sim.pose,domain:s.presence.currentDomain,perf:w.__uw4Perf.summary()};
+   const endMs=performance.now();
+   const startup=s.startupPrewarm;
+   return {endMs,rotation:w.__reviewTurn.rotation,pose:s.sim.pose,domain:s.presence.currentDomain,
+    warmup:startup?{status:startup.status,steps:startup.steps,wallMs:startup.wallMs,error:startup.error}:null,perf:w.__uw4Perf.summary()};
   });
   const turn=async()=>{
    const startMs=await mark();
@@ -58,7 +63,7 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   const first=await turn(),repeat=await turn();
   const startMs=await mark();await page.waitForTimeout(3500);const idle={startMs,...await measure()};
   const attribution=traceTurn?await page.evaluate(()=>(window as any).__craterTimeline?.finish()):undefined;
-  turnObservation={scope:'Real desktop input at a previously accepted crater foot; not mobile hardware. No screenshots or probing inside sampling windows; all frame tails retained.',first,repeat,idle,attribution};
+  turnObservation={scope:'Real desktop input at a previously accepted crater foot; not mobile hardware. No screenshots or probing inside sampling windows; all frame tails retained.',prewarm,first,repeat,idle,attribution};
   await writeFile(resolve(evidence,'crater-native-turn.json'),JSON.stringify(turnObservation,null,2));
  }
  const collect=()=>page.evaluate(async()=>{
