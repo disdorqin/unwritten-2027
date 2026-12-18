@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
-import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
+import {mixTownSkyColor,townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
+import {sampleSouthRegionalWeather} from '../../tools/voxel-tavern/town-blockout/town-night-a-summit-weather-field';
 import eastCliff from '../../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 
 test('original summit east-cliff plank and guardrail render and a visitor walks and returns',async({page,context})=>{
@@ -54,10 +55,16 @@ test('original summit east-cliff plank and guardrail render and a visitor walks 
   const env=out.look.environment;
   expect(env.dawnEpoch,'server weather anchor').toBeGreaterThan(0);
   const sky=townNightWeatherAt(env.epochMs,env.dawnEpoch);
-  const expected=[(sky.skyColor>>16)&255,(sky.skyColor>>8)&255,sky.skyColor&255];
-  expect(out.look.clear.every((v:number,k:number)=>Math.abs(v*255-expected[k])<=1),'summit actually uses the original day backdrop').toBe(true);
-  expect(Math.abs(out.look.fog[0]-170*sky.fogNearScale)).toBeLessThan(2);
-  expect(Math.abs(out.look.fog[1]-1400*sky.fogFarScale)).toBeLessThan(10);
+  const place=out.look.p;
+  const {weather}=sampleSouthRegionalWeather(env.weather,place.east,place.north,place.height,true);
+  const blend=weather.skyColor?.length ? .35+.5*weather.severity : 0;
+  const tint=mixTownSkyColor(sky.skyColor,0xd8e2e9,blend);
+  const expected=[(tint>>16)&255,(tint>>8)&255,tint&255];
+  const far=Math.max(.1,weather.fogFar*sky.fogFarScale),near=Math.min(far-.05,Math.max(0,weather.fogNear*sky.fogNearScale));
+  out.authoritativeExpected={tint,near,far,region:weather.region,severity:weather.severity};
+  expect(out.look.clear.every((v:number,k:number)=>Math.abs(v*255-expected[k])<=1),'summit actually uses the original regional color').toBe(true);
+  expect(Math.abs(out.look.fog[0]-near)).toBeLessThan(2);
+  expect(Math.abs(out.look.fog[1]-far)).toBeLessThan(10);
 
   await page.screenshot({path:resolve(dir,'original-east-cliff-downhill.png')});
 

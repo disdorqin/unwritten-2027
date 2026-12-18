@@ -1,6 +1,7 @@
 import {Color,Entity,FOG_LINEAR,LAYERID_WORLD,type Application} from 'playcanvas';
 import {townNightWeatherAt,mixTownSkyColor} from '../../../shared/town-night-weather-cycle';
 import {townOutdoorWeatherFieldAt} from '../../../../tools/voxel-tavern/town-blockout/town-weather-field-outdoor';
+import {sampleSouthRegionalWeather} from '../../../../tools/voxel-tavern/town-blockout/town-night-a-summit-weather-field';
 import {townWeatherAreaAt,townWeatherExposureFor} from '../../../../tools/voxel-tavern/town-blockout/town-weather-exposure';
 import {ceremonyStateAt,dimLevelAt} from '../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 import type {createTownEnvironmentBridge} from '../network/town-environment-bridge';
@@ -40,6 +41,20 @@ export function sampleTownEnvironment(env:Environment,domain:string,foot:Foot,so
   sunColor:sky.sunColor,sunDirection:sky.sunDirection,sunIntensity:sky.sunIntensity*sky.exposure,
   region:weather.region,windEast:weather.windEast,windNorth:weather.windNorth,windStrength:weather.windStrength,
   nightWindow:env?.night?.phase,warning:env?.warning?.weather};
+}
+/** The original rear summit uses the same regional field with its own
+ * measured physical extent, not the town rectangle or the sky city volume. */
+export function sampleSummitAtmosphere(env:Environment,foot:Foot){
+ if(!env?.weather||env.dawnEpoch===undefined||
+   ![foot.east,foot.north,foot.height,env.epochMs,env.dawnEpoch].every(Number.isFinite)||
+   env.epochMs<env.weather.startedAt||env.epochMs>=env.weather.nextChangeAt||
+   ceremonyStateAt(env.epochMs,480).phase!=='ordinary')return;
+ const sky=townNightWeatherAt(env.epochMs,env.dawnEpoch);
+ const {weather}=sampleSouthRegionalWeather(env.weather,foot.east,foot.north,foot.height,true);
+ const tint=weather.skyColor?.length ? .35+.5*weather.severity : 0;
+ const fogFar=Math.max(.1,weather.fogFar*sky.fogFarScale);
+ return {skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,tint),fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,tint),
+  fogNear:Math.min(fogFar-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar};
 }
 /** Translate the original light rig to PC's single ambient + directional
  * path. PC's ambient is a color, not a Three ambient intensity: encode
@@ -108,10 +123,11 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
     // The original summit route owns a separate 170/1400m fog volume
     // scaled by the shared clock, not the sky city's fixed 360/1300m fog
     // or town's regional snow. No extra light, weather owner or post pass.
-    component.clearColor=color(skyBackdrop.skyColor);
-    app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(skyBackdrop.fogColor));
-    app.scene.fog.start=skyline==='summit'?170*skyBackdrop.fogNearScale:360;
-    app.scene.fog.end=skyline==='summit'?1400*skyBackdrop.fogFarScale:1300;
+    const regional=skyline==='summit'?sampleSummitAtmosphere(env,foot):undefined;
+    component.clearColor=color(regional?.skyColor??skyBackdrop.skyColor);
+    app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(regional?.fogColor??skyBackdrop.fogColor));
+    app.scene.fog.start=regional?.fogNear??(skyline==='summit'?170*skyBackdrop.fogNearScale:360);
+    app.scene.fog.end=regional?.fogFar??(skyline==='summit'?1400*skyBackdrop.fogFarScale:1300);
   }
   const light=outdoorLightLevels(rig);app.scene.ambientLight=light.ambient;
   sun.light!.color=light.key;sun.light!.intensity=light.intensity;
