@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 import {createUndergroundFirstShaftFileStore} from '../../src/presence/underground-first-shaft-runtime';
 import {firstFallBed} from '../../src/client/engine/world/first-fall-landing';
+import {originalPumpSockets} from '../../src/client/engine/world/original-pump-interaction';
 import {secondMineToWorld,secondMineWorldFrame} from '../../src/shared/underground-second-mine-presence-domain';
 const scratch=process.env.DEVSPACE_MANAGED_TEMP;
 assert(scratch&&resolve(process.argv[2]!).startsWith(resolve(scratch)+sep),'isolated ledger required');
@@ -18,14 +19,16 @@ try{
  assert.equal(response.status,204);
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!,owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  const source=JSON.parse(readFileSync('public/models/world-v4/legacy/original-second-shaft-arrival-r1/support.json','utf8'));
- const upper=process.argv.includes('--upper'),nearPier=process.argv.includes('--near-pier');
+ const upper=process.argv.includes('--upper'),nearPier=process.argv.includes('--near-pier'),pump=process.argv.includes('--pump-bench');
+ const socket=originalPumpSockets.pump;
+ const pumpFoot={...socket.foot,yaw:Math.atan2(socket.aim.east-socket.foot.east,socket.aim.north-socket.foot.north)};
  const rockProof=process.env.UW4_DAOT_MINE_ROCK_PROOF==='1';
  assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,
   domain:rockProof?firstFallBed.domainId:upper?'underground/mine':'underground/mine-2',revision:1,
-  foot:rockProof?{east:firstFallBed.east,north:firstFallBed.north,height:firstFallBed.height,yaw:1.7784131865189075}:nearPier?{...secondMineToWorld({east:0,north:124.6,height:0}),yaw:-secondMineWorldFrame.yaw}:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
+  foot:rockProof?{east:firstFallBed.east,north:firstFallBed.north,height:firstFallBed.height,yaw:1.7784131865189075}:pump?pumpFoot:nearPier?{...secondMineToWorld({east:0,north:124.6,height:0}),yaw:-secondMineWorldFrame.yaw}:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
  // The restricted local fixture exercises the ferry after prior descent.
  // No production path receives this checkpoint or its admission state.
- if(nearPier)createUndergroundFirstShaftFileStore(resolve(process.argv[2]!)).save({version:1,revision:1,lastTripId:1,
+ if(nearPier||pump)createUndergroundFirstShaftFileStore(resolve(process.argv[2]!)).save({version:1,revision:1,lastTripId:1,
   entry:{well:{kind:'open',openedBy:binding.principal,firstFallPending:false},players:[{playerId:binding.principal,hasEntered:true,mode:'survival'}]}});
  ledger.release(binding.principal,owner);console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}
