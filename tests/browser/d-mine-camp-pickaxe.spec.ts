@@ -72,7 +72,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
    waterline:s.presence.waterlineOreView,snow:s.presence.originalSnow?.ammo,
-   transport:s.presence.transportKind,guestMode:s.presence.guestMode,locked:s.presence.legacyTransportLocked,
+   transport:s.presence.transportKind,status:s.presence.currentStatus,guestMode:s.presence.guestMode,locked:s.presence.legacyTransportLocked,
    transfer:s.presence.transferPending(),visibility:document.visibilityState,
    rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
    trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
@@ -151,6 +151,12 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
+  if(schedule&&process.env.UW4_MINE_CIRCUIT_FOCUS==='c01'){
+   out.circuit=[];
+   await continueOriginalMineCombat({page,atlas:schedule.routes,members:schedule.members,frame:async()=>(await read())!,
+    face,walk,save:async row=>{out.circuit.push(row);await writeFile(resolve(dir,'mine-camp-pickaxe.json'),JSON.stringify(out,null,2));}},true);
+   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);return;
+  }
   if(snowNatural){
    const site=snowSites['mine1/snow/90-A-05'],target={east:site[0],north:site[1]+.46,height:-91};
    const path=await planOriginalPumpWalk(page,target,.2,.32,110,28000,1.2);
