@@ -3,12 +3,13 @@ import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 test('ordinary Host restores original sky guest and walks actual dorm route in both directions',async({page,context})=>{
- test.setTimeout(120000);
+ const neighborhood=process.env.UW4_SKY_NEIGHBOURHOOD_FIXTURE==='1';
+ test.setTimeout(neighborhood?190000:120000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SKY_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
  const eastLink=process.env.UW4_SKY_EAST_FIXTURE==='1',annex=process.env.UW4_SKY_ANNEX_FIXTURE==='1';
- const result:any={legs:[],errors:[],http:[],mode:annex?'annex-connector-from-proven-apron':eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
+ const result:any={legs:[],errors:[],http:[],mode:neighborhood?'closed-neighborhood-from-verified-residential-apron':annex?'annex-connector-from-proven-apron':eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
  page.on('pageerror',e=>result.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))result.http.push(r.status()+' '+r.url())});
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, annexPieces:['original-sky-annex-west-link-r1','original-sky-annex-receiving-floor-r1'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0})), eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
@@ -29,8 +30,57 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
  }
  try{
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Sky-Restore',{waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.owner==='mounted'&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
+  await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&(neighborhood||p.owner==='mounted')&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
   result.start=await read();
+  if(neighborhood){
+   expect(result.start.restoredFoot?.east).toBeCloseTo(134.87,1);
+   const academy=()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice,l=s.loader.getSlot('original-sky-academy-closed-r1');
+    return {mounted:!!l?.mounted,state:l?.state??'not-indexed',error:l?.error,blocked:l?.blocked,
+      roots:l?.mounted?.roots?.map((r:any)=>({name:r.name,draws:r.findComponents('render').length}))??[],
+      neighbouring:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('original-sky-')).map((c:any)=>({id:c.chunkId,state:c.state,error:c.error})),
+      requests:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>p.includes('academy')||p.includes('neighbourhood'))};
+   });
+   for(const [e,n] of [[156,32],[176,32],[192,45],[209,66],[224,94.5]])await walk(e!,n!);
+   result.academy=await read();
+   expect(result.academy.pose.height).toBeCloseTo(750,1);
+   result.academyMountStates=[];
+   await expect.poll(async()=>{
+    const sample=await academy();
+    if(JSON.stringify(result.academyMountStates.at(-1))!==JSON.stringify(sample))result.academyMountStates.push(sample);
+    return sample.mounted;
+   },{timeout:25000}).toBe(true);
+   result.academySource=await academy();expect(result.academySource.roots.length).toBeGreaterThan(35);
+   expect(result.academySource.roots.some((x:any)=>x.draws>0)).toBe(true);
+   result.academySightLine=await page.evaluate(()=>{
+    const s=(window as any).__uw4Slice,c=s.camera,o=c.getPosition(),d=c.forward;
+    const origin=[o.x,o.y,o.z],direction=[d.x,d.y,d.z];
+    const nearest=s.host.app.root.findComponents('render').flatMap((r:any)=>(r.meshInstances??[]).flatMap((m:any)=>{
+     const {center,halfExtents}=m.aabb;
+     let lo=0,hi=150;
+     for(const [i,k] of ['x','y','z'].entries()){
+      const x=origin[i]!,v=direction[i]!,a=center[k]-halfExtents[k],b=center[k]+halfExtents[k];
+      if(Math.abs(v)<.0001){if(x<a||x>b)return [];continue;}
+      lo=Math.max(lo,Math.min((a-x)/v,(b-x)/v));hi=Math.min(hi,Math.max((a-x)/v,(b-x)/v));
+     }
+     if(lo>hi||!r.entity.enabled)return [];
+     return [{name:r.entity.name,parents:[r.entity.parent?.name,r.entity.parent?.parent?.name,r.entity.parent?.parent?.parent?.name],
+      material:m.material.name,near:lo,far:hi,bounds:[[center.x,center.y,center.z],[halfExtents.x,halfExtents.y,halfExtents.z]]}];
+    })).sort((a:any,b:any)=>a.near-b.near).slice(0,10);
+    return {origin,direction,nearest};
+   });
+   await page.screenshot({path:resolve(dir,'sky-academy-original-approach.png')});
+   await page.waitForTimeout(1200);await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.ready&&!p.cover&&p.status==='connected'&&p.pose.grounded);},{timeout:45000}).toBe(true);
+   result.academyRestored=await read();
+   expect(Math.hypot(result.academyRestored.pose.east-224,result.academyRestored.pose.north-94.5)).toBeLessThan(.45);
+   expect(result.academyRestored.rev).toBe(1);
+   for(const [e,n] of [[209,66],[192,45],[176,32],[156,32],[134.87,32]])await walk(e!,n!);
+   result.end=await read();
+   expect(result.end.rev).toBe(1);expect(result.end.pose.height).toBeCloseTo(750,1);
+   expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
+   return;
+  }
   if(annex){
    await expect.poll(async()=>((await read())?.annexPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:25000}).toBe(2);
    for(const [e,n] of [[101,-5],[101,32],[119.5,32],[123,32],[135,32]])await walk(e!,n!);
@@ -83,7 +133,7 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   // Ordinary reload with the same genuine issued cookie and durable foot.
   await page.waitForTimeout(450);
   await page.reload({waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.owner==='mounted'&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
+  await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&(neighborhood||p.owner==='mounted')&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
   result.restored=await read();expect(Math.hypot(result.restored.pose.east-result.end.pose.east,result.restored.pose.north-result.end.pose.north)).toBeLessThan(.15);
   expect(result.restored.support.analyticSurfaces).toBeGreaterThanOrEqual(6);expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
  }finally{result.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-sky-restored.json'),JSON.stringify(result,null,2));console.log('D_SKY_RESTORED '+JSON.stringify({start:result.start,end:result.end,final:result.final,legs:result.legs.length,errors:result.errors,http:result.http}));}

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 
 const read = name => readFileSync(new URL('../tools/'+name,import.meta.url),'utf8');
 
@@ -17,6 +17,8 @@ test('4.0 image carries the verifier literal source files outside its web-only s
   assert.ok(sourceFiles.includes('assets-source/world-v4/space/d19-landing-kit/variant.json'));
   const skyDir='assets-source/world-v4/sky/d-p01-closed-runtime-v1/';
   sourceFiles.push(...['uw.sky.core-link-r3.east-overpass.json','uw.sky.main-island-r2.main-terrain-1--1.json','uw.sky.main-island-r2.main-terrain-1-0.json','uw.sky.annex.bridge64.json','uw.sky.annex.terrain-0-0.json'].map(s=>skyDir+s));
+  sourceFiles.push('src/client/engine/world/original-sky-academy-intake.ts');
+  for(const pack of ['academy-full-v1','annex-neighbourhood-intake-v1']) sourceFiles.push('assets-source/world-v4/sky/'+pack+'/mount-pins-r1.json');
   const engineDir='src/client/engine/physics/';
   sourceFiles.push(...['original-sky-core.ts','original-sky-east-support.ts','collision-sidecar.ts','support.ts'].map(s=>engineDir+s));
   for(const file of sourceFiles) {
@@ -44,10 +46,37 @@ test('only the exact additional sky sidecars and space verifier manifest enter t
     '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1-0.json',
     '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.bridge64.json',
     '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.terrain-0-0.json',
+    '!assets-source/world-v4/sky/academy-full-v1/',
+    'assets-source/world-v4/sky/academy-full-v1/*',
+    '!assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json',
+    '!assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/',
+    'assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/*',
+    '!assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/uw.sky.*.json',
+    '!assets-source/world-v4/sky/annex-neighbourhood-intake-v1/',
+    'assets-source/world-v4/sky/annex-neighbourhood-intake-v1/*',
+    '!assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json',
+    '!assets-source/world-v4/sky/annex-neighbourhood-intake-v1/uw.sky.*.json',
     '!assets-source/world-v4/space/',
     'assets-source/world-v4/space/*',
     '!assets-source/world-v4/space/d19-landing-kit/',
     'assets-source/world-v4/space/d19-landing-kit/*',
     '!assets-source/world-v4/space/d19-landing-kit/variant.json',
   ]);
+});
+
+
+test('closed sky optional boot and Vite import use only the documented 77 support files',()=>{
+  const docker=read('Dockerfile.v4-candidate').split(/^FROM /m)[1];
+  const sky='assets-source/world-v4/sky/';
+  const readAsset=file=>JSON.parse(readFileSync(new URL('../'+sky+file,import.meta.url),'utf8'));
+  const academy=readAsset('academy-full-v1/mount-pins-r1.json');
+  const annex=readAsset('annex-neighbourhood-intake-v1/mount-pins-r1.json');
+  const check=(dir,pins)=>{
+    assert(docker.includes(sky+dir+'/uw.sky.*.json ./'+sky+dir+'/'),dir);
+    const indexed=readdirSync(new URL('../'+sky+dir+'/',import.meta.url)).filter(n=>/^uw\.sky\..+\.json$/.test(n)).sort();
+    assert.deepEqual(indexed,pins.sort());
+  };
+  check('academy-full-v1/compiled-support-r1',academy.pins.filter(p=>!p.id.endsWith('terrain-0-0')).map(p=>p.support.file));
+  check('annex-neighbourhood-intake-v1',annex.assets.map(a=>a.support.file));
+  assert.equal(academy.pins.length-1+annex.assets.length,77);
 });

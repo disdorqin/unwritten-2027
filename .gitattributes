@@ -71,3 +71,7 @@ assets-source/world-v4/review-d6-pre/d19-x01-contact-motion-receipt.json text eo
 assets-source/world-v4/review-d6-pre/d19-x01-contact-supplement.json text eol=lf
 assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-controller-receipt.json text eol=lf
 assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-geometry-receipt.json text eol=lf
+# Original closed academy and annex collision manifests use exact bytes under the production router.
+assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json text eol=lf
+assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/uw.sky.*.json text eol=lf
+assets-source/world-v4/sky/annex-neighbourhood-intake-v1/*.json text eol=lf

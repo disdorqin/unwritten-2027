@@ -72,7 +72,122 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       const g = window as any;
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
+      g.__daotEarlyPositionRestore?.();delete g.__daotEarlyPositionRestore;
     });
+    const proveLeftOcclusion = async () => {
+      const options = { path: resolve(out, 'left-window-occluded.png') };
+      const img = await page.locator('#app-canvas').screenshot(options);
+      const sample = (png: Buffer) => page.evaluate(async encoded => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:'image/png'}));
+        try{
+          const ctx=new OffscreenCanvas(bitmap.width,bitmap.height).getContext('2d')!;
+          ctx.drawImage(bitmap,0,0);
+          const {data}=ctx.getImageData(367,72,11,11);
+          return [0,1,2].map(c=>Array.from({length:121},(_,i)=>data[4*i+c]!).sort((a,b)=>a-b)[60]!);
+        }finally{bitmap.close();}
+      },png.toString('base64'));
+      const initial=await sample(img);
+      const candidates=await page.evaluate(()=>{
+        const w=window as any,app=w.__uw4Slice.host.app;
+        const cam=app.root.findComponents('camera').find((c:any)=>c.enabled);
+        const origin=cam.entity.getPosition(),point=cam.screenToWorld(372,77,1);
+        const d=point.sub(origin).normalize();
+        const results=new Map<any,number>();
+        for(const layer of app.scene.layers.layerList){
+          const culled=layer.getCulledInstances(cam.camera);
+          for(const mesh of [...culled.opaque,...culled.transparent]){
+            // A prior cull list can retain disposed immediate/streamed draws.
+            // Only live meshes with a transform can be ablated.
+            if(results.has(mesh)||!mesh.visible||!mesh.mesh||!mesh.node)continue;
+            const {center,halfExtents:h}=mesh.aabb;
+            let a=0,b=11.7;
+            for(const k of ['x','y','z'] as const){
+              if(Math.abs(d[k])<1e-7){if(Math.abs(origin[k]-center[k])>h[k]){b=-1;break;}continue;}
+              const t0=(center[k]-h[k]-origin[k])/d[k], t1=(center[k]+h[k]-origin[k])/d[k];
+              a=Math.max(a,Math.min(t0,t1));b=Math.min(b,Math.max(t0,t1));
+            }
+            if(b>=a)results.set(mesh,a);
+          }
+        }
+        const ordered=[...results.entries()].sort((a,b)=>a[1]-b[1]);
+        w.__daotOcclusionRendered=ordered.map(([mesh])=>mesh);
+        return ordered.map(([mesh,entry],i)=>{
+          let n=mesh.node;const path:string[]=[];
+          while(n&&path.length<8){path.unshift(n.name);n=n.parent;}
+          return {i,entry,path:path.join('/'),material:mesh.material?.name,instanced:!!mesh.instancingData};
+        });
+      });
+      const findings=[];
+      try{
+        for(const item of candidates.slice(0,24)){
+          await page.evaluate(i=>{
+            const w=window as any;w.__daotOcclusionRendered[i].visible=false;
+          },item.i);
+          try{
+            const shot=await page.locator('#app-canvas').screenshot(),rgb=await sample(shot);
+            if(Math.max(...rgb.map((x,i)=>Math.abs(x-initial[i]!)))>20){
+              const image='left-window-without-'+item.i+'.png';
+              await writeFile(resolve(out,image),shot);findings.push({...item,rgb,image});
+            }
+          }finally{
+            await page.evaluate(i=>{(window as any).__daotOcclusionRendered[i].visible=true;},item.i);
+          }
+        }
+      }finally{
+        await page.evaluate(()=>{delete (window as any).__daotOcclusionRendered;});
+      }
+      if(findings.length===0){
+        // The broadphase ray is only a hint (e.g. instanced AABBs and transient
+        // draws). Verify visibility at the real framebuffer, not newer boxes.
+        const groups=await page.evaluate(()=>{
+          const w=window as any,app=w.__uw4Slice.host.app,cam=app.root.findComponents('camera').find((x:any)=>x.enabled);
+          const active=new Set();
+          for(const layer of app.scene.layers.layerList){
+            const c=layer.getCulledInstances(cam.camera);
+            for(const m of [...c.opaque,...c.transparent])if(m.mesh&&m.node&&m.visible)active.add(m);
+          }
+          const map=new Map<any,any[]>();
+          for(const rc of app.root.findComponents('render')){
+            if(!rc.enabled||!rc.entity.enabled||!rc.meshInstances.some((m:any)=>active.has(m)))continue;
+            let top=rc.entity;while(top.parent&&top.parent!==app.root)top=top.parent;
+            const related=map.get(top)??[];related.push(rc);map.set(top,related);
+          }
+          w.__daotRootDrawGroups=[...map.values()];
+          return [...map].map(([root,rows])=>({name:root.name,count:rows.length}));
+        });
+        const setHidden=async(indices:number[])=>{
+          await page.evaluate(async indices=>{
+            const w=window as any,app=w.__uw4Slice.host.app,all=w.__daotRootDrawGroups;
+            const picked=new Set(indices);
+            for(let i=0;i<all.length;i++)for(const render of all[i])render.enabled=!picked.has(i);
+            await new Promise<void>(resolve=>app.once('frameend',()=>app.once('frameend',resolve)));
+          },indices);
+          const png=await page.locator('#app-canvas').screenshot();
+          return {png,rgb:await sample(png)};
+        };
+        const diff=(rgb:number[])=>Math.max(...rgb.map((x,i)=>Math.abs(x-initial[i]!)));
+        const detail=[];
+        try{
+          const all=groups.map((_,i)=>i),whole=await setHidden(all);
+          detail.push({name:'all visible render groups',rgb:whole.rgb});
+          for(const [i,group] of groups.entries()){
+            const one=await setHidden([i]);
+            const delta=diff(one.rgb);
+            detail.push({...group,rgb:one.rgb,delta});
+            if(delta>22){
+              const image='left-window-without-root-'+i+'.png';
+              await writeFile(resolve(out,image),one.png);
+              findings.push({name:group.name,rgb:one.rgb,image});
+            }
+          }
+        }finally{
+          await setHidden([]);await page.evaluate(()=>{delete (window as any).__daotRootDrawGroups;});
+        }
+        await writeFile(resolve(out,'left-window-root-groups.json'),JSON.stringify({initial,groups,detail,findings},null,2));
+      }
+      await writeFile(resolve(out,'left-window-occlusion.json'),JSON.stringify({initial,candidates,findings},null,2));
+      expect(candidates.length).toBeGreaterThan(0);
+    };
     const ablateRightPane = async () => {
       const paneFrame = (enabled: boolean | null) => page.evaluate(async enabled => {
         const app = (window as any).__uw4Slice.host.app;
@@ -243,7 +358,8 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       }
     };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
-      const camera = await page.evaluate(async ({ v, forestCells }) => {
+      const earlyEye = id==='tavern-exterior' && process.env.DAOT_TAVERN_LEVEL_PROOF === '1';
+      const camera = await page.evaluate(async ({ v, forestCells, earlyEye }) => {
         const s = (window as any).__uw4Slice;
         const app = s.host.app;
         const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
@@ -260,6 +376,26 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if (g.__daotFixedCamera) app.off('prerender', g.__daotFixedCamera);
         g.__daotFixedCamera = hook;
         app.on('prerender', hook);
+        if(earlyEye){
+          // A late prerender override alone leaves the host's LOD choice
+          // sampling the actual player camera instead of the golden camera.
+          // Stabilize both phases in this diagnostics-only browser context.
+          const native=cam.entity.setPosition;
+          cam.entity.setPosition=function(){return native.apply(this,v.eye);};
+          g.__daotEarlyPositionRestore=()=>{cam.entity.setPosition=native;};
+          hook();
+          await new Promise<void>((resolve,reject)=>{
+            const start=performance.now();
+            function ready(){
+              const near=app.root.findByName('original-town-forest-1-2-near');
+              const far=app.root.findByName('original-town-forest-1-2-far');
+              if(near?.enabled&&!far?.enabled){resolve();return;}
+              if(performance.now()-start>7000){reject(Error('authored near woodland LOD never became active at golden camera'));return;}
+              requestAnimationFrame(ready);
+            }
+            ready();
+          });
+        }
         await new Promise<void>(done => app.once('frameend', done));
         const canvas = app.graphicsDevice.canvas;
         const gl = app.graphicsDevice.gl;
@@ -309,7 +445,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
-      }, { v: view, forestCells });
+      }, { v: view, forestCells, earlyEye });
       expect(camera.drawCount).toBeGreaterThan(0);
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
@@ -317,7 +453,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if(id==='ceremony-board'){
           expect(camera.ceremonyDraws).toEqual(expect.arrayContaining(['original-3.6-ceremony:board:clocktower','original-3.6-ceremony:west:clocktower','original-3.6-ceremony:east:clocktower']));
         }
-        await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
+        const shot=await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
           expect(camera.farTowerRoot?.enabled).toBe(true);
@@ -328,6 +464,35 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           expect(camera.forest.some(f => f.enabled && f.draws > 0), 'Forest draws actually in the northward camera').toBe(true);
           expect([...new Set(forestResponses.filter(r => r.status === 200 && r.path.endsWith('-wide.glb')).map(r => r.path))].length).toBe(4);
         }
+        if(earlyEye){
+          expect(camera.forest.some(x=>x.cell==='1-2'&&x.tier==='near'&&x.enabled)).toBe(true);
+          expect(camera.forest.some(x=>x.cell==='1-2'&&x.tier==='far'&&x.enabled)).toBe(false);
+          if(process.env.DAOT_TAVERN_CLEAR_PROOF==='1'){
+            const pixels=await page.evaluate(async encoded=>{
+              const bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:'image/png'}));
+              try{
+                const canvas=new OffscreenCanvas(bitmap.width,bitmap.height),ctx=canvas.getContext('2d')!;
+                ctx.drawImage(bitmap,0,0);
+                const median=(x:number,y:number)=>{
+                  const {data}=ctx.getImageData(x-5,y-5,11,11);
+                  return [0,1,2].map(c=>Array.from({length:121},(_,i)=>data[4*i+c]!).sort((a,b)=>a-b)[60]!);
+                };
+                return {left:median(372,77),right:median(987,92)};
+              }finally{bitmap.close();}
+            },shot.toString('base64'));
+            const leftGold=[251,161,67],rightGold=[213,145,84];
+            const maxDelta=(a:number[],b:number[])=>Math.max(...a.map((x,i)=>Math.abs(x-b[i]!)));
+            await writeFile(resolve(out,'tavern-left-foreground-repaired.json'),JSON.stringify({pixels,leftGold,rightGold,forest:camera.forest,phase:camera.phase},null,2));
+            // Daylight can brighten a lit Lambert pane without bringing the rock back.
+            expect(pixels.left[0]!,'Left opening is no longer obstructed').toBeGreaterThan(200);
+            expect(pixels.left[0]!-pixels.left[2]!,'Left pane retains warm authored hue').toBeGreaterThan(100);
+            if(camera.phase==='nightfall')
+              expect(maxDelta(pixels.left,leftGold),'Left-pane golden tint at nightfall only').toBeLessThanOrEqual(30);
+            expect(maxDelta(pixels.right,rightGold),'Unchanged right-pane material').toBeLessThanOrEqual(3);
+          }
+
+        }
+        if (id === 'tavern-exterior' && process.env.DAOT_LEFT_OCCLUSION === '1') await proveLeftOcclusion();
         if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
       } finally {
         await releaseCamera();
@@ -366,6 +531,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       const g = window as any;
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
+      g.__daotEarlyPositionRestore?.();delete g.__daotEarlyPositionRestore;
     }).catch(() => {});
     const firstObserved = await page.evaluate(() => (window as any).__daotStartupObservation).catch(() => null);
     await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ entry: '/?backend=webgl2', captures, errors, firstObserved,

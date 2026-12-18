@@ -1,0 +1,1 @@
+{"schemaVersion":2,"assetId":"uw.sky.academy.armillary","source":"assets-source/world-v4/sky/academy-full-v1/armillary-occupancy.json#sha256=73179787c43660f5114229576696a7a6fbc1517c26467ac5d6581fed9995c93f","frame":{"space":"instance-local","axes":"ENH"},"floors":[],"colliders":[{"min":[-0.995,-0.995,-5.551115123125783e-17],"max":[0.995,0.995,3.145]}]}

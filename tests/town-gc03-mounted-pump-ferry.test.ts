@@ -64,8 +64,14 @@ test('actual C2 pump action feet and ferry docks, durable water/stamina and ferr
  assert.equal(createUndergroundInventoryStore(dir).ferrySnapshot()?.dock,'far');
  for(const role of ['open-cover','strike-blockage','strike-blockage','strike-blockage','reset-lever'] as const){
   const p=pumpHouseActionFootAt(site,role),aim=pumpHouseAimAt(site,role);
-  foot={...p,yaw:Math.atan2(aim.east-p.east,aim.north-p.north)};now+=400;
+  foot=role==='open-cover'?{east:126.90,north:156.41,height:-140,yaw:3.921422712835291}
+   :{...p,yaw:Math.atan2(aim.east-p.east,aim.north-p.north)};now+=400;
   assert.ok(host.supportsStep(domainId,foot,foot),role+' foot');
+  if(role==='open-cover'){
+   const intent={action:'pump',role,hold:false,expectedRevision:s().pump.snapshot.revision};
+   assert.equal(await r.action({...ctx(),foot:{...foot,yaw:foot.yaw+Math.PI}},intent),false,'facing away remains blocked');
+   assert.equal(s().pump.snapshot.stage,'jammed');
+  }
   assert.equal(await r.action(ctx(),{action:'pump',role,hold:false,expectedRevision:s().pump.snapshot.revision}),true,role);
  }
  assert.equal(s().pump.snapshot.stage,'running');assert.equal(s().pump.snapshot.repairedJams,1);

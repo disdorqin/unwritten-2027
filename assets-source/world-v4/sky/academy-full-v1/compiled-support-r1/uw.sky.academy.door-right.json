@@ -1,0 +1,1 @@
+{"schemaVersion":2,"assetId":"uw.sky.academy.door-right","source":"assets-source/world-v4/sky/academy-full-v1/door-right-collision.json#sha256=ec44a447785df32b7817ce8901942e780237aa2363e227a19ea9e1617253fb51","frame":{"space":"instance-local","axes":"ENH"},"floors":[],"colliders":[{"min":[-1.2329999999999999,-0.195,0],"max":[0,0.09,4.5]}]}

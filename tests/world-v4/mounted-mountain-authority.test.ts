@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {LocalWalkSim} from '../../src/client/engine/player/walk-sim';
-import {loadMountedMountainRoute,originalFrontRepairAnchors} from '../../src/client/engine/world/mounted-mountain-route';
+import {loadMountedMountainRoute,originalFrontRepairAnchors,originalFrontDockRestoreNeedsOwner} from '../../src/client/engine/world/mounted-mountain-route';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
 import {readA31FrontCable} from '../../tools/voxel-tavern/town-blockout/town-a31-cable-binding';
 import {createHash} from 'node:crypto';
@@ -217,4 +217,13 @@ test('real mounted Node policy admits the same original candidate foot both dire
   }
   assert(both>0);console.log('MOUNTED_SEAM_POLICY',JSON.stringify({ordinaryOriginalCert:scene.certification,frontDomainBidirectionalSamples:both,summitSameFoot:gate,scope:'real mounted policy, not a browser walk'}));
  }finally{scene.dispose?.();}
+});
+
+test('only the authored H26 dock seam retains its saved foot until the dock lease mounts',()=>{
+ const foot={east:522.33,north:355.44,height:26};
+ assert(originalFrontDockRestoreNeedsOwner('town',foot));
+ assert(!originalFrontDockRestoreNeedsOwner('town',{...foot,height:19.7745}));
+ assert(!originalFrontDockRestoreNeedsOwner('town',{east:foot.east,north:foot.north}));
+ assert(!originalFrontDockRestoreNeedsOwner('town',{...foot,north:358}));
+ assert(!originalFrontDockRestoreNeedsOwner('mountain',foot));
 });

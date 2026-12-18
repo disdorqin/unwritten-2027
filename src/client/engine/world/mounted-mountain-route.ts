@@ -19,6 +19,15 @@ export const originalFrontRepairAnchors=Object.freeze({
  weightTower:{east:437.85,north:523.2},weightFrame:{east:440.6,north:514.9},
 });
 type Foot={east:number;north:number;height:number};
+export const originalFrontDockRestoreOwner=dock.assetId;
+/** The signed H26 dock seam overlaps a lower canonical hillside. A saved
+ * foot in this exact authored footprint must not start gravity on a ridge-
+ * only provisional frame before the matching dock lease is resident. */
+export function originalFrontDockRestoreNeedsOwner(domain:string,p:{east:number;north:number;height?:number}){
+ const {min,max}=dock.bounds;
+ return domain==='town'&&p.height!==undefined&&Math.abs(p.height-dock.origin[2]!)<=.035&&
+  p.east>=min[0]!&&p.east<=max[0]!&&p.north>=min[1]!&&p.north<=max[1]!;
+}
 // Include the western grid cell of the middle-station detour on a cold resume (E249.5).
 export const mountainActivation=(domain:string,p:Foot)=>domain==='summit'||domain==='mountain'||domain==='town'&&p.north>=265&&p.east>=249&&p.east<=625;
 /** Clip only a requested grounded step that crosses an original domain plane.
