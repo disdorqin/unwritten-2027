@@ -47,11 +47,11 @@ test('a player walks from the previously accepted first mine bed and claims the 
   }
   throw Error('native mine look did not settle');
  };
- const walk=async(goal:P)=>{
+ const walk=async(goal:P,tolerance=.14)=>{
   const deadline=Date.now()+7500;
   for(;;){
    const p=(await read())!.pose,e=goal.east-p.east,n=goal.north-p.north,d=Math.hypot(e,n);
-   if(d<.14){out.legs.push({goal,at:p});break;}
+   if(d<tolerance){out.legs.push({goal,at:p});break;}
    if(Date.now()>deadline)throw Error('normal mine walk stopped at '+JSON.stringify({goal,pose:p}));
    await face(Math.atan2(e,n));await page.keyboard.down('w');
    try{
@@ -59,7 +59,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
     do{
      await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve())));
      const at=(await read())!.pose,left=Math.hypot(goal.east-at.east,goal.north-at.north);
-     if(left<.14||left>best+.045)break;best=Math.min(best,left);
+     if(left<tolerance||left>best+.045)break;best=Math.min(best,left);
     }while(Date.now()<until);
    }finally{await page.keyboard.up('w');}
   }
@@ -90,7 +90,12 @@ test('a player walks from the previously accepted first mine bed and claims the 
    // the bed's already certified fork before joining the existing shaft path.
    const bed=route[0]!,start=aims[0]!;
    expect(Math.hypot(bed.east-start.east,bed.north-start.north,bed.height-start.height)).toBeLessThan(.15);
-   for(const target of route.slice(0,-1).reverse())await walk(target);
+   const retreat=route.slice(0,-1).reverse();
+   // On the outbound 90° turn, actual movement stayed on the centerline.
+   // The reverse stopped .126m short and ran into the wall when steering
+   // to the next corridor target. Preserve that measured corner first.
+   await walk(retreat[0]!,.065);
+   for(const target of retreat.slice(1))await walk(target);
    for(const target of aims.slice(1))await walk(target);
    out.upper=await read();
    const mode=async()=>(await read())?.offers.find((a:any)=>a.kind==='lift'&&a.target==='underground/mine-2')?.mode;
