@@ -34,7 +34,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   const candidate=source?.findByName('original-mine-production-rock-r1');
   const candidateDraws=candidate?.findComponents('render').flatMap((r:any)=>
    r.meshInstances.map((m:any)=>({enabled:r.enabled,visible:m.visible,inFrame:!!m.visibleThisFrame,
-    texture:!!m.material?.diffuseMap,indexed:!!m.mesh?.primitive[0]?.indexed})))??[];
+    texture:!!m.material?.diffuseMap,indexed:!!m.mesh?.primitive[0]?.indexed,count:m.mesh?.primitive[0]?.count})))??[];
   const hit=s.support.query({domainId:d,east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24}),
    light=app.root.findByName('original-town-directional-key'),camera=app.root.findByName('slice:camera');
   const vec=(v:any)=>v?[v.x,v.y,v.z]:null,rgb=(v:any)=>v?[v.r,v.g,v.b]:null;
@@ -47,7 +47,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    locked:s.presence.legacyTransportLocked,bed:hit?{id:hit.canonicalId,height:hit.topH}:null,
    ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),owner:mine?.state,
    source:shell?{visible:shell.m.visible,inFrame:!!shell.m.visibleThisFrame,indexed:!!shell.m.mesh.primitive[0].indexed,
-    meshVertices:shell.m.mesh.vertexBuffer.numVertices,matrix:Array.from(shell.r.entity.getWorldTransform().data)}:null,
+    count:shell.m.mesh.primitive[0].count,meshVertices:shell.m.mesh.vertexBuffer.numVertices,matrix:Array.from(shell.r.entity.getWorldTransform().data)}:null,
    candidate:!!candidate?.enabled,actualDraws:candidateDraws,canvas:[app.graphicsDevice.width,app.graphicsDevice.height,window.devicePixelRatio],
    camera:camera?.camera?{matrix:Array.from(camera.getWorldTransform().data),fov:camera.camera.fov,near:camera.camera.nearClip,far:camera.camera.farClip}:null};
  });
@@ -69,11 +69,12 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   expect(x.camera?.fov).toBe(58);
   expect(x.camera?.matrix?.[13]).toBeCloseTo(bed.height+1.6,3);
   expect(x.canvas).toEqual([1280,800,1]);
-  expect(x.source.meshVertices).toBe(50646);expect(x.source.indexed).toBe(false);
+  expect(x.source.meshVertices).toBe(50646);expect(x.source.indexed).toBe(true);expect(x.source.count).toBe(50586);
   expect(x.actualDraws).toHaveLength(on?3:0);
   if(on){
    expect(x.actualDraws.every((m:any)=>m.enabled&&m.visible&&m.texture)).toBe(true);
    expect(x.actualDraws.some((m:any)=>m.inFrame)).toBe(true);
+   expect(x.actualDraws.reduce((count:number,m:any)=>count+m.count,0)).toBe(50586);
    expect(responses.length-before).toBe(1);
    const response=responses.at(-1)!;
    expect(response.status()).toBe(200);
@@ -90,6 +91,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   for(const other of [candidate,restored]){
    expect(other.pose).toEqual(stock.pose);expect(other.bed).toEqual(stock.bed);
    expect(other.source.matrix).toEqual(stock.source.matrix);
+   expect(other.source.indexed).toBe(stock.source.indexed);expect(other.source.count).toBe(stock.source.count);
    expect(other.lighting).toEqual(stock.lighting);
    expect(other.canvas).toEqual(stock.canvas);
    expect(other.camera).toEqual(stock.camera);
