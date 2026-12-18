@@ -9,6 +9,8 @@ import {observeDriverCalls,type DriverDelta} from './q2/driver-observer';
 export interface CoveredPrewarmOptions {
  /** True only for newly mounted resources under the same pass/quality settings. */
  mountedDelta?:boolean;
+ /** Production streaming swaps GLB LOD instances while the cover remains valid. */
+ followMountReplacements?:boolean;
  signal:AbortSignal;
  isLoadingCovered:()=>boolean;
  budget?:PrewarmBudget;
@@ -83,9 +85,11 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  guard();
  const started=performance.now(),instances=collectSceneDrawInstances(app);
  const previous=options.mountedDelta?instances.filter(i=>covered.has(i)):[];
- const plan=options.mountedDelta?planMountedDelta(instances,covered):planFirstTurnPrewarm(instances),session=createPrewarmSession(plan);
+ const plan=options.mountedDelta?planMountedDelta(instances,covered):planFirstTurnPrewarm(instances);
+ let session=createPrewarmSession(plan);
+ const retained=new Set<Instance>();
  // Do not submit the already-warm scene once per delta group. Restore immediately after each synchronous draw.
- const renderDelta=(draw:()=>void)=>{const visible=previous.filter(i=>i.visible);try{for(const i of visible)i.visible=false;draw()}finally{for(const i of visible)i.visible=true}};
+ const renderDelta=(draw:()=>void)=>{const visible=[...previous,...retained].filter(i=>i.visible);try{for(const i of visible)i.visible=false;draw()}finally{for(const i of visible)i.visible=true}};
  const steps:Array<PrewarmStepResult & {draws:number|null;frameWallMs:number;driver:ReturnType<ReturnType<typeof observeDriverCalls>>;driverSites:DriverDelta;stepDrainMs?:number|null}>=[];
  const textureSteps:Array<TextureUploadStepResult & {driverSites:DriverDelta;stepDrainMs?:number|null}>=[];
  const drainStep=async()=>{const r=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});guard();absorb();return r.drainedMs};
@@ -98,15 +102,21 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  let absorbedGroups=0;
  const absorb=():number=>{
   const current=collectSceneDrawInstances(app);
-  // Growth is normal: chunks mount progressively. Shrinking is not — an instance leaving the
-  // draw set during the warm means it was unloaded or replaced, so continuing would warm
-  // objects that no longer exist. Keep rejecting that, exactly as before, but only for
-  // instances this run is responsible for.
   const live=new Set(current);
-  for(const i of scheduled)if(!live.has(i))throw Error('prewarm draw set changed; retry with current workset');
+  const missing=(i:Instance)=>!live.has(i)||(options.followMountReplacements===true&&!i.visible);
+  if([...scheduled,...retained].some(missing)){
+   if(!options.followMountReplacements)throw Error('prewarm draw set changed; retry with current workset');
+   // Never touch a detached instance or its textures. Keep only live,
+   // already-submitted work; the same final GPU fence must still cover it.
+   for(const i of retained)if(missing(i))retained.delete(i);
+   for(const g of session.plan.groups.slice(0,session.nextIndex))for(const i of g.instances)if(!missing(i))retained.add(i);
+   scheduled.clear();
+   session=createPrewarmSession(planFirstTurnPrewarm(current.filter(i=>!retained.has(i)&&!covered.has(i))));
+   for(const i of plannedInstances(session.plan))scheduled.add(i);
+  }
   // An instance already covered by an earlier successful warm is not new work. Without this a
   // mounted-delta run would re-warm every resident instance instead of just the arrival.
-  const fresh=current.filter(i=>i.visible&&!scheduled.has(i)&&!covered.has(i));
+  const fresh=current.filter(i=>i.visible&&!scheduled.has(i)&&!retained.has(i)&&!covered.has(i));
   if(fresh.length===0)return 0;
   const delta=planFirstTurnPrewarm(fresh);
   if(delta.totalInstances===0)return 0;
@@ -179,7 +189,10 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
   guard();absorb();
   if(session.done&&session.texturesDone)break;
   }
-  for(const i of plannedInstances(session.plan))covered.add(i);
-  return {groups:session.plan.groups.length,instances:session.plan.totalInstances,skipped:session.plan.skipped,geometryBytes:session.plan.geometryBytes,textureBytes:session.plan.textureBytes,textureSteps,steps,drain:completion,wallMs:performance.now()-started,absorbedGroups,uncoveredAtEnd:0};
+  const completed=plannedInstances(session.plan);
+  const settled=retained.size?planFirstTurnPrewarm([...retained,...completed]):session.plan;
+  for(const i of retained)covered.add(i);
+  for(const i of completed)covered.add(i);
+  return {groups:settled.groups.length,instances:settled.totalInstances,skipped:settled.skipped,geometryBytes:settled.geometryBytes,textureBytes:settled.textureBytes,textureSteps,steps,drain:completion,wallMs:performance.now()-started,absorbedGroups,uncoveredAtEnd:0};
  }finally{app.autoRender=beforeAuto;app.renderNextFrame=beforeNext}
 }

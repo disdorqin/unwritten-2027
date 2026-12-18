@@ -206,3 +206,25 @@ test('explicit mobile covered cap bounds every cheap draw step without dropping 
  assert.ok(result.steps.every(s=>s.groups<=2));
  assert.equal(result.drain.status,'drained');
 });
+
+test('production covered startup retains submitted work through a real draw-set replacement',async(t)=>{
+ const {host,app,instances,queue,draws}=fixture();
+ const meshSet=host.scene.layers.layerList[0]!.meshInstancesSet;
+ let replacement=false,fences=0;
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ queue.onSubmittedWorkDone=()=>{fences++;return Promise.resolve();};
+ const timer=setInterval(()=>host.tick(),2);
+ t.after(()=>{clearInterval(timer);Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const r=await runCoveredPrewarm(app,{signal:new AbortController().signal,isLoadingCovered:()=>true,
+  followMountReplacements:true,strictGroupBudget:true,budget:{maxGroups:1},timeoutMs:350,onStep:()=>{
+   if(replacement)return;replacement=true;
+   meshSet.delete(instances[1]!);instances[1]!.visible=false;
+   const newLod={...instances[0]!,material:{id:100}};instances.push(newLod);meshSet.add(newLod);
+  }});
+ assert.deepEqual(draws,[[0],[3]]);
+ assert.equal(r.instances,2);assert.equal(r.drain.status,'drained');assert(fences>=1);
+ assert.deepEqual(instances.map(i=>i.visible),[true,false,false,true]);
+ const delta=await runCoveredPrewarm(app,{signal:new AbortController().signal,isLoadingCovered:()=>true,mountedDelta:true,timeoutMs:350});
+ assert.equal(delta.instances,0);assert.deepEqual(draws,[[0],[3]]);
+});

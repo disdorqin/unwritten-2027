@@ -2411,7 +2411,7 @@ async function main(): Promise<void> {
               if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源…';
               const end=sampler.beginLoading(),started=performance.now(),timer=setTimeout(()=>controller.abort(),30_000);
               const guard=()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&epoch===deviceGeneration&&revision===presence.domainRevisionValue&&domain===presence.currentDomain&&worldGroundReady&&!presence.legacyTransportLocked;
-              void retryHostStartup(timeoutMs=>render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,timeoutMs,maxSteps:512,onStep:()=>{
+              void retryHostStartup(timeoutMs=>render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,timeoutMs,maxSteps:512,followMountReplacements:true,onStep:()=>{
                 if(state.startupPrewarm?.status!=='preparing')return;
                 state.startupPrewarm.steps++;
                 if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源 · 已提交 '+state.startupPrewarm.steps+' 批';
