@@ -39,13 +39,17 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
   });
   const errors: string[] = [];
   const towerResponses: { status: number; path: string }[] = [];
+  const forestResponses: { status: number; path: string }[] = [];
   const waitForFarTowers = process.env.DAOT_FAR_TOWERS === '1';
+  const waitForForest = process.env.DAOT_BIRTH_FOREST === '1';
+  const forestCells = ['1-2', '1-3', '3-2', '3-3'];
   const captures: unknown[] = [];
   const started = Date.now();
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {
     const path = new URL(response.url()).pathname;
     if (path.endsWith('/original-front-cable-far.glb')) towerResponses.push({ status: response.status(), path });
+    if (path.includes('/original-town-birth-forest-cells/') && path.endsWith('.glb')) forestResponses.push({ status: response.status(), path });
     if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(response.status() + ' ' + new URL(response.url()).pathname);
   });
   const capture = async (id: string, camera: unknown, fullPage = false) => {
@@ -111,7 +115,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
     };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
-      const camera = await page.evaluate(async v => {
+      const camera = await page.evaluate(async ({ v, forestCells }) => {
         const s = (window as any).__uw4Slice;
         const app = s.host.app;
         const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
@@ -133,11 +137,22 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const gl = app.graphicsDevice.gl;
         const renderer = gl?.getExtension('WEBGL_debug_renderer_info');
         const culled = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
-        const towerRoot = app.root.findByName('original-front-cable-far');
+        // PlayCanvas instantiateRenderEntity options configure RenderComponents,
+        // not scene node names; identify the pinned original hierarchy itself.
+        const towerRoot = app.root.findByName('ridge-cable-5,9-far')?.parent;
         const towerDraws = !towerRoot ? 0 : [...(culled?.opaque ?? []), ...(culled?.transparent ?? [])].filter((draw: any) => {
           for (let node = draw.node; node; node = node.parent) if (node === towerRoot) return true;
           return false;
         }).length;
+        const forest = forestCells.flatMap(cell => ['far', 'near'].flatMap(tier => {
+          const root = app.root.findByName('original-town-forest-' + cell + '-' + tier);
+          if (!root) return [];
+          const draws = [...(culled?.opaque ?? []), ...(culled?.transparent ?? [])].filter((draw: any) => {
+            for (let node = draw.node; node; node = node.parent) if (node === root) return true;
+            return false;
+          }).length;
+          return [{ cell, tier, enabled: root.enabled, draws }];
+        }));
         const scene = app.scene, sun = app.root.findByName('original-town-directional-key');
         const rgb = (c: any) => c ? [c.r, c.g, c.b] : null;
         return {
@@ -154,6 +169,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           floor: s.presence.currentDomain,
           drawCount: (culled?.opaque?.length ?? 0) + (culled?.transparent?.length ?? 0),
           farTowerRoot: towerRoot ? { enabled: towerRoot.enabled, draws: towerDraws } : null,
+          forest,
           terrain: s.loader.getSlot('town-core')?.mounted?.roots.length,
           landmarks: s.loader.getSlot('town-landmark')?.mounted?.roots.map((r: any) => r.name),
           chunks: s.loader.report().chunks.map((c: any) => {
@@ -164,16 +180,21 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
-      }, view);
+      }, { v: view, forestCells });
       expect(camera.drawCount).toBeGreaterThan(0);
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
       try {
-        await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses] });
+        await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
           expect(camera.farTowerRoot?.enabled).toBe(true);
           expect(camera.farTowerRoot?.draws ?? 0, 'Actual visible culled draw entries below the tower lease').toBeGreaterThan(0);
+        }
+        if (id === 'birth-0-late' && waitForForest) {
+          expect(camera.forest.filter(f => f.enabled).map(f => f.cell).sort(), 'Exactly one enabled V tier per birth-bank cell').toEqual(forestCells);
+          expect(camera.forest.some(f => f.enabled && f.draws > 0), 'Forest draws actually in the northward camera').toBe(true);
+          expect([...new Set(forestResponses.filter(r => r.status === 200 && r.path.endsWith('-wide.glb')).map(r => r.path))].length).toBe(4);
         }
         if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
       } finally {
@@ -184,15 +205,17 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     let signature = '', stableSamples = 0, settled = false;
     const deadline = Date.now() + 30_000;
     while (Date.now() < deadline) {
-      const next = await page.evaluate(() => {
+      const next = await page.evaluate(forestCells => {
         const s = (window as any).__uw4Slice;
         const rows = s.loader.report().chunks.filter((c: any) => c.domainId === 'town');
         return { signature: JSON.stringify(rows.map((c: any) => [c.chunkId, c.state])),
           loading: rows.some((c: any) => c.state === 'loading'), skyline: s.loader.getSlot('town-skyline')?.state,
-          farTowers: s.host.app.root.findByName('original-front-cable-far')?.enabled === true };
-      });
+          farTowers: s.host.app.root.findByName('ridge-cable-5,9-far')?.parent?.enabled === true,
+          forestReady: forestCells.every(cell => s.host.app.root.findByName('original-town-forest-' + cell + '-far')?.enabled === true
+            || s.host.app.root.findByName('original-town-forest-' + cell + '-near')?.enabled === true) };
+      }, forestCells);
       stableSamples = next.signature === signature && !next.loading && next.skyline === 'mounted'
-        && (!waitForFarTowers || next.farTowers) ? stableSamples + 1 : 0;
+        && (!waitForFarTowers || next.farTowers) && (!waitForForest || next.forestReady) ? stableSamples + 1 : 0;
       signature = next.signature;
       if (stableSamples >= 3) { settled = true; break; }
       await new Promise(done => setTimeout(done, 250));
