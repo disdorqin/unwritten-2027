@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
+import {BLEND_ADDITIVE} from 'playcanvas';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
@@ -7,7 +8,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const contexts=await Promise.all([
   browser.newContext({viewport:{width:1280,height:800},timezoneId:'Asia/Shanghai'}),
-  browser.newContext({viewport:{width:800,height:600},timezoneId:'America/Los_Angeles'}),
+  browser.newContext({viewport:{width:1280,height:800},timezoneId:'America/Los_Angeles'}),
  ]);
  const pages=await Promise.all(contexts.map(c=>c.newPage()));
  const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[],consoleErrors:[],http404:[]};
@@ -24,8 +25,8 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    p.on('console',m=>{if(m.type()==='error')log.consoleErrors.push({text:m.text(),location:m.location()});});
    p.on('response',r=>{if(r.status()===404)log.http404.push({url:r.url(),status:r.status()});});
    await p.addInitScript(()=>{
-    const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[];
-    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;w.__ceremonySpriteProbe=null;
+    const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[],perf:unknown[]=[];
+    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;w.__ceremonySpriteProbe=null;w.__lunaPerf=perf;
     const zero=Date.parse('2027-01-01T00:00:00+08:00');
     const Audio=w.AudioContext;
     if(Audio){
@@ -40,18 +41,24 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
       return osc;
      };
     }
+    let perfFrame=0;
     function observeRender(){
      const app=w.__uw4Slice?.host.app,t=w.__uw4Slice?.presence.townEnvironment?.epochMs;
      const renderer=app?.root?.findByName?.('luna-ceremony-fireworks');
      const indices=renderer?.render?.meshInstances?.[0]?.mesh?.primitive?.[0]?.count??0;
      if(indices>384&&!w.__ceremonySpriteProbe){
-      const mesh=renderer.render.meshInstances[0].mesh,color=new Float32Array(8),style=new Float32Array(6);
+      const mesh=renderer.render.meshInstances[0].mesh,color=new Float32Array(8),style=new Float32Array(8);
       mesh.getColors(color);mesh.getVertexStream('ATTR1',style);
       w.__ceremonySpriteProbe={color:Array.from(color),style:Array.from(style)};
      }
      if(indices>384&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
       const sec=String(Math.floor((t-zero)/1000));
       bursts[sec]=Math.max(bursts[sec]??0,indices/6);
+     }
+     if(Number.isFinite(t)&&t>=zero+14000&&t<zero+42000&&++perfFrame%6===0&&perf.length<1400){
+      const stats=app?.stats,frame=stats?.frame;
+      if(frame)perf.push({relativeMs:t-zero,fps:frame.fps,frameMs:frame.ms,dtMs:frame.dt*1000,
+       renderMs:frame.renderTime,drawCalls:stats.drawCalls?.total,sprites:indices/6});
      }
      requestAnimationFrame(observeRender); // server-time replay can outlast wall-clock estimates
     }
@@ -71,7 +78,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   await Promise.all(pages.map((p,i)=>expect.poll(async()=>{const a=await read(p);return a.release==='released'&&a.domain==='town'&&a.transport===(i?'poll':'ws');},{timeout:45000}).toBe(true)));
   expect(await Promise.all(pages.map(p=>p.evaluate(()=>Intl.DateTimeFormat().resolvedOptions().timeZone))))
    .toEqual(['Asia/Shanghai','America/Los_Angeles']);
-  const before=await Promise.all(pages.map(read));
+  const before=await Promise.all(pages.map(read));log.before=before;
   expect(before[0]!.id).not.toBe(before[1]!.id);
   expect(before.map(x=>x.bannerWidth)).toEqual([0,0]); // no empty banner chrome outside its cue
   expect(before.every(x=>x.vis==='visible'&&x.time<Date.parse('2026-12-31T23:59:50+08:00'))).toBe(true);
@@ -95,11 +102,74 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   expect(Math.abs(log.clients[0].time-log.clients[1].time)).toBeLessThan(1800);
   await Promise.all(pages.map(async(p,i)=>{
    await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
-   await expect.poll(async()=>(await read(p)).time,{timeout:20000}).toBeGreaterThan(midnight+9_000);
-   await p.screenshot({path:resolve(dir,'ceremony-fireworks-peak-'+i+'.png')});
+   // The 15.5 s frame is the four-layer climax: fountains, roof fans, high
+   // flowers and delayed mountain willows are simultaneously alive.
+   await expect.poll(async()=>(await read(p)).time,{timeout:28000}).toBeGreaterThan(midnight+15_500);
+  }));
+  // A same-run alpha ablation: both independent guests have the same score,
+  // camera, viewport and server epoch. Client 0 temporarily restores only the
+  // old ONE+ONE blend factor; client 1 remains on SRC_ALPHA+ONE.
+  await pages[0]!.evaluate((legacyBlend)=>{
+   const app=(window as any).__uw4Slice.host.app,renderer=app.root.findByName('luna-ceremony-fireworks');
+   const material=renderer.render.meshInstances[0].material;
+   (window as any).__lunaBlendBaseline={blend:material.blendType,epoch:(window as any).__uw4Slice.presence.townEnvironment.epochMs};
+   material.blendType=legacyBlend;material.update();
+  },BLEND_ADDITIVE);
+  const paired=await Promise.all(pages.map(read));
+  expect(Math.abs(paired[0]!.time-paired[1]!.time)).toBeLessThan(1000);
+  await Promise.all(pages.map(async(p,i)=>{
+   const peak=await read(p),viewport=await p.evaluate(()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio}));
+   log.peakCaptures??=[];log.peakCaptures[i]={epochMs:peak.time,transport:peak.transport,viewport,
+    activeBurstSeconds:Object.keys(peak.bursts).length,fireworkIndices:peak.bursts,
+    blend:i===0?'legacy ONE+ONE ablation':'production SRC_ALPHA+ONE'};
+   await p.screenshot({path:resolve(dir,i===0?'ceremony-fireworks-alpha-before.png':'ceremony-fireworks-alpha-after.png')});
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
-   await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
+  }));
+  const panorama=pages[1]!;
+  const baseView=await panorama.evaluate(()=>{
+   const pose=(window as any).__uw4Slice.sim.pose;return {yaw:pose.yaw,pitch:0};
+  });
+  const setCameraView=async(pitch:number,yaw:number)=>{
+   await panorama.evaluate((view)=>{
+    const sim=(window as any).__uw4Slice.sim;sim.restoreHeading(view.yaw);
+   // Use the real walk-sim camera pitch path with zero displacement. Four
+   // panorama views stay at natural eye-level; only the separate upward shot
+   // deliberately asks the visitor to look up.
+    sim.update(0,{forward:0,right:0,lookDx:0,lookDy:view.pitch/.002,jumpPressed:false,sprintHeld:false});
+   },{pitch,yaw});
+   await panorama.waitForTimeout(80);
+  };
+  for(let direction=0;direction<4;direction++){
+   const yaw=baseView.yaw+Math.PI/2*direction;
+   await setCameraView(baseView.pitch,yaw);
+   const euler=await panorama.evaluate(()=>{
+    const camera=(window as any).__uw4Slice.camera;
+    const e=camera.getEulerAngles();return {x:e.x,y:e.y,z:e.z,position:camera.getPosition().clone(),
+     epoch:(window as any).__uw4Slice.presence.townEnvironment.epochMs};
+   });
+   log.panorama??=[];log.panorama.push({direction:['front','right','rear','left'][direction],requestedYaw:yaw,...euler});
+   await panorama.screenshot({path:resolve(dir,`ceremony-direction-${direction}.png`)});
+  }
+  await setCameraView(68*Math.PI/180,baseView.yaw);
+  log.upwardView=await read(panorama);
+  await panorama.screenshot({path:resolve(dir,'ceremony-upward.png')});
+  await Promise.all(pages.map(async(p,i)=>{
+   await expect.poll(async()=>(await read(p)).time,{timeout:56000}).toBeGreaterThan(midnight+42000);
    const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
+   log.performance??=[];log.performance[i]=await p.evaluate(()=>{
+    const rows=((window as any).__lunaPerf as Array<{relativeMs:number;fps:number;frameMs:number;dtMs:number;renderMs:number;drawCalls:number;sprites:number}>);
+    const summarize=(values:number[])=>{
+     const sorted=values.filter(Number.isFinite).sort((a,b)=>a-b);
+     if(!sorted.length)return {count:0,p50:null,p95:null};
+     return {count:sorted.length,p50:sorted[Math.floor((sorted.length-1)*.5)],p95:sorted[Math.floor((sorted.length-1)*.95)]};
+    };
+    const peak=rows.filter(r=>r.relativeMs>=15000&&r.relativeMs<24000),tail=rows.filter(r=>r.relativeMs>=28000&&r.relativeMs<35000),idle=rows.filter(r=>r.relativeMs>=36000);
+    const pack=(samples:typeof rows)=>({frames:samples.length,fps:summarize(samples.map(r=>r.fps)),
+     frameMs:summarize(samples.map(r=>r.frameMs)),dtMs:summarize(samples.map(r=>r.dtMs)),
+     renderMs:summarize(samples.map(r=>r.renderMs)),drawCalls:summarize(samples.map(r=>r.drawCalls)),
+     visibleSprites:summarize(samples.map(r=>r.sprites))});
+    return {peak:pack(peak),afterglow:pack(tail),idleAfterScore:pack(idle)};
+   });
    const start=s.traces.find((x:any)=>x.shown);
    const close=s.traces.find((x:any)=>!x.shown&&x.authoritative>start.authoritative);
    expect(s.banner).toBe('');expect(s.shown).toBe(false);expect(s.bannerWidth).toBe(0);
