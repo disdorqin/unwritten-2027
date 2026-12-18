@@ -73,7 +73,9 @@ test('D-A01 two real clients WS/POLL: v1 world mapping, accepted commit, roster 
   // Real reconnect uses the same credential and server-owned checkpoint.
   a.client.recoverAuthority();await until(()=>(a.client.currentStatus==='polling'||a.client.currentStatus==='connected')&&a.info!==priorJoin&&a.info?.worldRevision===1?true:undefined);
   assert.equal(a.cookie,originalCookie);assert.equal(a.client.currentDomain,'sky');assert.equal(a.client.domainRevisionValue,1);assert.deepEqual(a.info?.restoredWorldFoot,sky);
+  assert.deepEqual(a.client.restoredWorldFoot,sky,'reconnect still exposes the active checkpoint');
   sample(a,sky);assert.equal((await a.client.requestWorldDomainTransfer('town')).kind,'accepted');
+  assert.equal(a.client.restoredWorldFoot,undefined,'the accepted crossing must retire the old join checkpoint');
   assert.equal(a.client.domainRevisionValue,2);assert.equal(a.client.currentDomain,'town');
   sample(b,sky);assert.equal((await b.client.requestWorldDomainTransfer('town')).kind,'accepted');
   sample(a,town);sample(b,town);await until(()=>a.client.remoteActors().length===1&&b.client.remoteActors().length===1?true:undefined);
