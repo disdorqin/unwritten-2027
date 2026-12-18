@@ -10,6 +10,9 @@ import {createUndergroundMineLayout} from '../../../src/shared/underground-mine-
 async function captureFirstFrame(){
  const layout=createUndergroundMineLayout(undergroundMineSpec),owner=mountR30MainGallery(new Group(),layout);
  const frameZ=13.2,root=new Group(),candidate:InstancedMesh[]=[];
+ // The arch owns these exact local longitudinal stations. Do not capture the
+ // nearby unlit cable mounts centred at z=13.0 or any floor inlays.
+ const offsets=[-.22,-.17,0,.17,.22],expectedCounts={rock:10,wood:3,iron:23};
  root.name='original-mine-r30-first-frame-visual-only';
  const matrix=new Matrix4(),color=new Color(),counts:Record<string,number>={};
  try{
@@ -21,7 +24,7 @@ async function captureFirstFrame(){
    if(rows.length!==child.count)throw Error('original instancing order changed');
    const selected=rows.flatMap((part,i)=>{
     const foot=layout.queryPassage(0,part.z,.27,1.8,'open');
-    return foot&&Math.abs(part.z-frameZ)<=.23&&part.y>foot.floor+.05?[i]:[];
+    return foot&&offsets.some(d=>Math.abs(part.z-(frameZ+d))<1e-8)&&part.y>foot.floor+.05?[i]:[];
    });
    if(!selected.length)continue;
    const clone=new InstancedMesh(child.geometry,child.material,selected.length);
@@ -32,7 +35,7 @@ async function captureFirstFrame(){
    });
    clone.computeBoundingSphere();root.add(clone);candidate.push(clone);
   }
-  if(candidate.length!==3)throw Error('unexpected first gallery cohort');
+  if(candidate.length!==3||Object.entries(expectedCounts).some(([f,n])=>counts[f]!==n))throw Error('unexpected first gallery cohort');
   const glb=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true}) as ArrayBuffer;
   const b=new Uint8Array(glb),n=new DataView(glb).getUint32(12,true);
   const j=JSON.parse(new TextDecoder().decode(b.subarray(20,20+n)));
