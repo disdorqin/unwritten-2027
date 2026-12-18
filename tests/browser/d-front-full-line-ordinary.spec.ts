@@ -74,17 +74,19 @@ test('ordinary guest boards the repaired front ropeway at the middle platform an
     Math.abs(s.p.height-out.exitOffer.offer.anchor.height)<.18&&Math.hypot(s.p.east-out.exitOffer.offer.anchor.east,s.p.north-out.exitOffer.offer.anchor.north)<.8);},{timeout:35000}).toBe(true);
   out.arrived=await read();expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
   await page.screenshot({path:resolve(dir,'front-full-line-arrived.png')});
-  const returnHeight=out.arrived.p.height;
+  const returnHeight=out.arrived.p.height,returnDirection=Math.sign(140-returnHeight);
+  expect([26,347]).toContain(returnHeight);
   const offerFor=(action:string)=>async()=>{const x=await read();return x?.offer?.action===action&&x?.offer?.line===1&&x?.offer?.cabin===0;};
   // The original arrival apron is also the original departure apron. Leave
-  // both actions to the server and go back on the scheduled descending cab.
+  // both actions to the server; a natural first trip can leave either
+  // end station, so the actual dock determines the return direction.
   await expect.poll(offerFor('board'),{timeout:145000}).toBe(true);
   await expect(button).toContainText('登乘1号车厢');
   await page.keyboard.press('e');
   await expect.poll(async()=>{const r=(await read())?.ride;return r?.ride?.line===1&&r.ride.cabin===0&&r.locked;},{timeout:9000}).toBe(true);
   out.returnBoard=await read();
   await expect.poll(async()=>{const s=await read();return !!(s?.lit&&s.car&&s.car.rideId===out.returnBoard.ride.ride.rideId&&
-   s.car.height<returnHeight-4&&Math.abs(s.eyeY-(s.car.height+1.6))<.45);},{timeout:75000}).toBe(true);
+   returnDirection*(s.car.height-returnHeight)>4&&Math.abs(s.eyeY-(s.car.height+1.6))<.45);},{timeout:75000}).toBe(true);
   out.returnMoving=await read();await page.screenshot({path:resolve(dir,'front-full-line-return-moving.png')});
   await expect.poll(offerFor('exit'),{timeout:140000}).toBe(true);
   await expect(button).toContainText('到站下车');
