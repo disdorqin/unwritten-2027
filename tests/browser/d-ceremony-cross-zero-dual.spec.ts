@@ -46,7 +46,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
      const renderer=app?.root?.findByName?.('luna-ceremony-fireworks');
      const indices=renderer?.render?.meshInstances?.[0]?.mesh?.primitive?.[0]?.count??0;
      if(indices>384&&!w.__ceremonySpriteProbe){
-      const mesh=renderer.render.meshInstances[0].mesh,color=new Float32Array(8),style=new Float32Array(6);
+      const mesh=renderer.render.meshInstances[0].mesh,color=new Float32Array(8),style=new Float32Array(8);
       mesh.getColors(color);mesh.getVertexStream('ATTR1',style);
       w.__ceremonySpriteProbe={color:Array.from(color),style:Array.from(style)};
      }

@@ -1,6 +1,6 @@
 import {
   BLEND_ADDITIVEALPHA, CULLFACE_NONE, Color, Entity, Mesh, MeshInstance,
-  PRIMITIVE_TRIANGLES, SEMANTIC_ATTR1, SEMANTIC_COLOR, SEMANTIC_POSITION, ShaderMaterial,
+  PRIMITIVE_TRIANGLES, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_COLOR, SEMANTIC_POSITION, ShaderMaterial,
   type Application, type Entity as PcEntity,
 } from 'playcanvas';
 import {
@@ -32,28 +32,36 @@ export function linearizeThreeSrgbChannels(color: Color) {
 }
 const spriteShader = {
   uniqueName: 'luna-original-ceremony-point-sprites-v1',
-  attributes: { vertex_position: SEMANTIC_POSITION, vertex_color: SEMANTIC_COLOR, vertex_attrib1: SEMANTIC_ATTR1 },
+  attributes: { vertex_position: SEMANTIC_POSITION, vertex_color: SEMANTIC_COLOR,
+    vertex_attrib1: SEMANTIC_ATTR1, vertex_attrib2: SEMANTIC_ATTR2 },
   vertexGLSL: `
-    attribute vec3 vertex_position; attribute vec4 vertex_color; attribute vec3 vertex_attrib1;
+    attribute vec3 vertex_position; attribute vec4 vertex_color; attribute vec4 vertex_attrib1; attribute vec3 vertex_attrib2;
     uniform mat4 matrix_model; uniform mat4 matrix_viewProjection; uniform vec2 viewportSize;
     varying vec4 vColor; varying vec2 vCorner;
     void main() {
       vec4 clipPosition = matrix_viewProjection * matrix_model * vec4(vertex_position, 1.0);
       float size = clamp(vertex_attrib1.x * sqrt(105.0 / max(14.0, clipPosition.w)), 1.8, 15.0);
-      vCorner = vertex_attrib1.yz; vColor = vertex_color;
-      clipPosition.xy += vertex_attrib1.yz * (2.0 * size / viewportSize) * clipPosition.w;
+      vec4 tailClip = matrix_viewProjection * matrix_model * vec4(vertex_attrib2, 1.0);
+      vec2 axis = normalize(clipPosition.xy / clipPosition.w - tailClip.xy / tailClip.w + vec2(0.0, 0.00001));
+      vec2 corner = vertex_attrib1.yz; vCorner = corner; vColor = vertex_color;
+      vec2 offset = vec2(-axis.y, axis.x) * corner.x + axis * corner.y * vertex_attrib1.w;
+      clipPosition.xy += offset * (2.0 * size / viewportSize) * clipPosition.w;
       gl_Position = clipPosition;
     }`,
   vertexWGSL: `
-    attribute vertex_position: vec3f; attribute vertex_color: vec4f; attribute vertex_attrib1: vec3f;
+    attribute vertex_position: vec3f; attribute vertex_color: vec4f; attribute vertex_attrib1: vec4f; attribute vertex_attrib2: vec3f;
     uniform matrix_model: mat4x4f; uniform matrix_viewProjection: mat4x4f; uniform viewportSize: vec2f;
     varying vColor: vec4f; varying vCorner: vec2f;
     @vertex fn vertexMain(input: VertexInput) -> VertexOutput {
       var output: VertexOutput;
       var clipPosition = uniform.matrix_viewProjection * uniform.matrix_model * vec4f(input.vertex_position, 1.0);
       let size = clamp(input.vertex_attrib1.x * sqrt(105.0 / max(14.0, clipPosition.w)), 1.8, 15.0);
-      output.vCorner = input.vertex_attrib1.yz; output.vColor = input.vertex_color;
-      clipPosition = vec4f(clipPosition.xy + input.vertex_attrib1.yz * (2.0 * size / uniform.viewportSize) * clipPosition.w, clipPosition.zw);
+      let tailClip = uniform.matrix_viewProjection * uniform.matrix_model * vec4f(input.vertex_attrib2, 1.0);
+      let axis = normalize(clipPosition.xy / clipPosition.w - tailClip.xy / tailClip.w + vec2f(0.0, 0.00001));
+      let corner = input.vertex_attrib1.yz;
+      let offset = vec2f(-axis.y, axis.x) * corner.x + axis * corner.y * input.vertex_attrib1.w;
+      output.vCorner = corner; output.vColor = input.vertex_color;
+      clipPosition = vec4f(clipPosition.xy + offset * (2.0 * size / uniform.viewportSize) * clipPosition.w, clipPosition.zw);
       output.position = clipPosition;
       return output;
     }`,
@@ -88,17 +96,19 @@ const spriteShader = {
 function createPointSpriteBatch(app: Application, parent: PcEntity) {
   const maxPoints = showPointLimit, maxVertices = maxPoints * 4, maxIndices = maxPoints * 6;
   const positions = new Float32Array(maxVertices * 3), colors = new Float32Array(maxVertices * 4);
-  const styles = new Float32Array(maxVertices * 3), indices = new Uint32Array(maxIndices);
+  const styles = new Float32Array(maxVertices * 4), tails = new Float32Array(maxVertices * 3);
+  const indices = new Uint32Array(maxIndices);
   const corners = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]] as const;
   for (let point = 0; point < maxPoints; point++) {
     const v = point * 4, i = point * 6;
     indices.set([v, v + 1, v + 2, v, v + 2, v + 3], i);
-    for (let c = 0; c < 4; c++) { const offset = (v + c) * 3; styles[offset + 1] = corners[c]![0]; styles[offset + 2] = corners[c]![1]; }
+    for (let c = 0; c < 4; c++) { const offset = (v + c) * 4; styles[offset + 1] = corners[c]![0]; styles[offset + 2] = corners[c]![1]; }
   }
   const mesh = new Mesh(app.graphicsDevice);
   mesh.clear(true, true, maxVertices, maxIndices);
   mesh.setPositions(positions, 3, maxVertices); mesh.setColors(colors, 4, maxVertices);
-  mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, maxVertices); mesh.setIndices(indices, maxIndices);
+  mesh.setVertexStream(SEMANTIC_ATTR1, styles, 4, maxVertices);
+  mesh.setVertexStream(SEMANTIC_ATTR2, tails, 3, maxVertices); mesh.setIndices(indices, maxIndices);
   mesh.update(PRIMITIVE_TRIANGLES, false);
   const material = new ShaderMaterial(spriteShader);
   // The fragment shader attenuates alpha for the soft halo/core. ONE+ONE
@@ -112,14 +122,16 @@ function createPointSpriteBatch(app: Application, parent: PcEntity) {
   entity.addComponent('render', { meshInstances: [draw], castShadows: false, receiveShadows: false });
   parent.addChild(entity); entity.enabled = false;
   let count = 0, disposed = false;
-  function append(x: number, y: number, z: number, color: Color, strength: number, radius: number) {
+  function append(x: number, y: number, z: number, color: Color, strength: number, radius: number,
+    tailX = x, tailY = y, tailZ = z, stretch = 1.45) {
     if (count >= maxPoints) throw new Error('Original ceremony fireworks exceed the verified point budget');
     const v = count * 4, colorAlpha = Math.max(0, Math.min(1, strength));
     for (let c = 0; c < 4; c++) {
-      const vertex = v + c, p = vertex * 3, rgba = vertex * 4, style = vertex * 3;
+      const vertex = v + c, p = vertex * 3, rgba = vertex * 4, style = vertex * 4;
       positions[p] = x; positions[p + 1] = y; positions[p + 2] = z;
+      tails[p] = tailX; tails[p + 1] = tailY; tails[p + 2] = tailZ;
       colors[rgba] = color.r; colors[rgba + 1] = color.g; colors[rgba + 2] = color.b; colors[rgba + 3] = colorAlpha;
-      styles[style] = radius;
+      styles[style] = radius; styles[style + 3] = stretch;
     }
     count++;
   }
@@ -132,7 +144,8 @@ function createPointSpriteBatch(app: Application, parent: PcEntity) {
       viewport[0] = app.graphicsDevice.width; viewport[1] = app.graphicsDevice.height;
       material.setParameter('viewportSize', viewport);
       mesh.setPositions(positions, 3, activeVertices); mesh.setColors(colors, 4, activeVertices);
-      mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, activeVertices); mesh.setIndices(indices, activeIndices);
+      mesh.setVertexStream(SEMANTIC_ATTR1, styles, 4, activeVertices);
+      mesh.setVertexStream(SEMANTIC_ATTR2, tails, 3, activeVertices); mesh.setIndices(indices, activeIndices);
       mesh.update(PRIMITIVE_TRIANGLES, false); entity.enabled = true;
     },
     destroy() { if (disposed) return; disposed = true; entity.destroy(); material.destroy(); if (mesh.refCount < 1) mesh.destroy(); },
@@ -193,9 +206,11 @@ export function createCeremonyFireworks(
     const points = lines.rocket;
     for (let i = 0; i < 6; i++) {
       const u = Math.max(0, (age + showFlightSeconds - i * .025) / showFlightSeconds);
+      const tailU = Math.max(0, (age + showFlightSeconds - .045 - i * .025) / showFlightSeconds);
       const offset = i * 6;
       const px = x + (burst.x - x) * u * u, py = y + (burst.y - y) * u, pz = z + (burst.z - z) * u;
-      if (pointSprites) { pointSprites.append(px, py, pz, palette.rocket, (6 - i) / 6, 8 - i * .65); continue; }
+      const tx = x + (burst.x - x) * tailU * tailU, ty = y + (burst.y - y) * tailU, tz = z + (burst.z - z) * tailU;
+      if (pointSprites) { pointSprites.append(px, py, pz, palette.rocket, (6 - i) / 6, 8 - i * .65, tx, ty, tz, 1.1); continue; }
       points[offset] = px; points[offset + 1] = py; points[offset + 2] = pz;
       points[offset + 3] = px; points[offset + 4] = py - .7; points[offset + 5] = pz;
     }
@@ -238,13 +253,18 @@ export function createCeremonyFireworks(
         const t = age - trail * burst.echoSpacing;
         if (t < 0 || t > life) continue;
         const radius = speed * (1 - Math.exp(-t * (burst.layer === 'fountain' ? 1.85 : 1.52)));
+        const tailT = Math.max(0, t - .075);
+        const tailRadius = speed * (1 - Math.exp(-tailT * (burst.layer === 'fountain' ? 1.85 : 1.52)));
         const px = burst.x + dx * radius, py = burst.y + dy * radius - t * t * gravity, pz = burst.z + dz * radius;
+        const tx = burst.x + dx * tailRadius, ty = burst.y + dy * tailRadius - tailT * tailT * gravity;
+        const tz = burst.z + dz * tailRadius;
         const inner = i % (burst.layer === 'fountain' ? 7 : 6) === 0;
         if (pointSprites) {
           const pulse = burst.layer === 'fountain' && (i % 5 === 0) ? .72 + .28 * Math.abs(Math.sin(t * 18 + jitter * 8)) : 1;
           pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer,
             fade * (1 - trail * .19) * pulse, trail ? 5.2
-              : burst.layer === 'fountain' ? 9.4 : burst.layer === 'sky-flower' ? 9.2 : 8.2);
+              : burst.layer === 'fountain' ? 9.4 : burst.layer === 'sky-flower' ? 9.2 : 8.2,
+            tx, ty, tz, trail ? 1.15 : 1.85);
           continue;
         }
         const points = inner ? lines.inner : lines.outer;
@@ -288,12 +308,18 @@ export function createCeremonyFireworks(
         const t = age - trail * trailSpacing;
         if (t < 0 || t > life) continue;
         const spread = speed * (1 - Math.exp(-t * 1.52));
+        const tailT = Math.max(0, t - .075);
+        const tailSpread = speed * (1 - Math.exp(-tailT * 1.52));
         const gravity = t * t * (brocade ? 2.6 : willow ? 2.1 : 1.15);
         const px = burst.x + dx * spread, py = burst.y + dy * spread - gravity, pz = burst.z + dz * spread;
+        const tailGravity = tailT * tailT * (brocade ? 2.6 : willow ? 2.1 : 1.15);
+        const tx = burst.x + dx * tailSpread, ty = burst.y + dy * tailSpread - tailGravity;
+        const tz = burst.z + dz * tailSpread;
         if (pointSprites) {
           const intensity = Math.pow(1 - age / life, 1.28) * (1 - trail * .23);
           const flicker = age < .35 || i % 4 !== 0 || Math.sin(i * 8 + age * 24) > -.43 ? 1 : .3;
-          pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer, intensity * flicker, trail ? 4.7 : 7.8);
+          pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer, intensity * flicker,
+            trail ? 4.7 : 7.8, tx, ty, tz, trail ? 1.15 : 1.85);
           continue;
         }
         const points = inner ? lines.inner : lines.outer;
