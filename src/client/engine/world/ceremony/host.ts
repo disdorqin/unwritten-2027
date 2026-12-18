@@ -2,7 +2,7 @@
  * importing the Three.js viewer or changing the shared world host. */
 import {
   Entity, Mesh, MeshInstance, StandardMaterial, Texture,
-  PIXELFORMAT_SRGBA8, FILTER_LINEAR, ADDRESS_CLAMP_TO_EDGE,
+  Vec3, PIXELFORMAT_SRGBA8, FILTER_LINEAR, ADDRESS_CLAMP_TO_EDGE,
   type Application,
 } from 'playcanvas';
 // Read the frozen layout JSON directly; importing terrain.ts here drags its
@@ -11,6 +11,8 @@ import layout from '../../../../../tools/voxel-tavern/town-blockout/layout.json'
 import { tavernModelToPlot } from '../../../../../tools/voxel-tavern/town-blockout/tavern-seats';
 import type { CeremonyCue, CeremonyState } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 import { createCeremonyTimeline } from './timeline';
+import { createTownAudioDriverPrime } from '../../../../../tools/voxel-tavern/town-blockout/town-audio-driver-prime';
+import { playTowerBell, type TowerBellVoice } from '../../../../../tools/voxel-tavern/tower-chime';
 
 const DAY_MS = 86_400_000;
 const BEIJING_OFFSET_MS = 8 * 3_600_000;
@@ -25,6 +27,13 @@ export function daysUntilTownOpening(epochMs: number): number {
 
 export function openingBoardText(days: number): string {
   return days > 0 ? `还有 ${days} 天` : days === 0 ? '今日开镇' : '雪镇纪念';
+}
+
+export function ceremonyBellCue(cue: CeremonyCue): { voice: TowerBellVoice; strikes: number } | undefined {
+  if (cue.type === 'hourly-chime') return { voice: 'small', strikes: cue.strikes };
+  if (cue.type === 'countdown-tick') return { voice: 'tick', strikes: 1 };
+  if (cue.type === 'grand-strike') return { voice: 'grand', strikes: 1 };
+  return undefined;
 }
 
 export function paintTownCouplet(canvas: HTMLCanvasElement, text: string): HTMLCanvasElement {
@@ -100,6 +109,16 @@ function plotById(id: string): Plot {
   return plot;
 }
 
+/** Frozen 3.6 landmark-tower.ts bell stop: 27 stair risers, then its
+ * clocktowerHeight lift and listener point 1.8m above the deck. */
+export function originalTowerBellWorldPosition(): readonly [number, number, number] {
+  const plot = plotById('clocktower');
+  const bellY = .3125 + 27 * 12 * .21875;
+  const shaft = Math.max(0, Math.min(bellY, 53.5) - 10.25);
+  const bellDeck = bellY + Math.round((shaft * 5 / 16) * 32) / 32;
+  return [plot.origin[0] + .65, plot.origin[2] + bellDeck + 1.8, -plot.origin[1] + .65];
+}
+
 export function originalCeremonyLabelSpecs(): CeremonyLabelSpec[] {
   const tower = plotById('clocktower'), post = plotById('post-office');
   const tavern = plotById('tavern'), workshop = plotById('lantern-workshop');
@@ -156,7 +175,7 @@ function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec):
 
 /** Luna-owned ceremony module. The shared host supplies the one authoritative
  * environment epoch; this module never reads wall-clock or modifies host state. */
-export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostArgs): CeremonyHost {
+export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): CeremonyHost {
   const mount = new Entity('luna-ceremony-host');
   root.addChild(mount);
   const owned: Decor[] = [];
@@ -180,8 +199,29 @@ export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostA
   overlay.append(countdown, banner);
   app.graphicsDevice.canvas.parentElement?.appendChild(overlay);
   let bannerUntil = -Infinity;
+  const audioDriver = createTownAudioDriverPrime(() => new AudioContext());
+  let audio: AudioContext | undefined;
+  let audioEnabled = false;
+  const enableAudio = () => {
+    if (audioEnabled) return;
+    audioEnabled = true;
+    window.removeEventListener('pointerdown', enableAudio);
+    window.removeEventListener('keydown', enableAudio);
+    try {
+      audio = audioDriver.get();
+      if (audio.state !== 'running') void audio.resume().catch(() => {});
+    } catch { /* Audio availability never gates the world or ceremony clock. */ }
+  };
+  window.addEventListener('pointerdown', enableAudio, { once: true, passive: true });
+  window.addEventListener('keydown', enableAudio, { once: true });
+  const bellPoint = new Vec3(...originalTowerBellWorldPosition());
   const timeline = createCeremonyTimeline(cue => {
     if (cue.type === 'new-year') { bannerUntil = cue.at + 9_000; banner.textContent = '新年快乐 · 雪镇开镇'; }
+    const bell = ceremonyBellCue(cue);
+    if (bell && audio?.state === 'running') {
+      const distance = camera.getPosition().distance(bellPoint);
+      playTowerBell(audio, bell.voice, distance, bell.strikes);
+    }
     for (const listener of [...cueListeners]) listener(cue);
   });
   let authoritativeEpoch: number | undefined;
@@ -221,8 +261,11 @@ export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostA
     destroy() {
       if (destroyed) return;
       destroyed = true; mount.destroy(); overlay.remove();
+      window.removeEventListener('pointerdown', enableAudio);
+      window.removeEventListener('keydown', enableAudio);
       cueListeners.clear();
       for (const item of owned) { item.mesh.destroy(); item.material.destroy(); item.texture.destroy(); }
+      if (audio && audio.state !== 'closed') void audio.close().catch(() => {});
     },
   };
 }

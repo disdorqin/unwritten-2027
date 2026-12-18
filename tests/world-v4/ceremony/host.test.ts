@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs,
+  ceremonyBellCue, daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs, originalTowerBellWorldPosition,
 } from '../../../src/client/engine/world/ceremony/host';
 import { createCeremonyTimeline } from '../../../src/client/engine/world/ceremony/timeline';
 
@@ -13,6 +13,14 @@ test('opening board follows Beijing calendar boundaries and preserves original w
   assert.equal(daysUntilTownOpening(beijing(2026, 12, 31)), 0);
   assert.equal(daysUntilTownOpening(beijing(2027, 1, 1)), -1);
   assert.deepEqual([1, 0, -1].map(openingBoardText), ['还有 1 天', '今日开镇', '雪镇纪念']);
+});
+
+test('scheduled chimes reuse original 3.6 bell voices and strike counts', () => {
+  assert.deepEqual(ceremonyBellCue({ type: 'hourly-chime', at: 1, hour: 21, strikes: 3 }), { voice: 'small', strikes: 3 });
+  assert.deepEqual(ceremonyBellCue({ type: 'countdown-tick', at: 2, secondsLeft: 9 }), { voice: 'tick', strikes: 1 });
+  assert.deepEqual(ceremonyBellCue({ type: 'grand-strike', at: 3, index: 12, total: 12 }), { voice: 'grand', strikes: 1 });
+  assert.equal(ceremonyBellCue({ type: 'new-year', at: 4 }), undefined);
+  assert.deepEqual(originalTowerBellWorldPosition(), [226.65, 98.51875, -222.35]);
 });
 
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {
