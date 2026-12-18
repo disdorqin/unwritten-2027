@@ -117,7 +117,8 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
     pendingWorkset:x?.pendingWorkset,lighting:x?.lighting,rawKey:x?.rawKey,env:x?.env,liveRig};
    return streak;
   },{timeout:50000,intervals:[70],message:'eight real settled mine samples, complete first-bed workset and clock-authenticated production rig'}).toBe(samples);
-  const x=(await read())!;
+  const x=await read();
+  if(!x?.source)throw new Error('mine rock source disappeared before settled capture');
   const liveRig=matchLiveRig(x,rigHost);
   evidence.arms[name]={...x,liveRig};
   expect(liveRig,'pre-capture measured ambient and directional key must match the current real mine rig').not.toBeNull();
@@ -142,7 +143,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    evidence.candidate={bytes:bytes.byteLength,sha256:pin.sha256};
   }else expect(responses.length).toBe(before);
   await page.screenshot({path:resolve(dir,'first-bed-rock-'+name+'.png')});
-  return {...x,liveRig:liveRig!};
+  return {...x,source:x.source,liveRig:liveRig!};
  }
  try{
   const stock=await shot('stock',false),candidate=await shot('candidate',true),restored=await shot('restored',false);
