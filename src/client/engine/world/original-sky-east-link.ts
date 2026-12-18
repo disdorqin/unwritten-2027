@@ -3,7 +3,7 @@
  * landing, aircraft authorization or later island admission. */
 import type {CompiledRegistry} from './domain-loader';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
-import type {SupportHit} from '../physics/support';
+import type {SupportHit,SupportIndex} from '../physics/support';
 
 import {originalSkyEastLinkPieces} from '../../../shared/original-sky-east-link-pins';
 export {originalSkyEastLinkPieces};
@@ -19,6 +19,17 @@ export function originalSkyEastLinkSelection(){
    instances:[{instanceId:p.instanceId,assetId:p.id,domainId:'sky',chunkId:p.chunkId,transform:{position:[...p.position],rotation:[0,0,0,1],scale:[1,1,1]}}]};
  });
  return {registry:{schemaVersion:1,domainId:'sky',chunks} satisfies CompiledRegistry,visualDependencies};
+}
+
+/** Grounded motion asks for the authored next tread, while body checks use
+ * a much smaller tolerance. Both require the same mounted, exact owner. */
+export function createOriginalSkyEastRimSupport(support:SupportIndex,mounted:(chunkId:string)=>boolean){
+ const [bridge,apron]=originalSkyEastLinkPieces;
+ return (q:{east:number;north:number;standH:number;radius:number;maxStep:number})=>{
+  if(q.east<43||q.east>95.08||Math.abs(q.north+5)>1.6||!mounted(bridge.chunkId)||!mounted(apron.chunkId))return;
+  const hit=support.query({domainId:'sky',east:q.east,north:q.north,heightH:q.standH+q.maxStep,maxDrop:q.maxStep*2});
+  if(hit&&originalSkyEastLinkOwnsRimFoot({...q,standH:hit.topH,hit,bridgeMounted:true,apronMounted:true}))return hit.topH;
+ };
 }
 
 /** Only a body already standing on the certified bridge can cross the old

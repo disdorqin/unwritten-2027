@@ -95,7 +95,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-intake';
-import {originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from './world/original-sky-east-link';
+import {createOriginalSkyEastRimSupport,originalSkyEastLinkSelection} from './world/original-sky-east-link';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
@@ -912,14 +912,8 @@ async function main(): Promise<void> {
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);weiyangIndexed=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});
-    const [skyBridge,skyApron]=originalSkyEastLinkPieces;
-    const ownsSkyEastRim=(q:{east:number;north:number;standH:number;radius:number})=>{
-      if(q.east<43||q.east>95.08||Math.abs(q.north+5)>1.6||
-         !loader.getSlot(skyBridge.chunkId)?.mounted||!loader.getSlot(skyApron.chunkId)?.mounted)return false;
-      const hit=support.query({domainId:'sky',east:q.east,north:q.north,heightH:q.standH+.035,maxDrop:.07});
-      return originalSkyEastLinkOwnsRimFoot({...q,hit,bridgeMounted:true,apronMounted:true});
-    };
-    const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal,ownsRimFoot:ownsSkyEastRim}),m=>{
+    const skyEastRimSupport=createOriginalSkyEastRimSupport(support,id=>!!loader.getSlot(id)?.mounted);
+    const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal,rimSupport:skyEastRimSupport}),m=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);loader.indexVerifiedSelection(originalSkyEastLinkSelection());originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
