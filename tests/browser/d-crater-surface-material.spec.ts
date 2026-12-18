@@ -80,6 +80,16 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   }),{timeout:45000}).toBe(true);
   await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   expect(errors).toEqual([]);expect(http).toEqual([]);
+  // Isolate projected-shadow acne from remaining triangles. Change only the
+  // throwaway local renderer, never the game defaults or an authority field.
+  await mkdir(evidence,{recursive:true});
+  const toggle=(disable:boolean)=>page.evaluate(disable=>{
+   const win=window as any,root=win.__uw4Slice.host.app.root;
+   if(disable){win.__craterShadowAudit=root.findComponents('light').filter((l:any)=>l.castShadows);for(const l of win.__craterShadowAudit)l.castShadows=false;}
+   else{for(const l of win.__craterShadowAudit??[])l.castShadows=true;delete win.__craterShadowAudit;}
+   return new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+  },disable);
+  await toggle(true);try{await page.screenshot({path:resolve(evidence,'crater-original-attributes-no-shadows.png')});}finally{await toggle(false);}
  }finally{
   observation=await page.evaluate(()=>{const x=(window as any).__uw4Slice;
    const map=new Map<string,{count:number;maximum:number}>();
