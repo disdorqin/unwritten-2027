@@ -127,13 +127,14 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   }));
   const panorama=pages[1]!;
   const baseView=await panorama.evaluate(()=>{
-   const pose=(window as any).__uw4Slice.sim.pose;return {yaw:pose.yaw,pitch:pose.pitch};
+   const pose=(window as any).__uw4Slice.sim.pose;return {yaw:pose.yaw,pitch:0};
   });
   const setCameraView=async(pitch:number,yaw:number)=>{
    await panorama.evaluate((view)=>{
     const sim=(window as any).__uw4Slice.sim;sim.restoreHeading(view.yaw);
-    // Use the real walk-sim camera pitch path with zero displacement; the
-    // following ordinary render frames retain this spectator look direction.
+   // Use the real walk-sim camera pitch path with zero displacement. Four
+   // panorama views stay at natural eye-level; only the separate upward shot
+   // deliberately asks the visitor to look up.
     sim.update(0,{forward:0,right:0,lookDx:0,lookDy:view.pitch/.002,jumpPressed:false,sprintHeld:false});
    },{pitch,yaw});
    await panorama.waitForTimeout(80);
@@ -143,7 +144,8 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    await setCameraView(baseView.pitch,yaw);
    const euler=await panorama.evaluate(()=>{
     const camera=(window as any).__uw4Slice.camera;
-    const e=camera.getEulerAngles();return {x:e.x,y:e.y,z:e.z,epoch:(window as any).__uw4Slice.presence.townEnvironment.epochMs};
+    const e=camera.getEulerAngles();return {x:e.x,y:e.y,z:e.z,position:camera.getPosition().clone(),
+     epoch:(window as any).__uw4Slice.presence.townEnvironment.epochMs};
    });
    log.panorama??=[];log.panorama.push({direction:['front','right','rear','left'][direction],requestedYaw:yaw,...euler});
    await panorama.screenshot({path:resolve(dir,`ceremony-direction-${direction}.png`)});

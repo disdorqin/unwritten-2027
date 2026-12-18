@@ -15,7 +15,7 @@ export type FinaleBurst = CelebrationBurst & {
   seed: number;
 };
 
-type Site = { id: string; x: number; z: number; y: number; ring: number };
+type Site = { id: string; x: number; z: number; y: number; launchY: number; ring: number };
 type FinaleScore = CelebrationScore & { bursts: readonly (CelebrationBurst | FinaleBurst)[] };
 export type CeremonyScores = Record<CeremonyFireworksCue, FinaleScore>;
 
@@ -29,17 +29,23 @@ const polar = (angle: number, distance: number) => ({
 });
 
 function sites(groundHeightAt: (east: number, north: number) => number) {
-  const make = (prefix: string, ring: number, angles: readonly number[], radius: number, height: number): Site[] =>
+  const make = (prefix: string, ring: number, angles: readonly number[], radius: number,
+    height: number, launchHeight: number): Site[] =>
     angles.map((degrees, index) => {
       const p = polar(rad(degrees), radius + (index % 2) * 6);
       const y = groundHeightAt(p.x, -p.z);
-      return { id: `${prefix}-${index}`, ...p, y: Math.max(0, Number.isFinite(y) ? y : 15) + height, ring };
+      const ground = Math.max(0, Number.isFinite(y) ? y : 15);
+      return { id: `${prefix}-${index}`, ...p, y: ground + height, launchY: ground + launchHeight, ring };
     });
   return {
-    fountain: make('luna-fountain', 0, [45, 135, 225, 315], 39, 1.2),
-    roof: make('luna-roof', 1, [20, 70, 110, 160, 200, 250, 290, 340], 33, 18),
-    sky: make('luna-sky', 2, Array.from({ length: 16 }, (_, i) => i * 22.5 + 11.25), 63, 78),
-    mountain: make('luna-mountain', 3, Array.from({ length: 12 }, (_, i) => i * 30 + 7.5), 132, 102),
+    fountain: make('luna-fountain', 0, [45, 135, 225, 315], 39, 5, 1.2),
+    roof: make('luna-roof', 1, [20, 70, 110, 160, 200, 250, 290, 340], 33, 10, 6),
+    // Keep large colored flowers close to the tower's two wings and within the
+    // ordinary 58° vertical FOV (~25–29° above the plaza horizon), not hidden
+    // behind the alpine skyline or so high that players must crane up.
+    sky: make('luna-sky', 2, Array.from({ length: 16 }, (_, i) => i * 22.5 + 11.25), 42, 21, 8),
+    // Gold willow crowns sit beyond the roofs but remain below 35° elevation.
+    mountain: make('luna-mountain', 3, Array.from({ length: 12 }, (_, i) => i * 30 + 7.5), 132, 78, 5),
   };
 }
 
@@ -47,8 +53,9 @@ function sites(groundHeightAt: (east: number, north: number) => number) {
  * surveyed clocktower plaza; no camera-facing billboards or per-client randomness. */
 export function makeFinaleLayerBursts(groundHeightAt: (east: number, north: number) => number) {
   const s = sites(groundHeightAt);
-  const launchPoints = [...s.fountain, ...s.roof, ...s.sky, ...s.mountain].map(({ id, x, y, z }) => ({ id, x, y, z }));
-  const byId = new Map(launchPoints.map(point => [point.id, point]));
+  const sitesByLayer = [...s.fountain, ...s.roof, ...s.sky, ...s.mountain];
+  const launchPoints = sitesByLayer.map(({ id, x, launchY, z }) => ({ id, x, y: launchY, z }));
+  const byId = new Map(sitesByLayer.map(site => [site.id, site]));
   const bursts: FinaleBurst[] = [];
   const add = (layer: FinaleLayer, site: Site, timeFromMidnight: number, n: number, facing: number,
     spread: number, sparks: number, echoes: number, lifetime: number, echoSpacing: number,
@@ -87,14 +94,27 @@ export function makeFinaleLayerBursts(groundHeightAt: (east: number, north: numb
   // so the audience sees a 4–5 bloom arc instead of isolated punctuation.
   const highTimes = Array.from({ length: 40 }, (_, i) => 1.42 + i * .72);
   highTimes.forEach((t, i) => {
-    const site = s.sky[(i * 5 + 3) % s.sky.length]!;
     const shape = i % 4 === 0 ? 'double-ring' : i % 3 === 0 ? 'chrysanthemum' : 'peony';
-    add('sky-flower', site, t, i + 79, rad(i * 31), Math.PI * 2, 224, 4, 3.45, .06,
-      i > 11 && i % 2 ? 'XL' : 'L', shape, i % 3 === 0 ? 42 : 37);
-    // Timed micro-shells crack from the large flower's core about a second
-    // later: visible second-stage break-up, not merely denser simultaneous dots.
-    if (i % 2 === 0) add('sky-flower', site, t + 1.08, i + 157, rad(i * 31 + 11), Math.PI * 2,
-      48, 2, 1.65, .045, 'S', 'double-ring', 12);
+    // Four-site quad volleys span the compass every beat; rotating the sector
+    // by 22.5° per beat keeps normal eye-level views from being left between
+    // isolated pairs. This is a world-space score, never camera-targeted.
+    for (let spoke = 0; spoke < 4; spoke++) {
+      const site = s.sky[(i + 1 + spoke * 4) % s.sky.length]!;
+      const spokeShape = spoke === 0 ? shape : spoke === 1 ? 'chrysanthemum' : spoke === 2 ? 'double-ring' : 'ring';
+      add('sky-flower', site, t + spoke * .10, i + 79 + spoke * 31, rad(i * 31 + spoke * 17), Math.PI * 2,
+        120, 4, 3.45, .06, i > 11 && i % 2 ? 'XL' : 'L', spokeShape,
+        (i + spoke) % 3 === 0 ? 42 : 35 + spoke * 2);
+    }
+    // Timed opposed micro-shells crack from the large-flower cores about a
+    // second later: a distinct second-stage fracture, not a static petal count.
+    if (i % 2 === 0) {
+      const site = s.sky[(i + 1) % s.sky.length]!;
+      const opposite = s.sky[(i + 9) % s.sky.length]!;
+      add('sky-flower', site, t + 1.08, i + 157, rad(i * 31 + 11), Math.PI * 2,
+        48, 2, 1.65, .045, 'S', 'double-ring', 12);
+      add('sky-flower', opposite, t + 1.20, i + 257, rad(i * 31 + 19), Math.PI * 2,
+        48, 2, 1.65, .045, 'S', 'double-ring', 12);
+    }
   });
 
   // Delayed mountain-side willow begins at +8 and reaches behind the audience by

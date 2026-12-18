@@ -125,10 +125,17 @@ test('four spatial finale layers coexist around the plaza under the shared 26k p
   assert.deepEqual(first, second, 'identical seed/time input must produce byte-stable event data');
   assert.deepEqual(new Set(first.bursts.map(burst => burst.layer)),
     new Set(['fountain', 'roof-fan', 'sky-flower', 'mountain-willow']));
-  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 48).length, 20,
-    'each even broad-shell cue creates a delayed micro-shell for second-stage fragmentation');
-  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 224).length, 40,
-    'the high-shell cadence must sustain an overlapping canopy instead of isolated blooms');
+  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 48).length, 40,
+    'each even opposing broad-shell cue creates paired delayed micro-shells for second-stage fragmentation');
+  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120).length, 160,
+    'each high-shell beat must fire a four-spoke volley and sustain a rotating 360° canopy');
+  const launchById = new Map(first.launchPoints.map(point => [point.id, point]));
+  assert(first.bursts.every(burst => launchById.get(burst.launchId)!.y < burst.y),
+    'each layer must visibly rise from its world-space launch point before bursting');
+  const eyeLevelFlowerAngles = first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120)
+    .map(burst => Math.atan2(burst.y - 13.7, Math.hypot(burst.x - 224, burst.z + 188)) * 180 / Math.PI);
+  assert(eyeLevelFlowerAngles.every(angle => angle >= 20 && angle <= 30),
+    `high-shell centers must remain in natural eye-level FOV; got ${eyeLevelFlowerAngles.join(',')}`);
   const authored = makeCeremonyScores(ground);
   const scores = {
     ...authored.scores,
