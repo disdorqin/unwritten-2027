@@ -44,6 +44,8 @@ async function runCeremonyHostBrowser() {
     check(secondEvents.filter(e => e === 'new-year').length === 1, "second client's midnight cue was duplicated or lost");
     check(overlay.children[1]?.textContent === '新年快乐 · 雪镇开镇', 'New Year presentation banner missing');
     both(beijing(2027, 1, 1, 0, 0, 2)); // scheduled main show draws through PlayCanvas on both clients
+    both(beijing(2027, 1, 1, 0, 0, 10));
+    check(overlay.children[1]?.textContent === '', 'New Year banner did not close after its authored nine-second hold');
     return { clientALabels: townRoot.children[0]?.children.length ?? 0, clientBLabels: secondTownRoot.children[0]?.children.length ?? 0,
       overlayCount: document.querySelectorAll('[data-luna-ceremony="true"]').length, countdown: '10', cuesA: events, cuesB: secondEvents };
   } finally {
