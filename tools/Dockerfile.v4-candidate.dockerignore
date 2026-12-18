@@ -12,3 +12,8 @@ assets-source/*
 !assets-source/world-v4/
 assets-source/world-v4/*
 !assets-source/world-v4/legacy/
+!assets-source/world-v4/space/
+assets-source/world-v4/space/*
+!assets-source/world-v4/space/d19-landing-kit/
+assets-source/world-v4/space/d19-landing-kit/*
+!assets-source/world-v4/space/d19-landing-kit/variant.json
