@@ -1,3 +1,4 @@
+import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -140,10 +141,11 @@ test('a player walks from the previously accepted first mine bed and claims the 
     try{await expect.poll(async()=>(await read())?.pump?.stage,{timeout:18000}).toBe('jammed');}
     finally{await page.keyboard.up('e');}
     out.jam=await read();
-    // Same three legitimate corner points captured at the real open-cover
-    // stop in run-57f4b1ae. Actual keyboard/body/foot checks remain active.
-    for(const [east,north] of [[128.5456956244211,155.5915318944508],[128.2756956244211,155.8615318944508],[126.92569562442111,156.4015318944508]])
-     await walk({east:east!,north:north!,height:-140});
+    // Read the current mounted capsule geometry from the actual signed foot.
+    // A fixed corner from a previous visitor missed this run by centimeters.
+    out.capRoute=await planOriginalPumpWalk(page,originalPumpSockets['open-cover'].foot);
+    expect(out.capRoute.length,'original cap support route').toBeGreaterThan(0);
+    for(let i=0;i<out.capRoute.length;i++)await walk(out.capRoute[i],i===out.capRoute.length-1?.115:.065);
     await aimAt('open-cover');await expect(button).toContainText('拆开维护盖');await page.keyboard.press('e');
     await expect.poll(async()=>(await read())?.pump?.stage,{timeout:6000}).toBe('cover-open');
     out.cover=await read();expect(out.cover.pump.heldPickaxe).toBe(true);
