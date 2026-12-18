@@ -39,7 +39,7 @@ export function surveyMountedStarport(front:ReturnType<typeof mountProductionRid
 /** Lazy mount of the very same island collision host used by the ordinary
  * viewer. This is movement and landing geometry only. No teleport or story
  * grant is introduced; use only for already-accepted sky membership. */
-export function createMountedPresenceSky(){
+export function createMountedPresenceSky(eastLink?:(from:AircraftPoint,to:AircraftPoint,validCorePoint:(p:AircraftPoint)=>boolean)=>boolean){
  const root=new Group();
  let host:ReturnType<typeof mountSkyCityHost>|undefined,disposed=false;
  // Closed by default. Only the durable one-time story authority may toggle
@@ -56,10 +56,14 @@ export function createMountedPresenceSky(){
  function supportsStep(from:AircraftPoint,to:AircraftPoint){
   const domain=domains.get('sky')!;
   if(!worldFootToPresenceLocal(domain,from)||!worldFootToPresenceLocal(domain,to)||distance(from,to)>3)return false;
-  const h=ready(),start=h?.step(from,from.east,from.north);
-  if(!h||!start||distance(start,from)>.035)return false;
-  const next=h.step(start,to.east,to.north);
-  return !!next&&distance(next,to)<=.035;
+  const h=ready();if(!h)return false;
+  const start=h.step(from,from.east,from.north);
+  if(start&&distance(start,from)<=.035){
+   const next=h.step(start,to.east,to.north);
+   if(next&&distance(next,to)<=.035)return true;
+  }
+  // Only the vetted production bridge may supplement this existing room.
+  return eastLink?.(from,to,p=>{const foot=h.step(p,p.east,p.north);return !!foot&&distance(foot,p)<=.035;})??false;
  }
  function landingFoot(point:AircraftPoint){
   const h=ready(),p=skyCityApproachSite.toLocal(point);

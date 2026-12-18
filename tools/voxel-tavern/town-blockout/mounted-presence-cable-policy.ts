@@ -75,7 +75,7 @@ import {mountTownFillPlumSlope} from './town-fill-plum-slope';
 import {mountTownFillNorthWest} from './town-fill-north-west';
 import {summitAssemblyAnchor as origin} from './main-summit-assembly';
 
-type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0]&{candidateRearConnector?:boolean;candidateOriginalTour?:boolean};
+type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0]&{candidateRearConnector?:boolean;candidateOriginalTour?:boolean;skyEastLink?:Parameters<typeof createMountedPresenceSky>[0]};
 type Foot=Readonly<{east:number;north:number;height:number}>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const local=(p:Foot)=>({...p,east:p.east-origin.east,north:p.north-origin.north});
@@ -111,7 +111,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
  root.add(rail.group,branch.group,hall,west.group);
  const front=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate:context.candidateRearConnector===true});
  const rear=createTownD2R30ProductionHost({epochMs:Math.floor(now()),includeRopeway:false,deferDetails:true});
- const sky=createMountedPresenceSky();
+ const sky=createMountedPresenceSky(context.skyEastLink);
  let disposed=false,underground:ReturnType<typeof createMountedPresenceUnderground>;
  const dispose=()=>{if(disposed)return;disposed=true;sky.dispose();underground?.dispose();rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
  const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});

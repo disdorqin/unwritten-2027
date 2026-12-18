@@ -8,6 +8,7 @@ import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar';
 import {createOriginalSkyCorePolicy} from '../../../src/client/engine/physics/original-sky-core';
 import {originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from '../../../src/client/engine/world/original-sky-east-link';
+import {createMountedPresenceSky} from '../../../tools/voxel-tavern/town-blockout/mounted-presence-sky';
 import {loadOriginalSkyEastSupport} from '../../../src/client/engine/physics/original-sky-east-support';
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
 
@@ -25,7 +26,11 @@ test('the exact authored sky bridge and receiving apron form a bounded pair rath
  const pair=originalSkyEastLinkSelection();
  assert.deepEqual(pair.registry.chunks.map(c=>c.chunkId),originalSkyEastLinkPieces.map(p=>p.chunkId));
  assert.equal(pair.visualDependencies.size,2);
- const core=createOriginalSkyCorePolicy(JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8')));
+ const data=JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8'));
+ const core=createOriginalSkyCorePolicy(data);
+ let apronMounted=true;
+ const [recovered]=createOriginalSkyCorePolicy(data,q=>originalSkyEastLinkOwnsRimFoot({...q,bridgeMounted:true,apronMounted,
+   hit:index.query({domainId:'sky',east:q.east,north:q.north,heightH:q.standH+.035,maxDrop:.07})})).providers('sky','original-sky-core-r1');
  const [old]=core.providers('sky','original-sky-core-r1');
  assert(core.supports(42.5,5),'original west anchor is still a real walkable foot');
  for(const e of [43.2,45,50,60,65,69,72,90,94.9,95.08,97]){
@@ -36,6 +41,10 @@ test('the exact authored sky bridge and receiving apron form a bounded pair rath
    const foot={...q,standH:hit.topH,radius:.27,bridgeMounted:true,apronMounted:true,hit};
    assert(old!.blocksBody!({...foot,bodyHeight:1.8}),'old core outer wall vetoes the verified bridge position');
    assert(originalSkyEastLinkOwnsRimFoot(foot));
+   assert(!recovered!.blocksBody!({...foot,bodyHeight:1.8}),'formal core provider lifts only its abstract perimeter');
+   apronMounted=false;
+   assert(recovered!.blocksBody!({...foot,bodyHeight:1.8}),'loss of receiving V/S closes the perimeter');
+   apronMounted=true;
    assert(!originalSkyEastLinkOwnsRimFoot({...foot,apronMounted:false}));
    assert(!originalSkyEastLinkOwnsRimFoot({...foot,bridgeMounted:false}));
    assert(!originalSkyEastLinkOwnsRimFoot({...foot,north:-3.55}));
@@ -51,8 +60,10 @@ test('the same immutable S pair accepts the real bridge stairs in both direction
   const p=originalSkyEastLinkPieces.find(x=>x.support.uri===uri);assert(p);
   return Uint8Array.from(readFileSync(p.support.source)).buffer;
  };
- const east=await loadOriginalSkyEastSupport(read);
  const core=createOriginalSkyCorePolicy(JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8')));
+ const east=await loadOriginalSkyEastSupport(read,p=>p.east<=70&&core.blocked(p.east,-p.north,p.height-750,.27));
+ let bridgeAccepted=0;
+ const host=createMountedPresenceSky((...args)=>{const yes=east.canStep(...args);if(yes)bridgeAccepted++;return yes;});
  const validCore=(p:{east:number;north:number;height:number})=>Math.abs(p.height-750)<=.035&&core.supports(p.east,-p.north,.27)&&!core.blocked(p.east,-p.north,0,.27);
  let prev={east:42.9,north:-5,height:750},count=0;
  for(let e=43.04;e<=99.95;e+=.14){
@@ -61,9 +72,13 @@ test('the same immutable S pair accepts the real bridge stairs in both direction
   const next={east:e,north:-5,height:h};
   assert(east.canStep(prev,next,validCore),'forward '+e);
   assert(east.canStep(next,prev,validCore),'return '+e);
+  if(e>60&&e<97){assert(host.supportsStep(prev,next),'formal sky movement forward '+e);assert(host.supportsStep(next,prev),'formal sky movement return '+e);}
   prev=next;count++;
  }
  assert(count>400);
+ assert(bridgeAccepted>0,'production host consumes the bridge authority');
+ assert(!host.supportsStep(prev,{...prev,height:prev.height+6}));
+ host.dispose();
  assert(!east.canStep(prev,{east:prev.east,north:-3.45,height:prev.height},validCore));
  assert(!east.canStep(prev,{...prev,height:prev.height+.2},validCore));
  assert(!east.canStep(prev,{east:prev.east+6,north:-5,height:prev.height},validCore));

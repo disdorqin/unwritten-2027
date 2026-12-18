@@ -3,12 +3,12 @@
  * membership, range, replay, and world-domain guards. */
 import {SupportIndex} from './support';
 import {parseCollisionSidecar,toSupportColliders} from './collision-sidecar';
-import {originalSkyEastLinkPieces} from '../world/original-sky-east-link';
+import {originalSkyEastLinkPieces} from '../../../shared/original-sky-east-link-pins';
 
 type Foot={east:number;north:number;height:number};
 const cloud='sky',radius=.27,endpoint=.035,step=.43;
 const finite=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
-export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<ArrayBuffer>){
+export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<ArrayBuffer>,blocksOriginalBody?:(p:Foot)=>boolean){
  const support=new SupportIndex();
  for(const p of originalSkyEastLinkPieces){
   const bytes=await read(p.support.uri);
@@ -25,7 +25,7 @@ export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<Arra
   const q={east,north,domainId:cloud};
   if(east<43||east>101||Math.abs(north+5)+radius>1.6)return;
   const hit=support.query({...q,heightH:height+tolerance,maxDrop:tolerance*2});
-  if(!hit||support.bodyBlocked({...q,standH:hit.topH,supportHeight:hit.topH,radius}))return;
+  if(!hit||blocksOriginalBody?.({east,north,height:hit.topH})||support.bodyBlocked({...q,standH:hit.topH,supportHeight:hit.topH,radius}))return;
   return hit.topH;
  }
  function canStep(from:Foot,to:Foot,validCorePoint:(p:Foot)=>boolean){
