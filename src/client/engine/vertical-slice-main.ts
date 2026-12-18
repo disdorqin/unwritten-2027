@@ -131,6 +131,7 @@ import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } fr
 import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
 import {createTownEnvironmentHost} from './world/town-environment-host';
+import {createOriginalTownSnowfall,originalSnowCapacity} from './world/original-town-falling-snow';
 import {createCeremonyHost} from './world/ceremony/host';
 import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
 import {originalTavernVisualPair} from './rendering/q2-pinned-clusters';
@@ -426,6 +427,8 @@ async function main(): Promise<void> {
     host.app.root.addChild(secondShaftLamp);host.deferCleanup(()=>secondShaftLamp.destroy());
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
     host.deferCleanup(townEnvironmentHost.destroy);
+    const fallingSnow=createOriginalTownSnowfall(host.app,()=>Math.min(1,(state.mobileQuality?.controller?.budget.particles.maxCount??originalSnowCapacity)/originalSnowCapacity));
+    host.deferCleanup(fallingSnow.destroy);
     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
     const originalTownClock=createOriginalTownClockFace(host.app);
     const originalPostPlaques=createOriginalPostPlaques(host.app);
@@ -2575,6 +2578,9 @@ async function main(): Promise<void> {
           !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
+      fallingSnow.update(legacyFinal&&presence.currentDomain==='town'&&pageVisible&&worldGroundReady&&
+        !deviceWasLost&&!recoveringAuthority&&!transportLocked&&townEnvironmentFrame?.weather
+        ?state.townEnvironment?.fallingSnow:undefined,dt,performance.now());
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain && palaceStateReady()));
 
