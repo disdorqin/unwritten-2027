@@ -7,6 +7,12 @@
 - Formal screenshot/performance replay cannot start yet: `managed_temp.py status` reports four unrelated `active_or_uncertain` reservations (8+8+8+4 GiB = 28 GiB) and admission previously stopped for `TOTAL_SCRATCH_BUDGET`. No run was cleaned or disturbed. Resume WebGL2 validation only after managed capacity is released; compare same-scene/same-second against the previous real image and keep art approval pending.
 - Next: verify actual target occlusion from the four natural 0° panoramas, inspect saturation and soft trails at the peak, capture new WebGL2 screenshots and performance if resource admission allows; then update exact SHA/evidence and send Dot a non-ready review delta. No integration or deployment.
 
+### 2026-12-18 21:48 CST managed-render recheck
+
+- Re-fetched origin; Luna worktree remains clean at `ea8974186881ea28d7ac02facf981eca5e7434f3`. A fresh managed production browser replay was attempted with stable request id `luna-warm-canopy-20261218`; admission returned `BLOCKED/TOTAL_SCRATCH_BUDGET` before launch, so there is no new screenshot or visual result.
+- Managed status now shows 20 GiB held by four other active/uncertain runs. Verified live owners include the `window-s` worktree process and Dot's `daot-5` mine runs; a separate daot-rc reservation lacks a live PID. None is Luna-owned; left all untouched. No independent browser/replay was started after the admission denial.
+- Focused source tests and TypeScript remain green on the already-pushed WIP; visual and audio acceptance still pending. Resume the exact-source WebGL2 comparison only after the managed runner admits a fresh run.
+
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
