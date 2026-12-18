@@ -8,7 +8,9 @@ import {resolve} from 'node:path';
 import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 test('ordinary visitor walks from spawn to the original front mountain station',async({page,context})=>{
- const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE;
+ const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE,dockCookie=process.env.UW4_MOUNTAIN_DOCK_TEST_COOKIE;
+ const fixtureCookie=seamCookie??dockCookie;
+ let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
  const continueWeights=weights==='approach'||weights==='first'||weights==='all';
  const viaSurvey=continueWeights&&process.env.UW4_MOUNTAIN_WEIGHT_ROUTE==='survey';
@@ -244,13 +246,40 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   evidence.weightFinal=await state();
  }
  try{
-  if(seamCookie){
+  if(fixtureCookie){
    const url=new URL(process.env.JA02_BASE_URL!);
-   expect(url.hostname).toBe('127.0.0.1');expect(seamCookie).toMatch(/^unwritten_guest_v1=/);
-   await context.addCookies([{name:'unwritten_guest_v1',value:seamCookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
+   expect(url.hostname).toBe('127.0.0.1');expect(fixtureCookie).toMatch(/^unwritten_guest_v1=/);
+   await context.addCookies([{name:'unwritten_guest_v1',value:fixtureCookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
    evidence.mode='diagnostic checkpoint; not a natural full route';
   }
+  let deckRequested=false;
+  if(dockCookie){
+   const deckGate=new Promise<void>(done=>{releaseDeck=done;});
+   await page.route('**/original-front-base-dock-r1/deck.glb*',async route=>{
+    deckRequested=true;await deckGate;await route.continue();
+   });
+  }
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Mountain-Approach',{waitUntil:'domcontentloaded'});
+  if(dockCookie){
+   await expect.poll(()=>deckRequested,{timeout:45000,message:'real station deck bytes requested and deliberately held'}).toBe(true);
+   evidence.heldDeck=await page.evaluate(async()=>{
+    const frames=[];
+    for(let i=0;i<90;i++){
+     await new Promise<void>(r=>requestAnimationFrame(()=>r()));
+     const s=(window as any).__uw4Slice,p=s.sim.pose;
+     frames.push({h:p.height,e:p.east,n:p.north,grounded:p.grounded,ready:s.worldGroundReady,
+      saved:s.presence.restoredWorldFoot,deck:s.loader.getSlot('original-front-base-dock')?.state});
+    }
+    return frames.filter(f=>f.saved?.height===26);
+   });
+   expect(evidence.heldDeck.length).toBeGreaterThan(30);
+   expect(evidence.heldDeck.every((f:any)=>Math.abs(f.h-26)<.08),'accepted H26 must not fall while the deck arrives').toBe(true);
+   releaseDeck?.();
+   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&Math.abs(x.pose.height-26)<.08);},{timeout:35000}).toBe(true);
+   await page.screenshot({path:resolve(dir,'station-dock-restored.png')});
+   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+   return;
+  }
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');
   if(seamCookie){
@@ -398,5 +427,5 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     if(continueWeights)await finishWeights();
   }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,weightRoad:evidence.weightApproach?.road?.pose,weightTower:evidence.weightApproach?.tower?.pose,weightRepairs:evidence.weightRepairs?.length,weightStage:evidence.weightFinal?.stage,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
+ }finally{releaseDeck?.();evidence.final=await read().catch(()=>null);evidence.hostFoot=evidence.hostFoot.slice(-12);evidence.motionStatus=evidence.motionStatus.slice(-12);await writeFile(resolve(dir,'d-mountain-approach.json'),JSON.stringify(evidence,null,2));console.log('D_MOUNTAIN_APPROACH '+JSON.stringify({apron:evidence.apron?.pose,activation:evidence.activation?.pose,station:evidence.station?.pose,final:evidence.final?.pose,cableWheel:evidence.cableWheel,weightRoad:evidence.weightApproach?.road?.pose,weightTower:evidence.weightApproach?.tower?.pose,weightRepairs:evidence.weightRepairs?.length,weightStage:evidence.weightFinal?.stage,hostFoot:evidence.hostFoot,motionStatus:evidence.motionStatus,blocked:evidence.final?.blocked,legs:evidence.legs.length,errors:evidence.errors,http:evidence.http,log:evidence.final?.log}));}
 });
