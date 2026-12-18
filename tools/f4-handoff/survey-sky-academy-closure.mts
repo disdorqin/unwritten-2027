@@ -1,0 +1,97 @@
+/** Read-only conversion of the pre-existing original academy pack into the
+ * engine's v2 collision contract. It does not add floors, open doors, mount
+ * worlds or declare the assembly playable. */
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
+import {parseCollisionSidecar,toSupportColliders,type CollisionSidecar,type CollisionSurfaceSpec,type SupportBounds} from '../../src/client/engine/physics/collision-sidecar';
+import {SupportIndex} from '../../src/client/engine/physics/support';
+import type {Transform,Vec3} from '../../src/shared/world-v4/schema';
+
+const source='assets-source/world-v4/sky/academy-full-v1/',levels=source+'assembly.json';
+const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
+const assemblyRaw=readFileSync(levels),assembly=JSON.parse(assemblyRaw.toString('utf8'));
+const frame={space:'instance-local',axes:'ENH'} as const;
+const index=new SupportIndex();
+const convex=(id:string,vertices:Vec3[]):CollisionSurfaceSpec=>{
+ let direction=0;
+ for(let i=0;i<vertices.length;i++){
+  const a=vertices[i]!,b=vertices[(i+1)%vertices.length]!,c=vertices[(i+2)%vertices.length]!;
+  const turn=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+  if(Math.abs(turn)<1e-7)continue;
+  if(direction)assert.equal(Math.sign(turn),direction,'concave art polygon '+id);
+  direction=Math.sign(turn);
+ }
+ assert(direction&&vertices.length>=3,'empty art polygon '+id);
+ return {id,vertices,triangles:Array.from({length:vertices.length-2},(_,i)=>[0,i+1,i+2])};
+};
+const box=(p:{centerENH:Vec3;sizeENH:Vec3;yaw?:number}):SupportBounds=>({
+ min:[...p.centerENH.map((x,i)=>x-p.sizeENH[i]!/2)] as Vec3,
+ max:[...p.centerENH.map((x,i)=>x+p.sizeENH[i]!/2)] as Vec3,
+ ...(p.yaw?{yawRadians:p.yaw}:{})
+});
+type Rail={kind:'rail-segment'|'sloped-rail-segment';aENH:Vec3;bENH:Vec3;radius:number;height?:number};
+function railObstacle(p:Rail,i:number):CollisionSurfaceSpec{
+ const [a,b,r]=[p.aENH,p.bENH,p.radius],de=b[0]-a[0],dn=b[1]-a[1],d=Math.hypot(de,dn);
+ assert(d>0&&r>0&&Number.isFinite(r));
+ const pe=-dn/d*r,pn=de/d*r;
+ const low=p.kind==='rail-segment'?0:-r,high=p.kind==='rail-segment'?p.height!:r;
+ assert(Number.isFinite(high)&&high>low);
+ const vertices:Vec3[]=[];
+ for(const t of [a,b])for(const h of [low,high])for(const sign of [-1,1])
+   vertices.push([t[0]+sign*pe,t[1]+sign*pn,t[2]+h]);
+ return {id:'authored-rail-'+i,vertices,triangles:[[0,1,3],[0,3,2],[4,6,7],[4,7,5],[0,2,6],[0,6,4],
+  [1,5,7],[1,7,3],[0,4,5],[0,5,1],[2,3,7],[2,7,6]]};
+}
+const shapes=new Map<string,CollisionSidecar>(),proof=[];
+for(const asset of assembly.assets){
+ const raw=readFileSync(asset.collision.uri),s=JSON.parse(raw.toString('utf8'));
+ const start=performance.now(),sidecar:CollisionSidecar={schemaVersion:2,assetId:asset.assetId,frame,source:asset.collision.uri+'#sha256='+sha(raw),floors:[],colliders:[]};
+ const visual=asset.visual.lods[0].uri,visualBytes=readFileSync('public'+visual);
+ if(s.kind==='exact-structural-support'){
+  assert.equal(s.roofWalkable,false);
+  sidecar.surfaces=s.supportPolygons.map((p:{id:string;polygonENH:Vec3[]})=>convex(p.id,p.polygonENH));
+  sidecar.colliders=s.obstacles.filter((p:any)=>p.centerENH).map(box);
+  const rails=s.obstacles.filter((p:any)=>!p.centerENH);
+  assert(rails.every((p:Rail)=>p.kind==='rail-segment'||p.kind==='sloped-rail-segment'));
+  sidecar.obstacles=rails.map(railObstacle);
+ }else if(s.kind==='exact-source-wall-triangles'){
+  assert.equal(s.walkable,false);assert(s.sourceDoorQuadRemoved);
+  assert.equal(sha(visualBytes),s.sourceGlbSha256);
+  sidecar.obstacles=[{id:'original-shell',vertices:s.verticesENH,triangles:s.triangles}];
+ }else if(s.boundsENH){
+  // A door remains the original closed leaf. Opening requires its own
+  // authoritative path; the conversion never deletes either leaf.
+  sidecar.colliders=[{...s.boundsENH}];
+ }else if(s.kind==='furniture'&&s.collision==='occupied footprint from original dwelling plan'&&s.blenderBounds?.length===2){
+  sidecar.colliders=[{min:s.blenderBounds[0],max:s.blenderBounds[1]}];
+ }else throw Error('unrecognized academy collision source: '+s.kind);
+ const bytes=JSON.stringify(sidecar),checked=parseCollisionSidecar(sidecar,asset.assetId);
+ shapes.set(asset.assetId,checked);
+ proof.push({assetId:asset.assetId,kind:s.kind,surfaces:sidecar.surfaces?.length??0,walls:sidecar.obstacles?.[0]?.triangles.length??0,
+  v:{uri:visual,bytes:visualBytes.length,sha:sha(visualBytes)},s:{bytes:Buffer.byteLength(bytes),sha:sha(bytes)},conversionMs:performance.now()-start});
+}
+const chunk=parsePlacedAssembly(),anchor={east:224,north:111,height:750};
+function parsePlacedAssembly(){
+ const path='assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-1.chunk.json';
+ return JSON.parse(readFileSync(path,'utf8')).instances.filter((p:any)=>shapes.has(p.assetId));
+}
+const started=performance.now();
+for(const row of chunk){
+ // The old Python packs stored their viewer quaternion (Y-up) alongside
+ // ENH positions. The formal v4 loader expects ENH axes for both.
+ const [x,y,z,w]=row.transform.rotation;
+ const transform:Transform={...row.transform,rotation:[x,-z,y,w]};
+ const compiled=toSupportColliders(shapes.get(row.assetId)!,row.instanceId,transform,{domainId:'sky'});
+ assert.equal(compiled.truncated,false);
+ for(const p of compiled.surfaces)index.registerSurface(p);
+ for(const p of [...compiled.floors,...compiled.blockers])index.insert(p);
+}
+const localFoot=(e:number,n:number,h:number)=>({domainId:'sky',east:anchor.east+e,north:anchor.north-n,heightH:anchor.height+h+.035,maxDrop:.07});
+const ground=index.query(localFoot(0,0,.1));
+assert(ground&&Math.abs(ground.topH-750.1)<.001);
+assert.equal(index.query(localFoot(0,0,12)),null,'never grant roof standing support');
+assert(index.bodyBlocked({domainId:'sky',east:224,north:96.3768,standH:750.1,radius:.27}),'both closed leaves still obstruct the central doorway');
+console.log(JSON.stringify({assemblySha:sha(assemblyRaw),pieces:chunk.length,proof,builtMs:performance.now()-started,
+ analytics:index.diagnostics,ground:ground.topH,scope:'closed exact support conversion witness; no admission, open doors or browser claim'},null,2));
