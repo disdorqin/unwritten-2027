@@ -37,7 +37,7 @@ export function createZodiacDropVisual(app:Application){
  const markers=new Map<ZodiacStarStoneId,Entity>();
  let originMarker:Readonly<{id:SharedOrigin;node:Entity}>|undefined;
  let disposed=false;
- function sync(view:ZodiacView|undefined,ready:(p:StarStoneLocation)=>boolean,source?:SharedOrigin){
+ function sync(view:ZodiacView|undefined,ready:(p:StarStoneLocation)=>boolean,source?:SharedOrigin,dropReady=ready){
   if(disposed)return;
   const origin=source?originalSharedOrigin(view,source):undefined;
   const pin=source?originalSites[source]:undefined;
@@ -55,7 +55,7 @@ export function createZodiacDropVisual(app:Application){
   const live=new Set<ZodiacStarStoneId>();
   for(const s of view?.stones??[]){
    const p=s.drop;
-   if(s.phase!=='dropped'||!p||p.layer!==view?.domainId||!ready(p))continue;
+   if(s.phase!=='dropped'||!p||p.layer!==view?.domainId||!dropReady(p))continue;
    live.add(s.id);
    let marker=markers.get(s.id);
    if(!marker){

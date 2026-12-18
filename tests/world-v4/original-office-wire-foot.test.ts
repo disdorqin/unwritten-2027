@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../src/client/engine/player/walk-sim';
-import {originalOfficeWireFoot} from '../../src/client/engine/network/original-office-wire-foot';
+import {originalOfficeContactHeight,originalOfficeWireFoot} from '../../src/client/engine/network/original-office-wire-foot';
 import {createMountedPresenceCablePolicy} from '../../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {createCableLineAuthority} from '../../src/presence/cable-line-authority';
 import {createMountedZodiacRuntime} from '../../src/presence/mounted-zodiac-runtime';
@@ -20,6 +20,17 @@ test('original office exact S and actual Node motion policy agree across centime
  const round=(p:{east:number;north:number;height:number})=>({east:Math.round(p.east*100)/100,north:Math.round(p.north*100)/100,height:Math.round(p.height*100)/100});
  const edge={east:198.12,north:232.46666666666653,height:11.52};
  try{
+  const stairCheckpoint={east:198.18,north:228.90,height:9.28};
+  assert.ok(allowed(stairCheckpoint));
+  assert.equal(support.query({...stairCheckpoint,domainId:'town',heightH:9.4,maxDrop:.24}),null,'point landing misses the next tread');
+  assert.ok(Math.abs((originalOfficeContactHeight(stairCheckpoint,support)??NaN)-9.28)<1e-9);
+  const savedDrop={...stairCheckpoint,east:198.21};
+  assert.ok(allowed(savedDrop));
+  assert.ok(Math.abs((originalOfficeContactHeight(savedDrop,support)??NaN)-9.28)<1e-9);
+  assert.equal(originalOfficeContactHeight({...stairCheckpoint,height:9.27},support),undefined,'no adjacent height inference');
+  assert.equal(originalOfficeContactHeight({...stairCheckpoint,east:198.18,north:228.56},support),undefined,'no expanded tread radius');
+  assert.equal(originalOfficeContactHeight(stairCheckpoint,new SupportIndex()),undefined,'no unmounted owner');
+  assert.equal(originalOfficeContactHeight(round(edge),support),undefined,'no body obstruction waiver');
   assert.ok(allowed(edge));assert.equal(allowed(round(edge)),false);
   const chosen=originalOfficeWireFoot(edge,support);assert.equal(chosen.original,true);assert.ok(chosen.foot);assert.ok(allowed(chosen.foot));assert.equal(chosen.foot.north,232.46);
   assert.deepEqual(originalOfficeWireFoot(edge,new SupportIndex()),{original:false,foot:edge});

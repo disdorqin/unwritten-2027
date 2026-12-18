@@ -102,7 +102,7 @@ import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-intake';
 import {createOriginalSkyEastRimSupport,originalSkyAnnexLinkSelection,originalSkyEastLinkSelection} from './world/original-sky-east-link';
 import {originalSkyNeighborhoodStatusUri} from '../../shared/original-sky-annex-link-pins';
-import {originalOfficeWireFoot} from './network/original-office-wire-foot';
+import {originalOfficeContactHeight,originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {originalR30WireFoot} from './network/original-r30-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
@@ -1392,8 +1392,11 @@ async function main(): Promise<void> {
       document.removeEventListener('focusin',onProtectedFocus);
       canvas.removeEventListener('pointerleave', onProtectedLeave);
     });
-    const zodiacDropReady=(p:StarStoneLocation)=>!disposed&&!deviceWasLost&&!recoveringAuthority&&
-      p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&certifiedPortalFoot(p.layer,p)!==undefined;
+    const officeContactHeight=(domain:string,p:{east:number;north:number;height?:number})=>domain==='town'&&p.height!==undefined&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.mounted
+      ?originalOfficeContactHeight({...p,height:p.height},support):undefined;
+    const zodiacDropReady=(p:StarStoneLocation,dropped=false)=>!disposed&&!deviceWasLost&&!recoveringAuthority&&
+      p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&
+      (certifiedPortalFoot(p.layer,p)!==undefined||dropped&&officeContactHeight(p.layer,p)!==undefined);
     const eligibleZodiac=()=>{
       const view=presence.zodiacActivity;
       if(!view)return;
@@ -1404,10 +1407,12 @@ async function main(): Promise<void> {
       const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
         loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point,kind==='drop'),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
-      return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
+      if(!offer)return;
+      const dropped=offer.intent.action==='pickup'&&view.stones.some(s=>s.id===offer.intent.id&&s.phase==='dropped');
+      return zodiacDropReady({...p,layer:presence.currentDomain},dropped)?offer:undefined;
     };
     // Actual installed front repair fixture anchors, surveyed from the
     // original mounted policy (including its footprint relocation). The
@@ -2220,7 +2225,7 @@ async function main(): Promise<void> {
           // the dock (and its capsule rim). Keep the old signed foot until
           // the whole deck is mounted, then apply the unchanged certification.
           const height=needsDock&&!loader.getSlot(originalFrontDockRestoreOwner)?.mounted
-            ?undefined:certifiedPortalFoot(presence.currentDomain,restored);
+            ?undefined:(certifiedPortalFoot(presence.currentDomain,restored)??officeContactHeight(presence.currentDomain,restored));
           const saved=presence.restoredWorldFoot!;
           if(height!==undefined){
             sim.teleport({...sim.pose,...restored,height});sim.restoreHeading(saved.yaw);
@@ -2484,7 +2489,7 @@ async function main(): Promise<void> {
       const originalStarSource=streamedDomain==='summit'&&originalSummitLodge.furnishingsMounted()?'pig':
         streamedDomain==='mountain'&&originalCloudTerrace.mounted('mountain')?'dragon':
         streamedDomain==='town'&&loader.getSlot('north-ridge')?.mounted?.roots.some(r=>r.name==='uw.mountain.north-ridge.middle-station.01.i01')?'rabbit':undefined;
-      zodiacDrops.sync(zodiacView,zodiacDropReady,originalStarSource);
+      zodiacDrops.sync(zodiacView,zodiacDropReady,originalStarSource,p=>zodiacDropReady(p,true));
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
       const zodiac=canInteract?eligibleZodiac():undefined;
