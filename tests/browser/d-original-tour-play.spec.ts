@@ -4,6 +4,7 @@ import {test,expect} from '@playwright/test';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
+import {POLL_URL} from '../../tools/voxel-tavern/town-blockout/town-presence-poll';
 import {readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 // Only an ordinary route guide, never an interactive platform or landing.
 function crossedGuide(a:{east:number;north:number},b:{east:number;north:number},e:number,n:number,r:number){
@@ -34,8 +35,18 @@ test('natural original train timetable accepts protected board, ride and exit',a
  const connected=(s:string|undefined)=>s==='connected'||s==='polling';
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
+ const action=(payload:string,transport:'ws'|'poll')=>{
+  if(!payload.includes('"tour-rail-action"'))return;
+  try{const m=JSON.parse(payload);if(m.kind==='tour-rail-action'&&['board','exit'].includes(m.action))
+   evidence.actions.push({action:m.action,transport});
+  }catch{/* unrelated request data is never included */}
+ };
+ page.on('request',request=>{
+  if(request.method()!=='POST'||new URL(request.url()).pathname!==POLL_URL)return;
+  try{for(const frame of request.postDataJSON()?.events??[])if(frame.t==='text'&&typeof frame.d==='string')action(frame.d,'poll');}catch{/* transport will report genuine errors */}
+ });
  page.on('websocket',ws=>{
-  ws.on('framesent',f=>{if(typeof f.payload==='string'&&f.payload.includes('"tour-rail-action"'))evidence.actions.push(JSON.parse(f.payload));});
+  ws.on('framesent',f=>{if(typeof f.payload==='string')action(f.payload,'ws');});
   ws.on('framereceived',f=>{if(typeof f.payload!=='string'){const p=readCandidateFoot(f.payload);if(p)evidence.acceptedFeet.push({revision:p.revision,seq:p.record.seq,east:p.record.east/100,north:p.record.north/100,height:p.record.height/100});return;}try{const m=JSON.parse(f.payload);if(m.type==='tour-rail-runtime')evidence.runtime.push(m);if(['tour-rail-result','tour-rail-dock','world-domain-motion-status','world-domain-foot','world-domain-motion-correction'].includes(m.type))evidence.authority.push(m);}catch{}});
  });
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s?.presence)return null;const p=s.sim.pose,d=s.presence.currentDomain;
@@ -178,11 +189,28 @@ test('natural original train timetable accepts protected board, ride and exit',a
   await page.keyboard.press('e');
   await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&!p.locked&&p.ready&&p.pose.grounded&&Math.hypot(p.pose.east-336,p.pose.north-242.5)<3&&Math.abs(p.pose.height-25.76)<.06);},{timeout:15000}).toBe(true);
   evidence.landed=await read();expect(evidence.actions.map((x:any)=>x.action)).toEqual(['board','exit']);
-  const landed=evidence.landed;await page.reload({waitUntil:'domcontentloaded'});await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.cover&&p.restored&&Math.hypot(p.restored.east-landed.pose.east,p.restored.north-landed.pose.north)<.35);},{timeout:50000}).toBe(true);evidence.reconnected=await read();await save();
+  const guest=async()=>(await context.cookies()).find(c=>c.name==='unwritten_guest_v1')?.value;
+  const landed=evidence.landed,identity=await guest();expect(!!identity).toBe(true);
+  await page.screenshot({path:resolve(out,'original-rail-mountain-arrival.png')});
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.cover&&connected(p.status)&&p.restored&&Math.hypot(p.restored.east-landed.pose.east,p.restored.north-landed.pose.north)<.35&&Math.abs(p.restored.height-25.76)<.06);},{timeout:50000}).toBe(true);
+  evidence.reconnected=await read();evidence.sameGuestAfterReload=(await guest())===identity;expect(evidence.sameGuestAfterReload).toBe(true);await save();
+  // A page reload deliberately releases native input. The actual guest
+  // takes it back through the canvas before issuing the return action.
+  await page.locator('#app-canvas').click({position:{x:640,y:400}});
   const cycle=source.clockAt(Date.now()).cycleSeconds;
-  await expect.poll(async()=>(await read())?.offer,{timeout:(cycle+15)*1000}).toBe('board');await page.keyboard.press('e');await expect.poll(async()=>!!(await read())?.seat,{timeout:6000}).toBe(true);
+  await expect.poll(async()=>(await read())?.offer,{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe('board');
+  await page.keyboard.press('e');await expect.poll(async()=>!!(await read())?.seat,{timeout:8000}).toBe(true);
+  evidence.returnBoarded=await read();await save();
+  const seat=evidence.returnBoarded.seat;
+  await expect.poll(async()=>{const p=await read();return !!(p?.locked&&p.seat&&Math.hypot(p.seat.east-seat.east,p.seat.north-seat.north)>8);},{timeout:35000}).toBe(true);
+  evidence.returnMoving=await read();
   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.offer==='exit'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe(true);
-  await page.keyboard.press('e');await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.locked&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<4);},{timeout:15000}).toBe(true);
-  evidence.returned=await read();expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+  await page.keyboard.press('e');
+  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.locked&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<4&&Math.abs(p.pose.height-15.91)<.06);},{timeout:15000}).toBe(true);
+  evidence.returned=await read();evidence.sameGuestAfterReturn=(await guest())===identity;
+  expect(evidence.sameGuestAfterReturn).toBe(true);expect(evidence.actions.map((x:any)=>x.action)).toEqual(['board','exit','board','exit']);
+  await page.screenshot({path:resolve(out,'original-rail-plaza-returned.png')});
+  expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }finally{await page.keyboard.up('w').catch(()=>{});evidence.final=await read().catch(()=>null);evidence.resources=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>({path:new URL(e.name).pathname,duration:e.duration}))).catch(()=>null);evidence.stageHistory=await page.evaluate(()=>(window as any).__uw4Slice?.containers?.assetStageHistory??null).catch(()=>null);await save();console.log('F7_ORIGINAL_TOUR_PLAY '+JSON.stringify({start:evidence.start,plan:evidence.plan,atStation:evidence.atStation,waitSeconds:evidence.waitSeconds,board:evidence.board,moving:evidence.moving,landed:evidence.landed,final:evidence.final,errors:evidence.errors,http:evidence.http,legs:evidence.legs.slice(-8)}));}
 });
