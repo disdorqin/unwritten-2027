@@ -63,7 +63,12 @@ test('native PC scenery leases, original welcome sign and isolated mound updates
   assert(close(sign.getLocalPosition().toArray(),originalPlazaSign.center));
   assert(calls.some(c=>Array.isArray(c)&&c[0]==='fillText'&&c[1]==='迎未'));
   const material=sign.render!.meshInstances[0]!.material as StandardMaterial;assert.equal(material.emissiveMap?.width,512);
-  const buffers=new Set(device.buffers);plaza.syncMounted(()=>true);assert.equal(plaza.stats().version,stats.version);assert.deepEqual(new Set(device.buffers),buffers);
+  const buffers=new Set(device.buffers);
+  const initiallyClear=(east:number,north:number,standH:number)=>!support.bodyBlocked({east,north,standH,supportHeight:standH,radius:.27,domainId:'town'});
+  assert.equal(initiallyClear(204,172.65,12),false,'the firework stand owns its body blocker');
+  for(let i=0;i<12;i++)plaza.syncMounted(initiallyClear,()=>true);
+  assert.equal(plaza.stats().version,stats.version,'existing props must not rebuild at each scenery tick');
+  assert.deepEqual(new Set(device.buffers),buffers);
   const mound=app.root.findByName('original-plaza:snow-supply:west') as Entity;
   const mesh=(mound.children[0] as Entity).render!.meshInstances[0]!.mesh,vertices:number[]=[];assert(mesh);mesh.getPositions(vertices);
   const original=[...vertices];
@@ -73,6 +78,7 @@ test('native PC scenery leases, original welcome sign and isolated mound updates
   assert(close(vertices,[...expected.positions]));assert.deepEqual(new Set(device.buffers),buffers);
   plaza.updateSnowSupply(()=>1,216,196);mesh.getPositions(vertices);assert.deepEqual(vertices,original);
   plaza.syncMounted(()=>false);assert.equal(plaza.stats().parts,0);assert.equal(support.diagnostics.analyticSurfaces,0);assert.deepEqual(new Set(device.buffers),initial);
+  plaza.syncMounted(()=>false,()=>true);assert.equal(plaza.stats().parts,0,'retention is not new admission');
   plaza.syncMounted((e,n)=>e===204&&n===172.65);assert.equal(plaza.stats().parts,20);
   assert.equal(support.bodyBlockingSurfaces({east:204,north:172.65,standH:12,radius:.27,domainId:'town'}).length,1);
   plaza.destroy();assert.equal(support.diagnostics.analyticSurfaces,0);assert.deepEqual(new Set(device.buffers),initial);

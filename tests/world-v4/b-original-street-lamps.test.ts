@@ -69,7 +69,12 @@ test('real PlayCanvas null device: grouped fixtures, three-lamp cap, stable upda
  try{
   lamps=createOriginalStreetLamps(app,support,camera);
   lamps.syncMounted(()=>true);let st=lamps.stats();assert.equal(st.mounted,80);assert(st.batches<40);
-  const live=new Set(device.buffers);lamps.syncMounted(()=>true);assert.equal(lamps.stats().version,st.version);assert.deepEqual(new Set(device.buffers),live);
+  const live=new Set(device.buffers);
+  const initiallyClear=(east:number,north:number,standH:number)=>!support.bodyBlocked({east,north,standH,supportHeight:standH,radius:.27,domainId:'town'});
+  assert.equal(initiallyClear(first.east,first.north,streetLampGround(first)),false,'the pole owns its own body blocker');
+  for(let i=0;i<12;i++)lamps.syncMounted(initiallyClear,()=>true);
+  assert.equal(lamps.stats().version,st.version,'resident lamps must not rebuild at each scenery tick');
+  assert.deepEqual(new Set(device.buffers),live);
   lamps.update({epochMs:1,night:{phase:'night-window'}},true,.25);assert.equal(lamps.stats().lightPool,3);
   const glow=app.root.findByName('original-street-glows') as Entity;assert(glow.render);
   const mat=glow.render!.meshInstances[0]!.material as StandardMaterial;assert.equal(mat.opacity,.85);
@@ -77,6 +82,7 @@ test('real PlayCanvas null device: grouped fixtures, three-lamp cap, stable upda
   camera.setEulerAngles(0,45,0);lamps.update(undefined,true,.25);assert.deepEqual(new Set(device.buffers),live);
   lamps.syncMounted(()=>false);assert.equal(lamps.stats().mounted,0);assert.equal(support.bodyBlockingSurfaces({east:first.east,north:first.north,standH:streetLampGround(first),radius:.27,domainId:'town'}).length,0);
   lamps.update(undefined,true,.25);assert.equal(lamps.stats().lightPool,0);
+  lamps.syncMounted(()=>false,()=>true);assert.equal(lamps.stats().mounted,0,'retention is not new admission');
   lamps.syncMounted((e,n)=>e===first.east&&n===first.north);assert.equal(lamps.stats().mounted,1);
   lamps.destroy();assert.deepEqual(new Set(device.buffers),before);
  }finally{lamps?.destroy();if(doc)Object.defineProperty(globalThis,'document',doc);else Reflect.deleteProperty(globalThis,'document');if(hc)Object.defineProperty(globalThis,'HTMLCanvasElement',hc);else Reflect.deleteProperty(globalThis,'HTMLCanvasElement');app.destroy();}

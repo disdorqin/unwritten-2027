@@ -108,13 +108,14 @@ export function createOriginalPlazaScenery(app:Application,support:SupportIndex)
   const e=new Entity(material.name);e.addComponent('render',{meshInstances:[new MeshInstance(mesh,material,e)],castShadows:false,receiveShadows:material===opaque});parent.addChild(e);return mesh;
  }
  function remove(id:string){const g=live.get(id);if(!g)return;live.delete(id);for(const f of g.release)f();g.root.destroy();version++;}
- function syncMounted(ready:(east:number,north:number,height:number)=>boolean){
+ function syncMounted(ready:(east:number,north:number,height:number)=>boolean,retain=ready){
   if(disposed)return;
   for(const g of originalPlazaGroups){
-   // Solid prop/collision is admitted only when its actual source anchors
-   // and all authored collision centres have the terrain V/S lease.
-   const enabled=ready(...g.anchor,ground)&&g.blocks.every(b=>ready(b.east,b.north,ground));
-   if(!enabled){remove(g.id);continue;}if(live.has(g.id))continue;
+   // Admission is unchanged. A mounted prop must not fail its own residency
+   // check merely because its original body blocker is doing its job.
+   const mounted=live.has(g.id),check=mounted?retain:ready;
+   const enabled=check(...g.anchor,ground)&&g.blocks.every(b=>check(b.east,b.north,ground));
+   if(!enabled){remove(g.id);continue;}if(mounted)continue;
    const entity=new Entity('original-plaza:'+g.id),release:(()=>void)[]=[];
    try{
     const snowMesh=addBatch(entity,g.pieces.filter(p=>p.kind==='opaque'),opaque,!!g.snow);

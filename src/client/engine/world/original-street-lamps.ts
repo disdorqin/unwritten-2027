@@ -104,12 +104,14 @@ export function createOriginalStreetLamps(app:Application,support:SupportIndex,c
   mesh.setPositions(streetGlowPositions(active,right,up,2.5,glowPositions));mesh.setUvs(0,uv);mesh.setIndices(indices);mesh.update();
   const e=new Entity('original-street-glows');e.addComponent('render',{meshInstances:[new MeshInstance(mesh,glowMaterial,e)],castShadows:false,receiveShadows:false});root.addChild(e);glow=e;glowMesh=mesh;
  }
- function syncMounted(ready:(east:number,north:number,height:number)=>boolean){
+ function syncMounted(ready:(east:number,north:number,height:number)=>boolean,retain=ready){
   if(disposed)return;
   let changed=false;
   for(const [key,g] of groups){
-   const sites=g.filter(s=>ready(s.east,s.north,streetLampGround(s)));
-   const ids=sites.map(s=>s.id).join('|');if(ids===(live.get(key)?.ids??''))continue;
+   const mounted=live.get(key);
+   // A site already leased has its own body blocker: retain it on ground residency, not walk clearance.
+   const sites=g.filter(s=>(mounted?.sites.includes(s)?retain:ready)(s.east,s.north,streetLampGround(s)));
+   const ids=sites.map(s=>s.id).join('|');if(ids===(mounted?.ids??''))continue;
    // Retire the old leased batch before any new support can be granted.
    // Both meshes and all body-only providers share the same lifecycle.
    clearGroup(key);changed=true;

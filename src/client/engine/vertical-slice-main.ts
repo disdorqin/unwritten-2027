@@ -600,7 +600,7 @@ async function main(): Promise<void> {
     const sceneryTerrainReady=(e:number,n:number)=>legacyFinal&&streetLampTownActive&&townGround.readyAt(e,n);
     const streetLampReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
     // The original poles block their own footprint; mounting must not require that footprint to be walkable.
-    const clocktowerLanternReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasMountedGroundAt('town',e,n,h+.12);
+    const retainedSceneryReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasMountedGroundAt('town',e,n,h+.12);
     let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
@@ -697,8 +697,8 @@ async function main(): Promise<void> {
         if (!mountedIds.has(chunkId) || northRidgeLeases.has(chunkId)) continue;
         northRidgeLeases.set(chunkId, support.registerSurface(createNorthRidgeTerrainSupportProvider(chunkId, bounds)));
       }
-      originalStreetLamps.syncMounted(streetLampReady);
-      originalPlazaScenery.syncMounted(streetLampReady);
+      originalStreetLamps.syncMounted(streetLampReady,retainedSceneryReady);
+      originalPlazaScenery.syncMounted(streetLampReady,retainedSceneryReady);
     };
     host.deferCleanup(() => syncTerrainLeases(new Set()));
     // Lazy summit/art and explicit preparation domains may not exist in the
@@ -2138,7 +2138,7 @@ async function main(): Promise<void> {
       }
       const streetLampNextActive=presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority;
       if(streetLampNextActive!==streetLampTownActive||frame%6===0){streetLampTownActive=streetLampNextActive;
-        originalStreetLamps.syncMounted(streetLampReady);originalPlazaScenery.syncMounted(streetLampReady);}
+        originalStreetLamps.syncMounted(streetLampReady,retainedSceneryReady);originalPlazaScenery.syncMounted(streetLampReady,retainedSceneryReady);}
       // Roles are drawn only in the town domain; visibility, never a walk-in claim.
       originalTavernNpc.setVisible(legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
       // A changing visual LOD must not freeze an already grounded player.
@@ -2612,7 +2612,7 @@ async function main(): Promise<void> {
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('clocktower-wings','clocktower',originalTownActive,originalClocktowerWings.attach);
       originalClocktowerWings.update(towerEye);
-      clocktowerLanterns.update(clocktowerLanternReady);
+      clocktowerLanterns.update(retainedSceneryReady);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
