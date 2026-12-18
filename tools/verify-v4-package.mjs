@@ -179,6 +179,20 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     await exact(pin.uri,pin.kind==='V'?/^model\/gltf-binary\b/i:/^application\/json\b/i,bytes,/^no-cache$/);
   }
   await exact(tourBase+'route.json',/^application\/json\b/i,source('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'),/^no-cache$/);
+  const skyBase='/models/world-v4/sky/',skySidecars='assets-source/world-v4/sky/d-p01-closed-runtime-v1/';
+  const skyEast=[
+    [skyBase+'core-link-r3/east-overpass-lod0.glb','public'+skyBase+'core-link-r3/east-overpass-lod0.glb'],
+    [skyBase+'main-island-r2/main-terrain-1--1-lod0.glb','public'+skyBase+'main-island-r2/main-terrain-1--1-lod0.glb'],
+    [skyBase+'east-link-exact-r1/bridge.json',skySidecars+'uw.sky.core-link-r3.east-overpass.json'],
+    [skyBase+'east-link-exact-r1/east-apron.json',skySidecars+'uw.sky.main-island-r2.main-terrain-1--1.json'],
+    ...['main-island-r2/main-terrain-1-0-lod0.glb','functional-islands-v1/bridge-lod0.glb','residential-island-main-link-v2/terrain-0-0.glb'].map(path=>[skyBase+path,'public'+skyBase+path]),
+    [skyBase+'annex-link-exact-r1/main-north.json',skySidecars+'uw.sky.main-island-r2.main-terrain-1-0.json'],
+    [skyBase+'annex-link-exact-r1/bridge.json',skySidecars+'uw.sky.annex.bridge64.json'],
+    [skyBase+'annex-link-exact-r1/receiving-terrain.json',skySidecars+'uw.sky.annex.terrain-0-0.json']
+  ];
+  for(const [uri,file] of skyEast){
+    await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source(file),/^no-cache$/);
+  }
   // X01 mission scene hulls: the client mounts these four through the exact
   // pin route, so the release package must actually serve those bytes.
   const x01=JSON.parse(source('assets-source/world-v4/space/d19-landing-kit/variant.json'));
@@ -194,7 +208,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:16+forestPins.length+coreChecks+x01Checks+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:16+forestPins.length+coreChecks+x01Checks+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));

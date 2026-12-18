@@ -31,6 +31,7 @@ async function runCeremonyHostBrowser() {
     check(document.querySelectorAll('[data-luna-ceremony="true"] input[type="range"]').length === 2, 'firework audio controls missing per client');
     both(beijing(2026, 12, 31, 23, 59, 50));
     const overlay = canvas.parentElement?.querySelector<HTMLElement>('[data-luna-ceremony="true"]')!;
+    check((overlay.children[1] as HTMLElement | undefined)?.hidden === true, 'New Year banner should be hidden before midnight');
     check(overlay.children[0]?.textContent === '10', 'countdown starts from wrong shared-clock second');
     both(beijing(2026, 12, 31, 23, 59, 51));
     both(beijing(2026, 12, 31, 23, 59, 52), { domain: 'sky' });
@@ -43,9 +44,11 @@ async function runCeremonyHostBrowser() {
     check(events.filter(e => e === 'new-year').length === 1, 'midnight event was duplicated or lost');
     check(secondEvents.filter(e => e === 'new-year').length === 1, "second client's midnight cue was duplicated or lost");
     check(overlay.children[1]?.textContent === '新年快乐 · 雪镇开镇', 'New Year presentation banner missing');
+    check((overlay.children[1] as HTMLElement | undefined)?.hidden === false, 'New Year banner was hidden at midnight');
     both(beijing(2027, 1, 1, 0, 0, 2)); // scheduled main show draws through PlayCanvas on both clients
     both(beijing(2027, 1, 1, 0, 0, 10));
     check(overlay.children[1]?.textContent === '', 'New Year banner did not close after its authored nine-second hold');
+    check((overlay.children[1] as HTMLElement | undefined)?.hidden === true, 'New Year banner container remained visible after its nine-second hold');
     return { clientALabels: townRoot.children[0]?.children.length ?? 0, clientBLabels: secondTownRoot.children[0]?.children.length ?? 0,
       overlayCount: document.querySelectorAll('[data-luna-ceremony="true"]').length, countdown: '10', cuesA: events, cuesB: secondEvents };
   } finally {

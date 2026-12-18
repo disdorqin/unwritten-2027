@@ -18,6 +18,9 @@ import cosmosArtifacts from '../src/client/engine/world/cosmos-runtime-artifacts
 import townForestCells from '../src/client/engine/world/original-town-birth-forest-cells-pin.json';
 const townForestPaths=new Set(townForestCells.cells.flatMap(c=>[c.far.uri,c.near.uri]));
 import {createRearArtStatic} from '../src/server/rear-art-static.js';
+import {createOriginalSkyEastStatic} from '../src/server/original-sky-east-static.js';
+import {loadOriginalSkyEastSupport} from '../src/client/engine/physics/original-sky-east-support.js';
+import {createOriginalSkyCorePolicy} from '../src/client/engine/physics/original-sky-core.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
@@ -83,6 +86,7 @@ if(legacyFinalEnabled){
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
 const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const rearArt=!preparationOnly&&modelsRoot?createRearArtStatic(modelsRoot):undefined;
+const skyEast=!preparationOnly?await createOriginalSkyEastStatic(projectRoot,true):undefined;
 const westCrater=!preparationOnly&&modelsRoot?await createWestCraterStatic(modelsRoot):undefined;
 const officeFiles=new Map<string,{bytes:Buffer;mime:string}>();
 if(officeEnabled&&modelsRoot){
@@ -134,6 +138,9 @@ const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...originalWeiyangR
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
+const skyCore=originalSkySupport?createOriginalSkyCorePolicy(JSON.parse(originalSkySupport.toString('utf8'))):undefined;
+const skyEastSupport=skyEast&&skyCore?await loadOriginalSkyEastSupport(skyEast.supportBytes,
+ p=>p.east<=70&&skyCore.blocked(p.east,-p.north,p.height-750,.27),true):undefined;
 if(tourEnabled){
  if(!modelsRoot||!tourRoute)throw Error('Original rail package unavailable');
  for(const pin of originalTourPackagePins){
@@ -182,6 +189,7 @@ const server = await startPresence((req, res) => {
       res.end(req.method==='HEAD'?undefined:art.bytes);return;
     }catch(error){console.error('Rear art source refused',String(error));res.writeHead(500).end();return;}
   }
+  if(skyEast?.(req,res,pathname))return;
   if(!preparationOnly&&pathname.startsWith(originalSkyUri)){
     if(pathname===originalSkyUri+'support.json'&&originalSkySupport){res.writeHead(200,{'content-type':'application/json','content-length':originalSkySupport.length,'cache-control':'no-cache'}).end(req.method==='HEAD'?undefined:originalSkySupport);return;}
     if(pathname!==originalSkyUri+'original-core.glb'||!modelsRoot){res.writeHead(404).end();return;}
@@ -249,7 +257,7 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,useEarnedOrbitalGate:true});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }

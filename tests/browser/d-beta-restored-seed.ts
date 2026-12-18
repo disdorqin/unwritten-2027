@@ -17,11 +17,12 @@ try{
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!;
  const owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  let foot={east:254.06,north:172.31,height:11.39,yaw:0};
- if(process.argv[3]==='--town-overhang-204'){
-  const east=362.2,north=507.1;
+ const dock=process.argv[3]==='--town-dock-restore';
+ if(process.argv[3]==='--town-overhang-204'||dock){
+  const east=dock?522.42:362.2,north=dock?355.47:507.1;
   const src=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(readFileSync('public'+uri.split('?')[0])).buffer});
   const height=src.support.sample(east,north)?.heightH;
-  assert(height!==undefined&&Number.isFinite(height)&&Math.abs(height-9.15)<.6,'pinned lower ridge support at seam checkpoint');
+  assert(height!==undefined&&Number.isFinite(height)&&(dock?height===26:Math.abs(height-9.15)<.6),'pinned ridge support at diagnostic checkpoint');
   foot={east,north,height,yaw:0};
  }
  assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:'town',revision:0,foot}));

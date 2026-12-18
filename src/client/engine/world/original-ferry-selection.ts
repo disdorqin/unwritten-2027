@@ -17,15 +17,25 @@ export function originalFerrySelection(){
  instances:[{assetId,instanceId:originalFerryRoot,domainId,chunkId,transform:{position:[initial.east,initial.north,initial.height],rotation:[0,0,Math.sin(frame.yaw/2),Math.cos(frame.yaw/2)],scale:[1,1,1]}}]}]};
  return {registry,visualDependencies:new Map<string,readonly VerifiedVisualPin[]>([[p.uri,[p]]])};
 }
-type Pole={setLocalEulerAngles(x:number,y:number,z:number):unknown};
-type Root={name:string;enabled:boolean;setLocalPosition(x:number,y:number,z:number):unknown;findByName(name:string):Pole|null};
+type Part={setLocalEulerAngles(x:number,y:number,z:number):unknown};
+type Lamp={enabled:boolean;entity:{name:string}};
+type Root={name:string;enabled:boolean;setLocalPosition(x:number,y:number,z:number):unknown;findByName(name:string):Part|null;findComponents?(name:'light'):readonly Lamp[]};
+const parts=new WeakMap<Root,{pole:Part|null;lamp:Lamp|undefined}>();
+function ferryParts(boat:Root){
+ let found=parts.get(boat);
+ if(!found){found={pole:boat.findByName('single-pole-ferry/pole-pivot'),lamp:boat.findComponents?.('light').find(l=>l.entity.name==='single-pole-ferry/only-real-light')};parts.set(boat,found);}
+ return found;
+}
 export function syncOriginalFerryArt(roots:readonly Root[]|undefined,v:FerryView|undefined){
  const boat=roots?.find(r=>r.name===originalFerryRoot),foot=originalFerryVisualFoot(v);
  if(!boat)return;
- boat.enabled=!!foot;if(!foot||!v)return;
+ const {pole,lamp}=ferryParts(boat);
+ if(lamp&&lamp.enabled!==!!foot)lamp.enabled=!!foot;
+ if(boat.enabled!==!!foot)boat.enabled=!!foot;
+ if(!foot||!v)return;
  boat.setLocalPosition(foot.east,foot.height,-foot.north);
  const t=v.state==='traveling-to-far'?v.progress:v.state==='traveling-to-near'?1-v.progress:v.state.startsWith('far-')?1:0;
  const a=.20+(v.state.endsWith('-ready')||v.state.startsWith('traveling-')?Math.sin(t*Math.PI*8)*.13:0);
- boat.findByName('single-pole-ferry/pole-pivot')?.setLocalEulerAngles(0,0,a*180/Math.PI);
+ pole?.setLocalEulerAngles(0,0,a*180/Math.PI);
  return v.owned?foot:undefined;
 }

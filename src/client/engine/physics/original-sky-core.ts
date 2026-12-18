@@ -32,7 +32,7 @@ const distance=(x:number,z:number,s:Segment)=>{
  return Math.hypot(x-s.ax-t*dx,z-s.az-t*dz);
 };
 const boxHit=(b:Box,x:number,z:number,y:number,r:number,body:number)=>y<b.y+b.h/2&&y+body>b.y-b.h/2&&Math.hypot(Math.max(0,Math.abs(x-b.x)-b.w/2),Math.max(0,Math.abs(z-b.z)-b.d/2))<r;
-export function createOriginalSkyCorePolicy(data:OriginalSkyCorePolicy){
+export function createOriginalSkyCorePolicy(data:OriginalSkyCorePolicy,rimSupport?:(q:Parameters<NonNullable<SupportSurfaceProvider['walkSupport']>>[0])=>number|undefined){
  // This is the exact reviewed source version, not a generic arbitrary scene.
  if(data.schemaVersion!==1||data.candidateOnly!==true||data.mountAllowed!==false||data.entryAllowed!==false||data.authority!=='none'||data.originENH.join(',')!=='0,0,750'||data.visualSha!=='6efec667eab42e8c3bba869a18d650df3165a9a2f5a1b59b7625b59bcc890371'||data.reviewedDerivedVisualSha!=='437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b')throw Error('unreviewed original sky policy');
  const p=structuredClone(data),i=p.island,t=p.tower,h=p.hall,tree=p.tree;
@@ -105,13 +105,14 @@ export function createOriginalSkyCorePolicy(data:OriginalSkyCorePolicy){
   });
   const ground=surface('island',-70,70,-70,70,0,t.deckY,(x,z)=>supports(x,z,.28)?0:undefined);
   ground.walkSupport=q=>{
+   const rim=rimSupport?.(q);if(rim!==undefined)return rim;
    const x=q.east-e,z=n-q.north,y=q.standH-base;
    if(!supports(x,z,Math.max(.28,q.radius)))return null;
    const height=towerSupportAt(x,z,y)??hallSupportAt(x,z,y)??0;
    return Math.abs(height-y)<=.42+1e-9?base+height:null;
   };
   ground.blocksBody=q=>{const x=q.east-e,z=n-q.north,y=q.standH-base;
-   return blocked(x,z,y,q.radius,q.bodyHeight)|| (y>=-.43&&y<=t.deckY+3&& !supports(x,z,Math.max(.28,q.radius)))};
+   return blocked(x,z,y,q.radius,q.bodyHeight)|| (y>=-.43&&y<=t.deckY+3&& !supports(x,z,Math.max(.28,q.radius))&&rimSupport?.({...q,maxStep:.035})===undefined)};
   return [ground,
    surface('tower-treads',-10,10,t.centerZ-10,t.centerZ+10,0,t.deckY,(x,z)=>{const a=towerAt(x,z);return a.r>=t.stairInner+.01&&a.r<=t.stairOuter-.02?a.tread:undefined}),
    surface('tower-deck',-10,10,t.centerZ-10,t.centerZ+10,t.deckY,t.deckY,(x,z)=>towerAt(x,z).deck?t.deckY:undefined),

@@ -1,15 +1,17 @@
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 test('ordinary Host restores original sky guest and walks actual dorm route in both directions',async({page,context})=>{
  test.setTimeout(120000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SKY_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const result:any={legs:[],errors:[],http:[]};
+ const eastLink=process.env.UW4_SKY_EAST_FIXTURE==='1',annex=process.env.UW4_SKY_ANNEX_FIXTURE==='1';
+ const result:any={legs:[],errors:[],http:[],mode:annex?'annex-connector-from-proven-apron':eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
  page.on('pageerror',e=>result.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))result.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, annexPieces:['original-sky-annex-west-link-r1','original-sky-annex-receiving-floor-r1'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0})), eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
  const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
  async function walk(e:number,n:number){
   for(let k=0;k<25;k++){
@@ -29,6 +31,49 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Sky-Restore',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.owner==='mounted'&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
   result.start=await read();
+  if(annex){
+   await expect.poll(async()=>((await read())?.annexPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:25000}).toBe(2);
+   for(const [e,n] of [[101,-5],[101,32],[119.5,32],[123,32],[135,32]])await walk(e!,n!);
+   result.east=await read();expect(result.east.pose.height).toBeCloseTo(750,1);
+   await page.screenshot({path:resolve(dir,'sky-annex-arrival.png')});
+   await page.waitForTimeout(1400);await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:45000}).toBe(true);
+   result.annexRestored=await read();expect(result.annexRestored.restoredFoot?.east).toBeGreaterThan(134);
+   for(const [e,n] of [[123,32],[119.5,32],[101,32],[101,-5],[97.97,-5]])await walk(e!,n!);
+   result.end=await read();expect(result.end.pose.height).toBeCloseTo(750,1);
+   expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
+   return;
+  }
+  if(eastLink){
+   await expect.poll(async()=>((await read())?.eastPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:22000}).toBe(2);
+   await walk(58,-5);
+   result.atmosphere=(await read())!.sky;
+   const [r,g,b]=result.atmosphere.clear;
+   const source=townNightWeatherAt(result.atmosphere.clock,result.atmosphere.dawn);
+   expect(result.atmosphere.fog).toEqual([360,1300]);
+   expect((r<<16)|(g<<8)|b).toBe(source.skyColor);
+   await page.screenshot({path:resolve(dir,'sky-east-authored-bridge.png')});
+   for(const e of [69,82,94,98])await walk(e,-5);
+   result.east=await read();
+   expect(result.east.pose.height).toBeCloseTo(750,1);
+   await page.waitForTimeout(1300);
+   await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:45000}).toBe(true);
+   result.eastRestored=await read();
+   expect(result.eastRestored.restoredFoot?.east).toBeGreaterThan(97);
+   expect(Math.abs(result.eastRestored.pose.east-98)).toBeLessThan(.25);
+   for(const e of [94,82,69,58,42.6])await walk(e,-5);
+   result.end=await read();expect(result.end.domain).toBe('sky');expect(result.end.rev).toBe(1);
+   expect(result.end.pose.height).toBeCloseTo(750,1);
+   await page.waitForTimeout(1500);
+   await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:45000}).toBe(true);
+   result.westRestored=await read();
+   expect(result.westRestored.restoredFoot?.east).toBeLessThan(43);
+   expect(Math.abs(result.westRestored.pose.east-42.6)).toBeLessThan(.45);
+   expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
+   return;
+  }
   const policy=JSON.parse(await readFile('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8'));
   for(const [e,,z] of [...policy.dormRoute.slice(1),...policy.dormRoute.slice(0,-1).reverse()])await walk(e,-z);
   result.end=await read();expect(result.end.rev).toBe(1);expect(result.end.id).toBe(result.start.id);expect(result.end.blocked).toBe(result.start.blocked);
@@ -40,6 +85,6 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   await page.reload({waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.owner==='mounted'&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
   result.restored=await read();expect(Math.hypot(result.restored.pose.east-result.end.pose.east,result.restored.pose.north-result.end.pose.north)).toBeLessThan(.15);
-  expect(result.restored.support.analyticSurfaces).toBe(6);expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
+  expect(result.restored.support.analyticSurfaces).toBeGreaterThanOrEqual(6);expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
  }finally{result.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-sky-restored.json'),JSON.stringify(result,null,2));console.log('D_SKY_RESTORED '+JSON.stringify({start:result.start,end:result.end,final:result.final,legs:result.legs.length,errors:result.errors,http:result.http}));}
 });

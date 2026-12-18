@@ -13,8 +13,9 @@ try{
  const response=await fetch('http://127.0.0.1:'+address.port+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
  assert.equal(response.status,204);
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!;
+ const east=process.argv[3]==='--east-link',annex=process.argv[3]==='--annex-link';
  const owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
- assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{domain:'sky',revision:1,foot:{east:-13,north:-12,height:750,yaw:0}}));
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{domain:'sky',revision:1,foot:annex?{east:97.97,north:-5,height:750,yaw:0}:east?{east:42.6,north:-5,height:750,yaw:Math.PI/2}:{east:-13,north:-12,height:750,yaw:0}}));
  ledger.release(binding.principal,owner);
  console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}

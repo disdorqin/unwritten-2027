@@ -52,7 +52,8 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  await page.setViewportSize({width:1280,height:800});
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,
   url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const evidence:any={fixture:true,naturalRoute:false,mode:'one uninterrupted Presence session; proof-only visual off/on/off; no navigation between arms',clockControl:'live server clock only; require measured mine rig to match production at each arm and bound comparison to the same live weather/phase',errors:[],http:[],arms:{},stability:{}};
+ const ordinary=process.env.UW4_DAOT_MINE_DEFAULT==='1';
+ const evidence:any={fixture:true,naturalRoute:false,mode:ordinary?'ordinary default art from an isolated saved first-bed foot, no presentation query':'one uninterrupted Presence session; proof-only visual off/on/off; no navigation between arms',clockControl:'live server clock only; require measured mine rig to match production at each arm and bound comparison to the same live weather/phase',errors:[],http:[],arms:{},stability:{}};
  const responses:Response[]=[];
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{
@@ -100,7 +101,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  });
  async function shot(name:string,on:boolean){
   const before=responses.length;
-  await page.evaluate(on=>{
+  if(!ordinary)await page.evaluate(on=>{
    const set=(window as any).__uw4Slice?.daotSetMineRockProof;
    if(typeof set!=='function')throw new Error('loopback-only mine presentation proof hook unavailable');
    set(on);
@@ -146,7 +147,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    expect(x.actualDraws.every((m:any)=>m.enabled&&m.visible&&m.texture)).toBe(true);
    expect(x.actualDraws.some((m:any)=>m.inFrame)).toBe(true);
    expect(x.actualDraws.reduce((count:number,m:any)=>count+m.count,0)).toBe(50586);
-   expect(responses.length-before).toBe(1);
+   expect(ordinary?responses.length:responses.length-before).toBe(1);
    const response=responses.at(-1)!;
    expect(response.status()).toBe(200);
    const bytes=await response.body();
@@ -160,7 +161,13 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
  try{
   // Never reload a mine guest between arms: that can issue an authentic
   // reconnect-fire receipt, lock walking and disable the synchronized rig.
-  await page.goto('/?backend=webgl2&daotMineRock=proof',{waitUntil:'domcontentloaded'});
+  await page.goto(ordinary?'/?backend=webgl2':'/?backend=webgl2&daotMineRock=proof',{waitUntil:'domcontentloaded'});
+  if(ordinary){
+   await shot('ordinary',true);
+   expect(await page.evaluate(()=>typeof (window as any).__uw4Slice?.daotSetMineRockProof)).toBe('undefined');
+   expect(evidence.http).toEqual([]);expect(evidence.errors).toEqual([]);
+   return;
+  }
   await expect.poll(()=>page.evaluate(()=>typeof (window as any).__uw4Slice?.daotSetMineRockProof),
    {timeout:45000,message:'dedicated loopback mine presentation proof hook'}).toBe('function');
   const stock=await shot('stock',false),candidate=await shot('candidate',true),restored=await shot('restored',false);

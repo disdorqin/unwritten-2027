@@ -42,6 +42,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
   const forestResponses: { status: number; path: string }[] = [];
   const waitForFarTowers = process.env.DAOT_FAR_TOWERS === '1';
   const waitForForest = process.env.DAOT_BIRTH_FOREST === '1';
+  const ceremonyProof = process.env.DAOT_CEREMONY_RENDER === '1';
   const forestCells = ['1-2', '1-3', '3-2', '3-3'];
   const captures: unknown[] = [];
   const started = Date.now();
@@ -295,6 +296,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
               position: sun.getPosition().toArray(), rotation: sun.getRotation().toArray() } : null },
           floor: s.presence.currentDomain,
           drawCount: (culled?.opaque?.length ?? 0) + (culled?.transparent?.length ?? 0),
+          ceremonyDraws: [...(culled?.opaque ?? []), ...(culled?.transparent ?? [])].filter((d:any)=>d.node?.name?.startsWith('original-3.6-ceremony:')).map((d:any)=>d.node.name),
           farTowerRoot: towerRoot ? { enabled: towerRoot.enabled, draws: towerDraws } : null,
           forest,
           terrain: s.loader.getSlot('town-core')?.mounted?.roots.length,
@@ -312,6 +314,9 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
       try {
+        if(id==='ceremony-board'){
+          expect(camera.ceremonyDraws).toEqual(expect.arrayContaining(['original-3.6-ceremony:board:clocktower','original-3.6-ceremony:west:clocktower','original-3.6-ceremony:east:clocktower']));
+        }
         await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
@@ -350,6 +355,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     const residency = settled ? 'skyline-mounted-and-town-stable' : 'bounded-residency-timeout';
     await captureView(views[0], 'birth-0-late', residency);
     for (const view of views.slice(1)) await captureView(view, view.id, residency);
+    if(ceremonyProof){
+      await expect.poll(() => page.evaluate(() => {const s=(window as any).__uw4Slice,r=s?.host.app.root.findByName('luna-ceremony-host');return r?.enabled?r.children.length:0;}),{timeout:15000}).toBe(9);
+      const board={id:'ceremony-board',eye:[226,18.3,-205],target:[226,17.5,-216.142]};
+      await captureView(board,board.id,residency);
+    }
     expect(errors).toEqual([]);
   } finally {
     await page.evaluate(() => {

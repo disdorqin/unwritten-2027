@@ -62,6 +62,25 @@ test('authored midnight show scores start once per client and respect visibility
   show.destroy();
 });
 
+test('the complete show reuses bounded line storage across rockets, echoes and the finale', () => {
+  let used=0,framesWithBurst=0,frameMax=0;
+  const app={drawLineArrays(points:Float32Array){
+    assert(points.length>0&&points.length%6===0);
+    assert(points.every(Number.isFinite));
+    used+=points.length/3;if(points.length>36)framesWithBurst++;
+  }};
+  const show=createCeremonyFireworks(app as never,()=>15);
+  const midnight=beijing(2027,1,1),offsets=show.cueOffsets;
+  for(let ms=0;ms<=42000;ms+=40){
+    for(const type of ['fireworks-main','fireworks-far','fireworks-finale'] as const){
+      const at=offsets[type]*1000;
+      if(ms>=at&&ms-40<at)assert(show.accept({type,at:midnight+at},midnight+ms,midnight+ms-40));
+    }
+    used=0;show.draw(midnight+ms,true);frameMax=Math.max(frameMax,used);
+  }
+  assert(framesWithBurst>100&&frameMax>100);
+  assert.equal(show.activeTracks(),0);show.destroy();
+});
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {
   const specs = originalCeremonyLabelSpecs();
   assert.equal(specs.length, 9);

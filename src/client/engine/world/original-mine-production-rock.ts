@@ -41,7 +41,7 @@ class ProductionRockCut extends Mesh{
 /** Presentation lease only. Retain the original R1 node and any children
  * which own gameplay, deep-work props, or support. Only the exact existing
  * canonical aperture may be copied; unknown index changes are rejected. */
-export async function mountOriginalMineProductionRock(o:{app:Application;containers:Registry;owner:Entity;signal:AbortSignal;identity:Identity}){
+export async function mountOriginalMineProductionRock(o:{app:Application;containers:Registry;owner:Entity;signal:AbortSignal;identity:Identity;onSourceChange?:()=>void}){
  const {app,containers,owner,signal}=o;
  const parent=owner.parent,generation=containers.currentGeneration;
  signal.throwIfAborted();
@@ -61,7 +61,12 @@ export async function mountOriginalMineProductionRock(o:{app:Application;contain
  const cuts:{instance:MeshInstance;original:Mesh;cut:ProductionRockCut}[]=[];
  const live=()=>owner.parent===parent&&!!frame.parent&&source.mesh===sourceMesh&&
   sourceMesh.primitive[0]===primitive&&primitive.indexed===indexed&&primitive.count===expectedDrawCount&&containers.currentGeneration===generation;
- const tick=()=>{if(!live())release();};
+ const retireChanged=()=>{
+  const stillOwned=!signal.aborted&&owner.parent===parent&&!!frame.parent&&containers.currentGeneration===generation;
+  release();
+  if(stillOwned)o.onSourceChange?.();
+ };
+ const tick=()=>{if(!live())retireChanged();};
  const release=()=>{
   if(released)return;released=true;
   signal.removeEventListener('abort',release);app.off('update',tick);
@@ -84,7 +89,8 @@ export async function mountOriginalMineProductionRock(o:{app:Application;contain
  try{
   entry=await containers.load(key,{signal,generation});
   signal.throwIfAborted();
-  if(!live()||!source.visible||!exactFrame(frame)||!containers.acquire(key))throw Error('production mine rock source retired before swap');
+  if(!live()){retireChanged();throw Error('production mine rock source changed during load');}
+  if(!source.visible||!exactFrame(frame)||!containers.acquire(key))throw Error('production mine rock source retired before swap');
   acquired=true;visual=entry.instantiate(key.assetId);visual.name=key.assetId;visual.enabled=false;
   const candidate=visual.findByName('original-production-mine-rock');
   const candidateRenders=visual.findComponents('render');

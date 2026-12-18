@@ -10,21 +10,40 @@ test('4.0 image carries the verifier literal source files outside its web-only s
   assert.equal(stages.length,3);
   assert.match(stages[0],/^[^\r\n]+ AS authority\b/);
   assert.match(stages[2],/^authority\r?\n/);
-  const imageCopies=[...([stages[0],stages[2]].join('\n')).matchAll(/^COPY (?!-)(\S+) \.\/(\S+)$/gm)];
+  const imageCopies=[...([stages[0],stages[2]].join('\n')).matchAll(/^COPY (?!-)([^\r\n]+?) \.\/(\S+)\r?$/gm)]
+    .flatMap(([,from,to])=>from.split(/\s+/).map(file=>[file,to]));
   const verifier=read('verify-v4-package.mjs');
   const sourceFiles=[...verifier.matchAll(/\bsource\('([^']+)'\)/g)].map(m=>m[1]);
   assert.ok(sourceFiles.includes('assets-source/world-v4/space/d19-landing-kit/variant.json'));
+  const skyDir='assets-source/world-v4/sky/d-p01-closed-runtime-v1/';
+  sourceFiles.push(...['uw.sky.core-link-r3.east-overpass.json','uw.sky.main-island-r2.main-terrain-1--1.json','uw.sky.main-island-r2.main-terrain-1-0.json','uw.sky.annex.bridge64.json','uw.sky.annex.terrain-0-0.json'].map(s=>skyDir+s));
+  const engineDir='src/client/engine/physics/';
+  sourceFiles.push(...['original-sky-core.ts','original-sky-east-support.ts','collision-sidecar.ts','support.ts'].map(s=>engineDir+s));
   for(const file of sourceFiles) {
-    assert.ok(imageCopies.some(([,from,to])=>from.endsWith('/')?to===from&&file.startsWith(from):
+    assert.ok(imageCopies.some(([from,to])=>from.endsWith('/')?to===from&&file.startsWith(from):
       from===file&&(to===file||to===file.slice(0,file.lastIndexOf('/')+1))),file+' missing in final image COPY');
   }
 });
 
-test('the space verifier manifest is the only d19 file admitted to the image build context',()=>{
+test('the browser build receives the original tower bell source',()=>{
+  const web=read('Dockerfile.v4-candidate').split(/^FROM /m)[2];
+  assert.match(web,/^COPY tools\/voxel-tavern\/tower-chime\.ts \.\/tools\/voxel-tavern\//m);
+});
+
+test('only the exact additional sky sidecars and space verifier manifest enter the image context',()=>{
   const rules=read('Dockerfile.v4-candidate.dockerignore').split(/\r?\n/).filter(s=>s&&!s.startsWith('#'));
   assert.deepEqual(rules.slice(rules.indexOf('assets-source/world-v4/*')),[
     'assets-source/world-v4/*',
     '!assets-source/world-v4/legacy/',
+    '!assets-source/world-v4/sky/',
+    'assets-source/world-v4/sky/*',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/',
+    'assets-source/world-v4/sky/d-p01-closed-runtime-v1/*',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.core-link-r3.east-overpass.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1--1.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1-0.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.bridge64.json',
+    '!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.terrain-0-0.json',
     '!assets-source/world-v4/space/',
     'assets-source/world-v4/space/*',
     '!assets-source/world-v4/space/d19-landing-kit/',
