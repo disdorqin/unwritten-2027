@@ -66,6 +66,13 @@ test('a player walks from the previously accepted first mine bed and claims the 
   for(const target of route.slice(1))await walk(target);
   out.approach=await read();
   await expect(page.locator('#scene-interact')).toHaveText(/拾取营地旧镐/,{timeout:8000});
+  // At the end of the approach the player is facing up the corridor, not
+  // the table. Use ordinary drag-look toward the server's pinned pickup.
+  const tool=out.approach.offer;
+  expect(tool).toBeTruthy();
+  const p=out.approach.pose;
+  await face(Math.atan2(tool.east-p.east,tool.north-p.north));
+  out.aimed=await read();
   await page.keyboard.press('e');
   await expect.poll(()=>out.inventory.some((x:any)=>x.claimed===true),{timeout:6500}).toBe(true);
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
