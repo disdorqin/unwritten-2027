@@ -2650,9 +2650,9 @@ async function main(): Promise<void> {
       }
       // WebGL2 has a linked-draw and real screenshot witness. Do not enable
       // a new effect on WebGPU until a hardware run does not fall back.
-      fallingSnow.update(legacyFinal&&host.backend==='webgl2'&&presence.currentDomain==='town'&&pageVisible&&worldGroundReady&&
+      fallingSnow.update(legacyFinal&&host.backend==='webgl2'&&pageVisible&&worldGroundReady&&
         !deviceWasLost&&!recoveringAuthority&&!transportLocked&&townEnvironmentFrame?.weather
-        ?state.townEnvironment?.fallingSnow:undefined,dt,performance.now());
+        ?townEnvironmentHost?.outdoorFallingSnow():undefined,dt,performance.now());
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain && palaceStateReady()));
 
