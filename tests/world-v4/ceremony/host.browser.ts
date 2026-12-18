@@ -21,8 +21,8 @@ async function runCeremonyHostBrowser() {
   try {
     const frame = (target: typeof host, epochMs: number, domain = 'town', visible = true) =>
       target.update({ epochMs, domain, worldReady: true, visible, dt: 1 / 60 });
-    const both = (epochMs: number, hiddenClientDomain?: string) => {
-      frame(host, epochMs, hiddenClientDomain ?? 'town');
+    const both = (epochMs: number, clientA: { domain?: string; visible?: boolean } = {}) => {
+      frame(host, epochMs, clientA.domain ?? 'town', clientA.visible ?? true);
       secondHost.update({ epochMs, domain: 'town', worldReady: true, visible: true, dt: 1 / 60 });
     };
     both(beijing(2026, 12, 31, 23, 59, 49));
@@ -31,9 +31,12 @@ async function runCeremonyHostBrowser() {
     both(beijing(2026, 12, 31, 23, 59, 50));
     const overlay = canvas.parentElement?.querySelector<HTMLElement>('[data-luna-ceremony="true"]')!;
     check(overlay.children[0]?.textContent === '10', 'countdown starts from wrong shared-clock second');
-    both(beijing(2026, 12, 31, 23, 59, 51)); both(beijing(2026, 12, 31, 23, 59, 52), 'sky'); both(beijing(2026, 12, 31, 23, 59, 53));
+    both(beijing(2026, 12, 31, 23, 59, 51));
+    both(beijing(2026, 12, 31, 23, 59, 52), { domain: 'sky' });
+    both(beijing(2026, 12, 31, 23, 59, 53), { visible: false });
+    both(beijing(2026, 12, 31, 23, 59, 54));
     check(events.filter(e => e === 'countdown-tick').length === 3, 'hidden/domain cue dispatch or replay');
-    check(secondEvents.filter(e => e === 'countdown-tick').length === 4, 'ordinary second client missed a shared-clock tick');
+    check(secondEvents.filter(e => e === 'countdown-tick').length === 5, 'ordinary second client missed a shared-clock tick');
     both(beijing(2026, 12, 31, 23, 59, 59));
     both(beijing(2027, 1, 1, 0, 0, 0));
     check(events.filter(e => e === 'new-year').length === 1, 'midnight event was duplicated or lost');
