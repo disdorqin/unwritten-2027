@@ -284,6 +284,21 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   expect(evidence.restored.worldGroundReady).toBe(true);
   expect(evidence.restored.restoreSupport.savedExact?.topH).toBe(26);
   expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
+  // A restored player can already stand on the adjacent ridge at H26.
+  // That does not mean the distinct boat/cabin deck support is mounted.
+  await expect.poll(()=>page.evaluate(()=>{
+   const s=(window as any).__uw4Slice,p=s.sim.pose,domain=s.presence.currentDomain;
+   const owner='original-front-base-dock';
+   const chunk=s.loader.report().chunks.find((c:any)=>c.chunkId===owner);
+   const support=[524.45,527.55].map(east=>{
+    const hit=s.support.query({east,north:351.9,heightH:26.43,maxDrop:5,domainId:domain});
+    return {east,id:hit?.canonicalId??null,height:hit?.topH??null};
+   });
+   return {domain,grounded:p.grounded,mounted:chunk?.state==='mounted',ownerState:chunk?.state??null,support};
+  }).then(s=>{
+   evidence.dockReadiness=s;
+   return s.domain==='town'&&s.grounded&&s.mounted&&s.support.every(q=>q.id?.includes('original-front-base-dock')&&q.height===26);
+  }),{timeout:25000,message:'wait for both exact owned dock support surfaces, not neighbouring ridge at H26'}).toBe(true);
   // Both lower cabin exit approaches must resolve to the deck, not the hillside.
   await plan({east:524.45,north:351.9,height:26},true);
   evidence.deck=await page.evaluate(()=>[524.45,527.55].map(east=>{
