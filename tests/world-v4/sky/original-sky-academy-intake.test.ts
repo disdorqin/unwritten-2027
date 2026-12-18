@@ -5,6 +5,7 @@ import {createOriginalSkyAcademyStatic} from '../../../src/server/original-sky-a
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {originalSkyAcademySelection,originalSkyAnnexNeighbourhoodSelection} from '../../../src/client/engine/world/original-sky-academy-intake';
+import type {CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
 import {originalSkyAnnexLinkPieces} from '../../../src/shared/original-sky-annex-link-pins';
 
 test('registers the complete original closed academy against the regular pinned loader contract',()=>{
@@ -44,7 +45,7 @@ for(const neighborhood of [false,true])test('isolated sky router serves exactly 
  await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
  const address=server.address();assert(address&&typeof address==='object');
  const base='http://127.0.0.1:'+address.port;
- const {registry}=neighborhood?originalSkyAnnexNeighbourhoodSelection():originalSkyAcademySelection();
+ const registry:CompiledRegistry=(neighborhood?originalSkyAnnexNeighbourhoodSelection():originalSkyAcademySelection()).registry;
  const assets=new Map([...Object.values(registry.sharedAssets??{}),...registry.chunks.flatMap(c=>c.assets??[])].map(a=>[a.assetId,a]));
  assert.equal(assets.size,neighborhood?77:15);
  try{
