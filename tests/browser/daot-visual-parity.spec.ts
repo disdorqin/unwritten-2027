@@ -72,6 +72,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       const g = window as any;
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
+      g.__daotEarlyPositionRestore?.();delete g.__daotEarlyPositionRestore;
     });
     const proveLeftOcclusion = async () => {
       const options = { path: resolve(out, 'left-window-occluded.png') };
@@ -357,7 +358,8 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       }
     };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
-      const camera = await page.evaluate(async ({ v, forestCells }) => {
+      const earlyEye = id==='tavern-exterior' && process.env.DAOT_TAVERN_LEVEL_PROOF === '1';
+      const camera = await page.evaluate(async ({ v, forestCells, earlyEye }) => {
         const s = (window as any).__uw4Slice;
         const app = s.host.app;
         const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
@@ -374,6 +376,26 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if (g.__daotFixedCamera) app.off('prerender', g.__daotFixedCamera);
         g.__daotFixedCamera = hook;
         app.on('prerender', hook);
+        if(earlyEye){
+          // A late prerender override alone leaves the host's LOD choice
+          // sampling the actual player camera instead of the golden camera.
+          // Stabilize both phases in this diagnostics-only browser context.
+          const native=cam.entity.setPosition;
+          cam.entity.setPosition=function(){return native.apply(this,v.eye);};
+          g.__daotEarlyPositionRestore=()=>{cam.entity.setPosition=native;};
+          hook();
+          await new Promise<void>((resolve,reject)=>{
+            const start=performance.now();
+            function ready(){
+              const near=app.root.findByName('original-town-forest-1-2-near');
+              const far=app.root.findByName('original-town-forest-1-2-far');
+              if(near?.enabled&&!far?.enabled){resolve();return;}
+              if(performance.now()-start>7000){reject(Error('authored near woodland LOD never became active at golden camera'));return;}
+              requestAnimationFrame(ready);
+            }
+            ready();
+          });
+        }
         await new Promise<void>(done => app.once('frameend', done));
         const canvas = app.graphicsDevice.canvas;
         const gl = app.graphicsDevice.gl;
@@ -423,7 +445,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
-      }, { v: view, forestCells });
+      }, { v: view, forestCells, earlyEye });
       expect(camera.drawCount).toBeGreaterThan(0);
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
@@ -441,6 +463,10 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           expect(camera.forest.filter(f => f.enabled).map(f => f.cell).sort(), 'Exactly one enabled V tier per birth-bank cell').toEqual(forestCells);
           expect(camera.forest.some(f => f.enabled && f.draws > 0), 'Forest draws actually in the northward camera').toBe(true);
           expect([...new Set(forestResponses.filter(r => r.status === 200 && r.path.endsWith('-wide.glb')).map(r => r.path))].length).toBe(4);
+        }
+        if(earlyEye){
+          expect(camera.forest.some(x=>x.cell==='1-2'&&x.tier==='near'&&x.enabled)).toBe(true);
+          expect(camera.forest.some(x=>x.cell==='1-2'&&x.tier==='far'&&x.enabled)).toBe(false);
         }
         if (id === 'tavern-exterior' && process.env.DAOT_LEFT_OCCLUSION === '1') await proveLeftOcclusion();
         if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
@@ -481,6 +507,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       const g = window as any;
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
+      g.__daotEarlyPositionRestore?.();delete g.__daotEarlyPositionRestore;
     }).catch(() => {});
     const firstObserved = await page.evaluate(() => (window as any).__daotStartupObservation).catch(() => null);
     await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ entry: '/?backend=webgl2', captures, errors, firstObserved,
