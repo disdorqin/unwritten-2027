@@ -15,3 +15,5 @@ export const originalSkyAnnexLinkPieces=[
   visual:{uri:v+'residential-island-main-link-v2/terrain-0-0.glb',bytes:102224,sha256:'10a9e7d178229c818614aa8c8fefb76dca588a3a1db081fbc041cfe0d88ba13c'},
   support:{uri:uri+'receiving-terrain.json',source:s+'uw.sky.annex.terrain-0-0.json',bytes:528,sha256:'472e3b727e7ff597fad7f435f986811f0e7cb137fa5c5d5a1351dee5aef1731c'}}
 ] as const;
+
+export const originalSkyNeighborhoodStatusUri='/__uw4/sky-neighborhood-ready';

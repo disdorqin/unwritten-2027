@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.magicschool.gothic-tower",
+  "colliders": [
+    {
+      "max": [
+        6.891269207000732,
+        6.075111389160156,
+        9.609281539916992
+      ],
+      "min": [
+        -6.891269207000732,
+        -6.075111389160156,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/residential-island-main-link-v2/gothic-tower-occupancy.json"
+}
