@@ -1,9 +1,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { pathToFileURL } from 'node:url';
 const DEFAULT_INPUT = 'assets-source/world-v4/legacy/glb/uw.town.town-street.original-town-walk.01.glb';
 
-function readGlb(bytes) {
+export function readGlb(bytes) {
   if (bytes.toString('ascii', 0, 4) !== 'glTF' || bytes.readUInt32LE(4) !== 2 || bytes.readUInt32LE(8) !== bytes.length) throw Error('invalid GLB v2');
   let offset = 12, json, bin;
   while (offset < bytes.length) {
@@ -105,7 +106,7 @@ function gltfBoundsToEnh({min,max}){
   return {min:[min[0],-max[2],min[1]],max:[max[0],-min[2],max[1]]};
 }
 
-function splitRoot(source, rootId) {
+export function splitRoot(source, rootId) {
   const { json: src, bin } = source;
   if (src.animations?.length || src.skins?.length) throw Error('town subtree probe requires explicit animation/skin remapping before splitting');
   const nodeIds = new Set();
@@ -189,6 +190,7 @@ function splitRoot(source, rootId) {
 function srcMeshMaterialIds(json, meshId) { return json.meshes[meshId].primitives.map(p => p.material).filter(Number.isSafeInteger); }
 function slug(name, id) { return `${String(name || 'unnamed').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${id}`.replace(/^-|-$/g, ''); }
 
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
 const args = process.argv.slice(2), inputArg = args.find(x => !x.startsWith('--'));
 const writeSplit = args.includes('--write-split'), outDirArg = writeSplit ? process.env.DEVSPACE_MANAGED_TEMP && resolve(process.env.DEVSPACE_MANAGED_TEMP, 'town-street-split-probe') : undefined;
 if (writeSplit && !outDirArg) throw Error('--write-split requires DEVSPACE_MANAGED_TEMP; run through managed_temp.py');
@@ -218,3 +220,4 @@ const report = { source: basename(input), sourceBytes: readFileSync(input).lengt
   note: 'Probe only: preserves original node and mesh data by authored root; do not switch the runtime registry until V/S ownership, scene parity and boundary evidence are reviewed.' };
 if (outDirArg) { const evidenceRoot = join(process.env.DEVSPACE_MANAGED_TEMP, 'evidence'); if (!process.env.DEVSPACE_MANAGED_TEMP) throw Error('managed temp directory missing'); mkdirSync(evidenceRoot, { recursive: true }); const path = resolve(evidenceRoot, 'town-street-glb-subtree-probe.json'); writeFileSync(path, JSON.stringify(report, null, 2)); console.log(JSON.stringify({ report: path, outputDirectory: outDirArg, parts: rows.length, sourceBytes: report.sourceBytes, splitMeshReferences: report.splitMeshReferences })); }
 else console.log(JSON.stringify(report, null, 2));
+}
