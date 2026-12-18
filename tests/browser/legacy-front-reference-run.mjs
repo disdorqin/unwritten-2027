@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve, sep } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sirv from 'sirv';
 
@@ -15,6 +15,8 @@ if(!scratch||execFileSync('git',['-C',checkout,'rev-parse','HEAD'],{encoding:'ut
 if(execFileSync('git',['-C',checkout,'status','--porcelain'],{encoding:'utf8'}).trim())
  throw Error('The reference checkout must be unmodified');
 const old=resolve(checkout,'tools/voxel-tavern'),out=resolve(scratch,'old-reference'),report=resolve(scratch,'evidence');
+process.env.TOWN_COUNTED_POINT_RELEASE='1';
+process.env.VITE_TOWN_RELEASE=fixed;
 const {build}=await import(pathToFileURL(resolve(old,'node_modules/vite/dist/node/index.js')).href);
 const frame="  const startEast = x, startNorth = n;";
 const view="      } else renderer.render(scene, camera);";
