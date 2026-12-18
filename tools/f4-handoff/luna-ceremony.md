@@ -3,7 +3,7 @@
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
-- First package `ab997a9c2` was pushed immediately for Dot review. Latest pushed WIP at last sync was `e56a13e6a`; the current isolated delta keeps the deterministic test-clock helper out of the public host exports. All commits are ordinary commits on Luna's isolated branch; no force-push.
+- First package `ab997a9c2` was pushed immediately for Dot review. Luna merged reviewed RC `6e69a19ba` via ordinary merge `c1cebea910b5e4a43b8f2a009e0a18f6566db13c`; changed paths did not overlap. Current unpushed delta records managed verification receipts; no force-push.
 
 ## First production increment
 
@@ -17,13 +17,15 @@ Dot 6 minimal integration when ready: create once after town root/camera are ava
 
 - `node --import tsx --test tests/world-v4/ceremony/host.test.ts`: 5/5 pass (Beijing opening-day boundaries, original eight placements, two independent clients, late join, hidden-frame suppression, reconnect/re-entry dedupe, authority-loss baseline and all requested ceremony phase boundaries).
 - `node node_modules/typescript/bin/tsc --noEmit`: full repository check passed after the private timeline extraction and camera entity type correction.
+- Post-RC merge full `tsc --noEmit` also passed in `run-e696bb3c1ee24b9dbc003f3314c6c954` (30.0 s; `scratch_removed=true`, `cleanup_error=null`).
+- Post-RC merge deterministic timeline tests passed 5/5 in `run-3abfdafdc709470482314ae5a3b762dd` (`scratch_removed=true`, `cleanup_error=null`).
 - Bundled `host.ts` in memory with esbuild: 496,216 bytes; 0 `three` inputs and 0 `terrain.ts` inputs. This avoids pulling the legacy terrain renderer into the PlayCanvas ceremony module.
-- Added `tests/world-v4/ceremony/host.browser.test.mjs` + `.browser.ts` for 390×844 isolated Chromium DOM, Canvas texture, timeline and lifecycle smoke using NullGraphicsDevice (not a GPU image/render quality claim). Managed browser execution is presently blocked by `managed_temp.py` returning `TOTAL_SCRATCH_BUDGET`; did not bypass scratch controls or clear retained/unknown runs. Browser fixture's esbuild bundle succeeds.
+- Added `tests/world-v4/ceremony/host.browser.test.mjs` + `.browser.ts` for 390×844 isolated Chromium DOM, Canvas texture, timeline and lifecycle smoke using NullGraphicsDevice (not a GPU image/render quality claim). Managed run `run-7ca9f1239ff54ffb93a0168cee727bb8` passed 1/1; receipt is `.evidence/managed-temp/run-7ca9f1239ff54ffb93a0168cee727bb8/result.json`, `scratch_removed=true`, `cleanup_error=null`. Two earlier fixture assertions exposed a wrong Beijing Jan-1 boundary and mount-versus-label count; both are fixed.
 - UI adds a mobile-safe, pointer-transparent countdown and nine-second New Year banner; `onCue()` exposes the original director cues to the host-owned existing audio/fireworks paths. No fake Presence event, local reward, or second authority was introduced.
 - No browser/renderer integration or live Presence test claimed yet. Remaining: execute browser fixture when managed scratch permits; Dot 6 wiring to existing audio/fireworks and network snapshot; and real dual ordinary-client browser simulation against one isolated authoritative epoch. Keep rehearsal epoch private to isolated tests; no public clock switch.
 
 ## Resume
 
-1. `git fetch origin`; inspect this branch and latest `origin/codex/daot-rc`; preserve both histories.
+1. `git fetch origin`; inspect this branch and latest `origin/codex/daot-rc`; preserve both histories. Latest synced RC is `6e69a19ba`.
 2. Finish targeted render/browser validation and original cue/audio/firework parity without changing shared host.
 3. Commit small complete production batches and push only `codex/luna-ceremony` for Dot review; do not merge or deploy.
