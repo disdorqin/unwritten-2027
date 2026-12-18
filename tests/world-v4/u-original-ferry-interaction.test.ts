@@ -23,3 +23,13 @@ test('same-domain ferry preflight uses exact receipt and releases on denial or s
  assert.equal((await prepareOriginalFerryArrival(a,{...o,prepare:async()=>{current=undefined;return true}})).kind,'rejected');assert.equal(requests,1);assert.equal(release,1);
  current=a;assert.equal((await prepareOriginalFerryArrival(a,{...o,prepare:async()=>false})).kind,'rejected');assert.equal(release,2);
 });
+
+test('a ferry tap waits for the original far bank stream, and abort or stale ownership still ends preparation',async()=>{
+ const {waitForOriginalFerryWorkset}=await import('../../src/client/engine/world/original-ferry-interaction');
+ let busy=true,valid=true,n=0;
+ const ready=await waitForOriginalFerryWorkset(()=>busy,()=>valid,async()=>{if(++n===2)busy=false;});
+ assert.equal(ready,true);assert.equal(n,2);
+ busy=true;valid=true;n=0;
+ const stale=await waitForOriginalFerryWorkset(()=>busy,()=>valid,async()=>{if(++n===1)valid=false;});
+ assert.equal(stale,false);assert.equal(n,1);assert(busy);
+});

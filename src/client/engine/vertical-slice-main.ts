@@ -9,7 +9,7 @@ import {syncOriginalWarriorForgeArt} from './world/original-warrior-forge-art';
 import {loadOriginalPalace,originalPalaceChunk,originalPalaceDomain,originalPalaceDynamicRoot,syncOriginalPalaceArt} from './world/original-palace';
 import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
 import {loadOriginalRiverBanks,originalRiverNearChunk,originalRiverPumpRoot} from './world/original-river-banks';
-import {originalFerryOffer,originalFerryChunk,originalFerryRoot,prepareOriginalFerryArrival,originalFerryCommitMatches} from './world/original-ferry-interaction';
+import {originalFerryOffer,originalFerryChunk,originalFerryRoot,prepareOriginalFerryArrival,originalFerryCommitMatches,waitForOriginalFerryWorkset} from './world/original-ferry-interaction';
 import {originalFerrySelection,syncOriginalFerryArt} from './world/original-ferry-selection';
 import {originalPumpOffer,syncOriginalPumpArt} from './world/original-pump-interaction';
 import {createOriginalPumpInput} from './player/original-pump-input';
@@ -1923,6 +1923,12 @@ async function main(): Promise<void> {
         const ids = loader.getChunkStatesAt(targetDomain, targetFoot.east, targetFoot.north, targetFoot.height).map(c => c.chunkId);
         if(kind==='first-shaft'&&isFirstFallWater(targetDomain,targetFoot)&&(!firstFallOwner||!ids.includes(firstFallOwner)))return false;
         if (!ids.length) return false;
+        // A same-domain dock can already be loading in the ordinary background
+        // stream. Don't reject the first tap, and don't steal its active V/S.
+        if(kind==='ferry'&&!await waitForOriginalFerryWorkset(()=>ids.some(id=>{
+          const slot=loader.getSlot(id);
+          return !!slot?.inFlight||!!slot?.mounted&&slot.state!=='mounted';
+        }),current))return false;
         const lease = retainCurrentPortalLease(await loader.stageWorkset(ids, controller.signal), current);
         if (!lease) return false;
         portalLease = lease;

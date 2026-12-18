@@ -26,6 +26,14 @@ export function originalFerryVisualFoot(v:FerryView|undefined):Foot|undefined{
  const t=v.state==='traveling-to-far'?v.progress:v.state==='traveling-to-near'?1-v.progress:v.state.startsWith('far-')?1:0;
  return secondMineToWorld({east:0,north:near+(far-near)*t,height:-.18});
 }
+/** Ambient bank streaming can still own this slot even after the main stream
+ * pass returns. Wait for that owner; the caller retains its normal deadline. */
+export async function waitForOriginalFerryWorkset(
+ busy:()=>boolean,current:()=>boolean,wait=()=>new Promise<void>(resolve=>setTimeout(resolve,16))
+):Promise<boolean>{
+ while(current()&&busy())await wait();
+ return current();
+}
 /** Separate same-domain protected transfer. Do not weaken the generic
  * cross-domain portal preflight or synthesize a target pose. */
 export async function prepareOriginalFerryArrival(a:ProtectedArrival,o:{readCurrent:()=>ProtectedArrival|undefined;prepare(a:ProtectedArrival):Promise<boolean>;release():void;request(a:ProtectedArrival):Promise<WorldDomainTransferReply>}):Promise<WorldDomainTransferReply>{
