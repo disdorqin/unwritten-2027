@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {sampleTownEnvironment} from '../../src/client/engine/world/town-environment-host';
 
 test('ordinary crater return draws the original packed normal and RGB data without stripes',async({page,context})=>{
  test.setTimeout(150000);
@@ -10,7 +11,7 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:origin.origin,httpOnly:true,sameSite:'Lax'}]);
  const errors:string[]=[],http:string[]=[],resources:string[]=[];
- let observation:unknown,cloudObservation:unknown;
+ let observation:unknown,cloudObservation:unknown,skyObservation:unknown;
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('response',r=>{const u=new URL(r.url());if(r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))http.push(r.status()+' '+u.pathname);if(/q1-crater|workshop-split/.test(u.pathname)&&u.pathname.endsWith('.glb'))resources.push(u.pathname);});
  await page.setViewportSize({width:1280,height:800});
@@ -118,6 +119,22 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    });
    await expect.poll(cloudsRendered,{timeout:8500}).toMatchObject({visible:true,domain:'west',batches:2});
    const img=async(name:string)=>page.locator('#app-canvas').screenshot({path:resolve(evidence,name+'.png')});
+   if(process.env.UW4_EXPECT_CRATER_SKY==='1'){
+    const view=()=>page.evaluate(()=>{
+     const s=(window as any).__uw4Slice,c=s.camera.camera.clearColor,f=s.host.app.scene.fog;
+     const hex=(x:{r:number;g:number;b:number})=>Math.round(x.r*255)*65536+Math.round(x.g*255)*256+Math.round(x.b*255);
+     return {sky:hex(c),fog:hex(f.color),near:f.start,far:f.end,env:s.presence.townEnvironment,pose:s.sim.pose};
+    });
+    const samples:any[]=[];
+    await expect.poll(async()=>{
+     const real=await view(),source=sampleTownEnvironment(real.env,'town',real.pose,true);
+     if(!source)return false;
+     const claim={sky:source.skyColor,fog:source.fogColor,near:source.fogNear,far:source.fogFar};
+     samples.push({actual:{sky:real.sky,fog:real.fog,near:real.near,far:real.far},expected:claim,phase:source.phase,daylight:source.daylight});
+     skyObservation=samples.at(-1);
+     return source.daylight&&real.sky===claim.sky&&real.fog===claim.fog&&Math.abs(real.near-claim.near)<1&&Math.abs(real.far-claim.far)<1;
+    },{timeout:8000}).toBe(true);
+   }
    const live=await img('original-crater-smoke-live');
    const set=async(on:boolean)=>page.evaluate(on=>{
     const s=(window as any).__uw4Slice,root=s.host.app.root.findByName('original-town-sky-clouds');
@@ -174,6 +191,6 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10),shadowLights:(window as any).__craterShadowAuditCount,visible:[...map].sort((a,b)=>b[1].maximum-a[1].maximum).slice(0,40)};}).catch(()=>null);
   await mkdir(evidence,{recursive:true});
   await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')}).catch(()=>{});
-  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,cloudObservation,resources,errors,http},null,2));
+  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,cloudObservation,skyObservation,resources,errors,http},null,2));
  }
 });

@@ -78,7 +78,8 @@ test('original calendar preserves a single authoritative key through the ceremon
   }
   const scene=env(midnight-1000);
   host.apply(scene,'town',foot,true);assert.notDeepEqual(camera.camera!.clearColor,originalClear);
-  host.apply(scene,'west',foot,true);assert.equal(key.enabled,true);assert.deepEqual(camera.camera!.clearColor,originalClear,'town sky never follows the guest to west');
+  host.apply(scene,'west',foot,true,'closed-west-workshop');assert.equal(key.enabled,true);
+  assert.deepEqual(camera.camera!.clearColor,originalClear,'outdoor sky never follows the guest into a closed west room');
   const skySample=townNightWeatherAt(scene.epochMs,dawn),hex=(c:{r:number;g:number;b:number})=>Math.round(c.r*255)*65536+Math.round(c.g*255)*256+Math.round(c.b*255);
   for(const phase of [.25,.82]){
    const ordinaryDawn=Date.UTC(2026,5,1),epochMs=ordinaryDawn+phase*townNightWeatherDayMs;
@@ -110,6 +111,20 @@ test('original calendar preserves a single authoritative key through the ceremon
    assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[source.fogNear,source.fogFar]);
    assert.equal(host.current(),undefined,'ridge does not write town ground snow');
    host.apply(ridge,'mountain',ridgeFoot,true,'locked-room');assert.deepEqual(camera.camera!.clearColor,originalClear);
+  }
+  const craterFoot={east:-124.9,north:178.9,height:-24.22};
+  for(const phase of [.2,.82]){
+   const epochMs=ridgeDawn+phase*townNightWeatherDayMs,west={...env(epochMs),dawnEpoch:ridgeDawn,weather:townOutdoorWeatherAt(epochMs,ridgeDawn)};
+   const source=sampleTownEnvironment(west,'town',craterFoot,true);
+   assert.ok(source);
+   host.apply(west,'west',craterFoot,true);
+   assert.equal(hex(camera.camera!.clearColor),source.skyColor,'the original crater is an outdoor view in the shared main scene');
+   assert.equal(hex(app.scene.fog.color),source.fogColor);
+   assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[source.fogNear,source.fogFar]);
+   assert.equal(host.current(),undefined,'crater does not run the town snow controller');
+   host.apply(west,'underground/mine',craterFoot,true);
+   assert.deepEqual(camera.camera!.clearColor,originalClear);
+   assert.equal(app.scene.fog.type,originalFog);
   }
   host.apply(scene,'sky',{...foot,height:750},true);
   assert.equal(hex(camera.camera!.clearColor),skySample.skyColor);
