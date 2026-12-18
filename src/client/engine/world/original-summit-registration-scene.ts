@@ -27,7 +27,12 @@ export function createOriginalSummitRegistrationScene(app:Application,pool:Pinne
    // of its named node. Reuse that component and its photometric settings.
    if(!lamp){
      const node=root.findByName(furnishingId)?.findByName('hut-interior-lamp');
-     if(node instanceof Entity)lamp=node.findComponent('light')??undefined;
+     if(node instanceof Entity){
+       lamp=node.findComponent('light')??undefined;
+       // glTF light colour is linear, but this component expects sRGB and
+       // converts to linear again when rendering. Convert exactly once.
+       if(lamp)lamp.color=lamp.color.clone().gamma();
+     }
    }
    if(lamp&&lamp.enabled!==night)lamp.enabled=night;
  };

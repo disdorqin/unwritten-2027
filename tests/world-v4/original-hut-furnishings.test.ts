@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {Color} from 'playcanvas';
 import pin from '../../src/shared/original-hut-furnishings-pin.json';
 test('the reviewed hut asset preserves native furniture, textures and local lamp',()=>{
  const glb=readFileSync('public'+pin.uri);
@@ -17,5 +18,6 @@ test('the reviewed hut asset preserves native furniture, textures and local lamp
  assert.equal(lamp.name,'hut-interior-lamp');
  assert.deepEqual({type:lamp.type,intensity:lamp.intensity,range:lamp.range},{type:'point',intensity:14,range:20});
  assert.deepEqual(lamp.color,[1,.3515325994898463,.08021982030622662]);
+ assert.equal(new Color(lamp.color).gamma().toString(false),'#ffa050');
  assert(json.extensionsUsed.includes('KHR_materials_unlit'));
 });
