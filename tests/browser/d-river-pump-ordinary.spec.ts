@@ -1,6 +1,7 @@
 import {expect,test} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {originalPumpSockets} from '../../src/client/engine/world/original-pump-interaction';
 
 test('a visitor operates, releases and jams the original real pump; water opens the passage from its certified work face',async({page,context})=>{
  test.setTimeout(95000);
@@ -51,6 +52,73 @@ test('a visitor operates, releases and jams the original real pump; water opens 
    await page.screenshot({path:resolve(dir,'original-river-pump-jammed.png')});
   }finally{await page.keyboard.up('e');}
 
+  // Reach the authored repair face on foot. The test queries already mounted
+  // collision for a short route but performs no teleport or direct action.
+  const cap=originalPumpSockets['open-cover'];
+  const waypoints=await page.evaluate(target=>{
+   const s=(window as any).__uw4Slice,start=s.sim.pose,h=start.height,step=.27,domainId=s.presence.currentDomain;
+   type P={east:number;north:number};
+   const distance=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
+   const ok=(a:P,b:P)=>{
+    const n=Math.max(1,Math.ceil(distance(a,b)/.085));
+    for(let j=0;j<=n;j++){
+     const t=j/n,q={domainId,east:a.east+t*(b.east-a.east),north:a.north+t*(b.north-a.north)};
+     const f=s.support.query({...q,heightH:h+.07,maxDrop:.14});
+     if(!f||s.support.bodyBlocked({...q,standH:f.topH,supportHeight:f.topH,radius:.30}))return false;
+    }
+    return true;
+   };
+   const seen=new Set(['0:0']),queue=[{a:0,b:0,p:start as P,route:[] as P[]}];
+   for(let k=0;k<queue.length&&k<1600;k++){
+    const item=queue[k]!;
+    if(distance(item.p,target)<.8&&ok(item.p,target)){
+     const full=[start,...item.route,target],cut:P[]=[];
+     for(let i=0;i<full.length-1;){
+      let j=full.length-1;while(j>i+1&&!ok(full[i]!,full[j]!))j--;
+      cut.push(full[j]!);i=j;
+     }
+     return cut;
+    }
+    for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]] as const){
+     const u=item.a+a,v=item.b+b,p={east:start.east+u*step,north:start.north+v*step},key=u+':'+v;
+     if(seen.has(key)||Math.abs(u)>21||Math.abs(v)>21||!ok(item.p,p))continue;
+     seen.add(key);queue.push({a:u,b:v,p,route:[...item.route,p]});
+    }
+   }
+   return [];
+  },cap.foot);
+  out.capRoute=waypoints;expect(waypoints.length,'authored repair walkway').toBeGreaterThan(0);
+  const viewport=page.viewportSize()!;
+  const cx=Math.floor(viewport.width/2),cy=Math.floor(viewport.height/2);
+  async function face(yaw:number){
+   for(let i=0;i<9;i++){
+    const pose=(await read())!.pose,err=Math.atan2(Math.sin(yaw-pose.yaw),Math.cos(yaw-pose.yaw));
+    if(Math.abs(err)<.025)return;
+    await page.mouse.move(cx,cy);await page.mouse.down();
+    await page.mouse.move(cx+Math.max(-350,Math.min(350,Math.round(-err/.002))),cy,{steps:4});await page.mouse.up();
+   }
+   throw Error('ordinary repair look failed');
+  }
+  out.capWalk=[];
+  for(const goal of waypoints){
+   const end=Date.now()+10000;
+   for(;;){
+    const pose=(await read())!.pose,e=goal.east-pose.east,n=goal.north-pose.north,d=Math.hypot(e,n);
+    if(d<.22){out.capWalk.push(pose);break;}
+    if(Date.now()>end)throw Error('repair walk blocked: '+JSON.stringify({goal,pose}));
+    await face(Math.atan2(e,n));await page.keyboard.down('w');
+    try{await page.waitForTimeout(Math.max(18,Math.min(160,d*155)));}finally{await page.keyboard.up('w');}
+   }
+  }
+  const pose=(await read())!.pose;
+  await face(Math.atan2(cap.aim.east-pose.east,cap.aim.north-pose.north));
+  await expect(page.locator('#scene-interact')).toHaveText(/拆开维护盖/,{timeout:4500});
+  await page.keyboard.press('e');
+  await expect.poll(async()=>(await read())?.p?.stage,{timeout:5000}).toBe('cover-open');
+  out.cover=await read();
+  expect(out.cover.p.heldPickaxe).toBe(false);
+  expect(out.cover.p.repairHits).toBe(0); // no grants or testing shortcuts
+  await page.screenshot({path:resolve(dir,'original-river-pump-cover-open.png')});
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{out.final=await read().catch(()=>null);await writeFile(resolve(dir,'original-river-pump.json'),JSON.stringify(out,null,2));}
 });
