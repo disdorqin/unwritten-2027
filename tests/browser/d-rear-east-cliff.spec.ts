@@ -39,6 +39,15 @@ test('original summit east-cliff plank and guardrail render and a visitor walks 
   out.returned=await move('s',.30,-1);
   expect(out.returned.domain).toBe('summit');expect(out.returned.rev).toBe(out.initial.rev);
   expect(out.returned.blocked).toBe(out.initial.blocked);expect(out.errors).toEqual([]);
+  // An ordinary mouse look downhill to show the restored source deck and
+  // rail, rather than taking the only picture along the steep hillside.
+  const vp=page.viewportSize()!,x=vp.width/2,y=vp.height/2;
+  await page.mouse.move(x,y);await page.mouse.down();
+  await page.mouse.move(x-leg.lookSign*385,y+205,{steps:8});await page.mouse.up();
+  await expect.poll(async()=>Math.abs((await inspect())!.p.yaw-out.returned.p.yaw)).toBeGreaterThan(.30);
+  out.look=await inspect();
+  await page.screenshot({path:resolve(dir,'original-east-cliff-downhill.png')});
+
  }finally{
   out.final=await inspect().catch(()=>null);
   await writeFile(resolve(dir,'rear-east-cliff.json'),JSON.stringify(out,null,2));

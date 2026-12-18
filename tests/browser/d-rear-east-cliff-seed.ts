@@ -13,7 +13,7 @@ const scratch=process.env.DEVSPACE_MANAGED_TEMP;
 assert(scratch&&resolve(process.argv[2]!).startsWith(resolve(scratch)+sep),'isolated ledger required');
 const now=()=>Date.now(),policy=await createMountedPresenceCablePolicy({authority:createCableLineAuthority(now),now,dawnEpoch:now()-1000,candidateRearConnector:true});
 type P={east:number;north:number;height:number;yaw:number};
-let leg:{start:P;end:P}|undefined;
+let leg:{start:P;end:P;lookSign:number}|undefined;
 try{
  const group=policy.rear.group.getObjectByName('c2-east-cliff-walkway-boxes');
  assert(group,'old E08 is actually installed');
@@ -30,7 +30,9 @@ try{
     line.push({east:e+300,north:n+676,height,yaw});
    }
    if(line.length===9&&line.every((point,i)=>policy.mountedGuestMotion.supportsStep('summit',line[Math.max(0,i-1)],point))){
-    leg={start:line[0],end:line.at(-1)!};break;
+    const left=policy.rear.surfaceAt(centerE-s*4,centerN+c*4)??-Infinity;
+    const right=policy.rear.surfaceAt(centerE+s*4,centerN-c*4)??-Infinity;
+    leg={start:line[0],end:line.at(-1)!,lookSign:left<right?-1:1};break;
    }
   }
   if(leg)break;
