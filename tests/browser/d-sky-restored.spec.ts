@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 test('ordinary Host restores original sky guest and walks actual dorm route in both directions',async({page,context})=>{
  test.setTimeout(120000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
@@ -10,7 +11,7 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
  const result:any={legs:[],errors:[],http:[],mode:eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
  page.on('pageerror',e=>result.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))result.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
  const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
  async function walk(e:number,n:number){
   for(let k=0;k<25;k++){
@@ -33,6 +34,11 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   if(eastLink){
    await expect.poll(async()=>((await read())?.eastPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:22000}).toBe(2);
    await walk(58,-5);
+   result.atmosphere=(await read())!.sky;
+   const [r,g,b]=result.atmosphere.clear;
+   const source=townNightWeatherAt(result.atmosphere.clock,result.atmosphere.dawn);
+   expect(result.atmosphere.fog).toEqual([360,1300]);
+   expect((r<<16)|(g<<8)|b).toBe(source.skyColor);
    await page.screenshot({path:resolve(dir,'sky-east-authored-bridge.png')});
    for(const e of [69,82,94,98])await walk(e,-5);
    result.east=await read();
@@ -46,6 +52,12 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    for(const e of [94,82,69,58,42.6])await walk(e,-5);
    result.end=await read();expect(result.end.domain).toBe('sky');expect(result.end.rev).toBe(1);
    expect(result.end.pose.height).toBeCloseTo(750,1);
+   await page.waitForTimeout(1500);
+   await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:45000}).toBe(true);
+   result.westRestored=await read();
+   expect(result.westRestored.restoredFoot?.east).toBeLessThan(43);
+   expect(Math.abs(result.westRestored.pose.east-42.6)).toBeLessThan(.45);
    expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
    return;
   }
