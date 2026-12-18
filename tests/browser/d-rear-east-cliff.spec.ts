@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
+import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 import eastCliff from '../../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 
 test('original summit east-cliff plank and guardrail render and a visitor walks and returns',async({page,context})=>{
@@ -17,7 +18,10 @@ test('original summit east-cliff plank and guardrail render and a visitor walks 
   const p=s.sim.pose,d=s.presence.currentDomain,slot=s.loader.getSlot(chunk);
   return {p,domain:d,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.worldGroundReady,
    started:s.startupViewGate,mounted:!!slot?.mounted,wall:getComputedStyle(document.getElementById('loading-cover')!).display,
-   blocked:s.sim.blockedCount,escape:s.sim.needsEscape,active:s.input.state.active,log:s.log};
+   blocked:s.sim.blockedCount,escape:s.sim.needsEscape,active:s.input.state.active,log:s.log,
+   environment:s.presence.townEnvironment,
+   clear:[s.camera.camera.clearColor.r,s.camera.camera.clearColor.g,s.camera.camera.clearColor.b],
+   fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]};
  },eastCliff.chunkId);
  const along=(p:any)=>{const {start,end}=leg;return ((p.east-start.east)*(end.east-start.east)+(p.north-start.north)*(end.north-start.north))/Math.hypot(end.east-start.east,end.north-start.north);};
  async function move(key:string,target:number,sign:number){
@@ -43,9 +47,18 @@ test('original summit east-cliff plank and guardrail render and a visitor walks 
   // rail, rather than taking the only picture along the steep hillside.
   const vp=page.viewportSize()!,x=vp.width/2,y=vp.height/2;
   await page.mouse.move(x,y);await page.mouse.down();
-  await page.mouse.move(x-leg.lookSign*385,y+205,{steps:8});await page.mouse.up();
+  await page.mouse.move(x-leg.lookSign*385,y-280,{steps:8});await page.mouse.up();
   await expect.poll(async()=>Math.abs((await inspect())!.p.yaw-out.returned.p.yaw)).toBeGreaterThan(.30);
   out.look=await inspect();
+  expect(out.look.p.pitch).toBeLessThan(-.3);
+  const env=out.look.environment;
+  expect(env.dawnEpoch,'server weather anchor').toBeGreaterThan(0);
+  const sky=townNightWeatherAt(env.epochMs,env.dawnEpoch);
+  const expected=[(sky.skyColor>>16)&255,(sky.skyColor>>8)&255,sky.skyColor&255];
+  expect(out.look.clear.every((v:number,k:number)=>Math.abs(v*255-expected[k])<=1),'summit actually uses the original day backdrop').toBe(true);
+  expect(Math.abs(out.look.fog[0]-170*sky.fogNearScale)).toBeLessThan(2);
+  expect(Math.abs(out.look.fog[1]-1400*sky.fogFarScale)).toBeLessThan(10);
+
   await page.screenshot({path:resolve(dir,'original-east-cliff-downhill.png')});
 
  }finally{

@@ -77,7 +77,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   fogType:app.scene.fog.type,fogColor:app.scene.fog.color.clone(),fogStart:app.scene.fog.start,fogEnd:app.scene.fog.end};
  let last:ReturnType<typeof sampleTownEnvironment>;
  let applied=false;
- let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|undefined;
+ let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|'summit'|undefined;
  function reset(){
   if(applied){
    component.clearColor=original.clear.clone();app.scene.ambientLight=original.ambient.clone();
@@ -94,8 +94,9 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   const rig=next??ceremonySky??(ready&&[foot.east,foot.north,foot.height].every(Number.isFinite)
     ?domainLightRig(domain,env?.epochMs??NaN,env?.dawnEpoch):undefined);
   if(!rig){reset();return;}
-  const skyBackdrop=domain==='sky'&&'skyColor' in rig?rig:undefined;
-  const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?'sky-city':undefined;
+  const skyline=domain==='sky'?'sky-city':domain==='summit'&&!roomId?'summit':undefined;
+  const skyBackdrop=skyline&&'skyColor' in rig?rig:undefined;
+  const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?skyline:undefined;
   if(applied&&mode!==atmosphere)reset();
   if(next){
     component.clearColor=color(next.skyColor);
@@ -104,11 +105,13 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
     townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
   }else if(ceremonySky)component.clearColor=color(ceremonySky.skyColor);
   else if(skyBackdrop){
-    // Original skyCityScene used the same clock palette on its own fog
-    // (a 360/1300m clone), never the town's regional fog or snow state.
+    // The original summit route owns a separate 170/1400m fog volume
+    // scaled by the shared clock, not the sky city's fixed 360/1300m fog
+    // or town's regional snow. No extra light, weather owner or post pass.
     component.clearColor=color(skyBackdrop.skyColor);
     app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(skyBackdrop.fogColor));
-    app.scene.fog.start=360;app.scene.fog.end=1300;
+    app.scene.fog.start=skyline==='summit'?170*skyBackdrop.fogNearScale:360;
+    app.scene.fog.end=skyline==='summit'?1400*skyBackdrop.fogFarScale:1300;
   }
   const light=outdoorLightLevels(rig);app.scene.ambientLight=light.ambient;
   sun.light!.color=light.key;sun.light!.intensity=light.intensity;
