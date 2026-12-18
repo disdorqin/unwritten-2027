@@ -9,7 +9,7 @@ export async function replaceOriginalCraterWorkshopStatic(registry:CompiledRegis
  if(b.byteLength!==pin.bytes||hash!==pin.sha256)throw Error('workshop split manifest mismatch');
  const m=JSON.parse(new TextDecoder().decode(b)) as {schema:number;authority:string;cells:Cell[]};
  const assets=registry.sharedAssets,digests=registry.sharedAssetDigests;
- const required=new Set(['0:-1','0:0','0:1','1:-1'].map(x=>'original-west/q1-crater/'+x));
+ const required=new Set(['0:-1','0:0','0:1','1:-1','-1:-1','-1:0'].map(x=>'original-west/q1-crater/'+x));
  if(!assets||!digests||m.schema!==1||m.authority!=='none'||m.cells.length!==required.size)throw Error('workshop split manifest shape');
  const changes=m.cells.map(c=>{
   const old=assets[c.assetId],chunk=registry.chunks.find(ch=>ch.chunkId===c.chunkId);
