@@ -71,7 +71,7 @@ export function createOriginalCloudTerraceScene(app:Application,pool:PinnedHoriz
   if(runes?.material instanceof StandardMaterial){rune=runes.material.clone();rune.onUpdateShader=runes.material.onUpdateShader;runes.material=rune;}
   lights=model.findComponents('light');bound=model;
  }
- return {update(foot:Foot|undefined,currentDomain:string,dark:boolean){
+ return {mounted:(currentDomain:string)=>!!bound&&domain===currentDomain&&visual.isReady(),update(foot:Foot|undefined,currentDomain:string,dark:boolean){
   const [e,h,z]=pin.position as [number,number,number];
   if(!foot||Math.abs(foot.height-h)>12||Math.hypot(foot.east-e,foot.north+z)>90){visual.update(false);if(runway)runway.node.enabled=false;unbind();return;}
   visual.update(true);if(!visual.isReady())return;

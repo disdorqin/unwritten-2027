@@ -1403,7 +1403,7 @@ async function main(): Promise<void> {
       const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
         loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='site'&&id==='dragon'&&zodiacDrops.dragonReady(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
@@ -2480,7 +2480,7 @@ async function main(): Promise<void> {
         if(requireClear)return zodiacDropReady(point);
         return Math.abs(hit.topH-point.height)<.025;
       });
-      zodiacDrops.sync(zodiacView,zodiacDropReady);
+      zodiacDrops.sync(zodiacView,zodiacDropReady,streamedDomain==='mountain'&&originalCloudTerrace.mounted('mountain'));
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
       const zodiac=canInteract?eligibleZodiac():undefined;

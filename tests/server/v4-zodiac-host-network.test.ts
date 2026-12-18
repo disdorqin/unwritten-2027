@@ -12,6 +12,7 @@ import {createMountedZodiacRuntime} from '../../src/presence/mounted-zodiac-runt
 import type {ZodiacStarStoneSave} from '../../src/shared/zodiac-star-stones';
 import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {createZodiacActivityBridge,findZodiacAction,parseZodiacView} from '../../src/client/engine/network/zodiac-activity-bridge';
+import {originalDragonOrigin,originalDragonStand} from '../../src/client/engine/interaction/zodiac-drop-visual';
 const foot={east:223,north:180,height:12,yaw:0},p={...foot,layer:'town'},ring={...p,east:224};
 const raw={domainId:'town',domainRevision:0,ringCount:0,ring,carried:[],sites:[],stones:[{id:'ox',revision:2,phase:'dropped',dropPosition:{area:'town',...foot},pickupLockedUntilMs:100}]};
 test('original zodiac wire: scope, revision, time, unique action, and explicit mounted source gate',()=>{
@@ -31,6 +32,21 @@ test('original zodiac wire: scope, revision, time, unique action, and explicit m
  assert.ok(parseZodiacView({...raw,stones:[{id:'ox',revision:2,phase:'dropped',origin:{area:'town',...foot}}]},'town',0));
  now=3501;assert.equal(b.read(),undefined);assert.equal(b.permits(offer.intent),false);
  b.join('town',1);assert.equal(b.receive(raw),false);assert.equal(b.read(),undefined);
+});
+test('shared dragon is restricted to its surveyed starport origin and still needs mounted art',()=>{
+ const stand=originalDragonStand,origin={...stand,east:stand.east+.65};
+ const {layer:area,...point}=origin;
+ const site={id:'dragon',origin,stand,verb:'星港迎风面取龙石',available:true,authoredArt:false,reach:1,steps:0,prepared:0};
+ const stone={id:'dragon',revision:1,phase:'origin',origin:{area,...point}};
+ const snapshot={domainId:'mountain',domainRevision:3,ringCount:0,ring,carried:[],sites:[site],stones:[stone]};
+ const parse=(v:unknown)=>parseZodiacView(v,'mountain',3);
+ const view=parse(snapshot)!;
+ assert.deepEqual(originalDragonOrigin(view),origin);
+ assert.equal(originalDragonOrigin(parse({...snapshot,sites:[{...site,authoredArt:true}]})),undefined);
+ assert.equal(originalDragonOrigin(parse({...snapshot,sites:[{...site,stand:{...stand,east:323}}]})),undefined);
+ assert.equal(originalDragonOrigin(parse({...snapshot,stones:[{...stone,phase:'held'}]})),undefined);
+ assert.equal(findZodiacAction(view,stand,()=>false,0),undefined);
+ assert.deepEqual(findZodiacAction(view,stand,(_,id,kind)=>id==='dragon'&&kind==='site',0)?.intent,{id:'dragon',action:'pickup',revision:1});
 });
 async function until(f:()=>boolean,ms=9000){const end=Date.now()+ms;while(Date.now()<end){if(f())return;await delay(30)}throw Error('wait timed out')}
 test('original Node zodiac runtime: actual persistent WS pickup, drop on disconnect, POLL pickup and deposit',{timeout:35000},async()=>{
