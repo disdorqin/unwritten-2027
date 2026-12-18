@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 import {createCableLineAuthority} from '../../src/presence/cable-line-authority';
 import {createMountedPresenceCablePolicy} from '../../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
-import eastCliff from '../../src/shared/world-v4/original-rear-east-cliff-pins.json';
+import eastCliff from '../../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 
 const scratch=process.env.DEVSPACE_MANAGED_TEMP;
 assert(scratch&&resolve(process.argv[2]!).startsWith(resolve(scratch)+sep),'isolated ledger required');

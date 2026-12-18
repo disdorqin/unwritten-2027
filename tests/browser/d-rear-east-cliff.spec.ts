@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
-import eastCliff from '../../src/shared/world-v4/original-rear-east-cliff-pins.json';
+import eastCliff from '../../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 
 test('original summit east-cliff plank and guardrail render and a visitor walks and returns',async({page,context})=>{
  test.setTimeout(115000);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
-import pin from '../src/shared/world-v4/original-rear-east-cliff-pins.json';
+import pin from '../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 import {loadOriginalRearEastCliff,nearOriginalRearEastCliff} from '../src/client/engine/world/original-rear-entry';
 import {parseCollisionSidecar,toSupportColliders} from '../src/client/engine/physics/collision-sidecar';
 
