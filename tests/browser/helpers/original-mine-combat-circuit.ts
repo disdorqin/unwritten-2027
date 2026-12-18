@@ -73,11 +73,13 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
    if(firstSnow&&!await near({...pockets[i]!,height:pose.height},.18,24)){
     await o.save({action:'blocked-firing-pocket',id,attempt:i,p: (await o.frame()).pose});continue;
    }
-   if(!firstSnow&&(current>(isSnow(a)?5:1.95)||current<(isSnow(a)?1.3:.6))){
+   if(!firstSnow&&(i>0||current>(isSnow(a)?5:1.95)||current<(isSnow(a)?1.3:.6))){
     const heading=Math.atan2(pose.east-fresh.east,pose.north-fresh.north);
     let walked=false;
-    for(const bend of [0,.65,-.65,1.2,-1.2]){
-     const range=isSnow(a)?2.7:1.40,to={east:fresh.east+Math.sin(heading+bend)*range,north:fresh.north+Math.cos(heading+bend)*range,height:pose.height};
+    // A missed offer is not improved by waiting at the same foot.
+    const turns=i===0?[0,.65,-.65,1.2,-1.2]:i===1?[.95,1.42,0,-1.1]:i===2?[-1.05,-1.5,2.1]:[2,-2.2,3.1];
+    for(const bend of turns){
+     const range=isSnow(a)?(i>1?3.55:2.7):1.40,to={east:fresh.east+Math.sin(heading+bend)*range,north:fresh.north+Math.cos(heading+bend)*range,height:pose.height};
      if(await near(to,.18)){walked=true;break;}
     }
     if(!walked)continue;
@@ -86,7 +88,20 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
    const label=isSnow(a)?'投掷雪球':id.includes('/90-D-')?'挥镐击退岩蛇':id.includes('/90-B-')?'挥镐击退骷髅矿工':'挥镐击退僵尸矿工';
    const offered=await expect.poll(()=>button.textContent(),{timeout:650}).toContain(label).then(()=>true,()=>false);
    if(!offered){await o.save({action:'no-offer',id,attempt:i,label:await button.textContent(),
-    frame:await o.frame(),actors:(await actors()).filter(x=>x.id.startsWith(room+'/'))});continue;}
+    frame:await o.frame(),actors:(await actors()).filter(x=>x.id.startsWith(room+'/')),
+    support:await page.evaluate(id=>{
+     const s=(window as any).__uw4Slice,domainId=s.presence.currentDomain,p=s.sim.pose;
+     const actor=s.presence.originalSnakeViews.find((r:any)=>r.id===id);
+     const root=s.host.app.root.findByTag('original-mine-creature:'+id)[0];
+     const scope=s.loader.getSpatialScopeAt(domainId,p.east,p.north,p.height);
+     const where={domainId,east:p.east,north:p.north,...(scope?.roomId?{roomId:scope.roomId}:{}),...(scope?.layerId?{layerId:scope.layerId}:{})};
+     return {scope,player:s.support.query({...where,heightH:p.height+.12,maxDrop:.24})?.topH,
+      playerBodyBlocked:s.support.bodyBlocked({...where,standH:p.height,supportHeight:p.height,radius:.27}),
+      ready:s.worldGroundReady,mounted:s.loader.hasTraversableChunkAt(domainId,p.east,p.north,p.height+.12),
+      escape:s.sim.needsEscape,transport:s.presence.legacyTransportLocked,
+      actorFloor:actor&&s.support.query({domainId,east:actor.east,north:actor.north,heightH:-90.8,maxDrop:.5})?.topH,
+      artHeight:root?.getPosition().y,artEnabled:!!root?.enabled};
+    },id)});continue;}
    const inRoom=(list:Actor[])=>list.filter(x=>x.id.startsWith(room+'/')).reduce((n,x)=>n+x.hits,0);
    const prev=inRoom(before);await page.keyboard.press('e');
    progressed=await expect.poll(async()=>inRoom(await actors()),{timeout:2150}).toBeLessThan(prev).then(()=>true,()=>false);
