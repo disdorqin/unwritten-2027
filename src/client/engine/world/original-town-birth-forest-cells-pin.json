@@ -1,0 +1,131 @@
+{
+  "cellSizeM": 96,
+  "nearBelowM": 14,
+  "wideAboveM": 26,
+  "sourceRevision": "f070aa92b357ef4ce3db797404ece5d27d3f6815",
+  "sourceA": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+  "sourceBuilder": "tools/voxel-tavern/town-blockout/forest-density.ts",
+  "authorityInput": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+  "cells": [
+    {
+      "id": "1,2",
+      "side": "west",
+      "x": 1,
+      "n": 2,
+      "far": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/west-1-2-wide.glb",
+        "bytes": 33256,
+        "sha256": "c8f27a9223fef410247d58567f9f07c40b3cfef6079ff1759ff276460bf72fd8",
+        "gzip": 13027,
+        "instances": [
+          160,
+          106,
+          106,
+          37
+        ]
+      },
+      "near": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/west-1-2-detail.glb",
+        "bytes": 34860,
+        "sha256": "9c9056e31ae06af15946000b6e849021fd9fe53ad56202183b8fed74569723bb",
+        "gzip": 14165,
+        "instances": [
+          160,
+          106,
+          106,
+          37
+        ]
+      }
+    },
+    {
+      "id": "1,3",
+      "side": "west",
+      "x": 1,
+      "n": 3,
+      "far": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/west-1-3-wide.glb",
+        "bytes": 64560,
+        "sha256": "7041896ed2b61b7ed3f0d903309834c48c891a53e8a912e144f6d3b9bdd2ea55",
+        "gzip": 23396,
+        "instances": [
+          287,
+          347,
+          347,
+          30
+        ]
+      },
+      "near": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/west-1-3-detail.glb",
+        "bytes": 66160,
+        "sha256": "3d4737a9555d029f63945ad98cc334dfb2d97bc896a8d5125a589976282f66a5",
+        "gzip": 24508,
+        "instances": [
+          287,
+          347,
+          347,
+          30
+        ]
+      }
+    },
+    {
+      "id": "3,2",
+      "side": "east",
+      "x": 3,
+      "n": 2,
+      "far": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/east-3-2-wide.glb",
+        "bytes": 22884,
+        "sha256": "11c88dc5f566e706af9a9c7581a1e4ddd7eeee275a549f7ef1927d027bd97f80",
+        "gzip": 8922,
+        "instances": [
+          103,
+          43,
+          43,
+          21
+        ]
+      },
+      "near": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/east-3-2-detail.glb",
+        "bytes": 24488,
+        "sha256": "2169dfe34d66a82e8cb34ac887247b01940205be87dbac1ff306554a5391bb28",
+        "gzip": 10065,
+        "instances": [
+          103,
+          43,
+          43,
+          21
+        ]
+      }
+    },
+    {
+      "id": "3,3",
+      "side": "east",
+      "x": 3,
+      "n": 3,
+      "far": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/east-3-3-wide.glb",
+        "bytes": 61384,
+        "sha256": "7a566586a310c2043c1172f718ac5c503304f8d3e890912ee6350e0a51b02445",
+        "gzip": 23873,
+        "instances": [
+          363,
+          262,
+          262,
+          63
+        ]
+      },
+      "near": {
+        "uri": "/models/world-v4/legacy/original-town-birth-forest-cells/east-3-3-detail.glb",
+        "bytes": 62980,
+        "sha256": "bfa5db6416a52f9f6abdc803007bcd2dcd1fdf1957a0b11e50e52a72385594c6",
+        "gzip": 25010,
+        "instances": [
+          363,
+          262,
+          262,
+          63
+        ]
+      }
+    }
+  ]
+}
