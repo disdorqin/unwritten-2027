@@ -1288,7 +1288,7 @@ async function main(): Promise<void> {
     const onSpaceKeyUp=(e:KeyboardEvent)=>{if(presence.spaceMissionLocked)missionInput.keyUp(e.code);};
     const onSpaceGesture=(e:PointerEvent)=>{
       if(!presence.spaceMissionLocked||!e.isTrusted)return;
-      if(missionScene.lease(presence.spaceMissionPresentation))missionInput.arm();
+      if(missionScene.lease(presence.spaceMissionView))missionInput.arm();
     };
     window.addEventListener('keydown',onSpaceKeyDown);
     window.addEventListener('keyup',onSpaceKeyUp);
@@ -1296,8 +1296,8 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>{missionInput.disarm();window.removeEventListener('keydown',onSpaceKeyDown);
       window.removeEventListener('keyup',onSpaceKeyUp);canvas.removeEventListener('pointerdown',onSpaceGesture);});
     const missionInput=createSpaceMissionInput({
-      owner:()=>presence.spaceMissionPresentation,
-      scene:()=>missionScene.lease(presence.spaceMissionPresentation),
+      owner:()=>presence.spaceMissionView,
+      scene:()=>missionScene.lease(presence.spaceMissionView),
       allowed:()=>presence.spaceMissionLocked&&!coverActive&&!disposed&&!document.hidden&&!recoveringAuthority&&!deviceWasLost,
       send:pilot=>presence.controlSpaceMission(pilot)===true,
       release:()=>presence.releaseSpaceMission()===true,
@@ -1777,7 +1777,7 @@ async function main(): Promise<void> {
     const remotes = new RemoteAvatarHost(host.app.root);
     let remoteActorsRevision=-1;
     host.deferCleanup(() => remotes.clear());
-    const debugSlice=Object.assign(state,{get x01Scene(){return {diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(presence.spaceMissionPresentation),camera:{...camera.getPosition()}};}});
+    const debugSlice=Object.assign(state,{get x01Scene(){return {diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(presence.spaceMissionView),camera:{...camera.getPosition()}};}});
     Object.defineProperties(debugSlice,{groundTrace:{get:()=>groundTrace.slice()},worldGroundReady:{get:()=>worldGroundReady},groundingMode:{get:()=>groundingMode},streamedDomain:{get:()=>streamedDomain},pendingWorkset:{get:()=>state.domainWorksets.pending}});
     // Same-visit A/B keeps the real guest transport ticket and light rig unchanged.
     if(localMineRockMode==='proof')Object.defineProperty(debugSlice,'daotSetMineRockProof',{
@@ -2269,14 +2269,14 @@ async function main(): Promise<void> {
       // The actual mission scene owner must supply a matching live lease first.
       if(missionPanel&&frame%6===0){
         const label=document.hidden||params.has('prepare')?undefined:pcSpaceResources
-          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionPresentation,
-            !!missionScene.lease(presence.spaceMissionPresentation),missionInput.armed())
+          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionView,
+            !!missionScene.lease(presence.spaceMissionView),missionInput.armed())
           :presence.spaceMissionLocked?'宇宙远征仅限电脑。请用同一存档在电脑继续。':undefined;
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
       missionTouchControls.update(presence.spaceMissionLocked&&!coverActive&&!disposed&&!document.hidden&&!recoveringAuthority&&!deviceWasLost&&
-        spaceMissionSceneReady(presence.spaceMissionPresentation,missionScene.lease(presence.spaceMissionPresentation)));
+        spaceMissionSceneReady(presence.spaceMissionView,missionScene.lease(presence.spaceMissionView)));
       warmMountain(presence.currentDomain,sim.pose);
       const wingLanding=presence.currentDomain==='sky'?presence.protectedArrival:undefined;
       if(normalMountain&&wingLanding&&!mountainAbort.signal.aborted){
@@ -2563,7 +2563,7 @@ async function main(): Promise<void> {
       const ferryEye=presence.legacyTransportLocked&&ferryView?.owned?ferryFoot:undefined;
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? (ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
       // Accepted mission state owns the view and the input while it is active.
-      const projection=presence.spaceMissionPresentation;
+      const projection=presence.spaceMissionView;
       if(projection&&projection.outcome!=='active'){
         missionScene.clear();
         const terminalKey=projection.missionId+':'+projection.outcome;
@@ -2691,7 +2691,7 @@ async function main(): Promise<void> {
         const rider=car&&confirmedCabinView(presence.cableRideState,car,domain,presence.domainRevisionValue);
         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
-           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
+           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionView||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
         // A locked survival reconnect is not a walking grant. Reveal its
         // confirmation UI only after the real source is visible and the
         // authoritative camp or town target has indexed original geometry.

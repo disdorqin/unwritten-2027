@@ -34,6 +34,17 @@ function parseState(v:unknown,domain:string,revision:number):SpaceMissionPresent
  // Keep only the validated projection; it carries no host permission.
  return structuredClone(v) as unknown as SpaceMissionPresentation;
 }
+/** Freeze validated scene data once per wire receipt, rather than cloning it
+ * again for each render, camera, HUD and input read. The public copy API stays detached. */
+function freezeProjection(s:SpaceMissionPresentation):SpaceMissionPresentation{
+ const body=s.body;
+ Object.freeze(body.position);Object.freeze(body.velocity);
+ Object.freeze(body.orientation);Object.freeze(body.angularVelocity);Object.freeze(body);
+ for(const a of s.actors){Object.freeze(a.position);Object.freeze(a.orientation);Object.freeze(a);}
+ for(const b of s.bolts){Object.freeze(b.position);Object.freeze(b.velocity);Object.freeze(b);}
+ Object.freeze(s.actors);Object.freeze(s.bolts);
+ return Object.freeze(s);
+}
 export function createSpaceMissionBridge(now:()=>number){
  let supported=false,connected=false,owned=false,domain='',revision=-1,version=0,sequence=0,receivedAt=-Infinity,lastControl=-Infinity,state:SpaceMissionPresentation|undefined,terminalOutcome:'victory'|'defeat'|undefined;
  function join(d:string,r:number,enabled:boolean,active:boolean){domain=d;revision=r;supported=enabled;owned=enabled&&active;connected=true;version=0;sequence=0;state=undefined;terminalOutcome=undefined;receivedAt=lastControl=-Infinity;}
@@ -44,7 +55,7 @@ export function createSpaceMissionBridge(now:()=>number){
   if(state&&(s.missionId!==state.missionId||s.shipId!==state.shipId||s.generation!==state.generation||s.departureEventId!==state.departureEventId||
     s.hostTick<state.hostTick||s.missionTick<state.missionTick||s.hostTick-s.missionTick!==state.hostTick-state.missionTick||s.inputSequence<state.inputSequence||
     state.outcome!=='active'&&s.outcome!==state.outcome))return false;
-  version=raw.version;state=s;if(s.outcome!=='active')terminalOutcome=s.outcome;sequence=Math.max(sequence,s.inputSequence);receivedAt=now();owned=true;return true;
+  version=raw.version;state=freezeProjection(s);if(s.outcome!=='active')terminalOutcome=s.outcome;sequence=Math.max(sequence,s.inputSequence);receivedAt=now();owned=true;return true;
  }
  function current(){const age=now()-receivedAt;return connected&&owned&&state&&Number.isFinite(age)&&age>=0&&age<=1500?state:undefined;}
  function read(){const s=current();return s&&structuredClone(s);}
@@ -55,6 +66,6 @@ export function createSpaceMissionBridge(now:()=>number){
   if(!sendWire(JSON.stringify({type:'event',kind:'space-mission-action',domainRevision:revision,intent:verified})))return false;
   sequence++;lastControl=t;return true;
  }
- return {join,disconnect,receive,read,terminal:()=>terminalOutcome,locked:()=>owned&&terminalOutcome===undefined,enabled:()=>supported,send};
+ return {join,disconnect,receive,read,view:current,terminal:()=>terminalOutcome,locked:()=>owned&&terminalOutcome===undefined,enabled:()=>supported,send};
 }
 export function isSpaceMissionAction(value:string|Uint8Array){if(typeof value!=='string')return false;try{const m=JSON.parse(value);return m?.type==='event'&&m.kind==='space-mission-action';}catch{return false;}}

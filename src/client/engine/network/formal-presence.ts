@@ -387,6 +387,8 @@ export class FormalPresenceClient {
   get legacyTransportLocked(): boolean { return this.tour.locked()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
   get initialTransportHandshakeOnly():boolean{return this.legacyTransport.initialHandshakeOnly()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.undergroundMotion.locked();}
   get spaceMissionPresentation(){return this.spaceMission.read();}
+  /** Immutable live view for the trusted render/input host only. */
+  get spaceMissionView(){return this.spaceMission.view();}
   get spaceMissionLocked(){return this.spaceMission.locked();}
   /** Affordance only: the authority re-checks the certified foot, the earned
   // orbital read and the mounted console before anything is written. */
@@ -398,7 +400,7 @@ export class FormalPresenceClient {
   }
   releaseSpaceMissionControl(){return this.spaceMission.send(undefined,m=>this.sendEvent(m),false);}
   controlSpaceMission(pilot:SpaceMissionPilot):boolean{
-    const s=this.spaceMission.read();if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.options.allowSpaceMissionControl?.(s)!==true)return false;
+    const s=this.spaceMission.view();if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.options.allowSpaceMissionControl?.(s)!==true)return false;
     if(this.poll?.inFlight)return false;
     const sent=this.spaceMission.send(pilot,m=>this.sendEvent(m),true);
     if(sent&&this.poll)void this.flushPoll(this.poll);return sent;
