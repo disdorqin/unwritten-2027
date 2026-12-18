@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createOriginalSkyEastStatic} from '../../../src/server/original-sky-east-static';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -67,4 +69,22 @@ test('the same immutable S pair accepts the real bridge stairs in both direction
  assert(!east.canStep(prev,{east:prev.east+6,north:-5,height:prev.height},validCore));
  await assert.rejects(loadOriginalSkyEastSupport(async()=>new ArrayBuffer(3)),/S size/);
  await assert.rejects(loadOriginalSkyEastSupport(async uri=>{const b=await read(uri);new Uint8Array(b)[0]^=1;return b;}),/S hash/);
+});
+
+test('the isolated sky east router serves only the four exact V/S bytes',async()=>{
+ const serve=await createOriginalSkyEastStatic(process.cwd());
+ const server=createServer((req,res)=>{const p=new URL(req.url??'/','http://127.0.0.1').pathname;if(!serve(req,res,p))res.writeHead(404).end();});
+ try{
+  await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
+  const address=server.address();assert(address&&typeof address==='object');
+  const base='http://127.0.0.1:'+address.port;
+  for(const row of originalSkyEastLinkPieces)for(const p of [row.visual,row.support]){
+   const u=base+p.uri,get=await fetch(u),body=Buffer.from(await get.arrayBuffer());
+   assert.equal(get.status,200);assert.equal(body.length,p.bytes);assert.equal(hash(body),p.sha256);
+   const head=await fetch(u,{method:'HEAD'});assert.equal(head.status,200);assert.equal(Number(head.headers.get('content-length')),p.bytes);
+   const cached=await fetch(u,{headers:{'if-none-match':head.headers.get('etag')!}});assert.equal(cached.status,304);
+   const post=await fetch(u,{method:'POST'});assert.equal(post.status,405);
+  }
+  assert.equal((await fetch(base+'/models/world-v4/sky/east-link-exact-r1/unverified.json')).status,404);
+ }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
 });
