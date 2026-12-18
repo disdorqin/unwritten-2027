@@ -1,7 +1,7 @@
 import type {Page} from '@playwright/test';
 
-export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;height:number}){
- return page.evaluate(target=>{
+export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;height:number},reach=.65){
+ return page.evaluate(({target,reach})=>{
    const s=(window as any).__uw4Slice,start=s.sim.pose,step=.27,domainId=s.presence.currentDomain;
    type P={east:number;north:number;height:number};
    const distance=(a:P,b:Pick<P,'east'|'north'>)=>Math.hypot(a.east-b.east,a.north-b.north);
@@ -19,9 +19,12 @@ export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;
    };
    const seen=new Set(['0:0']),queue=[{a:0,b:0,p:start as P,route:[] as P[]}];
    for(let k=0;k<queue.length&&k<1600;k++){
-    const item=queue[k]!;
-    if(distance(item.p,target)<.65&&Math.abs(item.p.height-target.height)<.43){
-     const full=[start,...item.route],cut:P[]=[];
+    const item=queue[k]!,left=distance(item.p,target);
+    // A precise survey bend needs a real incoming and outgoing path;
+    // interaction sockets can keep their existing ordinary reach radius.
+    const finish=reach<.2&&left<1.2?stepPose(item.p,target):undefined;
+    if((left<reach||finish)&&Math.abs((finish??item.p).height-target.height)<.43){
+     const full=[start,...item.route,...(finish?[finish]:[])],cut:P[]=[];
      for(let i=0;i<full.length-1;){
       let j=full.length-1;while(j>i+1&&!stepPose(full[i]!,full[j]!))j--;
       cut.push(full[j]!);i=j;
@@ -36,5 +39,5 @@ export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;
     }
    }
    return [];
-  },target);
+  },{target,reach});
 }
