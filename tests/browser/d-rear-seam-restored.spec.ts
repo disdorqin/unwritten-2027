@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
+import {originalCloudRunwayStart} from '../../src/shared/original-cloud-runway';
 import {createMainSummitRegistrationLandmarks} from '../../tools/voxel-tavern/town-blockout/main-summit-registration';
 import {mixTownSkyColor,townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
@@ -119,6 +120,26 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
      },{timeout:12000}).toBe(true);
     }
     await page.screenshot({path:resolve(dir,'original-cloud-terrace-ring-and-furnishings.png')});
+    if(process.env.UW4_STARPORT_GROUND_WITNESS==='1'){
+     await walkRouted(originalCloudRunwayStart,'mountain',1);await face(Math.PI/2);
+     const inspect=()=>page.evaluate(()=>{
+      const s=(window as any).__uw4Slice,app=s.host.app,pose=s.sim.pose;
+      const marks=app.root.findByName('original-cloud-runway-marks');
+      const draw=marks?.render?.meshInstances[0];
+      const ground=s.support.query({domainId:'mountain',east:pose.east,north:pose.north,heightH:pose.height+.12,maxDrop:.24});
+      const c=app.scene.layers.getLayerById(0)?.getCulledInstances(s.camera.camera.camera);
+      const flight=s.presence.legacyTransportState.flight;
+      return {pose,ground:ground?.topH,available:flight?.launchReady===true,marks:draw?.mesh?.primitive[0]?.count??0,
+       draws:(c?.opaque??[]).filter((m:any)=>m===draw).length,label:document.getElementById('scene-interact')?.textContent,
+       domain:s.presence.currentDomain,revision:s.presence.domainRevisionValue};
+     });
+     await expect.poll(async()=>{ev.runway=await inspect();return ev.runway.draws;},{timeout:8000}).toBe(1);
+     expect(ev.runway.ground).toBe(347);expect(ev.runway.marks).toBe(360);expect(ev.runway.available).toBe(false);
+     await page.screenshot({path:resolve(dir,'original-cloud-starport-runway.png')});
+     await page.keyboard.press('e');
+     expect((await inspect()).domain).toBe('mountain');expect((await inspect()).revision).toBe(1);
+     ev.runwayScope='Natural keyboard approach from a previously accepted H347 foot, with no earned flight parts. No rocket launch or sky arrival claimed.';
+    }
     expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);return;
    }
    await walkRouted({east:300,north:665,height:347},'mountain',1);await face(0);
