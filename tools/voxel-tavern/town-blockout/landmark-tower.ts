@@ -1,3 +1,4 @@
+import {clocktowerWingVisibility} from '../../../src/shared/clocktower-wing-visibility';
 import { BoxGeometry, Color, DynamicDrawUsage, Group, InstancedMesh, Matrix4, MeshLambertMaterial, PointLight, Quaternion, Vector3 } from 'three';
 // The district builder calls this same geometry source for its Voxelize snapshot.
 // @ts-expect-error The original JavaScript builder has no declaration file.
@@ -45,9 +46,9 @@ export function updateTowerWingVisibility(tower: Group, east: number, north: num
   const x = east - tower.position.x;
   const n = north + tower.position.z;
   const y = height - tower.position.y;
-  const nearBase = Math.abs(n) < 19 && y < 23;
-  wings[0].visible = nearBase && x >= -22 && x <= 4;
-  wings[1].visible = nearBase && x <= 22 && x >= -4;
+  const show=clocktowerWingVisibility(x,n,y);
+  wings[0].visible=show.west;
+  wings[1].visible=show.east;
 }
 
 const colors: Record<string, string> = {
