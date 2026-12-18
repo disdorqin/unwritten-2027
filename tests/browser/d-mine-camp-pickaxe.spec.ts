@@ -4,6 +4,8 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
 import {prepareDeepMineAims} from './d-friend-first-mine';
+import {secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
+import {originalPumpSockets} from '../../src/client/engine/world/original-pump-interaction';
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
@@ -105,6 +107,44 @@ test('a player walks from the previously accepted first mine bed and claims the 
    },{timeout:45000}).toBe(true);
    out.lower=await read();
    await page.screenshot({path:resolve(dir,'second-shaft-with-original-pickaxe.png')});
+   if(process.env.UW4_FIRST_MINE_PUMP_REPAIR==='1'){
+    const script="import {surveyOriginalPumpApproach} from './tests/world-v4/original-pump-walk-survey.ts';console.log(JSON.stringify(await surveyOriginalPumpApproach()));";
+    const proved=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:20000})) as {checks:number;waypoints:P[]};
+    expect(proved.checks).toBeGreaterThan(1000);out.pumpPath=proved;
+    for(const n of [2,12,22,32,42,52,62,72,82,92,102,112.8])await walk(secondMineToWorld({east:0,north:n,height:0}));
+    for(const q of proved.waypoints.slice(1)){
+     const from=(await read())!.pose,n=Math.ceil(Math.hypot(q.east-from.east,q.north-from.north)/7);
+     for(let i=1;i<=n;i++)await walk({east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height});
+    }
+    out.crank=await read();
+    const aimAt=async(key:keyof typeof originalPumpSockets)=>{
+     const q=originalPumpSockets[key].aim,p=(await read())!.pose;
+     await face(Math.atan2(q.east-p.east,q.north-p.north));
+    };
+    await aimAt('pump');await expect(button).toContainText('长按排水机');
+    await page.keyboard.down('e');
+    try{await expect.poll(async()=>(await read())?.pump?.stage,{timeout:18000}).toBe('jammed');}
+    finally{await page.keyboard.up('e');}
+    out.jam=await read();
+    // Same three legitimate corner points captured at the real open-cover
+    // stop in run-57f4b1ae. Actual keyboard/body/foot checks remain active.
+    for(const [east,north] of [[128.5456956244211,155.5915318944508],[128.2756956244211,155.8615318944508],[126.92569562442111,156.4015318944508]])
+     await walk({east:east!,north:north!,height:-140});
+    await aimAt('open-cover');await expect(button).toContainText('拆开维护盖');await page.keyboard.press('e');
+    await expect.poll(async()=>(await read())?.pump?.stage,{timeout:6000}).toBe('cover-open');
+    out.cover=await read();expect(out.cover.pump.heldPickaxe).toBe(true);
+    out.strikes=[];
+    for(let hit=1;hit<=3;hit++){
+     await aimAt('strike-blockage');await expect(button).toContainText('敲除堵塞石');await page.keyboard.press('e');
+     await expect.poll(async()=>{const v=(await read())?.pump;return hit===3?v?.stage==='blockage-cleared':v?.repairHits===hit;},{timeout:6500}).toBe(true);
+     out.strikes.push(await read());
+    }
+    await page.screenshot({path:resolve(dir,'original-pump-blockage-cleared.png')});
+    await walk(originalPumpSockets['reset-lever'].foot);
+    await aimAt('reset-lever');await expect(button).toContainText('压下复位杆');await page.keyboard.press('e');
+    await expect.poll(async()=>{const v=(await read())?.pump;return v?.stage==='running'&&v.repairedJams===1;},{timeout:6500}).toBe(true);
+    out.reset=await read();await page.screenshot({path:resolve(dir,'original-pump-repaired.png')});
+   }
   }
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{out.final=await read().catch(()=>null);await writeFile(resolve(dir,'mine-camp-pickaxe.json'),JSON.stringify(out,null,2));}
