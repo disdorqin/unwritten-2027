@@ -3,6 +3,7 @@
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
+- Dot integrated the ceremony module into `origin/codex/daot-rc` at `92affb28459fb9f6c1369327ad9fce0306e3ca10`: deferred allocation after playable-town/epoch readiness, same `presence.townEnvironment.epochMs`, domain/visibility gates and deferred cleanup. `host.ts` and `timeline.ts` match that RC exactly; RC adds Dot-owned public-host wiring only.
 - First package `ab997a9c2` was pushed immediately for Dot review. Luna merged reviewed RC `6e69a19ba` via ordinary merge `c1cebea910b5e4a43b8f2a009e0a18f6566db13c`; changed paths did not overlap. Current unpushed delta adds explicit visibility loss and Dec-30/Dec-31 first-minute boundaries; no force-push.
 
 ## First production increment
