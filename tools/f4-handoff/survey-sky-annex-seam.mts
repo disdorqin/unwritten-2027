@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
+import {originalSkyAnnexLinkPieces} from '../../src/shared/original-sky-annex-link-pins';
 import type {Transform} from '../../src/shared/world-v4/schema';
 
 const root='assets-source/world-v4/sky/',compiled=root+'d-p01-closed-runtime-v1/';
@@ -27,7 +28,15 @@ for(const [source,id] of rows){
  const collision=toSupportColliders(parseCollisionSidecar(JSON.parse(bytes.toString('utf8')),id),instance.instanceId,instance.transform as Transform,{domainId:'sky'});
  for(const c of [...collision.floors,...collision.blockers])index.insert({...c,chunkId:chunk.chunkId});
  for(const c of collision.surfaces)index.registerSurface({...c,chunkId:chunk.chunkId,instanceId:instance.instanceId});
- const image=read('public'+v);owners.push({source,id,transform:instance.transform,v:{uri:v,bytes:image.length,sha:digest(image)},s:{bytes:bytes.length,sha:watch.sha256}});
+ const image=read('public'+v),pin=originalSkyAnnexLinkPieces.find(p=>p.id===id);
+ if(pin){
+  assert.deepEqual(pin.position,instance.transform.position);assert.deepEqual(pin.scale,instance.transform.scale);
+  assert.equal(pin.visual.uri,v);assert.equal(pin.visual.bytes,image.length);assert.equal(pin.visual.sha256,digest(image));
+  assert.equal(pin.support.source,watch.path);assert.equal(pin.support.bytes,bytes.length);assert.equal(pin.support.sha256,watch.sha256);
+  for(const k of ['min','max'] as const)for(let j=0;j<3;j++)
+   assert(Math.abs(pin.bounds[k][j]!-asset.visual.bounds[k][j]*instance.transform.scale[j]+instance.transform.position[j]*-1)<1e-6,'original annex world bounds changed');
+ }
+ owners.push({source,id,transform:instance.transform,v:{uri:v,bytes:image.length,sha:digest(image)},s:{bytes:bytes.length,sha:watch.sha256}});
 }
 type Point=[number,number];
 const a:Point=[101,-5],b:Point=[101,32],c:Point=[135,32];
