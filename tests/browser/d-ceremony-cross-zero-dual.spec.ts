@@ -10,7 +10,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
  const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[]};
  const read=(page:Page)=>page.evaluate(()=>{
   const w=window as any,s=w.__uw4Slice,clock=s?.presence.townEnvironment;
-  const root=document.querySelector('[data-luna-ceremony]'),count=root?.firstElementChild,banner=root?.lastElementChild;
+  const root=document.querySelector('[data-luna-ceremony]'),count=root?.querySelector('[data-luna-cue=countdown]'),banner=root?.querySelector('[data-luna-cue=new-year]');
   return {time:clock?.epochMs,id:s?.presence.id,transport:s?.presence.transportKind,release:s?.startupViewGate,domain:s?.presence.currentDomain,
    vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,shown:banner instanceof HTMLElement&&!banner.hidden,
    traces:w.__ceremonyObserved??[],bursts:w.__ceremonyBursts??{},audio:w.__ceremonyAudio??[]};
@@ -51,7 +51,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
     let old='';
     new MutationObserver(()=>{
      const screen=document.querySelector('[data-luna-ceremony]');if(!screen)return;
-     const count=screen.firstElementChild?.textContent??'',banner=screen.lastElementChild as HTMLElement|undefined;
+     const count=screen.querySelector('[data-luna-cue=countdown]')?.textContent??'',banner=screen.querySelector<HTMLElement>('[data-luna-cue=new-year]')??undefined;
      const shown=!!banner&&!banner.hidden&&!!banner.textContent,sample=JSON.stringify({count,shown});
      if(old===sample)return;old=sample;
      if(rows.length<60)rows.push({count,shown,authoritative:(window as any).__uw4Slice?.presence.townEnvironment?.epochMs});
