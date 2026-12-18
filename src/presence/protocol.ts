@@ -50,11 +50,7 @@ export function writeSnapshot(records: readonly PresenceRecord[]): Buffer {
   return output;
 }
 
-export function validName(value: unknown): string | undefined {
-  if (typeof value !== 'string' || /[\p{Cc}\p{Cf}\p{Cs}]/u.test(value)) return undefined;
-  const name = value.trim();
-  return name && Array.from(name).length <= 24 ? name : undefined;
-}
+export { validName } from '../shared/presence-name.js';
 
 export function checkTiers(input: readonly PresenceTier[]): readonly PresenceTier[] {
   if (!Array.isArray(input) || input.length < 1 || input.length > 3 ||

@@ -1,3 +1,4 @@
+import { validName } from '../../shared/presence-name';
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
 import {loadOriginalR30Corridors} from './world/original-r30-corridors';
 import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
@@ -1108,7 +1109,7 @@ async function main(): Promise<void> {
     const chat=createTownChatHud({canvas,release:()=>input.release(),send:(text,scope)=>presence.sendChat(text,scope),available:()=>!coverActive&&!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden});
     host.deferCleanup(chat.dispose);
     const presence:FormalPresenceClient = new FormalPresenceClient({
-      name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
+      name: validName(params.get('name')) ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
       candidateMotion:true,
       spaceMissionResourcesAllowed:pcSpaceResources,
