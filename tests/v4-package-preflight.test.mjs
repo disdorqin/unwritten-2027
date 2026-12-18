@@ -63,7 +63,7 @@ test('package gate rejects wrong release, stale JS, missing pin and poisoned cac
  for(const [path,replacement] of [
   ['/healthz',['text/plain','town-preview '+sha,'no-store']],['/',['text/html','3.x','no-store']],
   [main,['text/javascript','old-js',immutable]],[registry,['text/html',html,'no-cache']],[cabin,null],
-  [firstLod,null],['/',['text/html',html,immutable]],[main,['text/javascript','new-js','no-cache']],
+  [firstLod,null],['/models/world-v4/legacy/original-summit-wing-r1/wing-rack.glb',null],['/',['text/html',html,immutable]],[main,['text/javascript','new-js','no-cache']],
   [cabin,['model/gltf-binary',row(cabin)[1],immutable]],
  ]){
   bad.set(path,replacement);await assert.rejects(run,err=>err.message.includes(path));bad.delete(path);
