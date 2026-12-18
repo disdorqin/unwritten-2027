@@ -56,6 +56,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     const options = { path: resolve(out, id + '.png') };
     const png = fullPage ? await page.screenshot(options) : await page.locator('#app-canvas').screenshot(options);
     captures.push({ id, camera, elapsedMs: Date.now() - started, sha256: createHash('sha256').update(png).digest('hex') });
+    return png;
   };
   try {
     await page.goto('/?backend=webgl2', { waitUntil: 'domcontentloaded' });
@@ -91,7 +92,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const layer = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
         const draws = [...(layer?.opaque ?? []), ...(layer?.transparent ?? [])].filter(d => d === mi).length;
         const m = mi.material;
-        return { enabled: pane.enabled, draws, name: pane.name,
+        return { enabled: pane.enabled, draws, name: pane.name, instances: mi.instancingData?.count ?? 0,
           material: { name: m.name, useLighting: m.useLighting, vertexColorGamma: m.vertexColorGamma,
             emissiveVertexColor: m.emissiveVertexColor, emissive: [m.emissive.r, m.emissive.g, m.emissive.b],
             emissiveIntensity: m.emissiveIntensity, instanceFields: mi.instancingData?.vertexBuffer?.format.elements.map((e: any) => e.name) },
@@ -100,19 +101,50 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       const shown = await paneFrame(null);
       expect(shown.enabled).toBe(true);
       expect(shown.draws).toBe(1);
+      let before: Buffer, absent: Buffer;
       try {
-        await capture('diagnostic-pane-shown-before', { ...shown, diagnostic: 'one pane owner' });
+        before = await capture('diagnostic-pane-shown-before', { ...shown, diagnostic: 'one pane owner' });
         const hidden = await paneFrame(false);
         expect(hidden.draws).toBe(0);
         expect(hidden.camera).toEqual(shown.camera);
-        await capture('diagnostic-pane-hidden', { ...hidden, diagnostic: 'one pane temporarily held hidden over screenshot frames' });
+        absent = await capture('diagnostic-pane-hidden', { ...hidden, diagnostic: 'one pane temporarily held hidden over screenshot frames' });
       } finally {
         await paneFrame(shown.enabled);
       }
       const restored = await paneFrame(null);
       expect(restored.draws).toBe(1);
       expect(restored.camera).toEqual(shown.camera);
-      await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
+      const after = await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
+      if (process.env.DAOT_WINDOW_AMBER_PROOF === '1') {
+        // Decode the saved composed screenshot, not a GL tap or material color.
+        const sample = (png: Buffer) => page.evaluate(async encoded => {
+          const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+          const bm = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+          try {
+            if (bm.width !== 1280 || bm.height !== 720) throw Error('Amber proof requires 1280×720 screenshot');
+            const ctx = new OffscreenCanvas(bm.width, bm.height).getContext('2d')!;
+            ctx.drawImage(bm, 0, 0);
+            const median = (x: number, y: number) => {
+              const { data } = ctx.getImageData(x - 5, y - 5, 11, 11);
+              return [0, 1, 2].map(c => Array.from({length: 121}, (_, n) => data[4 * n + c]).sort((a,b) => a-b)[60]);
+            };
+            return { right: median(987, 92), left: median(372, 77) };
+          } finally { bm.close(); }
+        }, png.toString('base64'));
+        const [stock, hidden, restoredPixels] = await Promise.all([sample(before), sample(absent), sample(after)]);
+        const gold = [213,145,84]; // Original 3.6 fixed-camera 11×11 right-pane ROI.
+        const maxDelta = (a: number[], b: number[]) => Math.max(...a.map((c, i) => Math.abs(c-b[i])));
+        await writeFile(resolve(out, 'daot-window-amber-proof.json'), JSON.stringify({
+          original: 'dbd2c6e018a0fa989d333f3818a748050cdfc37b', gold, originalLeft: [251,161,67], stock, hidden, restored: restoredPixels,
+          viewport: [1280,720], roi: { right: [987,92], left: [372,77], size: 11 }, visibleInstances: [shown.instances, restored.instances],
+        }, null, 2));
+        expect([shown.instances, restored.instances]).toEqual([28, 28]);
+        expect(maxDelta(stock.right, gold), 'Stock composed right pane vs 3.6 amber').toBeLessThanOrEqual(3);
+        expect(maxDelta(restoredPixels.right, stock.right), 'Right pane returns after ablation').toBeLessThanOrEqual(3);
+        expect(maxDelta(hidden.right, stock.right), 'Hidden right pane is not amber').toBeGreaterThan(60);
+        expect(maxDelta(hidden.left, stock.left), 'Left pane unchanged while owner hidden').toBeLessThanOrEqual(4);
+        expect(maxDelta(restoredPixels.left, stock.left), 'Left pane unchanged after restoration').toBeLessThanOrEqual(4);
+      }
       if (process.env.DAOT_WINDOW_SHADER_ABLATION !== '1') return;
       const arms = ['hidden-control', 'black-emission', 'blue-emission', 'black-albedo-ambient', 'amber-albedo-ambient'] as const;
       for (const arm of arms) {
