@@ -9,7 +9,8 @@ import {
 // entire 3.6 Three.js terrain stack into the PlayCanvas bundle.
 import layout from '../../../../../tools/voxel-tavern/town-blockout/layout.json';
 import { tavernModelToPlot } from '../../../../../tools/voxel-tavern/town-blockout/tavern-seats';
-import { createCeremonyDirector, type CeremonyCue, type CeremonyState } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
+import type { CeremonyCue, CeremonyState } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
+import { createCeremonyTimeline } from './timeline';
 
 const DAY_MS = 86_400_000;
 const BEIJING_OFFSET_MS = 8 * 3_600_000;
@@ -81,25 +82,6 @@ export type CeremonyHost = {
   onCue(listener: (cue: CeremonyCue) => void): () => void;
   destroy(): void;
 };
-
-/** Per-client scheduler used by the host and by deterministic two-client tests.
- * Dispatch is intentionally suppressed while hidden/outside town, while the
- * director still advances so those cues cannot replay on re-entry. */
-export function createCeremonyTimeline(onCue: (cue: CeremonyCue) => void = () => {}) {
-  let epochMs: number | undefined;
-  let dispatch = false;
-  const director = createCeremonyDirector({ now: () => epochMs ?? 0, utcOffsetMinutes: 480 }, {
-    onCue(cue) { if (dispatch) onCue(cue); },
-  });
-  return {
-    advance(nextEpochMs: number, shouldDispatch: boolean, baselineOnly = false): CeremonyState {
-      if (!Number.isFinite(nextEpochMs)) throw new Error('authoritative ceremony epoch must be finite');
-      epochMs = nextEpochMs; dispatch = shouldDispatch && !baselineOnly;
-      try { return director.update(); } finally { dispatch = false; }
-    },
-    state: () => epochMs === undefined ? undefined : director.state(),
-  };
-}
 
 type Decor = { entity: Entity; mesh: Mesh; material: StandardMaterial; texture: Texture; canvas: HTMLCanvasElement };
 type Plot = (typeof layout.plots)[number];

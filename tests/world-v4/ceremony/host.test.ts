@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createCeremonyTimeline, daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs,
+  daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs,
 } from '../../../src/client/engine/world/ceremony/host';
+import { createCeremonyTimeline } from '../../../src/client/engine/world/ceremony/timeline';
 
 const beijing = (year: number, month: number, day: number, hour = 0, minute = 0, second = 0) =>
   Date.UTC(year, month - 1, day, hour - 8, minute, second);
