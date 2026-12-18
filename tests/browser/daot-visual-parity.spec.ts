@@ -18,7 +18,25 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
   const out = resolve(process.env.JA02_EVIDENCE_DIR!);
   await mkdir(out, { recursive: true });
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.addInitScript(() => Object.defineProperty(HTMLCanvasElement.prototype, 'requestPointerLock', { value: undefined, configurable: true }));
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'requestPointerLock', { value: undefined, configurable: true });
+    const g = window as any;
+    const observations: { startupViewReleasedMs?: number; skylineMountedMs?: number; skyRoots?: number } = {};
+    g.__daotStartupObservation = observations;
+    const observe = () => {
+      const s = g.__uw4Slice, now = performance.now();
+      if (observations.startupViewReleasedMs === undefined && s?.startupViewGate === 'released') observations.startupViewReleasedMs = now;
+      if (observations.skylineMountedMs === undefined) {
+        const mounted = s?.loader?.getSlot('town-skyline')?.mounted;
+        if (mounted?.roots.length) {
+          observations.skylineMountedMs = now;
+          observations.skyRoots = mounted.roots.length;
+        }
+      }
+      if (now < 120_000 && (observations.startupViewReleasedMs === undefined || observations.skylineMountedMs === undefined)) requestAnimationFrame(observe);
+    };
+    requestAnimationFrame(observe);
+  });
   const errors: string[] = [];
   const captures: unknown[] = [];
   const started = Date.now();
@@ -172,7 +190,8 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
     }).catch(() => {});
-    await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ entry: '/?backend=webgl2', captures, errors,
+    const firstObserved = await page.evaluate(() => (window as any).__daotStartupObservation).catch(() => null);
+    await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ entry: '/?backend=webgl2', captures, errors, firstObserved,
       scope: 'official render with a diagnostic camera only, no natural traversal signoff' }, null, 2));
   }
 });
