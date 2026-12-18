@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
 test('ordinary guest boards the repaired front ropeway at the middle platform and rides to a real next station',async({page,context})=>{
- test.setTimeout(365000);
+ test.setTimeout(450000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_MOUNTAIN_REPAIR_RESUME_COOKIE!;
  expect(url.hostname).toBe('127.0.0.1');expect(cookie).toMatch(/^unwritten_guest_v1=/);
@@ -11,7 +11,8 @@ test('ordinary guest boards the repaired front ropeway at the middle platform an
  const out:any={scope:'fresh isolated visitor at a previously certified H140 middle foot, with the unchanged reel and four-weight shared state from a genuine prior play',errors:[],http:[],rideCommands:[]};
  const read=()=>page.evaluate(()=>{
   const s=(window as any).__uw4Slice;if(!s)return null;
-  return {p:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,gate:s.startupViewGate,ready:s.worldGroundReady,
+  const app=s.host.app,sun=app.root.findByName('original-town-directional-key');
+  return {lit:!!sun?.enabled,light:sun?.light?.intensity,weather:s.townEnvironment?.phase,p:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,gate:s.startupViewGate,ready:s.worldGroundReady,
    line:s.presence.getCableLineState(1),ride:s.presence.cableRideState,car:s.presence.occupiedCableCabin,eyeY:s.camera.getPosition().y,offer:s.presence.cableDockOffer,station:s.presence.cableStationScene,log:s.log};
  });
  page.on('pageerror',e=>out.errors.push(String(e)));
@@ -61,6 +62,7 @@ test('ordinary guest boards the repaired front ropeway at the middle platform an
   out.boarded=await read();
   await expect.poll(async()=>{const x=await read();return !!(x?.car&&x.car.rideId===out.boarded.ride.ride.rideId&&
    Math.abs(x.car.height-140)>4&&Math.abs(x.eyeY-(x.car.height+1.6))<.45);},{timeout:50000}).toBe(true);
+  await expect.poll(async()=>{const s=await read();return !!(s?.lit&&s.light>.1&&s.weather);},{timeout:5500}).toBe(true);
   out.moving=await read();await page.screenshot({path:resolve(dir,'front-full-line-moving.png')});
   await expect(button).not.toContainText('到站下车');
   await expect(button).toContainText('到站下车',{timeout:175000});
@@ -72,6 +74,25 @@ test('ordinary guest boards the repaired front ropeway at the middle platform an
     Math.abs(s.p.height-out.exitOffer.offer.anchor.height)<.18&&Math.hypot(s.p.east-out.exitOffer.offer.anchor.east,s.p.north-out.exitOffer.offer.anchor.north)<.8);},{timeout:35000}).toBe(true);
   out.arrived=await read();expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
   await page.screenshot({path:resolve(dir,'front-full-line-arrived.png')});
+  const returnHeight=out.arrived.p.height;
+  const offerFor=(action:string)=>async()=>{const x=await read();return x?.offer?.action===action&&x?.offer?.line===1&&x?.offer?.cabin===0;};
+  // The original arrival apron is also the original departure apron. Leave
+  // both actions to the server and go back on the scheduled descending cab.
+  await expect.poll(offerFor('board'),{timeout:145000}).toBe(true);
+  await expect(button).toContainText('登乘1号车厢');
+  await page.keyboard.press('e');
+  await expect.poll(async()=>{const r=(await read())?.ride;return r?.ride?.line===1&&r.ride.cabin===0&&r.locked;},{timeout:9000}).toBe(true);
+  out.returnBoard=await read();
+  await expect.poll(async()=>{const s=await read();return !!(s?.lit&&s.car&&s.car.rideId===out.returnBoard.ride.ride.rideId&&
+   s.car.height<returnHeight-4&&Math.abs(s.eyeY-(s.car.height+1.6))<.45);},{timeout:75000}).toBe(true);
+  out.returnMoving=await read();await page.screenshot({path:resolve(dir,'front-full-line-return-moving.png')});
+  await expect.poll(offerFor('exit'),{timeout:140000}).toBe(true);
+  await expect(button).toContainText('到站下车');
+  out.returnExit=await read();expect(out.returnExit.offer.anchor.height).toBeCloseTo(140,1);
+  await page.keyboard.press('e');
+  await expect.poll(async()=>{const s=await read();return !!(s?.ready&&s.p.grounded&&!s.ride.ride&&!s.ride.locked&&Math.abs(s.p.height-140)<.18);},{timeout:35000}).toBe(true);
+  out.returned=await read();expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
+  await page.screenshot({path:resolve(dir,'front-full-line-returned.png')});
  }finally{
   out.final=await read().catch(()=>null);await writeFile(resolve(dir,'front-full-line-ordinary.json'),JSON.stringify(out,null,2));
  }
