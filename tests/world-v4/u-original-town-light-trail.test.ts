@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {Scene,InstancedMesh,Matrix4,Color} from 'three';
+import {Application,NullGraphicsDevice} from 'playcanvas';
 import {createTownLights} from '../../tools/voxel-tavern/town-blockout/town-lights';
-import {trailStations,trailPieces,trailMeshData,trailLightColors,trailPresentation,trailObstacle,readTrailProgress} from '../../src/client/engine/world/original-town-light-trail';
+import {trailStations,trailPieces,trailMeshData,trailLightColors,trailPresentation,trailObstacle,readTrailProgress,createOriginalTownLightTrail} from '../../src/client/engine/world/original-town-light-trail';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 
 test('all 105 native town light trail cubes preserve actual original builder transforms and linear colors',()=>{
@@ -59,4 +60,32 @@ test('original local progress accepts only seven source IDs and does not invent 
  const dawn=Date.UTC(2026,11,11);assert.equal(trailPresentation(dawn+180000,dawn).level,0);
  assert.ok(trailPresentation(dawn+540000,dawn).level>.9);
  assert.equal(trailPresentation(dawn,undefined).level,0);
+});
+
+test('original trail lamp never releases itself by blocking its own ground',()=>{
+ const canvas={id:'town-trail-residency',width:64,height:64,style:{},
+  addEventListener:()=>{},removeEventListener:()=>{},
+  getBoundingClientRect:()=>({width:64,height:64,left:0,top:0})} as unknown as HTMLCanvasElement;
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
+ const index=new SupportIndex(),s=trailStations[0],[east,north]=s.fixture;
+ const trail=createOriginalTownLightTrail(app,index,()=>12);
+ let terrain=true;
+ const retain=(e:number,n:number)=>terrain&&e===east&&n===north;
+ const query={east,north,standH:12,supportHeight:12,radius:.27,domainId:'town'};
+ const initial=(e:number,n:number)=>retain(e,n)&&!index.bodyBlocked(query);
+ const site=()=>app.root.findByName('original-town-light-trail:plaza');
+ try{
+  const unrelated=index.registerSurface({...trailObstacle(s,12),id:'other-blocker'});
+  trail.syncMounted(initial,retain);
+  assert.equal(site()===null,true,'initial mount still requires a clear site');unrelated();
+  trail.syncMounted(initial,retain);
+  const visual=site();assert.ok(visual);
+  for(let i=0;i<15;i++){
+   assert.equal(index.bodyBlocked(query),true,'authoritative lamp remains an obstacle');
+   trail.syncMounted(initial,retain);
+   assert.equal(site()===visual,true,'own body exclusion is not a residency loss');
+  }
+  terrain=false;trail.syncMounted(initial,retain);
+  assert.equal(site()===null,true);assert.equal(index.bodyBlocked(query),false);
+ }finally{trail.destroy();app.destroy();}
 });

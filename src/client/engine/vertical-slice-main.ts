@@ -2135,7 +2135,9 @@ async function main(): Promise<void> {
       if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
       if(frame%6===0){
         const showTrail=legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
-        townLightTrail.syncMounted((e,n)=>showTrail&&townGround.readyAt(e,n)&&loader.hasTraversableChunkAt('town',e,n,trailGrid.heightAt(e,n)+.12));
+        const trailTerrain=(e:number,n:number)=>showTrail&&townGround.readyAt(e,n);
+        townLightTrail.syncMounted((e,n,h)=>trailTerrain(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12),
+          (e,n,h)=>trailTerrain(e,n)&&loader.hasMountedGroundAt('town',e,n,h+.12));
         const env=presence.townEnvironment;townLightTrail.update(env?.epochMs??NaN,env?.dawnEpoch);
       }
       const streetLampNextActive=presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority;

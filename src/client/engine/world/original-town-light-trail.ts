@@ -89,12 +89,14 @@ export function createOriginalTownLightTrail(app:Application,support:SupportInde
  const live=new Map<Id,{mesh:Mesh;entity:Entity;colors:Float32Array;release:()=>void;stamp:string}>();
  let disposed=false;
  function remove(id:Id){const p=live.get(id);if(!p)return;live.delete(id);p.release();p.entity.destroy();p.mesh.destroy();}
- function syncMounted(ready:(e:number,n:number)=>boolean){
+ function syncMounted(ready:(e:number,n:number,h:number)=>boolean,retain=ready){
   if(disposed)return;
   for(const s of trailStations){
    const [e,n]=s.fixture,h=heightAt(e,n);
-   if(!ready(e,n)||!Number.isFinite(h)){remove(s.id);continue;}
-   if(live.has(s.id))continue;
+   const mounted=live.has(s.id);
+   // The lamp itself makes its centre non-traversable once installed.
+   if(!Number.isFinite(h)||!(mounted?retain:ready)(e,n,h)){remove(s.id);continue;}
+   if(mounted)continue;
    const entity=new Entity('original-town-light-trail:'+s.id),mesh=new Mesh(app.graphicsDevice),data=trailMeshData(trailPieces(s,h));
    let release:(()=>void)|undefined;
    try{
