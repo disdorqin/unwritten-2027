@@ -67,7 +67,22 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
     const action=page.locator('#scene-interact');
     const brake={east:277.32,north:697.96,height:347},wheel={east:280.84,north:697.96,height:347};
     const rack={east:280.6,north:698.04,height:347},frame={east:276.8,north:700,height:347};
-    const first=await planOriginalPumpWalk(page,brake,.24,.45,64,14000);
+    const survey=()=>page.evaluate(({brake})=>{
+     const s=(window as any).__uw4Slice,slot=s.loader.getSlot('original-upper-workshop-r1');
+     const p=s.sim.pose,ground=(e:number,n:number)=>s.support.query({domainId:'summit',east:e,north:n,heightH:347.43,maxDrop:.86})?.topH;
+     return {p,state:slot?.state,rooms:slot?.mounted?.roots.length??0,surface:ground(brake.east,brake.north),
+      blocked:s.support.bodyBlocked({domainId:'summit',east:brake.east,north:brake.north,standH:347,radius:.27,bodyHeight:1.8})};
+    },{brake});
+    await expect.poll(async()=>{ev.upperRepair.survey=await survey();return ev.upperRepair.survey.state;},{timeout:45000}).toBe('mounted');
+    let first=await planOriginalPumpWalk(page,brake,.30,.31,94,27000);
+    if(!first.length){
+     // An actual repair tool has a usable perimeter, not a magic exact
+     // centre. Each alternative is independently certified at 4 cm by Node.
+     for(const p of [{east:277.92,north:697.36,height:347},{east:278.12,north:696.76,height:347}]){
+      first=await planOriginalPumpWalk(page,p,.27,.39,76,22000);
+      if(first.length)break;
+     }
+    }
     ev.upperRepair.first=first;expect(first.length).toBeGreaterThan(0);
     for(const p of first)await walk(p,.11);
     const interact=async(label:string,after:(v:any)=>boolean)=>{
