@@ -7,11 +7,11 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SKY_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const eastLink=process.env.UW4_SKY_EAST_FIXTURE==='1';
- const result:any={legs:[],errors:[],http:[],mode:eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
+ const eastLink=process.env.UW4_SKY_EAST_FIXTURE==='1',annex=process.env.UW4_SKY_ANNEX_FIXTURE==='1';
+ const result:any={legs:[],errors:[],http:[],mode:annex?'annex-connector-from-proven-apron':eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
  page.on('pageerror',e=>result.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))result.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, annexPieces:['original-sky-annex-west-link-r1','original-sky-annex-receiving-floor-r1'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0})), eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
  const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
  async function walk(e:number,n:number){
   for(let k=0;k<25;k++){
@@ -31,6 +31,19 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Sky-Restore',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.owner==='mounted'&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
   result.start=await read();
+  if(annex){
+   await expect.poll(async()=>((await read())?.annexPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:25000}).toBe(2);
+   for(const [e,n] of [[101,-5],[101,32],[119.5,32],[123,32],[135,32]])await walk(e!,n!);
+   result.east=await read();expect(result.east.pose.height).toBeCloseTo(750,1);
+   await page.screenshot({path:resolve(dir,'sky-annex-arrival.png')});
+   await page.waitForTimeout(1400);await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:45000}).toBe(true);
+   result.annexRestored=await read();expect(result.annexRestored.restoredFoot?.east).toBeGreaterThan(134);
+   for(const [e,n] of [[123,32],[119.5,32],[101,32],[101,-5],[97.97,-5]])await walk(e!,n!);
+   result.end=await read();expect(result.end.pose.height).toBeCloseTo(750,1);
+   expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
+   return;
+  }
   if(eastLink){
    await expect.poll(async()=>((await read())?.eastPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:22000}).toBe(2);
    await walk(58,-5);

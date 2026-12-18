@@ -3,12 +3,13 @@ import {readFile} from 'node:fs/promises';
 import type {IncomingMessage,ServerResponse} from 'node:http';
 import {resolve} from 'node:path';
 import {originalSkyEastLinkPieces} from '../shared/original-sky-east-link-pins.js';
+import {originalSkyAnnexLinkPieces} from '../shared/original-sky-annex-link-pins.js';
 
 /** Serve only the two authored V/S pairs. The formal host still decides when
  * to enable this router and separately owns traversal and world membership. */
-export async function createOriginalSkyEastStatic(projectRoot:string){
+export async function createOriginalSkyEastStatic(projectRoot:string,includeAnnex=false){
  const files=new Map<string,{bytes:Buffer;etag:string;mime:string}>();
- for(const row of originalSkyEastLinkPieces){
+ for(const row of includeAnnex?[...originalSkyEastLinkPieces,...originalSkyAnnexLinkPieces]:originalSkyEastLinkPieces){
   for(const [p,path,mime] of [
    [row.visual,'public'+row.visual.uri,'model/gltf-binary'],
    [row.support,row.support.source,'application/json'],

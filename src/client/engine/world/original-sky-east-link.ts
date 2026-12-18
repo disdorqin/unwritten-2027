@@ -6,20 +6,30 @@ import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {SupportHit,SupportIndex} from '../physics/support';
 
 import {originalSkyEastLinkPieces} from '../../../shared/original-sky-east-link-pins';
+import {originalSkyAnnexLinkPieces} from '../../../shared/original-sky-annex-link-pins';
 export {originalSkyEastLinkPieces};
 
-export function originalSkyEastLinkSelection(){
+type Art= (typeof originalSkyEastLinkPieces|typeof originalSkyAnnexLinkPieces)[number];
+function skyLinkSelection(pieces:readonly Art[]){
  const visualDependencies=new Map<string,VerifiedVisualPin[]>();
- const chunks:CompiledRegistry['chunks']=originalSkyEastLinkPieces.map(p=>{
+ const slots=new Map<string,CompiledRegistry['chunks'][number]>();
+ for(const p of pieces){
   visualDependencies.set(p.visual.uri,[p.visual]);
-  return {chunkId:p.chunkId,domainId:'sky',bounds:{min:[...p.bounds.min],max:[...p.bounds.max]},
-   assets:[{assetId:p.id,kind:'fixed-static',revision:p.visual.sha256,visual:{materialFamily:'sky',
-    lods:[{level:0,uri:p.visual.uri,sha256:p.visual.sha256,byteLength:p.visual.bytes}]},
-    collision:{uri:p.support.uri,sha256:p.support.sha256,byteLength:p.support.bytes,supportRequired:true}}],
-   instances:[{instanceId:p.instanceId,assetId:p.id,domainId:'sky',chunkId:p.chunkId,transform:{position:[...p.position],rotation:[0,0,0,1],scale:[1,1,1]}}]};
- });
- return {registry:{schemaVersion:1,domainId:'sky',chunks} satisfies CompiledRegistry,visualDependencies};
+  let chunk=slots.get(p.chunkId);
+  if(!chunk){chunk={chunkId:p.chunkId,domainId:'sky',bounds:{min:[...p.bounds.min],max:[...p.bounds.max]},assets:[],instances:[]};slots.set(p.chunkId,chunk);}
+  else for(const a of [0,1,2] as const){
+   chunk.bounds.min[a]=Math.min(chunk.bounds.min[a],p.bounds.min[a]);chunk.bounds.max[a]=Math.max(chunk.bounds.max[a],p.bounds.max[a]);
+  }
+  chunk.assets!.push({assetId:p.id,kind:'fixed-static',revision:p.visual.sha256,visual:{materialFamily:'sky',
+   lods:[{level:0,uri:p.visual.uri,sha256:p.visual.sha256,byteLength:p.visual.bytes}]},
+   collision:{uri:p.support.uri,sha256:p.support.sha256,byteLength:p.support.bytes,supportRequired:true}});
+  chunk.instances.push({instanceId:p.instanceId,assetId:p.id,domainId:'sky',chunkId:p.chunkId,
+   transform:{position:[...p.position],rotation:[0,0,0,1],scale:'scale' in p?[...p.scale]:[1,1,1]}});
+ }
+ return {registry:{schemaVersion:1,domainId:'sky',chunks:[...slots.values()]} satisfies CompiledRegistry,visualDependencies};
 }
+export const originalSkyEastLinkSelection=()=>skyLinkSelection(originalSkyEastLinkPieces);
+export const originalSkyAnnexLinkSelection=()=>skyLinkSelection(originalSkyAnnexLinkPieces);
 
 /** Grounded motion asks for the authored next tread, while body checks use
  * a much smaller tolerance. Both require the same mounted, exact owner. */

@@ -7,8 +7,9 @@ import {createHash} from 'node:crypto';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar';
 import {createOriginalSkyCorePolicy} from '../../../src/client/engine/physics/original-sky-core';
+import {originalSkyAnnexLinkPieces} from '../../../src/shared/original-sky-annex-link-pins';
 import {LocalWalkSim} from '../../../src/client/engine/player/walk-sim';
-import {createOriginalSkyEastRimSupport,originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from '../../../src/client/engine/world/original-sky-east-link';
+import {createOriginalSkyEastRimSupport,originalSkyAnnexLinkSelection,originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from '../../../src/client/engine/world/original-sky-east-link';
 import {createMountedPresenceSky} from '../../../tools/voxel-tavern/town-blockout/mounted-presence-sky';
 import {loadOriginalSkyEastSupport} from '../../../src/client/engine/physics/original-sky-east-support';
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
@@ -94,6 +95,26 @@ test('the same immutable S pair accepts the real bridge stairs in both direction
  assert(!east.canStep(prev,{east:prev.east+6,north:-5,height:prev.height},validCore));
  await assert.rejects(loadOriginalSkyEastSupport(async()=>new ArrayBuffer(3)),/S size/);
  await assert.rejects(loadOriginalSkyEastSupport(async uri=>{const b=await read(uri);new Uint8Array(b)[0]^=1;return b;}),/S hash/);
+});
+
+test('the annex shares exact authored transforms, both directions and no support off its short bridge',async()=>{
+ const serve=await createOriginalSkyEastStatic(process.cwd(),true),annex=await loadOriginalSkyEastSupport(serve.supportBytes,undefined,true);
+ const selection=originalSkyAnnexLinkSelection();
+ assert.equal(selection.registry.chunks.length,2);
+ assert.deepEqual(selection.registry.chunks[0]?.instances.find(x=>x.instanceId==='annex-bridge-8m')?.transform.scale,[.125,1,1]);
+ const points=[[101,-5],[101,32],[135,32]] as const;
+ let count=0;
+ for(let i=1;i<points.length;i++){
+  const [a,b]=[points[i-1]!,points[i]!],n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.14);
+  let from={east:a[0],north:a[1],height:750};
+  for(let j=1;j<=n;j++){
+   const to={east:a[0]+(b[0]-a[0])*j/n,north:a[1]+(b[1]-a[1])*j/n,height:750};
+   assert(annex.canStep(from,to,()=>false));assert(annex.canStep(to,from,()=>false));from=to;count++;
+  }
+ }
+ assert(count>500);
+ assert(!annex.canStep({east:119.5,north:23,height:750},{east:121,north:23,height:750},()=>true));
+ for(const p of originalSkyAnnexLinkPieces)assert.equal(hash(new Uint8Array(await serve.supportBytes(p.support.uri))),p.support.sha256);
 });
 
 test('the isolated sky east router serves only the four exact V/S bytes',async()=>{

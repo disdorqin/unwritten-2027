@@ -86,7 +86,7 @@ if(legacyFinalEnabled){
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
 const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const rearArt=!preparationOnly&&modelsRoot?createRearArtStatic(modelsRoot):undefined;
-const skyEast=!preparationOnly?await createOriginalSkyEastStatic(projectRoot):undefined;
+const skyEast=!preparationOnly?await createOriginalSkyEastStatic(projectRoot,true):undefined;
 const westCrater=!preparationOnly&&modelsRoot?await createWestCraterStatic(modelsRoot):undefined;
 const officeFiles=new Map<string,{bytes:Buffer;mime:string}>();
 if(officeEnabled&&modelsRoot){
@@ -140,7 +140,7 @@ const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoo
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
 const skyCore=originalSkySupport?createOriginalSkyCorePolicy(JSON.parse(originalSkySupport.toString('utf8'))):undefined;
 const skyEastSupport=skyEast&&skyCore?await loadOriginalSkyEastSupport(skyEast.supportBytes,
- p=>p.east<=70&&skyCore.blocked(p.east,-p.north,p.height-750,.27)):undefined;
+ p=>p.east<=70&&skyCore.blocked(p.east,-p.north,p.height-750,.27),true):undefined;
 if(tourEnabled){
  if(!modelsRoot||!tourRoute)throw Error('Original rail package unavailable');
  for(const pin of originalTourPackagePins){

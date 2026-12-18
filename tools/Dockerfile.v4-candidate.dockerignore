@@ -18,6 +18,9 @@ assets-source/world-v4/sky/*
 assets-source/world-v4/sky/d-p01-closed-runtime-v1/*
 !assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.core-link-r3.east-overpass.json
 !assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1--1.json
+!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1-0.json
+!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.bridge64.json
+!assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.terrain-0-0.json
 !assets-source/world-v4/space/
 assets-source/world-v4/space/*
 !assets-source/world-v4/space/d19-landing-kit/

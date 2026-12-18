@@ -4,26 +4,30 @@
 import {SupportIndex} from './support';
 import {parseCollisionSidecar,toSupportColliders} from './collision-sidecar';
 import {originalSkyEastLinkPieces} from '../../../shared/original-sky-east-link-pins';
+import {originalSkyAnnexLinkPieces} from '../../../shared/original-sky-annex-link-pins';
 
 type Foot={east:number;north:number;height:number};
 const cloud='sky',radius=.27,endpoint=.035,step=.43;
 const finite=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
-export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<ArrayBuffer>,blocksOriginalBody?:(p:Foot)=>boolean){
+export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<ArrayBuffer>,blocksOriginalBody?:(p:Foot)=>boolean,includeAnnex=false){
  const support=new SupportIndex();
- for(const p of originalSkyEastLinkPieces){
+ const pieces=includeAnnex?[...originalSkyEastLinkPieces,...originalSkyAnnexLinkPieces]:originalSkyEastLinkPieces;
+ for(const p of pieces){
   const bytes=await read(p.support.uri);
   if(bytes.byteLength!==p.support.bytes)throw Error('sky east S size: '+p.id);
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
   if(hash!==p.support.sha256)throw Error('sky east S hash: '+p.id);
   const c=parseCollisionSidecar(JSON.parse(new TextDecoder().decode(bytes)),p.id);
   const {floors,blockers,surfaces}=toSupportColliders(c,p.instanceId,
-   {position:[...p.position],rotation:[0,0,0,1],scale:[1,1,1]},{domainId:cloud});
+   {position:[...p.position],rotation:[0,0,0,1],scale:'scale' in p?[...p.scale]:[1,1,1]},{domainId:cloud});
   for(const s of surfaces)support.registerSurface({...s,chunkId:p.chunkId,instanceId:p.instanceId});
   for(const b of [...floors,...blockers])support.insert({...b,chunkId:p.chunkId});
  }
  function sampled(east:number,north:number,height:number,tolerance:number){
   const q={east,north,domainId:cloud};
-  if(east<43||east>101||Math.abs(north+5)+radius>1.6)return;
+  const eastLink=east>=43&&east<=101&&Math.abs(north+5)+radius<=1.6;
+  const annex=includeAnnex&&east>=95.08&&east<=192&&north>=-6.6&&north<=64;
+  if(!eastLink&&!annex)return;
   const hit=support.query({...q,heightH:height+tolerance,maxDrop:tolerance*2});
   if(!hit||blocksOriginalBody?.({east,north,height:hit.topH})||support.bodyBlocked({...q,standH:hit.topH,supportHeight:hit.topH,radius}))return;
   return hit.topH;
