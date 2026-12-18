@@ -10,7 +10,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   browser.newContext({viewport:{width:800,height:600},timezoneId:'America/Los_Angeles'}),
  ]);
  const pages=await Promise.all(contexts.map(c=>c.newPage()));
- const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[],consoleErrors:[]};
+ const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[],consoleErrors:[],http404:[]};
  const read=(page:Page)=>page.evaluate(()=>{
   const w=window as any,s=w.__uw4Slice,clock=s?.presence.townEnvironment;
   const root=document.querySelector('[data-luna-ceremony]'),count=root?.querySelector('[data-luna-cue=countdown]'),banner=root?.querySelector('[data-luna-cue=new-year]');
@@ -21,7 +21,8 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
  try{
   for(const p of pages){
    p.on('pageerror',e=>log.errors.push(String(e)));
-   p.on('console',m=>{if(m.type()==='error')log.consoleErrors.push(m.text());});
+   p.on('console',m=>{if(m.type()==='error')log.consoleErrors.push({text:m.text(),location:m.location()});});
+   p.on('response',r=>{if(r.status()===404)log.http404.push({url:r.url(),status:r.status()});});
    await p.addInitScript(()=>{
     const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[];
     w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;w.__ceremonySpriteProbe=null;
@@ -111,7 +112,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    expect(s.audio.some((n:number)=>n>=0)).toBe(true);
   }));
   expect(log.errors).toEqual([]);
-  expect(log.consoleErrors.filter((x:string)=>/shader program|shader compilation/i.test(x))).toEqual([]);
+  expect(log.consoleErrors.filter((x:any)=>/shader program|shader compilation/i.test(x.text))).toEqual([]);
  }finally{
   log.end=await Promise.all(pages.map(p=>read(p).catch(()=>null)));
   await writeFile(resolve(dir,'ceremony-cross-zero-dual.json'),JSON.stringify(log,null,2));
