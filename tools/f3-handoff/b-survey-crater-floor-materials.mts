@@ -1,3 +1,4 @@
+import {craterWorkshopSplitManifest} from '../../src/shared/original-crater-workshop-split-r3-pins';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {Matrix3,Matrix4,Vector3} from 'three';
@@ -29,7 +30,7 @@ for(const m of group.children as any[]){
  }
 }
 const pkg=JSON.parse(readFileSync('assets-source/world-v4/legacy/q1/crater/q1-crater-package.json','utf8'));
-const split=JSON.parse(readFileSync('public/models/world-v4/legacy/original-crater-workshop-split-r1/manifest.json','utf8'));
+const split=JSON.parse(readFileSync('public'+craterWorkshopSplitManifest.uri,'utf8'));
 const cells=[];
 for(const [cell,by] of target){
  const id='q1-crater/'+cell,s=split.cells.find((c:any)=>c.chunkId==='original-west/'+id);

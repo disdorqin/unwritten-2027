@@ -78,6 +78,10 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    return ['0:-1','0:0','-1:-1'].every(cell=>
     !!s.loader.getSlot('original-west/q1-crater/'+cell)?.mounted?.roots.length);
   }),{timeout:45000}).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>{
+   const root=(window as any).__uw4Slice.host.app.root;
+   return ['0:-1','0:0'].every(cell=>!!root.findByName('original-crater-floor-materials:original-west/q1-crater/'+cell)?.findByName('original-crater-floor:amber'));
+  }),{timeout:15000}).toBe(true);
   await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   expect(errors).toEqual([]);expect(http).toEqual([]);
   // Isolate projected-shadow acne from remaining triangles. Change only the
