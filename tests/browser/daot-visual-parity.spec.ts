@@ -11,6 +11,7 @@ const views = [
   ...(process.env.DAOT_CLOCKTOWER_SIDES==='1'?[
     {id:'clocktower-west',eye:[198,14.5,-216],target:[226,21,-223]},
     {id:'clocktower-east',eye:[254,14.5,-216],target:[226,21,-223]},
+    {id:'clocktower-lantern-detail',eye:[258,15.4,-219],target:[251,14.7,-219]},
   ]:[]),
   { id: 'tavern-exterior', eye: [159, 18, -246], target: [159, 20, -230] },
   { id: 'tavern-interior', eye: [159, 17.6, -228], target: [157, 17.6, -233] },
@@ -364,7 +365,8 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
       const earlyEye = id==='tavern-exterior' && process.env.DAOT_TAVERN_LEVEL_PROOF === '1';
       const clockSide=id==='clocktower-west'||id==='clocktower-east';
-      const camera = await page.evaluate(async ({ v, forestCells, earlyEye,clockSide }) => {
+      const lanternDetail=id==='clocktower-lantern-detail';
+      const camera = await page.evaluate(async ({ v, forestCells, earlyEye,clockSide,lanternDetail }) => {
         const s = (window as any).__uw4Slice;
         const app = s.host.app;
         const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
@@ -381,7 +383,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if (g.__daotFixedCamera) app.off('prerender', g.__daotFixedCamera);
         g.__daotFixedCamera = hook;
         app.on('prerender', hook);
-        if(earlyEye||clockSide){
+        if(earlyEye||clockSide||lanternDetail){
           // A late prerender override alone leaves the host's LOD choice
           // sampling the actual player camera instead of the golden camera.
           // Stabilize both phases in this diagnostics-only browser context.
@@ -401,7 +403,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
             ready();
           });
         }
-        if(clockSide)await new Promise<void>((resolve,reject)=>{
+        if(clockSide||lanternDetail)await new Promise<void>((resolve,reject)=>{
           const start=performance.now();
           function ready(){
             const signal=app.root.findByName('original-clocktower-east-lanterns');
@@ -463,11 +465,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
               roots: slot?.mounted?.roots.map((root: any) => ({ name: root.name, enabled: root.enabled })) };
           }),
           clockWings: ['Clocktower · west exhibition','Clocktower · east stair and overlook'].map(owner),
-          lanternDraws,
+          lanternDraws, lanternRenderMeshes:lanterns?.findComponents('render').reduce((n:number,c:any)=>n+c.meshInstances.length,0)??0,
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
-      }, { v: view, forestCells, earlyEye,clockSide });
+      }, { v: view, forestCells, earlyEye,clockSide,lanternDetail });
       expect(camera.drawCount).toBeGreaterThan(0);
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
@@ -476,8 +478,22 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           expect(camera.ceremonyDraws).toEqual(expect.arrayContaining(['original-3.6-ceremony:board:clocktower','original-3.6-ceremony:west:clocktower','original-3.6-ceremony:east:clocktower']));
         }
         if(clockSide)expect(camera.clockWings.map(w=>w?.enabled)).toEqual([false,false]);
-        if(id==='clocktower-east')expect(camera.lanternDraws,'actual east-view original lantern draws').toBeGreaterThan(0);
         const shot=await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
+        if(lanternDetail){
+          expect(camera.lanternRenderMeshes,'exact two native opaque/unlit meshes').toBe(2);
+          const red=await page.evaluate(async encoded=>{
+            const b=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:'image/png'}));
+            try{
+              const c=new OffscreenCanvas(b.width,b.height),ctx=c.getContext('2d')!;
+              ctx.drawImage(b,0,0);
+              const {data}=ctx.getImageData(Math.floor(b.width*.16),Math.floor(b.height*.20),Math.floor(b.width*.68),Math.floor(b.height*.57));
+              let red=0;for(let i=0;i<data.length;i+=4)if(data[i]!>125&&data[i]!>1.62*data[i+1]!&&data[i]!>1.42*data[i+2]!)red++;
+              return red;
+            }finally{b.close();}
+          },shot.toString('base64'));
+          await writeFile(resolve(out,'clocktower-lantern-pixels.json'),JSON.stringify({red,lanternDraws:camera.lanternDraws,nativeMeshes:camera.lanternRenderMeshes}));
+          expect(red,'actual red lantern pixels in the dedicated foreground').toBeGreaterThan(400);
+        }
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
           expect(camera.farTowerRoot?.enabled).toBe(true);
