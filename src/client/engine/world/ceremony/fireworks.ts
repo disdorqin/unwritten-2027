@@ -26,10 +26,14 @@ export function createCeremonyFireworks(
   const peak = scorePeak(Object.entries(scores).flatMap(([key, score]) => score.bursts.map(burst =>
     ({ ...burst, time: burst.time + ceremonyCueOffsets[key as CeremonyFireworksCue] }))));
   if (peak.points > showPointLimit || peak.blooms > 20) throw new Error('Original ceremony fireworks score exceeds its authored budget');
+  // ImmediateBatch copies input vertices synchronously. Reuse one bounded pair
+  // of vectors instead of caching per-burst Vec3 objects across the whole show.
+  const maxBurstSparks = Math.max(...Object.values(scores).flatMap(score => score.bursts.map(burst =>
+    burstSparks(burst) * burstEchoes(burst))));
+  const lines: Lines = { outer: sparkVector(maxBurstSparks), inner: sparkVector(maxBurstSparks) };
   const dispatch = createCeremonyFireworksDispatch(showFlightSeconds);
   const audio = createFireworksAudio(getAudioContext, false);
   const tracks: Track[] = [];
-  const drawn = new WeakMap<CelebrationBurst, Lines>();
   let bedThrough: number | undefined;
   let disposed = false;
 
@@ -49,8 +53,6 @@ export function createCeremonyFireworks(
   function drawRocket(burst: CelebrationBurst, age: number, score: VisualScore) {
     const launch = score.launchPoints.find(point => point.id === burst.launchId);
     const x = launch?.x ?? burst.x, y = launch?.y ?? 15, z = launch?.z ?? burst.z + 5;
-    let lines = drawn.get(burst);
-    if (!lines) { const capacity = burstSparks(burst) * burstEchoes(burst); lines = { outer: sparkVector(capacity), inner: sparkVector(capacity) }; drawn.set(burst, lines); }
     const points = lines.outer; points.length = 12;
     for (let i = 0; i < 6; i++) {
       const u = Math.max(0, (age + showFlightSeconds - i * .025) / showFlightSeconds);
@@ -65,8 +67,6 @@ export function createCeremonyFireworks(
     const sparks = burstSparks(burst), echoes = burstEchoes(burst);
     const count = reducedMotion ? Math.min(32, sparks) : sparks;
     const echoCount = reducedMotion ? 1 : echoes;
-    let lines = drawn.get(burst);
-    if (!lines) { lines = { outer: sparkVector(sparks * echoes), inner: sparkVector(sparks * echoes) }; drawn.set(burst, lines); }
     let outerLength = 0, innerLength = 0;
     const life = burstLifetime(burst), brocade = burst.shape === 'brocade';
     const willow = burst.shape === 'willow' || brocade;
