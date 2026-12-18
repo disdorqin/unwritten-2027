@@ -143,37 +143,46 @@ test('a player walks from the previously accepted first mine bed and claims the 
     Promise<Array<{id:string;east:number;north:number;hits:number;phase:string}>>;
    const attempts:unknown[]=[];out.snowAttempts=attempts;
    const before=await snapshot();expect(before).toHaveLength(3);expect(before.every(x=>x.hits===1)).toBe(true);
-   for(let i=0;i<4;i++){
-    const p=(await read())!.pose;await face(Math.atan2(site[0]-p.east,site[1]-p.north));
-    await expect(button).toContainText('收集雪球',{timeout:12000});
-    const sent=out.snowWire.sent.length;
-    // Let the real facing update reach Presence; the native tap can be
-    // refused at the previous accepted yaw if issued in the same UI turn.
-    await page.waitForTimeout(200);await page.keyboard.press('e');
-    await page.waitForTimeout(350);
-    if(out.snowWire.sent.length===sent){out.gatheredWithVisibleButton=true;await button.click();}
-    await expect.poll(async()=>(await read())?.snow,{timeout:6500}).toBe(1);
-    const living=(await snapshot()).filter(a=>a.hits>0).sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north));
-    const a=living[0]!;
-    await face(Math.atan2(a.east-p.east,a.north-p.north));
-    for(let j=0;j<5;j++){
-     const q=(await read())!.pose;
-     const point=await page.evaluate(id=>{
-      const s=(window as any).__uw4Slice,e=s.host.app.root.findByName(id),m=e?.findComponents('render').flatMap((r:any)=>r.meshInstances??[]).find((x:any)=>x.visible);
-      return m?.aabb?.center?.y??s.sim.pose.height+.4;
-     },a.id);
-     const d=Math.atan2(point-q.height-1.65,Math.hypot(a.east-q.east,a.north-q.north))-q.pitch;
-     if(Math.abs(d)<.018)break;
-     await page.mouse.move(640,400);await page.mouse.down();
-     await page.mouse.move(640,400+Math.max(-330,Math.min(330,Math.round(d/.002))),{steps:4});await page.mouse.up();
-    }
-    await expect(button).toContainText('投掷雪球',{timeout:8000});
-    if(i===0)await page.screenshot({path:resolve(dir,'original-mine-snowball-target.png')});
-    await page.keyboard.press('e');await expect.poll(async()=>(await read())?.snow,{timeout:6000}).toBe(0);
-    await expect.poll(async()=>{out.snowAfter=await snapshot();return out.snowAfter.filter((r:any)=>r.phase==='defeated').length;},{timeout:850}).toBeGreaterThan(0).catch(()=>{});
-    attempts.push({a,pose:(await read())?.pose,result:out.snowAfter});
-    if(out.snowAfter?.some((r:any)=>r.phase==='defeated'&&r.hits===0))break;
+   const p=(await read())!.pose;await face(Math.atan2(site[0]-p.east,site[1]-p.north));
+   await expect(button).toContainText('收集雪球',{timeout:12000});
+   const sent=out.snowWire.sent.length;
+   await page.waitForTimeout(200);await page.keyboard.press('e');
+   await page.waitForTimeout(350);
+   if(out.snowWire.sent.length===sent){out.gatheredWithVisibleButton=true;await button.click();}
+   await expect.poll(async()=>(await read())?.snow,{timeout:6500}).toBe(1);
+   // Change strategy after the close-range trace: leave the charging
+   // group at the snow source, take an unobstructed firing step back,
+   // then aim at its actual current mesh instead of the pre-charge pose.
+   const firing={east:-48.65,north:152.16,height:-91};
+   const retreat=await planOriginalPumpWalk(page,firing,.18,.22,24,3200,1.15);
+   expect(retreat.length).toBeGreaterThan(0);for(const q of retreat)await walk(q,.09);await walk(firing,.14);
+   const shelter=(await read())!.pose;
+   const view=(await snapshot()).filter(a=>a.hits>0).sort((a,b)=>
+    Math.hypot(a.east-shelter.east,a.north-shelter.north)-Math.hypot(b.east-shelter.east,b.north-shelter.north));
+   const targetActor=view[0]!;
+   for(let attempt=0;attempt<7;attempt++){
+    const aim=await page.evaluate(id=>{
+     const s=(window as any).__uw4Slice,p=s.sim.pose,e=s.host.app.root.findByName(id);
+     const m=e?.findComponents('render').flatMap((r:any)=>r.meshInstances??[]).filter((m:any)=>m.visible)
+      .sort((a:any,b:any)=>b.aabb.halfExtents.lengthSq()-a.aabb.halfExtents.lengthSq())[0];
+     const center=m?.aabb.center;if(!center)return;
+     const dx=center.x-p.east,dn=-center.z-p.north,yaw=Math.atan2(dx,dn)-p.yaw;
+     return {yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),pitch:Math.atan2(center.y-p.height-1.65,Math.hypot(dx,dn))-p.pitch};
+    },targetActor.id);
+    expect(aim,'rendered original actor for audiovisual aiming').toBeTruthy();
+    if(Math.abs(aim!.yaw)<.019&&Math.abs(aim!.pitch)<.019)break;
+    await page.mouse.move(640,400);await page.mouse.down();
+    await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-aim!.yaw/.002))),
+     400+Math.max(-330,Math.min(330,Math.round(aim!.pitch/.002))),{steps:4});
+    await page.mouse.up();
    }
+   await expect(button).toContainText('投掷雪球',{timeout:8000});
+   attempts.push({targetActor,pose:(await read())?.pose});
+   await page.keyboard.press('e');
+   await expect.poll(async()=>(await read())?.snow,{timeout:6000}).toBe(0);
+   await expect.poll(async()=>{out.snowAfter=await snapshot();return out.snowAfter.filter((r:any)=>r.phase==='defeated').length;},
+    {timeout:2200}).toBeGreaterThan(0).catch(()=>{});
+   await page.screenshot({path:resolve(dir,'original-mine-snowball-firing-result.png')});
    expect(out.snowAfter?.some((r:any)=>r.phase==='defeated'&&r.hits===0)).toBe(true);
    expect(out.errors).toEqual([]);expect(out.http).toEqual([]);return;
   }
