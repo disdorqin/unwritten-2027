@@ -43,9 +43,22 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
   for(let i=0;i<12;i++){const d=angle(yaw-(await motion()).pose.yaw);if(Math.abs(d)<.004)return;const dx=Math.max(-490,Math.min(490,Math.round(-d/.002)));await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+dx,400,{steps:4});await page.mouse.up();await page.waitForTimeout(65);}
  }
- async function walk(east:number,north:number){
-  for(let i=0;i<50;i++){const p=(await motion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<.22)return;
-   await face(Math.atan2(east-p.east,north-p.north));await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));await page.keyboard.up('w');await page.waitForTimeout(60);
+ async function walk(east:number,north:number,tolerance=.22){
+  for(let i=0;i<50;i++){const p=(await motion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
+   await face(Math.atan2(east-p.east,north-p.north));await page.keyboard.down('w');
+   try{
+    if(tolerance>=.18)await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));
+    else{
+     let best=d;const until=Date.now()+Math.max(90,d*150);
+     do{
+      await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));
+      const p=(await motion()).pose,left=Math.hypot(east-p.east,north-p.north);
+      if(left<tolerance||left>best+.03)break;
+      best=Math.min(best,left);
+     }while(Date.now()<until);
+    }
+   }finally{await page.keyboard.up('w');}
+   await page.waitForTimeout(60);
    const q=await motion();evidence.legs.push({target:[east,north],...q});if(i>4&&Math.hypot(q.pose.east-p.east,q.pose.north-p.north)<.001){
     evidence.stuckDiagnostics=await page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;return [0.05,.1,.15,.25,.4].map(distance=>{const east=p.east+Math.sin(p.yaw)*distance,north=p.north+Math.cos(p.yaw)*distance,authored=s.support.queryAuthoredWalk({east,north,standH:p.height,radius:.27,maxStep:.43,domainId:d}),hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:d}),surface=typeof authored==='number'?authored:hit?.topH;return {distance,east,north,authored,support:hit?{id:hit.canonicalId,topH:hit.topH}:null,slopeAllowed:surface===undefined?null:s.support.allowsGroundStep(d,p,{east,north,height:surface}),bodyAtCurrent:s.support.bodyBlocked({east,north,standH:p.height,supportHeight:surface??p.height,radius:.27,domainId:d}),bodyAtLanding:surface===undefined?null:s.support.bodyBlocked({east,north,standH:surface,supportHeight:surface,radius:.27,domainId:d})};});});
     throw Error('real path stopped '+JSON.stringify({...q,probes:evidence.stuckDiagnostics}));}
@@ -121,7 +134,12 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     return;
   }
   expect(route.length,'mounted source path '+JSON.stringify(goal)).toBeGreaterThan(1);
-  for(const p of route.slice(1))await walk(p.east,p.north);
+  for(const p of route.slice(1)){
+   // Live corner witness showed a .166 m early stop made the next segment hit
+   // a real blocker. Follow the verified centerline, without changing collision.
+   const wheelBend=exact&&goal.east===483&&goal.north===424.5&&p.east>=507.5&&p.east<=510.5&&p.north>=350&&p.north<=364.5;
+   await walk(p.east,p.north,wheelBend?.08:.22);
+  }
  }
  async function walkSurveyToMiddle(){
   // Separate Node process provides native loader support for the original
