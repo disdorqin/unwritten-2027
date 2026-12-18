@@ -69,17 +69,18 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
    next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:a.targetDomain,foot:Object.freeze(foot),
      receipt:Object.freeze({kind:a.kind as 'first-shaft'|'return-shaft'|'lift'|'ferry',tripId:Number(a.tripId)})});
   }
-  // Recovery is a receipt from the authenticated underground channel, not
-  // a local teleport or a generic same-domain portal. The host still has
-  // to prepare the original camp S and commit through the accepted server.
+  // A recovery offer comes from the authenticated underground authority.
+  // It still requires the destination's original support lease and the server commit.
   if(!next&&motion.locked&&originalUndergroundRecoverySource(domain)&&raw.protectedTrip==null&&object(raw.survival)){
    const spawn=raw.survival.spawn;
-   if(object(spawn)&&spawn.kind==='reconnect-fire'&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)&&spawn.point.layer==='underground/mine'){
-    const {east,north,height}=spawn.point;
-    if(Number.isFinite(east)&&Number.isFinite(north)&&Number.isFinite(height)){
+   const kind=object(spawn)?spawn.kind:undefined;
+   if((kind==='reconnect-fire'||kind==='wake')&&object(spawn)&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)){
+    const targetDomain=kind==='wake'?'town':'underground/mine';
+    const {east,north,height,layer}=spawn.point;
+    if(layer===targetDomain&&Number.isFinite(east)&&Number.isFinite(north)&&Number.isFinite(height)){
      const foot={east:Number(east),north:Number(north),height:Number(height),yaw:0};
-     if(validFoot('underground/mine',foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:'underground/mine',
-      foot:Object.freeze(foot),receipt:Object.freeze({kind:'reconnect-fire',tripId:Number(spawn.ticket)})});
+     if(validFoot(targetDomain,foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain,
+      foot:Object.freeze(foot),receipt:Object.freeze({kind,tripId:Number(spawn.ticket)})});
     }
    }
   }

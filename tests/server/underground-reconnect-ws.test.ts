@@ -22,9 +22,10 @@ const start={east:7.49,north:149.07,height:mine==='underground/mine'?-91:-140,ya
 async function withMine(run:(f:{
  wait:(p:()=>boolean)=>Promise<void>; status:()=>ReturnType<ReturnType<typeof createMountedVaultCombatRuntime>['survival']['status']>;
  open:()=>Promise<void>; close:()=>Promise<void>; pose:(n:number,h:number)=>Promise<void>;
- setObserve:(enabled:boolean)=>void; transfer:(key:string)=>Promise<Frame>; frames:Frame[];
+ setObserve:(enabled:boolean)=>void; transfer:(key:string,target?:string)=>Promise<Frame>; frames:Frame[];
+ down:()=>boolean;advance:(ms:number)=>void;setWakeFloor:(ready:boolean)=>void;
 })=>Promise<void>){
- const dir=await mkdtemp(join(tmpdir(),'unwritten-reconnect-focus-'));let t=Date.now(),obs=true,seq=0;const began=t,clock=()=>t+Date.now()-began;
+ const dir=await mkdtemp(join(tmpdir(),'unwritten-reconnect-focus-'));let t=Date.now(),obs=true,seq=0,wakeFloor=false;const began=t,clock=()=>t+Date.now()-began;
  const inventory=createUndergroundInventoryStore(dir),ledger=createAnonymousGuestLedger(dir,{secureCookie:false,now:clock});
  const vault=createMountedVaultCombatRuntime({inventory,now:clock,wakePoint:{layer:'town',east:223,north:180,height:12},
    fires:[{id:'test-fire',point:fire,recovery:true,healPerSecond:7}],local:p=>p,supports:()=>true,lineOfSight:()=>false,pickTarget:()=>undefined,snowTarget:()=>undefined,doorwayClear:()=>false,
@@ -34,7 +35,7 @@ async function withMine(run:(f:{
  const server=await createPresenceServer({host:'127.0.0.1',port:0,now:clock,wallNow:clock,
   defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mine',domainId:mine}],worldDomains:defaultPresenceWorldDomains,
   anonymousGuest:ledger,clientLedGuestMotion:true,undergroundRuntime:runtime,
-  mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:(d,_a,b)=>d===mine&&Math.abs(b.height-start.height)<.08},
+  mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:(d,_a,b)=>d===mine&&Math.abs(b.height-start.height)<.08||wakeFloor&&d==='town'&&b.east===223&&b.north===180&&b.height===12},
   resolveWorldDomainTransfer:()=>({kind:'rejected',reason:'fixture-locked'}),
  });
  const frames:Frame[]=[],base='http://127.0.0.1:'+server.address().port;
@@ -51,7 +52,7 @@ async function withMine(run:(f:{
   const b=Buffer.alloc(RECORD_BYTES);b.writeUInt16LE(Math.round(f.east*100),2);b.writeUInt16LE(Math.round(f.north*100),4);
   b.writeUInt16LE(Math.round(f.height*100),6);b.writeUInt16LE(++seq,10);ws!.send(b);await delay(60);
  };
- const transfer=async(key:string)=>{t+=50;ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:key,targetDomain:mine}));
+ const transfer=async(key:string,targetDomain=mine)=>{t+=50;ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:key,targetDomain}));
   await wait(()=>frames.some(f=>f.requestId===key));return frames.find(f=>f.requestId===key)!;
  };
  try{
@@ -61,7 +62,8 @@ async function withMine(run:(f:{
   assert.ok(ledger.commit(id,owner,binding.checkpoint,{domain:mine,revision:1,foot:start}));ledger.release(id,owner);
   const status=()=>vault.survival.status(id);
   await open();await pose(start.north,start.height);await wait(()=>status().mode==='survival');
-  await run({wait,status,open,close,pose,setObserve:v=>{obs=v;},transfer,frames});
+  await run({wait,status,open,close,pose,setObserve:v=>{obs=v;},transfer,frames,
+   down:()=>vault.survival.damage(id,{sequence:100,kind:'abyss',amount:100}),advance:ms=>{t+=ms;},setWakeFloor:v=>{wakeFloor=v;}});
  }finally{await close();await server.close();await rm(dir,{recursive:true,force:true});}
 }
 test(mine+' WS: presentation-only pose is not a disconnect or an automatic fire trip',{timeout:15000},async()=>{
@@ -88,4 +90,24 @@ test(mine+' WS: actual reconnect offers one recovery; repeat requests before obs
   const next=await f.transfer('mine-recovery-next');assert.equal(next.kind,'accepted');assert.equal(next.revision,3);
  });
 });
+test(mine+' WS: expired knockdown wakes only on the registered supported town floor',{timeout:15000},async()=>{
+ await withMine(async f=>{
+  assert(f.down());
+  await f.wait(()=>f.status().down!==undefined);
+  assert.equal((await f.transfer('too-early','town')).kind,'rejected');
+  f.advance(10050);
+  await f.wait(()=>f.status().spawn?.kind==='wake');
+  assert.equal(f.status().connected,true,'the guest never needed to reconnect');
+  const wrong=await f.transfer('wrong-wake-target','sky');
+  assert.equal(wrong.kind,'rejected');assert.equal(wrong.reason,'lift-in-transit');
+  const unsafe=await f.transfer('unsafe-wake','town');
+  assert.equal(unsafe.kind,'rejected');assert.equal(unsafe.reason,'unsafe-recovery');
+  f.setWakeFloor(true);
+  const wake=await f.transfer('supported-wake','town');
+  assert.equal(wake.kind,'accepted');assert.equal(wake.revision,2);
+  const repeat=await f.transfer('repeat-wake','town');
+  assert.equal(repeat.kind,'rejected');
+ });
+});
+
 }

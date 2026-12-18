@@ -2506,7 +2506,7 @@ async function main(): Promise<void> {
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
         const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer();
-        const label = liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
+        const label = liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='wake'?'E · 回到小镇苏醒':arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           ferry?ferry.label:currentPumpOffer?currentPumpOffer.label:
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           deep?deep.label:
@@ -2691,9 +2691,10 @@ async function main(): Promise<void> {
            (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
         // A locked survival reconnect is not a walking grant. Reveal its
         // confirmation UI only after the real source is visible and the
-        // authoritative camp target has indexed original geometry.
+        // authoritative camp or town target has indexed original geometry.
         const recoveryOffer=eligibleProtectedArrival();
-        const recoveryPrompt=recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryOffer.targetDomain==='underground/mine';
+        const recoveryPrompt=recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryOffer.targetDomain==='underground/mine'||
+          recoveryOffer?.receipt?.kind==='wake'&&recoveryOffer.targetDomain==='town';
         if(!rider&&(!(passiveDisplay||startupRecovery)||presence.legacyTransportLocked&&!recoveryPrompt||!worldGroundReady||!sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
         // Ground is intentionally NOT a prerequisite for an accepted protected rider.
         if(!passiveDisplay&&!host.app.autoRender){host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;}
