@@ -154,7 +154,7 @@ import {mountOriginalMineProductionRock} from './world/original-mine-production-
 import {createOriginalTownStampMarkers} from './world/original-town-stamp-markers';
 import {createOriginalTavernNpc} from './world/original-town-npc';
 import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
-import {createOriginalTownClouds} from './world/original-town-clouds';
+import {createOriginalTownClouds,isOriginalMainCloudDomain} from './world/original-town-clouds';
 import {createOriginalFirstMineDeepWorksArt,originalMineCutRoot} from './world/original-first-mine-deep-works-art';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
@@ -2606,7 +2606,7 @@ async function main(): Promise<void> {
         catch(e){ceremonyFailed=true;say(state,'跨年装饰未就绪：'+String(e));}
       }
       ceremony?.update({epochMs:townEnvironmentFrame?.epochMs,domain:presence.currentDomain,worldReady:ceremonyReady,visible:ceremonyVisible,dt});
-      originalTownClouds.update(townEnvironmentFrame,legacyFinal&&presence.currentDomain==='town'&&
+      originalTownClouds.update(townEnvironmentFrame,legacyFinal&&isOriginalMainCloudDomain(presence.currentDomain)&&
         worldGroundReady&&!params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
       const nextDeepWorksRoot=legacyFinal&&!deviceWasLost&&presence.currentDomain==='underground/mine'
         ?loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.find(r=>r.name===originalMineCutRoot):undefined;

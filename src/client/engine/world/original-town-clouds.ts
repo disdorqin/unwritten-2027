@@ -202,6 +202,11 @@ export function originalCloudShader(rise:boolean){
  return output;
  }`};
 }
+/** These three outdoor areas belonged to the same original scene; the
+ * summit/sky/caverns have their own scene and are never given town smoke. */
+export function isOriginalMainCloudDomain(domain:string){
+ return domain==='town'||domain==='west'||domain==='mountain';
+}
 export function createOriginalTownClouds(app:Application){
  const root=new Entity('original-town-sky-clouds');app.root.addChild(root);root.enabled=false;
  const state=createOriginalCloudState();

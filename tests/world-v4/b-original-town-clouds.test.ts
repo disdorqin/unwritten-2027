@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Matrix4,Vector3,InstancedMesh,ShaderMaterial} from 'three';
 import {Application,NullGraphicsDevice,Entity} from 'playcanvas';
 import {createTownSkyClouds,townSkyCloudSpec as sourceSpec} from '../../tools/voxel-tavern/town-blockout/town-sky-clouds';
-import {createOriginalCloudState,createOriginalTownClouds,originalCloudShader,townSkyCloudSpec} from '../../src/client/engine/world/original-town-clouds';
+import {createOriginalCloudState,createOriginalTownClouds,isOriginalMainCloudDomain,originalCloudShader,townSkyCloudSpec} from '../../src/client/engine/world/original-town-clouds';
 import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 import type {TownOutdoorWeatherState} from '../../src/shared/town-outdoor-weather';
 const epoch=Date.UTC(2026,11,11);
@@ -50,4 +50,9 @@ test('native PC cloud layer uses two batches and no buffer writes for repeated o
   }
   clouds.destroy();assert.deepEqual(new Set(device.buffers),initial);
  }finally{clouds.destroy();app.destroy();}
+});
+
+test('the original main-scene puffs and industrial smoke do not disappear in the crater or front ridge',()=>{
+ assert.deepEqual(['town','west','mountain','summit','sky','underground/mine','weiyang-hub','unknown'].map(isOriginalMainCloudDomain),
+  [true,true,true,false,false,false,false,false]);
 });
