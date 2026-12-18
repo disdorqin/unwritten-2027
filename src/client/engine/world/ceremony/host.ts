@@ -3,7 +3,7 @@
 import {
   Entity, Mesh, MeshInstance, StandardMaterial, Texture,
   PIXELFORMAT_SRGBA8, FILTER_LINEAR, ADDRESS_CLAMP_TO_EDGE,
-  type Application, type CameraComponent,
+  type Application,
 } from 'playcanvas';
 import { layout } from '../../../../../tools/voxel-tavern/town-blockout/terrain';
 import { tavernModelToPlot } from '../../../../../tools/voxel-tavern/town-blockout/tavern-seats';
@@ -64,7 +64,7 @@ export function paintTownOpeningBoard(canvas: HTMLCanvasElement, days: number): 
   return canvas;
 }
 
-export type CeremonyHostArgs = { app: Application; camera: CameraComponent; root: Entity };
+export type CeremonyHostArgs = { app: Application; camera: Entity; root: Entity };
 export type CeremonyHostFrame = {
   epochMs: number | null | undefined;
   domain: string;
@@ -90,9 +90,9 @@ export function createCeremonyTimeline(onCue: (cue: CeremonyCue) => void = () =>
     onCue(cue) { if (dispatch) onCue(cue); },
   });
   return {
-    advance(nextEpochMs: number, shouldDispatch: boolean): CeremonyState {
+    advance(nextEpochMs: number, shouldDispatch: boolean, baselineOnly = false): CeremonyState {
       if (!Number.isFinite(nextEpochMs)) throw new Error('authoritative ceremony epoch must be finite');
-      epochMs = nextEpochMs; dispatch = shouldDispatch;
+      epochMs = nextEpochMs; dispatch = shouldDispatch && !baselineOnly;
       try { return director.update(); } finally { dispatch = false; }
     },
     state: () => epochMs === undefined ? undefined : director.state(),
@@ -142,12 +142,13 @@ function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec):
     format: PIXELFORMAT_SRGBA8, mipmaps: false, minFilter: FILTER_LINEAR, magFilter: FILTER_LINEAR,
     addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
   });
-  texture.setSource(canvas);
+  const mesh = new Mesh(app.graphicsDevice);
   const material = new StandardMaterial();
+  try {
+  texture.setSource(canvas);
   material.name = `original 3.6 ceremony ${spec.source}`;
   material.useLighting = false; material.useSkybox = false;
   material.diffuse.set(0, 0, 0); material.emissive.set(1, 1, 1); material.emissiveMap = texture; material.update();
-  const mesh = new Mesh(app.graphicsDevice);
   const width = spec.width / 2, height = spec.height / 2;
   const east = Math.cos(spec.yaw ?? 0) * width, north = -Math.sin(spec.yaw ?? 0) * width;
   const x = spec.plot.origin[0] + spec.offset[0], y = spec.plot.origin[2] + spec.offset[1];
@@ -163,6 +164,10 @@ function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec):
   entity.addComponent('render', { meshInstances: [new MeshInstance(mesh, material, entity)], castShadows: false, receiveShadows: false });
   parent.addChild(entity);
   return { entity, mesh, material, texture, canvas };
+  } catch (error) {
+    mesh.destroy(); material.destroy(); texture.destroy();
+    throw error;
+  }
 }
 
 /** Luna-owned ceremony module. The shared host supplies the one authoritative
@@ -170,19 +175,42 @@ function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec):
 export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostArgs): CeremonyHost {
   const mount = new Entity('luna-ceremony-host');
   root.addChild(mount);
-  const owned = originalCeremonyLabelSpecs().map(spec => createLabel(app, mount, spec));
+  const owned: Decor[] = [];
+  try {
+    for (const spec of originalCeremonyLabelSpecs()) owned.push(createLabel(app, mount, spec));
+  } catch (error) {
+    mount.destroy();
+    for (const item of owned) { item.mesh.destroy(); item.material.destroy(); item.texture.destroy(); }
+    throw error;
+  }
   const board = owned.find(item => item.canvas.width === 512)!;
   const cueListeners = new Set<(cue: CeremonyCue) => void>();
-  const timeline = createCeremonyTimeline(cue => { for (const listener of [...cueListeners]) listener(cue); });
+  const overlay = document.createElement('div');
+  overlay.setAttribute('aria-live', 'polite'); overlay.setAttribute('aria-atomic', 'true');
+  overlay.dataset.lunaCeremony = 'true';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:40;pointer-events:none;display:none;font-family:"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:#ffe8ad;text-shadow:0 2px 8px #24111ddd;text-align:center;';
+  const countdown = document.createElement('div');
+  countdown.style.cssText = 'position:absolute;left:50%;bottom:calc(14vh + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:clamp(3rem,12vw,8rem);font-weight:800;line-height:1;';
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:absolute;left:50%;top:calc(18vh + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(92vw,42rem);padding:.7em 1.2em;border:2px solid #cf955b;border-radius:.35em;background:linear-gradient(180deg,#581f2cf2,#351622ee);font-size:clamp(1.25rem,5vw,3rem);font-weight:700;white-space:nowrap;';
+  overlay.append(countdown, banner);
+  app.graphicsDevice.canvas.parentElement?.appendChild(overlay);
+  let bannerUntil = -Infinity;
+  const timeline = createCeremonyTimeline(cue => {
+    if (cue.type === 'new-year') { bannerUntil = cue.at + 9_000; banner.textContent = '新年快乐 · 雪镇开镇'; }
+    for (const listener of [...cueListeners]) listener(cue);
+  });
   let authoritativeEpoch: number | undefined;
   let lastBoardDay: number | undefined;
+  let epochDiscontinuity = false;
   let destroyed = false;
   function update({ epochMs, domain, worldReady, visible }: CeremonyHostFrame): void {
     if (destroyed) return;
     const hasEpoch = epochMs !== null && epochMs !== undefined && Number.isFinite(epochMs);
     const active = domain === 'town' && worldReady && visible && hasEpoch;
     mount.enabled = active;
-    if (!hasEpoch) return;
+    overlay.style.display = active ? 'block' : 'none';
+    if (!hasEpoch) { epochDiscontinuity = true; countdown.textContent = ''; return; }
     authoritativeEpoch = epochMs!;
     const beijingDay = Math.floor((epochMs! + BEIJING_OFFSET_MS) / DAY_MS);
     if (beijingDay !== lastBoardDay) {
@@ -191,7 +219,12 @@ export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostA
       board.texture.setSource(board.canvas);
     }
     // Advance even while hidden/out-of-domain so reconnect/re-entry never replays a cue.
-    timeline.advance(epochMs!, active);
+    timeline.advance(epochMs!, active, epochDiscontinuity);
+    epochDiscontinuity = false;
+    const seconds = timeline.state()?.secondsToMidnight;
+    const shown = seconds !== null && seconds !== undefined && seconds <= 60 && seconds > 0 ? String(Math.ceil(seconds)) : '';
+    if (countdown.textContent !== shown) countdown.textContent = shown;
+    if (epochMs! >= bannerUntil) banner.textContent = '';
   }
   return {
     update,
@@ -203,7 +236,7 @@ export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostA
     },
     destroy() {
       if (destroyed) return;
-      destroyed = true; mount.destroy();
+      destroyed = true; mount.destroy(); overlay.remove();
       cueListeners.clear();
       for (const item of owned) { item.mesh.destroy(); item.material.destroy(); item.texture.destroy(); }
     },
