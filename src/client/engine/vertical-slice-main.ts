@@ -126,6 +126,7 @@ import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } fr
 import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
 import {createTownEnvironmentHost} from './world/town-environment-host';
+import {createCeremonyHost} from './world/ceremony/host';
 import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
 import {originalTavernVisualPair} from './rendering/q2-pinned-clusters';
 import {createOriginalTownClockFace} from './world/original-town-clock-face';
@@ -430,6 +431,8 @@ async function main(): Promise<void> {
     const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
     const originalTownClouds=createOriginalTownClouds(host.app);
     host.deferCleanup(originalTownClouds.destroy);
+    let ceremony:ReturnType<typeof createCeremonyHost>|undefined,ceremonyFailed=false;
+    host.deferCleanup(()=>ceremony?.destroy());
     const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app,{pool:containers,error:e=>say(state,'原矿井首道拱架未就绪：'+String(e))});
     host.deferCleanup(originalDeepWorksArt.destroy);
     let deepWorksRoot:Entity|undefined;
@@ -2464,7 +2467,16 @@ async function main(): Promise<void> {
         worldGroundReady&&!transportLocked&&!document.hidden,dt);
       for(const {id} of originalWindowSites)reconcileTownBuilding('windows:'+id,id,originalTownActive,source=>originalWindows.attach(id,source,knownTavernPair));
       originalWindows.update(dt,calmWindows.matches);
-      originalTownClouds.update(presence.townEnvironment,legacyFinal&&presence.currentDomain==='town'&&
+      const townEnvironmentFrame=presence.townEnvironment;
+      const ceremonyReady=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!state.domainWorksets.pending&&!transportLocked;
+      const ceremonyVisible=!document.hidden&&!coverActive&&!startupRecovery&&state.startupViewGate==='released';
+      if(legacyFinal&&!ceremony&&!ceremonyFailed&&presence.currentDomain==='town'&&ceremonyReady&&ceremonyVisible&&Number.isFinite(townEnvironmentFrame?.epochMs)){
+        // Allocate decorative textures after the actual playable view, never in the foreground loading gate.
+        try{ceremony=createCeremonyHost({app:host.app,camera,root:host.app.root});}
+        catch(e){ceremonyFailed=true;say(state,'跨年装饰未就绪：'+String(e));}
+      }
+      ceremony?.update({epochMs:townEnvironmentFrame?.epochMs,domain:presence.currentDomain,worldReady:ceremonyReady,visible:ceremonyVisible,dt});
+      originalTownClouds.update(townEnvironmentFrame,legacyFinal&&presence.currentDomain==='town'&&
         worldGroundReady&&!params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
       const nextDeepWorksRoot=legacyFinal&&!deviceWasLost&&presence.currentDomain==='underground/mine'
         ?loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.find(r=>r.name===originalMineCutRoot):undefined;
@@ -2487,7 +2499,7 @@ async function main(): Promise<void> {
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
         const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
-        townEnvironmentHost.apply(presence.townEnvironment,presence.currentDomain,pose,
+        townEnvironmentHost.apply(townEnvironmentFrame,presence.currentDomain,pose,
           !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
