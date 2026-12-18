@@ -53,6 +53,7 @@ test('an isolated ordinary visitor takes the original ferry to both piers',async
   await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x&&x.ready&&x.owner==='mounted'&&!x.covered&&x.status===(poll?'polling':'connected'));},{timeout:45000}).toBe(true);
   out.start=await read();expect(out.start.transport).toBe(poll?'poll':'ws');expect(out.start.ferry.state).toBe('near-docked');expect(out.start.art[0].draws).toBeGreaterThan(0);
+  expect(out.start.art[0].lights).toEqual([expect.objectContaining({name:'single-pole-ferry/only-real-light',enabled:true,range:9})]);
   await round('far',2);await round('near',3);
   if(!poll)expect(out.wire.map((m:{operation:string})=>m.operation)).toEqual(['board','pole','travel','disembark','board','pole','travel','disembark']);
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
