@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
+import {BLEND_ADDITIVE} from 'playcanvas';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
@@ -7,7 +8,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const contexts=await Promise.all([
   browser.newContext({viewport:{width:1280,height:800},timezoneId:'Asia/Shanghai'}),
-  browser.newContext({viewport:{width:800,height:600},timezoneId:'America/Los_Angeles'}),
+  browser.newContext({viewport:{width:1280,height:800},timezoneId:'America/Los_Angeles'}),
  ]);
  const pages=await Promise.all(contexts.map(c=>c.newPage()));
  const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[],consoleErrors:[],http404:[]};
@@ -95,12 +96,56 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   expect(Math.abs(log.clients[0].time-log.clients[1].time)).toBeLessThan(1800);
   await Promise.all(pages.map(async(p,i)=>{
    await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
-   await expect.poll(async()=>(await read(p)).time,{timeout:20000}).toBeGreaterThan(midnight+9_000);
+   // The 15.5 s frame is the four-layer climax: fountains, roof fans, high
+   // flowers and delayed mountain willows are simultaneously alive.
+   await expect.poll(async()=>(await read(p)).time,{timeout:28000}).toBeGreaterThan(midnight+15_500);
+  }));
+  // A same-run alpha ablation: both independent guests have the same score,
+  // camera, viewport and server epoch. Client 0 temporarily restores only the
+  // old ONE+ONE blend factor; client 1 remains on SRC_ALPHA+ONE.
+  await pages[0]!.evaluate((legacyBlend)=>{
+   const app=(window as any).__uw4Slice.host.app,renderer=app.root.findByName('luna-ceremony-fireworks');
+   const material=renderer.render.meshInstances[0].material;
+   (window as any).__lunaBlendBaseline={blend:material.blendType,epoch:(window as any).__uw4Slice.presence.townEnvironment.epochMs};
+   material.blendType=legacyBlend;material.update();
+  },BLEND_ADDITIVE);
+  const paired=await Promise.all(pages.map(read));
+  expect(Math.abs(paired[0]!.time-paired[1]!.time)).toBeLessThan(1000);
+  await Promise.all(pages.map(async(p,i)=>{
    const peak=await read(p),viewport=await p.evaluate(()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio}));
    log.peakCaptures??=[];log.peakCaptures[i]={epochMs:peak.time,transport:peak.transport,viewport,
-    activeBurstSeconds:Object.keys(peak.bursts).length,fireworkIndices:peak.bursts};
-   await p.screenshot({path:resolve(dir,'ceremony-fireworks-peak-'+i+'.png')});
+    activeBurstSeconds:Object.keys(peak.bursts).length,fireworkIndices:peak.bursts,
+    blend:i===0?'legacy ONE+ONE ablation':'production SRC_ALPHA+ONE'};
+   await p.screenshot({path:resolve(dir,i===0?'ceremony-fireworks-alpha-before.png':'ceremony-fireworks-alpha-after.png')});
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
+  }));
+  const panorama=pages[1]!;
+  const baseView=await panorama.evaluate(()=>{
+   const pose=(window as any).__uw4Slice.sim.pose;return {yaw:pose.yaw,pitch:pose.pitch};
+  });
+  const setCameraView=async(pitch:number,yaw:number)=>{
+   await panorama.evaluate((view)=>{
+    const sim=(window as any).__uw4Slice.sim;sim.restoreHeading(view.yaw);
+    // Use the real walk-sim camera pitch path with zero displacement; the
+    // following ordinary render frames retain this spectator look direction.
+    sim.update(0,{forward:0,right:0,lookDx:0,lookDy:view.pitch/.002,jumpPressed:false,sprintHeld:false});
+   },{pitch,yaw});
+   await panorama.waitForTimeout(80);
+  };
+  for(let direction=0;direction<4;direction++){
+   const yaw=baseView.yaw+Math.PI/2*direction;
+   await setCameraView(baseView.pitch,yaw);
+   const euler=await panorama.evaluate(()=>{
+    const camera=(window as any).__uw4Slice.camera;
+    const e=camera.getEulerAngles();return {x:e.x,y:e.y,z:e.z,epoch:(window as any).__uw4Slice.presence.townEnvironment.epochMs};
+   });
+   log.panorama??=[];log.panorama.push({direction:['front','right','rear','left'][direction],requestedYaw:yaw,...euler});
+   await panorama.screenshot({path:resolve(dir,`ceremony-direction-${direction}.png`)});
+  }
+  await setCameraView(68*Math.PI/180,baseView.yaw);
+  log.upwardView=await read(panorama);
+  await panorama.screenshot({path:resolve(dir,'ceremony-upward.png')});
+  await Promise.all(pages.map(async(p,i)=>{
    await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
    const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
    const start=s.traces.find((x:any)=>x.shown);

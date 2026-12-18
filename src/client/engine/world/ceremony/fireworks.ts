@@ -65,7 +65,9 @@ const spriteShader = {
       float d = length(vCorner) * 2.0;
       float halo = 1.0 - smoothstep(0.2, 1.0, d);
       float core = 1.0 - smoothstep(0.08, 0.43, d);
-      vec3 rgb = mix(vColor.rgb, vec3(1.0, 0.96, 0.84), core * 0.58);
+      // Keep the heart warm, but let each shell's authored hue survive the
+      // tone-map. The previous 58% white mix erased the four-layer palette.
+      vec3 rgb = mix(vColor.rgb, vec3(1.0, 0.96, 0.84), core * 0.22);
       gl_FragColor = vec4(gammaCorrectOutput(toneMap(rgb)), vColor.a * (halo * 0.41 + core * 0.59));
     }`,
   fragmentWGSL: `
@@ -76,7 +78,7 @@ const spriteShader = {
       let d = length(input.vCorner) * 2.0;
       let halo = 1.0 - smoothstep(0.2, 1.0, d);
       let core = 1.0 - smoothstep(0.08, 0.43, d);
-      let rgb = mix(input.vColor.rgb, vec3f(1.0, 0.96, 0.84), core * 0.58);
+      let rgb = mix(input.vColor.rgb, vec3f(1.0, 0.96, 0.84), core * 0.22);
       var output: FragmentOutput;
       output.color = vec4f(gammaCorrectOutput(toneMap(rgb)), input.vColor.a * (halo * 0.41 + core * 0.59));
       return output;
@@ -214,17 +216,23 @@ export function createCeremonyFireworks(
       state = (Math.imul(state ^ (state >>> 16), 0x7feb352d) + 0x846ca68b) >>> 0;
       const jitter = (state >>> 8) / 0x1000000;
       const shimmer = ((Math.imul(state, 1664525) + 1013904223) >>> 8) / 0x1000000;
-      const phi = burst.layer === 'sky-flower' || burst.layer === 'mountain-willow'
+      const ring = burst.layer === 'sky-flower' && (burst.shape === 'ring' || burst.shape === 'double-ring');
+      const secondRing = ring && burst.shape === 'double-ring' && i >= count * .52;
+      const phi = ring
+        ? burst.facing + Math.PI * 2 * u + burst.seed * .000001
+        : burst.layer === 'sky-flower' || burst.layer === 'mountain-willow'
         ? burst.facing + i * 2.399963 + burst.seed * .000001
         : burst.facing + (u - .5) * burst.spread + (jitter - .5) * .12;
       let lift: number;
       if (burst.layer === 'fountain') lift = .40 + .55 * jitter;
       else if (burst.layer === 'roof-fan') lift = .10 + .55 * jitter;
       else if (burst.layer === 'mountain-willow') lift = .18 + .82 * jitter;
+      else if (ring) lift = secondRing ? .31 + (jitter - .5) * .055 : burst.shape === 'double-ring'
+        ? -.23 + (jitter - .5) * .045 : (jitter - .5) * .06;
       else lift = 1 - 2 * u;
       const horizontal = Math.sqrt(Math.max(0, 1 - lift * lift));
       const dx = Math.sin(phi) * horizontal, dy = lift, dz = -Math.cos(phi) * horizontal;
-      const speed = burst.radius * (.76 + .24 * shimmer);
+      const speed = burst.radius * (.76 + .24 * shimmer) * (secondRing ? .67 : 1);
       const gravity = burst.layer === 'fountain' ? 1.0 : burst.layer === 'roof-fan' ? 1.55 : burst.layer === 'mountain-willow' ? 3.35 : 1.15;
       for (let trail = 0; trail < echoCount; trail++) {
         const t = age - trail * burst.echoSpacing;
@@ -235,7 +243,8 @@ export function createCeremonyFireworks(
         if (pointSprites) {
           const pulse = burst.layer === 'fountain' && (i % 5 === 0) ? .72 + .28 * Math.abs(Math.sin(t * 18 + jitter * 8)) : 1;
           pointSprites.append(px, py, pz, inner ? palette.inner : palette.outer,
-            fade * (1 - trail * .19) * pulse, trail ? 4.8 : burst.layer === 'fountain' ? 8.4 : 7.6);
+            fade * (1 - trail * .19) * pulse, trail ? 5.2
+              : burst.layer === 'fountain' ? 9.4 : burst.layer === 'sky-flower' ? 9.2 : 8.2);
           continue;
         }
         const points = inner ? lines.inner : lines.outer;
