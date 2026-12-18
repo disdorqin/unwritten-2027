@@ -231,11 +231,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
   const bellPoint = new Vec3(...originalTowerBellWorldPosition());
   let previousEpoch: number | undefined;
   const timeline = createCeremonyTimeline(cue => {
-    if (cue.type === 'new-year') {
-      bannerUntil = cue.at + 9_000;
-      banner.textContent = '新年快乐 · 雪镇开镇';
-      banner.hidden = false;
-    }
+    if (cue.type === 'new-year') { bannerUntil = cue.at + 9_000; banner.textContent = '新年快乐 · 雪镇开镇'; banner.hidden = false; }
     fireworks.accept(cue, authoritativeEpoch ?? cue.at, previousEpoch ?? cue.at);
     const bell = ceremonyBellCue(cue);
     if (bell && audio?.state === 'running') {
@@ -271,10 +267,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     const seconds = timeline.state()?.secondsToMidnight;
     const shown = seconds !== null && seconds !== undefined && seconds <= 60 && seconds > 0 ? String(Math.ceil(seconds)) : '';
     if (countdown.textContent !== shown) countdown.textContent = shown;
-    if (epochMs! >= bannerUntil) {
-      banner.textContent = '';
-      banner.hidden = true;
-    }
+    if (epochMs! >= bannerUntil && !banner.hidden) { banner.hidden = true; banner.textContent = ''; }
   }
   return {
     update,
