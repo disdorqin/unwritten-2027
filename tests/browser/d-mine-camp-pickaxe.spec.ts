@@ -1,12 +1,17 @@
+import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
+import {prepareDeepMineAims} from './d-friend-first-mine';
+import {secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
+import {originalPumpSockets} from '../../src/client/engine/world/original-pump-interaction';
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
  test.setTimeout(360000);
+ const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
  expect(url.hostname).toBe('127.0.0.1');expect(cookie).toMatch(/^unwritten_guest_v1=/);
@@ -26,6 +31,8 @@ test('a player walks from the previously accepted first mine bed and claims the 
   const s=(window as any).__uw4Slice;if(!s)return null;
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
+   rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
+   trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
    text:document.getElementById('scene-interact')?.textContent};
  });
  const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='pickaxe');if(!r||r.closestMetres>=.23)throw Error('original pickaxe not reachable in support survey');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
@@ -41,19 +48,25 @@ test('a player walks from the previously accepted first mine bed and claims the 
   }
   throw Error('native mine look did not settle');
  };
- const walk=async(goal:P)=>{
+ const walk=async(goal:P,tolerance=.14)=>{
   const deadline=Date.now()+7500;
   for(;;){
    const p=(await read())!.pose,e=goal.east-p.east,n=goal.north-p.north,d=Math.hypot(e,n);
-   if(d<.14){out.legs.push({goal,at:p});break;}
+   if(d<tolerance){out.legs.push({goal,at:p});break;}
    if(Date.now()>deadline)throw Error('normal mine walk stopped at '+JSON.stringify({goal,pose:p}));
-   await face(Math.atan2(e,n));await page.keyboard.down('w');
+   await face(Math.atan2(e,n));
+   if(tolerance<.12&&d<.4){
+    await page.keyboard.press('w',{delay:12});
+    continue;
+   }
+   await page.keyboard.down('w');
    try{
     let best=d;const until=Date.now()+Math.min(300,Math.max(100,d*130));
     do{
-     await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve())));
-     const at=(await read())!.pose,left=Math.hypot(goal.east-at.east,goal.north-at.north);
-     if(left<.14||left>best+.045)break;best=Math.min(best,left);
+     const left=await page.evaluate(({east,north})=>new Promise<number>(resolve=>requestAnimationFrame(()=>{
+      const at=(window as any).__uw4Slice.sim.pose;resolve(Math.hypot(east-at.east,north-at.north));
+     })),goal);
+     if(left<tolerance||left>best+.045)break;best=Math.min(best,left);
     }while(Date.now()<until);
    }finally{await page.keyboard.up('w');}
   }
@@ -78,6 +91,77 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
+  if(continueToSecondShaft){
+   const aims=prepareDeepMineAims();
+   // Same authenticated guest and real first-mine inventory. Return to
+   // the bed's already certified fork before joining the existing shaft path.
+   const bed=route[0]!,start=aims[0]!;
+   expect(Math.hypot(bed.east-start.east,bed.north-start.north,bed.height-start.height)).toBeLessThan(.15);
+   const retreat=route.slice(0,-1).reverse();
+   // On the outbound 90° turn, actual movement stayed on the centerline.
+   // The reverse stopped .126m short and ran into the wall when steering
+   // to the next corridor target. Preserve that measured corner first.
+   await walk(retreat[0]!,.065);
+   for(const target of retreat.slice(1))await walk(target);
+   for(const target of aims.slice(1))await walk(target);
+   out.upper=await read();
+   const mode=async()=>(await read())?.offers.find((a:any)=>a.kind==='lift'&&a.target==='underground/mine-2')?.mode;
+   const button=page.locator('#scene-interact');
+   await expect.poll(mode,{timeout:20000}).toMatch(/^(call|board)$/);
+   if(await mode()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
+   await expect.poll(mode,{timeout:40000}).toBe('board');
+   await expect(button).toContainText('乘坐升降笼');await button.click();
+   await expect.poll(async()=>(await read())?.arrival,{timeout:45000}).toBe('lift');
+   await expect(button).toContainText('确认受理抵达');await button.click();
+   await expect.poll(async()=>{
+    const x=await read();
+    return x?.domain==='underground/mine-2'&&x.rev===out.upper.rev+1&&x.ready&&x.pose.grounded&&x.pose.height===-140&&x.pump?.heldPickaxe===true;
+   },{timeout:45000}).toBe(true);
+   out.lower=await read();
+   await page.screenshot({path:resolve(dir,'second-shaft-with-original-pickaxe.png')});
+   if(process.env.UW4_FIRST_MINE_PUMP_REPAIR==='1'){
+    const script="import {surveyOriginalPumpApproach} from './tests/world-v4/original-pump-walk-survey.ts';console.log(JSON.stringify(await surveyOriginalPumpApproach()));";
+    const proved=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:20000})) as {checks:number;waypoints:P[]};
+    expect(proved.checks).toBeGreaterThan(1000);out.pumpPath=proved;
+    for(const n of [2,12,22,32,42,52,62,72,82,92,102,112.8])await walk(secondMineToWorld({east:0,north:n,height:0}));
+    for(const q of proved.waypoints.slice(1)){
+     const from=(await read())!.pose,n=Math.ceil(Math.hypot(q.east-from.east,q.north-from.north)/7);
+     // A real corner at e132.73/n153.45 was cut by the ordinary 14cm
+     // stop radius. Keep that authored 90° walkway, including both walls.
+     const bend=q.east>132&&q.east<133&&q.north>153&&q.north<154.5;
+     for(let i=1;i<=n;i++)await walk({east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height},bend&&i===n ? .075 : .14);
+    }
+    out.crank=await read();
+    const aimAt=async(key:keyof typeof originalPumpSockets)=>{
+     const q=originalPumpSockets[key].aim,p=(await read())!.pose;
+     await face(Math.atan2(q.east-p.east,q.north-p.north));
+    };
+    await aimAt('pump');await expect(button).toContainText('长按排水机');
+    await page.keyboard.down('e');
+    try{await expect.poll(async()=>(await read())?.pump?.stage,{timeout:18000}).toBe('jammed');}
+    finally{await page.keyboard.up('e');}
+    out.jam=await read();
+    // Read the current mounted capsule geometry from the actual signed foot.
+    // A fixed corner from a previous visitor missed this run by centimeters.
+    out.capRoute=await planOriginalPumpWalk(page,originalPumpSockets['open-cover'].foot);
+    expect(out.capRoute.length,'original cap support route').toBeGreaterThan(0);
+    for(let i=0;i<out.capRoute.length;i++)await walk(out.capRoute[i],i===out.capRoute.length-1?.115:.065);
+    await aimAt('open-cover');await expect(button).toContainText('拆开维护盖');await page.keyboard.press('e');
+    await expect.poll(async()=>(await read())?.pump?.stage,{timeout:6000}).toBe('cover-open');
+    out.cover=await read();expect(out.cover.pump.heldPickaxe).toBe(true);
+    out.strikes=[];
+    for(let hit=1;hit<=3;hit++){
+     await aimAt('strike-blockage');await expect(button).toContainText('敲除堵塞石');await page.keyboard.press('e');
+     await expect.poll(async()=>{const v=(await read())?.pump;return hit===3?v?.stage==='blockage-cleared':v?.repairHits===hit;},{timeout:6500}).toBe(true);
+     out.strikes.push(await read());
+    }
+    await page.screenshot({path:resolve(dir,'original-pump-blockage-cleared.png')});
+    await walk(originalPumpSockets['reset-lever'].foot);
+    await aimAt('reset-lever');await expect(button).toContainText('压下复位杆');await page.keyboard.press('e');
+    await expect.poll(async()=>{const v=(await read())?.pump;return v?.stage==='running'&&v.repairedJams===1;},{timeout:6500}).toBe(true);
+    out.reset=await read();await page.screenshot({path:resolve(dir,'original-pump-repaired.png')});
+   }
+  }
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{out.final=await read().catch(()=>null);await writeFile(resolve(dir,'mine-camp-pickaxe.json'),JSON.stringify(out,null,2));}
 });
