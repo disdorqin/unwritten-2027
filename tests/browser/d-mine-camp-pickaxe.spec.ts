@@ -3,6 +3,7 @@ import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {originalWaterlineSite} from '../../src/client/engine/world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
 import {prepareDeepMineAims} from './d-friend-first-mine';
 import {secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
@@ -35,6 +36,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
   const s=(window as any).__uw4Slice;if(!s)return null;
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
+   waterline:s.presence.waterlineOreView,
    rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
    trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
    text:document.getElementById('scene-interact')?.textContent};
@@ -95,6 +97,39 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
+  if(process.env.UW4_FIRST_MINE_STARDUST==='1'){
+   // Both guides come from the same exact mine collision, not a debug
+   // teleport. Learn the route through the first accepted bed, then aim
+   // at the actual visible waterline material using regular mouse input.
+   const plan="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes();try{const r=s.rows.find(x=>x.name==='waterline');if(!r||r.closestMetres>=.23)throw Error('waterline stand not located in authoritative support');console.log(JSON.stringify(compactSurveyChain(r.chain)));}finally{s.release();}";
+   const toStardust=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',plan],{encoding:'utf8',timeout:65000,maxBuffer:4194304})) as P[];
+   expect(toStardust.length).toBeGreaterThan(1);
+   for(const p of route.slice(0,-1).reverse())await walk(p);
+   for(const p of toStardust.slice(1))await walk(p);
+   const faceOre=async(to:P)=>{const p=(await read())!.pose;await face(Math.atan2(to.east-p.east,to.north-p.north));};
+   await faceOre(originalWaterlineSite.face);
+   const button=page.locator('#scene-interact');
+   out.stardustBefore=await read();expect(out.stardustBefore.waterline).toMatchObject({hits:0,pickaxe:true});
+   out.stardustHits=[];
+   for(let i=1;i<=3;i++){
+    await expect(button).toContainText('开采星尘');
+    await page.keyboard.press('e');
+    await expect.poll(async()=>(await read())?.waterline?.hits,{timeout:8500}).toBe(i);
+    out.stardustHits.push(await read());
+   }
+   await expect.poll(async()=>!!(await read())?.waterline?.coreId,{timeout:9000}).toBe(true);
+   await faceOre(originalWaterlineSite.stand);
+   await expect(button).toContainText('拾取矿核');
+   await page.screenshot({path:resolve(dir,'original-star-dust-core-before-pickup.png')});
+   await page.keyboard.press('e');
+   await expect.poll(async()=>(await read())?.waterline?.coreId,{timeout:8500}).toBeUndefined();
+   const ledger=resolve(process.env.DEVSPACE_MANAGED_TEMP!,'guest-ledger','underground-inventory-v1.json');
+   const inventory=JSON.parse(await readFile(ledger,'utf8')).players;
+   const stardust=Object.values(inventory).map((p:any)=>({held:p.pickaxe,stardust:p.cores.stardust??0}));
+   expect(stardust).toEqual([{held:true,stardust:2}]);
+   out.stardustOwned=stardust[0];out.stardustAfter=await read();
+   await page.screenshot({path:resolve(dir,'original-star-dust-picked-up.png')});
+  }
   if(continueToSecondShaft){
    const aims=prepareDeepMineAims();
    // Same authenticated guest and real first-mine inventory. Return to
