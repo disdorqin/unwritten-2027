@@ -7,7 +7,8 @@ import {promisify} from 'node:util';
 import {resolve} from 'node:path';
 import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidate-motion-wire';
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
-test('ordinary visitor walks from spawn to the original front mountain station',async({page})=>{
+test('ordinary visitor walks from spawn to the original front mountain station',async({page,context})=>{
+ const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
  const continueWeights=weights==='approach'||weights==='first'||weights==='all';
  const viaSurvey=continueWeights&&process.env.UW4_MOUNTAIN_WEIGHT_ROUTE==='survey';
@@ -243,9 +244,37 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   evidence.weightFinal=await state();
  }
  try{
+  if(seamCookie){
+   const url=new URL(process.env.JA02_BASE_URL!);
+   expect(url.hostname).toBe('127.0.0.1');expect(seamCookie).toMatch(/^unwritten_guest_v1=/);
+   await context.addCookies([{name:'unwritten_guest_v1',value:seamCookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
+   evidence.mode='diagnostic checkpoint; not a natural full route';
+  }
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Mountain-Approach',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');
+  if(seamCookie){
+   expect(Math.hypot(evidence.start.pose.east-362.2,evidence.start.pose.north-507.1)).toBeLessThan(.25);
+   await expect.poll(()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice;
+    return s.loader.getSlot('town-core-town-fill-b3x')?.state==='mounted'&&s.loader.getSlot('town-core')?.state==='mounted';
+   }),{timeout:30000,message:'both original terrain owners mounted at restored seam'}).toBe(true);
+   await page.screenshot({path:resolve(dir,'overhang-start.png')});
+   const verifyHost=async(east:number,north:number)=>{
+    await expect.poll(()=>townFeet.some(q=>Math.hypot(q.east-east,q.north-north)<.30),{timeout:10000,message:'server must accept actual town foot across the seam'}).toBe(true);
+   };
+   const count=(await read())!.blocked;townFeet.length=0;
+   await walk(361.5,507.5);await walk(360.5,508.5);await verifyHost(360.5,508.5);
+   evidence.overhangCrossed=await read();
+   await page.screenshot({path:resolve(dir,'overhang-crossed.png')});
+   townFeet.length=0;await walk(362.2,507.1);await verifyHost(362.2,507.1);
+   evidence.overhangReturned=await read();
+   expect(evidence.overhangReturned.id).toBe(evidence.start.id);
+   expect(evidence.overhangReturned.pose.grounded).toBe(true);
+   expect(evidence.overhangReturned.blocked).toBe(count);
+   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+   return;
+  }
   if(staged){
     const stages=[[250,185],[280,195],[310,210],[340,225],[370,240],[400,250],[430,255],[460,255],[480,255]];
     for(const [east,north] of stages)await plan({east,north});
