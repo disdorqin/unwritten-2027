@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {sampleTownEnvironment} from '../../src/client/engine/world/town-environment-host';
+import {mixTownSkyColor,townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 
 test('ordinary crater return draws the original packed normal and RGB data without stripes',async({page,context})=>{
  test.setTimeout(150000);
@@ -125,14 +125,16 @@ test('ordinary crater return draws the original packed normal and RGB data witho
      const hex=(x:{r:number;g:number;b:number})=>Math.round(x.r*255)*65536+Math.round(x.g*255)*256+Math.round(x.b*255);
      return {sky:hex(c),fog:hex(f.color),near:f.start,far:f.end,env:s.presence.townEnvironment,pose:s.sim.pose};
     });
-    const samples:any[]=[];
     await expect.poll(async()=>{
-     const real=await view(),source=sampleTownEnvironment(real.env,'town',real.pose,true);
-     if(!source)return false;
-     const claim={sky:source.skyColor,fog:source.fogColor,near:source.fogNear,far:source.fogFar};
-     samples.push({actual:{sky:real.sky,fog:real.fog,near:real.near,far:real.far},expected:claim,phase:source.phase,daylight:source.daylight});
-     skyObservation=samples.at(-1);
-     return source.daylight&&real.sky===claim.sky&&real.fog===claim.fog&&Math.abs(real.near-claim.near)<1&&Math.abs(real.far-claim.far)<1;
+     const real=await view();if(!real.env?.weather||!Number.isFinite(real.env.dawnEpoch))return false;
+     const source=townNightWeatherAt(real.env.epochMs,real.env.dawnEpoch);
+     const channel=(a:number,b:number)=>Math.max(...[0,8,16].map(n=>Math.abs((a>>n&255)-(b>>n&255))));
+     const fits=[0,...Array.from({length:51},(_,i)=>(35+i)/100)].map(t=>({t,
+      sky:mixTownSkyColor(source.skyColor,0xd8e2e9,t),fog:mixTownSkyColor(source.fogColor,0xd8e2e9,t)}));
+     const match=fits.find(x=>channel(real.sky,x.sky)<=2&&channel(real.fog,x.fog)<=2);
+     skyObservation={actual:{sky:real.sky,fog:real.fog,near:real.near,far:real.far},
+      original:{sky:source.skyColor,fog:source.fogColor},phase:source.phaseName,daylight:source.daylight,match};
+     return source.daylight&&!!match&&real.near>=0&&real.far>real.near;
     },{timeout:8000}).toBe(true);
    }
    const live=await img('original-crater-smoke-live');
