@@ -34,7 +34,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push(r.status()+' '+r.url());});
  if(snowNatural){
-  out.snowWire={sent:[],acceptedFeet:[],ammunition:[],roster:[],transport:[]};
+  out.snowWire={sent:[],acceptedFeet:[],ammunition:[],roster:[],vitals:[],transport:[]};
   const seen=(rows:unknown[],value:unknown)=>{rows.push(value);if(rows.length>18)rows.shift();};
   page.on('websocket',ws=>{
    seen(out.snowWire.transport,{event:'open',at:Date.now()});
@@ -50,6 +50,9 @@ test('a player walks from the previously accepted first mine bed and claims the 
     if(m.kind==='underground-runtime'){
      const roster=Array.isArray(m.state?.encounters?.actors)?m.state.encounters.actors.length:null;
      const locked=m.state?.protectedMotion?.locked===true,knockedDown=!!m.state?.survival?.down,respawning=!!m.state?.survival?.spawn;
+     const health=m.state?.survival?.health;
+     if(Number.isFinite(health)&&out.snowWire.vitals.at(-1)?.health!==health)
+      seen(out.snowWire.vitals,{health,locked,knockedDown,version:m.state?.version,at:Date.now()});
      const rows=out.snowWire.roster,last=rows.at(-1);
      if(last?.roster!==roster||last?.locked!==locked||last?.knockedDown!==knockedDown||last?.respawning!==respawning)
       seen(rows,{roster,locked,knockedDown,respawning,version:m.state?.version,at:Date.now()});
@@ -151,7 +154,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
   await expect.poll(async()=>(await read())?.offer===undefined).toBe(true);
   expect(out.inventory.filter((x:any)=>x.claimed===true)).toHaveLength(1);
   await page.screenshot({path:resolve(dir,'mine-camp-pickaxe.png')});
-  if(schedule&&process.env.UW4_MINE_CIRCUIT_FOCUS==='c01'){
+  if(schedule&&['c01','b03'].includes(process.env.UW4_MINE_CIRCUIT_FOCUS??'')){
    out.circuit=[];
    await continueOriginalMineCombat({page,atlas:schedule.routes,members:schedule.members,frame:async()=>(await read())!,
     face,walk,save:async row=>{out.circuit.push(row);await writeFile(resolve(dir,'mine-camp-pickaxe.json'),JSON.stringify(out,null,2));}},true);

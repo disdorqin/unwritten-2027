@@ -7,7 +7,7 @@ import {aimAtOriginalMineCreature} from './original-mine-snow-aim';
 import {planOriginalPumpWalk} from './original-pump-walk';
 type P={east:number;north:number;height:number};
 type Actor={id:string;east:number;north:number;hits:number;phase:string};
-type Frame={pose:P&{yaw:number;grounded:boolean};domain:string;ready:boolean;rev:number;snow?:number};
+type Frame={pose:P&{yaw:number;grounded:boolean};domain:string;ready:boolean;rev:number;snow?:number;locked?:boolean};
 type Play={page:Page;atlas:MineRouteAtlas;members:string[];frame:()=>Promise<Frame>;
  walk:(p:P,tolerance?:number)=>Promise<void>;face:(yaw:number)=>Promise<void>;
  save:(step:unknown)=>Promise<void>};
@@ -87,7 +87,8 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
  }
  // A short diagnostic may target C01 from the same unmodified admission
  // fixture. It can never satisfy the complete encounter or crystal gate.
- const probe=process.env.UW4_MINE_CIRCUIT_FOCUS==='c01'?'mine1/90-C-01/1':undefined;
+ const focus=process.env.UW4_MINE_CIRCUIT_FOCUS;
+ const probe=focus==='b03'?'mine1/90-B-03/1':focus==='c01'?'mine1/90-C-01/1':undefined;
  const selected=(a:Actor)=>probe?a.id===probe:all||a.id.startsWith('mine1/90-A-05/');
  const witness=await actors();expect(witness.map(a=>a.id).sort()).toEqual(o.members.slice().sort());
  for(;;){
@@ -155,7 +156,12 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
     const rows=await actors();return rows.length===witness.length&&rows.some(x=>x.id===id)?inRoom(rows):prev;
    };
    progressed=await expect.poll(after,{timeout:2150}).toBeLessThan(prev).then(()=>true,()=>false);
-   await o.save({action:'hit',id,progressed,overlappingSite,ammo:(await o.frame()).snow,remaining:await after()});
+   const result=await o.frame();
+   await o.save({action:'hit',id,progressed,overlappingSite,ammo:result.snow,remaining:await after()});
+   if(result.locked){
+    await o.save({action:'protected-motion-locked',id,at:result.pose});
+    throw Error('Original mine player lost control during encounter '+id);
+   }
   }
   if(!progressed)throw Error('Native combat did not clear the next real encounter '+id);
  }
