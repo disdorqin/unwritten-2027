@@ -1,3 +1,6 @@
+import {originalWingRackFrameBlocks,originalWingRackPin,originalWingRackPosition} from '../src/shared/original-summit-wing-frame';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Box3, Group, Vector3, type InstancedMesh } from 'three';
@@ -124,4 +127,17 @@ test('the rack shows the F-7 wing clear of cabin solids and empties on claim', t
   rack.dispose();
   assert.deepEqual(scene.children, []);
   assert.equal(wingDisposals, 1);
+});
+
+test('mounted client and presence use the exact original solid frame and unchanged authored GLB',t=>{
+ const rack=mountMainSummitWingRack(new Group());t.after(rack.dispose);rack.setClaimed(true);
+ const file=readFileSync('public'+originalWingRackPin.uri),original=readFileSync('assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb');
+ assert.deepEqual(file,original);assert.equal(file.length,originalWingRackPin.bytes);assert.equal(createHash('sha256').update(file).digest('hex'),originalWingRackPin.sha256);
+ const gltf=JSON.parse(file.toString('utf8',20,20+file.readUInt32LE(12))),m=gltf.nodes[gltf.scenes[0].nodes[0]].matrix;
+ assert.deepEqual(originalWingRackPosition,[300-m[12],-m[13],-676-m[14]]);
+ for(let u=0;u<35;u++)for(let v=0;v<49;v++)for(const h of [799.513,800.013,801.513,802.313]){
+   const e=66.013+u*.1,n=1013.713+v*.1;
+   assert.equal(originalWingRackFrameBlocks(e+300,n+676,h,.27,1.8),rack.blocked(e,n,h,.27,1.8));
+ }
+ assert.equal(originalWingRackFrameBlocks(366.62,1692.10,800,.27,1.8),false);
 });

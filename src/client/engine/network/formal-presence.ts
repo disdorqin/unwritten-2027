@@ -232,7 +232,7 @@ export class FormalPresenceClient {
     if(line===2&&(this.domain!=='summit'||event.kind==='wake'))return false;
     return this.sendPositionalCableEvent({type:'event',kind:'cable-repair',line,event});
   }
-  sendSummitPassport(action:'cloud-stamp'|'summit-stamp'|'register-summit'|'claim-wing'){
+  sendSummitPassport(action:'status'|'cloud-stamp'|'summit-stamp'|'register-summit'|'claim-wing'){
     const domain=action==='cloud-stamp'?'mountain':'summit';
     return this.domain===domain&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.legacyTransportLocked&&
       this.sendPositionalCableEvent({type:'event',kind:'summit-passport',
