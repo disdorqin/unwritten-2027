@@ -14,7 +14,7 @@ import {createUndergroundMineLayout} from '../../src/shared/underground-mine-lay
 import {resolveUndergroundCampPickaxeSite} from '../../src/shared/underground-camp-pickaxe';
 const domain='underground/mine';
 export type P={east:number;north:number;height:number};
-export async function surveyOriginalMineRoutes(){
+export async function surveyOriginalMineRoutes(additional:Readonly<Record<string,P>>={}){
  const http=await createWestCraterStatic('public/models');
  const raw=exactPinnedJson(readFileSync('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json'),originalReturnRoomPin.sha256,originalReturnRoomPin.bytes);
  const get=async(u:string)=>{const path=u.split('?')[0]!;if(path.endsWith('/room-policy.json'))return Uint8Array.from(raw).buffer;const a=await http.read(path);assert(a,path);return Uint8Array.from(a.bytes).buffer;};
@@ -25,6 +25,10 @@ export async function surveyOriginalMineRoutes(){
   // Offset the survey lattice from exact 0.2 m authored mask boundaries;
   // a player is not constrained to those boundaries. No S cells are added.
   const step=.2,offset=.033,key=(i:number,j:number)=>i+':'+j;
+  const localBounds=[...bed.sourceGridSurfaces.values(),...mine.sourceGridSurfaces.values()].flatMap(({bounds:b})=>
+    [b.west,b.east].flatMap(e=>[b.south,b.north].map(n=>room.toLocal(e,n))));
+  const imin=Math.floor(Math.min(...localBounds.map(p=>p.x))/step)-1,imax=Math.ceil(Math.max(...localBounds.map(p=>p.x))/step)+1;
+  const jmin=Math.floor(Math.min(...localBounds.map(p=>p.z))/step)-1,jmax=Math.ceil(Math.max(...localBounds.map(p=>p.z))/step)+1;
   const cache=new Map<string,P|null>();
   const foot=(i:number,j:number):P|null=>{
    const k=key(i,j);if(cache.has(k))return cache.get(k)!;
@@ -41,7 +45,7 @@ export async function surveyOriginalMineRoutes(){
   for(let at=0;at<q.length;at++){
    const [i,j]=q[at]!,from=foot(i,j)!;
    for(const [di,dj] of [[0,1],[1,0],[0,-1],[-1,0]]){
-    const a=i+di,b=j+dj,k=key(a,b);if(a<-80||a>100||b<0||b>700||parents.has(k))continue;
+    const a=i+di,b=j+dj,k=key(a,b);if(a<imin||a>imax||b<jmin||b>jmax||parents.has(k))continue;
     const p=foot(a,b);if(!p||Math.abs(p.height-from.height)>.43)continue;
     let clear=true;
     for(let k=1;k<8;k++){
@@ -55,7 +59,7 @@ export async function surveyOriginalMineRoutes(){
   }
   const pick=resolveUndergroundCampPickaxeSite(createUndergroundMineLayout(spec),spec.camp);assert(pick);
   const [px,py,pz]=pick.approach;
-  const targets={camp:mine.camp.expectedRecovery,pickaxe:room.toWorld(px,pz,py),ore:{east:-51.62451820231772,north:165.6096825047161,height:-91},waterline:originalWaterlineSite.stand,crystalWinch:{east:14.078987416697142,north:158.9813611666861,height:-91},secondShaft:firstMineDownFoot};
+  const targets={camp:mine.camp.expectedRecovery,pickaxe:room.toWorld(px,pz,py),ore:{east:-51.62451820231772,north:165.6096825047161,height:-91},waterline:originalWaterlineSite.stand,crystalWinch:{east:14.078987416697142,north:158.9813611666861,height:-91},secondShaft:firstMineDownFoot,...additional};
   const rows=Object.entries(targets).map(([name,target])=>{
    let best:{distance:number;cell:string;point:P}|undefined;
    for(const [i,j] of q){const p=foot(i,j)!;const d=Math.hypot(p.east-target.east,p.north-target.north,p.height-target.height);if(!best||d<best.distance)best={distance:d,cell:key(i,j),point:p};}
