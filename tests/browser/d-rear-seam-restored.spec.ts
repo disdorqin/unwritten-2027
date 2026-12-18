@@ -4,7 +4,8 @@ import {createMainSummitRegistrationLandmarks} from '../../tools/voxel-tavern/to
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {resolve} from 'node:path';
 test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
- const permit=process.env.UW4_SUMMIT_WING_JOURNEY==='1';test.setTimeout(permit?620000:180000);
+ const permit=process.env.UW4_SUMMIT_WING_JOURNEY==='1',cloudArt=process.env.UW4_CLOUD_PASSPORT_ART==='1';
+ test.setTimeout(permit&&!cloudArt?620000:180000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
@@ -50,13 +51,55 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
  try{
   await page.setViewportSize({width:1280,height:800});
   await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
-  await page.goto('/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
+  await page.goto(cloudArt?'/?prewarm=off':'/?prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
   ev.start=await ready('mountain',1);expect(Math.abs(ev.start.p.north-665)).toBeLessThan(.1);
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
   await expect.poll(async()=>({locked:(await read())?.locked,active:(await read())?.active})).toEqual({locked:false,active:true});
   if(permit){
    ev.scope='same ordinary guest starts at the prior accepted front seam, no profile, item or gameplay state seeded';expect(await stage()).toBe(0);
-   await walkRouted({east:306,north:659,height:347},'mountain',1);await stamp('云台护照盖章',1);
+   if(cloudArt){
+    // The foot can be released before nearby optional art streams. Plan
+    // from the live original bodies, not a view that still lacks the rail.
+    await expect.poll(()=>page.evaluate(()=>{
+     const s=(window as any).__uw4Slice,app=s.host.app;
+     return ['original-cloud-terrace:world','original-cloud-registration:world'].every(id=>!!app.root.findByName(id)?.children.length)&&
+      s.support.bodyBlockingSurfaces({domainId:'mountain',east:304.375,north:659.64,standH:347,radius:.27,bodyHeight:1.8})
+       .some((surface:any)=>surface.id==='original-cloud-terrace');
+    }),{timeout:15000}).toBe(true);
+   }
+   await walkRouted({east:306,north:659,height:347},'mountain',1);
+   if(cloudArt){
+    await face(0);
+    await expect.poll(async()=>{
+     ev.monumentDraws=await page.evaluate(()=>{
+      const s=(window as any).__uw4Slice,app=s.host.app;
+      const root=app.root.findByName('original-cloud-registration:world');
+      const culled=app.scene.layers.getLayerById(0)?.getCulledInstances(s.camera.camera.camera);
+      return (culled?.opaque??[]).filter((m:any)=>{for(let n=m.node;n;n=n.parent)if(n===root)return true;return false;}).length;
+     });
+     return ev.monumentDraws;
+    },{timeout:15000}).toBeGreaterThan(0);
+    await page.screenshot({path:resolve(dir,'original-cloud-passport-monument.png')});
+   }
+   await stamp('云台护照盖章',1);
+   if(cloudArt){
+    await face(-Math.PI/2);
+    await expect.poll(async()=>{
+     ev.terrace=await page.evaluate(()=>{
+      const s=(window as any).__uw4Slice,app=s.host.app,root=app.root.findByName('original-cloud-terrace:world');
+      const culled=app.scene.layers.getLayerById(0)?.getCulledInstances(s.camera.camera.camera);
+      const draws=[...(culled?.opaque??[]),...(culled?.transparent??[])].filter((m:any)=>{
+       for(let n=m.node;n;n=n.parent)if(n===root)return true;return false;
+      });
+      const marker=root?.findByName('cloud-terrace-printed-chinese-inscription');
+      return {previewBlocked:!!s.loader.getSlot('main-summit'),draws:draws.length,instances:draws.reduce((n:number,d:any)=>n+(d.instancingData?.count??0),0),
+       lights:root?.findComponents('light').length??0,inscription:!!marker?.render?.meshInstances[0]?.material.emissiveMap};
+     });
+     return ev.terrace?.previewBlocked===false&&ev.terrace?.draws>0&&ev.terrace?.instances>0&&ev.terrace?.lights===3&&ev.terrace?.inscription===true;
+    },{timeout:15000}).toBe(true);
+    await page.screenshot({path:resolve(dir,'original-cloud-terrace-ring-and-furnishings.png')});
+    expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);return;
+   }
    await walkRouted({east:300,north:665,height:347},'mountain',1);await face(0);
   }
   await go('w','summit',2,672,1);
