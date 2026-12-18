@@ -22,6 +22,8 @@ try{
  if(process.argv[3]==='--cabinet-repair-resume')foot={east:522.33,north:355.44,height:26,yaw:1.2380183696229552};
  // Native egress at the original upper stop, observed in the prior full outbound run.
  if(process.argv[3]==='--rail-return-stop')foot={east:338.25,north:242.5,height:25.76,yaw:6.241192583111217};
+ const surveyCorner=process.argv[3]==='--survey-failed-corner';
+ if(surveyCorner)foot={east:491.38,north:751.62,height:56.52,yaw:4.576823428255296};
  const dock=process.argv[3]==='--town-dock-restore';
  if(process.argv[3]==='--town-overhang-204'||dock){
   const east=dock?522.33:362.2,north=dock?355.44:507.1;
@@ -30,7 +32,7 @@ try{
   assert(height!==undefined&&Number.isFinite(height)&&(dock?height===26:Math.abs(height-9.15)<.6),'pinned ridge support at diagnostic checkpoint');
   foot={east,north,height,yaw:0};
  }
- assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:'town',revision:0,foot}));
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:surveyCorner?'mountain':'town',revision:surveyCorner?1:0,foot}));
  ledger.release(binding.principal,owner);
  console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}

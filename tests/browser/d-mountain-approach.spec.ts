@@ -10,6 +10,7 @@ import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/pr
 test('ordinary visitor walks from spawn to the original front mountain station',async({page,context})=>{
  const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE,dockCookie=process.env.UW4_MOUNTAIN_DOCK_TEST_COOKIE;
  const resumeCookie=process.env.UW4_MOUNTAIN_REPAIR_RESUME_COOKIE;
+ const surveyWitness=process.env.UW4_CABLE_SURVEY_WITNESS==='1';
  const fixtureCookie=seamCookie??dockCookie??resumeCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
@@ -153,21 +154,29 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   expect(route.rejected).toBe(0);
   expect(route.transfers.map(t=>t.target)).toEqual(['mountain','town','mountain','town']);
   evidence.weightApproach={scope:'original route, one continuous trusted-input journey',metres:route.metres,expectedTransfers:route.transfers,checkpoints:[]};
-  // First walk back from the wheel over its actual mounted route, then
-  // rejoin the old survey at base. This is not a new seeded/loaded save.
-  for(const goal of [[483,424.5],[524.6,326.6]]){
-   const completed=evidence.routes.findLast((v:any)=>v.goal.east===goal[0]&&v.goal.north===goal[1]);
-   expect(completed,'prior ordinary route to retrace').toBeTruthy();
-   const back=completed.route.length>1?completed.route.slice(0,-1).reverse():[completed.from.pose];
-   for(const p of back)await walk(p.east,p.north);
+  let startIndex=0;
+  if(surveyWitness){
+   evidence.weightApproach.scope='resumed exact prior accepted foot and unchanged shared repair save; ordinary input thereafter';
+   startIndex=route.waypoints.findIndex((q,i)=>q.east===491.5&&q.north===751.5&&route.waypoints[i-1]?.east===490.5);
+   expect(startIndex).toBeGreaterThan(0);
+   const q=route.waypoints[startIndex]!;
+   await walk(q.east,q.north,.055);
+  }else{
+   // Retrace the genuine wheel approach before rejoining survey at base.
+   for(const goal of [[483,424.5],[524.6,326.6]]){
+    const completed=evidence.routes.findLast((v:any)=>v.goal.east===goal[0]&&v.goal.north===goal[1]);
+    expect(completed,'prior ordinary route to retrace').toBeTruthy();
+    const back=completed.route.length>1?completed.route.slice(0,-1).reverse():[completed.from.pose];
+    for(const p of back)await walk(p.east,p.north);
+   }
+   const start=route.waypoints[0]!;
+   await plan(start,true);
   }
-  const start=route.waypoints[0]!;
-  await plan(start,true);
   evidence.weightApproach.base=await read();
   const before=transfers.length,initialRevision=evidence.weightApproach.base.rev;
-  const awaits=route.transfers.slice(0,2);
-  let border=0,lastCheckpoint=0;
-  for(let i=1;i<route.waypoints.length;i++){
+  const awaits=route.transfers.slice(surveyWitness?1:0,2);
+  let border=0,lastCheckpoint=startIndex;
+  for(let i=startIndex+1;i<route.waypoints.length;i++){
    // Join only identical lattice directions (up to 4 steps), never cut
    // round a corner or combine across a wire-domain crossing.
    const previous=route.waypoints[i-1]!,initial=route.waypoints[i]!,expected=awaits[border];
@@ -179,7 +188,8 @@ test('ordinary visitor walks from spawn to the original front mountain station',
      i++;
     }
    const p=route.waypoints[i]!;
-   await walk(p.east,p.north);
+   const precise=p.east>=486&&p.east<=494&&p.north>=747&&p.north<=755;
+   await walk(p.east,p.north,precise ? .055 : .22);
    if(expected&&((expected.target==='mountain'&&p.north>expected.foot.north+.24)||(expected.target==='town'&&p.north<expected.foot.north-.24))){
     evidence.weightApproach.pendingBorder={index:i,foot:p,expected};
     await expect.poll(()=>transfers[before+border]?.domain,{timeout:15000,message:'Presence must accept ordinary '+expected.target+' crossing'}).toBe(expected.target);
@@ -198,9 +208,9 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   }
   const arrived=(await read())!,end=route.waypoints.at(-1)!;
   expect(arrived.pose.grounded).toBe(true);expect(arrived.ready).toBe(true);
-  expect(arrived.domain).toBe('town');expect(arrived.rev).toBe(initialRevision+2);
+  expect(arrived.domain).toBe('town');expect(arrived.rev).toBe(initialRevision+awaits.length);
   expect(Math.abs(arrived.pose.height-end.height)).toBeLessThan(.17);
-  expect(transfers.slice(before).map(t=>[t.domain,t.revision])).toEqual([['mountain',initialRevision+1],['town',initialRevision+2]]);
+  expect(transfers.slice(before).map(t=>[t.domain,t.revision])).toEqual(awaits.map((t,i)=>[t.target,initialRevision+i+1]));
   evidence.weightApproach.actualTransfers=transfers.slice(before);
   return arrived;
  }
@@ -323,7 +333,17 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    return;
   }
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
-  evidence.start=await read();expect(evidence.start.domain).toBe('town');
+  evidence.start=await read();
+  if(surveyWitness){
+   expect(evidence.start.restoreJoin).toMatchObject({restored:true,domain:'mountain',foot:{east:491.38,north:751.62,height:56.52}});
+   const line=await page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));
+   expect(line).toMatchObject({version:22,impacts:9,brakePulled:true,cableTurns:3,weightMounted:[false,false,false,false]});
+   evidence.restoredRealCable=line;
+   await finishWeights();
+   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+   return;
+  }
+  expect(evidence.start.domain).toBe('town');
   if(seamCookie){
    expect(Math.hypot(evidence.start.pose.east-362.2,evidence.start.pose.north-507.1)).toBeLessThan(.25);
    await expect.poll(()=>page.evaluate(()=>{
