@@ -4,6 +4,7 @@ import {resolve,sep} from 'node:path';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
+import {firstFallBed} from '../../src/client/engine/world/first-fall-landing';
 const scratch=process.env.DEVSPACE_MANAGED_TEMP;
 assert(scratch&&resolve(process.argv[2]!).startsWith(resolve(scratch)+sep),'isolated ledger required');
 const ledger=createAnonymousGuestLedger(resolve(process.argv[2]!),{secureCookie:false});
@@ -16,6 +17,9 @@ try{
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!,owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  const source=JSON.parse(readFileSync('public/models/world-v4/legacy/original-second-shaft-arrival-r1/support.json','utf8'));
  const upper=process.argv.includes('--upper');
- assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:upper?'underground/mine':'underground/mine-2',revision:1,foot:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
+ const rockProof=process.env.UW4_DAOT_MINE_ROCK_PROOF==='1';
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,
+  domain:rockProof?firstFallBed.domainId:upper?'underground/mine':'underground/mine-2',revision:1,
+  foot:rockProof?{east:firstFallBed.east,north:firstFallBed.north,height:firstFallBed.height,yaw:1.7784131865189075}:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
  ledger.release(binding.principal,owner);console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}
