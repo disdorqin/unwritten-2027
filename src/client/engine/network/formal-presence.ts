@@ -1216,12 +1216,20 @@ export class FormalPresenceClient {
     return true;
   }
 
+  private pollDeadline(){
+    // Bound headers and body reads before the server's 10 s idle reaper.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    return {signal:controller.signal, dispose:()=>clearTimeout(timer)};
+  }
+
   private async pollJoin(channel: NonNullable<FormalPresenceClient['poll']>): Promise<boolean> {
+    const deadline = this.pollDeadline();
     try {
       await this.guestHandshake.ensure();
       if (this.poll !== channel || this.socketJoined) return false;
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_JOIN_URL, {
-        method: 'POST', headers: { 'content-type': 'application/json' },
+        method: 'POST', headers: { 'content-type': 'application/json' }, signal:deadline.signal,
         body: JSON.stringify({
           name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true,cableScene:true}:{}),
           ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
@@ -1235,6 +1243,7 @@ export class FormalPresenceClient {
       this.setStatus('polling');
       return this.haveId;
     } catch { return false; }
+    finally { deadline.dispose(); }
   }
 
   private async startPoll(): Promise<void> {
@@ -1259,9 +1268,10 @@ export class FormalPresenceClient {
     const events = channel.outEvents;
     channel.outEvents = [];
     const requestStartedAt = this.now();
+    const deadline = this.pollDeadline();
     try {
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_URL, {
-        method: 'POST',
+        method: 'POST', signal:deadline.signal,
         headers: { 'content-type': 'application/json', 'x-presence-session': channel.session },
         body: buildPollBody(state, events),
       });
@@ -1294,7 +1304,7 @@ export class FormalPresenceClient {
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
       }
-    } finally { channel.inFlight = false; }
+    } finally { deadline.dispose(); channel.inFlight = false; }
   }
 }
 

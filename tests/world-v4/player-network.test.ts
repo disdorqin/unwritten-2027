@@ -450,6 +450,46 @@ test('J-A01 POLL fallback: WS loss -> real poll join/flush body format', async (
   assert.equal(bytes.readUInt16LE(2), 300);
 });
 
+test('J-A01 POLL recovers a hung response without replaying a cable repair', {timeout:7000}, async () => {
+  const polls: Array<{events?: Array<{d: string}>}> = [];
+  let aborted = false;
+  const client = new FormalPresenceClient({
+    name:'轮询回归', origin:'http://127.0.0.1:8090', visibility:()=> 'visible',
+    socketFactory:url=>{
+      const socket = new FakeSocket(url);
+      queueMicrotask(()=>socket.fail());
+      return socket;
+    },
+    fetchImpl:(async(input:string|URL|Request,init?:RequestInit)=>{
+      const path=String(input).replace(/^https?:\/\/[^/]+/,'');
+      if(path==='/presence/guest')return new Response(null,{status:204});
+      if(path==='/presence/poll/join')return Response.json({session:'sess',messages:[{t:'text',d:selfJoin()}]});
+      if(path==='/presence/poll'){
+        polls.push(JSON.parse(String(init?.body)));
+        if(polls.length===1)return new Promise<Response>((_resolve,reject)=>{
+          init?.signal?.addEventListener('abort',()=>{aborted=true;reject(init.signal?.reason);},{once:true});
+        });
+        return Response.json({messages:[]});
+      }
+      return new Response(null,{status:204});
+    }) as typeof fetch,
+  });
+  try {
+    client.connect();
+    for(let i=0;i<30&&client.id!==7;i++)await new Promise(r=>setTimeout(r,10));
+    assert.equal(client.id,7);
+    const repair=JSON.stringify({type:'event',kind:'cable-repair'});
+    assert.equal(client.sendEvent(repair),true);
+    const limit=performance.now()+5800;
+    while(polls.length<2&&performance.now()<limit)await new Promise(r=>setTimeout(r,20));
+    assert.equal(polls[0]?.events?.[0]?.d,repair,'repair must actually enter the stalled poll');
+    assert.equal(aborted,true,'browser fetch must be aborted after a bounded wait');
+    assert.equal(polls.length,2,'the same POLL session must resume sending');
+    assert.equal(polls[1]?.events?.some(e=>e.d===repair)??false,false,'no unsafe repair replay');
+    assert.equal(client.id,7);
+  } finally { client.close(); }
+});
+
 test('J-A01 domain transfer: rejected result only; never a local move', async () => {
   const h = await joinedHarness();
   const reply = h.client.requestWorldDomainTransfer('mountain');
