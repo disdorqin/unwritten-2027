@@ -5,7 +5,7 @@
 type View={buffer:number;byteOffset?:number;byteLength:number;byteStride?:number};
 type Accessor={bufferView?:number;byteOffset?:number;type:string;count:number;componentType:number;normalized?:boolean;sparse?:unknown};
 type Gltf={asset?:{generator?:string};bufferViews?:View[];accessors?:Accessor[];meshes?:{primitives:{attributes:Record<string,number>}[]}[]};
-export const isLegacyPackedCrater=(uri:string)=>/^\/models\/world-v4\/legacy\/(?:(?:q1\/crater|original-upper-tile-r1)\/q1-crater\.|original-crater-workshop-split-r[12]\/split-)-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(uri);
+export const isLegacyPackedCrater=(uri:string)=>/^\/models\/world-v4\/legacy\/(?:(?:q1\/crater|original-upper-tile-r1)\/q1-crater\.|original-crater-workshop-split-r[123]\/split-)-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(uri);
 type Done=(error:unknown,bytes?:Uint8Array|null)=>void;
 
 export function createLegacyCraterStridePort(){

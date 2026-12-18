@@ -7,7 +7,8 @@ test('the released crater vertices reinterleave without dropping packed normals 
  for(const path of ['/models/world-v4/legacy/q1/crater/q1-crater.0.0.lod0.glb',
   '/models/world-v4/legacy/original-upper-tile-r1/q1-crater.0.-1.lod1.glb',
   '/models/world-v4/legacy/original-crater-workshop-split-r1/split-0.-1.lod0.glb',
- '/models/world-v4/legacy/original-crater-workshop-split-r2/split-0.0.lod0.glb']){
+ '/models/world-v4/legacy/original-crater-workshop-split-r2/split-0.0.lod0.glb',
+ '/models/world-v4/legacy/original-crater-workshop-split-r3/split-0.0.lod0.glb']){
   assert(isLegacyPackedCrater(path));
   const glb=readFileSync('public'+path),length=glb.readUInt32LE(12),bin=glb.subarray(length+28);
   const g=JSON.parse(glb.subarray(20,length+20).toString()),p=createLegacyCraterStridePort();

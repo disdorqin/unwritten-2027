@@ -7,18 +7,24 @@ import {BufferGeometry,Float32BufferAttribute} from 'three';
 import {createHash} from 'node:crypto';
 await MeshoptSimplifier.ready;MeshoptSimplifier.useExperimentalFeatures=true;
 const digest=b=>createHash('sha256').update(b).digest('hex');
-export function buildWorkshopSplitVariants(b,remove){
+export function buildWorkshopSplitVariants(b,remove,paint=new Map()){
  const len=b.readUInt32LE(12),g=JSON.parse(b.subarray(20,20+len).toString()),bin=b.subarray(28+len);
  const p=g.meshes[0].primitives[0],get=id=>{const a=g.accessors[id],v=g.bufferViews[a.bufferView];return {a,start:(v.byteOffset??0)+(a.byteOffset??0),stride:v.byteStride};};
  const P=get(p.attributes.POSITION),N=get(p.attributes.NORMAL),C=get(p.attributes.COLOR_0),I=get(p.indices);
  if(P.a.componentType!==5126||N.a.componentType!==5120||C.a.componentType!==5121||!N.a.normalized||!C.a.normalized||![5123,5125].includes(I.a.componentType)||P.stride||N.stride||C.stride||I.stride)throw Error('unexpected frozen Q1 attribute layout');
- const pos=id=>[0,1,2].map(i=>bin.readFloatLE(P.start+id*12+i*4)),normal=id=>[0,1,2].map(i=>bin.readInt8(N.start+id*3+i)),color=id=>[0,1,2].map(i=>bin.readUInt8(C.start+id*3+i));
+ const pos=id=>[0,1,2].map(i=>bin.readFloatLE(P.start+id*12+i*4)),normal=id=>[0,1,2].map(i=>bin.readInt8(N.start+id*3+i)),rawColor=id=>[0,1,2].map(i=>bin.readUInt8(C.start+id*3+i));
  const index=i=>I.a.componentType===5125?bin.readUInt32LE(I.start+i*4):bin.readUInt16LE(I.start+i*2);
  const signature=a=>a.map(p=>p.join(',')).sort().join(';');
- const remaining=new Map(remove),retained=[];
+ const remaining=new Map(remove),retained=[],overrides=new Map(),painted=new Set();
+ const color=id=>overrides.get(id)??rawColor(id);
  for(let i=0;i<I.a.count;i+=3){
   const ids=[index(i),index(i+1),index(i+2)],k=signature(ids.map(pos)),n=remaining.get(k)??0;
-  if(n>0)remaining.set(k,n-1);else retained.push(...ids);
+  if(n>0){remaining.set(k,n-1);continue;}
+  retained.push(...ids);
+  const brush=paint.get(k);if(!brush)continue;painted.add(k);
+  for(const id of ids){const value=brush.get(pos(id).join(','));if(!value)continue;
+   const last=overrides.get(id);if(last&&String(last)!==String(value))throw Error('conflicting original paint vertex');overrides.set(id,value);
+  }
  }
  if([...remaining.values()].some(n=>n!==0)||I.a.count-retained.length!==3*[...remove.values()].reduce((a,b)=>a+b,0))throw Error('non-exact triangle removal');
  function compact(ids,merge=false){
@@ -48,6 +54,7 @@ export function buildWorkshopSplitVariants(b,remove){
   const bytes=Buffer.concat([header,json,binHeader,binary]);
   return {bytes,sha256:digest(bytes),triangles:I.length/3,bounds:{min,max}};
  }
+ if(painted.size!==paint.size)throw Error('non-exact ground paint owner '+painted.size+'/'+paint.size);
  const near=compact(retained);
  // Compare every retained corner against its original quantized source.
  for(let i=0;i<retained.length;i++){

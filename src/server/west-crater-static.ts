@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {exactPinnedJson} from './c-p01-pinned-json.mjs';
 import {waterlineVisual,waterlineSupport,waterlineOrePins,workfaceOrePins,workfaceSupport,workfaceVisual,originalSnakeVisual,originalSnakePose} from '../shared/original-workface-pins.js';
 import {minerArt,snowArt,snowSiteVisual} from '../shared/original-mine-encounter-pins.js';
-import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../shared/original-crater-workshop-split-pins.js';
+import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../shared/original-crater-workshop-split-r3-pins.js';
 import {mineWinchArt} from '../shared/original-crystal-winch.js';
 import {originalCrystalPins,originalCrystalMineGatePin} from '../shared/original-crystal-pins.js';
 import {originalMineProductionRockPin,originalMineGalleryFramePin} from '../shared/original-mine-production-rock-pin.js';

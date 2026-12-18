@@ -1,5 +1,5 @@
 import {originalMineProductionRockPin,originalMineGalleryFramePin} from '../../src/shared/original-mine-production-rock-pin.js';
-import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../../src/shared/original-crater-workshop-split-pins.js';
+import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../../src/shared/original-crater-workshop-split-r3-pins.js';
 import {waterlineOrePins,waterlineSupport,waterlineVisual,workfaceOrePins,workfaceSupport,workfaceVisual,originalSnakeVisual,originalSnakePose} from '../../src/shared/original-workface-pins.js';
 import {minerArt,snowArt,snowSiteVisual} from '../../src/shared/original-mine-encounter-pins.js';
 import {mineWinchArt} from '../../src/shared/original-crystal-winch.js';
@@ -28,7 +28,8 @@ test('all 275 exact ordinary west, first-shaft, lower-return and crystal package
  const selected=await loadOriginalWestCraterWalk({fetchBytes:async u=>Uint8Array.from((await h.read(u.split('?')[0]))!.bytes).buffer});
  const overlay=JSON.parse((await h.read(craterWorkshopSplitManifest.uri))!.bytes.toString());
  assert.equal(overlay.cells.length,6);assert.equal(overlay.authority,'none');
- assert.equal(craterWorkshopSplitPins.filter(p=>p.uri.includes('-r2/')).length,12);
+ assert.equal(craterWorkshopSplitPins.filter(p=>p.uri.includes('-r2/')).length,9);
+ assert.equal(craterWorkshopSplitPins.filter(p=>p.uri.includes('-r3/')).length,3);
  assert.equal(await h.read(craterWorkshopSplitManifest.uri.replace('manifest.json','unreviewed.glb')),undefined);
  assert.equal(selected.registry.chunks.filter(c=>c.domainId==='west').length,50);
  assert.equal(selected.registry.chunks.filter(c=>c.domainId==='town').length,1);

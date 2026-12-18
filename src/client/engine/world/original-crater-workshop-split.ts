@@ -1,4 +1,4 @@
-import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../../../shared/original-crater-workshop-split-pins';
+import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../../../shared/original-crater-workshop-split-r3-pins';
 import type {CompiledRegistry} from './domain-loader';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 type Asset=NonNullable<CompiledRegistry['sharedAssets']>[string];
