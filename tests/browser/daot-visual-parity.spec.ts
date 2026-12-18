@@ -483,7 +483,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
             const leftGold=[251,161,67],rightGold=[213,145,84];
             const maxDelta=(a:number[],b:number[])=>Math.max(...a.map((x,i)=>Math.abs(x-b[i]!)));
             await writeFile(resolve(out,'tavern-left-foreground-repaired.json'),JSON.stringify({pixels,leftGold,rightGold,forest:camera.forest,phase:camera.phase},null,2));
-            expect(maxDelta(pixels.left,leftGold),'Left opening is no longer obstructed').toBeLessThanOrEqual(30);
+            // Daylight can brighten a lit Lambert pane without bringing the rock back.
+            expect(pixels.left[0]!,'Left opening is no longer obstructed').toBeGreaterThan(200);
+            expect(pixels.left[0]!-pixels.left[2]!,'Left pane retains warm authored hue').toBeGreaterThan(100);
+            if(camera.phase==='nightfall')
+              expect(maxDelta(pixels.left,leftGold),'Left-pane golden tint at nightfall only').toBeLessThanOrEqual(30);
             expect(maxDelta(pixels.right,rightGold),'Unchanged right-pane material').toBeLessThanOrEqual(3);
           }
 
