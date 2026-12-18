@@ -2,9 +2,15 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-test('original snowfall submits one real linked draw and hides without changing physics',async({page})=>{
+test('original snowfall submits one real linked draw and hides without changing physics',async({page,context})=>{
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
- const evidence:any={errors:[],console:[],http:[]};
+ const ridge=process.env.UW4_SNOW_RIDGE_WITNESS==='1';
+ const evidence:any={errors:[],console:[],http:[],scope:ridge?'original certified H347 mountain checkpoint, visual only':'ordinary original town entry'};
+ if(ridge){
+  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_REAR_TEST_COOKIE;
+  if(url.hostname!=='127.0.0.1'||!cookie?.startsWith('unwritten_guest_v1='))throw Error('an isolated original mountain foot is required');
+  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
+ }
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('console',m=>{if(m.type()==='error')evidence.console.push(m.text().slice(0,700));});
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url());});
@@ -18,10 +24,10 @@ test('original snowfall submits one real linked draw and hides without changing 
   await page.setViewportSize({width:1280,height:800});
   const backend=process.env.UW4_LIGHTING_BACKEND==='webgpu'?'webgpu':'webgl2';
   await page.goto('/?backend='+backend+'&prewarm=off',{waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const a=await read();return !!(a?.ready&&a.domain==='town'&&a.pose.grounded&&a.weather&&a.flakes>0);},{timeout:55000}).toBe(true);
+  await expect.poll(async()=>{const a=await read();return !!(a?.ready&&a.domain===(ridge?'mountain':'town')&&a.pose.grounded&&(ridge?Math.abs(a.pose.height-347)<.15:a.weather)&&a.flakes>0);},{timeout:55000}).toBe(true);
   evidence.active=await read();expect(evidence.active.backend).toBe(backend);
   expect(evidence.active.flakes).toBeLessThanOrEqual(3160);
-  await page.locator('#app-canvas').screenshot({path:resolve(dir,'original-town-snow-client.png')});
+  await page.locator('#app-canvas').screenshot({path:resolve(dir,ridge?'original-mountain-snow-client.png':'original-town-snow-client.png')});
   // Query the actual linked shader and actual submitted draw. Manually
   // invoking app.render() does not run the host's presentation pass, so
   // don't infer anything from its unreadable default framebuffer.

@@ -130,7 +130,7 @@ const prepare=joinedHost||coreVisual||both||station||hlod||full||process.argv.in
 const fallingSnow=process.argv.includes('--falling-snow');
 const lightReview=fallingSnow||process.argv.includes('--lighting-review')||process.argv.includes('--lighting-day');
 const waterReview=process.argv.includes('--water-bridge-review')||process.argv.includes('--water-bridge-day');
-const reviewPhase=summitWingJourney||craterFixedDay||rearCliff||process.argv.includes('--lighting-day')||process.argv.includes('--water-bridge-day')?.20:.77;
+const reviewPhase=fallingSnow?.77:summitWingJourney||craterFixedDay||rearCliff||process.argv.includes('--lighting-day')||process.argv.includes('--water-bridge-day')?.20:.77;
 const witnessDawn=Date.now()+75000;
 const upperDawn=upperRide?witnessDawn-(Math.ceil((witnessDawn-upperRideWake)/600000)+1)*600000:undefined;
 const reviewSchedule=upperRide||lightReview||waterReview||riverFerry||riverPump||rearCliff||craterFixedDay||summitWingJourney?JSON.stringify({dawnEpoch:upperDawn??(Date.now()-Math.round((riverFerry?1.10:riverPump?.10:reviewPhase)*600000)),beaconOffsetsAfterDusk:Array.from({length:12},(_,i)=>50000+i*11000),cueFreshnessMs:60000}):undefined;
