@@ -2523,7 +2523,8 @@ async function main(): Promise<void> {
         const foot=presence.currentDomain==='summit'&&worldGroundReady&&!presence.legacyTransportLocked?pose:undefined;
         originalSummitWing.update(foot,passportProgress?.snowWingClaimed===true);
         originalSummitLodge.update(foot);
-        originalCloudStamp.update(foot);
+        const cloudFoot=normalMountain&&worldGroundReady&&!presence.legacyTransportLocked&&(presence.currentDomain==='mountain'||presence.currentDomain==='summit')?pose:undefined;
+        originalCloudStamp.update(cloudFoot);
         const t=performance.now();
         if(foot?.grounded&&passportProgress?.snowWingClaimed===undefined&&t>passportReadAt&&Math.abs(foot.height-800)<2&&Math.hypot(foot.east-366.62,foot.north-1692.10)<28){
           passportReadAt=t+5000;passivePassportRead=presence.sendSummitPassport('status');
