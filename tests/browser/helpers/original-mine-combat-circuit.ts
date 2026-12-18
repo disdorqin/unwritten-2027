@@ -1,6 +1,7 @@
 
 import {expect,type Page} from '@playwright/test';
 import {snowSites} from '../../../src/shared/original-mine-encounter-pins';
+import {offeredSnowSite} from '../../../src/client/engine/world/original-r30-snake';
 import {approachOriginalMineSite,type MineRouteAtlas} from './original-mine-combat-atlas';
 import {aimAtOriginalMineCreature} from './original-mine-snow-aim';
 import {planOriginalPumpWalk} from './original-pump-walk';
@@ -24,7 +25,10 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
  const near=async(q:P,r=.2,extent=21)=>{
   const path=await planOriginalPumpWalk(page,q,r,.27,extent,6500,1.25);
   if(!path.length&&far((await o.frame()).pose,q)>r)return false;
-  for(const p of path)await o.walk(p,.085);return true;
+  try{for(const p of path)await o.walk(p,.085);}
+  catch(e){if(!String(e).includes('normal mine walk stopped at'))throw e;
+   await o.save({action:'blocked-approach',goal:q,pose:(await o.frame()).pose,reason:String(e)});return false;}
+  return true;
  };
  async function collect(){
   const start=(await o.frame()).snow??0;
@@ -103,9 +107,10 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
       artHeight:root?.getPosition().y,artEnabled:!!root?.enabled};
     },id)});continue;}
    const inRoom=(list:Actor[])=>list.filter(x=>x.id.startsWith(room+'/')).reduce((n,x)=>n+x.hits,0);
+   const overlappingSite=isSnow(a)?offeredSnowSite({ammo:(await o.frame()).snow??0,gatherSiteIds:new Set(await avail())},(await o.frame()).pose):undefined;
    const prev=inRoom(before);await page.keyboard.press('e');
    progressed=await expect.poll(async()=>inRoom(await actors()),{timeout:2150}).toBeLessThan(prev).then(()=>true,()=>false);
-   await o.save({action:'hit',id,progressed,ammo:(await o.frame()).snow,remaining:inRoom(await actors())});
+   await o.save({action:'hit',id,progressed,overlappingSite,ammo:(await o.frame()).snow,remaining:inRoom(await actors())});
   }
   if(!progressed)throw Error('Native combat did not clear the next real encounter '+id);
  }

@@ -68,7 +68,7 @@ import {upperSite,repairStep,upperRepairAnchors} from './world/upper-cable-affor
  * mobile parity or G2 completeness. Those gates need the real world + devices.
  */
 import {activeGameplayLink,confirmedCabinView,firstWorldFrame} from './rendering/first-world-frame';
-import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Vec3 } from 'playcanvas';
+import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Ray, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
 import {createOriginalTownLightTrail} from './world/original-town-light-trail';
@@ -1512,14 +1512,17 @@ async function main(): Promise<void> {
       const h=terrain??(row?row[2]/100:undefined);
       return h===undefined?{}:{a,h};
     };
-    const snakeOffer=()=>{
+    const snowActionRay=new Ray();
+    const snakeOffer=(aimedSnowOnly=false)=>{
       if(presence.currentDomain!=='underground/mine'||!presence.originalSnakeViews.length)return;
       const p=sim.pose;
       if(!p.grounded||certifiedPortalFoot('underground/mine',p)===undefined)return;
+      if(aimedSnowOnly)snowActionRay.set(camera.getPosition(),camera.forward);
       return originalCreatureIds.find(id=>{
         const {a,h}=nearbySnake(id),snow=meleeSpecies(id)==='snow-clump';if(!a||!(snow?(presence.originalSnow?.ammo??0)>0:a.pickaxe)||!a.hits||h===undefined||!snakeArt.get(id)?.visible())return false;
         const de=a.east-p.east,dn=a.north-p.north,d=Math.hypot(de,dn);
-        return d<=(snow?9:2.2)&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
+        return d<=(snow?9:2.2)&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32)&&
+          (!aimedSnowOnly||snow&&snakeArt.get(id)?.aimed(snowActionRay));
       });
     };
     const deepOffer=(dispatch=false)=>{
@@ -1544,6 +1547,12 @@ async function main(): Promise<void> {
       if(!sim.pose.grounded||presence.currentDomain!=='underground/mine'||!certifiedPortalFoot('underground/mine',sim.pose))return;
       if(!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-mine-snow-sources.scene'))return;
       return offeredSnowSite(presence.originalSnow,sim.pose);
+    };
+    // Do not let a snow source override the aimed live creature when the
+    // player already has ammunition. Ground aim still offers gathering.
+    const mineEncounterOffer=()=>{
+      const site=snowSiteOffer(),creature=snakeOffer(!!site);
+      return creature?{creature}:site?{site}:undefined;
     };
     const minePickaxeOffer=()=>{
       const site=presence.undergroundPickaxeOffer,p=sim.pose;
@@ -1647,8 +1656,8 @@ async function main(): Promise<void> {
       }
       const deep=deepOffer(true);if(deep){if(!presence.requestUndergroundDeepGameplay(deep.intent))say(state,'地下操作未受理。');return true;}
       const lever=crystalWinchOffer();if(lever?.stage==='closed'&&lever.cleared){presence.requestOriginalCrystalWinch();return true;}
-      const site=snowSiteOffer();if(site){presence.requestMineSnow({action:'snow-combat',operation:'gather',siteId:site});return true;}
-      const snake=snakeOffer();if(snake){const f=camera.forward;const sent=meleeSpecies(snake)==='snow-clump'?presence.requestMineSnow({action:'snow-combat',operation:'throw',direction:{east:f.x,north:-f.z,height:f.y}}):presence.requestOriginalSnake(snake);if(!sent)say(state,"原矿井攻击未发送。");return true;}
+      const mineEncounter=mineEncounterOffer(),site=mineEncounter?.site;if(site){presence.requestMineSnow({action:'snow-combat',operation:'gather',siteId:site});return true;}
+      const snake=mineEncounter?.creature;if(snake){const f=camera.forward;const sent=meleeSpecies(snake)==='snow-clump'?presence.requestMineSnow({action:'snow-combat',operation:'throw',direction:{east:f.x,north:-f.z,height:f.y}}):presence.requestOriginalSnake(snake);if(!sent)say(state,"原矿井攻击未发送。");return true;}
       const mineral=mineOreOffer();
       if(mineral){
         if(!presence.requestOriginalOre(mineral))say(state,'矿石操作未发送。');
@@ -2478,7 +2487,8 @@ async function main(): Promise<void> {
           for(const v of snakeArt.values())v.show(undefined);
         }
         const deep=canInteract?deepOffer():undefined;
-        const lever=canInteract&&crystalWinchOffer(),snowSite=canInteract&&snowSiteOffer(),creature=canInteract&&snakeOffer();
+        const lever=canInteract&&crystalWinchOffer(),mineEncounter=canInteract?mineEncounterOffer():undefined;
+        const snowSite=mineEncounter?.site,creature=mineEncounter?.creature;
         const mineral = canInteract?mineOreOffer():undefined;
         const starportAction=canInteract?departureFromStarport():undefined;
         const part = canInteract?starportPart():undefined;
