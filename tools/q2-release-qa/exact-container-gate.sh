@@ -13,7 +13,7 @@ cid=
 clean(){ [[ -z $cid ]] || docker rm -f "$cid" >/dev/null; }
 trap clean EXIT
 for mode in off on; do
- cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE="$mode" "$iid")
+ cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE="$mode" -e UW4_ORIGINAL_TOUR=on "$iid")
  for i in {1..120}; do
    read -r active state < <(docker inspect -f '{{.State.Running}} {{.State.Health.Status}}' "$cid")
    [[ $state != healthy ]] || break
@@ -23,6 +23,8 @@ for mode in off on; do
  [[ $(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$cid") == "$sha" ]]
  docker exec "$cid" node -e 'if(process.versions.node!=="22.22.0"||process.getuid()===0) process.exit(1);console.log(process.version,process.getuid())'
  docker exec "$cid" node tools/verify-v4-package.mjs --image
+ # Static rail bytes can pass even with the original rail authority switched off.
+ docker exec "$cid" node -e 'fetch("http://127.0.0.1:"+process.env.PRESENCE_PORT+"/vertical-slice/original-tour-mode.json",{redirect:"error",signal:AbortSignal.timeout(5000)}).then(async r=>{if(!r.ok||r.headers.get("cache-control")!=="no-store"||(await r.json()).enabled!==true)throw Error("original railway authority is not active")}).catch(e=>{console.error(e);process.exitCode=1})'
  printf 'PASS mode=%s SHA=%s image=%s\n' "$mode" "$sha" "$iid"
  clean; cid=
 done
