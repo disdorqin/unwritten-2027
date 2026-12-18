@@ -64,6 +64,7 @@ if(cableRepairResume&&(!['--mountain-approach','--mountain-staged','--mountain-c
 const surveyReturn=process.argv.includes('--resume-cable-after-seam');
 const surveyRoad=process.argv.includes('--resume-cable-weight-road');
 const frontFullRide=process.argv.includes('--front-full-line-ordinary');
+let frontRideWakeEpoch;
 if(frontFullRide&&!surveyRoad)throw Error('full front ride requires the original accepted middle approach');
 const surveyNext=process.argv.includes('--resume-cable-next-corner');
 const surveyWitness=surveyRoad||surveyReturn||surveyNext||process.argv.includes('--resume-cable-survey-witness');
@@ -73,6 +74,10 @@ if(surveyWitness){
  const stored=await readFile(source), sha=createHash('sha256').update(stored).digest('hex');
  const verified=frontFullRide?'0f71b5ef0470cb3c909374ca8d29a5b4ea79e74e709d7c2c23aee897bec3a846':'9a1c4015b59401cb6ac003b5d709fb2b9fac6329cd4c82b7fd01510661f3f776';
  if(sha!==verified)throw Error('prior real cable witness bytes differ');
+ if(frontFullRide){
+  frontRideWakeEpoch=JSON.parse(stored).lines[1].wokeAt;
+  if(!Number.isSafeInteger(frontRideWakeEpoch)||frontRideWakeEpoch>=Date.now())throw Error('invalid historical cable wake');
+ }
  await mkdir(ledger,{recursive:true});
  await writeFile(join(ledger,'cable-lines-v1.json'),stored,{flag:'wx'});
 }
@@ -110,9 +115,12 @@ const prepare=joinedHost||coreVisual||both||station||hlod||full||process.argv.in
 const lightReview=process.argv.includes('--lighting-review')||process.argv.includes('--lighting-day');
 const waterReview=process.argv.includes('--water-bridge-review')||process.argv.includes('--water-bridge-day');
 const reviewPhase=process.argv.includes('--lighting-day')||process.argv.includes('--water-bridge-day')?.20:.77;
-// Keep the original clock moving at normal speed and start this isolated witness near dawn.
-// The unmodified authoritative cable save predates the run by more than a day.
-const rideDawn=frontFullRide ? Date.now()-3_600_000 : undefined;
+// Preserve the exact repair history and normal clock speed. The calendar
+// origin has to predate the historical wake (the service correctly refuses
+// an older wake), not simply be one wall-clock hour before the new witness.
+const cableWitnessNow=frontFullRide?Date.now():undefined;
+const rideDawn=cableWitnessNow===undefined?undefined:
+  cableWitnessNow-(Math.ceil((cableWitnessNow-frontRideWakeEpoch)/600_000)+1)*600_000;
 const reviewSchedule=frontFullRide||lightReview||waterReview||riverFerry||riverPump?JSON.stringify({dawnEpoch:rideDawn??(Date.now()-Math.round((riverFerry?1.10:riverPump?.10:reviewPhase)*600000)),beaconOffsetsAfterDusk:Array.from({length:12},(_,i)=>50000+i*11000),cueFreshnessMs:60000}):undefined;
 const env = {...process.env,...(reviewSchedule?{TOWN_NIGHT_SCHEDULE:reviewSchedule}:{}), UW4_ORIGINAL_TOUR:process.argv.includes('--original-tour')?'on':'off', UW4_CANDIDATE_OFFICE:officeRuntime?'on':'off', UW4_CANDIDATE_LEGACY_FINAL:mirrorRuntime?'on':'off', PRESENCE_CANDIDATE_MOTION:process.env.PRESENCE_CANDIDATE_MOTION??(prepare&&!mountedPrepare?'off':'on'), UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_STATION_EXACT:exactStation?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_CANDIDATE_JOINED:joinedHost?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
