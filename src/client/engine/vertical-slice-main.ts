@@ -133,6 +133,7 @@ import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
 import {createOriginalFrontRopes} from './world/original-front-ropes';
+import {createOriginalFarCableTowers} from './world/original-far-cable-towers';
 import {createOriginalTownStampMarkers} from './world/original-town-stamp-markers';
 import {createOriginalTavernNpc} from './world/original-town-npc';
 import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
@@ -552,6 +553,10 @@ async function main(): Promise<void> {
     host.deferCleanup(originalPlazaScenery.destroy);
     let frontSurveyRopes:ReturnType<typeof createOriginalFrontRopes>|undefined,frontSurveyRopesFailed=false;
     host.deferCleanup(()=>frontSurveyRopes?.destroy());
+    const farCableTowers=createOriginalFarCableTowers(host.app.root,containers,e=>say(state,'原前山远景塔架未就绪：'+String(e)));
+    host.deferCleanup(farCableTowers.dispose);
+    // Original 64m cell centers; 150m is the authored far threshold.
+    const farCableCells=[[352,608],[352,672],[544,352],[480,352],[480,416],[480,480],[416,544]] as const;
     // C-A: original 3.6 tavern roles as one pure-visual V (no S, no actor system).
     const originalTavernNpc=createOriginalTavernNpc(host.app);
     host.deferCleanup(originalTavernNpc.destroy);
@@ -2437,6 +2442,8 @@ async function main(): Promise<void> {
         try{frontSurveyRopes=createOriginalFrontRopes(host.app);}catch(e){frontSurveyRopesFailed=true;say(state,'原前山缆线显示未就绪：'+String(e));}
       }
       frontSurveyRopes?.setVisible(showSurveyRopes);
+      const towerEye=camera.getPosition();
+      farCableTowers.update(showSurveyRopes&&farCableCells.every(([e,n])=>(towerEye.x-e)**2+(towerEye.z+n)**2>=150**2));
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
