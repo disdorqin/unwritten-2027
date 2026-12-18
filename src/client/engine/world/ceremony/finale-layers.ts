@@ -67,8 +67,8 @@ export function makeFinaleLayerBursts(groundHeightAt: (east: number, north: numb
   for (let i = 0, t = 1.18; t < 28.2; i++, t += 1.12) {
     const left = s.fountain[i % s.fountain.length]!;
     const right = s.fountain[(i + 2) % s.fountain.length]!;
-    add('fountain', left, t, i, rad(i % 2 ? 250 : 110), rad(104), 48, 3, 3.35, .07, 'S', 'willow', 14);
-    add('fountain', right, t + .16, i + 1, rad(i % 2 ? 70 : 290), rad(104), 48, 3, 3.35, .07, 'S', 'willow', 14);
+    add('fountain', left, t, i, rad(i % 2 ? 250 : 110), rad(104), 64, 4, 3.35, .065, 'S', 'willow', 14);
+    add('fountain', right, t + .16, i + 1, rad(i % 2 ? 70 : 290), rad(104), 64, 4, 3.35, .065, 'S', 'willow', 14);
   }
 
   // Roofline fans sweep in opposing directions, a middle-distance bridge between
@@ -76,8 +76,8 @@ export function makeFinaleLayerBursts(groundHeightAt: (east: number, north: numb
   for (let i = 0, t = 1.42; t < 29.3; i++, t += 1.62) {
     const a = s.roof[i % s.roof.length]!, b = s.roof[(i + 4) % s.roof.length]!;
     const angle = rad(i * 47 + 18);
-    add('roof-fan', a, t, i + 31, angle, rad(74), 68, 2, 2.8, .055, 'M', 'chrysanthemum', 21);
-    add('roof-fan', b, t + .14, i + 47, angle + Math.PI, rad(74), 68, 2, 2.8, .055, 'M', 'ring', 21);
+    add('roof-fan', a, t, i + 31, angle, rad(74), 84, 3, 2.8, .05, 'M', 'chrysanthemum', 21);
+    add('roof-fan', b, t + .14, i + 47, angle + Math.PI, rad(74), 84, 3, 2.8, .05, 'M', 'ring', 21);
   }
 
   // High shells form the readable colored canopy. The stagger leaves dark gaps
@@ -87,15 +87,19 @@ export function makeFinaleLayerBursts(groundHeightAt: (east: number, north: numb
   highTimes.forEach((t, i) => {
     const site = s.sky[(i * 5 + 3) % s.sky.length]!;
     const shape = i % 4 === 0 ? 'double-ring' : i % 3 === 0 ? 'chrysanthemum' : 'peony';
-    add('sky-flower', site, t, i + 79, rad(i * 31), Math.PI * 2, 192, 3, 2.8, .065,
+    add('sky-flower', site, t, i + 79, rad(i * 31), Math.PI * 2, 224, 4, 2.8, .06,
       i > 11 && i % 2 ? 'XL' : 'L', shape, i % 3 === 0 ? 37 : 31);
+    // Timed micro-shells crack from the large flower's core about a second
+    // later: visible second-stage break-up, not merely denser simultaneous dots.
+    if (i % 2 === 0) add('sky-flower', site, t + 1.08, i + 157, rad(i * 31 + 11), Math.PI * 2,
+      48, 2, 1.65, .045, 'S', 'double-ring', 12);
   });
 
   // Delayed mountain-side willow begins at +8 and reaches behind the audience by
   // +14; slow gravity and a longer echo chain create the gold rain finale.
   for (let i = 0, t = 8.25; t < 29.1; i++, t += 2.05) {
     const site = s.mountain[(i * 5 + 1) % s.mountain.length]!;
-    add('mountain-willow', site, t, i + 113, rad(i * 71), Math.PI * 2, 84, 4, 4.15, .105,
+    add('mountain-willow', site, t, i + 113, rad(i * 71), Math.PI * 2, 96, 5, 4.15, .095,
       i % 3 === 0 ? 'L' : 'M', i % 2 ? 'willow' : 'brocade', 34 + (i % 3) * 3);
   }
 
