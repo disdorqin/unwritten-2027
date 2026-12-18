@@ -11,13 +11,52 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:origin.origin,httpOnly:true,sameSite:'Lax'}]);
  const errors:string[]=[],http:string[]=[],resources:string[]=[];
- let observation:unknown,cloudObservation:unknown,skyObservation:unknown;
+ let observation:unknown,cloudObservation:unknown,skyObservation:unknown,turnObservation:unknown;
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('response',r=>{const u=new URL(r.url());if(r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))http.push(r.status()+' '+u.pathname);if(/q1-crater|workshop-split/.test(u.pathname)&&u.pathname.endsWith('.glb'))resources.push(u.pathname);});
  await page.setViewportSize({width:1280,height:800});
  const clouds=process.env.UW4_CRATER_ORIGINAL_CLOUDS==='1';
- if(clouds)await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
+ const nativeTurn=process.env.UW4_CRATER_NATIVE_TURN==='1';
+ if(clouds||nativeTurn)await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
  await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
+ if(nativeTurn){
+  await expect.poll(()=>page.evaluate(()=>{
+   const s=(window as any).__uw4Slice;
+   return s?.presence.currentDomain==='west'&&s.worldGroundReady&&s.startupViewGate==='released'
+    &&s.sim.pose.grounded&&(s.sampler.latestFrame?.draws??0)>0;
+  }),{timeout:55000}).toBe(true);
+  await page.locator('#app-canvas').click({position:{x:640,y:400}});
+  const mark=()=>page.evaluate(()=>{
+   const w=window as any,app=w.__uw4Slice.host.app;
+   if(w.__reviewTurnObserver)app.off('frameend',w.__reviewTurnObserver);
+   const read=()=>w.__uw4Slice.sim.pose.yaw,active={last:read(),rotation:0};
+   w.__reviewTurn=active;
+   w.__reviewTurnObserver=()=>{const y=read();active.rotation+=Math.atan2(Math.sin(y-active.last),Math.cos(y-active.last));active.last=y;};
+   app.on('frameend',w.__reviewTurnObserver);w.__uw4Perf.reset();
+  });
+  const measure=()=>page.evaluate(()=>{
+   const w=window as any,s=w.__uw4Slice;
+   s.host.app.off('frameend',w.__reviewTurnObserver);delete w.__reviewTurnObserver;
+   return {rotation:w.__reviewTurn.rotation,pose:s.sim.pose,domain:s.presence.currentDomain,perf:w.__uw4Perf.summary()};
+  });
+  const turn=async()=>{
+   await mark();
+   for(let i=0;i<7;i++){
+    await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(191,400,{steps:8});await page.mouse.up();
+    await page.waitForTimeout(50);
+   }
+   await page.waitForTimeout(1000);
+   const result=await measure();
+   expect(result.domain).toBe('west');expect(result.pose.grounded).toBe(true);
+   expect(Math.abs(result.rotation)).toBeGreaterThan(6.1);
+   expect(result.perf.q2.frame.active.frames).toBeGreaterThan(24);
+   return result;
+  };
+  const first=await turn(),repeat=await turn();
+  await mark();await page.waitForTimeout(3500);const idle=await measure();
+  turnObservation={scope:'Real desktop input at a previously accepted crater foot; not mobile hardware. No screenshots or probing inside sampling windows; all frame tails retained.',first,repeat,idle};
+  await writeFile(resolve(evidence,'crater-native-turn.json'),JSON.stringify(turnObservation,null,2));
+ }
  const collect=()=>page.evaluate(async()=>{
   const s=(window as any).__uw4Slice;
   if(!s||s.presence.currentDomain!=='west'||s.startupViewGate!=='released'||!s.worldGroundReady||!s.sim.pose.grounded)return;
@@ -193,6 +232,6 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10),shadowLights:(window as any).__craterShadowAuditCount,visible:[...map].sort((a,b)=>b[1].maximum-a[1].maximum).slice(0,40)};}).catch(()=>null);
   await mkdir(evidence,{recursive:true});
   await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')}).catch(()=>{});
-  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,cloudObservation,skyObservation,resources,errors,http},null,2));
+  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,cloudObservation,skyObservation,turnObservation,resources,errors,http},null,2));
  }
 });
