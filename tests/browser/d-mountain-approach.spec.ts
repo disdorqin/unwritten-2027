@@ -1,7 +1,8 @@
+import {originalFrontRepairAnchors} from '../../src/shared/original-front-repair-anchors';
 /** Normal entrance and original mountain station approach. Actual browser
  * input only; A* reads mounted S/body/grade to choose legal walking aims. */
 import {test,expect} from '@playwright/test';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {resolve} from 'node:path';
@@ -13,6 +14,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  const surveyWitness=process.env.UW4_CABLE_SURVEY_WITNESS==='1';
  const surveyNext=process.env.UW4_CABLE_SURVEY_NEXT==='1';
  const surveyReturn=process.env.UW4_CABLE_SURVEY_RETURN==='1';
+ const surveyRoad=process.env.UW4_CABLE_SURVEY_ROAD==='1';
  const fixtureCookie=seamCookie??dockCookie??resumeCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
@@ -284,7 +286,9 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   // connection to the base. Reuse the existing mounted-support planner to
   // find a legal approach, and report failure rather than inject a foot.
   console.log('D_MOUNTAIN_WEIGHTS wheel-to-middle start');
-  if(viaSurvey){
+  if(surveyRoad){
+   evidence.weightApproach={scope:'fresh guest at the server-persisted middle approach, preserving the original shared cable save',road:await read()};
+  }else if(viaSurvey){
    const arrived=await walkSurveyToMiddle();
    evidence.weightApproach.road=arrived;
   }else{
@@ -302,17 +306,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     expect(Math.hypot(at.pose.east-anchor.east,at.pose.north-anchor.north)).toBeLessThan(.35);
     return at;
   };
-  // Keep live UI anchor coordinates single-sourced without importing the
-  // browser-only host module (native Playwright Node cannot load its JSON).
-  const source=await readFile('src/client/engine/world/mounted-mountain-route.ts','utf8');
-  const anchors=source.split('export const originalFrontRepairAnchors=Object.freeze({')[1]?.split('});')[0]??'';
-  const anchor=(id:'weightTower'|'weightFrame')=>{
-    const line=anchors.split('\n').find(row=>row.trimStart().startsWith(id+':'))??'';
-    const parts=line.match(/east:\s*([\d.]+),\s*north:\s*([\d.]+)/);
-    if(!parts)throw Error('installed anchor unavailable: '+id);
-    return {east:Number(parts[1]),north:Number(parts[2])};
-  };
-  const weightTower=anchor('weightTower'),weightFrame=anchor('weightFrame');
+  const {weightTower,weightFrame}=originalFrontRepairAnchors;
   const button=page.locator('#scene-interact');
   evidence.weightApproach.tower=await go(weightTower);
   await expect(button).toContainText('取下配重');
@@ -397,7 +391,8 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.start=await read();
   if(surveyWitness){
-   const checkpoint=surveyReturn?{domain:'town',foot:{east:508.99,north:534.05,height:143.1}}:
+   const checkpoint=surveyRoad?{domain:'town',foot:{east:439.98,north:515.98,height:140}}:
+    surveyReturn?{domain:'town',foot:{east:508.99,north:534.05,height:143.1}}:
     {domain:'mountain',foot:surveyNext?{east:478.72,north:744.5,height:69.55}:{east:491.38,north:751.62,height:56.52}};
    expect(evidence.start.restoreJoin).toMatchObject({restored:true,...checkpoint});
    const line=await page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));

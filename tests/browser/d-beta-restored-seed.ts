@@ -25,6 +25,7 @@ try{
  if(process.argv[3]==='--rail-return-stop')foot={east:338.25,north:242.5,height:25.76,yaw:6.241192583111217};
  const surveyNext=process.argv[3]==='--survey-next-corner';
  const surveyReturn=process.argv[3]==='--survey-after-seam';
+ const surveyRoad=process.argv[3]==='--survey-weight-road';
  const surveyCorner=surveyNext||process.argv[3]==='--survey-failed-corner';
  if(surveyCorner)foot={east:491.38,north:751.62,height:56.52,yaw:4.576823428255296};
  if(surveyNext){
@@ -35,11 +36,14 @@ try{
   foot=checkpoint.foot;
  }
 
- if(surveyReturn){
-  const saved=readFileSync(resolve(scratch,'..','run-9afab1a17be7457c8f13af401f2143e6','guest-ledger','d6414a9354638fc51cfb9bdb006dcea2ae879cb6f6fbc9e64a25c3efa066519b.json'));
-  assert.equal(digestCheckpoint('sha256').update(saved).digest('hex'),'fe7d7332c2e8ab98120842a6091ecff883f8b3ce90d2e0e537f415b70a24ca22');
+ if(surveyReturn||surveyRoad){
+  const previous=surveyRoad?
+   {run:'run-b7ab22de08884ad09073763742b65cef',filename:'c28c5c271007e9cc9b31864aa13d2160a0ba2dbf0867751f3055d7401f7c9646.json',sha:'ed6682a68f4203ca0d735bcf31e20d88ce90cefa6114b6f5e339e6a25e17b3b8',revision:0}:
+   {run:'run-9afab1a17be7457c8f13af401f2143e6',filename:'d6414a9354638fc51cfb9bdb006dcea2ae879cb6f6fbc9e64a25c3efa066519b.json',sha:'fe7d7332c2e8ab98120842a6091ecff883f8b3ce90d2e0e537f415b70a24ca22',revision:2};
+  const saved=readFileSync(resolve(scratch,'..',previous.run,'guest-ledger',previous.filename));
+  assert.equal(digestCheckpoint('sha256').update(saved).digest('hex'),previous.sha);
   const checkpoint=JSON.parse(saved.toString('utf8')).checkpoint;
-  assert.equal(checkpoint.domain,'town');assert.equal(checkpoint.revision,2);
+  assert.equal(checkpoint.domain,'town');assert.equal(checkpoint.revision,previous.revision);
   foot=checkpoint.foot;
  }
  const dock=process.argv[3]==='--town-dock-restore';
