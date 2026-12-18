@@ -75,9 +75,11 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    scope=s.loader.getSpatialScopeAt(d,p.east,p.north,p.height),
    light=app.root.findByName('original-town-directional-key'),camera=app.root.findByName('slice:camera');
   const vec=(v:any)=>v?[v.x,v.y,v.z]:null,rgb=(v:any)=>v?[v.r,v.g,v.b]:null;
+  const gallery=app.root.findByName('original-mine-gallery-first-frame');
+  const galleryDraws=gallery?.findComponents('render').flatMap((r:any)=>r.meshInstances.map((m:any)=>({count:m.instancingData?.count??0,visible:!!m.visibleThisFrame})))??[];
   const rawKey={enabled:light?.enabled??null,power:light?.light?.intensity??null,
    color:rgb(light?.light?.color),position:vec(light?.getPosition()),axis:vec(light?.up),transform:vec(light?.getEulerAngles())};
-  return {domain:d,rev:s.presence.domainRevisionValue,sessionId:s.presence.id??null,navEpoch:performance.timeOrigin,
+  return {gallery:galleryDraws,domain:d,rev:s.presence.domainRevisionValue,sessionId:s.presence.id??null,navEpoch:performance.timeOrigin,
    status:s.presence.currentStatus,env:{epochMs:env?.epochMs??null,dawnEpoch:env?.dawnEpoch??null,weather:env?.weather??null},
    // A disabled key is not submitted to rendering. Its raw stored settings
    // remain in evidence, but its actual contribution is explicitly zero.
@@ -112,7 +114,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
     x.owner==='mounted'&&x.bed?.id.startsWith('original-first-bed:')&&x.source&&x.candidate===on&&x.source.visible!==on;
    const liveRig=matchLiveRig(x,rigHost);
    const settled=atBed&&x.streamedDomain===bed.domainId&&x.worldGroundReady&&!x.pendingWorkset&&
-    x.neighbors.every((v:any)=>v.state==='mounted')&&liveRig;
+    x.neighbors.every((v:any)=>v.state==='mounted')&&x.gallery.length===3&&liveRig;
    const signature=settled?JSON.stringify({phase:liveRig.phaseName,day:liveRig.dayIndex,dawn:liveRig.dawnEpoch,
     weatherSince:liveRig.weatherSince,scope:x.scope,neighbors:x.neighbors,
     camera:x.camera,bed:x.bed,candidate:x.candidate}):'';
@@ -124,6 +126,8 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
   },{timeout:50000,intervals:[70],message:'eight real settled mine samples, complete first-bed workset and clock-authenticated production rig'}).toBe(samples);
   const x=await read();
   if(!x?.source)throw new Error('mine rock source disappeared before settled capture');
+  expect(x.gallery.map((d:any)=>d.count).sort((a:number,b:number)=>a-b)).toEqual([3,10,23]);
+  expect(x.gallery.some((d:any)=>d.visible),'actual camera sees the authored frame draw').toBe(true);
   expect(x.locked).toBe(false);
   expect(x.receipt).toBeNull();
   expect(x.trip).toBeNull();

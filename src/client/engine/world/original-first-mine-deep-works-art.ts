@@ -3,12 +3,16 @@
  * passage/S already owns these fixtures; no extra collision or authority. */
 import {Entity,Mesh,MeshInstance,StandardMaterial,Texture,PIXELFORMAT_SRGBA8,FILTER_NEAREST,ADDRESS_CLAMP_TO_EDGE,VertexBuffer,VertexFormat,BoundingBox,Vec3,type Application} from 'playcanvas';
 import {originalDeepWorkParts,originalDeepWorkFamilies,originalDeepWorkPixels,originalDeepWorkBox} from './original-first-mine-deep-works-data';
+import {originalMineGalleryFramePin} from '../../../shared/original-mine-production-rock-pin';
+import {createPinnedHorizonVisual,type PinnedHorizonPool} from './pinned-horizon-visual';
 export const originalMineCutRoot='original-lower-return-mine-cut.scene';
 export const originalMineCutMatrix=[.20612852522940506,0,-.9785249261448328,0,0,1,0,0,.9785249261448328,0,.20612852522940506,0,-120.95704985228967,0,-189.4122570504588,1] as const;
-export function createOriginalFirstMineDeepWorksArt(app:Application){
+export function createOriginalFirstMineDeepWorksArt(app:Application,gallery?:{pool:PinnedHorizonPool;error:(e:unknown)=>void}){
  let source:Entity|undefined,root:Entity|undefined,mesh:Mesh|undefined,disposed=false;
  let materials:StandardMaterial[]=[],textures:Texture[]=[],parts=0;
+ let firstFrame:ReturnType<typeof createPinnedHorizonVisual>|undefined;
  function clear(){
+  firstFrame?.dispose();firstFrame=undefined;
   root?.destroy();root=undefined;source=undefined;parts=0;
   if(mesh){mesh.decRefCount();if(!mesh.refCount)mesh.destroy();mesh=undefined;}
   for(const m of materials)m.destroy();materials=[];
@@ -48,7 +52,11 @@ export function createOriginalFirstMineDeepWorksArt(app:Application){
     }catch(err){e.destroy();if(app.graphicsDevice.buffers.has(vb))vb.destroy();throw err;}
    }
    frame.addChild(candidate);source=next;root=candidate;
+   if(gallery){
+    const p=originalMineGalleryFramePin;
+    firstFrame=createPinnedHorizonVisual(frame,gallery.pool,{assetId:'original-mine-gallery-first-frame',uri:p.uri,contentHash:p.sha256,byteLength:p.bytes,verifiedPins:[p]},gallery.error);
+   }
   }catch(e){candidate.destroy();clear();throw e;}
  }
- return {attach,stats:()=>({parts,draws:root?.children.length??0,textures:textures.length,instanceBytes:parts*64}),destroy(){if(disposed)return;clear();disposed=true;}};
+ return {attach,updateFirstFrame(active:boolean){firstFrame?.update(active);},stats:()=>({parts,draws:root?.children.length??0,textures:textures.length,instanceBytes:parts*64}),destroy(){if(disposed)return;clear();disposed=true;}};
 }

@@ -111,6 +111,10 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   }
   const mineRock='/models/world-v4/legacy/original-mine-production-rock-r1/rock.glb';
   await exact(mineRock,/^model\/gltf-binary\b/i,source('public'+mineRock),/^no-cache$/);
+  const galleryFrame='/models/world-v4/legacy/original-mine-production-rock-r1/gallery-frame.glb';
+  const galleryFrameBytes=source('public'+galleryFrame);
+  assert.equal(galleryFrameBytes.length,11720);assert.equal(sha256(galleryFrameBytes),'76ecba3ed239009c863232c272bc8a4ccb88aecd1df90443f0a7b3d7df64cd43');
+  await exact(galleryFrame,/^model\/gltf-binary\b/i,galleryFrameBytes,/^no-cache$/);
   const upperBase='/models/world-v4/legacy/original-upper-tile-r1/',upper=upperBase+'manifest.json';
   const upperBytes=source('public'+upper),cut=JSON.parse(upperBytes);
   const cutNames=['0.-1.collision.json',...[0,1,2].map(i=>'q1-crater.0.-1.lod'+i+'.glb')];

@@ -429,7 +429,7 @@ async function main(): Promise<void> {
     const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
     const originalTownClouds=createOriginalTownClouds(host.app);
     host.deferCleanup(originalTownClouds.destroy);
-    const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
+    const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app,{pool:containers,error:e=>say(state,'原矿井首道拱架未就绪：'+String(e))});
     host.deferCleanup(originalDeepWorksArt.destroy);
     let deepWorksRoot:Entity|undefined;
     let mineRockOwner:Entity|undefined,mineRockAbort:AbortController|undefined;
@@ -2471,6 +2471,7 @@ async function main(): Promise<void> {
         deepWorksRoot=nextDeepWorksRoot;
         try{originalDeepWorksArt.attach(deepWorksRoot);}catch(e){say(state,'原矿井深作区纹理恢复失败：'+String(e));}
       }
+      originalDeepWorksArt.updateFirstFrame(!!nextDeepWorksRoot&&worldGroundReady&&!document.hidden&&!recoveringAuthority);
       const nextMineRock=mineRockProof&&worldGroundReady&&!document.hidden&&!recoveringAuthority?nextDeepWorksRoot:undefined;
       if(nextMineRock!==mineRockOwner){
         mineRockAbort?.abort();mineRockOwner=nextMineRock;
