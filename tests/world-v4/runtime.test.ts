@@ -2070,6 +2070,32 @@ test('P0 bounded independent chunk mounts let certified birth commit despite a f
   d.loader.exitDomain('town');assert.equal(d.support.size,0,'domain cancellation releases all committed S leases');
 });
 
+test('scenic hint changes only background mount order without forcing residency', async () => {
+  const d=makeDeps({maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,requireCompleteChunks:new Set(['town-street'])});
+  const base=miniRegistry({collisionUri:'collision/birth.json'}).chunks[0]!;
+  const chunks=[
+    ['town-street',base.bounds],
+    ['town-core-town-fill-east',{min:[335,465,0],max:[400,530,50]}],
+    ['town-skyline',{min:[430,465,0],max:[500,530,50]}],
+  ].map(([id,bounds])=>{
+    const c=structuredClone(base);
+    c.chunkId=id as string;
+    c.bounds=bounds as typeof c.bounds;
+    c.instances[0]!.chunkId=c.chunkId;
+    c.instances[0]!.instanceId=c.chunkId+'.i01';
+    return c;
+  });
+  d.loader.index({schemaVersion:1,domainId:'town',chunks});
+  const mounts:string[]=[];
+  d.loader.mountChunk=async chunkId=>{mounts.push(chunkId);return d.loader.report().chunks.find(c=>c.chunkId===chunkId)!;};
+  const foot={east:240,north:470},activeDomains=new Set(['town']);
+  await d.loader.updateFromFoot(foot,{activeDomains,firstBackgroundChunkId:'town-skyline'});
+  assert.deepEqual(mounts,['town-street','town-skyline']);
+  mounts.length=0;
+  await d.loader.updateFromFoot(foot,{activeDomains,firstBackgroundChunkId:'other-domain'});
+  assert.deepEqual(mounts,['town-street','town-core-town-fill-east']);
+});
+
 test('stream cancellation checks only pending mounts and preserves predicted and protected coverage', async () => {
   const near={east:240,north:470},far={east:4e9,north:470};
   for(const mode of ['predicted','protected','obsolete','inactive'] as const){

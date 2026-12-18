@@ -2239,6 +2239,8 @@ async function main(): Promise<void> {
         const streamUpdate = loader.updateFromFoot(streamFoot, {
           activeDomains: state.domainWorksets.activeDomains(domain),
           domainFeet: state.domainWorksets.domainFeet(domain, streamFoot),
+          firstBackgroundChunkId:legacyFinal&&domain==='town'&&state.startupViewGate==='released'&&worldGroundReady&&
+            !loader.getSlot('town-skyline')?.mounted?'town-skyline':undefined,
           predictedFeet: [{ domainId: domain, ...predicted },
             ...(followsCabin?[{domainId:domain,...pose}]:transportPrediction?[transportPrediction]:[])],
           // The existing residency index already honours this set when it

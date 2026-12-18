@@ -166,6 +166,8 @@ export interface DomainStreamRequest {
   domainFeet?: ReadonlyMap<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   protectedChunkIds?: ReadonlySet<string>;
+  /** Prefer one already-desired scenic chunk, below all required foot coverage. */
+  firstBackgroundChunkId?: string;
 }
 
 interface StagedTier {
@@ -1593,7 +1595,13 @@ export class DomainLoader {
       if(victim){this.unmountChunk(victim.chunk.chunkId);retired=true}
     }
     const capacity=Math.max(0,this.maxConcurrentChunkMounts-this.pendingMounts.size);
-    const mounts=retired||capacity===0?[]:candidates.filter(fits).slice(0,capacity);
+    const mountQueue=retired||capacity===0?[]:candidates.filter(fits);
+    if(request.firstBackgroundChunkId&&currentDesired.has(request.firstBackgroundChunkId)){
+      const firstBackground=mountQueue.findIndex(p=>!protectedIds.has(p.chunkId)&&!this.deps.requireCompleteChunks?.has(p.chunkId));
+      const preferred=mountQueue.findIndex(p=>p.chunkId===request.firstBackgroundChunkId);
+      if(firstBackground>=0&&preferred>firstBackground)mountQueue.splice(firstBackground,0,...mountQueue.splice(preferred,1));
+    }
+    const mounts=mountQueue.slice(0,capacity);
     if (mounts.length) {
       const tasks=mounts.map(mount=>[mount,this.mountChunk(mount.chunkId,{
         lod:visualLod(mount),predicted:predictedOnly(mount.chunkId),
