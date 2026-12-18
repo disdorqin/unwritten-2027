@@ -1,6 +1,6 @@
 // Optional test-only capture. Use the host's actual samples, retain all >100ms
 // ticks, and annotate overlap without subtracting diagnostic/harness time.
-export function installCraterTimeline() {
+export function installCraterTimeline(minimumTailMs=100) {
  const w=window as any, rows:any[]=[], tasks:any[]=[], spans:any[]=[];
  const supported=typeof PerformanceObserver==='function'?PerformanceObserver.supportedEntryTypes:[];
  const kind=['long-animation-frame','longtask'].find(k=>supported.includes(k));
@@ -19,12 +19,12 @@ export function installCraterTimeline() {
  const observer=kind?new PerformanceObserver(l=>collect(l.getEntries())):null;
  if(kind)observer!.observe({type:kind,buffered:true});
  const sample=()=>{const s=w.__uw4Slice,f=s?.sampler.latestFrame;if(!f||f===seen)return;
-   seen=f;if(f.frameMs>100)push(rows,{id:f.frame,phase:f.phase,t:f.t,from:last?.t??null,ms:f.frameMs,draws:f.draws,cpuUpdate:f.cpuUpdateMs,cpuRender:f.cpuRenderMs,domain:s.presence?.currentDomain,driverCalls:{...counts}});
+   seen=f;if(f.frameMs>minimumTailMs)push(rows,{id:f.frame,phase:f.phase,t:f.t,from:last?.t??null,ms:f.frameMs,draws:f.draws,cpuUpdate:f.cpuUpdateMs,cpuRender:f.cpuRenderMs,domain:s.presence?.currentDomain,driverCalls:{...counts}});
    for(const k of hooks)counts[k]=0;last=f;};
  const bind=()=>{if(app)return;app=w.__uw4Slice?.host?.app;if(!app){requestAnimationFrame(bind);return;}const device=app.graphicsDevice;
    hook(device?.wgpu,['createShaderModule','createRenderPipeline','createRenderPipelineAsync']);
    hook(device?.wgpu?.queue,['writeBuffer','writeTexture','copyExternalImageToTexture']);
-   hook(device?.gl,['bufferData','texImage2D','texSubImage2D','compileShader','linkProgram']);
+   hook(device?.gl,['bufferData','bufferSubData','texImage2D','texSubImage2D','generateMipmap','compileShader','linkProgram']);
    app.on('frameend',sample);};
  requestAnimationFrame(bind);
  w.__craterTimeline={span:(label:string,t:number)=>push(spans,{label,t,end:performance.now()}),finish:()=>{
