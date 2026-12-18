@@ -110,7 +110,10 @@ const prepare=joinedHost||coreVisual||both||station||hlod||full||process.argv.in
 const lightReview=process.argv.includes('--lighting-review')||process.argv.includes('--lighting-day');
 const waterReview=process.argv.includes('--water-bridge-review')||process.argv.includes('--water-bridge-day');
 const reviewPhase=process.argv.includes('--lighting-day')||process.argv.includes('--water-bridge-day')?.20:.77;
-const reviewSchedule=lightReview||waterReview||riverFerry||riverPump?JSON.stringify({dawnEpoch:Date.now()-Math.round((riverFerry?1.10:riverPump?.10:reviewPhase)*600000),beaconOffsetsAfterDusk:Array.from({length:12},(_,i)=>50000+i*11000),cueFreshnessMs:60000}):undefined;
+// Keep the original clock moving at normal speed and start this isolated witness near dawn.
+// The unmodified authoritative cable save predates the run by more than a day.
+const rideDawn=frontFullRide ? Date.now()-3_600_000 : undefined;
+const reviewSchedule=frontFullRide||lightReview||waterReview||riverFerry||riverPump?JSON.stringify({dawnEpoch:rideDawn??(Date.now()-Math.round((riverFerry?1.10:riverPump?.10:reviewPhase)*600000)),beaconOffsetsAfterDusk:Array.from({length:12},(_,i)=>50000+i*11000),cueFreshnessMs:60000}):undefined;
 const env = {...process.env,...(reviewSchedule?{TOWN_NIGHT_SCHEDULE:reviewSchedule}:{}), UW4_ORIGINAL_TOUR:process.argv.includes('--original-tour')?'on':'off', UW4_CANDIDATE_OFFICE:officeRuntime?'on':'off', UW4_CANDIDATE_LEGACY_FINAL:mirrorRuntime?'on':'off', PRESENCE_CANDIDATE_MOTION:process.env.PRESENCE_CANDIDATE_MOTION??(prepare&&!mountedPrepare?'off':'on'), UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_STATION_EXACT:exactStation?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_CANDIDATE_JOINED:joinedHost?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
   PRESENCE_LOCAL_WEB_DIR:outDir, PRESENCE_LOCAL_ASSET_DIR:resolve('assets-source/world-v4/legacy'),
