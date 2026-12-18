@@ -165,6 +165,15 @@ export const LEGACY_TOWN_TERRAIN_SOURCES = Object.freeze([
   'uw.town.town-core.town-fill-south-gate.01',
 ]);
 
+/** Map only certified coarse terrain sources. The north capture has a half-meter
+ * coarse-cell overhang past town-core's exact provider boundary into b3x. */
+export function legacyTownTerrainOwnedSources(chunkId: string, assets: readonly string[]): string[] {
+  const owned = assets.filter(id => LEGACY_TOWN_TERRAIN_SOURCES.includes(id));
+  const north = 'uw.town.town-core.town-fill-north.01';
+  if (chunkId === 'town-core-town-fill-b3x' && owned.includes('uw.town.town-core.town-fill-b3x.01') && !owned.includes(north)) owned.push(north);
+  return owned;
+}
+
 export interface LegacyTownTerrainChunkScope {
   chunkId: string;
   bounds: { west: number; east: number; south: number; north: number; bottomH: number; topH: number };
