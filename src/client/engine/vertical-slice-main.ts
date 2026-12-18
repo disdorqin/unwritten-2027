@@ -103,6 +103,7 @@ import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-in
 import {createOriginalSkyEastRimSupport,originalSkyAnnexLinkSelection,originalSkyEastLinkSelection} from './world/original-sky-east-link';
 import {originalSkyNeighborhoodStatusUri} from '../../shared/original-sky-annex-link-pins';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
+import {originalR30WireFoot} from './network/original-r30-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createOriginalSummitDockScene} from './world/original-summit-dock-scene';
@@ -1114,7 +1115,7 @@ async function main(): Promise<void> {
       certifyOutgoingFoot:(domain,foot)=>{
         if(deviceWasLost||recoveringAuthority||document.hidden||domain!==streamedDomain||sim.needsEscape)return;
         if(!sim.pose.grounded||!worldGroundReady)return {...foot};
-        const exact=domain==='sky'?originalSkyWireFoot(foot,support):domain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(foot,support):undefined;
+        const exact=domain==='sky'?originalSkyWireFoot(foot,support):domain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(foot,support):originalR30WireFoot(domain,foot,support);
         return exact?.original?(exact.foot?{...exact.foot,yaw:foot.yaw}:undefined):{...foot};
       },
       originalTourArtReady:()=>!!originalTourArtFor(host.app.root),

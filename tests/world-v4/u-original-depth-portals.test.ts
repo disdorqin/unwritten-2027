@@ -7,6 +7,7 @@ import {originalDepthPortal,isOriginalDepthPortal} from '../../src/client/engine
 import {loadOriginalR30Corridors} from '../../src/client/engine/world/original-r30-corridors';
 import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {SupportIndex} from '../../src/client/engine/physics/support';
+import {originalR30WireFoot} from '../../src/client/engine/network/original-r30-wire-foot';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../src/client/engine/player/walk-sim';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
@@ -31,7 +32,7 @@ test('fixed old corridor bytes mount in the real loader; walk both original slop
  const support=new SupportIndex(),containers={currentGeneration:0,async load(k:LoadKey){const b=await readFile('public'+k.uri.split('?')[0]);assert.equal(b.length,k.byteLength);assert.equal(createHash('sha256').update(b).digest('hex'),k.contentHash);return {key:loadKeyOf(k),instantiate:(n:string)=>new Entity(n)};},acquire:()=>true,release:()=>{},disposeInstance:(_k:LoadKey,e:Entity)=>e.destroy()};
  const loader=new DomainLoader({app:{root} as unknown as Application,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:get,yieldFrame:async()=>{}});
  loader.indexVerifiedSelection(c);
- let samples=0,frames=0,metres=0;
+ let samples=0,frames=0,metres=0,rimRejectedByCentre=0;
  for(const r of c.links){
   const lease=await loader.stageWorkset([r.chunkId]);
   try{
@@ -46,7 +47,14 @@ test('fixed old corridor bytes mount in the real loader; walk both original slop
     for(let i=0;i<Math.ceil(l.length/(WALK_METRES_PER_SECOND/60))+100;i++){
      const p=sim.pose,de=end.east-p.east,dn=end.north-p.north,d=Math.hypot(de,dn);if(d<.001)break;
      const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60))),q=sim.update(1/60,{right:de/d*m,forward:dn/d*m,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
-     assert(q.grounded&&sim.blockedCount===0);frames++;metres+=Math.hypot(q.east-p.east,q.north-p.north);
+     assert(q.grounded&&sim.blockedCount===0);
+     const certified=r30LinkPassage(l,q.east,q.north,.27,1.8)!;
+     if(Math.abs(q.height-certified.floor)>.040)rimRejectedByCentre++;
+     const wire=originalR30WireFoot(r.domainId,q,support);
+     assert(wire.original&&wire.foot,'same exact mounted corridor floor');
+     assert(Math.abs(Math.round(wire.foot.height*100)/100-certified.floor)<=.0051);
+     assert.equal(wire.foot.east,q.east);assert.equal(wire.foot.north,q.north);
+     frames++;metres+=Math.hypot(q.east-p.east,q.north-p.north);
     }
     assert(Math.hypot(sim.pose.east-end.east,sim.pose.north-end.north)<.001);
     const p=originalDepthPortal({domain:r.domainId,foot:sim.pose,grounded:true,locked:false,admitted:()=>true,sourceReady:a=>lease.query({domainId:r.domainId,...a.sourceAnchor,height:a.sourceAnchor.height!})});
@@ -54,6 +62,8 @@ test('fixed old corridor bytes mount in the real loader; walk both original slop
    }
   }finally{lease.release();}
   assert.equal(support.diagnostics.analyticSurfaces,0);
+  assert.deepEqual(originalR30WireFoot(r.domainId,r.parameters.start,support),{original:true});
  }
- console.log('U original corridors '+JSON.stringify({samples,frames,metres,blocked:0}));
+ assert(rimRejectedByCentre>3800,'production walking previously emitted >4 cm above the server centre');
+ console.log('U original corridors '+JSON.stringify({samples,frames,metres,rimRejectedByCentre,blocked:0}));
 });
