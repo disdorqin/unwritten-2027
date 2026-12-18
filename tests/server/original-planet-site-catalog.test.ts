@@ -72,3 +72,19 @@ test('all six authored landing centres clear the original four physical posts an
   assert.equal(pad.mountAllowed,false);
  }
 });
+
+test('four actual pad edges per district step onto authored terrain and back without a ramp or an authority grant',()=>{
+ for(let i=1;i<=6;i++){
+  const result=catalog.surveyPadExits('candidate-x0'+i)!;
+  assert.equal(result.routes.length,4);
+  for(const {edge,feet,largestStep} of result.routes){
+   assert.ok(edge.includes(54)||edge.includes(74));
+   assert.equal(feet.length,25);
+   assert.equal(feet[0]!.clearOnPad,true);
+   assert.equal(feet.at(-1)!.height,feet.at(-1)!.soil);
+   assert(Math.abs(largestStep-.07)<1e-6);
+  }
+  assert.equal(result.mountAllowed,false);assert.equal(result.entryAllowed,false);
+ }
+ assert.equal(catalog.surveyPadExits('alien-red-landing'),undefined);
+});

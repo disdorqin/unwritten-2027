@@ -161,5 +161,30 @@ export function createOriginalPlanetSiteCatalog(projectRoot:string){
   }
   return {sample,tiles:heights.size,authority:'none',mountAllowed:false} as const;
  }
- return {select,read,readAuthoredPad,readTerrainSurface} as const;
+ /** Survey the four midpoint crossings from the original pad to the
+  * authored terrain. This is only pad/terrain source evidence: each district
+  * must still pass a real dismount and return with all nearby S installed. */
+ function surveyPadExits(site:string){
+  const pad=readAuthoredPad(site),terrain=readTerrainSurface(site);
+  if(!pad||!terrain)return;
+  const [e,n,h]=pad.arrive,r=.27,body=1.65;
+  const routes=pad.world.map((a,i)=>{
+   const b=pad.world[(i+1)%pad.world.length]!,edgeE=(a[0]+b[0])/2,edgeN=(a[1]+b[1])/2;
+   const de=edgeE-e,dn=edgeN-n,span=Math.hypot(de,dn),ue=de/span,un=dn/span;
+   const feet=[];
+   for(let d=-1;d<=2;d+=.125){
+    const east=edgeE+ue*d,north=edgeN+un*d,soil=terrain.sample(east,north);
+    if(soil===undefined||!Number.isFinite(soil)||soil>h+.001)
+     throw Error('original pad edge is outside terrain or buried by it');
+    const clearOnPad=d<=-r?pad.hasPadClearance(east,north,r,body):undefined;
+    if(clearOnPad===false)throw Error('original post obstructs a pad exit midpoint');
+    feet.push({east,north,height:d<=0?h:soil,soil,clearOnPad});
+   }
+   const largestStep=feet.reduce((max,p,i)=>i?Math.max(max,Math.abs(p.height-feet[i-1]!.height)):max,0);
+   if(largestStep>.43)throw Error('authored pad cannot meet ordinary player step height at edge');
+   return {edge:[edgeE,edgeN] as const,feet,largestStep};
+  });
+  return {site,routes,authority:'none',mountAllowed:false,entryAllowed:false} as const;
+ }
+ return {select,read,readAuthoredPad,readTerrainSurface,surveyPadExits} as const;
 }
