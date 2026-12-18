@@ -12,7 +12,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   const w=window as any,s=w.__uw4Slice,clock=s?.presence.townEnvironment;
   const root=document.querySelector('[data-luna-ceremony]'),count=root?.querySelector('[data-luna-cue=countdown]'),banner=root?.querySelector('[data-luna-cue=new-year]');
   return {time:clock?.epochMs,id:s?.presence.id,transport:s?.presence.transportKind,release:s?.startupViewGate,domain:s?.presence.currentDomain,
-   vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,shown:banner instanceof HTMLElement&&!banner.hidden,
+   vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,shown:banner instanceof HTMLElement&&!banner.hidden&&!!banner.textContent?.trim(),
    traces:w.__ceremonyObserved??[],bursts:w.__ceremonyBursts??{},audio:w.__ceremonyAudio??[]};
  });
  try{
@@ -86,7 +86,12 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
    await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
-   const s=await read(p);expect(s.shown).toBe(false);log.fullShow??=[];log.fullShow[i]=s;
+   const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
+   const start=s.traces.find((x:any)=>x.shown);
+   const close=s.traces.find((x:any)=>!x.shown&&x.authoritative>start.authoritative);
+   expect(s.banner).toBe('');expect(s.shown).toBe(false);
+   expect(close.authoritative-start.authoritative).toBeGreaterThanOrEqual(8500);
+   expect(close.authoritative-start.authoritative).toBeLessThan(10000);
    expect(Object.keys(s.bursts).length).toBeGreaterThan(8);
    expect(Object.keys(s.bursts).some(k=>Number(k)>=14)).toBe(true);
    expect(s.audio.some((n:number)=>n<0)).toBe(true);
