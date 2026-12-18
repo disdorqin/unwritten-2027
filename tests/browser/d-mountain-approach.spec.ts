@@ -309,6 +309,44 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    };
    await capture('s12-west-fence-toward-hall',Math.PI,-.38);
    await capture('s12-west-fence-toward-line',.2,-.44);
+   if(process.env.UW4_FENCE_TERRAIN_ATTRIBUTION==='1'){
+    // Visual-only diagnostic: hold the same ordinary camera, restore all draws
+    // before moving. Categorize wire-identical mounts instead of moving the feet.
+    const groups=await page.evaluate(()=>{
+     const w=window as any,app=w.__uw4Slice.host.app,matches:any[]=[];
+     const camera=app.root.findComponents('camera').find((c:any)=>c.enabled),o=camera.entity.getPosition();
+     const layer=app.scene.layers.getLayerByName('World').getCulledInstances(camera.camera);
+     const rows=new Map<string,any[]>();
+     for(const m of layer.opaque){
+      if(!m.visible||!m.mesh||!m.node)continue;
+      const path=[];let n=m.node;
+      while(n){path.unshift(n.name);n=n.parent;}
+      const full=path.join('/'),h=m.aabb.halfExtents,c=m.aabb.center;
+      if(Math.hypot(Math.max(0,Math.abs(o.x-c.x)-h.x),Math.max(0,Math.abs(o.z-c.z)-h.z))>130)continue;
+      const town=path.includes('original-town-ground-visual');
+      const terrain=town||/terrain|ridge|ground|surface|base.geometry/i.test(full);
+      if(!terrain)continue;
+      const name=town?'town-canonical':(path.find(x=>/terrain|ridge|ground|surface|base.geometry/i.test(x))??full);
+      const g=rows.get(name)??[];g.push(m);rows.set(name,g);
+     }
+     for(const [name,group] of rows)matches.push({name,group});
+     w.__fenceTerrainMeshes=matches;
+     return matches.map(({name,group})=>({name,count:group.length,meshes:group.slice(0,8).map((m:any)=>({
+      node:m.node.name,mat:m.material?.name,bounds:[m.aabb.center.x,m.aabb.center.y,m.aabb.center.z,m.aabb.halfExtents.x,m.aabb.halfExtents.y,m.aabb.halfExtents.z]
+     }))}));
+    });
+    const mask=(idx:number)=>page.evaluate(idx=>new Promise<void>(resolve=>{
+     const w=window as any,app=w.__uw4Slice.host.app;
+     for(const [i,{group}] of w.__fenceTerrainMeshes.entries())for(const mesh of group)mesh.visible=i!==idx;
+     app.once('frameend',()=>app.once('frameend',resolve));
+    }),idx);
+    evidence.fenceVisibleTerrain=groups;
+    try{
+     for(let i=0;i<Math.min(groups.length,16);i++){
+      await mask(i);await page.screenshot({path:resolve(dir,'s12-no-terrain-'+i+'.png')});
+     }
+    }finally{await mask(-1);await page.evaluate(()=>{delete (window as any).__fenceTerrainMeshes;});}
+   }
    await capture('s12-west-fence-toward-deck',Math.PI/2,-.46);
    const bounds={west:518,east:535,south:342,north:360};
    const start=evidence.start.pose,inner={east:525.6,north:354.8,height:26};
