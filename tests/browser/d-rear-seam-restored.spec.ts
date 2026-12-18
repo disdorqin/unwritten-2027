@@ -4,8 +4,8 @@ import {summitReleaseApproaches} from '../../src/shared/za22-summit-presence-dom
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {resolve} from 'node:path';
 test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
- const hike=process.env.UW4_SUMMIT_HIKE_RELEASE==='1';
- test.setTimeout(hike?570000:180000);
+ const hike=process.env.UW4_SUMMIT_HIKE_RELEASE==='1',upperRepair=process.env.UW4_UPPER_CABLE_REPAIR==='1';
+ test.setTimeout(hike||upperRepair?570000:180000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
@@ -29,7 +29,7 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
   await go('w','summit',2,672,1);
   await go('w','summit',2,710,1);
   await page.screenshot({path:resolve(dir,'rear-entry.png')});
-  if(hike){
+  if(hike||upperRepair){
    ev.scope='accepted original front seam through real rear mountain hike; no transport, ticket or upper item injected';
    ev.hike=[];
    const source=JSON.parse(await readFile('assets-source/world-v4/legacy/q1/q1-public-summit-route.json','utf8'));
@@ -60,6 +60,46 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
      finally{if(d>7)await page.keyboard.up('Shift');}
     }
    };
+   if(upperRepair){
+    ev.scope='fresh guest starts the certified rear entrance and uses the prior real H800 global release; no repair, permissions or ride injected';
+    ev.upperRepair={before:(await tracked()).bits,events:[]};
+    expect(ev.upperRepair.before).toMatchObject({stage:'one-station',version:1,impacts:0});
+    const action=page.locator('#scene-interact');
+    const brake={east:277.32,north:697.96,height:347},wheel={east:280.84,north:697.96,height:347};
+    const rack={east:280.6,north:698.04,height:347},frame={east:276.8,north:700,height:347};
+    const first=await planOriginalPumpWalk(page,brake,.24,.45,64,14000);
+    ev.upperRepair.first=first;expect(first.length).toBeGreaterThan(0);
+    for(const p of first)await walk(p,.11);
+    const interact=async(label:string,after:(v:any)=>boolean)=>{
+     await expect(action).toContainText(label);
+     await page.keyboard.press('e');
+     await expect.poll(async()=>after((await tracked()).bits),{timeout:7000}).toBe(true);
+     ev.upperRepair.events.push((await tracked()).bits);
+    };
+    for(let i=1;i<=9;i++)await interact('除锈 '+(i-1)+'/9',v=>v?.impacts===i);
+    await interact('拉下手刹',v=>v?.brakePulled===true);
+    await walk(wheel,.17);
+    let aligned=false;
+    for(let i=0;i<12&&!aligned;i++){
+     const before=(await tracked()).bits.version;
+     await interact('拉紧缆索',v=>v?.version>before);
+     aligned=(await tracked()).bits.cableAligned===true;
+     if(!aligned)await new Promise(resolve=>setTimeout(resolve,260));
+    }
+    expect(aligned).toBe(true);
+    for(let i=1;i<=3;i++)await interact('绞紧缆索 '+(i-1)+'/3',v=>v?.cableTurns===i);
+    for(let i=0;i<4;i++){
+     await walk(rack,.17);
+     await interact('取下配重',v=>v?.carriedWeight===i&&v?.carriedBySelf===true);
+     await walk(frame,.17);
+     await interact('挂上配重',v=>v?.weightMounted?.[i]===true&&v?.carriedWeight===null);
+    }
+    ev.upperRepair.after=await tracked();
+    expect(ev.upperRepair.after.bits).toMatchObject({stage:'full-line',weightMounted:[true,true,true,true]});
+    await page.screenshot({path:resolve(dir,'upper-ropeway-four-original-weights.png')});
+    expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);
+    return;
+   }
    for(const p of source.hiking.waypoints.slice(1)){
     await walk({east:source.hikingFrame.worldEastOffset+p.east,north:source.hikingFrame.worldNorthOffset+p.north,height:p.height});
    }
