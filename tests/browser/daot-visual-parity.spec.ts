@@ -45,6 +45,49 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
     });
+    const ablateRightPane = async () => {
+      const paneFrame = (enabled: boolean | null) => page.evaluate(async enabled => {
+        const app = (window as any).__uw4Slice.host.app;
+        const captured = app.root.findByName('uw.town.town-core.tavern-captured.01.i01')?.findByName('tavern');
+        const pane = captured?.findByName('可开启窗扇');
+        const mi = pane?.render?.meshInstances?.[0];
+        if (!pane || !mi || pane.render.meshInstances.length !== 1) throw Error('Missing unique captured tavern pane draw');
+        if (enabled !== null) pane.enabled = enabled;
+        await new Promise<void>((resolve, reject) => {
+          const onFrame = () => { clearTimeout(timer); resolve(); };
+          const timer = setTimeout(() => {
+            app.off('frameend', onFrame);
+            reject(Error('Tavern pane frame timeout'));
+          }, 2000);
+          app.once('frameend', onFrame);
+        });
+        const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
+        const layer = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
+        const draws = [...(layer?.opaque ?? []), ...(layer?.transparent ?? [])].filter(d => d === mi).length;
+        const m = mi.material;
+        return { enabled: pane.enabled, draws, name: pane.name,
+          material: { name: m.name, useLighting: m.useLighting, vertexColorGamma: m.vertexColorGamma,
+            emissiveVertexColor: m.emissiveVertexColor, emissive: [m.emissive.r, m.emissive.g, m.emissive.b],
+            emissiveIntensity: m.emissiveIntensity, instanceFields: mi.instancingData?.vertexBuffer?.format.elements.map((e: any) => e.name) },
+          camera: Array.from(cam.entity.getWorldTransform().data) };
+      }, enabled);
+      const shown = await paneFrame(null);
+      expect(shown.enabled).toBe(true);
+      expect(shown.draws).toBe(1);
+      try {
+        await capture('diagnostic-pane-shown-before', { ...shown, diagnostic: 'one pane owner' });
+        const hidden = await paneFrame(false);
+        expect(hidden.draws).toBe(0);
+        expect(hidden.camera).toEqual(shown.camera);
+        await capture('diagnostic-pane-hidden', { ...hidden, diagnostic: 'one pane temporarily held hidden over screenshot frames' });
+      } finally {
+        await paneFrame(shown.enabled);
+      }
+      const restored = await paneFrame(null);
+      expect(restored.draws).toBe(1);
+      expect(restored.camera).toEqual(shown.camera);
+      await capture('diagnostic-pane-shown-restored', { ...restored, diagnostic: 'one pane owner restored' });
+    };
     const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
       const camera = await page.evaluate(async v => {
         const s = (window as any).__uw4Slice;
@@ -99,6 +142,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
       try {
         await capture(id, { ...camera, intended: view, residency });
+        if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
       } finally {
         await releaseCamera();
       }
