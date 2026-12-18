@@ -58,6 +58,7 @@ export interface SupportSurfaceProvider {
 }
 
 export interface TriangleSurfaceDefinition {
+  centreFootOnly?: true;
   id: string;
   domainId: string;
   roomId?: string;
@@ -213,6 +214,7 @@ export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition,refe
   return { step, get remaining(){ return def.triangles.length-cursor; }, finish(): SupportSurfaceProvider {
     if (cursor !== def.triangles.length) throw new Error('triangle support index incomplete');
     return { id: def.id, domainId: def.domainId, roomId: def.roomId, layerId: def.layerId,
+      ...(def.centreFootOnly ? {centreFootOnly:true as const} : {}),
       bounds, polygon: def.polygon, sample };
   }};
 }

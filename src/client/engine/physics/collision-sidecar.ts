@@ -226,6 +226,8 @@ function prepareSupportColliders(sidecar: CollisionSidecar, instanceId: string, 
       domainId: scope.domainId,
       roomId: surface.roomId ?? scope.roomId,
       layerId: surface.layerId ?? scope.layerId,
+      // Original rear continuous terrain is certified at the body centre, not an uphill rim.
+      ...(!obstacle&&scope.domainId==='summit'&&surface.id==='exact-terrain'&&/^uw\.summit\.original-rear-ground\.tile-\d{3}$/.test(sidecar.assetId)?{centreFootOnly:true as const}:{}),
       vertices, triangles: surface.triangles,
     });
   }
