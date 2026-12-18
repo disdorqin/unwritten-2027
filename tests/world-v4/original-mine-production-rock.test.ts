@@ -98,7 +98,7 @@ test('an aperture installed after the visual lease immediately regains its origi
  }finally{f.dispose();}
 });
 function rockGlb(file:string):RockTriangles[]{
- const b=readFileSync(file),n=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+n)),bin=b.subarray(28+n);
+ const b=readFileSync(file),n=b.readUInt32LE(12),j=JSON.parse(b.toString('utf8',20,20+n)),bin=b.subarray(28+n);
  const attr=(i:number)=>{
   const a=j.accessors[i],v=j.bufferViews[a.bufferView];
   assert.equal(a.type,'VEC3');assert.equal(a.componentType,5126);
@@ -142,7 +142,7 @@ test('real indexed R1 can swap to its matching three production draws and restor
  try{
   const lease=await f.mount(),instances=lease.root.findComponents('render')[0]!.meshInstances;
   assert.equal(instances.length,3);
-  assert.equal(instances.reduce((count,m)=>count+m.mesh.primitive[0]!.count,0),50586);
+  assert.equal(instances.reduce((count,m)=>{assert(m.mesh);return count+m.mesh.primitive[0]!.count;},0),50586);
   assert.equal(f.source.mesh,f.sourceMesh);assert.equal(f.sourceMesh.primitive[0]!.count,50586);
   assert.equal(f.source.visible,false);
   lease.release();assert.equal(f.source.visible,true);assert.equal(f.source.mesh,f.sourceMesh);

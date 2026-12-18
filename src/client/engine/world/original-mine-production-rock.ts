@@ -93,10 +93,11 @@ export async function mountOriginalMineProductionRock(o:{app:Application;contain
    r.meshInstances.some(m=>!(m.material instanceof StandardMaterial)||!m.material.diffuseMap)||!exactFrame(candidate as Entity))
    throw Error('production mine rock decoded identity mismatch');
   if(indexed){
-   const remap=mapProductionRockAperture(readRock(sourceMesh),r.meshInstances.map(m=>readRock(m.mesh)));
+   const meshes=r.meshInstances.map(m=>{if(!m.mesh)throw Error('production mine rock missing mesh');return m.mesh;});
+   const remap=mapProductionRockAperture(readRock(sourceMesh),meshes.map(readRock));
    remap.mapped.forEach((indices,i)=>{
     if(!indices)return;
-    const instance=r.meshInstances[i]!,original=instance.mesh,cut=new ProductionRockCut(original,indices);
+    const instance=r.meshInstances[i]!,original=meshes[i]!,cut=new ProductionRockCut(original,indices);
     cuts.push({instance,original,cut});instance.mesh=cut;
    });
   }
