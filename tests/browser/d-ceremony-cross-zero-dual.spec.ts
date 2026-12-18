@@ -12,7 +12,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   const w=window as any,s=w.__uw4Slice,clock=s?.presence.townEnvironment;
   const root=document.querySelector('[data-luna-ceremony]'),count=root?.querySelector('[data-luna-cue=countdown]'),banner=root?.querySelector('[data-luna-cue=new-year]');
   return {time:clock?.epochMs,id:s?.presence.id,transport:s?.presence.transportKind,release:s?.startupViewGate,domain:s?.presence.currentDomain,
-   vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,shown:banner instanceof HTMLElement&&!banner.hidden&&!!banner.textContent?.trim(),
+   vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,bannerWidth:banner?.getBoundingClientRect().width,shown:banner instanceof HTMLElement&&!banner.hidden&&!!banner.textContent?.trim(),
    traces:w.__ceremonyObserved??[],bursts:w.__ceremonyBursts??{},audio:w.__ceremonyAudio??[]};
  });
  try{
@@ -63,6 +63,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   await Promise.all(pages.map((p,i)=>expect.poll(async()=>{const a=await read(p);return a.release==='released'&&a.domain==='town'&&a.transport===(i?'poll':'ws');},{timeout:45000}).toBe(true)));
   const before=await Promise.all(pages.map(read));
   expect(before[0]!.id).not.toBe(before[1]!.id);
+  expect(before.map(x=>x.bannerWidth)).toEqual([0,0]); // no empty banner chrome outside its cue
   expect(before.every(x=>x.vis==='visible'&&x.time<Date.parse('2026-12-31T23:59:50+08:00'))).toBe(true);
   for(const p of pages){
    await p.locator('#app-canvas').click({position:{x:380,y:250}});
@@ -89,9 +90,10 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
    const start=s.traces.find((x:any)=>x.shown);
    const close=s.traces.find((x:any)=>!x.shown&&x.authoritative>start.authoritative);
-   expect(s.banner).toBe('');expect(s.shown).toBe(false);
+   expect(s.banner).toBe('');expect(s.shown).toBe(false);expect(s.bannerWidth).toBe(0);
    expect(close.authoritative-start.authoritative).toBeGreaterThanOrEqual(8500);
    expect(close.authoritative-start.authoritative).toBeLessThan(10000);
+   if(i===0)await p.screenshot({path:resolve(dir,'ceremony-after-close.png')});
    expect(Object.keys(s.bursts).length).toBeGreaterThan(8);
    expect(Object.keys(s.bursts).some(k=>Number(k)>=14)).toBe(true);
    expect(s.audio.some((n:number)=>n<0)).toBe(true);
