@@ -453,7 +453,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if(id==='ceremony-board'){
           expect(camera.ceremonyDraws).toEqual(expect.arrayContaining(['original-3.6-ceremony:board:clocktower','original-3.6-ceremony:west:clocktower','original-3.6-ceremony:east:clocktower']));
         }
-        await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
+        const shot=await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
           expect(camera.farTowerRoot?.enabled).toBe(true);
@@ -467,6 +467,26 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         if(earlyEye){
           expect(camera.forest.some(x=>x.cell==='1-2'&&x.tier==='near'&&x.enabled)).toBe(true);
           expect(camera.forest.some(x=>x.cell==='1-2'&&x.tier==='far'&&x.enabled)).toBe(false);
+          if(process.env.DAOT_TAVERN_CLEAR_PROOF==='1'){
+            const pixels=await page.evaluate(async encoded=>{
+              const bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:'image/png'}));
+              try{
+                const canvas=new OffscreenCanvas(bitmap.width,bitmap.height),ctx=canvas.getContext('2d')!;
+                ctx.drawImage(bitmap,0,0);
+                const median=(x:number,y:number)=>{
+                  const {data}=ctx.getImageData(x-5,y-5,11,11);
+                  return [0,1,2].map(c=>Array.from({length:121},(_,i)=>data[4*i+c]!).sort((a,b)=>a-b)[60]!);
+                };
+                return {left:median(372,77),right:median(987,92)};
+              }finally{bitmap.close();}
+            },shot.toString('base64'));
+            const leftGold=[251,161,67],rightGold=[213,145,84];
+            const maxDelta=(a:number[],b:number[])=>Math.max(...a.map((x,i)=>Math.abs(x-b[i]!)));
+            await writeFile(resolve(out,'tavern-left-foreground-repaired.json'),JSON.stringify({pixels,leftGold,rightGold,forest:camera.forest,phase:camera.phase},null,2));
+            expect(maxDelta(pixels.left,leftGold),'Left opening is no longer obstructed').toBeLessThanOrEqual(30);
+            expect(maxDelta(pixels.right,rightGold),'Unchanged right-pane material').toBeLessThanOrEqual(3);
+          }
+
         }
         if (id === 'tavern-exterior' && process.env.DAOT_LEFT_OCCLUSION === '1') await proveLeftOcclusion();
         if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
