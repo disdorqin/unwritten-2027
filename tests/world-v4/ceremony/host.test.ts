@@ -43,7 +43,7 @@ test('late ceremony audio skips already missed strikes instead of replaying them
 
 test('authored midnight show scores start once per client and respect visibility', () => {
   const drawn: number[] = [];
-  const app = { drawLines(points: unknown[]) { drawn.push(points.length); } };
+  const app = { drawLineArrays(points: Float32Array) { drawn.push(points.length); } };
   const show = createCeremonyFireworks(app as never, () => 15);
   const at = beijing(2027, 1, 1, 0, 0, 1);
   const cue = { type: 'fireworks-main', at } as const;
@@ -54,7 +54,9 @@ test('authored midnight show scores start once per client and respect visibility
   assert.deepEqual(drawn, []);
   show.draw(at + 500, true);
   assert.ok(drawn.length > 0);
-  assert.ok(drawn.every(count => count > 0 && count % 2 === 0));
+  assert.ok(drawn.every(count => count > 0 && count % 6 === 0));
+  show.draw(at + 2_000, true); // reuse the shared vectors after rocket -> burst transition
+  assert.ok(drawn.length > 1);
   show.draw(at + 30_100, false);
   assert.equal(show.activeTracks(), 0);
   show.destroy();
