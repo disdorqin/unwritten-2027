@@ -251,7 +251,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     const active = domain === 'town' && worldReady && visible && hasEpoch;
     mount.enabled = active;
     overlay.style.display = active ? 'block' : 'none';
-    if (!hasEpoch) { epochDiscontinuity = true; countdown.textContent = ''; return; }
+    if (!hasEpoch) { epochDiscontinuity = true; fireworks.suspendSpatialAudio(); countdown.textContent = ''; return; }
     previousEpoch = authoritativeEpoch;
     authoritativeEpoch = epochMs!;
     const beijingDay = Math.floor((epochMs! + BEIJING_OFFSET_MS) / DAY_MS);
@@ -264,7 +264,10 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     timeline.advance(epochMs!, active, epochDiscontinuity);
     epochDiscontinuity = false;
     const position = camera.getPosition();
-    fireworks.draw(epochMs!, active, reducedMotion.matches, { x: position.x, y: position.y, z: position.z });
+    const right = camera.right;
+    fireworks.draw(epochMs!, active, reducedMotion.matches, {
+      x: position.x, y: position.y, z: position.z, rightX: right.x, rightZ: right.z,
+    });
     const seconds = timeline.state()?.secondsToMidnight;
     const shown = seconds !== null && seconds !== undefined && seconds <= 60 && seconds > 0 ? String(Math.ceil(seconds)) : '';
     if (countdown.textContent !== shown) countdown.textContent = shown;
