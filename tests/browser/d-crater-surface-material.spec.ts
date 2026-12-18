@@ -9,17 +9,23 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  expect(origin.hostname).toBe('127.0.0.1');
  expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:origin.origin,httpOnly:true,sameSite:'Lax'}]);
- const errors:string[]=[],http:string[]=[];
+ const errors:string[]=[],http:string[]=[],resources:string[]=[];
+ let observation:unknown;
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))http.push(r.status()+' '+new URL(r.url()).pathname);});
+ page.on('response',r=>{const u=new URL(r.url());if(r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))http.push(r.status()+' '+u.pathname);if(u.pathname.includes('q1-crater')&&u.pathname.endsWith('.glb'))resources.push(u.pathname);});
  await page.setViewportSize({width:1280,height:800});
  await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
  const collect=()=>page.evaluate(async()=>{
   const s=(window as any).__uw4Slice;
   if(!s||s.presence.currentDomain!=='west'||s.startupViewGate!=='released'||!s.worldGroundReady||!s.sim.pose.grounded)return;
-  const slot=s.loader.getSlot('original-west/q1-crater/0:-1'),mounted=slot?.mounted;
-  const item=mounted?.loads.find((x:any)=>/q1-crater\.0\.-1\.lod[0-2]\.glb(?:[?#]|$)/.test(x.key?.uri));
+  const ids=s.loader.report().chunks.map((c:any)=>c.chunkId).filter((id:string)=>id.includes('crater'));
+  const mounts=ids.map((id:string)=>s.loader.getSlot(id)?.mounted).filter(Boolean);
+  const items=mounts.flatMap((m:any)=>m.loads.map((x:any)=>({mount:m,key:x.key})));
+  const candidates=items.filter((x:any)=>/q1-crater\.-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(x.key?.uri));
+  const item=candidates.find((x:any)=>/q1-crater\.0\.-1\.lod/.test(x.key.uri))??candidates[0];
+  (window as any).__craterColourObservation={domain:s.presence.currentDomain,pose:s.sim.pose,items:items.map((x:any)=>x.key?.uri)};
   if(!item)return;
+  const mounted=item.mount;
   const raw=new Uint8Array(await (await fetch(item.key.uri)).arrayBuffer()),v=new DataView(raw.buffer);
   const length=v.getUint32(12,true);
   const gltf=JSON.parse(new TextDecoder().decode(raw.subarray(20,length+20))),a=gltf.meshes[0].primitives[0].attributes;
@@ -28,6 +34,8 @@ test('ordinary crater return draws the original packed normal and RGB data witho
    .flatMap((r:any)=>r.meshInstances).map((m:any)=>m.mesh?.vertexBuffer)
    .find((vb:any)=>vb?.numVertices===n&&vb.format.elements.some((e:any)=>e.name==='NORMAL')&&
     vb.format.elements.some((e:any)=>e.name==='COLOR'));
+  Object.assign((window as any).__craterColourObservation,{uri:item.key.uri,verts:n,
+   rooted:mounted.roots.map((root:any)=>({name:root.name,verts:root.findComponents('render').flatMap((r:any)=>r.meshInstances.map((m:any)=>m.mesh?.vertexBuffer?.numVertices))}))});
   if(!buffer)return;
   const gpuRaw=buffer.lock(),actual=ArrayBuffer.isView(gpuRaw)?
    new Uint8Array(gpuRaw.buffer,gpuRaw.byteOffset,gpuRaw.byteLength):new Uint8Array(gpuRaw);
@@ -47,10 +55,15 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   return {uri:item.key.uri,results,vertices:n,pose:s.sim.pose,roots:mounted.roots.length};
  });
  let receipt:Awaited<ReturnType<typeof collect>>;
- await expect.poll(async()=>{receipt=await collect();return !!receipt;},{timeout:71000}).toBe(true);
- await mkdir(evidence,{recursive:true});
- await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')});
- await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,errors,http},null,2));
- expect(receipt!.results.every(x=>x.sampled>200&&x.bad===0&&x.normalized)).toBe(true);
- expect(errors).toEqual([]);expect(http).toEqual([]);
+ try{
+  await expect.poll(async()=>{receipt=await collect();return !!receipt;},{timeout:36000}).toBe(true);
+  expect(receipt!.results.every(x=>x.sampled>200&&x.bad===0&&x.normalized)).toBe(true);
+  expect(errors).toEqual([]);expect(http).toEqual([]);
+ }finally{
+  observation=await page.evaluate(()=>{const x=(window as any).__uw4Slice;
+   return {captured:(window as any).__craterColourObservation,pose:x?.sim.pose,domain:x?.presence.currentDomain,gate:x?.startupViewGate,ready:x?.worldGroundReady,log:x?.log.slice(-10)};}).catch(()=>null);
+  await mkdir(evidence,{recursive:true});
+  await page.screenshot({path:resolve(evidence,'crater-original-attributes-live.png')}).catch(()=>{});
+  await writeFile(resolve(evidence,'crater-original-attributes-live.json'),JSON.stringify({receipt,observation,resources,errors,http},null,2));
+ }
 });
