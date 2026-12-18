@@ -5,7 +5,10 @@ import {resolve} from 'node:path';
 test('independent ordinary WS and POLL guests see the complete authored show at the server boundary',async({browser})=>{
  test.setTimeout(185000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
- const contexts=await Promise.all([browser.newContext({viewport:{width:1280,height:800}}),browser.newContext({viewport:{width:800,height:600}})]);
+ const contexts=await Promise.all([
+  browser.newContext({viewport:{width:1280,height:800},timezoneId:'Asia/Shanghai'}),
+  browser.newContext({viewport:{width:800,height:600},timezoneId:'America/Los_Angeles'}),
+ ]);
  const pages=await Promise.all(contexts.map(c=>c.newPage()));
  const log:any={scope:'real formal loopback host, two real guests and private advancing server test clock; no production override',clients:[],errors:[]};
  const read=(page:Page)=>page.evaluate(()=>{
@@ -61,6 +64,8 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   await pages[1]!.routeWebSocket(/\/presence$/,ws=>ws.close());
   await Promise.all(pages.map((p,i)=>p.goto('/?name=Rehearsal-'+(i+1)+'&backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'})));
   await Promise.all(pages.map((p,i)=>expect.poll(async()=>{const a=await read(p);return a.release==='released'&&a.domain==='town'&&a.transport===(i?'poll':'ws');},{timeout:45000}).toBe(true)));
+  expect(await Promise.all(pages.map(p=>p.evaluate(()=>Intl.DateTimeFormat().resolvedOptions().timeZone))))
+   .toEqual(['Asia/Shanghai','America/Los_Angeles']);
   const before=await Promise.all(pages.map(read));
   expect(before[0]!.id).not.toBe(before[1]!.id);
   expect(before.map(x=>x.bannerWidth)).toEqual([0,0]); // no empty banner chrome outside its cue
