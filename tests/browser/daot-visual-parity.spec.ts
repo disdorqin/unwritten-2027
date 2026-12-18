@@ -38,10 +38,14 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     requestAnimationFrame(observe);
   });
   const errors: string[] = [];
+  const towerResponses: { status: number; path: string }[] = [];
+  const waitForFarTowers = process.env.DAOT_FAR_TOWERS === '1';
   const captures: unknown[] = [];
   const started = Date.now();
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {
+    const path = new URL(response.url()).pathname;
+    if (path.endsWith('/original-front-cable-far.glb')) towerResponses.push({ status: response.status(), path });
     if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(response.status() + ' ' + new URL(response.url()).pathname);
   });
   const capture = async (id: string, camera: unknown, fullPage = false) => {
@@ -129,6 +133,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const gl = app.graphicsDevice.gl;
         const renderer = gl?.getExtension('WEBGL_debug_renderer_info');
         const culled = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
+        const towerRoot = app.root.findByName('original-front-cable-far');
+        const towerDraws = !towerRoot ? 0 : [...(culled?.opaque ?? []), ...(culled?.transparent ?? [])].filter((draw: any) => {
+          for (let node = draw.node; node; node = node.parent) if (node === towerRoot) return true;
+          return false;
+        }).length;
         const scene = app.scene, sun = app.root.findByName('original-town-directional-key');
         const rgb = (c: any) => c ? [c.r, c.g, c.b] : null;
         return {
@@ -144,6 +153,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
               position: sun.getPosition().toArray(), rotation: sun.getRotation().toArray() } : null },
           floor: s.presence.currentDomain,
           drawCount: (culled?.opaque?.length ?? 0) + (culled?.transparent?.length ?? 0),
+          farTowerRoot: towerRoot ? { enabled: towerRoot.enabled, draws: towerDraws } : null,
           terrain: s.loader.getSlot('town-core')?.mounted?.roots.length,
           landmarks: s.loader.getSlot('town-landmark')?.mounted?.roots.map((r: any) => r.name),
           chunks: s.loader.report().chunks.map((c: any) => {
@@ -159,7 +169,12 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
       try {
-        await capture(id, { ...camera, intended: view, residency });
+        await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses] });
+        if (id === 'birth-0-late' && waitForFarTowers) {
+          expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
+          expect(camera.farTowerRoot?.enabled).toBe(true);
+          expect(camera.farTowerRoot?.draws ?? 0, 'Actual visible culled draw entries below the tower lease').toBeGreaterThan(0);
+        }
         if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
       } finally {
         await releaseCamera();
@@ -173,9 +188,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const s = (window as any).__uw4Slice;
         const rows = s.loader.report().chunks.filter((c: any) => c.domainId === 'town');
         return { signature: JSON.stringify(rows.map((c: any) => [c.chunkId, c.state])),
-          loading: rows.some((c: any) => c.state === 'loading'), skyline: s.loader.getSlot('town-skyline')?.state };
+          loading: rows.some((c: any) => c.state === 'loading'), skyline: s.loader.getSlot('town-skyline')?.state,
+          farTowers: s.host.app.root.findByName('original-front-cable-far')?.enabled === true };
       });
-      stableSamples = next.signature === signature && !next.loading && next.skyline === 'mounted' ? stableSamples + 1 : 0;
+      stableSamples = next.signature === signature && !next.loading && next.skyline === 'mounted'
+        && (!waitForFarTowers || next.farTowers) ? stableSamples + 1 : 0;
       signature = next.signature;
       if (stableSamples >= 3) { settled = true; break; }
       await new Promise(done => setTimeout(done, 250));
