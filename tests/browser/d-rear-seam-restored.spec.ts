@@ -1,8 +1,11 @@
 import {test,expect} from '@playwright/test';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {summitReleaseApproaches} from '../../src/shared/za22-summit-presence-domain';
+import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {resolve} from 'node:path';
 test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
- test.setTimeout(180000);
+ const hike=process.env.UW4_SUMMIT_HIKE_RELEASE==='1';
+ test.setTimeout(hike?570000:180000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
@@ -26,6 +29,60 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
   await go('w','summit',2,672,1);
   await go('w','summit',2,710,1);
   await page.screenshot({path:resolve(dir,'rear-entry.png')});
+  if(hike){
+   ev.scope='accepted original front seam through real rear mountain hike; no transport, ticket or upper item injected';
+   ev.hike=[];
+   const source=JSON.parse(await readFile('assets-source/world-v4/legacy/q1/q1-public-summit-route.json','utf8'));
+   expect(source.hiking.waypoints).toHaveLength(34);
+   const tracked=()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice;
+    return {p:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,blocked:s.sim.blockedCount,
+     bits:s.presence.getCableLineState(2),ready:s.worldGroundReady};
+   });
+   const face=async(target:number)=>{
+    for(let i=0;i<11;i++){
+     const a=target-(await tracked()).p.yaw,d=Math.atan2(Math.sin(a),Math.cos(a));
+     if(Math.abs(d)<.014)return;
+     await page.mouse.move(640,400);await page.mouse.down();
+     await page.mouse.move(640+Math.max(-420,Math.min(420,Math.round(-d/.002))),400,{steps:4});await page.mouse.up();
+    }
+    throw Error('summit mouse aim did not settle');
+   };
+   const walk=async(target:{east:number;north:number;height:number},stop=.27)=>{
+    const until=Date.now()+55000;
+    for(;;){
+     const q=await tracked(),p=q.p,e=target.east-p.east,n=target.north-p.north,d=Math.hypot(e,n);
+     if(q.domain!=='summit'||q.rev!==2||Date.now()>until)throw Error('summit approach stopped '+JSON.stringify({target,q}));
+     if(d<=stop&&p.grounded&&Math.abs(p.height-target.height)<1.3){ev.hike.push({goal:target,at:p,blocked:q.blocked});return;}
+     await face(Math.atan2(e,n));
+     if(d>7)await page.keyboard.down('Shift');
+     try{await page.keyboard.press('w',{delay:Math.max(16,Math.min(d>7?650:155,Math.round((d-.07)*(d>7?95:133))))});}
+     finally{if(d>7)await page.keyboard.up('Shift');}
+    }
+   };
+   for(const p of source.hiking.waypoints.slice(1)){
+    await walk({east:source.hikingFrame.worldEastOffset+p.east,north:source.hikingFrame.worldNorthOffset+p.north,height:p.height});
+   }
+   ev.summit=await tracked();
+   await page.screenshot({path:resolve(dir,'summit-after-original-hike.png')});
+   const approach=summitReleaseApproaches[0]!;
+   // Replan nearby objects against the mounted collision rather than cutting
+   // the native walkway corners on the way to the upper station.
+   const p=ev.summit.p;
+   for(let i=1;i<=3;i++){
+    const target={east:p.east+(approach.east-p.east)*i/3,north:p.north+(approach.north-p.north)*i/3,height:800};
+    const steps=await planOriginalPumpWalk(page,target,.28);
+    for(const step of steps.length?steps:[target])await walk(step,.15);
+   }
+   const action=page.locator('#scene-interact');
+   await expect(action).toContainText('解锁山顶缆车');
+   await page.screenshot({path:resolve(dir,'summit-original-cable-release.png')});
+   await page.keyboard.press('e');
+   await expect.poll(async()=>(await tracked()).bits?.stage,{timeout:6000}).toBe('one-station');
+   ev.release=await tracked();
+   expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);
+   return;
+  }
   await go('s','mountain',3,665,-1);
   expect(ev.legs.at(-1).blocked).toBe(ev.start.blocked);expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);
  }catch(e){ev.failure=String(e);throw e;}finally{ev.final=await read().catch(()=>null);await writeFile(resolve(dir,'rear-seam-restored.json'),JSON.stringify(ev,null,2));await page.screenshot({path:resolve(dir,'rear-seam-final.png')}).catch(()=>{});console.log('F7_REAR_SEAM '+JSON.stringify({start:ev.start?.p,legs:ev.legs.map((s:any)=>({p:s.p,domain:s.domain,rev:s.rev,locked:s.locked,blocked:s.blocked})),failure:ev.failure,final:ev.final?.p,log:ev.final?.log,errors:ev.errors,http:ev.http}));}
