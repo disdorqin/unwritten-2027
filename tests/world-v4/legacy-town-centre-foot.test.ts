@@ -25,3 +25,15 @@ test('original town terrain uses the centre foot; surrounding obstacles still bl
     bottomH:centre.heightH-.05,topH:centre.heightH+1.8});
   assert.ok(index.bodyBlocked({...witness,standH:centre.heightH,supportHeight:centre.heightH,radius:BODY_RADIUS,domainId:'town'}));
 });
+
+test('canonical plaza ground retains its actual mounted chunk identity for a protected landing',()=>{
+  const index=new SupportIndex(),foot={domainId:'town',east:223,north:180,heightH:12.05,maxDrop:.1};
+  const retire=index.registerSurface(createLegacyTownTerrainSupportFactory()({chunkId:'town-street',
+    bounds:{west:222,east:224,south:179,north:181,bottomH:11,topH:13},sourceCanonicalIds:[]}));
+  const hit=index.query(foot);
+  assert.equal(hit?.topH,12);
+  assert.equal(hit?.chunkId,'town-street');
+  assert.equal(index.bodyBlocked({...foot,standH:12,supportHeight:12,radius:BODY_RADIUS}),false);
+  retire();
+  assert.equal(index.query(foot),null);
+});

@@ -207,6 +207,6 @@ export function createLegacyTownTerrainSupportFactory(samples?: TerrainGridSampl
   };
   return scope => ({ id: `legacy-town.canonical-terrain.v1:${scope.chunkId}`,
     // The mounted authority samples the heightfield under the centre foot.
-    domainId: 'town', centreFootOnly: true, replacesSourceCanonicalIds: scope.sourceCanonicalIds,
+    domainId: 'town', chunkId: scope.chunkId, centreFootOnly: true, replacesSourceCanonicalIds: scope.sourceCanonicalIds,
     bounds: scope.bounds, sample });
 }
