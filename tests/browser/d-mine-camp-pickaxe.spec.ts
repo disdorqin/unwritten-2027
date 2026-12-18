@@ -186,9 +186,12 @@ test('a player walks from the previously accepted first mine bed and claims the 
         for(const turn of [0,.70,-.70,1.40,-1.40]){
          const heading=Math.atan2(dx,dn)+turn;
          const target={east:before.east+1.35*Math.sin(heading),north:before.north+1.35*Math.cos(heading),height:p.height};
-         route=await planOriginalPumpWalk(page,target,.18,.30,70,16000);if(route.length)break;
+         route=await planOriginalPumpWalk(page,target,.18,.30,70,16000,1.1);if(route.length)break;
         }
-        for(const q of route)await walk(q,.10);
+        // Analogue probes can clear a long diagonal that fixed keyboard
+        // rounding cuts into the corner. Preserve real short bends; never
+        // snap or lift the player to the surveyed target.
+        for(const q of route)await walk(q,.07);
        }
        const at=(await actors()).find(a=>a.id===id)!;await faceOre({...at,height:-91});
        const text=(await button.textContent())??'';attempts.push({i,at,text,pose:(await read())?.pose});

@@ -1,7 +1,7 @@
 import type {Page} from '@playwright/test';
 
-export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;height:number},reach=.65,step=.27,extent=21,limit=1600){
- return page.evaluate(({target,reach,step,extent,limit})=>{
+export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;height:number},reach=.65,step=.27,extent=21,limit=1600,maxSegment=1e6){
+ return page.evaluate(({target,reach,step,extent,limit,maxSegment})=>{
    const s=(window as any).__uw4Slice,start=s.sim.pose,domainId=s.presence.currentDomain;
    type P={east:number;north:number;height:number};
    const distance=(a:P,b:Pick<P,'east'|'north'>)=>Math.hypot(a.east-b.east,a.north-b.north);
@@ -26,7 +26,7 @@ export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;
     if((left<reach||finish)&&Math.abs((finish??item.p).height-target.height)<.43){
      const full=[start,...item.route,...(finish?[finish]:[])],cut:P[]=[];
      for(let i=0;i<full.length-1;){
-      let j=full.length-1;while(j>i+1&&!stepPose(full[i]!,full[j]!))j--;
+      let j=full.length-1;while(j>i+1&&(distance(full[i]!,full[j]!)>maxSegment||!stepPose(full[i]!,full[j]!)))j--;
       cut.push(full[j]!);i=j;
      }
      return cut;
@@ -39,5 +39,5 @@ export function planOriginalPumpWalk(page:Page,target:{east:number;north:number;
     }
    }
    return [];
-  },{target,reach,step,extent,limit});
+  },{target,reach,step,extent,limit,maxSegment});
 }
