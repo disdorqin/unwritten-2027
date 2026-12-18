@@ -38,7 +38,8 @@ test('original calendar preserves a single authoritative key through the ceremon
  const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
  const camera=new Entity('main-camera');camera.addComponent('camera');app.root.addChild(camera);
  const originalClear=camera.camera!.clearColor.clone();
- const host=createTownEnvironmentHost(app,camera),key=app.root.findByName('original-town-directional-key')!;
+ const host=createTownEnvironmentHost(app,camera),key=app.root.findByName('original-town-directional-key');
+ assert(key instanceof Entity&&key.light);
  const foot={east:223,north:180,height:12},midnight=Date.parse('2027-01-01T00:00:00+08:00');
  const dawn=midnight-6.4e6;
  const env=(epochMs:number)=>({epochMs,dawnEpoch:dawn,weather:townOutdoorWeatherAt(epochMs,dawn),night:undefined,warning:undefined});

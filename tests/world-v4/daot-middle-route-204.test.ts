@@ -28,8 +28,8 @@ function build(fixed:boolean,neighbor=true){
    const a=registry.sharedAssets![instance.assetId]!;
    const raw=parseCollisionSidecar(JSON.parse(readFileSync(root+a.collision.uri,'utf8')),a.assetId);
    assert.equal(raw.source,'canonical-3x-terrain-grid');
-   const exact=toSupportColliders(raw,instance.instanceId,instance.transform,{domainId:'town',chunkId:id});
-   for(const c of [...exact.floors,...exact.blockers])s.insert(c);
+   const exact=toSupportColliders(raw,instance.instanceId,instance.transform,{domainId:'town'});
+   for(const c of [...exact.floors,...exact.blockers])s.insert({...c,chunkId:id});
   }
   if(neighbor||id===sourceChunks[0]){
    const sourceCanonicalIds=fixed?legacyTownTerrainOwnedSources(id,chunk.assetIds!):ids;
