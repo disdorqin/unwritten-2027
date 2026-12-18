@@ -18,12 +18,17 @@ export async function createOriginalSkyEastStatic(projectRoot:string){
    files.set(p.uri,{bytes,etag:'"'+p.sha256+'"',mime});
   }
  }
- return function serve(req:IncomingMessage,res:ServerResponse,pathname:string){
+ function serve(req:IncomingMessage,res:ServerResponse,pathname:string){
   const file=files.get(pathname);if(!file)return false;
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405,{allow:'GET, HEAD'}).end();return true;}
   const headers={'content-type':file.mime,'cache-control':'no-cache',etag:file.etag};
   if(req.headers['if-none-match']===file.etag){res.writeHead(304,headers).end();return true;}
   res.writeHead(200,{...headers,'content-length':file.bytes.length});
   res.end(req.method==='HEAD'?undefined:file.bytes);return true;
- };
+ }
+ return Object.assign(serve,{supportBytes:async(uri:string)=>{
+  const file=files.get(uri);
+  if(!file||file.mime!=='application/json')throw Error('unrecognized sky east sidecar');
+  return Uint8Array.from(file.bytes).buffer;
+ }});
 }
