@@ -10,7 +10,7 @@ test('an isolated ordinary visitor takes the original ferry to both piers',async
  const cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
  expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
- const out:any={scope:'isolated accepted near-bank checkpoint; no inventory or boat state preloaded',events:[],errors:[],http:[]};
+ const out:any={scope:'isolated near-bank checkpoint with prior shaft admission; no inventory or boat state preloaded; not a natural descent proof',events:[],errors:[],http:[]};
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push(r.status()+' '+r.url());});
  const read=()=>page.evaluate(chunk=>{
@@ -23,6 +23,10 @@ test('an isolated ordinary visitor takes the original ferry to both piers',async
    locked:s.presence.legacyTransportLocked,arrival:s.presence.protectedArrival?.receipt,
    log:s.log,status:s.presence.currentStatus};
  },originalFerryChunk);
+ out.wire=[];
+ page.on('websocket',socket=>{
+  socket.on('framesent',({payload})=>{if(typeof payload==='string'&&payload.includes('"action":"ferry"')){try{const raw=JSON.parse(payload);const m=raw.value??raw.request??raw;out.wire.push({kind:raw.kind,action:m.action,operation:m.operation});}catch{}}});
+ });
  const interaction=page.locator('#scene-interact');
  const click=async(label:RegExp)=>{
   await expect(interaction).toContainText(label,{timeout:16000});
