@@ -18,17 +18,23 @@ const old=resolve(checkout,'tools/voxel-tavern'),out=resolve(scratch,'old-refere
 process.env.TOWN_COUNTED_POINT_RELEASE='1';
 process.env.VITE_TOWN_RELEASE=fixed;
 const {build}=await import(pathToFileURL(resolve(old,'node_modules/vite/dist/node/index.js')).href);
+const townShots=process.argv.includes('--clocktower-sides');
+const sides=[{id:'clocktower-west',eye:[198,14.5,-216],target:[226,21,-223]},
+ {id:'clocktower-east',eye:[254,14.5,-216],target:[226,21,-223]}];
 const frame="  const startEast = x, startNorth = n;";
 const view="      } else renderer.render(scene, camera);";
 const inject=[
 "const s12Audit=townQaPreviewOrigin()&&profileTown&&previewOptions.has('s12Audit');",
 "if(s12Audit){x=522.33;n=355.44;ground=26;yaw=Number(previewOptions.get('yaw'));pitch=Number(previewOptions.get('pitch'));}",
+ "const referenceSides="+JSON.stringify(sides)+";",
+ "const clockSideAudit=townQaPreviewOrigin()&&profileTown?referenceSides.find(v=>v.id===previewOptions.get('clocktowerSide')):undefined;",
 ].join('\n');
 const camera=[
 "if(s12Audit){faceFrom(x,n,27.65,Number(previewOptions.get('yaw')),Number(previewOptions.get('pitch')));",
 "camera.fov=58;camera.updateProjectionMatrix();}",
+ "if(clockSideAudit){camera.position.fromArray(clockSideAudit.eye);camera.lookAt(new Vector3().fromArray(clockSideAudit.target));camera.fov=58;camera.updateProjectionMatrix();}",
 "renderer.render(scene,camera);",
-"if(s12Audit)(window as any).__s12Reference={eye:camera.position.toArray(),fov:camera.fov,draws:renderer.info.render.calls,clock:fixedVisualClock,station:productionRidge.stationReady,facilities:!!productionRidge.facilities,sky:scene.background instanceof Color?scene.background.getHex():null};"
+"if(s12Audit||clockSideAudit)(window as any).__s12Reference={eye:camera.position.toArray(),fov:camera.fov,draws:renderer.info.render.calls,clock:fixedVisualClock,station:productionRidge.stationReady,facilities:!!productionRidge.facilities,clocktower:!!architecture.get('clocktower')?.visible,sky:scene.background instanceof Color?scene.background.getHex():null};"
 ].join('\n');
 await build({root:old,configFile:resolve(old,'vite.config.ts'),mode:'town-preview',build:{outDir:out},plugins:[{
  name:'original-s12-fixed-camera-readonly',enforce:'pre',
@@ -55,13 +61,17 @@ try{
  // Prevent any outbound login or telemetry; only exact local built assets.
  await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
  page.on('pageerror',e=>receipt.errors.push(String(e)));
- const eye=await page.goto('http://127.0.0.1:'+server.address().port+'/?profile&pAuditLightClock=day&s12Audit&yaw=.202&pitch=-.44',{waitUntil:'domcontentloaded'});
- if(!eye?.ok())throw Error('The original static entry did not load');
- try{await page.waitForFunction(()=>!document.body.classList.contains('town-entry-pending')&&window.__s12Reference?.facilities&&window.__s12Reference?.draws>20,{},{timeout:70000});}
- finally{
-  const state=await page.evaluate(()=>window.__s12Reference??null).catch(()=>null);
-  await page.screenshot({path:resolve(report,'original-v36-s12-toward-line.png')});
-  receipt.photos.push({id:'original-v36-s12-toward-line',state});
+ const shots=townShots?sides:[{id:'s12-toward-line'}];
+ for(const shot of shots){
+  const query=townShots?'&clocktowerSide='+shot.id:'&s12Audit&yaw=.202&pitch=-.44';
+  const response=await page.goto('http://127.0.0.1:'+server.address().port+'/?profile&pAuditLightClock=day'+query,{waitUntil:'domcontentloaded'});
+  if(!response?.ok())throw Error('The original static entry did not load');
+  await page.waitForFunction(town=>!document.body.classList.contains('town-entry-pending')&&
+   (town?window.__s12Reference?.clocktower:window.__s12Reference?.facilities)&&window.__s12Reference?.draws>20,townShots,{timeout:70000});
+  const state=await page.evaluate(()=>window.__s12Reference);
+  const id='original-v36-'+shot.id;
+  await page.screenshot({path:resolve(report,id+'.png')});
+  receipt.photos.push({id,state});
  }
  if(receipt.errors.length)throw Error('Original client error: '+receipt.errors[0]);
 }finally{

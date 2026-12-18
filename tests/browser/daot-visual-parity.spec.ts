@@ -8,6 +8,10 @@ const views = [
   ...[[0, 0, -1], [90, 1, 0], [180, 0, 1], [270, -1, 0]].map(([yaw, dx, dz]) => ({
     id: 'birth-' + yaw, eye, target: [eye[0] + dx, eye[1], eye[2] + dz],
   })),
+  ...(process.env.DAOT_CLOCKTOWER_SIDES==='1'?[
+    {id:'clocktower-west',eye:[198,14.5,-216],target:[226,21,-223]},
+    {id:'clocktower-east',eye:[254,14.5,-216],target:[226,21,-223]},
+  ]:[]),
   { id: 'tavern-exterior', eye: [159, 18, -246], target: [159, 20, -230] },
   { id: 'tavern-interior', eye: [159, 17.6, -228], target: [157, 17.6, -233] },
 ];
@@ -17,7 +21,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
   test.setTimeout(180_000);
   const out = resolve(process.env.JA02_EVIDENCE_DIR!);
   await mkdir(out, { recursive: true });
-  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.setViewportSize({ width: 1280, height: process.env.DAOT_CLOCKTOWER_SIDES==='1'?800:720 });
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, 'requestPointerLock', { value: undefined, configurable: true });
     const g = window as any;
