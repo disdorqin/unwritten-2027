@@ -11,6 +11,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
  const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE,dockCookie=process.env.UW4_MOUNTAIN_DOCK_TEST_COOKIE;
  const resumeCookie=process.env.UW4_MOUNTAIN_REPAIR_RESUME_COOKIE;
  const surveyWitness=process.env.UW4_CABLE_SURVEY_WITNESS==='1';
+ const surveyNext=process.env.UW4_CABLE_SURVEY_NEXT==='1';
  const fixtureCookie=seamCookie??dockCookie??resumeCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
@@ -167,10 +168,10 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   let startIndex=0;
   if(surveyWitness){
    evidence.weightApproach.scope='resumed exact prior accepted foot and unchanged shared repair save; ordinary input thereafter';
-   startIndex=route.waypoints.findIndex((q,i)=>q.east===491.5&&q.north===751.5&&route.waypoints[i-1]?.east===490.5);
+   startIndex=route.waypoints.findIndex((q,i)=>surveyNext?q.east===478.5&&q.north===744.5:q.east===491.5&&q.north===751.5&&route.waypoints[i-1]?.east===490.5);
    expect(startIndex).toBeGreaterThan(0);
    const q=route.waypoints[startIndex]!;
-   await walk(q.east,q.north,.055);
+   await walk(q.east,q.north,surveyNext?.09:.055);
   }else{
    // Retrace the genuine wheel approach before rejoining survey at base.
    for(const goal of [[483,424.5],[524.6,326.6]]){
@@ -198,29 +199,56 @@ test('ordinary visitor walks from spawn to the original front mountain station',
      i++;
     }
    const p=route.waypoints[i]!;
-   const precise=p.east>=486&&p.east<=494&&p.north>=747&&p.north<=755;
-   // The last actual run was inside a ninth of a metre and completely
-   // unblocked, but a whole key tick was too large for the .055m GPS target.
-   // Try the small reachable radius and prove the whole *outgoing* segment
-   // from the actual foot, not the nominal center. Still no pose injection.
-   await walk(p.east,p.north,precise ? .09 : .22);
-   if(precise&&i+1<route.waypoints.length){
-    const next=route.waypoints[i+1]!;
-    const escape=await page.evaluate(goal=>{
-     const s=(window as any).__uw4Slice,origin=s.sim.pose,d=s.presence.currentDomain;
-     const sim=new s.sim.constructor({...origin,yaw:0},s.support);sim.setDomainId(d);
-     const length=Math.hypot(goal.east-origin.east,goal.north-origin.north);
-     for(let tick=0;tick<Math.ceil(length/.115)+16;tick++){
-      const q=sim.pose,e=goal.east-q.east,n=goal.north-q.north,left=Math.hypot(e,n);
-      if(left<.009)return {east:q.east,north:q.north,height:q.height};
-      const amp=Math.sqrt(Math.min(1,left/.125));
-      const reached=sim.update(1/60,{right:e/left*amp,forward:n/left*amp,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
-      if(!reached.grounded||sim.blockedCount)return null;
+   const live=await motion();
+   const ridge=live.domain==='mountain'&&p.north>660&&live.pose.north>660;
+   if(!ridge)await walk(p.east,p.north);
+   else{
+    // The real saved foot may be a fraction of a metre off the surveyed
+    // center, enough to hit the face of a switchback. Prove each outgoing
+    // leg with the mounted controller, taking a small local detour when a
+    // straight line would be rejected. Never move the actual player here.
+    const aims=await page.evaluate(goal=>{
+     const s=(window as any).__uw4Slice,start=s.sim.pose,domain=s.presence.currentDomain;
+     type Foot={east:number;north:number;height:number};
+     const distance=(a:Foot,b:Pick<Foot,'east'|'north'>)=>Math.hypot(a.east-b.east,a.north-b.north);
+     const segment=(from:Foot,to:Pick<Foot,'east'|'north'>):Foot|undefined=>{
+      const motor=new s.sim.constructor({...from,yaw:0},s.support);motor.setDomainId(domain);
+      for(let i=0;i<Math.ceil(distance(from,to)/.118)+12;i++){
+       const p=motor.pose,e=to.east-p.east,n=to.north-p.north,d=Math.hypot(e,n);
+       if(d<.005)return {...to,height:p.height};
+       const amp=Math.sqrt(Math.min(1,d/.125));
+       const q=motor.update(1/60,{right:e/d*amp,forward:n/d*amp,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+       if(!q.grounded||motor.blockedCount)return;
+      }
+     };
+     const direct=segment(start,goal);if(direct)return [direct];
+     const bound=distance(start,goal)+1.5,step=.25;
+     const origin={u:0,v:0,p:start as Foot,g:0,f:distance(start,goal),prior:-1};
+     const queue=[origin],open=[0],visited=new Map<string,number>([['0:0',0]]);
+     for(let k=0;open.length&&k<650;k++){
+      let best=0;for(let i=1;i<open.length;i++)if(queue[open[i]!]!.f<queue[open[best]!]!.f)best=i;
+      const idx=open.splice(best,1)[0]!,item=queue[idx]!;
+      if(distance(item.p,goal)<1.2){
+       const stop=segment(item.p,goal);
+       if(stop){
+        const path:Foot[]=[stop];for(let i=idx;i>=0;i=queue[i]!.prior)path.push(queue[i]!.p);path.reverse();
+        const compact:Foot[]=[];for(let i=0;i<path.length-1;){let j=path.length-1;while(j>i+1&&!segment(path[i]!,path[j]!))j--;compact.push(path[j]!);i=j;}
+        return compact;
+       }
+      }
+      for(const [du,dv] of [[-1,0],[0,-1],[1,0],[0,1],[-1,-1],[1,-1],[1,1],[-1,1]] as const){
+       const u=item.u+du,v=item.v+dv,key=u+':'+v;
+       if(Math.hypot(u,v)*step>bound)continue;
+       const g=item.g+Math.hypot(du,dv)*step;if(g>=(visited.get(key)??Infinity))continue;
+       const po=segment(item.p,{east:start.east+u*step,north:start.north+v*step});if(!po)continue;
+       visited.set(key,g);open.push(queue.length);queue.push({u,v,p:po,g,f:g+distance(po,goal)*1.05,prior:idx});
+      }
      }
-     return null;
-    },next);
-    if(escape)(evidence.weightApproach.corridors??=[]).push({index:i,next,escape,at:await motion()});
-    else await walk(p.east,p.north,.055);
+     return [];
+    },p);
+    expect(aims.length,'live mounted ridge route '+JSON.stringify({from:live.pose,goal:p})).toBeGreaterThan(0);
+    if(aims.length>1)(evidence.weightApproach.detours??=[]).push({index:i,from:live.pose,goal:p,aims});
+    for(const aim of aims)await walk(aim.east,aim.north,.09);
    }
    if(expected&&((expected.target==='mountain'&&p.north>expected.foot.north+.24)||(expected.target==='town'&&p.north<expected.foot.north-.24))){
     evidence.weightApproach.pendingBorder={index:i,foot:p,expected};
@@ -367,7 +395,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000,message:'restored host checkpoint requires exact mounted player ground support'}).toBe(true);
   evidence.start=await read();
   if(surveyWitness){
-   expect(evidence.start.restoreJoin).toMatchObject({restored:true,domain:'mountain',foot:{east:491.38,north:751.62,height:56.52}});
+   expect(evidence.start.restoreJoin).toMatchObject({restored:true,domain:'mountain',foot:surveyNext?{east:478.72,north:744.5,height:69.55}:{east:491.38,north:751.62,height:56.52}});
    const line=await page.evaluate(()=>(window as any).__uw4Slice.presence.getCableLineState(1));
    expect(line).toMatchObject({version:22,impacts:9,brakePulled:true,cableTurns:3,weightMounted:[false,false,false,false]});
    evidence.restoredRealCable=line;

@@ -1,3 +1,4 @@
+import {createHash as digestCheckpoint} from 'node:crypto';
 /** Isolated test only, no access to production guest state. */
 import {createServer} from 'node:http';
 import {resolve,sep} from 'node:path';
@@ -22,8 +23,17 @@ try{
  if(process.argv[3]==='--cabinet-repair-resume')foot={east:522.33,north:355.44,height:26,yaw:1.2380183696229552};
  // Native egress at the original upper stop, observed in the prior full outbound run.
  if(process.argv[3]==='--rail-return-stop')foot={east:338.25,north:242.5,height:25.76,yaw:6.241192583111217};
- const surveyCorner=process.argv[3]==='--survey-failed-corner';
+ const surveyNext=process.argv[3]==='--survey-next-corner';
+ const surveyCorner=surveyNext||process.argv[3]==='--survey-failed-corner';
  if(surveyCorner)foot={east:491.38,north:751.62,height:56.52,yaw:4.576823428255296};
+ if(surveyNext){
+  const saved=readFileSync(resolve(scratch,'..','run-ab429d18d43941dbb80a8249b9c08bfe','guest-ledger','97db64ecbf3f69b8ef831081fc91e13233ace040b74bd07d655a1a922af06ad4.json'));
+  assert.equal(digestCheckpoint('sha256').update(saved).digest('hex'),'4c388f50da703ac77acd52a961a3c604693106204771658b9dc1cdc87695d604');
+  const checkpoint=JSON.parse(saved.toString('utf8')).checkpoint;
+  assert.equal(checkpoint.domain,'mountain');assert.equal(checkpoint.revision,1);
+  foot=checkpoint.foot;
+ }
+
  const dock=process.argv[3]==='--town-dock-restore';
  if(process.argv[3]==='--town-overhang-204'||dock){
   const east=dock?522.33:362.2,north=dock?355.44:507.1;
