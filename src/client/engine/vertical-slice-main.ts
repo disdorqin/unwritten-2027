@@ -583,7 +583,7 @@ async function main(): Promise<void> {
     host.deferCleanup(originalStreetLamps.destroy);
     const originalPlazaScenery=createOriginalPlazaScenery(host.app,support);
     host.deferCleanup(originalPlazaScenery.destroy);
-    const clocktowerLanterns=createOriginalClocktowerLanterns(host.app.root,containers,support,e=>say(state,'钟楼灯串未就绪：'+String(e)));
+    const clocktowerLanterns=createOriginalClocktowerLanterns(host.app,support,e=>say(state,'钟楼灯串未就绪：'+String(e)));
     host.deferCleanup(clocktowerLanterns.dispose);
     let frontSurveyRopes:ReturnType<typeof createOriginalFrontRopes>|undefined,frontSurveyRopesFailed=false;
     host.deferCleanup(()=>frontSurveyRopes?.destroy());
