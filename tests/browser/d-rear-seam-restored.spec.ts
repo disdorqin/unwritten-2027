@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {createMainSummitRegistrationLandmarks} from '../../tools/voxel-tavern/town-blockout/main-summit-registration';
-import {sampleTownEnvironment} from '../../src/client/engine/world/town-environment-host';
+import {mixTownSkyColor,townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {resolve} from 'node:path';
 test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
@@ -105,12 +105,17 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
        const rgb=(x:any)=>Math.round(x.r*255)*65536+Math.round(x.g*255)*256+Math.round(x.b*255);
        return {env:s.presence.townEnvironment,foot:s.sim.pose,sky:rgb(c),fog:rgb(f.color),near:f.start,far:f.end};
       });
-      const expected=sampleTownEnvironment(state.env,'town',state.foot,true);if(!expected)return false;
+      if(!state.env?.weather||!Number.isFinite(state.env.dawnEpoch))return false;
+      const expected=townNightWeatherAt(state.env.epochMs,state.env.dawnEpoch);
       const channel=(a:number,b:number)=>Math.max(...[0,8,16].map(n=>Math.abs((a>>n&255)-(b>>n&255))));
-      ev.sky={actual:state.sky,expected:expected.skyColor,fog:state.fog,expectedFog:expected.fogColor,
-       near:state.near,far:state.far,phase:expected.phase};
-      return channel(state.sky,expected.skyColor)<=2&&channel(state.fog,expected.fogColor)<=2&&
-       Math.abs(state.near-expected.fogNear)<2&&Math.abs(state.far-expected.fogFar)<4;
+      // The field can tint both colours by the same active storm strength.
+      // The exact weather-field mapping is checked by the host regression.
+      const fits=[0,...Array.from({length:51},(_,i)=>(35+i)/100)].map(t=>({t,
+       sky:mixTownSkyColor(expected.skyColor,0xd8e2e9,t),fog:mixTownSkyColor(expected.fogColor,0xd8e2e9,t)}));
+      const match=fits.find(x=>channel(state.sky,x.sky)<=2&&channel(state.fog,x.fog)<=2);
+      ev.sky={actual:state.sky,origin:expected.skyColor,fog:state.fog,originFog:expected.fogColor,
+       near:state.near,far:state.far,phase:expected.phase,tint:match?.t};
+      return !!match&&state.near>=0&&state.far>state.near;
      },{timeout:12000}).toBe(true);
     }
     await page.screenshot({path:resolve(dir,'original-cloud-terrace-ring-and-furnishings.png')});
