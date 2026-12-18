@@ -1,0 +1,211 @@
+/** Original 3.6 New Year decor, adapted to the PlayCanvas world without
+ * importing the Three.js viewer or changing the shared world host. */
+import {
+  Entity, Mesh, MeshInstance, StandardMaterial, Texture,
+  PIXELFORMAT_SRGBA8, FILTER_LINEAR, ADDRESS_CLAMP_TO_EDGE,
+  type Application, type CameraComponent,
+} from 'playcanvas';
+import { layout } from '../../../../../tools/voxel-tavern/town-blockout/terrain';
+import { tavernModelToPlot } from '../../../../../tools/voxel-tavern/town-blockout/tavern-seats';
+import { createCeremonyDirector, type CeremonyCue, type CeremonyState } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
+
+const DAY_MS = 86_400_000;
+const BEIJING_OFFSET_MS = 8 * 3_600_000;
+const OPENING_DAY = Date.UTC(2026, 11, 31);
+const SCRIPT_FONT = '"KaiTi", "STKaiti", "Noto Serif CJK SC", "Microsoft YaHei", serif';
+const LABEL_FONT = '"Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif';
+
+export function daysUntilTownOpening(epochMs: number): number {
+  const beijingDay = Math.floor((epochMs + BEIJING_OFFSET_MS) / DAY_MS) * DAY_MS;
+  return (OPENING_DAY - beijingDay) / DAY_MS;
+}
+
+export function openingBoardText(days: number): string {
+  return days > 0 ? `还有 ${days} 天` : days === 0 ? '今日开镇' : '雪镇纪念';
+}
+
+export function paintTownCouplet(canvas: HTMLCanvasElement, text: string): HTMLCanvasElement {
+  canvas.width = 144; canvas.height = 660;
+  const ink = canvas.getContext('2d');
+  if (!ink) throw new Error('ceremony Canvas2D unavailable');
+  const paper = ink.createLinearGradient(0, 0, 144, 660);
+  paper.addColorStop(0, '#c64a36'); paper.addColorStop(.53, '#ad312c'); paper.addColorStop(1, '#872729');
+  ink.fillStyle = paper; ink.fillRect(0, 0, 144, 660);
+  ink.strokeStyle = '#f1bc73'; ink.lineWidth = 3; ink.strokeRect(11, 12, 122, 636);
+  for (const y of [29, 628]) {
+    ink.fillStyle = '#f1bc73';
+    for (const x of [25, 113]) ink.fillRect(x, y, 6, 7);
+  }
+  ink.textAlign = 'center'; ink.textBaseline = 'middle'; ink.font = `bold 103px ${SCRIPT_FONT}`;
+  for (const [index, letter] of Array.from(text).entries()) {
+    const y = 104 + index * 113;
+    ink.fillStyle = '#f9cb80'; ink.fillText(letter, 73, y + 2);
+    ink.fillStyle = '#281a24'; ink.fillText(letter, 71, y);
+  }
+  return canvas;
+}
+
+export function paintTownOpeningBoard(canvas: HTMLCanvasElement, days: number): HTMLCanvasElement {
+  canvas.width = 512; canvas.height = 166;
+  const ink = canvas.getContext('2d');
+  if (!ink) throw new Error('ceremony Canvas2D unavailable');
+  const paper = ink.createLinearGradient(0, 0, 0, canvas.height);
+  paper.addColorStop(0, '#581f2c'); paper.addColorStop(1, '#351622');
+  ink.fillStyle = paper; ink.fillRect(0, 0, canvas.width, canvas.height);
+  ink.lineWidth = 7; ink.strokeStyle = '#cf955b'; ink.strokeRect(11, 11, canvas.width - 22, canvas.height - 22);
+  ink.lineWidth = 2; ink.strokeRect(23, 23, canvas.width - 46, canvas.height - 46);
+  for (const x of [35, canvas.width - 35]) {
+    ink.fillStyle = '#d16342'; ink.fillRect(x - 6, 30, 12, canvas.height - 60);
+  }
+  ink.textAlign = 'center'; ink.textBaseline = 'middle'; ink.fillStyle = '#f5ca8a';
+  ink.font = `bold 29px ${LABEL_FONT}`; ink.fillText('开镇日 · 2026.12.31', 256, 55);
+  ink.fillStyle = '#ffe8ad'; ink.font = `bold 57px ${LABEL_FONT}`;
+  ink.fillText(openingBoardText(days), 256, 116, 410);
+  return canvas;
+}
+
+export type CeremonyHostArgs = { app: Application; camera: CameraComponent; root: Entity };
+export type CeremonyHostFrame = {
+  epochMs: number | null | undefined;
+  domain: string;
+  worldReady: boolean;
+  visible: boolean;
+  dt: number;
+};
+export type CeremonyHost = {
+  update(frame: CeremonyHostFrame): void;
+  /** Read-only phase/state for the renderer; cue subscribers are per host and never persisted. */
+  state(): CeremonyState | undefined;
+  onCue(listener: (cue: CeremonyCue) => void): () => void;
+  destroy(): void;
+};
+
+/** Per-client scheduler used by the host and by deterministic two-client tests.
+ * Dispatch is intentionally suppressed while hidden/outside town, while the
+ * director still advances so those cues cannot replay on re-entry. */
+export function createCeremonyTimeline(onCue: (cue: CeremonyCue) => void = () => {}) {
+  let epochMs: number | undefined;
+  let dispatch = false;
+  const director = createCeremonyDirector({ now: () => epochMs ?? 0, utcOffsetMinutes: 480 }, {
+    onCue(cue) { if (dispatch) onCue(cue); },
+  });
+  return {
+    advance(nextEpochMs: number, shouldDispatch: boolean): CeremonyState {
+      if (!Number.isFinite(nextEpochMs)) throw new Error('authoritative ceremony epoch must be finite');
+      epochMs = nextEpochMs; dispatch = shouldDispatch;
+      try { return director.update(); } finally { dispatch = false; }
+    },
+    state: () => epochMs === undefined ? undefined : director.state(),
+  };
+}
+
+type Decor = { entity: Entity; mesh: Mesh; material: StandardMaterial; texture: Texture; canvas: HTMLCanvasElement };
+type Plot = (typeof layout.plots)[number];
+export type CeremonyLabelSpec = { plot: Plot; offset: readonly [number, number, number]; width: number; height: number; yaw?: number; source: 'east' | 'west' | 'board' };
+
+function paintCanvas(kind: CeremonyLabelSpec['source']): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  if (kind === 'east') return paintTownCouplet(canvas, '瑞雪迎新岁');
+  if (kind === 'west') return paintTownCouplet(canvas, '华灯照福门');
+  return paintTownOpeningBoard(canvas, daysUntilTownOpening(0));
+}
+
+function plotById(id: string): Plot {
+  const plot = layout.plots.find(candidate => candidate.id === id);
+  if (!plot) throw new Error(`missing original town plot: ${id}`);
+  return plot;
+}
+
+export function originalCeremonyLabelSpecs(): CeremonyLabelSpec[] {
+  const tower = plotById('clocktower'), post = plotById('post-office');
+  const tavern = plotById('tavern'), workshop = plotById('lantern-workshop');
+  const tavernPoint = tavernModelToPlot(tavern);
+  const result: CeremonyLabelSpec[] = [];
+  for (const side of [-1, 1]) {
+    const source = side > 0 ? 'east' : 'west';
+    result.push(
+      { plot: tower, offset: [side * 3.25, 4.94, 6.672], width: .49, height: 2.24, source },
+      { plot: post, offset: [side * 1.52, 1.76, 7.582], width: .37, height: 1.7, source },
+      { plot: tavern, offset: tavernPoint(side * 1.30, 4.55, 6.20), width: .35, height: 1.60, source },
+      // The workshop entrance faces west; original timber posts already carry its porch roof.
+      { plot: workshop, offset: [-7.56, 2.55, 2.12 * side], width: .40, height: 1.83, yaw: -Math.PI / 2, source },
+    );
+  }
+  result.push({ plot: tower, offset: [0, 7.42, 6.858], width: 4.10, height: 1.33, source: 'board' });
+  return result;
+}
+
+function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec): Decor {
+  const canvas = paintCanvas(spec.source);
+  const texture = new Texture(app.graphicsDevice, {
+    name: `luna-ceremony:${spec.source}`, width: canvas.width, height: canvas.height,
+    format: PIXELFORMAT_SRGBA8, mipmaps: false, minFilter: FILTER_LINEAR, magFilter: FILTER_LINEAR,
+    addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
+  });
+  texture.setSource(canvas);
+  const material = new StandardMaterial();
+  material.name = `original 3.6 ceremony ${spec.source}`;
+  material.useLighting = false; material.useSkybox = false;
+  material.diffuse.set(0, 0, 0); material.emissive.set(1, 1, 1); material.emissiveMap = texture; material.update();
+  const mesh = new Mesh(app.graphicsDevice);
+  const width = spec.width / 2, height = spec.height / 2;
+  const east = Math.cos(spec.yaw ?? 0) * width, north = -Math.sin(spec.yaw ?? 0) * width;
+  const x = spec.plot.origin[0] + spec.offset[0], y = spec.plot.origin[2] + spec.offset[1];
+  const z = -spec.plot.origin[1] + spec.offset[2];
+  mesh.setPositions(new Float32Array([
+    x - east, y + height, z - north, x + east, y + height, z + north,
+    x - east, y - height, z - north, x + east, y - height, z + north,
+  ]));
+  mesh.setNormals(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]));
+  mesh.setUvs(0, new Float32Array([0, 1, 1, 1, 0, 0, 1, 0]));
+  mesh.setIndices(new Uint16Array([0, 2, 1, 2, 3, 1])); mesh.update();
+  const entity = new Entity(`original-3.6-ceremony:${spec.source}:${spec.plot.id}`);
+  entity.addComponent('render', { meshInstances: [new MeshInstance(mesh, material, entity)], castShadows: false, receiveShadows: false });
+  parent.addChild(entity);
+  return { entity, mesh, material, texture, canvas };
+}
+
+/** Luna-owned ceremony module. The shared host supplies the one authoritative
+ * environment epoch; this module never reads wall-clock or modifies host state. */
+export function createCeremonyHost({ app, camera: _camera, root }: CeremonyHostArgs): CeremonyHost {
+  const mount = new Entity('luna-ceremony-host');
+  root.addChild(mount);
+  const owned = originalCeremonyLabelSpecs().map(spec => createLabel(app, mount, spec));
+  const board = owned.find(item => item.canvas.width === 512)!;
+  const cueListeners = new Set<(cue: CeremonyCue) => void>();
+  const timeline = createCeremonyTimeline(cue => { for (const listener of [...cueListeners]) listener(cue); });
+  let authoritativeEpoch: number | undefined;
+  let lastBoardDay: number | undefined;
+  let destroyed = false;
+  function update({ epochMs, domain, worldReady, visible }: CeremonyHostFrame): void {
+    if (destroyed) return;
+    const hasEpoch = epochMs !== null && epochMs !== undefined && Number.isFinite(epochMs);
+    const active = domain === 'town' && worldReady && visible && hasEpoch;
+    mount.enabled = active;
+    if (!hasEpoch) return;
+    authoritativeEpoch = epochMs!;
+    const beijingDay = Math.floor((epochMs! + BEIJING_OFFSET_MS) / DAY_MS);
+    if (beijingDay !== lastBoardDay) {
+      lastBoardDay = beijingDay;
+      paintTownOpeningBoard(board.canvas, daysUntilTownOpening(epochMs!));
+      board.texture.setSource(board.canvas);
+    }
+    // Advance even while hidden/out-of-domain so reconnect/re-entry never replays a cue.
+    timeline.advance(epochMs!, active);
+  }
+  return {
+    update,
+    state: () => timeline.state(),
+    onCue(listener) {
+      if (destroyed) return () => {};
+      cueListeners.add(listener);
+      return () => cueListeners.delete(listener);
+    },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true; mount.destroy();
+      cueListeners.clear();
+      for (const item of owned) { item.mesh.destroy(); item.material.destroy(); item.texture.destroy(); }
+    },
+  };
+}
