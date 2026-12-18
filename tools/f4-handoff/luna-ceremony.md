@@ -3,7 +3,7 @@
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
-- First package pushed for Dot review: `ab997a9c2` (`[WIP] restore original New Year ceremony decor and timeline`). Current delta adds the mobile countdown/banner, authority-gap baselining and full requested phase-boundary coverage; next commit supersedes the first package without force-push.
+- First package `ab997a9c2` was pushed immediately for Dot review. Latest pushed WIP is `45de717dcbf3a45eaddb206c56d76782494bcd11` and adds the mobile countdown/banner, authority-gap baselining and full requested phase-boundary coverage. Both are ordinary commits on Luna's isolated branch; no force-push.
 
 ## First production increment
 
