@@ -271,9 +271,9 @@ export function createCeremonyFireworks(
           const accent = finaleChromas[(burst.seed >>> 3) % finaleChromas.length]!;
           const sparkColor = inner ? palette.inner : i % 7 === 0 ? accent : palette.outer;
           pointSprites.append(px, py, pz, sparkColor,
-            fade * (1 - trail * .19) * pulse * (trail ? .20 : .28), trail ? 5.2
-              : burst.layer === 'fountain' ? 9.4 : burst.layer === 'sky-flower' ? 9.2 : 8.2,
-            tx, ty, tz, trail ? 1.15 : 1.85);
+            fade * (1 - trail * .19) * pulse * (trail ? .25 : .39), trail ? 6.4
+              : burst.layer === 'fountain' ? 10.2 : burst.layer === 'sky-flower' ? 12.4 : 9.1,
+            tx, ty, tz, trail ? 1.3 : burst.layer === 'sky-flower' ? 2.15 : 1.85);
           continue;
         }
         const points = inner ? lines.inner : lines.outer;

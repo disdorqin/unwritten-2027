@@ -1,5 +1,12 @@
 # Luna Ceremony handoff
 
+### 2026-12-18 tower-clearance / warm-canopy iteration (WIP, awaiting WebGL2)
+
+- User-visible review of the prior real WebGL2 frame showed the canopy still read as pale speckles, with high hero flowers partly lost behind the clocktower. Changed only Luna-owned ceremony composition/rendering: shifted the high flower ring from 42 m to 58 m around the plaza and lifted its burst centers from +21 m to +28 m (target eye-level elevation remains within the 58° FOV); warm vermilion/gold now occupy five of eight authored shell hues, with cool colors reserved as accents. Increased high-shell sprite diameter/alpha and stretched their velocity-aligned tails; no point-count cap, shared lighting, camera, server, or original 3.6 score change.
+- Added regression assertions that all 120-spark hero shells clear the tower ring (>=57 m) and warm colors exceed half the hero shells. `node --import tsx --test tests/world-v4/ceremony/host.test.ts`: 13/13 PASS; `tsc --noEmit`: PASS; `git diff --check`: PASS. This checks score/data invariants only; the intended visual improvement has NOT yet been observed in game.
+- Formal screenshot/performance replay cannot start yet: `managed_temp.py status` reports four unrelated `active_or_uncertain` reservations (8+8+8+4 GiB = 28 GiB) and admission previously stopped for `TOTAL_SCRATCH_BUDGET`. No run was cleaned or disturbed. Resume WebGL2 validation only after managed capacity is released; compare same-scene/same-second against the previous real image and keep art approval pending.
+- Next: verify actual target occlusion from the four natural 0° panoramas, inspect saturation and soft trails at the peak, capture new WebGL2 screenshots and performance if resource admission allows; then update exact SHA/evidence and send Dot a non-ready review delta. No integration or deployment.
+
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.

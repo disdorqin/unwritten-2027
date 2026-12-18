@@ -20,8 +20,10 @@ type FinaleScore = CelebrationScore & { bursts: readonly (CelebrationBurst | Fin
 export type CeremonyScores = Record<CeremonyFireworksCue, FinaleScore>;
 
 const center = { x: 224, z: -188 };
-const outerColors = ['#ff5767', '#ffc26b', '#76f6db', '#f599df', '#fff1c7', '#7ad9ff', '#ff9440', '#b48cff'];
-const coreColors = ['#fff1c7', '#ffc26b', '#eef2ff', '#fff1c7'];
+// Warm gold and vermilion carry the celebration's visual mass; the cool hues
+// are deliberate accents rather than half of the canopy reading icy-white.
+const outerColors = ['#ff354b', '#ffb52e', '#ff6a32', '#ffd15b', '#12d9ae', '#f0409d', '#e89135', '#7965ff'];
+const coreColors = ['#ffd76b', '#fff0bd', '#ffc24b', '#ffe39a'];
 const rad = (degrees: number) => degrees * Math.PI / 180;
 const polar = (angle: number, distance: number) => ({
   x: center.x + Math.sin(angle) * distance,
@@ -43,7 +45,9 @@ function sites(groundHeightAt: (east: number, north: number) => number) {
     // Keep large colored flowers close to the tower's two wings and within the
     // ordinary 58° vertical FOV (~25–29° above the plaza horizon), not hidden
     // behind the alpine skyline or so high that players must crane up.
-    sky: make('luna-sky', 2, Array.from({ length: 16 }, (_, i) => i * 22.5 + 11.25), 42, 21, 8),
+    // Pull the flower ring beyond the tower wings: the nearer 42 m ring left
+    // too many hero shells hidden behind the clocktower from plaza eye-level.
+    sky: make('luna-sky', 2, Array.from({ length: 16 }, (_, i) => i * 22.5 + 11.25), 58, 28, 8),
     // Gold willow crowns sit beyond the roofs but remain below 35° elevation.
     mountain: make('luna-mountain', 3, Array.from({ length: 12 }, (_, i) => i * 30 + 7.5), 132, 78, 5),
   };

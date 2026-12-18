@@ -129,6 +129,11 @@ test('four spatial finale layers coexist around the plaza under the shared 26k p
     'each even opposing broad-shell cue creates paired delayed micro-shells for second-stage fragmentation');
   assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120).length, 160,
     'each high-shell beat must fire a four-spoke volley and sustain a rotating 360° canopy');
+  const heroShells = first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120);
+  assert(heroShells.every(burst => Math.hypot(burst.x - 224, burst.z + 188) >= 57),
+    'large flowers must clear the plaza clocktower wings instead of hiding behind its silhouette');
+  assert(heroShells.filter(burst => ['#ff354b', '#ffb52e', '#ff6a32', '#ffd15b', '#e89135'].includes(burst.outer)).length >
+    heroShells.length / 2, 'warm vermilion and gold must dominate the hero-shell canopy');
   const launchById = new Map(first.launchPoints.map(point => [point.id, point]));
   assert(first.bursts.every(burst => launchById.get(burst.launchId)!.y < burst.y),
     'each layer must visibly rise from its world-space launch point before bursting');
