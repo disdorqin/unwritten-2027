@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
-import {createLegacyTownTerrainSupportFactory,LEGACY_TOWN_TERRAIN_SOURCES} from '../../src/client/engine/physics/legacy-town-terrain';
+import {createLegacyTownTerrainSupportFactory,legacyTownTerrainOwnedSources,LEGACY_TOWN_TERRAIN_SOURCES} from '../../src/client/engine/physics/legacy-town-terrain';
 import {LocalWalkSim} from '../../src/client/engine/player/walk-sim';
 import type {CompiledRegistry} from '../../src/client/engine/world/domain-loader';
 
@@ -16,7 +16,7 @@ const id='uw.town.town-core.town-fill-north.01';
 const factory=createLegacyTownTerrainSupportFactory();
 const sourceChunks=['town-core','town-core-town-fill-b3x'];
 
-function build(overlap:boolean|'pair',neighbor=true){
+function build(fixed:boolean,neighbor=true){
  const s=new SupportIndex();
  for(const id of sourceChunks){
   const chunk=registry.chunks.find(c=>c.chunkId===id)!;
@@ -32,8 +32,7 @@ function build(overlap:boolean|'pair',neighbor=true){
    for(const c of [...exact.floors,...exact.blockers])s.insert(c);
   }
   if(neighbor||id===sourceChunks[0]){
-   const sourceCanonicalIds=overlap===true?LEGACY_TOWN_TERRAIN_SOURCES:
-    overlap==='pair'&&id===sourceChunks[1]?[...ids,'uw.town.town-core.town-fill-north.01']:ids;
+   const sourceCanonicalIds=fixed?legacyTownTerrainOwnedSources(id,chunk.assetIds!):ids;
    s.registerSurface(factory({chunkId:id,bounds,sourceCanonicalIds}));
   }
  }
@@ -61,9 +60,12 @@ test('exact mounted client route 204 reports coarse north overlap; same original
  assert.equal(old.source,'legacy-town.canonical-terrain.v1:town-core-town-fill-b3x');
  assert(old.blockers.some(x=>x.includes(id)&&x.endsWith('floor:3670')),JSON.stringify(old));
  assert.equal(fixed.height,old.height);assert.deepEqual(fixed.blockers,[]);
- assert.deepEqual(probe(build('pair')),fixed,'a restricted, verified north/b3x pair suffices for this edge');
+ const own='uw.town.town-core.town-fill-b3x.01';
+ assert.deepEqual(legacyTownTerrainOwnedSources('town-core-town-fill-b3x',[own]),[own,id]);
+ assert.deepEqual(legacyTownTerrainOwnedSources('other',[own]),[own]);
+ assert.deepEqual(legacyTownTerrainOwnedSources('town-core-town-fill-b3x',['unrelated-source']),[]);
  const was=walk(before),jump=walk(before,true),now=walk(after);
- assert(was.blocked>0&&Math.hypot(was.pose.east-goal.east,was.pose.north-goal.north)>.25,JSON.stringify(was));
+ for(const oldWalk of [was,jump])assert(oldWalk.blocked>0&&Math.hypot(oldWalk.pose.east-goal.east,oldWalk.pose.north-goal.north)>.25,JSON.stringify(oldWalk));
  assert(now.pose.grounded&&!now.needsEscape&&now.blocked===0&&Math.hypot(now.pose.east-goal.east,now.pose.north-goal.north)<.1,JSON.stringify(now));
 
  after.insert({id:'authored-wall',canonicalId:'authored-wall',domainId:'town',footprint:{west:at.east-.05,east:at.east+.05,south:at.north-.05,north:at.north+.05},

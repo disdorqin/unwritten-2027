@@ -69,7 +69,7 @@ import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
 import {createOriginalTownLightTrail} from './world/original-town-light-trail';
 import {createTerrainGrid} from '../../../tools/voxel-tavern/town-blockout/terrain';
-import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
+import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, legacyTownTerrainOwnedSources, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { isCoveredDrawSetChanged } from './rendering/host-startup-retry';
@@ -528,12 +528,11 @@ async function main(): Promise<void> {
 
     // S is sourced from the original 1 m Float32 town height triangles, not
     // the legacy 4 m horizontal AABB tiles. Each exact provider is leased to
-    // a mounted chunk and only supersedes that chunk's named terrain sources.
-    const terrainSourceIds = new Set(LEGACY_TOWN_TERRAIN_SOURCES);
+    // a mounted chunk and only supersedes its explicitly certified coarse terrain sources.
     const terrainScopes = new Map(registry.chunks.flatMap(chunk => {
       if (chunk.domainId !== 'town') return [];
       const assetIds = chunk.assets?.map(asset => asset.assetId) ?? chunk.assetIds ?? [];
-      const sourceCanonicalIds = assetIds.filter(id => terrainSourceIds.has(id));
+      const sourceCanonicalIds = legacyTownTerrainOwnedSources(chunk.chunkId, assetIds);
       if (!sourceCanonicalIds.length) return [];
       return [[chunk.chunkId, { chunkId: chunk.chunkId,
         bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
