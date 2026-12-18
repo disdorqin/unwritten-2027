@@ -110,7 +110,9 @@ test('original calendar preserves a single authoritative key through the ceremon
    assert.equal(hex(app.scene.fog.color),source.fogColor);
    assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[source.fogNear,source.fogFar]);
    assert.equal(host.current(),undefined,'ridge does not write town ground snow');
+   assert.deepEqual(host.outdoorFallingSnow(),source.fallingSnow,'one original regional draw sample for the exterior ridge');
    host.apply(ridge,'mountain',ridgeFoot,true,'locked-room');assert.deepEqual(camera.camera!.clearColor,originalClear);
+   assert.equal(host.outdoorFallingSnow(),undefined,'do not snow in a registered ridge interior');
   }
   const craterFoot={east:-124.9,north:178.9,height:-24.22};
   for(const phase of [.2,.82]){
@@ -122,6 +124,7 @@ test('original calendar preserves a single authoritative key through the ceremon
    assert.equal(hex(app.scene.fog.color),source.fogColor);
    assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[source.fogNear,source.fogFar]);
    assert.equal(host.current(),undefined,'crater does not run the town snow controller');
+   assert.equal(host.outdoorFallingSnow(),undefined,'unreviewed crater shelter stays excluded');
    host.apply(west,'underground/mine',craterFoot,true);
    assert.deepEqual(camera.camera!.clearColor,originalClear);
    assert.equal(app.scene.fog.type,originalFog);

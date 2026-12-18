@@ -99,6 +99,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
  const original={clear:component.clearColor.clone(),ambient:app.scene.ambientLight.clone(),
   fogType:app.scene.fog.type,fogColor:app.scene.fog.color.clone(),fogStart:app.scene.fog.start,fogEnd:app.scene.fog.end};
  let last:ReturnType<typeof sampleTownEnvironment>;
+ let ridgeSnow:NonNullable<typeof last>['fallingSnow']|undefined;
  let applied=false;
  let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|'summit'|'main-world-outdoor'|undefined;
  function reset(){
@@ -107,7 +108,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
    app.scene.fog.type=original.fogType;app.scene.fog.color.copy(original.fogColor);
    app.scene.fog.start=original.fogStart;app.scene.fog.end=original.fogEnd;
   }
-  sun.enabled=false;applied=false;atmosphere=undefined;last=undefined;
+  sun.enabled=false;applied=false;atmosphere=undefined;last=undefined;ridgeSnow=undefined;
   townGroundVisualFor(app)?.setSnowWeather(undefined,false);
  }
  function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string){
@@ -121,6 +122,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   const skyBackdrop=skyline&&'fogNearScale' in rig?rig:undefined;
   const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?skyline:undefined;
   if(applied&&mode!==atmosphere)reset();
+  ridgeSnow=undefined;
   if(next){
     component.clearColor=color(next.skyColor);
     app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(next.fogColor));
@@ -130,8 +132,11 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   else if(skyBackdrop){
     // The crater and front ridge share the original main scene, unlike the
     // separate summit and sky city volumes. Copy only its sky and fog.
-    const regional=skyline==='summit'?sampleSummitAtmosphere(env,foot):
-      skyline==='main-world-outdoor'?sampleTownEnvironment(env,'town',foot,ready):undefined;
+    const mainSceneWeather=skyline==='main-world-outdoor'?sampleTownEnvironment(env,'town',foot,ready):undefined;
+    const regional=skyline==='summit'?sampleSummitAtmosphere(env,foot):mainSceneWeather;
+    // Only this draw sample crosses to the original exterior ridge, not
+    // the town cover controller, rooms, ceremony state or any authority.
+    if(domain==='mountain')ridgeSnow=mainSceneWeather?.fallingSnow;
     component.clearColor=color(regional?.skyColor??skyBackdrop.skyColor);
     app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(regional?.fogColor??skyBackdrop.fogColor));
     app.scene.fog.start=regional?.fogNear??(skyline==='summit'?170*skyBackdrop.fogNearScale:360);
@@ -144,5 +149,5 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   sun.rotateLocal(90,0,0);sun.enabled=true;
   applied=true;atmosphere=mode;last=next;
  }
- return {apply,reset,destroy(){reset();sun.destroy();},current:()=>last};
+ return {apply,reset,destroy(){reset();sun.destroy();},current:()=>last,outdoorFallingSnow:()=>last?.fallingSnow??ridgeSnow};
 }
