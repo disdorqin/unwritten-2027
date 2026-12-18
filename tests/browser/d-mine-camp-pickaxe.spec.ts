@@ -15,7 +15,8 @@ type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
  const bendScout=process.env.UW4_MINE_BEND_SCOUT==='1';
- const allWaterline=process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
+ const zombieFollow=process.env.UW4_FIRST_MINE_ZOMBIE_FOLLOW==='1';
+ const allWaterline=zombieFollow||process.env.UW4_FIRST_MINE_WATERLINE_TRIO==='1';
  const returnToSurface=process.env.UW4_FIRST_MINE_PUMP_SURFACE==='1';
  test.setTimeout(returnToSurface||allWaterline?540000:360000);
  const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
@@ -190,7 +191,9 @@ test('a player walks from the previously accepted first mine bed and claims the 
     expect((await actors()).filter(a=>a.hits===0).length).toBeGreaterThanOrEqual(1);
     if(allWaterline){
      const ids=['mine1/90-D-02/1','mine1/90-D-03/1'];out.waterlineAdditional=[];
+     if(zombieFollow)ids.push('mine1/90-C-02/1');
      for(const id of ids){
+      const isZombie=id==='mine1/90-C-02/1';
       if(id==='mine1/90-D-02/1'){
        // Indexed mine support and actual controls both verified this side of
        // the junction separately from combat, on the witnessed H-91 floor.
@@ -204,7 +207,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
        expect(path.length).toBeGreaterThan(0);for(const q of path)await walk(q,.085);
       }
       const attempts:any[]=[];let settled=false;
-      for(let i=0;i<12;i++){
+      for(let i=0;i<(isZombie?22:12);i++){
        const before=(await actors()).find(a=>a.id===id)!;
        if(before.hits===0){settled=true;break;}
        const p=(await read())!.pose,dx=p.east-before.east,dn=p.north-before.north,d=Math.hypot(dx,dn);
@@ -213,7 +216,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
         for(const turn of [0,.70,-.70,1.40,-1.40]){
          const heading=Math.atan2(dx,dn)+turn;
          const target={east:before.east+1.35*Math.sin(heading),north:before.north+1.35*Math.cos(heading),height:p.height};
-         route=await planOriginalPumpWalk(page,target,.18,.30,70,16000,1.1);if(route.length)break;
+         route=await planOriginalPumpWalk(page,target,.18,isZombie?.42:.30,isZombie?90:70,isZombie?26000:16000,1.1);if(route.length)break;
         }
         // Analogue probes can clear a long diagonal that fixed keyboard
         // rounding cuts into the corner. Preserve real short bends; never
@@ -222,7 +225,7 @@ test('a player walks from the previously accepted first mine bed and claims the 
        }
        const at=(await actors()).find(a=>a.id===id)!;await faceOre({...at,height:-91});
        const text=(await button.textContent())??'';attempts.push({i,at,text,pose:(await read())?.pose});
-       if(text.includes('挥镐击退岩蛇'))await page.keyboard.press('e');
+       if(text.includes(isZombie?'挥镐击退僵尸矿工':'挥镐击退岩蛇'))await page.keyboard.press('e');
        await new Promise(resolve=>setTimeout(resolve,720));
       }
       const end=(await actors()).find(a=>a.id===id);out.waterlineAdditional.push({id,end,attempts});
