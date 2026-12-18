@@ -106,7 +106,7 @@ test('the annex shares exact authored transforms, both directions and no support
  let count=0;
  for(let i=1;i<points.length;i++){
   const [a,b]=[points[i-1]!,points[i]!],n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.14);
-  let from={east:a[0],north:a[1],height:750};
+  let from:{east:number;north:number;height:number}={east:a[0],north:a[1],height:750};
   for(let j=1;j<=n;j++){
    const to={east:a[0]+(b[0]-a[0])*j/n,north:a[1]+(b[1]-a[1])*j/n,height:750};
    assert(annex.canStep(from,to,()=>false));assert(annex.canStep(to,from,()=>false));from=to;count++;

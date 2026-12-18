@@ -2,8 +2,8 @@ import {expect,test,type Page} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-test('independent ordinary WS and POLL guests share the ceremony at the server boundary',async({browser})=>{
- test.setTimeout(145000);
+test('independent ordinary WS and POLL guests see the complete authored show at the server boundary',async({browser})=>{
+ test.setTimeout(185000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const contexts=await Promise.all([browser.newContext({viewport:{width:1280,height:800}}),browser.newContext({viewport:{width:800,height:600}})]);
  const pages=await Promise.all(contexts.map(c=>c.newPage()));
@@ -13,13 +13,41 @@ test('independent ordinary WS and POLL guests share the ceremony at the server b
   const root=document.querySelector('[data-luna-ceremony]'),count=root?.firstElementChild,banner=root?.lastElementChild;
   return {time:clock?.epochMs,id:s?.presence.id,transport:s?.presence.transportKind,release:s?.startupViewGate,domain:s?.presence.currentDomain,
    vis:document.visibilityState,count:count?.textContent,banner:banner?.textContent,shown:banner instanceof HTMLElement&&!banner.hidden,
-   traces:w.__ceremonyObserved??[]};
+   traces:w.__ceremonyObserved??[],bursts:w.__ceremonyBursts??{},audio:w.__ceremonyAudio??[]};
  });
  try{
   for(const p of pages){
    p.on('pageerror',e=>log.errors.push(String(e)));
    await p.addInitScript(()=>{
-    const rows:unknown[]=[];(window as any).__ceremonyObserved=rows;
+    const w=window as any,rows:unknown[]=[],bursts:Record<string,number>={},scheduled:number[]=[];
+    w.__ceremonyObserved=rows;w.__ceremonyBursts=bursts;w.__ceremonyAudio=scheduled;
+    const zero=Date.parse('2027-01-01T00:00:00+08:00');
+    const Audio=w.AudioContext;
+    if(Audio){
+     const create=Audio.prototype.createOscillator;
+     Audio.prototype.createOscillator=function(this:AudioContext){
+      const osc=create.call(this),start=osc.start;
+      osc.start=function(this:OscillatorNode,...args:Parameters<OscillatorNode['start']>){
+       const epoch=w.__uw4Slice?.presence.townEnvironment?.epochMs;
+       if(Number.isFinite(epoch)&&scheduled.length<1800)scheduled.push(epoch-zero);
+       return start.apply(this,args);
+      };
+      return osc;
+     };
+    }
+    function observeRender(){
+     const app=w.__uw4Slice?.host.app;if(!app){if(performance.now()<40000)requestAnimationFrame(observeRender);return;}
+     const original=app.drawLines;
+     app.drawLines=function(positions:unknown[],...args:unknown[]){
+      const t=w.__uw4Slice?.presence.townEnvironment?.epochMs;
+      if(positions.length>12&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
+       const sec=String(Math.floor((t-zero)/1000));
+       bursts[sec]=Math.max(bursts[sec]??0,positions.length);
+      }
+      return original.call(this,positions,...args);
+     };
+    }
+    observeRender();
     let old='';
     new MutationObserver(()=>{
      const screen=document.querySelector('[data-luna-ceremony]');if(!screen)return;
@@ -36,7 +64,10 @@ test('independent ordinary WS and POLL guests share the ceremony at the server b
   const before=await Promise.all(pages.map(read));
   expect(before[0]!.id).not.toBe(before[1]!.id);
   expect(before.every(x=>x.vis==='visible'&&x.time<Date.parse('2026-12-31T23:59:50+08:00'))).toBe(true);
-  for(const p of pages)await p.locator('#app-canvas').click({position:{x:380,y:250}});
+  for(const p of pages){
+   await p.locator('#app-canvas').click({position:{x:380,y:250}});
+   await p.mouse.move(380,230);await p.mouse.down();await p.mouse.move(380,465,{steps:7});await p.mouse.up();
+  }
   await Promise.all(pages.map(async(p,i)=>{
    const banner=p.getByText('新年快乐 · 雪镇开镇',{exact:true});
    await expect(banner).toBeVisible({timeout:105000});
@@ -51,6 +82,16 @@ test('independent ordinary WS and POLL guests share the ceremony at the server b
    expect(c.traces.some((x:any)=>/^[1-9]|10$/.test(x.count.trim()))).toBe(true);
   }
   expect(Math.abs(log.clients[0].time-log.clients[1].time)).toBeLessThan(1800);
+  await Promise.all(pages.map(async(p,i)=>{
+   await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
+   await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
+   await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
+   const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
+   expect(Object.keys(s.bursts).length).toBeGreaterThan(8);
+   expect(Object.keys(s.bursts).some(k=>Number(k)>=14)).toBe(true);
+   expect(s.audio.some((n:number)=>n<0)).toBe(true);
+   expect(s.audio.some((n:number)=>n>=0)).toBe(true);
+  }));
   expect(log.errors).toEqual([]);
  }finally{
   log.end=await Promise.all(pages.map(p=>read(p).catch(()=>null)));

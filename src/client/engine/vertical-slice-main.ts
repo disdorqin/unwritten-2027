@@ -2539,7 +2539,7 @@ async function main(): Promise<void> {
       const ceremonyVisible=!document.hidden&&!coverActive&&!startupRecovery&&state.startupViewGate==='released';
       if(legacyFinal&&!ceremony&&!ceremonyFailed&&presence.currentDomain==='town'&&ceremonyReady&&ceremonyVisible&&Number.isFinite(townEnvironmentFrame?.epochMs)){
         // Allocate decorative textures after the actual playable view, never in the foreground loading gate.
-        try{ceremony=createCeremonyHost({app:host.app,camera,root:host.app.root});}
+        try{ceremony=createCeremonyHost({app:host.app,camera,root:host.app.root,groundHeightAt:(east,north)=>trailGrid.heightAt(east,north)});}
         catch(e){ceremonyFailed=true;say(state,'跨年装饰未就绪：'+String(e));}
       }
       ceremony?.update({epochMs:townEnvironmentFrame?.epochMs,domain:presence.currentDomain,worldReady:ceremonyReady,visible:ceremonyVisible,dt});

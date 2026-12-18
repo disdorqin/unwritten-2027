@@ -10,9 +10,15 @@ import { ceremonyEveYear, ceremonyMidnight, type CeremonyCue } from '../../../..
 
 type VisualScore = CelebrationScore & { bursts: readonly CelebrationBurst[] };
 type Track = { cue: CeremonyFireworksCue; at: number; score: VisualScore; previousAge: number };
-type Lines = { outer: Vec3[]; inner: Vec3[] };
+type Lines = { positions: Vec3[]; draw: Vec3[] };
 const palette = { outer: new Color(), inner: new Color(), rocket: new Color(1, .94, .78) };
-const sparkVector = (count: number) => Array.from({ length: count * 2 }, () => new Vec3());
+const createLines=():Lines=>({positions:[],draw:[]});
+function vertex(lines:Lines,i:number){
+  // PlayCanvas copies the vertices on drawLines. The draw list may shrink,
+  // but the reusable vector capacity must not disappear with its length.
+  const point=lines.positions[i]??(lines.positions[i]=new Vec3());
+  lines.draw[i]=point;return point;
+}
 
 /** PlayCanvas adapter for the authored 3.6 ceremony score. No Presence event is
  * synthesized: this is a deterministic visual cue on each client using the
@@ -29,7 +35,7 @@ export function createCeremonyFireworks(
   const dispatch = createCeremonyFireworksDispatch(showFlightSeconds);
   const audio = createFireworksAudio(getAudioContext, false);
   const tracks: Track[] = [];
-  const drawn = new WeakMap<CelebrationBurst, Lines>();
+  const outer=createLines(),innerLines=createLines();
   let bedThrough: number | undefined;
   let disposed = false;
 
@@ -49,12 +55,10 @@ export function createCeremonyFireworks(
   function drawRocket(burst: CelebrationBurst, age: number, score: VisualScore) {
     const launch = score.launchPoints.find(point => point.id === burst.launchId);
     const x = launch?.x ?? burst.x, y = launch?.y ?? 15, z = launch?.z ?? burst.z + 5;
-    let lines = drawn.get(burst);
-    if (!lines) { const capacity = burstSparks(burst) * burstEchoes(burst); lines = { outer: sparkVector(capacity), inner: sparkVector(capacity) }; drawn.set(burst, lines); }
-    const points = lines.outer; points.length = 12;
+    const points=outer.draw;points.length=12;
     for (let i = 0; i < 6; i++) {
       const u = Math.max(0, (age + showFlightSeconds - i * .025) / showFlightSeconds);
-      const p = points[i * 2]!, q = points[i * 2 + 1]!;
+      const p=vertex(outer,i*2),q=vertex(outer,i*2+1);
       p.set(x + (burst.x - x) * u * u, y + (burst.y - y) * u, z + (burst.z - z) * u);
       q.set(p.x, p.y - .7, p.z);
     }
@@ -65,8 +69,6 @@ export function createCeremonyFireworks(
     const sparks = burstSparks(burst), echoes = burstEchoes(burst);
     const count = reducedMotion ? Math.min(32, sparks) : sparks;
     const echoCount = reducedMotion ? 1 : echoes;
-    let lines = drawn.get(burst);
-    if (!lines) { lines = { outer: sparkVector(sparks * echoes), inner: sparkVector(sparks * echoes) }; drawn.set(burst, lines); }
     let outerLength = 0, innerLength = 0;
     const life = burstLifetime(burst), brocade = burst.shape === 'brocade';
     const willow = burst.shape === 'willow' || brocade;
@@ -87,9 +89,8 @@ export function createCeremonyFireworks(
         if (t < 0 || t > life) continue;
         const spread = speed * (1 - Math.exp(-t * 1.52));
         const gravity = t * t * (brocade ? 2.6 : willow ? 2.1 : 1.15);
-        const points = inner ? lines.inner : lines.outer;
-        const index = inner ? innerLength : outerLength;
-        const p = points[index]!, q = points[index + 1]!;
+        const lines=inner?innerLines:outer,index=inner?innerLength:outerLength;
+        const p=vertex(lines,index),q=vertex(lines,index+1);
         p.set(burst.x + dx * spread, burst.y + dy * spread - gravity, burst.z + dz * spread);
         q.set(p.x - dx * .10, p.y - dy * .10, p.z - dz * .10);
         if (inner) innerLength += 2; else outerLength += 2;
@@ -99,9 +100,9 @@ export function createCeremonyFireworks(
     const fade = Math.pow(Math.max(0, 1 - age / life), 1.28);
     palette.outer.r *= fade; palette.outer.g *= fade; palette.outer.b *= fade;
     palette.inner.r *= fade; palette.inner.g *= fade; palette.inner.b *= fade;
-    lines.outer.length = outerLength; lines.inner.length = innerLength;
-    if (outerLength) app.drawLines(lines.outer, palette.outer);
-    if (innerLength) app.drawLines(lines.inner, palette.inner);
+    outer.draw.length=outerLength;innerLines.draw.length=innerLength;
+    if(outerLength)app.drawLines(outer.draw,palette.outer);
+    if(innerLength)app.drawLines(innerLines.draw,palette.inner);
   }
 
   function draw(now: number, visible: boolean, reducedMotion = false, listener = { x: 224, y: 13.7, z: -188 }) {
