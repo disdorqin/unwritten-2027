@@ -149,3 +149,5 @@ The cue callback now routes original 3.6 chime cues through `playTowerBell` (`sm
 ### First production correction — shader alpha honored
 - Switched the PlayCanvas sprite batch from `BLEND_ADDITIVE` (ONE+ONE) to `BLEND_ADDITIVEALPHA` (SRC_ALPHA+ONE). No RGB premultiply, color, geometry, trajectory, lifetime, or schedule change in this first patch.
 - Added a `NullGraphicsDevice` regression that inspects the effective `ShaderMaterial.blendState` source/destination factors for RGB and alpha. Focused ceremony suite: 11/11 pass; full `tsc --noEmit` pass. Real WebGL2 before/after same-view comparison is still pending the serialized GPU evidence run; this patch is not a visual signoff yet.
+- Extended the isolated formal replay to record each peak screenshot's authoritative epoch, transport, viewport/DPR and active fireworks second buckets alongside the image. This supports like-for-like blend comparison; no production clock switch was added.
+\n

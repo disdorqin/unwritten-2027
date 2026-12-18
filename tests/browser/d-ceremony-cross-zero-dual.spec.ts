@@ -96,6 +96,9 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   await Promise.all(pages.map(async(p,i)=>{
    await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
    await expect.poll(async()=>(await read(p)).time,{timeout:20000}).toBeGreaterThan(midnight+9_000);
+   const peak=await read(p),viewport=await p.evaluate(()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio}));
+   log.peakCaptures??=[];log.peakCaptures[i]={epochMs:peak.time,transport:peak.transport,viewport,
+    activeBurstSeconds:Object.keys(peak.bursts).length,fireworkIndices:peak.bursts};
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-peak-'+i+'.png')});
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
    await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
