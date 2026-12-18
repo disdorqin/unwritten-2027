@@ -10,15 +10,33 @@ import {advanceWeatherCover} from '../../../../tools/voxel-tavern/town-blockout/
 const span=64;
 const width=worldBounds.width/gridStep+1,depth=worldBounds.depth/gridStep+1;
 const palette=[[216,225,239],[154,136,124],[188,172,151],[199,183,149],[120,184,217]];
-const snowPalette=[Math.round(.93*255),Math.round(.96*255),255];
-/** Same linear mix as the original 3.x terrain shader: vColor.rgb is mixed
- * toward vec3(.93,.96,1.0) by snowRetention * townSnowCover. */
+const snowLinear=[.93,.96,1];
+const terrainSrgbLinear=Float64Array.from({length:256},(_,i)=>{
+ const v=i/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+});
+let terrainSnowLutCover=-1;
+// One bounded cache across tiles; one row per actually used retention byte.
+const terrainSnowRows:Array<Uint8Array|undefined>=Array(256);
+function terrainSnowRow(retention:number,cover:number){
+ const existing=terrainSnowRows[retention];if(existing)return existing;
+ const row=new Uint8Array(768),t=retention/255*cover;
+ for(let c=0;c<3;c++)for(let i=0;i<256;i++){
+  const base=terrainSrgbLinear[i]!,v=base+(snowLinear[c]!-base)*t;
+  row[c*256+i]=Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));
+ }
+ return terrainSnowRows[retention]=row;
+}
+/** Reproduce A's linear vertex-shader mix; encode once for B's UINT8
+ * vertex colors, which PlayCanvas decodes before interpolation. */
 export function blendTerrainSnowColors(colors:Uint8Array,snow:Uint8Array,cover:number){
  if(colors.length%4||snow.length*4!==colors.length)throw Error('invalid original snow retention mask');
- const amount=Math.max(0,Math.min(1,Number.isFinite(cover)?cover:0)),out=new Uint8Array(colors.length);
- for(let i=0;i<snow.length;i++){const t=snow[i]!/255*amount,j=i*4;
-  for(let c=0;c<3;c++)out[j+c]=Math.round(colors[j+c]!*(1-t)+snowPalette[c]!*t);
-  out[j+3]=colors[j+3]!;
+ const amount=Math.max(0,Math.min(1,Number.isFinite(cover)?cover:0)),out=colors.slice();
+ if(amount===0)return out;
+ if(amount!==terrainSnowLutCover){terrainSnowRows.fill(undefined);terrainSnowLutCover=amount;}
+ for(let i=0;i<snow.length;i++){
+  const retention=snow[i]!;if(!retention)continue;
+  const row=terrainSnowRow(retention,amount),j=i*4;
+  out[j]=row[colors[j]!]!;out[j+1]=row[256+colors[j+1]!]!;out[j+2]=row[512+colors[j+2]!]!;
  }
  return out;
 }
