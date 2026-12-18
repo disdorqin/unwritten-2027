@@ -74,14 +74,15 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
  const original={clear:component.clearColor.clone(),ambient:app.scene.ambientLight.clone(),
   fogType:app.scene.fog.type,fogColor:app.scene.fog.color.clone(),fogStart:app.scene.fog.start,fogEnd:app.scene.fog.end};
  let last:ReturnType<typeof sampleTownEnvironment>;
- let applied=false,paintedTownSky=false;
+ let applied=false;
+ let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|undefined;
  function reset(){
   if(applied){
    component.clearColor=original.clear.clone();app.scene.ambientLight=original.ambient.clone();
    app.scene.fog.type=original.fogType;app.scene.fog.color.copy(original.fogColor);
    app.scene.fog.start=original.fogStart;app.scene.fog.end=original.fogEnd;
   }
-  sun.enabled=false;applied=false;paintedTownSky=false;last=undefined;
+  sun.enabled=false;applied=false;atmosphere=undefined;last=undefined;
   townGroundVisualFor(app)?.setSnowWeather(undefined,false);
  }
  function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string){
@@ -91,21 +92,28 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   const rig=next??ceremonySky??(ready&&[foot.east,foot.north,foot.height].every(Number.isFinite)
     ?domainLightRig(domain,env?.epochMs??NaN,env?.dawnEpoch):undefined);
   if(!rig){reset();return;}
+  const skyBackdrop=domain==='sky'&&'skyColor' in rig?rig:undefined;
+  const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?'sky-city':undefined;
+  if(applied&&mode!==atmosphere)reset();
   if(next){
     component.clearColor=color(next.skyColor);
     app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(next.fogColor));
     app.scene.fog.start=next.fogNear;app.scene.fog.end=next.fogFar;
     townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
-  }else{
-    if(last||(!ceremonySky&&paintedTownSky))reset();
-    if(ceremonySky)component.clearColor=color(ceremonySky.skyColor);
+  }else if(ceremonySky)component.clearColor=color(ceremonySky.skyColor);
+  else if(skyBackdrop){
+    // Original skyCityScene used the same clock palette on its own fog
+    // (a 360/1300m clone), never the town's regional fog or snow state.
+    component.clearColor=color(skyBackdrop.skyColor);
+    app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(skyBackdrop.fogColor));
+    app.scene.fog.start=360;app.scene.fog.end=1300;
   }
   const light=outdoorLightLevels(rig);app.scene.ambientLight=light.ambient;
   sun.light!.color=light.key;sun.light!.intensity=light.intensity;
   const [x,y,z]=rig.sunDirection;sun.setPosition(x*300,y*300,z*300);sun.lookAt(0,0,0);
   // PlayCanvas directional light emits along local -Y (not camera -Z).
   sun.rotateLocal(90,0,0);sun.enabled=true;
-  applied=true;paintedTownSky=!!(next||ceremonySky);last=next;
+  applied=true;atmosphere=mode;last=next;
  }
  return {apply,reset,destroy(){reset();sun.destroy();},current:()=>last};
 }
