@@ -1,3 +1,4 @@
+import {originalMineProductionRockPin,originalMineGalleryFramePin} from '../../src/shared/original-mine-production-rock-pin.js';
 import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../../src/shared/original-crater-workshop-split-pins.js';
 import {waterlineOrePins,waterlineSupport,waterlineVisual,workfaceOrePins,workfaceSupport,workfaceVisual,originalSnakeVisual,originalSnakePose} from '../../src/shared/original-workface-pins.js';
 import {minerArt,snowArt,snowSiteVisual} from '../../src/shared/original-mine-encounter-pins.js';
@@ -9,7 +10,7 @@ import {createHash} from 'node:crypto';
 import {campRecoveryPins} from '../../src/client/engine/world/original-mine-camp-recovery';
 import {createWestCraterStatic,isWestCraterUri} from '../../src/server/west-crater-static';
 import {loadOriginalWestCraterWalk,westCrossing} from '../../src/client/engine/world/original-west-crater-walk';
-test('all 267 exact ordinary west, first-shaft, lower-return and crystal package resources, no donor S or arbitrary URI',async()=>{
+test('all 275 exact ordinary west, first-shaft, lower-return and crystal package resources, no donor S or arbitrary URI',async()=>{
  const h=await createWestCraterStatic('public/models');
  const root='/models/world-v4/legacy/',envelope=root+'c/crater-r1/envelope.json',manifest=root+'original-town-west-seam-r1/manifest.json';
  const e=JSON.parse((await h.read(envelope))!.bytes.toString()),m=JSON.parse((await h.read(manifest))!.bytes.toString());
@@ -20,11 +21,15 @@ test('all 267 exact ordinary west, first-shaft, lower-return and crystal package
  pins.push(...well.assets,well.sourceClock,{uri:shaft+'support-r1.json',bytes:780775,sha256:'efa799edbafc0899787cad87e47c64457711cd59de2fbde18494f4f896d6ce34'});
  const rr=root+'original-return-r1/',low=JSON.parse((await h.read(rr+'manifest.json'))!.bytes.toString());
  pins.push(...low.assets.filter((v:{id:string})=>['mine-cut','receiving-room','shaft-headframe'].includes(v.id)));assert.equal(await h.read(rr+'surface-cut.glb'),undefined);const upper=JSON.parse((await h.read(root+'original-upper-tile-r1/manifest.json'))!.bytes.toString());pins.push(...upper.dependencies);
- pins.push(...campRecoveryPins,workfaceSupport,workfaceVisual,...workfaceOrePins,waterlineSupport,waterlineVisual,...waterlineOrePins);pins.push(mineWinchArt,originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose]));pins.push(craterWorkshopSplitManifest,...craterWorkshopSplitPins);pins.push(...originalCrystalPins.visual,originalCrystalPins.support,originalCrystalMineGatePin);assert.equal(h.size,267);assert.equal(await h.read(originalCrystalMineGatePin.uri.replace('mine-gate.gltf','unreviewed.gltf')),undefined);assert.equal(await h.read(snowSiteVisual.uri.replace('snow-sites.glb','unreviewed.glb')),undefined);assert.equal(await h.read(workfaceSupport.uri.replace('support.json','unreviewed.glb')),undefined);assert.equal(await h.read(shaft+'new.glb'),undefined);assert.equal(await h.read(shaft+'../winch.glb'),undefined);
+ pins.push(...campRecoveryPins,workfaceSupport,workfaceVisual,...workfaceOrePins,waterlineSupport,waterlineVisual,...waterlineOrePins);pins.push(mineWinchArt,originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose]));pins.push(originalMineProductionRockPin,originalMineGalleryFramePin,craterWorkshopSplitManifest,...craterWorkshopSplitPins);pins.push(...originalCrystalPins.visual,originalCrystalPins.support,originalCrystalMineGatePin);assert.equal(h.size,275);assert.equal(await h.read(originalCrystalMineGatePin.uri.replace('mine-gate.gltf','unreviewed.gltf')),undefined);assert.equal(await h.read(snowSiteVisual.uri.replace('snow-sites.glb','unreviewed.glb')),undefined);assert.equal(await h.read(workfaceSupport.uri.replace('support.json','unreviewed.glb')),undefined);assert.equal(await h.read(shaft+'new.glb'),undefined);assert.equal(await h.read(shaft+'../winch.glb'),undefined);
  let bytes=0;
  for(const p of pins){const r=await h.read(p.uri);assert(r,p.uri);assert.equal(r.bytes.length,p.bytes);assert.equal(createHash('sha256').update(r.bytes).digest('hex'),p.sha256);assert.equal(r.etag,'"'+p.sha256+'"');bytes+=r.bytes.length;}
  for(const uri of [root+'q1/crater/q1-crater.registry.json',root+'q1/crater/q1-crater.0.0.collision.json',root+'c/crater-r1/../envelope.json',root+'original-town-west-seam-r1/unknown.gltf']){assert(isWestCraterUri(uri));assert.equal(await h.read(uri),undefined);}
  const selected=await loadOriginalWestCraterWalk({fetchBytes:async u=>Uint8Array.from((await h.read(u.split('?')[0]))!.bytes).buffer});
+ const overlay=JSON.parse((await h.read(craterWorkshopSplitManifest.uri))!.bytes.toString());
+ assert.equal(overlay.cells.length,6);assert.equal(overlay.authority,'none');
+ assert.equal(craterWorkshopSplitPins.filter(p=>p.uri.includes('-r2/')).length,12);
+ assert.equal(await h.read(craterWorkshopSplitManifest.uri.replace('manifest.json','unreviewed.glb')),undefined);
  assert.equal(selected.registry.chunks.filter(c=>c.domainId==='west').length,50);
  assert.equal(selected.registry.chunks.filter(c=>c.domainId==='town').length,1);
  assert.equal(selected.registry.chunks.some(c=>c.domainId==='crater'),false);

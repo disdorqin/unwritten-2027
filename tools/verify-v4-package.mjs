@@ -175,7 +175,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     ['original-r30-corridors-r1',['envelope.json','registry.json','minus140-to-minus165.glb','minus140-to-minus165.collider.json','minus165-to-minus190.glb','minus165-to-minus190.collider.json']],
     ['original-palace-r1',['0.glb','1.glb','2.glb','3.glb','dynamic.glb','support.json']]
   ])workfaceFiles.push(...files.map(f=>'/models/world-v4/legacy/'+folder+'/'+f));
-  const splitBase='/models/world-v4/legacy/original-crater-workshop-split-r1/';
+  const splitBase='/models/world-v4/legacy/original-crater-workshop-split-r2/';
   const split=JSON.parse(source('public'+splitBase+'manifest.json'));
   workfaceFiles.push(splitBase+'manifest.json',...split.cells.flatMap(c=>c.pins.map(p=>p.uri)));
   for(const uri of workfaceFiles){
