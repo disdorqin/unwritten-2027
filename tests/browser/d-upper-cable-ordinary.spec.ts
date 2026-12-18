@@ -5,7 +5,8 @@ import {summitReleaseApproaches} from '../../src/shared/za22-summit-presence-dom
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 
 test('honest upper cable traveller boards at the summit and exits at the cloud deck',async({page,context})=>{
- test.setTimeout(600000);
+ const roundTrip=process.env.UW4_UPPER_ROPEWAY_ROUNDTRIP==='1';
+ test.setTimeout(roundTrip?1080000:600000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!),base=new URL(process.env.JA02_BASE_URL!);
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;
  expect(base.hostname).toBe('127.0.0.1');expect(cookie).toMatch(/^unwritten_guest_v1=/);
@@ -65,6 +66,23 @@ test('honest upper cable traveller boards at the summit and exits at the cloud d
   await page.keyboard.press('e');
   await expect.poll(async()=>{const s=await read();return s?.domain==='summit'&&s.ready&&!s.ride.locked&&s.p.grounded&&Math.abs(s.p.height-347)<.18;},{timeout:45000}).toBe(true);
   ev.landed=await read();await page.screenshot({path:resolve(dir,'upper-ropeway-ordinary-landed.png')});
+  if(roundTrip){
+   // The public exit anchor is the board anchor for the same cabin. Keep the
+   // same browser, principal, itinerary and wall-clock schedule on the return.
+   await expect(action).toContainText('登乘'+(cabin+1)+'号车厢',{timeout:215000});
+   ev.returnOffer=await read();expect(ev.returnOffer.offer).toMatchObject({line:2,cabin,action:'board'});
+   await page.keyboard.press('e');
+   await expect.poll(async()=>{const r=(await read())?.ride;return r?.ride?.line===2&&r.ride.cabin===cabin&&r.locked;},{timeout:10000}).toBe(true);
+   ev.returnBoarded=await read();expect(ev.returnBoarded.ride.ride.rideId).not.toBe(ev.boarded.ride.ride.rideId);
+   await expect.poll(async()=>{const s=await read();return s?.car?.rideId===ev.returnBoarded.ride.ride.rideId&&s.car.height>352&&Math.abs(s.eyeY-(s.car.height+1.6))<.45;},{timeout:95000}).toBe(true);
+   ev.returnMoving=await read();await page.screenshot({path:resolve(dir,'upper-ropeway-ordinary-return-moving.png')});
+   await expect(action).toContainText('到站下车',{timeout:325000});
+   ev.returnExitOffer=await read();expect(ev.returnExitOffer.offer).toMatchObject({line:2,cabin,action:'exit'});
+   expect(ev.returnExitOffer.offer.anchor.height).toBeCloseTo(800,1);
+   await page.keyboard.press('e');
+   await expect.poll(async()=>{const s=await read();return s?.domain==='summit'&&s.ready&&!s.ride.locked&&s.p.grounded&&Math.abs(s.p.height-800)<.18;},{timeout:45000}).toBe(true);
+   ev.returnLanded=await read();await page.screenshot({path:resolve(dir,'upper-ropeway-ordinary-return-landed.png')});
+  }
   expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);
  }finally{ev.final=await read().catch(()=>null);await writeFile(resolve(dir,'upper-ropeway-ordinary.json'),JSON.stringify(ev,null,2));}
 });
