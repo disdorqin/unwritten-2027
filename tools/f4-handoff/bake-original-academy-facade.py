@@ -111,9 +111,10 @@ atlas.pack()
 # The original shader has consumed these source attributes during baking.
 # The delivered surface uses the atlas only; don't transport unused UV/RGBA
 # streams or trigger another vertex-color multiplier on the sampled result.
-for uv in list(mesh.uv_layers):
- if uv.name!=atlas_name:mesh.uv_layers.remove(uv)
-for colors in list(mesh.color_attributes):mesh.color_attributes.remove(colors)
+for name in [uv.name for uv in mesh.uv_layers if uv.name!=atlas_name]:
+ mesh.uv_layers.remove(mesh.uv_layers[name])
+for name in [colors.name for colors in mesh.color_attributes]:
+ mesh.color_attributes.remove(mesh.color_attributes[name])
 mesh.uv_layers[atlas_name].active_render=True
 for i,name,metallic,rough,color,strength in material_meta:
  mat=bpy.data.materials.new(name+' - original base bake');mat.use_nodes=True
