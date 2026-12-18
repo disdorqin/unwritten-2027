@@ -176,3 +176,8 @@
 
 ### 19:44 CST｜Luna 新分支已收到，等待实拍验收
 - origin/codex/luna-finale 最新 f578cd532e2169cc6b0c7a1029e700f2cb5c6516；仅两笔特有 WIP，df4c6a30a 记录双访客截图条件，f578cd532 将烟花透明衰减接入真实混合因子。Luna 自验焦点 11/11、类型通过，按当前评审未提交同相同机位 WebGL2 新旧实拍；原演出既有截图不复用为新版签收。继续等其 [READY]，不合 WIP，不重复编排或音效。
+
+### 2026-12-18 20:15 CST — Mine roster loss / Luna view in flight
+
+- First-mine ordinary detour candidate `9c966a026`, retained run `run-f0f09f2cdfa145a8ab0d2f58898bf109`, evidence SHA-256 `fd99aac3b38fee649069bf5333aaddecac4de5fa0cb6dfe82fc5e52223c020fc`. Package 215/215, zero page/HTTP errors, 1,649 measured walk legs, real snow and melee hits including clearing B01–B03 and C01; no final 28-enemy clear or crystal winch. After C01 accepted hits and while in `underground/mine` rev 1 at (-0.9335,122.1219,-91), the view returned zero roster entries. `active:false` in this evidence is **input.state.active**, not proof of a websocket closure. The old harness lacks direct transport/roster diagnostics; distinguish pointer lock, transport ownership and wire roster before changing authority. Do not use the empty-list result as a last-hit or crystal claim.
+- Actual Luna ref was `999e6f43a` at the check (on top of `f578cd532`); real four-bearing/upward review in flight, all distinct commits WIP. No merge or restart of that test. The only game commit in this RC since the last checkpoint remains `d38644922`. No deployment.
