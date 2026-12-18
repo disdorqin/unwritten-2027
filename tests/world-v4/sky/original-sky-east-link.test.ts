@@ -6,6 +6,7 @@ import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar';
 import {createOriginalSkyCorePolicy} from '../../../src/client/engine/physics/original-sky-core';
 import {originalSkyEastLinkOwnsRimFoot,originalSkyEastLinkPieces,originalSkyEastLinkSelection} from '../../../src/client/engine/world/original-sky-east-link';
+import {loadOriginalSkyEastSupport} from '../../../src/client/engine/physics/original-sky-east-support';
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
 
 test('the exact authored sky bridge and receiving apron form a bounded pair rather than an arbitrary flight route',()=>{
@@ -41,4 +42,29 @@ test('the exact authored sky bridge and receiving apron form a bounded pair rath
   }
   if(e===97)assert.equal(hit.chunkId,originalSkyEastLinkPieces[1].chunkId,'receiving terrain is the other exact owner');
  }
+});
+
+test('the same immutable S pair accepts the real bridge stairs in both directions and no off-bridge flight',async()=>{
+ const read=async(uri:string)=>{
+  const p=originalSkyEastLinkPieces.find(x=>x.support.uri===uri);assert(p);
+  return Uint8Array.from(readFileSync(p.support.source)).buffer;
+ };
+ const east=await loadOriginalSkyEastSupport(read);
+ const core=createOriginalSkyCorePolicy(JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8')));
+ const validCore=(p:{east:number;north:number;height:number})=>Math.abs(p.height-750)<=.035&&core.supports(p.east,-p.north,.27)&&!core.blocked(p.east,-p.north,0,.27);
+ let prev={east:42.9,north:-5,height:750},count=0;
+ for(let e=43.04;e<=99.95;e+=.14){
+  const h=east.sampled(e,-5,prev.height,.43);
+  assert(h!==undefined,'missing pinned foot '+e);
+  const next={east:e,north:-5,height:h};
+  assert(east.canStep(prev,next,validCore),'forward '+e);
+  assert(east.canStep(next,prev,validCore),'return '+e);
+  prev=next;count++;
+ }
+ assert(count>400);
+ assert(!east.canStep(prev,{east:prev.east,north:-3.45,height:prev.height},validCore));
+ assert(!east.canStep(prev,{...prev,height:prev.height+.2},validCore));
+ assert(!east.canStep(prev,{east:prev.east+6,north:-5,height:prev.height},validCore));
+ await assert.rejects(loadOriginalSkyEastSupport(async()=>new ArrayBuffer(3)),/S size/);
+ await assert.rejects(loadOriginalSkyEastSupport(async uri=>{const b=await read(uri);new Uint8Array(b)[0]^=1;return b;}),/S hash/);
 });
