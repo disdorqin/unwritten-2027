@@ -52,6 +52,23 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    },{timeout:25000}).toBe(true);
    result.academySource=await academy();expect(result.academySource.roots.length).toBeGreaterThan(35);
    expect(result.academySource.roots.some((x:any)=>x.draws>0)).toBe(true);
+   result.academySightLine=await page.evaluate(()=>{
+    const s=(window as any).__uw4Slice,c=s.camera,o=c.getPosition(),d=c.forward;
+    const origin=[o.x,o.y,o.z],direction=[d.x,d.y,d.z];
+    const nearest=s.host.app.root.findComponents('render').flatMap((r:any)=>(r.meshInstances??[]).flatMap((m:any)=>{
+     const {center,halfExtents}=m.aabb;
+     let lo=0,hi=150;
+     for(const [i,k] of ['x','y','z'].entries()){
+      const x=origin[i]!,v=direction[i]!,a=center[k]-halfExtents[k],b=center[k]+halfExtents[k];
+      if(Math.abs(v)<.0001){if(x<a||x>b)return [];continue;}
+      lo=Math.max(lo,Math.min((a-x)/v,(b-x)/v));hi=Math.min(hi,Math.max((a-x)/v,(b-x)/v));
+     }
+     if(lo>hi||!r.entity.enabled)return [];
+     return [{name:r.entity.name,parents:[r.entity.parent?.name,r.entity.parent?.parent?.name,r.entity.parent?.parent?.parent?.name],
+      material:m.material.name,near:lo,far:hi,bounds:[[center.x,center.y,center.z],[halfExtents.x,halfExtents.y,halfExtents.z]]}];
+    })).sort((a:any,b:any)=>a.near-b.near).slice(0,10);
+    return {origin,direction,nearest};
+   });
    await page.screenshot({path:resolve(dir,'sky-academy-original-approach.png')});
    await page.waitForTimeout(1200);await page.reload({waitUntil:'domcontentloaded'});
    await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.ready&&!p.cover&&p.status==='connected'&&p.pose.grounded);},{timeout:45000}).toBe(true);
