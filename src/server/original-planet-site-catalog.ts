@@ -1,0 +1,81 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,realpathSync} from 'node:fs';
+import {resolve,sep} from 'node:path';
+import {exactPinnedJson} from './c-p01-pinned-json.mjs';
+
+export const originalPlanetCatalogPin={
+ path:'assets-source/world-v4/review-d6-pre/registry-candidate.json',
+ sha256:'e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16',
+ bytes:9271792,
+} as const;
+type Pin=Readonly<{path:string;sha256:string;bytes?:number}>;
+type VisualPin=Pin&Readonly<{uri:string;externalDependencies?:readonly string[]}>;
+type Sidecar=Readonly<{source:Pin;sourceReferences:readonly string[];v2Candidate:Pin|null;category:string;mountAllowed:false}>;
+type Definition=Readonly<{visual:{lods:readonly {uri:string}[]};dependencies:readonly string[]}>;
+type Manifest=Readonly<{chunks:readonly string[];index:string;indexSha256:string;frame:{candidateDomain:string;legacyReferenceOnly:string;approved:boolean}}>;
+type Placement=Readonly<{package:string;sourceChunk:string;assetId:string;compiledTransform:{position:readonly number[];rotation:readonly number[];scale:readonly number[]}}>;
+type FrozenSource=Readonly<{candidateOnly:true;mountAllowed:false;packages:Record<string,Manifest>;placements:Record<string,Placement>;
+ domainPartitions:Record<string,readonly string[]>;assetDefinitions:Record<string,Definition>;sidecarIndex:Record<string,Sidecar>;resourceIndex:Record<string,VisualPin>}>;
+const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+
+/** Select exactly one frozen district's V/S closure on the server. Candidate
+ * tokens are not wire domains, and verification is not permission to mount.
+ * Do not load every planet into the starting game's registry or browser. */
+export function createOriginalPlanetSiteCatalog(projectRoot:string){
+ const root=realpathSync(projectRoot);
+ const read=(p:Pin,providedCatalog=false)=>{
+  if(!/^[a-zA-Z0-9/_.-]+$/.test(p.path)||p.path.split('/').some(s=>!s||s==='.'||s==='..')||
+   !/^[a-f0-9]{64}$/.test(p.sha256)||(!providedCatalog&&!/^(assets-source\/(world-v4\/(alien|sky|space|review-d6-pre)\/|goal-world\/alien-world\/)|public\/models\/)/.test(p.path)))throw Error('unreviewed planet resource');
+  const file=realpathSync(resolve(root,p.path));
+  if(!file.startsWith(root+sep))throw Error('planet resource escaped project root');
+  const raw=readFileSync(file);
+  if(p.path==='assets-source/goal-world/alien-world/floating-garden/EZ-TREE-NOTICE.md'){
+   // The archival catalog pinned LF text with a single final CRLF. Restore
+   // that exact byte shape or fail closed; never substitute attribution.
+   const lf=raw.toString('utf8').replaceAll('\r\n','\n');
+   const mixed=Buffer.from(lf.replace(/\n$/,'\r\n'));
+   if(mixed.length===p.bytes&&sha(mixed)===p.sha256)return mixed;
+  }
+  if(/\.(json|md)$/.test(p.path))return exactPinnedJson(raw,p.sha256,p.bytes);
+  if(raw.length!==p.bytes||sha(raw)!==p.sha256)throw Error('original planet asset pin mismatch: '+p.path);
+  return raw;
+ };
+ let frozen:FrozenSource|undefined;
+ function select(site:string){
+  if(!/^candidate-x0[1-6]$/.test(site))return;
+  const c=frozen??=JSON.parse(read(originalPlanetCatalogPin,true).toString('utf8')) as FrozenSource;
+  if(c.candidateOnly!==true||c.mountAllowed!==false)throw Error('original planet selection is not a closed candidate');
+  const matches=Object.entries(c.packages).filter(([id,p])=>p.frame.candidateDomain===site&&!/\/x0[1-6]-parent-r\d+$/.test(id));
+  if(matches.length!==1)throw Error('original planet package is not unique');
+  const [packageId,p]=matches[0]!,chunks=new Set(p.chunks);
+  if(p.frame.approved||chunks.size!==64||p.chunks.length!==64||p.chunks.some(k=>!c.domainPartitions[site]?.includes(k)))
+   throw Error('original planet chunk partition mismatch');
+  const placements=Object.values(c.placements).filter(x=>x.package===packageId);
+  if(!placements.length||placements.some(x=>!chunks.has(x.sourceChunk)))throw Error('unreviewed planet placement');
+  const assets=new Set(placements.map(x=>x.assetId)),visual=new Map<string,VisualPin>(),notices=new Map<string,Pin>(),support=new Map<string,Sidecar>();
+  function include(uri:string){
+   if(uri.startsWith('assets-source/goal-world/alien-world/')){
+    const n=c.resourceIndex[uri];
+    if(!n||n.path!==uri||!uri.endsWith('.md'))throw Error('unreviewed planet attribution '+uri);
+    notices.set(uri,n);return;
+   }
+   if(visual.has(uri))return;
+   const x=c.resourceIndex[uri];
+   if(!x||x.uri!==uri||!uri.startsWith('/models/')||x.path!=='public'+uri)throw Error('unreviewed planet dependency '+uri);
+   visual.set(uri,x);for(const dependency of x.externalDependencies??[])include(dependency);
+  }
+  for(const id of assets){
+   const def=c.assetDefinitions[id],s=c.sidecarIndex[id];
+   if(!def||!s||s.mountAllowed!==false)throw Error('planet asset has no reviewed provider');
+   for(const dependency of def.dependencies)assets.add(dependency);
+   for(const x of def.visual.lods)include(x.uri);
+   for(const uri of s.sourceReferences)include(uri);
+   support.set(id,s);
+  }
+  const index={path:p.index,sha256:p.indexSha256};
+  return {site,packageId,legacyReferenceOnly:p.frame.legacyReferenceOnly,
+   chunks:p.chunks,placements,visual: [...visual.values()],notices:[...notices.values()],support:[...support],index,
+   authority:'none',mountAllowed:false,entryAllowed:false} as const;
+ }
+ return {select,read} as const;
+}

@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createOriginalPlanetSiteCatalog} from '../../src/server/original-planet-site-catalog';
+
+const catalog=createOriginalPlanetSiteCatalog(process.env.UW4_PLANET_SOURCE_ROOT??'.');
+test('the same closed catalog selects exactly six independent world districts, not ship variants or authority',()=>{
+ const names=['alien-red-landing','alien-red-quarry','alien-garden-dome','alien-garden-isles','alien-signal-relay','alien-signal-observatory'];
+ for(const [i,legacy] of names.entries()){
+  const id='candidate-x0'+(i+1),s=catalog.select(id)!;
+  assert.equal(s.legacyReferenceOnly,legacy);
+  assert.equal(s.chunks.length,64);assert(s.placements.length>=64);
+  assert(s.support.length>=80);assert.equal(s.authority,'none');assert.equal(s.mountAllowed,false);assert.equal(s.entryAllowed,false);
+  assert(s.placements.every(p=>p.package===s.packageId&&s.chunks.includes(p.sourceChunk)));
+  assert.equal(new Set(s.visual.map(p=>p.uri)).size,s.visual.length);
+  assert(!s.visual.some(p=>p.uri.includes('-parent-r3')));
+  catalog.read(s.index);
+  for(const n of s.notices)catalog.read(n);
+  for(const v of s.visual)catalog.read(v);
+  for(const [,side] of s.support){catalog.read(side.source);if(side.v2Candidate)catalog.read(side.v2Candidate);}
+ }
+ for(const wrong of ['alien-red-landing','x01','candidate-x07','candidate-x01/../x02','candidate-x1'])assert.equal(catalog.select(wrong),undefined);
+});
+test('X01 canyon exact V/S and visual dependencies really exist; raw heightfields do not grant support',()=>{
+ const site=catalog.select('candidate-x01')!;
+ catalog.read(site.index);
+ for(const p of site.visual)catalog.read(p);
+ for(const [,s] of site.support)catalog.read(s.source);
+ const tile=site.support.find(([id])=>id.endsWith('.terrain-1-1'))![1];
+ assert.equal(tile.category,'heightfield-provider-required');assert.equal(tile.v2Candidate,null);
+ const y=JSON.parse(catalog.read(tile.source).toString('utf8'));
+ assert.equal(y.kind,'exact-triangulated-heightfield');assert.equal(y.resolution,33);
+ assert(y.heightsEN[0].every((h:number)=>Number.isFinite(h)));
+ const original=site.visual[0]!;
+ assert.throws(()=>catalog.read({...original,sha256:'0'.repeat(64)}),/pin mismatch/);
+ assert.throws(()=>catalog.read({path:'public/models/../unreviewed',sha256:original.sha256}),/unreviewed/);
+});
