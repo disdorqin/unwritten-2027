@@ -2570,9 +2570,14 @@ async function main(): Promise<void> {
       }
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
-        const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
-        townEnvironmentHost.apply(townEnvironmentFrame,presence.currentDomain,pose,
-          !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
+        const domain=presence.currentDomain;
+        // A signed aerial seat is an outdoor viewer, not a failed walking
+        // foot. Use the matched car's coordinates, not the last dock or an
+        // invented ground lease. Other and recovering transports stay gated.
+        const ride=cabin&&confirmedCabinView(presence.cableRideState,cabin,domain,presence.domainRevisionValue)?cabin:undefined;
+        const scope=ride?undefined:loader.getSpatialScopeAt(domain,pose.east,pose.north,pose.height);
+        townEnvironmentHost.apply(townEnvironmentFrame,domain,ride??pose,
+          !params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&(!!ride||worldGroundReady&&!transportLocked&&!!scope),scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
