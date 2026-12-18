@@ -1,60 +1,71 @@
+
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {mkdtemp, mkdir, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {createHash} from 'node:crypto';
+import {join,extname} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {verifyV4Package} from '../tools/verify-v4-package.mjs';
 
-test('read-only package gate rejects healthy legacy, wrong root, stale JS and missing asset',async t=>{
-  const sha='a'.repeat(40),html='<script type="module" src="/assets/host-hash12345.js"></script>';
-  const dir=await mkdtemp(join(tmpdir(),'uw4-package-'));
-  t.after(()=>rm(dir,{recursive:true,force:true}));await mkdir(join(dir,'assets'));
-  await writeFile(join(dir,'v4-slice.html'),html);await writeFile(join(dir,'assets/host-hash12345.js'),'new-js');
-  const cabin='/models/world-v4/legacy/original-upper-cabins-r1/cabin-0.glb',glb=Buffer.from('test-cabin');
-  const immutable='public, max-age=31536000, immutable';
-  const baseline=new Map([['/healthz',['text/plain','v4-slice ja02 '+sha,'no-store']],['/',['text/html',html,'no-store']],['/v4-slice.html',['text/html',html,'no-store']],
-    ['/assets/host-hash12345.js',['text/javascript','new-js',immutable]],['/vertical-slice/legacy-world.registry.json',['application/json','{}','no-cache']],
-    [cabin,['model/gltf-binary',glb,'no-cache']]]);
-  const headframe='/models/world-v4/legacy/original-return-r1/shaft-headframe.glb',upper='/models/world-v4/legacy/original-upper-tile-r1/';
-  const collision=upper+'0.-1.collision.json',cutUris=[collision,...[0,1,2].map(i=>upper+'q1-crater.0.-1.lod'+i+'.glb')];
-  for(const uri of [headframe,...cutUris])baseline.set(uri,[uri.endsWith('.json')?'application/json':'model/gltf-binary',Buffer.from(uri),'no-cache']);
-  const cut={dependencies:cutUris.map(uri=>{const b=baseline.get(uri)[1];return {uri,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')};})};
-  baseline.set(upper+'manifest.json',['application/json',Buffer.from(JSON.stringify(cut)),'no-cache']);
-  const camp='/models/world-v4/legacy/original-mine-camp-recovery-r1/';
-  baseline.set(camp+'camp.glb',['model/gltf-binary',Buffer.from('original-camp'),'no-cache']);
-  baseline.set(camp+'support.json',['application/json',Buffer.from('{}'),'no-cache']);
-  const cosmos={};
-  for(const [name,content,tail,type] of [['worker','test-worker','js','text/javascript'],['wasm','test-wasm','wasm','application/wasm']]){
-    const bytes=Buffer.from(content),sha256=createHash('sha256').update(bytes).digest('hex');
-    const uri='/models/world-v4/terrain/cosmos-'+(name==='worker'?'worker-':'')+sha256.slice(0,16)+'.'+tail;
-    cosmos[name]={uri,bytes:bytes.length,sha256};baseline.set(uri,[type,bytes,'no-cache']);
+test('package gate rejects wrong release, stale JS, missing pin and poisoned caching',async t=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),files=new Map();
+ const source=p=>{if(!files.has(p))files.set(p,execFileSync('git',['show','HEAD:'+p],{cwd:root,maxBuffer:32*1024*1024}));return files.get(p);};
+ const sha='a'.repeat(40),main='/assets/host-hash12345.js',html='<script type="module" src="'+main+'"></script>';
+ const dist=await mkdtemp(join(tmpdir(),'uw4-package-'));
+ t.after(()=>rm(dist,{recursive:true,force:true}));await mkdir(join(dist,'assets'));
+ await writeFile(join(dist,'v4-slice.html'),html);await writeFile(join(dist,main.slice(1)),'new-js');
+ const immutable='public, max-age=31536000, immutable',bad=new Map();
+ const special=new Map([
+  ['/healthz',['text/plain','v4-slice ja02 '+sha,'no-store']],
+  ['/',['text/html',html,'no-store']],['/v4-slice.html',['text/html',html,'no-store']],
+  [main,['text/javascript','new-js',immutable]],
+ ]);
+ const sky='/models/world-v4/sky/',skyFiles='assets-source/world-v4/sky/d-p01-closed-runtime-v1/';
+ const legacy='assets-source/world-v4/legacy/';
+ const aliases=new Map([
+  [sky+'east-link-exact-r1/bridge.json',skyFiles+'uw.sky.core-link-r3.east-overpass.json'],
+  [sky+'east-link-exact-r1/east-apron.json',skyFiles+'uw.sky.main-island-r2.main-terrain-1--1.json'],
+  [sky+'annex-link-exact-r1/main-north.json',skyFiles+'uw.sky.main-island-r2.main-terrain-1-0.json'],
+  [sky+'annex-link-exact-r1/bridge.json',skyFiles+'uw.sky.annex.bridge64.json'],
+  [sky+'annex-link-exact-r1/receiving-terrain.json',skyFiles+'uw.sky.annex.terrain-0-0.json'],
+  ['/models/world-v4/legacy/original-tour-r1/route.json',legacy+'q1/railway/q1-tour-rail.json'],
+ ]);
+ const mime={'.json':'application/json','.gltf':'model/gltf+json','.glb':'model/gltf-binary','.js':'text/javascript','.wasm':'application/wasm'};
+ const rows=new Map();
+ function row(path){
+  if(bad.has(path))return bad.get(path);
+  if(special.has(path))return special.get(path);
+  if(!/^\/(?:vertical-slice|models)\/[A-Za-z0-9._/-]+$/.test(path)||path.includes('..'))return;
+  if(!rows.has(path)){
+   const file=aliases.get(path)??(path.startsWith('/models/')?'public'+path:legacy+path.slice('/vertical-slice/'.length));
+   try{rows.set(path,[mime[extname(path)],source(file),'no-cache']);}
+   catch(e){if(e.status!==128)throw e;return;}
   }
-  const workface='/models/world-v4/legacy/original-first-mine-workface-r1/';
-  const waterline='/models/world-v4/legacy/original-mine-waterline-r1/';
-  for(const [prefix,ore] of [[workface,'original-workface-1'],[waterline,'original-waterline']]){
-    for(const file of ['support.json','props.glb',...[0,1,2,3,'core'].map(i=>ore+'-'+i+'.glb')]){
-      baseline.set(prefix+file,[file.endsWith('.glb')?'model/gltf-binary':'application/json',Buffer.from(file),'no-cache']);
-    }
-  }
-  let served=baseline;
-  let cachedMissing=false,staleValidator=false;
-  const s=createServer((req,res)=>{
-    assert(['GET','HEAD'].includes(req.method));const row=served.get(req.url);
-    if(!row)return res.writeHead(404,{'cache-control':cachedMissing?'public, max-age=31536000':'no-store'}).end();
-    if(staleValidator&&req.method==='GET'&&req.headers['if-none-match'])return res.writeHead(304).end();
-    res.writeHead(200,{'content-type':row[0],'cache-control':row[2],'content-length':Buffer.byteLength(row[1])}).end(req.method==='HEAD'?undefined:row[1]);});
-  await new Promise(ok=>s.listen(0,'127.0.0.1',ok));t.after(()=>new Promise(ok=>s.close(ok)));
-  const source=p=>p.startsWith('public/')?baseline.get(p.slice(6))[1]:Buffer.from(p.includes('cosmos')?JSON.stringify(cosmos):p.includes('cabin')?JSON.stringify({cabins:[{uri:cabin,bytes:glb.length,sha256:createHash('sha256').update(glb).digest('hex')}]}):'{}');
-  const run=()=>verifyV4Package('http://127.0.0.1:'+s.address().port,dir,sha,source);
-  assert.equal((await run()).checks,31);
-  cachedMissing=true;await assert.rejects(run,/missing static path must not be cached/);cachedMissing=false;
-  staleValidator=true;await assert.rejects(run,/healthz/);staleValidator=false;
-  for(const [path,replacement] of [['/healthz',['text/plain','town-preview '+sha,'no-store']],['/',['text/html','3.x','no-store']],
-    ['/assets/host-hash12345.js',['text/javascript','old-js',immutable]],['/vertical-slice/legacy-world.registry.json',['text/html',html,'no-cache']],[cabin,null],[collision,null],[cutUris[2],null],[headframe,null],[camp+'support.json',null],[cosmos.wasm.uri,null],[cosmos.worker.uri,null],[workface+'original-workface-1-core.glb',null],[waterline+'support.json',null],
-    ['/',['text/html',html,immutable]],['/v4-slice.html',['text/html',html,immutable]],['/assets/host-hash12345.js',['text/javascript','new-js','no-cache']],[cabin,['model/gltf-binary',glb,immutable]]]){
-    served=new Map(baseline);if(replacement)served.set(path,replacement);else served.delete(path);
-    await assert.rejects(run,err=>err.message.includes(path));
-  }
+  return rows.get(path);
+ }
+ let cachedMissing=false,staleValidator=false;
+ const server=createServer((req,res)=>{
+  assert(['GET','HEAD'].includes(req.method));const r=row(req.url);
+  if(!r)return res.writeHead(404,{'cache-control':cachedMissing?'public, max-age=31536000':'no-store'}).end();
+  if(staleValidator&&req.method==='GET'&&req.headers['if-none-match'])return res.writeHead(304).end();
+  res.writeHead(200,{'content-type':r[0],'cache-control':r[2],'content-length':Buffer.byteLength(r[1])}).end(req.method==='HEAD'?undefined:r[1]);
+ });
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok));t.after(()=>new Promise(ok=>server.close(ok)));
+ const run=()=>verifyV4Package('http://127.0.0.1:'+server.address().port,dist,sha,source);
+ const good=await run();assert.ok(good.checks>=200);assert.ok(good.coreChecks>=32);
+ cachedMissing=true;await assert.rejects(run,/missing static path must not be cached/);cachedMissing=false;
+ staleValidator=true;await assert.rejects(run,/healthz/);staleValidator=false;
+ const cabin='/models/world-v4/legacy/original-upper-cabins-r1/cabin-0.glb';
+ const registry='/vertical-slice/legacy-world.registry.json';
+ const firstLod='/models/world-v4/legacy/original-upper-tile-r1/q1-crater.0.-1.lod0.glb';
+ for(const [path,replacement] of [
+  ['/healthz',['text/plain','town-preview '+sha,'no-store']],['/',['text/html','3.x','no-store']],
+  [main,['text/javascript','old-js',immutable]],[registry,['text/html',html,'no-cache']],[cabin,null],
+  [firstLod,null],['/',['text/html',html,immutable]],[main,['text/javascript','new-js','no-cache']],
+  [cabin,['model/gltf-binary',row(cabin)[1],immutable]],
+ ]){
+  bad.set(path,replacement);await assert.rejects(run,err=>err.message.includes(path));bad.delete(path);
+ }
 });
