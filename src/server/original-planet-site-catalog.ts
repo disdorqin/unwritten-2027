@@ -94,12 +94,34 @@ export function createOriginalPlanetSiteCatalog(projectRoot:string){
    throw Error('original landing pad support mismatch');
   const source=t.position;
   const world=top.map(p=>[source[0]+p[0],source[1]+p[1],source[2]+p[2]] as const);
+  const edges=world.map((p,i)=>{
+   const q=world[(i+1)%world.length]!;
+   return {e:p[0],n:p[1],dx:q[0]-p[0],dy:q[1]-p[1],length:Math.hypot(q[0]-p[0],q[1]-p[1])};
+  });
+  if(edges.some((x,i)=>{const y=edges[(i+1)%edges.length]!;return x.length<=0||x.dx*y.dy-x.dy*y.dx<=0;}))
+   throw Error('original landing pad perimeter is not positively wound convex support');
+  type Fixture={centerENH:[number,number,number];sizeENH:[number,number,number];yawRadians:number};
+  const raw=s.obstacles;
+  if(!Array.isArray(raw)||raw.length!==4||!raw.every(x=>triplet(x.centerENH)&&triplet(x.sizeENH)&&
+   x.sizeENH.every((v:number)=>v>0)&&Number.isFinite(x.yawRadians)))throw Error('original landing pad fixtures are incomplete');
+  const fixtures=(raw as Fixture[]).map(x=>({center:x.centerENH.map((v,i)=>v+source[i]!),size:x.sizeENH,
+   co:Math.cos(x.yawRadians),si:Math.sin(x.yawRadians)}));
+  const topHeight=world[0]![2];
+  /** Only this pad and its four physical posts; never a full route/host grant. */
+  function hasPadClearance(e:number,n:number,radius:number,bodyHeight:number){
+   if(![e,n,radius,bodyHeight].every(Number.isFinite)||radius<=0||bodyHeight<=0||
+    edges.some(x=>(x.dx*(n-x.n)-x.dy*(e-x.e))/x.length<radius))return false;
+   return !fixtures.some(({center,size,co,si})=>{
+    if(center[2]!+size[2]/2<=topHeight||center[2]!-size[2]/2>=topHeight+bodyHeight)return false;
+    const de=e-center[0]!,dn=n-center[1]!;
+    return Math.hypot(Math.max(0,Math.abs(de*co+dn*si)-size[0]/2),
+     Math.max(0,Math.abs(dn*co-de*si)-size[1]/2))<=radius;
+   });
+  }
   const a=landmark.landingCandidateENH,b=landmark.returnCandidateENH;
-  if(!triplet(a)||!triplet(b)||[a,b].some(p=>Math.abs(p[2]-world[0]![2])>1e-6||
-   p[0]<Math.min(...world.map(q=>q[0]))||p[0]>Math.max(...world.map(q=>q[0]))||
-   p[1]<Math.min(...world.map(q=>q[1]))||p[1]>Math.max(...world.map(q=>q[1]))))
-   throw Error('original landing/return anchor is outside its authored pad');
-  return {site,assetId:pad!.assetId,arrive:a,returnFrom:b,world,authority:'none',mountAllowed:false} as const;
+  if(!triplet(a)||!triplet(b)||[a,b].some(p=>Math.abs(p[2]-topHeight)>1e-6||!hasPadClearance(p[0],p[1],.27,1.65)))
+   throw Error('original landing/return anchor has no authored pad clearance');
+  return {site,assetId:pad!.assetId,arrive:a,returnFrom:b,world,hasPadClearance,authority:'none',mountAllowed:false} as const;
  }
  /** Read only the authored terrain triangles. Pads/obstacles/capsule checks
   * belong to the eventual joint host, not this closed source reader. */

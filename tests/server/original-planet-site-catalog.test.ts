@@ -60,3 +60,15 @@ test('source terrain matches both actual mesh triangles and both sides of every 
  }
  assert.equal(catalog.readTerrainSurface('alien-red-landing'),undefined);
 });
+
+test('all six authored landing centres clear the original four physical posts and capsule perimeter',()=>{
+ for(let i=1;i<=6;i++){
+  const pad=catalog.readAuthoredPad('candidate-x0'+i)!;
+  assert.equal(pad.hasPadClearance(64,64,.27,1.65),true);
+  assert.equal(pad.hasPadClearance(56,56,.27,1.65),false,'original south-west post');
+  assert.equal(pad.hasPadClearance(54.1,64,.27,1.65),false,'radius extends past pad edge');
+  assert.equal(pad.hasPadClearance(55,64,.27,1.65),true);
+  assert.equal(pad.hasPadClearance(64,64,NaN,1.65),false);
+  assert.equal(pad.mountAllowed,false);
+ }
+});
