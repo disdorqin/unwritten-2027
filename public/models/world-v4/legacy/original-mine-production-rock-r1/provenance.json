@@ -1,0 +1,21 @@
+{
+  "source": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+  "sourcePin": "067d4bdca976ca860c9ea26b00414a3c6bd5b436f47c581bf65053f3aa943ffd",
+  "sha256": "8d7d5e113f3112e2a2e12f55d5bdd5b6c81c8c54d82bcdd7d84178fe94836d1a",
+  "bytes": 1737456,
+  "authority": "none",
+  "defaultMount": false,
+  "sourceGroups": 8,
+  "vertices": 50646,
+  "materialCounts": [
+    0,
+    48,
+    27690,
+    22908
+  ],
+  "checkedTextures": 3,
+  "positionsNormalsAndWindingIdentical": true,
+  "triangles": 16882,
+  "materials": 3,
+  "textures": 3
+}
