@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {townNightWeatherAt,townNightWeatherDayMs} from '../../../src/shared/town-night-weather-cycle';
+import {mixTownSkyColor,townNightWeatherAt,townNightWeatherDayMs} from '../../../src/shared/town-night-weather-cycle';
 import {Application,Entity,NullGraphicsDevice,FOG_LINEAR} from 'playcanvas';
 import {townOutdoorWeatherAt} from '../../../src/presence/town-outdoor-weather';
-import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels} from '../../../src/client/engine/world/town-environment-host';
+import {sampleSouthRegionalWeather} from '../../../tools/voxel-tavern/town-blockout/town-night-a-summit-weather-field';
+import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels,sampleSummitAtmosphere} from '../../../src/client/engine/world/town-environment-host';
 test('day/night retains original tint, continuous key and readable ambient instead of compounded darkness',()=>{
  const dawn=Date.UTC(2026,0,1);
  const levels=(phase:number)=>{const s=townNightWeatherAt(dawn+phase*townNightWeatherDayMs,dawn);return outdoorLightLevels({...s,ambientIntensity:s.ambientIntensity*s.exposure,sunIntensity:s.sunIntensity*s.exposure});};
@@ -31,6 +32,20 @@ test('original shared domains keep the synchronized key, not town snow or a fabr
  assert.equal(domainLightRig('town',t,dawn),undefined);
  assert.equal(domainLightRig('other',t,dawn),undefined);
  assert.deepEqual(domainLightRig('weiyang-hub',t,undefined)?.sunDirection,[12,24,8]);
+});
+
+test('lightweight summit weather agrees with original assembly at both sides and the shared entrance',()=>{
+ const dawnEpoch=Date.UTC(2026,5,1);
+ for(const phase of [.15,.5,.82]){
+  const epochMs=dawnEpoch+phase*townNightWeatherDayMs,env={epochMs,dawnEpoch,weather:townOutdoorWeatherAt(epochMs,dawnEpoch),night:undefined,warning:undefined};
+  const sky=townNightWeatherAt(epochMs,dawnEpoch);
+  for(const [east,north,height] of [[300,650,347],[300,676,347],[-798,1100,440],[1398,1100,440],[400,2463,490],[876,1778,567],[332,1669,800]]){
+   const {weather}=sampleSouthRegionalWeather(env.weather,east,north,height,true),actual=sampleSummitAtmosphere(env,{east,north,height})!;
+   const tint=weather.skyColor ? .35+.5*weather.severity : 0,far=Math.max(.1,weather.fogFar*sky.fogFarScale);
+   assert.deepEqual(actual,{skyColor:mixTownSkyColor(sky.skyColor,0xd8e2e9,tint),fogColor:mixTownSkyColor(sky.fogColor,0xd8e2e9,tint),
+    fogNear:Math.min(far-.05,Math.max(0,weather.fogNear*sky.fogNearScale)),fogFar:far});
+  }
+ }
 });
 
 test('original calendar preserves a single authoritative key through the ceremony without carrying regional weather into rooms',()=>{
@@ -66,12 +81,20 @@ test('original calendar preserves a single authoritative key through the ceremon
   host.apply(scene,'west',foot,true);assert.equal(key.enabled,true);assert.deepEqual(camera.camera!.clearColor,originalClear,'town sky never follows the guest to west');
   const skySample=townNightWeatherAt(scene.epochMs,dawn),hex=(c:{r:number;g:number;b:number})=>Math.round(c.r*255)*65536+Math.round(c.g*255)*256+Math.round(c.b*255);
   for(const phase of [.25,.82]){
-   const summit=env(dawn+phase*townNightWeatherDayMs),expected=townNightWeatherAt(summit.epochMs,dawn);
-   host.apply(summit,'summit',{east:876,north:1778,height:567},true);
-   assert.equal(hex(camera.camera!.clearColor),expected.skyColor,'original summit backdrop, not the uninitialised host clear colour');
-   assert.equal(hex(app.scene.fog.color),expected.fogColor);
-   assert.equal(app.scene.fog.type,FOG_LINEAR);
+   const ordinaryDawn=Date.UTC(2026,5,1),epochMs=ordinaryDawn+phase*townNightWeatherDayMs;
+   const summit={...env(epochMs),dawnEpoch:ordinaryDawn,weather:townOutdoorWeatherAt(epochMs,ordinaryDawn)};
+   const expected=townNightWeatherAt(epochMs,ordinaryDawn);
+   const place={east:876,north:1778,height:567};
+   host.apply({...summit,weather:undefined},'summit',place,true);
+   assert.equal(hex(camera.camera!.clearColor),expected.skyColor,'original summit baseline when regional weather is missing');
    assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[170*expected.fogNearScale,1400*expected.fogFarScale]);
+   host.apply(summit,'summit',place,true);
+   const {weather}=sampleSouthRegionalWeather(summit.weather,place.east,place.north,place.height,true);
+   const blend=weather.skyColor?.length ? .35+.5*weather.severity : 0,fogFar=Math.max(.1,weather.fogFar*expected.fogFarScale);
+   assert.equal(hex(camera.camera!.clearColor),mixTownSkyColor(expected.skyColor,0xd8e2e9,blend));
+   assert.equal(hex(app.scene.fog.color),mixTownSkyColor(expected.fogColor,0xd8e2e9,blend));
+   assert.equal(app.scene.fog.type,FOG_LINEAR);
+   assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[Math.min(fogFar-.05,Math.max(0,weather.fogNear*expected.fogNearScale)),fogFar]);
    assert.equal(host.current(),undefined,'summit baseline does not activate town regional snow');
    host.apply(summit,'summit',{east:876,north:1778,height:567},true,'indoor-ridge-room');
    assert.deepEqual(camera.camera!.clearColor,originalClear);assert.equal(app.scene.fog.type,originalFog);
