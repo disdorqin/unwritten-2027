@@ -2462,7 +2462,7 @@ async function main(): Promise<void> {
       originalTownClock.update(presence.townEnvironment?.epochMs);
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
         worldGroundReady&&!transportLocked&&!document.hidden,dt);
-      for(const {id} of originalWindowSites)reconcileTownBuilding('windows:'+id,id,originalTownActive,source=>originalWindows.attach(id,source));
+      for(const {id} of originalWindowSites)reconcileTownBuilding('windows:'+id,id,originalTownActive,source=>originalWindows.attach(id,source,knownTavernPair));
       originalWindows.update(dt,calmWindows.matches);
       originalTownClouds.update(presence.townEnvironment,legacyFinal&&presence.currentDomain==='town'&&
         worldGroundReady&&!params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&!document.hidden);
