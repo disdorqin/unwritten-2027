@@ -144,6 +144,7 @@ import {createCeremonyHost} from './world/ceremony/host';
 import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
 import {originalTavernVisualPair} from './rendering/q2-pinned-clusters';
 import {createOriginalTownClockFace} from './world/original-town-clock-face';
+import {createOriginalClocktowerWings} from './world/original-clocktower-wings';
 import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
@@ -441,6 +442,8 @@ async function main(): Promise<void> {
     host.deferCleanup(fallingSnow.destroy);
     const lighthouseBeacon=createOriginalLighthouseBeacon(host.app);host.deferCleanup(lighthouseBeacon.destroy);
     const originalTownClock=createOriginalTownClockFace(host.app);
+    const originalClocktowerWings=createOriginalClocktowerWings();
+    host.deferCleanup(originalClocktowerWings.dispose);
     const originalPostPlaques=createOriginalPostPlaques(host.app);
     host.deferCleanup(()=>originalTownClock.destroy());
     host.deferCleanup(()=>originalPostPlaques.destroy());
@@ -2601,6 +2604,8 @@ async function main(): Promise<void> {
       const allowForest=worldGroundReady&&!recoveringAuthority&&!document.hidden;
       birthForest.update(allowForest&&(originalHorizon||earlyForest),towerEye.x,-towerEye.z,allowForest&&originalHorizon);
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
+      reconcileTownBuilding('clocktower-wings','clocktower',originalTownActive,originalClocktowerWings.attach);
+      originalClocktowerWings.update(towerEye);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
       originalStreetLamps.update(presence.townEnvironment,legacyFinal&&streetLampTownActive&&
