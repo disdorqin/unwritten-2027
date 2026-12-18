@@ -78,7 +78,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   await Promise.all(pages.map((p,i)=>expect.poll(async()=>{const a=await read(p);return a.release==='released'&&a.domain==='town'&&a.transport===(i?'poll':'ws');},{timeout:45000}).toBe(true)));
   expect(await Promise.all(pages.map(p=>p.evaluate(()=>Intl.DateTimeFormat().resolvedOptions().timeZone))))
    .toEqual(['Asia/Shanghai','America/Los_Angeles']);
-  const before=await Promise.all(pages.map(read));
+  const before=await Promise.all(pages.map(read));log.before=before;
   expect(before[0]!.id).not.toBe(before[1]!.id);
   expect(before.map(x=>x.bannerWidth)).toEqual([0,0]); // no empty banner chrome outside its cue
   expect(before.every(x=>x.vis==='visible'&&x.time<Date.parse('2026-12-31T23:59:50+08:00'))).toBe(true);
