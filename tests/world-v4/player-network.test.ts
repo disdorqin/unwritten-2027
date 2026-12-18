@@ -658,3 +658,48 @@ test('reusing a certified foot for four reliable repair actions does not defer t
     h.tick();h.client.update(.05);assert.equal(poses(),2,'motion publishes at its original 100 ms deadline');
   } finally { h.client.close(); }
 });
+
+test('an ordinary ferry click during a pending POLL keeps one revision-bound action for the next request', {timeout:5000}, async()=>{
+ const domain='underground/mine-2',id='a'.repeat(32),foot={east:127.45,north:123.8,height:-140,yaw:1.78};
+ const messages=[{t:'text',d:selfJoin({worldDomain:domain,worldRevision:4,restoredWorldFoot:foot,undergroundMotionSupported:true})},
+  {t:'text',d:JSON.stringify({type:'event',kind:'underground-runtime',state:{
+   domainId:domain,domainRevision:4,playerId:id,version:1,
+   ferry:{state:'near-docked',revision:3,progress:0},ferryExitReady:false,
+   protectedMotion:{locked:false,arrival:null},
+  }})}];
+ let release:()=>void=()=>{};
+ const paths:string[]=[];const sent:Array<{body:{state?:string;events?:Array<{d:string}>}}>=[];let inFlight=0,maxFlight=0;
+ const empty=()=>Response.json({messages:[]});
+ const client=new FormalPresenceClient({name:'Ferry passenger',origin:'http://127.0.0.1:8090',
+  knownDomains:new Set([domain]),visibility:()=> 'visible',
+  socketFactory:url=>{const ws=new FakeSocket(url);queueMicrotask(()=>ws.fail());return ws;},
+  fetchImpl:async(input,opts)=>{
+   const path=new URL(String(input),"http://127.0.0.1:8090").pathname;paths.push(path);
+   if(path==='/presence/guest')return new Response(null,{status:204});
+   if(path==='/presence/poll/join')return Response.json({session:'same-ferry-session',messages});
+   if(path!=='/presence/poll')return new Response(null,{status:204});
+   inFlight++;maxFlight=Math.max(maxFlight,inFlight);sent.push({body:JSON.parse(String(opts?.body))});
+   if(sent.length===1)await new Promise<void>(resolve=>{release=resolve;});
+   inFlight--;
+   return empty();
+  },
+ });
+ const wait=async(done:()=>boolean)=>{for(let i=0;i<180&&!done();i++)await new Promise(r=>setTimeout(r,10));assert(done(), JSON.stringify({paths, id:client.id,kind:client.transportKind,status:client.currentStatus,domain:client.currentDomain}));};
+ try{
+  client.connect();await wait(()=>inFlight===1);
+  assert.equal(client.undergroundFerry?.state,'near-docked');
+  client.sample(true,foot.east,foot.north,foot.height,foot.yaw);
+  const click={action:'ferry',operation:'board',expectedRevision:3};
+  assert.equal(client.requestUndergroundFerry(click),true,'the user clicked once while a poll was in flight');
+  assert.equal(client.requestUndergroundFerry(click),false,'pending action prevents duplicates');
+  assert.equal(sent.length,1,'never start concurrent POLL requests');
+  release();await wait(()=>sent.length>=2);
+  const packet=sent[1]!.body;
+  assert.equal(Buffer.from(packet.state??'','base64').byteLength,12,'send current certified feet on the same poll');
+  const actions=packet.events?.map(m=>JSON.parse(m.d)).filter(m=>m.intent?.action==='ferry')??[];
+  assert.equal(actions.length,1);
+  assert.deepEqual(actions[0],{type:'event',kind:'underground-action',domainRevision:4,sequence:1,intent:click});
+  assert.equal(maxFlight,1);
+  assert(!client.legacyTransportLocked,'a queued action does not itself give boarding permission');
+ }finally{release();client.close();}
+});

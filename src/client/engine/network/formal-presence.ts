@@ -484,9 +484,11 @@ export class FormalPresenceClient {
   /** Only a fresh authenticated underground snapshot supplies dynamic water. */
   get undergroundFerry(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.legacyTransport.locked()?this.undergroundMotion.ferryView():undefined;}
   requestUndergroundFerry(intent:unknown):boolean{
-    const v=this.undergroundFerry,channel=this.poll;if(!v||channel&&(channel.inFlight||!channel.session))return false;
-    if(v.owned?!this.undergroundMotion.locked():this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true))return false;
-    const sent=this.undergroundMotion.requestFerry(intent,m=>this.sendEvent(m));if(sent&&channel)void this.flushPoll(channel);return sent;
+    const v=this.undergroundFerry,channel=this.poll;if(!v||channel&&!channel.session)return false;
+    // Native taps may land during a POLL. Keep the ordinary server action and
+    // a fresh certified foot for its next single request, never replay it.
+    if(v.owned?!this.undergroundMotion.locked():this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true,channel?.inFlight===true&&!channel.pendingState))return false;
+    const sent=this.undergroundMotion.requestFerry(intent,m=>this.sendEvent(m));if(sent&&channel&&!channel.inFlight)void this.flushPoll(channel);return sent;
   }
   get undergroundPump(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()?this.undergroundMotion.pumpView():undefined;}
   requestUndergroundPump(intent:unknown):boolean{

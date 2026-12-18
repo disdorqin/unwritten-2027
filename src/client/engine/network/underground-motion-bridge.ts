@@ -95,7 +95,9 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if(recover)recovering=true;
   owned=motion.locked;awaiting=false;version=Number(raw.version);target=next;receivedAt=now();
   deep=!owned&&!recovering?readDeepGameplay(raw,domain):undefined;
-  ferry=!recovering?nextFerry:undefined;ferryPendingUntil=-Infinity;
+  // A pre-action POLL response can repeat the same view while its tap is queued.
+  if(!nextFerry||recovering||ferry?.revision!==nextFerry.revision||ferry.state!==nextFerry.state||ferry.owned!==nextFerry.owned)ferryPendingUntil=-Infinity;
+  ferry=!recovering?nextFerry:undefined;
   const nextPump=!recovering?readOriginalPump(raw,domain):undefined;
   pump=nextPump&&(!pump||nextPump.revision>=pump.revision)?nextPump:undefined;pumpSentRevision=-1;
   ore=domain==='underground/mine'&&!owned?readOriginalOre(raw):undefined;
