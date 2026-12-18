@@ -2,7 +2,8 @@
  * engine's v2 collision contract. It does not add floors, open doors, mount
  * worlds or declare the assembly playable. */
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {join,resolve,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 import {parseCollisionSidecar,toSupportColliders,type CollisionSidecar,type CollisionSurfaceSpec,type SupportBounds} from '../../src/client/engine/physics/collision-sidecar';
@@ -45,10 +46,19 @@ function railObstacle(p:Rail,i:number):CollisionSurfaceSpec{
   [1,5,7],[1,7,3],[0,4,5],[0,5,1],[2,3,7],[2,7,6]]};
 }
 const shapes=new Map<string,CollisionSidecar>(),proof=[];
+const terrainSidecars=new Map<string,CollisionSidecar>();
+function verifySelfContainedGlb(bytes:Buffer){
+ assert.equal(bytes.subarray(0,4).toString('ascii'),'glTF');
+ assert.equal(bytes.readUInt32LE(4),2);assert.equal(bytes.readUInt32LE(8),bytes.length);
+ assert.equal(bytes.subarray(16,20).toString('ascii'),'JSON');
+ const g=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString('utf8'));
+ for(const x of [...(g.buffers??[]),...(g.images??[])])assert(x.uri===undefined||String(x.uri).startsWith('data:'),'external GLB dependency requires its own verified pin');
+}
 for(const asset of assembly.assets){
  const raw=readFileSync(asset.collision.uri),s=JSON.parse(raw.toString('utf8'));
  const start=performance.now(),sidecar:CollisionSidecar={schemaVersion:2,assetId:asset.assetId,frame,source:asset.collision.uri+'#sha256='+sha(raw),floors:[],colliders:[]};
  const visual=asset.visual.lods[0].uri,visualBytes=readFileSync('public'+visual);
+ verifySelfContainedGlb(visualBytes);
  if(s.kind==='exact-structural-support'){
   assert.equal(s.roofWalkable,false);
   sidecar.surfaces=s.supportPolygons.map((p:{id:string;polygonENH:Vec3[]})=>convex(p.id,p.polygonENH));
@@ -72,11 +82,10 @@ for(const asset of assembly.assets){
  proof.push({assetId:asset.assetId,kind:s.kind,surfaces:sidecar.surfaces?.length??0,walls:sidecar.obstacles?.[0]?.triangles.length??0,
   v:{uri:visual,bytes:visualBytes.length,sha:sha(visualBytes)},s:{bytes:Buffer.byteLength(bytes),sha:sha(bytes)},conversionMs:performance.now()-start});
 }
-const chunk=parsePlacedAssembly(),anchor={east:224,north:111,height:750};
-function parsePlacedAssembly(){
- const path='assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-1.chunk.json';
- return JSON.parse(readFileSync(path,'utf8')).instances.filter((p:any)=>shapes.has(p.assetId));
-}
+const placementPath='assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-1.chunk.json';
+const placed=JSON.parse(readFileSync(placementPath,'utf8'));
+assert.equal(placed.domainId,'sky');
+const chunk=placed.instances.filter((p:any)=>shapes.has(p.assetId)),anchor={east:224,north:111,height:750};
 const started=performance.now();
 for(const row of chunk){
  // The old Python packs stored their viewer quaternion (Y-up) alongside
@@ -110,8 +119,9 @@ for(const cell of ['0-0','0-1','1-0','1-1']){
  const compiled=toSupportColliders(parsed,p.instanceId,p.transform,{domainId:'sky'});
  for(const c of [...compiled.floors,...compiled.blockers])index.insert({...c,chunkId:authored.chunkId});
  for(const c of compiled.surfaces)index.registerSurface({...c,chunkId:authored.chunkId,instanceId:p.instanceId});
- const glb=readFileSync('public'+v.uri);
- terrainProof.push({cell,position:p.transform.position,v:{uri:v.uri,bytes:glb.length,sha:sha(glb)},s:{path,sha:sha(bytes)}});
+ const glb=readFileSync('public'+v.uri);verifySelfContainedGlb(glb);
+ terrainSidecars.set(assetId,parsed);
+ terrainProof.push({cell,assetId,instanceId:p.instanceId,bounds:authored.bounds,transform:p.transform,v:{uri:v.uri,bytes:glb.length,sha:sha(glb)},s:{path,sha:sha(bytes)}});
 }
 const route:[[number,number],[number,number],[number,number],[number,number],[number,number]]=[
  [135,32],[176,32],[192,45],[209,66],[224,94.5]];
@@ -135,5 +145,29 @@ assert.deepEqual(terrainForward.bad,[],'authored aperture not connected to the c
 assert.deepEqual(terrainBack.bad,[],'authored return aperture blocked');
 assert.equal(index.query({domainId:'sky',east:126,north:100,heightH:750.2,maxDrop:.4}),null,'no support outside residential cliff');
 
+// Optional artifact is confined to this run's managed temp. By default this
+// remains a pure source/physics check and never adds a public route.
+if(process.argv.includes('--emit-pins')){
+ const token=process.env.DEVSPACE_MANAGED_TEMP;
+ assert(token,'academy pack output requires an isolated managed scratch');
+ const root=resolve(token),out=resolve(root,'academy-pins-v1');
+ assert(out.startsWith(root+sep));mkdirSync(out);
+ const sidecars=[...shapes,...terrainSidecars];
+ function writePinned(id:string,obj:unknown){
+  assert(/^[a-zA-Z0-9_.-]+$/.test(id),'artifact id must be a single safe name');
+  const file=id+'.json',bytes=Buffer.from(JSON.stringify(obj));
+  writeFileSync(join(out,file),bytes,{flag:'wx'});
+  return {bytes:bytes.length,sha256:sha(bytes),file};
+ }
+ const pins=sidecars.map(([id,s])=>({id,support:writePinned(id,s)}));
+ const rows=chunk.map((row:any)=>{
+  const [x,y,z,w]=row.transform.rotation;
+  return {...row,transform:{...row.transform,rotation:[x,-z,y,w]}};
+ });
+ const manifest={format:1,scope:'source-verified original academy and residential terrain; no entry/door grant',assemblySha:sha(assemblyRaw),
+  academy:{bounds:placed.bounds,source:placementPath,visual:proof.map(x=>({assetId:x.assetId,...x.v})),instances:rows},
+  terrain:terrainProof,pins};
+ writePinned('manifest',manifest);
+}
 console.log(JSON.stringify({terrainProof,terrainForward,terrainBack,assemblySha:sha(assemblyRaw),pieces:chunk.length,proof,builtMs:performance.now()-started,
  analytics:index.diagnostics,ground:ground.topH,scope:'closed exact support conversion witness; no admission, open doors or browser claim'},null,2));
