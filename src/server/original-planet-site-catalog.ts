@@ -101,5 +101,43 @@ export function createOriginalPlanetSiteCatalog(projectRoot:string){
    throw Error('original landing/return anchor is outside its authored pad');
   return {site,assetId:pad!.assetId,arrive:a,returnFrom:b,world,authority:'none',mountAllowed:false} as const;
  }
- return {select,read,readAuthoredPad} as const;
+ /** Read only the authored terrain triangles. Pads/obstacles/capsule checks
+  * belong to the eventual joint host, not this closed source reader. */
+ function readTerrainSurface(site:string){
+  const district=select(site);if(!district)return;
+  const byAsset=new Map(district.support),near=new Map(district.visual.map(x=>[x.uri.split('/').at(-1),x.sha256]));
+  const heights=new Map<string,number[][]>();
+  for(const p of district.placements){
+   const side=byAsset.get(p.assetId);
+   if(side?.category!=='heightfield-provider-required')continue;
+   const key=p.sourceInstanceId,m=/^terrain-([0-7])-([0-7])$/.exec(key),t=p.compiledTransform;
+   if(!m||heights.has(key)||t.position.join()!==[Number(m[1])*64,Number(m[2])*64,0].join()||
+    t.rotation.join()!=='0,0,0,1'||t.scale.join()!=='1,1,1')throw Error('original planet terrain placement mismatch');
+   const x=JSON.parse(read(side.source).toString('utf8')),ys=x.heightsEN;
+   const nearSha=near.get(key+'-lod0.glb');
+   if(!nearSha||x.nearSha256!==nearSha||x.kind!=='exact-triangulated-heightfield'||x.supports!==true||
+    x.spacingMetres!==2||x.resolution!==33||x.diagonal!=='(e,n)->(e+1,n+1)'||
+    !Array.isArray(ys)||ys.length!==33||ys.some(row=>!Array.isArray(row)||row.length!==33||!row.every(Number.isFinite)))
+    throw Error('original planet terrain grid does not match its near mesh');
+   heights.set(key,ys);
+  }
+  if(heights.size!==64)throw Error('original planet terrain partition is incomplete');
+  const tile=(e:number,n:number)=>heights.get('terrain-'+e+'-'+n)!;
+  for(let e=0;e<8;e++)for(let n=0;n<8;n++)for(let k=0;k<=32;k++){
+   const own=tile(e,n);
+   if((e<7&&own[32]![k]!==tile(e+1,n)[0]![k])||(n<7&&own[k]![32]!==tile(e,n+1)[k]![0]))
+    throw Error('original planet terrain seam mismatch');
+  }
+  function sample(east:number,north:number){
+   if(!Number.isFinite(east)||!Number.isFinite(north)||east<0||north<0||east>512||north>512)return;
+   const te=Math.min(7,Math.floor(east/64)),tn=Math.min(7,Math.floor(north/64)),g=tile(te,tn);
+   const x=(east-te*64)/2,y=(north-tn*64)/2,i=Math.min(31,Math.floor(x)),j=Math.min(31,Math.floor(y));
+   const u=x-i,v=y-j,a=g[i]![j]!,d=g[i+1]![j+1]!;
+   // Match the exact two indexed GLB triangles; bilinear interpolation is
+   // wrong in nonplanar cells and can disagree at player feet.
+   return u>=v?a+(g[i+1]![j]!-a)*(u-v)+(d-a)*v:a+(g[i]![j+1]!-a)*(v-u)+(d-a)*u;
+  }
+  return {sample,tiles:heights.size,authority:'none',mountAllowed:false} as const;
+ }
+ return {select,read,readAuthoredPad,readTerrainSurface} as const;
 }

@@ -40,3 +40,23 @@ test('X01 canyon exact V/S and visual dependencies really exist; raw heightfield
  assert.throws(()=>catalog.read({...original,sha256:'0'.repeat(64)}),/pin mismatch/);
  assert.throws(()=>catalog.read({path:'public/models/../unreviewed',sha256:original.sha256}),/unreviewed/);
 });
+
+test('source terrain matches both actual mesh triangles and both sides of every district seam',()=>{
+ for(let d=1;d<=6;d++){
+  const id='candidate-x0'+d,site=catalog.select(id)!,terrain=catalog.readTerrainSurface(id)!;
+  assert.equal(terrain.tiles,64);assert.equal(terrain.mountAllowed,false);assert.equal(terrain.authority,'none');
+  const tile=JSON.parse(catalog.read(site.support.find(([key])=>key.endsWith('.terrain-1-1'))![1].source).toString('utf8'));
+  const g=tile.heightsEN;
+  assert.equal(terrain.sample(64,64),g[0][0]);
+  let cell:[number,number]|undefined;
+  for(let i=0;i<32&&!cell;i++)for(let j=0;j<32;j++)if(Math.abs(g[i][j]+g[i+1][j+1]-g[i+1][j]-g[i][j+1])>1e-4){cell=[i,j];break;}
+  assert(cell,'need a nonplanar cell so bilinear cannot pass');
+  const [i,j]=cell,a=g[i][j],b=g[i+1][j],c=g[i][j+1],z=g[i+1][j+1];
+  const e=64+2*i,n=64+2*j;
+  assert(Math.abs(terrain.sample(e+1.5,n+.5)!-(a*.25+b*.5+z*.25))<1e-9);
+  assert(Math.abs(terrain.sample(e+.5,n+1.5)!-(a*.25+c*.5+z*.25))<1e-9);
+  assert(Number.isFinite(terrain.sample(512,512)));
+  assert.equal(terrain.sample(512.001,0),undefined);assert.equal(terrain.sample(NaN,5),undefined);
+ }
+ assert.equal(catalog.readTerrainSurface('alien-red-landing'),undefined);
+});
