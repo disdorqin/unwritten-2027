@@ -478,6 +478,22 @@ export class FormalPresenceClient {
     return this.undergroundMotion.requestDeepGameplay(intent,message=>this.sendEvent(message));
   }
   /** Only a fresh authenticated underground snapshot supplies dynamic water. */
+  get undergroundFerry(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.legacyTransport.locked()?this.undergroundMotion.ferryView():undefined;}
+  requestUndergroundFerry(intent:unknown):boolean{
+    const v=this.undergroundFerry,channel=this.poll;if(!v||channel&&(channel.inFlight||!channel.session))return false;
+    if(v.owned?!this.undergroundMotion.locked():this.legacyTransportLocked||!this.publishReady||!this.sendPose(0,true))return false;
+    const sent=this.undergroundMotion.requestFerry(intent,m=>this.sendEvent(m));if(sent&&channel)void this.flushPoll(channel);return sent;
+  }
+  get undergroundPump(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()?this.undergroundMotion.pumpView():undefined;}
+  requestUndergroundPump(intent:unknown):boolean{
+    const channel=this.poll;
+    if(!this.undergroundPump||this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&(channel.inFlight||!channel.session)||!this.sendPose(0,true))return false;
+    const sent=this.undergroundMotion.requestPump(intent,m=>this.sendEvent(m));if(sent&&channel)void this.flushPoll(channel);return sent;
+  }
+  releaseUndergroundPump(intent:import('./original-pump-wire').PumpIntent):boolean{
+    if(!this.undergroundPump||intent.role!=='pump'||intent.hold!==false)return false;
+    const sent=this.undergroundMotion.requestPump(intent,m=>this.sendEvent(m));if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);return sent;
+  }
   get undergroundRiverWater(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()?this.undergroundMotion.pumpView()?.river:undefined;}
   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
   requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{

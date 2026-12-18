@@ -8,7 +8,11 @@ import {syncOriginalMineGateArt} from './world/original-crystal-mine-mouth';
 import {syncOriginalWarriorForgeArt} from './world/original-warrior-forge-art';
 import {loadOriginalPalace,originalPalaceChunk,originalPalaceDomain,originalPalaceDynamicRoot,syncOriginalPalaceArt} from './world/original-palace';
 import {loadOriginalSecondMineGallery,secondMineGalleryChunk} from './world/original-second-mine-gallery';
-import {loadOriginalRiverBanks} from './world/original-river-banks';
+import {loadOriginalRiverBanks,originalRiverNearChunk,originalRiverPumpRoot} from './world/original-river-banks';
+import {originalFerryOffer,originalFerryChunk,originalFerryRoot,prepareOriginalFerryArrival,originalFerryCommitMatches} from './world/original-ferry-interaction';
+import {originalFerrySelection,syncOriginalFerryArt} from './world/original-ferry-selection';
+import {originalPumpOffer,syncOriginalPumpArt} from './world/original-pump-interaction';
+import {createOriginalPumpInput} from './player/original-pump-input';
 import {loadOriginalRiverCenter,originalRiverCenterChunk,syncOriginalRiverWater} from './world/original-river-center';
 import {createGuardStaging} from './world/original-guard-staging';
 import {createOriginalCraterWorkshopRuntime} from './world/original-crater-workshop-runtime';
@@ -936,7 +940,7 @@ async function main(): Promise<void> {
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原第二矿井铁廊未就绪：'+String(e));});
     const tryRiverBanks=mountainIntakeGate(()=>loadOriginalRiverBanks(mountainAbort.signal,installedSecondGallery!),selection=>{
       if(mountainAbort.signal.aborted)return;
-      loader.indexVerifiedSelection(selection);installedRiverBanks=selection.sourceGridSurfaces;
+      loader.indexVerifiedSelection(selection);loader.indexVerifiedSelection(originalFerrySelection());installedRiverBanks=selection.sourceGridSurfaces;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原暗河岸未就绪：'+String(e));});
     const tryRiverCenter=mountainIntakeGate(()=>loadOriginalRiverCenter(mountainAbort.signal,installedRiverBanks!,()=>presence.undergroundRiverWater),selection=>{
       if(mountainAbort.signal.aborted)return;
@@ -1154,6 +1158,12 @@ async function main(): Promise<void> {
       },
       onMotionCorrection: foot => sim.teleport(foot),
       onWorldDomainTransferAccepted: reply => {
+        if(originalFerryCommitMatches(preparedProtectedArrival,streamedDomain,joinedRevision,reply)&&portalLease?.ready()&&portalLease.commit({domainId:reply.domain,...reply.landing})){
+          normalWarmup.cancel();joinedRevision=reply.revision;groundingMode='authoritative';input.release('ferry-landing');
+          sim.setDomainId(reply.domain);sim.teleport(reply.landing);sim.restoreHeading(reply.landing.yaw);
+          previousStreamPose={east:reply.landing.east,north:reply.landing.north,height:reply.landing.height};
+          streamElapsedSeconds=0;lastStreamFrame=-12;worldGroundReady=false;releasePortalLease();return;
+        }
         // Server acceptance is the only source of this transition. Keep the
         // source foot/workset resident while the target landing obtains real S.
         const sourceScope = loader.getSpatialScopeAt(streamedDomain, sim.pose.east, sim.pose.north, sim.pose.height);
@@ -1291,8 +1301,19 @@ async function main(): Promise<void> {
     const winchInput=createFirstShaftWinchInput({offer:()=>input.state.active?eligibleWinch():undefined,send:a=>presence.holdFirstShaftWinch(a),
       release:()=>presence.releaseFirstShaftWinch(),now:()=>performance.now(),
       schedule:(f,ms)=>{const timer=window.setTimeout(f,ms);return ()=>window.clearTimeout(timer); }});
+    const pumpArt=()=>loader.getSlot(originalRiverNearChunk)?.mounted?.roots.find(r=>r.name===originalRiverPumpRoot);
+    const pumpOffer=()=>{
+      if(presence.currentDomain!==secondShaftDomain||coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending||!worldGroundReady||sim.needsEscape)return;
+      const root=pumpArt();
+      return originalPumpOffer({domain:presence.currentDomain,view:presence.undergroundPump,pose:sim.pose,locked:presence.legacyTransportLocked,
+        certified:()=>certifiedPortalFoot(presence.currentDomain,sim.pose)!==undefined,
+        mounted:node=>!!root?.enabled&&root.findByName(node)?.enabled===true});
+    };
+    const pumpInput=createOriginalPumpInput({offer:()=>input.state.active?pumpOffer()?.intent:undefined,view:()=>presence.undergroundPump,
+      send:i=>presence.requestUndergroundPump(i),release:i=>presence.releaseUndergroundPump(i),now:()=>performance.now(),
+      schedule:(f,ms)=>{const timer=window.setTimeout(f,ms);return ()=>window.clearTimeout(timer);}});
     let winchPointer:number|undefined;
-    const stopWinch=()=>{winchInput.stop();winchPointer=undefined;};
+    const stopWinch=()=>{winchInput.stop();pumpInput.stop();winchPointer=undefined;};
     const releaseProtectedControls = () => {
       presence.releaseSpaceMission();
       stopWinch();
@@ -1504,6 +1525,28 @@ async function main(): Promise<void> {
       return presence.requestCraterWorkshop(action,sim.pose.pitch);
     });
     host.deferCleanup(craterPackHud.dispose);
+    const ferryArt=()=>loader.getSlot(originalFerryChunk)?.mounted?.roots.find(r=>r.name===originalFerryRoot);
+    let ferrySpeculationEnd=0;
+    const ferryOffer=()=>{
+      if(coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
+      const domain=presence.currentDomain,p=sim.pose;
+      return originalFerryOffer({domain,view:presence.undergroundFerry,locked:presence.legacyTransportLocked,foot:p,
+        certified:()=>worldGroundReady&&!sim.needsEscape&&certifiedPortalFoot(domain,p)!==undefined,
+        artReady:()=>!!ferryArt()?.enabled});
+    };
+    const operateFerry=async(offer:NonNullable<ReturnType<typeof ferryOffer>>)=>{
+      if(!offer.target)return presence.requestUndergroundFerry(offer.intent);
+      const domain=presence.currentDomain,revision=presence.domainRevisionValue;
+      const current=()=>!disposed&&!recoveringAuthority&&!document.hidden&&!deviceWasLost&&presence.currentDomain===domain&&presence.domainRevisionValue===revision&&presence.undergroundFerry?.revision===offer.intent.expectedRevision&&!presence.legacyTransportLocked&&!!ferryArt()?.enabled;
+      pendingTransferDomain=domain;input.release();let sent=false;
+      try{
+        const ready=await prepareDomainTarget(domain,offer.target,current,'ferry');
+        if(!ready||!current()||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||certifiedPortalFoot(domain,sim.pose)===undefined)return false;
+        sent=presence.requestUndergroundFerry(offer.intent);
+        if(sent)ferrySpeculationEnd=performance.now()+8000;
+        return sent;
+      }finally{pendingTransferDomain=undefined;if(!sent)releasePortalLease();}
+    };
     const originalTrailOffer=()=>{
       const p=sim.pose;
       const s=townLightTrail.offer(presence.currentDomain,p,legacyFinal&&worldGroundReady&&p.grounded&&!presence.legacyTransportLocked&&!sim.needsEscape);
@@ -1541,6 +1584,7 @@ async function main(): Promise<void> {
         }).catch(e=>say(state,'缆车请求异常：'+String(e)));
         return true;
       }
+      const ferry=ferryOffer();if(ferry){void operateFerry(ferry).then(sent=>{if(!sent)say(state,'渡船请求未受理。');}).catch(e=>say(state,'渡船请求异常：'+String(e)));return true;}
       if(presence.legacyTransportLocked){
         const a=eligibleProtectedArrival();
         if(!a)return false;
@@ -1550,6 +1594,7 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      const pump=pumpOffer();if(pump){if(pump.intent.hold)return false;if(!presence.requestUndergroundPump(pump.intent))say(state,'泵房操作未受理。');return true;}
       if(dreamOffer()){if(!presence.requestSkyDream('begin'))say(state,'居民暂未回应。');return true;}
       const workshop=craterOffer();
       if(workshop){if(!presence.requestCraterWorkshop({kind:'operate',station:workshop.site.id},sim.pose.pitch))say(state,'工坊请求未发送。');return true;}
@@ -1635,6 +1680,7 @@ async function main(): Promise<void> {
     };
     const interactDown = (event: KeyboardEvent) => {
       if (!acceptsGameplayKey(event,canvas) || event.repeat || event.code !== 'KeyE' || !state.input.state.active) return;
+      if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&pumpOffer()?.intent.hold){if(pumpInput.begin())event.preventDefault();return;}
       if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
         if(winchInput.begin())event.preventDefault();return;
       }
@@ -1648,9 +1694,9 @@ async function main(): Promise<void> {
     sceneInteract?.addEventListener('click', onSceneInteract);
     host.deferCleanup(() => sceneInteract?.removeEventListener('click', onSceneInteract));
     const winchDown=(event:PointerEvent)=>{
-      if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active())return;
+      if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active()||pumpInput.active())return;
       input.resumeFromUserGesture();
-      if(winchInput.begin()){
+      if(pumpOffer()?.intent.hold?pumpInput.begin():winchInput.begin()){
         winchPointer=event.pointerId;shaftWinch.setPointerCapture?.(event.pointerId);event.preventDefault();
       }
     };
@@ -1902,6 +1948,16 @@ async function main(): Promise<void> {
       if(a.targetDomain==='sky')leaveStarport();
       pendingTransferDomain=a.targetDomain;input.release();
       const current=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.protectedArrival:undefined;
+      if(a.receipt?.kind==='ferry')return prepareOriginalFerryArrival(a,{
+        readCurrent:current,
+        prepare:async()=>{
+          let ready=portalLease?.ready()===true&&protectedTargetReady('ferry',a.targetDomain,a.foot,portalLease)&&sameProtectedArrival(a,current());
+          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()),'ferry');}
+          if(ready)preparedProtectedArrival=a;return ready;
+        },
+        release:()=>{if(!recoveringAuthority)releasePortalLease();},
+        request:()=>presence.requestProtectedArrival(a),
+      }).finally(()=>{preparedProtectedArrival=undefined;pendingTransferDomain=undefined;});
       if(a.receipt?.kind==='reconnect-fire')return prepareOriginalMineRecovery(a,{
         readCurrent:current,
         prepare:async()=>{
@@ -2184,7 +2240,10 @@ async function main(): Promise<void> {
         if(installedSecondStation)void trySecondGallery(performance.now());
         if(installedSecondGallery)void tryRiverBanks(performance.now());
         if(installedRiverBanks)void tryRiverCenter(performance.now());
+        syncOriginalPumpArt(pumpArt(),presence.undergroundPump);
         syncOriginalRiverWater(loader.getSlot(originalRiverCenterChunk)?.mounted?.roots,presence.undergroundRiverWater);
+        if(ferrySpeculationEnd&&presence.undergroundFerry?.owned)ferrySpeculationEnd=0;
+        else if(ferrySpeculationEnd&&performance.now()>=ferrySpeculationEnd&&!pendingTransferDomain){ferrySpeculationEnd=0;releasePortalLease();}
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||depthRouteActive())){
         void tryDepthCorridors(performance.now());void tryWarriorCity(performance.now());
@@ -2348,7 +2407,8 @@ async function main(): Promise<void> {
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
-      if(!winch||!input.state.active)stopWinch();
+      const currentPumpOffer=pumpOffer(),pumpHold=currentPumpOffer?.intent.hold===true;
+      if((!winch&&!pumpHold)||!input.state.active)stopWinch();
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       {
@@ -2378,8 +2438,9 @@ async function main(): Promise<void> {
         const missionDeparture=canInteract&&eligibleSpaceMissionDeparture();
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
-        const liftOffers=eligibleWeiyangElevator();
+        const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer();
         const label = liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
+          ferry?ferry.label:currentPumpOffer?currentPumpOffer.label:
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           deep?deep.label:
           lever&&lever.stage!=='open'?(lever.stage==='ajar'?'晶门正在开启':lever.cleared?'E · 转动晶门绞盘':'清除矿井生物后可转动绞盘'):snowSite?'E · 收集雪球':creature?({'snow-clump':'E · 投掷雪球','rock-snake':'E · 挥镐击退岩蛇','skeleton-miner':'E · 挥镐击退骷髅矿工','zombie-miner':'E · 挥镐击退僵尸矿工'}[meleeSpecies(creature)]):
@@ -2392,7 +2453,7 @@ async function main(): Promise<void> {
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
           workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : missionDeparture?'E · 远征出发':zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
-        paintInteraction(label,winch?.turns);
+        paintInteraction(label,pumpHold?3*(presence.undergroundPump?.pumpedMs??0)/5200:winch?.turns,pumpHold?'pump':'winch');
       }
       if(tripHud&&tripLabel&&tripProgress){
         const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;
@@ -2414,7 +2475,10 @@ async function main(): Promise<void> {
       }
       cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
       const rideEye=returnVisualReady&&returnGeometry&&presence.legacyTransportLocked?originalReturnPassengerCameraFoot(returnGeometry,presence.undergroundProtectedTrip,presence.returnCabinPresentation):undefined;
-      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+      const ferryView=presence.undergroundFerry;
+      const ferryFoot=presence.currentDomain===secondShaftDomain?syncOriginalFerryArt(loader.getSlot(originalFerryChunk)?.mounted?.roots,ferryView):undefined;
+      const ferryEye=presence.legacyTransportLocked&&ferryView?.owned?ferryFoot:undefined;
+      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
       // Accepted mission state owns the view and the input while it is active.
       const projection=presence.spaceMissionPresentation;
       if(projection&&projection.outcome!=='active'){
@@ -2528,7 +2592,7 @@ async function main(): Promise<void> {
         const rider=car&&confirmedCabinView(presence.cableRideState,car,domain,presence.domainRevisionValue);
         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
         if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
-           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation))return release();
+           (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionPresentation||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
         // A locked survival reconnect is not a walking grant. Reveal its
         // confirmation UI only after the real source is visible and the
         // authoritative camp target has indexed original geometry.

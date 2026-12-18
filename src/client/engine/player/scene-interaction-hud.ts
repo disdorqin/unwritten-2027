@@ -11,18 +11,18 @@ export function createSceneInteractionHud(
     if (label !== undefined && element.textContent !== label) element.textContent = label;
   };
   let lastPercent: string | undefined;
-  return (label: string, turns: number | undefined) => {
+  return (label: string, turns: number | undefined, kind:'winch'|'pump'='winch') => {
     const mobile = touch(), hasHold = turns !== undefined && Number.isFinite(turns);
     const hasAction = !!label && !(mobile && hasHold);
     show(action, hasAction, mobile ? label.replace(/^E · /, '') : label);
     show(reticle, mobile && (hasHold || hasAction));
     const percent = hasHold ? Math.floor(Math.max(0, Math.min(3, turns!)) * 100 / 3) : 0;
-    show(hold, hasHold, hasHold ? (mobile ? '按住绞盘' : '长按 E / 按住绞盘 · '+percent+'%') : '');
-    const value = percent+'%';
-    if (hold && value !== lastPercent) {
-      lastPercent = value;
+    const name=kind==='pump'?'排水机':'绞盘',value=percent+'%';
+    show(hold, hasHold, hasHold ? (mobile ? '按住'+name : '长按 E / 按住'+name+' · '+value) : '');
+    if (hold && kind+value !== lastPercent) {
+      lastPercent = kind+value;
       hold.style.setProperty('--hold-progress', value);
-      hold.setAttribute('aria-label', '长按转动首井绞盘 · '+value);
+      hold.setAttribute('aria-label', '长按'+name+' · '+value);
     }
   };
 }
