@@ -28,7 +28,7 @@ try{
  const pickaxe=bend||process.argv.includes('--first-mine-pickaxe'),firstBed=rockProof||pickaxe;
  if(bend){
   const prior=readFileSync(resolve(scratch,'..','run-953a59c7ffc8469bb5979d5c8c11dfe0','evidence','mine-camp-pickaxe.json'));
-  assert.equal(createHash('sha256').update(prior).digest('hex'),'47956c1978330fecfdc0d53337a00f323b5a5b5eeecd2e84574be771f6f32b5db');
+  assert.equal(createHash('sha256').update(prior).digest('hex'),'47956c1978330fecfdc0d53337a00f323b5a5b5eecd2e84574be771f6f32b5db');
   const end=JSON.parse(prior.toString()).final;
   assert(end.pose.grounded&&end.domain==='underground/mine'&&end.rev===1&&Math.hypot(end.pose.east-4.27,end.pose.north-162.48)<.01);
  }
