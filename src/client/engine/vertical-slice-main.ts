@@ -134,6 +134,8 @@ import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
 import {createOriginalFrontRopes} from './world/original-front-ropes';
 import {createOriginalFarCableTowers} from './world/original-far-cable-towers';
+import {createOriginalTownBirthForestCells} from './world/original-town-birth-forest-cells';
+import {mountOriginalMineProductionRock} from './world/original-mine-production-rock';
 import {createOriginalTownStampMarkers} from './world/original-town-stamp-markers';
 import {createOriginalTavernNpc} from './world/original-town-npc';
 import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
@@ -327,6 +329,7 @@ async function main(): Promise<void> {
   let disposeHost: (() => void) | undefined;
   try {
     const params = new URLSearchParams(location.search);
+    const mineRockProof=params.get('daotMineRock')==='on'&&['127.0.0.1','[::1]','localhost'].includes(location.hostname);
     // Q2 measured the real desktop entry with covered startup (893f5da24).
     // Default only this startup path in the candidate; keep mobile and portal
     // prewarm explicitly opt-in until their own route/device evidence passes.
@@ -428,6 +431,8 @@ async function main(): Promise<void> {
     const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
     host.deferCleanup(originalDeepWorksArt.destroy);
     let deepWorksRoot:Entity|undefined;
+    let mineRockOwner:Entity|undefined,mineRockAbort:AbortController|undefined;
+    host.deferCleanup(()=>mineRockAbort?.abort());
 
     const streamPlanner=new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 });
     const loader = new DomainLoader({
@@ -555,6 +560,8 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>frontSurveyRopes?.destroy());
     const farCableTowers=createOriginalFarCableTowers(host.app.root,containers,e=>say(state,'原前山远景塔架未就绪：'+String(e)));
     host.deferCleanup(farCableTowers.dispose);
+    const birthForest=createOriginalTownBirthForestCells(host.app.root,containers,e=>say(state,'原镇林地未就绪：'+String(e)));
+    host.deferCleanup(birthForest.dispose);
     // Original 64m cell centers; 150m is the authored far threshold.
     const farCableCells=[[352,608],[352,672],[544,352],[480,352],[480,416],[480,480],[416,544]] as const;
     // C-A: original 3.6 tavern roles as one pure-visual V (no S, no actor system).
@@ -2444,6 +2451,7 @@ async function main(): Promise<void> {
       frontSurveyRopes?.setVisible(showSurveyRopes);
       const towerEye=camera.getPosition();
       farCableTowers.update(showSurveyRopes&&farCableCells.every(([e,n])=>(towerEye.x-e)**2+(towerEye.z+n)**2>=150**2));
+      birthForest.update(originalHorizon&&worldGroundReady&&!recoveringAuthority&&!document.hidden,towerEye.x,-towerEye.z);
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
@@ -2458,6 +2466,15 @@ async function main(): Promise<void> {
       if(nextDeepWorksRoot!==deepWorksRoot){
         deepWorksRoot=nextDeepWorksRoot;
         try{originalDeepWorksArt.attach(deepWorksRoot);}catch(e){say(state,'原矿井深作区纹理恢复失败：'+String(e));}
+      }
+      const nextMineRock=mineRockProof&&worldGroundReady&&!document.hidden&&!recoveringAuthority?nextDeepWorksRoot:undefined;
+      if(nextMineRock!==mineRockOwner){
+        mineRockAbort?.abort();mineRockOwner=nextMineRock;
+        if(nextMineRock){
+          const controller=new AbortController();mineRockAbort=controller;
+          void mountOriginalMineProductionRock({app:host.app,containers,owner:nextMineRock,signal:controller.signal,
+            identity:{backendGeneration:host.backend,deviceGeneration}}).catch(e=>{if(!controller.signal.aborted)say(state,'正式岩壁候选未就绪：'+String(e));});
+        }
       }
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){

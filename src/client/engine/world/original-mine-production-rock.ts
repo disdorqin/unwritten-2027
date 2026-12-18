@@ -47,7 +47,7 @@ export async function mountOriginalMineProductionRock(o:{app:Application;contain
   entry=await containers.load(key,{signal,generation});
   signal.throwIfAborted();
   if(!live()||!source.visible||!exactFrame(frame)||!containers.acquire(key))throw Error('production mine rock source retired before swap');
-  acquired=true;visual=entry.instantiate('original-mine-production-rock-r1');visual.enabled=false;
+  acquired=true;visual=entry.instantiate(key.assetId);visual.name=key.assetId;visual.enabled=false;
   const candidate=visual.findByName('original-production-mine-rock');
   const candidateRenders=visual.findComponents('render');
   const r=candidateRenders[0];

@@ -7,10 +7,11 @@ import {minerArt,snowArt,snowSiteVisual} from '../shared/original-mine-encounter
 import {craterWorkshopSplitManifest,craterWorkshopSplitPins} from '../shared/original-crater-workshop-split-pins.js';
 import {mineWinchArt} from '../shared/original-crystal-winch.js';
 import {originalCrystalPins,originalCrystalMineGatePin} from '../shared/original-crystal-pins.js';
+import {originalMineProductionRockPin} from '../shared/original-mine-production-rock-pin.js';
 type Pin={uri:string;sha256:string;bytes?:number};
 const base='/models/world-v4/legacy/';
 const prefixes=[base+'c/crater-r1/',base+'q1/crater/',base+'original-town-west-seam-r1/',base+'original-first-shaft-r1/',base+'original-return-r1/',base+'original-upper-tile-r1/',base+'original-mine-camp-recovery-r1/'];
-const encounterPins=[craterWorkshopSplitManifest,...craterWorkshopSplitPins,mineWinchArt,...originalCrystalPins.visual,originalCrystalPins.support,originalCrystalMineGatePin,originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose])];
+const encounterPins=[originalMineProductionRockPin,craterWorkshopSplitManifest,...craterWorkshopSplitPins,mineWinchArt,...originalCrystalPins.visual,originalCrystalPins.support,originalCrystalMineGatePin,originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose])];
 export const isWestCraterUri=(uri:string)=>encounterPins.some(p=>p.uri===uri)||uri===waterlineVisual.uri||uri===waterlineSupport.uri||waterlineOrePins.some(p=>p.uri===uri)||uri===workfaceSupport.uri||uri===workfaceVisual.uri||workfaceOrePins.some(p=>p.uri===uri)||prefixes.some(p=>uri.startsWith(p));
 export async function createWestCraterStatic(root:string){
  root=await realpath(root);

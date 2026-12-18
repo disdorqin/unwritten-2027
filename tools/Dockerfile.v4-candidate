@@ -30,6 +30,7 @@ FROM authority
 COPY tools/verify-v4-package.mjs ./tools/
 COPY src/client/engine/world/original-upper-cabin-visual-pins.json ./src/client/engine/world/
 COPY src/client/engine/world/cosmos-runtime-artifacts.generated.json ./src/client/engine/world/
+COPY src/client/engine/world/original-town-birth-forest-cells-pin.json ./src/client/engine/world/
 COPY --from=web /app/dist/client/ ./dist/client/
 ARG TOWN_RELEASE
 RUN node -e 'if (!/^[a-f0-9]{40}$/.test(process.env.TOWN_RELEASE)) process.exit(1)'

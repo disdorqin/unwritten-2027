@@ -102,6 +102,15 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   }
   const farCable='/models/world-v4/legacy/original-front-cable-far.glb';
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
+  const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));
+  const forestPins=townForest.cells.flatMap(c=>[c.far,c.near]);
+  for(const pin of forestPins){
+    const bytes=source('public'+pin.uri);
+    assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
+    await exact(pin.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);
+  }
+  const mineRock='/models/world-v4/legacy/original-mine-production-rock-r1/rock.glb';
+  await exact(mineRock,/^model\/gltf-binary\b/i,source('public'+mineRock),/^no-cache$/);
   const upperBase='/models/world-v4/legacy/original-upper-tile-r1/',upper=upperBase+'manifest.json';
   const upperBytes=source('public'+upper),cut=JSON.parse(upperBytes);
   const cutNames=['0.-1.collision.json',...[0,1,2].map(i=>'q1-crater.0.-1.lod'+i+'.glb')];
@@ -181,7 +190,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:15+coreChecks+x01Checks+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:16+forestPins.length+coreChecks+x01Checks+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
