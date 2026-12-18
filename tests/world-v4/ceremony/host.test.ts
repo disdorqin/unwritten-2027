@@ -43,7 +43,7 @@ test('late ceremony audio skips already missed strikes instead of replaying them
 
 test('authored midnight show scores start once per client and respect visibility', () => {
   const drawn: number[] = [];
-  const app = { drawLines(points: unknown[]) { drawn.push(points.length); } };
+  const app = { drawLineArrays(points: Float32Array) { drawn.push(points.length); } };
   const show = createCeremonyFireworks(app as never, () => 15);
   const at = beijing(2027, 1, 1, 0, 0, 1);
   const cue = { type: 'fireworks-main', at } as const;
@@ -54,18 +54,20 @@ test('authored midnight show scores start once per client and respect visibility
   assert.deepEqual(drawn, []);
   show.draw(at + 500, true);
   assert.ok(drawn.length > 0);
-  assert.ok(drawn.every(count => count > 0 && count % 2 === 0));
+  assert.ok(drawn.every(count => count > 0 && count % 6 === 0));
+  show.draw(at + 2_000, true); // reuse the shared vectors after rocket -> burst transition
+  assert.ok(drawn.length > 1);
   show.draw(at + 30_100, false);
   assert.equal(show.activeTracks(), 0);
   show.destroy();
 });
 
-test('the complete show grows from rockets to echoes without losing pooled vertices', () => {
+test('the complete show reuses bounded line storage across rockets, echoes and the finale', () => {
   let used=0,framesWithBurst=0,frameMax=0;
-  const app={drawLines(points:{x:number;y:number;z:number}[]){
-    assert(points.length>0&&points.length%2===0);
-    for(const p of points)assert(p&&[p.x,p.y,p.z].every(Number.isFinite));
-    used+=points.length;if(points.length>12)framesWithBurst++;
+  const app={drawLineArrays(points:Float32Array){
+    assert(points.length>0&&points.length%6===0);
+    assert(points.every(Number.isFinite));
+    used+=points.length/3;if(points.length>36)framesWithBurst++;
   }};
   const show=createCeremonyFireworks(app as never,()=>15);
   const midnight=beijing(2027,1,1),offsets=show.cueOffsets;
@@ -79,7 +81,6 @@ test('the complete show grows from rockets to echoes without losing pooled verti
   assert(framesWithBurst>100&&frameMax>100);
   assert.equal(show.activeTracks(),0);show.destroy();
 });
-
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {
   const specs = originalCeremonyLabelSpecs();
   assert.equal(specs.length, 9);

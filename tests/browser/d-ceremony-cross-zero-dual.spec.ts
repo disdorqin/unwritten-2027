@@ -37,12 +37,12 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
     }
     function observeRender(){
      const app=w.__uw4Slice?.host.app;if(!app){if(performance.now()<40000)requestAnimationFrame(observeRender);return;}
-     const original=app.drawLines;
-     app.drawLines=function(positions:unknown[],...args:unknown[]){
+     const original=app.drawLineArrays;
+     app.drawLineArrays=function(positions:ArrayLike<number>,...args:unknown[]){
       const t=w.__uw4Slice?.presence.townEnvironment?.epochMs;
-      if(positions.length>12&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
+      if(positions.length>36&&Number.isFinite(t)&&t>=zero&&t<zero+45000){
        const sec=String(Math.floor((t-zero)/1000));
-       bursts[sec]=Math.max(bursts[sec]??0,positions.length);
+       bursts[sec]=Math.max(bursts[sec]??0,positions.length/3);
       }
       return original.call(this,positions,...args);
      };
@@ -86,7 +86,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
    await expect.poll(async()=>Object.values((await read(p)).bursts).some(v=>Number(v)>64),{timeout:18000}).toBe(true);
    await p.screenshot({path:resolve(dir,'ceremony-fireworks-'+i+'.png')});
    await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
-   const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
+   const s=await read(p);expect(s.shown).toBe(false);log.fullShow??=[];log.fullShow[i]=s;
    expect(Object.keys(s.bursts).length).toBeGreaterThan(8);
    expect(Object.keys(s.bursts).some(k=>Number(k)>=14)).toBe(true);
    expect(s.audio.some((n:number)=>n<0)).toBe(true);

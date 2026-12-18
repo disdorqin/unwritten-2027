@@ -1,4 +1,4 @@
-import { Color, Vec3, type AppBase } from 'playcanvas';
+import { Color, type AppBase } from 'playcanvas';
 import {
   burstEchoes, burstEnd, burstLifetime, burstSparks, ceremonyCueOffsets, makeCeremonyScores,
   scorePeak, showFlightSeconds, showPointLimit,
@@ -10,21 +10,15 @@ import { ceremonyEveYear, ceremonyMidnight, type CeremonyCue } from '../../../..
 
 type VisualScore = CelebrationScore & { bursts: readonly CelebrationBurst[] };
 type Track = { cue: CeremonyFireworksCue; at: number; score: VisualScore; previousAge: number };
-type Lines = { positions: Vec3[]; draw: Vec3[] };
+type Lines = { outer: Float32Array; inner: Float32Array; rocket: Float32Array; capacity: number };
 const palette = { outer: new Color(), inner: new Color(), rocket: new Color(1, .94, .78) };
-const createLines=():Lines=>({positions:[],draw:[]});
-function vertex(lines:Lines,i:number){
-  // PlayCanvas copies the vertices on drawLines. The draw list may shrink,
-  // but the reusable vector capacity must not disappear with its length.
-  const point=lines.positions[i]??(lines.positions[i]=new Vec3());
-  lines.draw[i]=point;return point;
-}
+const lineBuffer = (vertices: number) => new Float32Array(vertices * 3);
 
 /** PlayCanvas adapter for the authored 3.6 ceremony score. No Presence event is
  * synthesized: this is a deterministic visual cue on each client using the
  * already-authenticated shared environment epoch. */
 export function createCeremonyFireworks(
-  app: Pick<AppBase, 'drawLines'>,
+  app: Pick<AppBase, 'drawLineArrays'>,
   groundHeightAt: (east: number, north: number) => number = () => 15,
   getAudioContext: () => AudioContext | undefined = () => undefined,
 ) {
@@ -32,10 +26,15 @@ export function createCeremonyFireworks(
   const peak = scorePeak(Object.entries(scores).flatMap(([key, score]) => score.bursts.map(burst =>
     ({ ...burst, time: burst.time + ceremonyCueOffsets[key as CeremonyFireworksCue] }))));
   if (peak.points > showPointLimit || peak.blooms > 20) throw new Error('Original ceremony fireworks score exceeds its authored budget');
+  // ImmediateBatch copies input vertices synchronously. Reuse one bounded pair
+  // of vectors instead of caching per-burst Vec3 objects across the whole show.
+  const maxBurstSparks = Math.max(...Object.values(scores).flatMap(score => score.bursts.map(burst =>
+    burstSparks(burst) * burstEchoes(burst))));
+  const capacity = maxBurstSparks * 2;
+  const lines: Lines = { outer: lineBuffer(capacity), inner: lineBuffer(capacity), rocket: lineBuffer(12), capacity };
   const dispatch = createCeremonyFireworksDispatch(showFlightSeconds);
   const audio = createFireworksAudio(getAudioContext, false);
   const tracks: Track[] = [];
-  const outer=createLines(),innerLines=createLines();
   let bedThrough: number | undefined;
   let disposed = false;
 
@@ -55,14 +54,15 @@ export function createCeremonyFireworks(
   function drawRocket(burst: CelebrationBurst, age: number, score: VisualScore) {
     const launch = score.launchPoints.find(point => point.id === burst.launchId);
     const x = launch?.x ?? burst.x, y = launch?.y ?? 15, z = launch?.z ?? burst.z + 5;
-    const points=outer.draw;points.length=12;
+    const points = lines.rocket;
     for (let i = 0; i < 6; i++) {
       const u = Math.max(0, (age + showFlightSeconds - i * .025) / showFlightSeconds);
-      const p=vertex(outer,i*2),q=vertex(outer,i*2+1);
-      p.set(x + (burst.x - x) * u * u, y + (burst.y - y) * u, z + (burst.z - z) * u);
-      q.set(p.x, p.y - .7, p.z);
+      const offset = i * 6;
+      const px = x + (burst.x - x) * u * u, py = y + (burst.y - y) * u, pz = z + (burst.z - z) * u;
+      points[offset] = px; points[offset + 1] = py; points[offset + 2] = pz;
+      points[offset + 3] = px; points[offset + 4] = py - .7; points[offset + 5] = pz;
     }
-    app.drawLines(points, palette.rocket);
+    app.drawLineArrays(points as unknown as number[], palette.rocket);
   }
 
   function drawBurst(burst: CelebrationBurst, age: number, reducedMotion: boolean) {
@@ -89,10 +89,11 @@ export function createCeremonyFireworks(
         if (t < 0 || t > life) continue;
         const spread = speed * (1 - Math.exp(-t * 1.52));
         const gravity = t * t * (brocade ? 2.6 : willow ? 2.1 : 1.15);
-        const lines=inner?innerLines:outer,index=inner?innerLength:outerLength;
-        const p=vertex(lines,index),q=vertex(lines,index+1);
-        p.set(burst.x + dx * spread, burst.y + dy * spread - gravity, burst.z + dz * spread);
-        q.set(p.x - dx * .10, p.y - dy * .10, p.z - dz * .10);
+        const points = inner ? lines.inner : lines.outer;
+        const index = (inner ? innerLength : outerLength) * 3;
+        const px = burst.x + dx * spread, py = burst.y + dy * spread - gravity, pz = burst.z + dz * spread;
+        points[index] = px; points[index + 1] = py; points[index + 2] = pz;
+        points[index + 3] = px - dx * .10; points[index + 4] = py - dy * .10; points[index + 5] = pz - dz * .10;
         if (inner) innerLength += 2; else outerLength += 2;
       }
     }
@@ -100,9 +101,8 @@ export function createCeremonyFireworks(
     const fade = Math.pow(Math.max(0, 1 - age / life), 1.28);
     palette.outer.r *= fade; palette.outer.g *= fade; palette.outer.b *= fade;
     palette.inner.r *= fade; palette.inner.g *= fade; palette.inner.b *= fade;
-    outer.draw.length=outerLength;innerLines.draw.length=innerLength;
-    if(outerLength)app.drawLines(outer.draw,palette.outer);
-    if(innerLength)app.drawLines(innerLines.draw,palette.inner);
+    if (outerLength) app.drawLineArrays(lines.outer.subarray(0, outerLength * 3) as unknown as number[], palette.outer);
+    if (innerLength) app.drawLineArrays(lines.inner.subarray(0, innerLength * 3) as unknown as number[], palette.inner);
   }
 
   function draw(now: number, visible: boolean, reducedMotion = false, listener = { x: 224, y: 13.7, z: -188 }) {
