@@ -12,7 +12,7 @@ import {createMountedZodiacRuntime} from '../../src/presence/mounted-zodiac-runt
 import type {ZodiacStarStoneSave} from '../../src/shared/zodiac-star-stones';
 import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {createZodiacActivityBridge,findZodiacAction,parseZodiacView} from '../../src/client/engine/network/zodiac-activity-bridge';
-import {originalDragonOrigin,originalDragonStand,originalRabbitStand,originalSharedOrigin} from '../../src/client/engine/interaction/zodiac-drop-visual';
+import {originalDragonOrigin,originalDragonStand,originalRabbitStand,originalPigBed,originalPigStand,originalSharedOrigin} from '../../src/client/engine/interaction/zodiac-drop-visual';
 const foot={east:223,north:180,height:12,yaw:0},p={...foot,layer:'town'},ring={...p,east:224};
 const raw={domainId:'town',domainRevision:0,ringCount:0,ring,carried:[],sites:[],stones:[{id:'ox',revision:2,phase:'dropped',dropPosition:{area:'town',...foot},pickupLockedUntilMs:100}]};
 test('original zodiac wire: scope, revision, time, unique action, and explicit mounted source gate',()=>{
@@ -61,6 +61,21 @@ test('original rabbit requires the supported half-mountain platform and keeps it
  assert.equal(findZodiacAction(view,stand,()=>true,0)?.intent.action,'prepare');
  const prepared=parseZodiacView({...snap,sites:[{...site,prepared:1}]},'town',0);
  assert.equal(findZodiacAction(prepared,stand,()=>true,0)?.intent.action,'pickup');
+});
+test('original pig only uses the exact hut survey and offers a real overnight edge',()=>{
+ const stand=originalPigStand,origin={...stand,north:1692.42};
+ const {layer:area,...point}=origin;
+ const site={id:'pig',origin,stand,verb:'在绝顶小屋休息至天亮',available:true,authoredArt:false,reach:.65,steps:1,prepared:0,
+  preparationKind:'overnight',prepareStand:originalPigBed,canRest:false};
+ const stone={id:'pig',revision:3,phase:'origin',origin:{area,...point}};
+ const parse=(s:unknown)=>parseZodiacView({...raw,domainId:'summit',sites:[s],stones:[stone]},'summit',0);
+ assert.deepEqual(originalSharedOrigin(parse(site),'pig'),origin);
+ assert.equal(originalSharedOrigin(parse({...site,prepareStand:{...originalPigBed,east:359}}),'pig'),undefined);
+ assert.equal(findZodiacAction(parse(site),originalPigBed,()=>true,0),undefined);
+ const night=parse({...site,canRest:true});
+ assert.equal(findZodiacAction(night,originalPigBed,()=>false,0),undefined);
+ assert.equal(findZodiacAction(night,originalPigBed,(_,id,kind)=>id==='pig'&&kind==='prepare-site',0)?.intent.action,'prepare');
+ assert.equal(findZodiacAction(parse({...site,prepared:1}),stand,()=>true,0)?.intent.action,'pickup');
 });
 async function until(f:()=>boolean,ms=9000){const end=Date.now()+ms;while(Date.now()<end){if(f())return;await delay(30)}throw Error('wait timed out')}
 test('original Node zodiac runtime: actual persistent WS pickup, drop on disconnect, POLL pickup and deposit',{timeout:35000},async()=>{

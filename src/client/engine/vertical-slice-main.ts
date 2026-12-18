@@ -1404,7 +1404,7 @@ async function main(): Promise<void> {
       const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
         loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='site'&&(id==='dragon'||id==='rabbit')&&zodiacDrops.originReady(id,point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
@@ -2481,7 +2481,8 @@ async function main(): Promise<void> {
         if(requireClear)return zodiacDropReady(point);
         return Math.abs(hit.topH-point.height)<.025;
       });
-      const originalStarSource=streamedDomain==='mountain'&&originalCloudTerrace.mounted('mountain')?'dragon':
+      const originalStarSource=streamedDomain==='summit'&&originalSummitLodge.furnishingsMounted()?'pig':
+        streamedDomain==='mountain'&&originalCloudTerrace.mounted('mountain')?'dragon':
         streamedDomain==='town'&&loader.getSlot('north-ridge')?.mounted?.roots.some(r=>r.name==='uw.mountain.north-ridge.middle-station.01.i01')?'rabbit':undefined;
       zodiacDrops.sync(zodiacView,zodiacDropReady,originalStarSource);
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);

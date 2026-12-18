@@ -111,6 +111,11 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(sha256(rackSource),wingRack.sha256);assert.equal(rackSource.length,wingRack.bytes);
   await exact(wingRack.uri,/^model\/gltf-binary\b/i,rackSource,/^no-cache$/);
   let registrationChecks=0;
+  const furnishings=JSON.parse(source('src/shared/original-hut-furnishings-pin.json'));
+  const furnishingBytes=source('public'+furnishings.uri);
+  assert.equal(furnishingBytes.length,furnishings.bytes);assert.equal(sha256(furnishingBytes),furnishings.sha256);
+  await exact(furnishings.uri,/^model\/gltf-binary\b/i,furnishingBytes,/^no-cache$/);registrationChecks++;
+
   for(const area of ['summit','cloud']){
     const pin=JSON.parse(source(`src/shared/original-${area}-registration-pin.json`));
     const bytes=source('public'+pin.uri);assert.equal(sha256(bytes),pin.sha256);assert.equal(bytes.length,pin.bytes);
