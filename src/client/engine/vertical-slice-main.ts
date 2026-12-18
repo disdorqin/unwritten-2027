@@ -100,6 +100,7 @@ import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-intake';
 import {createOriginalSkyEastRimSupport,originalSkyAnnexLinkSelection,originalSkyEastLinkSelection} from './world/original-sky-east-link';
+import {originalSkyNeighborhoodStatusUri} from '../../shared/original-sky-annex-link-pins';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
@@ -917,10 +918,20 @@ async function main(): Promise<void> {
       loader.indexVerifiedSelection(selection);weiyangIndexed=true;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});
     const skyEastRimSupport=createOriginalSkyEastRimSupport(support,id=>!!loader.getSlot(id)?.mounted);
-    const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal,rimSupport:skyEastRimSupport}),m=>{
+    const trySkyIntake=mountainIntakeGate(async()=>{
+      const m=await loadOriginalSkyCore({signal:mountainAbort.signal,rimSupport:skyEastRimSupport});
+      // If an older server has no optional neighborhood, don't block the
+      // already proven core and connector on that additions-only probe.
+      const cfg=await fetch(originalSkyNeighborhoodStatusUri,{signal:mountainAbort.signal,cache:'no-store'})
+        .then(r=>r.ok?r.json():undefined).catch(()=>{mountainAbort.signal.throwIfAborted();return undefined;});
+      const neighborhood=cfg?.enabled===true?(await import('./world/original-sky-academy-intake')).originalSkyAnnexNeighbourhoodSelection():undefined;
+      return {m,neighborhood};
+    },({m,neighborhood})=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);loader.indexVerifiedSelection(originalSkyEastLinkSelection());
-      loader.indexVerifiedSelection(originalSkyAnnexLinkSelection());originalSkySelection=m;
+      loader.indexVerifiedSelection(originalSkyAnnexLinkSelection());
+      if(neighborhood)loader.indexVerifiedSelection(neighborhood);
+      originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
     let crystalIndexed=false;
     const tryCrystalIntake=mountainIntakeGate(()=>loadOriginalCrystal(mountainAbort.signal),selection=>{

@@ -2,6 +2,7 @@
  * geometry metadata, not a door, checkpoint, story permission or release
  * switch. Package host must pin and serve its support bytes before use. */
 import pack from '../../../../assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json';
+import neighbours from '../../../../assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json';
 import type {Bounds,Transform,Vec3} from '../../../shared/world-v4/schema';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {CompiledAsset,CompiledRegistry} from './domain-loader';
@@ -59,4 +60,46 @@ export function originalSkyAcademySelection(){
  });
  chunks.push({chunkId,domainId:sky,bounds:bounds(pack.academy.bounds),assets,instances});
  return {registry:{schemaVersion:1,domainId:sky,chunks} satisfies CompiledRegistry,visualDependencies};
+}
+
+const neighbourhoodSupportRoot='/models/world-v4/sky/annex-neighbourhood-intake-v1/support/';
+/** Same compiled engine ownership rules for the original closed residences.
+ * The academy assembly stays separate so either near group can stream out. */
+export function originalSkyAnnexNeighbourhoodSelection(){
+ const academy=originalSkyAcademySelection();
+ const visualDependencies=new Map(academy.visualDependencies);
+ const assets=new Map<string,CompiledAsset>();
+ const digest=/^[0-9a-f]{64}$/;
+ for(const row of neighbours.assets){
+  const {id,visual:v,support:s}=row;
+  if(assets.has(id)||s.file!==id+'.json'||!digest.test(s.sha256)||!digest.test(v.sha256)||
+   !v.uri.startsWith('/models/world-v4/sky/')||v.uri.includes('..')||!Number.isSafeInteger(v.bytes)||v.bytes<=0||
+   !Number.isSafeInteger(s.bytes)||s.bytes<=0)throw Error('invalid original annex resource '+id);
+  visualDependencies.set(v.uri,[v]);
+  assets.set(id,{assetId:id,kind:'fixed-static',revision:v.sha256,
+   visual:{materialFamily:'sky',lods:[{level:0,uri:v.uri,sha256:v.sha256,byteLength:v.bytes}]},
+   collision:{uri:neighbourhoodSupportRoot+s.file,sha256:s.sha256,byteLength:s.bytes,supportRequired:true}});
+ }
+ if(assets.size!==62||neighbours.chunks.length!==4)throw Error('wrong original annex closure');
+ const sharedProps=new Set(['uw.sky.vki.form_150','uw.sky.vki.table_small']);
+ const chunks:CompiledRegistry['chunks']=academy.registry.chunks.map(c=>{
+  for(const a of c.assets??[])if(sharedProps.has(a.assetId))assets.set(a.assetId,a);
+  // The academy-only witness carried the two shared furnishings in the
+  // same tile. In the full selection their home, not the academy, owns them.
+  return {...c,instances:c.instances.filter(i=>!i.instanceId.startsWith('annex-house-'))};
+ });
+ if([...assets.keys()].length!==64)throw Error('original shared annex furnishings missing');
+ const globalKeys=new Set(chunks.flatMap(c=>c.instances.map(i=>i.instanceId)));
+ for(const row of neighbours.chunks){
+  const chunkId='original-sky-residential-'+row.chunkId.replace('sky-v4-annex-','');
+  if(row.domainId!==sky||!/^(original-sky-residential-[01]-[01])$/.test(chunkId))throw Error('original annex area identity');
+  const selected=row.instances.map(i=>{
+   if(i.domainId!==sky||!assets.has(i.assetId)||!row.assetIds.includes(i.assetId)||globalKeys.has(i.instanceId))
+    throw Error('original annex instance ownership '+i.instanceId);
+   globalKeys.add(i.instanceId);
+   return {instanceId:i.instanceId,assetId:i.assetId,domainId:sky,chunkId,transform:placement(i.transform)};
+  });
+  chunks.push({chunkId,domainId:sky,bounds:bounds(row.bounds),assetIds:row.assetIds,instances:selected});
+ }
+ return {registry:{schemaVersion:1,domainId:sky,chunks,sharedAssets:Object.fromEntries(assets)} satisfies CompiledRegistry,visualDependencies};
 }

@@ -3,13 +3,14 @@ import {readFile} from 'node:fs/promises';
 import type {IncomingMessage,ServerResponse} from 'node:http';
 import {resolve} from 'node:path';
 import pack from '../../assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json' with {type:'json'};
+import neighbours from '../../assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json' with {type:'json'};
 
 const packed='assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/';
 const supportUri='/models/world-v4/sky/academy-intake-v1/support/';
 type Entry={file:string;bytes:number;sha256:string;mime:string};
 /** URL-level allowlist for the closed academy and its selected terrain.
  * Resource availability alone admits neither players nor traversal. */
-export function createOriginalSkyAcademyStatic(projectRoot:string){
+export function createOriginalSkyAcademyStatic(projectRoot:string,includeNeighbourhood=false){
  const files=new Map<string,Entry>();
  const active=new Set<string>();
  const add=(id:string,v:{uri:string;bytes:number;sha:string})=>{
@@ -22,6 +23,17 @@ export function createOriginalSkyAcademyStatic(projectRoot:string){
   files.set(supportUri+s.file,{file:packed+s.file,bytes:s.bytes,sha256:s.sha256,mime:'application/json'});
  }
  if(files.size!==30)throw Error('wrong closed academy asset selection');
+ if(includeNeighbourhood){
+  const src='assets-source/world-v4/sky/annex-neighbourhood-intake-v1/';
+  const uri='/models/world-v4/sky/annex-neighbourhood-intake-v1/support/';
+  for(const row of neighbours.assets){
+   const v=row.visual,s=row.support;
+   if(files.has(v.uri)||s.file!==row.id+'.json')throw Error('duplicate or invalid original annex pin');
+   files.set(v.uri,{file:'public'+v.uri,bytes:v.bytes,sha256:v.sha256,mime:'model/gltf-binary'});
+   files.set(uri+s.file,{file:src+s.file,bytes:s.bytes,sha256:s.sha256,mime:'application/json'});
+  }
+  if([...files.keys()].length!==154)throw Error('wrong closed annex asset selection');
+ }
  // Avoid warming or retaining the entire scene on an empty server. Multiple
  // arrivals share the verification read; requests never serve changed bytes.
  const inFlight=new Map<string,Promise<Buffer>>();

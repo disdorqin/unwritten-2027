@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {join,resolve,sep} from 'node:path';
 import {ShapeUtils,Vector2} from 'three';
 import {parseCollisionSidecar,toSupportColliders} from '../../../../src/client/engine/physics/collision-sidecar.ts';
 const base='assets-source/world-v4/review-d6-pre/';
@@ -19,9 +20,13 @@ function readPinnedJsonBytes(path,expected){
 }
 readPinnedJsonBytes(base+'registry-candidate.json','e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16');
 const annexDwellings=process.argv.includes('--annex-dwellings');
-const chunks=source.registryPayload.chunks.filter(c=>annexDwellings?c.chunkId.startsWith('sky-v4-annex-'):receipt.requiredWholeChunks.includes(c.chunkId));
+const annexNeighbourhood=process.argv.includes('--annex-neighbourhood');
+const skyAnnex=annexDwellings||annexNeighbourhood;
+const exclusiveAcademy=new Set(['uw.sky.vki.form_150','uw.sky.vki.table_small']);
+const chunks=source.registryPayload.chunks.filter(c=>skyAnnex?c.chunkId.startsWith('sky-v4-annex-'):receipt.requiredWholeChunks.includes(c.chunkId));
 const assets=[...new Map(chunks.flatMap(c=>c.assets.map(a=>[a.assetId,a]))).values()]
-  .filter(a=>!annexDwellings||a.assetId.startsWith('uw.sky.dwelling.')||a.assetId==='uw.sky.ircss.casement01')
+  .filter(a=>annexNeighbourhood?!a.assetId.startsWith('uw.sky.annex.terrain-')&&!a.assetId.startsWith('uw.sky.academy.')&&!exclusiveAcademy.has(a.assetId):
+    !annexDwellings||a.assetId.startsWith('uw.sky.dwelling.')||a.assetId==='uw.sky.ircss.casement01')
   .sort((a,b)=>a.assetId.localeCompare(b.assetId));
 const polygonArea=p=>Math.abs(p.reduce((s,v,i)=>s+v[0]*p[(i+1)%p.length][1]-v[1]*p[(i+1)%p.length][0],0))/2;
 function triangulate(id,outline,holes=[],h=outline[0][2]){
@@ -56,7 +61,16 @@ function wallBoxes(f,w){
 function convert(a){
   const path=a.collision.uri,header=read(path),ref=source.sidecarIndex[a.assetId];
   const bytes=readPinnedJsonBytes(path,header.schemaVersion===2?source.resourceIndex[path].sha256:ref.source.sha256),d=JSON.parse(bytes);
-  if(d.schemaVersion===2)return null;
+  if(d.schemaVersion===2){
+    if(!annexNeighbourhood)return null;
+    assert.equal(a.assetId,'uw.sky.magicschool.gothic-tower');
+    const parsed=parseCollisionSidecar(d,a.assetId);
+    assert(!parsed.surfaces?.length&&!parsed.floors.length&&parsed.colliders.length===1,'tower must remain closed and non-walkable');
+    for(const i of chunks.flatMap(c=>c.instances).filter(i=>i.assetId===a.assetId))
+      assert(!toSupportColliders(parsed,i.instanceId,i.transform,{domainId:i.domainId}).truncated);
+    return {assetId:a.assetId,path:out+a.assetId+'.json',sha256:sha(bytes),sourceSha256:sha(bytes),
+      method:'reuse exact original compiled non-walkable tower footprint',content:bytes.toString('utf8'),surfaces:0,triangles:0,blockers:1};
+  }
   const s={schemaVersion:2,assetId:a.assetId,source:a.collision.uri+'#sha256='+sha(bytes),frame:{space:'instance-local',axes:'ENH'},floors:[],colliders:[],surfaces:[]};
   let method;
   if(d.kind==='exact-independent-support-triangles'){
@@ -91,11 +105,42 @@ function convert(a){
     surfaces:s.surfaces.length,triangles:s.surfaces.reduce((n,x)=>n+x.triangles.length,0),blockers:s.colliders.length};
 }
 const converted=assets.map(convert).filter(Boolean);
-if(annexDwellings){
+if(annexNeighbourhood){
+  assert.equal(converted.length,62,'all original residence shells, leaves, casements, furniture and closed tower');
+}else if(annexDwellings){
   assert.equal(assets.filter(a=>a.assetId.endsWith('.d-r5-aligned')).length,8,'original dwelling count');
   assert.equal(converted.length,57,'eight houses, 48 closed door leaves and the shared window');
 }else assert.equal(converted.length,41);
-const args=process.argv.slice(2).filter(a=>a!=='--annex-dwellings');
+if(annexNeighbourhood&&process.argv.includes('--emit-annex-pins')){
+  const scratch=process.env.DEVSPACE_MANAGED_TEMP;
+  assert(scratch,'annex output must stay inside managed temp');
+  const root=resolve(scratch),destination=resolve(root,'annex-neighbourhood-pins-v1');
+  assert(destination.startsWith(root+sep));fs.mkdirSync(destination);
+  const byId=new Map(converted.map(a=>[a.assetId,a]));
+  const requiredVisual=new Map();
+  const manifest={schemaVersion:1,scope:'original closed dwellings, windows, furnishing and tower; no travel or open-door authorization',
+    sourceRegistry:'e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16',
+    chunks:chunks.map(c=>{
+      const instances=c.instances.filter(i=>byId.has(i.assetId)||
+        (exclusiveAcademy.has(i.assetId)&&i.instanceId.startsWith('annex-house-')));
+      return {domainId:c.domainId,chunkId:c.chunkId,bounds:c.bounds,
+        assetIds:[...new Set(instances.map(i=>i.assetId))],instances};
+    }),
+    assets:assets.map(a=>{
+      const s=byId.get(a.assetId),v=a.visual.lods.find(v=>v.level===0),pin=v&&source.resourceIndex[v.uri];
+      assert(s&&v&&pin&&v.uri.startsWith('/models/world-v4/sky/')&&pin.path==='public'+v.uri);
+      assert.deepEqual(pin.externalDependencies,[],'external visual dependency needs its own mount pin');
+      const visual=requiredVisual.get(v.uri)??fs.readFileSync(pin.path);
+      requiredVisual.set(v.uri,visual);
+      assert.equal(visual.length,pin.bytes);assert.equal(sha(visual),pin.sha256);
+      const file=a.assetId+'.json';assert(/^[a-zA-Z0-9_.-]+$/.test(file));
+      fs.writeFileSync(join(destination,file),s.content,{flag:'wx'});
+      return {id:a.assetId,visual:{uri:pin.uri,bytes:pin.bytes,sha256:pin.sha256},
+        support:{file,bytes:Buffer.byteLength(s.content),sha256:s.sha256,sourceSha256:s.sourceSha256}};
+    })};
+  fs.writeFileSync(join(destination,'manifest.json'),JSON.stringify(manifest),{flag:'wx'});
+}
+const args=process.argv.slice(2).filter(a=>!['--annex-dwellings','--annex-neighbourhood','--emit-annex-pins'].includes(a));
 const start=Number(args[0]??0),count=Number(args[1]??0);
 if(count>0)console.log(JSON.stringify(converted.slice(start,start+count)));
 else console.log(JSON.stringify(converted.map(({content,...x})=>x)));
