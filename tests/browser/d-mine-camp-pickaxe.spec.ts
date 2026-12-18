@@ -169,8 +169,15 @@ test('a player walks from the previously accepted first mine bed and claims the 
      for(let i=0;i<pumpReturn.length;i++)await walk(pumpReturn[i],i===pumpReturn.length-1?.11:.065);
      for(const q of proved.waypoints.slice(0,-1).reverse()){
       const from=(await read())!.pose,n=Math.ceil(Math.hypot(q.east-from.east,q.north-from.north)/7);
-      const bend=q.east>132&&q.east<133&&q.north>153&&q.north<154.5;
-      for(let i=1;i<=n;i++)await walk({east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height},bend&&i===n?.075:.14);
+      for(let i=1;i<=n;i++){
+       const target={east:from.east+(q.east-from.east)*i/n,north:from.north+(q.north-from.north)*i/n,height:q.height};
+       const bend=q.east>132&&q.east<133&&q.north>153&&q.north<154.5&&i===n;
+       if(!bend){await walk(target);continue;}
+       const path=await planOriginalPumpWalk(page,target,.075);
+       expect(path.length,'reverse bank bend from the live capsule').toBeGreaterThan(0);
+       (out.reverseBend??=[]).push(path);
+       for(const point of path)await walk(point,.065);
+      }
      }
      for(const n of [102,92,82,72,62,52,42,32,22,12,2])await walk(secondMineToWorld({east:0,north:n,height:0}));
      await walk(out.lower.pose);
