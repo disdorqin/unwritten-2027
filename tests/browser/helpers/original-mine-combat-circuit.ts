@@ -65,7 +65,10 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
   }
   throw Error('No visible original snow source was accepted before the ordinary collection deadline');
  }
- const selected=(a:Actor)=>all||a.id.startsWith('mine1/90-A-05/');
+ // A short diagnostic may target C01 from the same unmodified admission
+ // fixture. It can never satisfy the complete encounter or crystal gate.
+ const probe=process.env.UW4_MINE_CIRCUIT_FOCUS==='c01'?'mine1/90-C-01/1':undefined;
+ const selected=(a:Actor)=>probe?a.id===probe:all||a.id.startsWith('mine1/90-A-05/');
  const witness=await actors();expect(witness.map(a=>a.id).sort()).toEqual(o.members.slice().sort());
  for(;;){
   const p=(await o.frame()),view=await actors(),live=view.filter(a=>selected(a)&&a.hits>0);
@@ -79,6 +82,7 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
   let progressed=false;
   for(let i=0;i<4&&!progressed;i++){
    const before=await actors(),a=before.find(a=>a.id===id)!;
+   if(!a)throw Error('Original actor disappeared before an input: '+id);
    if(a.hits===0){progressed=true;break;}
    if(isSnow(a))await collect();
    if(far((await o.frame()).pose,a)>7)await go(id);
@@ -125,12 +129,22 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
    const inRoom=(list:Actor[])=>list.filter(x=>x.id.startsWith(room+'/')).reduce((n,x)=>n+x.hits,0);
    const overlappingSite=isSnow(a)?offeredSnowSite({ammo:(await o.frame()).snow??0,gatherSiteIds:new Set(await avail())},(await o.frame()).pose):undefined;
    const prev=inRoom(before);await page.keyboard.press('e');
-   progressed=await expect.poll(async()=>inRoom(await actors()),{timeout:2150}).toBeLessThan(prev).then(()=>true,()=>false);
-   await o.save({action:'hit',id,progressed,overlappingSite,ammo:(await o.frame()).snow,remaining:inRoom(await actors())});
+   // A missing roster aimed at the winch is not damage. The exact actor
+   // must remain in the accepted view when its hits are counted.
+   const after=async()=>{
+    const rows=await actors();return rows.length===witness.length&&rows.some(x=>x.id===id)?inRoom(rows):prev;
+   };
+   progressed=await expect.poll(after,{timeout:2150}).toBeLessThan(prev).then(()=>true,()=>false);
+   await o.save({action:'hit',id,progressed,overlappingSite,ammo:(await o.frame()).snow,remaining:await after()});
   }
   if(!progressed)throw Error('Native combat did not clear the next real encounter '+id);
  }
  const clear=await actors();await o.save({action:'clear',defeated:clear.filter(x=>x.hits===0).map(x=>x.id)});
+ if(probe){
+  expect(clear.some(a=>a.id===probe&&a.hits===0&&a.phase==='defeated')).toBe(true);
+  await o.save({action:'single-encounter-only',id:probe,frame:await o.frame()});
+  return;
+ }
  if(!all)return;
  expect(clear).toHaveLength(28);expect(clear.every(x=>x.phase==='defeated')).toBe(true);
  await go('crystalWinch');await face({east:13.66196798073382,north:158.88792515486927});

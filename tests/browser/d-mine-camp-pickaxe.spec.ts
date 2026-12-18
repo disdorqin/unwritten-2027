@@ -49,8 +49,10 @@ test('a player walks from the previously accepted first mine bed and claims the 
      seen(out.snowWire.acceptedFeet,{foot:m.foot,seq:m.seq,at:Date.now()});
     if(m.kind==='underground-runtime'){
      const roster=Array.isArray(m.state?.encounters?.actors)?m.state.encounters.actors.length:null;
-     const rows=out.snowWire.roster;
-     if(rows.at(-1)?.roster!==roster)seen(rows,{roster,version:m.state?.version,at:Date.now()});
+     const locked=m.state?.protectedMotion?.locked===true,knockedDown=!!m.state?.survival?.down,respawning=!!m.state?.survival?.spawn;
+     const rows=out.snowWire.roster,last=rows.at(-1);
+     if(last?.roster!==roster||last?.locked!==locked||last?.knockedDown!==knockedDown||last?.respawning!==respawning)
+      seen(rows,{roster,locked,knockedDown,respawning,version:m.state?.version,at:Date.now()});
     }
     if(m.kind==='underground-runtime'&&m.state?.snowCombat)
      seen(out.snowWire.ammunition,{ammo:m.state.snowCombat.ammo,version:m.state.version,at:Date.now()});
