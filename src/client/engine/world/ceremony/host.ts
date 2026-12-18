@@ -11,6 +11,7 @@ import layout from '../../../../../tools/voxel-tavern/town-blockout/layout.json'
 import { tavernModelToPlot } from '../../../../../tools/voxel-tavern/town-blockout/tavern-seats';
 import type { CeremonyCue, CeremonyState } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 import { createCeremonyTimeline } from './timeline';
+import { createCeremonyFireworks } from './fireworks';
 import { createTownAudioDriverPrime } from '../../../../../tools/voxel-tavern/town-blockout/town-audio-driver-prime';
 import { playTowerBell, type TowerBellVoice } from '../../../../../tools/voxel-tavern/tower-chime';
 
@@ -76,7 +77,11 @@ export function paintTownOpeningBoard(canvas: HTMLCanvasElement, days: number): 
   return canvas;
 }
 
-export type CeremonyHostArgs = { app: Application; camera: Entity; root: Entity };
+export type CeremonyHostArgs = {
+  app: Application; camera: Entity; root: Entity;
+  /** Exact shared terrain sampler; defaults to the authored legacy launch datum when not supplied. */
+  groundHeightAt?: (east: number, north: number) => number;
+};
 export type CeremonyHostFrame = {
   epochMs: number | null | undefined;
   domain: string;
@@ -175,7 +180,7 @@ function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec):
 
 /** Luna-owned ceremony module. The shared host supplies the one authoritative
  * environment epoch; this module never reads wall-clock or modifies host state. */
-export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): CeremonyHost {
+export function createCeremonyHost({ app, camera, root, groundHeightAt }: CeremonyHostArgs): CeremonyHost {
   const mount = new Entity('luna-ceremony-host');
   root.addChild(mount);
   const owned: Decor[] = [];
@@ -187,6 +192,7 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
     throw error;
   }
   const board = owned.find(item => item.canvas.width === 512)!;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const cueListeners = new Set<(cue: CeremonyCue) => void>();
   const overlay = document.createElement('div');
   overlay.setAttribute('aria-live', 'polite'); overlay.setAttribute('aria-atomic', 'true');
@@ -196,11 +202,19 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
   countdown.style.cssText = 'position:absolute;left:50%;bottom:calc(14vh + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:clamp(3rem,12vw,8rem);font-weight:800;line-height:1;';
   const banner = document.createElement('div');
   banner.style.cssText = 'position:absolute;left:50%;top:calc(18vh + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(92vw,42rem);padding:.7em 1.2em;border:2px solid #cf955b;border-radius:.35em;background:linear-gradient(180deg,#581f2cf2,#351622ee);font-size:clamp(1.25rem,5vw,3rem);font-weight:700;white-space:nowrap;';
-  overlay.append(countdown, banner);
+  const audioSettings = document.createElement('div');
+  audioSettings.style.cssText = 'position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));pointer-events:auto;padding:.45rem .65rem;border:1px solid #c89563;border-radius:.4rem;background:#251b18dd;color:#ffe8c3;font:12px system-ui;';
+  overlay.append(countdown, banner, audioSettings);
   app.graphicsDevice.canvas.parentElement?.appendChild(overlay);
   let bannerUntil = -Infinity;
   const audioDriver = createTownAudioDriverPrime(() => new AudioContext());
   let audio: AudioContext | undefined;
+  const fireworks = createCeremonyFireworks(app, groundHeightAt, () => audio);
+  fireworks.mountSettings(audioSettings);
+  const controls = audioSettings.firstElementChild as HTMLElement | null;
+  if (controls) controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;';
+  const slider = controls?.querySelector('input[type="range"]') as HTMLInputElement | null;
+  if (slider) slider.style.cssText = 'width:min(86px,25vw);accent-color:#e6bf82;min-height:32px;';
   let audioEnabled = false;
   const enableAudio = () => {
     if (audioEnabled) return;
@@ -215,8 +229,10 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
   window.addEventListener('pointerdown', enableAudio, { once: true, passive: true });
   window.addEventListener('keydown', enableAudio, { once: true });
   const bellPoint = new Vec3(...originalTowerBellWorldPosition());
+  let previousEpoch: number | undefined;
   const timeline = createCeremonyTimeline(cue => {
     if (cue.type === 'new-year') { bannerUntil = cue.at + 9_000; banner.textContent = '新年快乐 · 雪镇开镇'; }
+    fireworks.accept(cue, authoritativeEpoch ?? cue.at, previousEpoch ?? cue.at);
     const bell = ceremonyBellCue(cue);
     if (bell && audio?.state === 'running') {
       const distance = camera.getPosition().distance(bellPoint);
@@ -235,6 +251,7 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
     mount.enabled = active;
     overlay.style.display = active ? 'block' : 'none';
     if (!hasEpoch) { epochDiscontinuity = true; countdown.textContent = ''; return; }
+    previousEpoch = authoritativeEpoch;
     authoritativeEpoch = epochMs!;
     const beijingDay = Math.floor((epochMs! + BEIJING_OFFSET_MS) / DAY_MS);
     if (beijingDay !== lastBoardDay) {
@@ -245,6 +262,8 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
     // Advance even while hidden/out-of-domain so reconnect/re-entry never replays a cue.
     timeline.advance(epochMs!, active, epochDiscontinuity);
     epochDiscontinuity = false;
+    const position = camera.getPosition();
+    fireworks.draw(epochMs!, active, reducedMotion.matches, { x: position.x, y: position.y, z: position.z });
     const seconds = timeline.state()?.secondsToMidnight;
     const shown = seconds !== null && seconds !== undefined && seconds <= 60 && seconds > 0 ? String(Math.ceil(seconds)) : '';
     if (countdown.textContent !== shown) countdown.textContent = shown;
@@ -264,6 +283,7 @@ export function createCeremonyHost({ app, camera, root }: CeremonyHostArgs): Cer
       window.removeEventListener('pointerdown', enableAudio);
       window.removeEventListener('keydown', enableAudio);
       cueListeners.clear();
+      fireworks.destroy();
       for (const item of owned) { item.mesh.destroy(); item.material.destroy(); item.texture.destroy(); }
       if (audio && audio.state !== 'closed') void audio.close().catch(() => {});
     },

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { playTowerBell } from '../../../tools/voxel-tavern/tower-chime';
+import { createCeremonyFireworks } from '../../../src/client/engine/world/ceremony/fireworks';
 import {
   ceremonyBellCue, daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs, originalTowerBellWorldPosition,
 } from '../../../src/client/engine/world/ceremony/host';
@@ -38,6 +39,25 @@ test('late ceremony audio skips already missed strikes instead of replaying them
   scheduled.length = 0;
   assert.equal(playTowerBell(context, 'tick', 0, 1, 81), false);
   assert.deepEqual(scheduled, []);
+});
+
+test('authored midnight show scores start once per client and respect visibility', () => {
+  const drawn: number[] = [];
+  const app = { drawLines(points: unknown[]) { drawn.push(points.length); } };
+  const show = createCeremonyFireworks(app as never, () => 15);
+  const at = beijing(2027, 1, 1, 0, 0, 1);
+  const cue = { type: 'fireworks-main', at } as const;
+  assert.equal(show.accept(cue, at + 100, at - 100), true);
+  assert.equal(show.activeTracks(), 1);
+  assert.equal(show.accept(cue, at + 100, at - 100), false);
+  show.draw(at + 500, false);
+  assert.deepEqual(drawn, []);
+  show.draw(at + 500, true);
+  assert.ok(drawn.length > 0);
+  assert.ok(drawn.every(count => count > 0 && count % 2 === 0));
+  show.draw(at + 30_100, false);
+  assert.equal(show.activeTracks(), 0);
+  show.destroy();
 });
 
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {
