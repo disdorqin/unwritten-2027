@@ -12,7 +12,7 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  const errors:string[]=[],http:string[]=[],resources:string[]=[];
  let observation:unknown;
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('response',r=>{const u=new URL(r.url());if(r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))http.push(r.status()+' '+u.pathname);if(u.pathname.includes('q1-crater')&&u.pathname.endsWith('.glb'))resources.push(u.pathname);});
+ page.on('response',r=>{const u=new URL(r.url());if(r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))http.push(r.status()+' '+u.pathname);if(/q1-crater|workshop-split/.test(u.pathname)&&u.pathname.endsWith('.glb'))resources.push(u.pathname);});
  await page.setViewportSize({width:1280,height:800});
  await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
  const collect=()=>page.evaluate(async()=>{
@@ -21,8 +21,8 @@ test('ordinary crater return draws the original packed normal and RGB data witho
   const ids=s.loader.report().chunks.map((c:any)=>c.chunkId).filter((id:string)=>id.includes('crater'));
   const mounts=ids.map((id:string)=>s.loader.getSlot(id)?.mounted).filter(Boolean);
   const items=mounts.flatMap((m:any)=>m.loads.map((x:any)=>({mount:m,key:x.key})));
-  const candidates=items.filter((x:any)=>/q1-crater\.-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(x.key?.uri));
-  const item=candidates.find((x:any)=>/q1-crater\.0\.-1\.lod/.test(x.key.uri))??candidates[0];
+  const candidates=items.filter((x:any)=>/(?:q1-crater\.|split-)-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(x.key?.uri));
+  const item=candidates.find((x:any)=>/(?:q1-crater\.|split-)0\.-1\.lod/.test(x.key.uri))??candidates[0];
   (window as any).__craterColourObservation={domain:s.presence.currentDomain,pose:s.sim.pose,items:items.map((x:any)=>x.key?.uri)};
   if(!item)return;
   const mounted=item.mount;

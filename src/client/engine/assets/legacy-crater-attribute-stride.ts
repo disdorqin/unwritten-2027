@@ -5,7 +5,7 @@
 type View={buffer:number;byteOffset?:number;byteLength:number;byteStride?:number};
 type Accessor={bufferView?:number;byteOffset?:number;type:string;count:number;componentType:number;normalized?:boolean;sparse?:unknown};
 type Gltf={asset?:{generator?:string};bufferViews?:View[];accessors?:Accessor[];meshes?:{primitives:{attributes:Record<string,number>}[]}[]};
-export const isLegacyPackedCrater=(uri:string)=>/^\/models\/world-v4\/legacy\/(?:q1\/crater|original-upper-tile-r1)\/q1-crater\.-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(uri);
+export const isLegacyPackedCrater=(uri:string)=>/^\/models\/world-v4\/legacy\/(?:(?:q1\/crater|original-upper-tile-r1)\/q1-crater\.|original-crater-workshop-split-r1\/split-)-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(uri);
 type Done=(error:unknown,bytes?:Uint8Array|null)=>void;
 
 export function createLegacyCraterStridePort(){
@@ -15,7 +15,7 @@ export function createLegacyCraterStridePort(){
  return {
   global:{preprocess(g:Gltf){
    try{
-    if(g.asset?.generator!=='UNWRITTEN-Q1 crater capture compiler')return;
+    if(g.asset?.generator!=='UNWRITTEN-Q1 crater capture compiler'&&g.asset?.generator!=='UNWRITTEN exact workshop split')return;
     for(const mesh of g.meshes??[])for(const {attributes} of mesh.primitives)
      for(const [name,component,alpha] of [['NORMAL',5120,0],['COLOR_0',5121,255]] as const){
       const a=g.accessors?.[attributes[name]!],i=a?.bufferView,v=i===undefined?undefined:g.bufferViews?.[i];
