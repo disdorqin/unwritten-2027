@@ -65,7 +65,7 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
    void Promise.all([pool.load(key,{signal:a.signal}),poseTable(species)]).then(([entry,frames])=>{
     if(a.signal.aborted||!want)return;if(!pool.acquire(key))throw Error('missing snake container');
     release=()=>{if(entity)pool.disposeInstance(entry,entity);pool.release(key);};
-    entity=entry.instantiate(id);entity.enabled=false;root.addChild(entity);poses=frames;
+    entity=entry.instantiate(id);entity.tags.add('original-mine-creature:'+id);entity.enabled=false;root.addChild(entity);poses=frames;
    }).catch(e=>{if(!a.signal.aborted){release?.();release=undefined;entity=undefined;nextTry=performance.now()+5000;warn(e);}}).finally(()=>{if(active===a)active=undefined;});
   }
   if(!entity||!s||h===undefined||!poses?.[s.phase])return;
