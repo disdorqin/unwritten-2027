@@ -132,6 +132,7 @@ import {createOriginalTownClockFace} from './world/original-town-clock-face';
 import {createOriginalPostPlaques} from './world/original-town-post-plaques';
 import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
+import {createOriginalFrontRopes} from './world/original-front-ropes';
 import {createOriginalTavernNpc} from './world/original-town-npc';
 import {createOriginalTownWindows,originalWindowSites} from './world/original-town-windows';
 import {createOriginalTownClouds} from './world/original-town-clouds';
@@ -546,6 +547,8 @@ async function main(): Promise<void> {
     host.deferCleanup(originalStreetLamps.destroy);
     const originalPlazaScenery=createOriginalPlazaScenery(host.app,support);
     host.deferCleanup(originalPlazaScenery.destroy);
+    let frontSurveyRopes:ReturnType<typeof createOriginalFrontRopes>|undefined,frontSurveyRopesFailed=false;
+    host.deferCleanup(()=>frontSurveyRopes?.destroy());
     // C-A: original 3.6 tavern roles as one pure-visual V (no S, no actor system).
     const originalTavernNpc=createOriginalTavernNpc(host.app);
     host.deferCleanup(originalTavernNpc.destroy);
@@ -2416,8 +2419,14 @@ async function main(): Promise<void> {
       // The original R31 public horizon is visual only; it never confers
       // entrance or a support lease. Restore the source camera's horizon
       // reach only while this original town view is actually resident.
-      const farClip=originalTownActive&&loader.getSlot('town-skyline')?.mounted?.roots.length?2400:normalFarClip;
+      const originalHorizon=originalTownActive&&!!loader.getSlot('town-skyline')?.mounted?.roots.length;
+      const farClip=originalHorizon?2400:normalFarClip;
       if(camera.camera!.farClip!==farClip)camera.camera!.farClip=farClip;
+      const showSurveyRopes=originalHorizon&&!!ridgeVisualOwnership&&!document.hidden;
+      if(showSurveyRopes&&!frontSurveyRopes&&!frontSurveyRopesFailed){
+        try{frontSurveyRopes=createOriginalFrontRopes(host.app);}catch(e){frontSurveyRopesFailed=true;say(state,'原前山缆线显示未就绪：'+String(e));}
+      }
+      frontSurveyRopes?.setVisible(showSurveyRopes);
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);
