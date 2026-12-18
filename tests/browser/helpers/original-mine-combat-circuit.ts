@@ -69,6 +69,10 @@ export async function continueOriginalMineCombat(o:Play,all:boolean){
  const witness=await actors();expect(witness.map(a=>a.id).sort()).toEqual(o.members.slice().sort());
  for(;;){
   const p=(await o.frame()),view=await actors(),live=view.filter(a=>selected(a)&&a.hits>0);
+  if(view.length!==witness.length){
+   await o.save({action:'lost-authoritative-roster',frame:p,count:view.length,expected:witness.length});
+   throw Error('The original mine roster disappeared; no closed encounter or crystal pass can be inferred');
+  }
   if(!live.length)break;
   if(p.domain!=='underground/mine'||p.rev!==1||!p.ready)throw Error('The visitor left first-mine combat before the gate');
   live.sort((a,b)=>far(p.pose,a)-far(p.pose,b));const id=live[0]!.id,room=id.slice(0,id.lastIndexOf('/'));

@@ -34,9 +34,11 @@ test('a player walks from the previously accepted first mine bed and claims the 
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push(r.status()+' '+r.url());});
  if(snowNatural){
-  out.snowWire={sent:[],acceptedFeet:[],ammunition:[]};
+  out.snowWire={sent:[],acceptedFeet:[],ammunition:[],roster:[],transport:[]};
   const seen=(rows:unknown[],value:unknown)=>{rows.push(value);if(rows.length>18)rows.shift();};
   page.on('websocket',ws=>{
+   seen(out.snowWire.transport,{event:'open',at:Date.now()});
+   ws.on('close',()=>seen(out.snowWire.transport,{event:'close',at:Date.now()}));
    ws.on('framesent',f=>{if(typeof f.payload!=='string')return;try{
     const m=JSON.parse(f.payload);if(m.kind==='underground-action'&&m.intent?.action==='snow-combat')
      seen(out.snowWire.sent,{operation:m.intent.operation,site:m.intent.siteId,sequence:m.sequence,revision:m.domainRevision,at:Date.now()});
@@ -45,6 +47,11 @@ test('a player walks from the previously accepted first mine bed and claims the 
     const m=JSON.parse(f.payload);
     if(m.type==='world-domain-foot'&&m.domain==='underground/mine')
      seen(out.snowWire.acceptedFeet,{foot:m.foot,seq:m.seq,at:Date.now()});
+    if(m.kind==='underground-runtime'){
+     const roster=Array.isArray(m.state?.encounters?.actors)?m.state.encounters.actors.length:null;
+     const rows=out.snowWire.roster;
+     if(rows.at(-1)?.roster!==roster)seen(rows,{roster,version:m.state?.version,at:Date.now()});
+    }
     if(m.kind==='underground-runtime'&&m.state?.snowCombat)
      seen(out.snowWire.ammunition,{ammo:m.state.snowCombat.ammo,version:m.state.version,at:Date.now()});
    }catch{/* no other player data */}});
@@ -63,6 +70,8 @@ test('a player walks from the previously accepted first mine bed and claims the 
   return {pose:s.sim.pose,domain:s.presence.currentDomain,ready:s.worldGroundReady,gate:s.startupViewGate,
    offer:s.presence.undergroundPickaxeOffer,blocked:s.sim.blockedCount,active:s.input.state.active,
    waterline:s.presence.waterlineOreView,snow:s.presence.originalSnow?.ammo,
+   transport:s.presence.transportKind,guestMode:s.presence.guestMode,locked:s.presence.legacyTransportLocked,
+   transfer:s.presence.transferPending(),visibility:document.visibilityState,
    rev:s.presence.domainRevisionValue,offers:s.presence.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,mode:x.mode,target:x.targetDomain})),
    trip:s.presence.undergroundProtectedTrip?.kind,arrival:s.presence.protectedArrival?.receipt?.kind,pump:s.presence.undergroundPump,
    text:document.getElementById('scene-interact')?.textContent};
