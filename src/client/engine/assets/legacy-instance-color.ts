@@ -23,9 +23,23 @@ export function interleaveInstanceRgb(matrices:Float32Array,rgb:Float32Array){
  for(let i=0;i<count;i++){const dst=i*20;out.set(matrices.subarray(i*16,i*16+16),dst);out.set(rgb.subarray(i*3,i*3+3),dst+16);out[dst+19]=1;}
  return out;
 }
+/** A constant instance tint can compose with mesh COLOR through native
+ * linear material diffuse. Leave the two independent vertex streams alone. */
+export function foldUniformLegacyTint(original:StandardMaterial,rgb:Float32Array){
+ if(!original.useLighting||rgb.length<3||rgb.length%3!==0)return;
+ const [r,g,b]=rgb;
+ if(![r,g,b].every(v=>Number.isFinite(v)&&v>=0))return;
+ for(let i=3;i<rgb.length;i+=3)if(rgb[i]!==r||rgb[i+1]!==g||rgb[i+2]!==b)return;
+ const m=original.clone();
+ const color=m.diffuse.linear();
+ color.r*=r;color.g*=g;color.b*=b;color.gamma();
+ m.name=original.name+' [legacy uniform RGB]';
+ m.update();return m;
+}
 export function createLegacyInstanceColorPort(device:GraphicsDevice){
  const views=new Map<View,Uint8Array>(),colors=new Map<string,Float32Array>();
  const copies=new Map<StandardMaterial,StandardMaterial>();
+ const uniformCopies=new Map<StandardMaterial,Map<string,StandardMaterial>>();
  let format:VertexFormat|undefined,decoded=0;
  const stats={groups:0,instances:0,bytes:0};
  function postprocess(g:Gltf,result:{nodes:GraphNode[]}){
@@ -75,7 +89,17 @@ export function createLegacyInstanceColorPort(device:GraphicsDevice){
    const rgb=colors.get(tag)!;
    for(const mi of c.meshInstances??[]){
     const old=mi.instancingData?.vertexBuffer;
-    if(!old||old.numVertices*3!==rgb.length||!mi.mesh||mi.mesh.vertexBuffer.format.hasColor||!(mi.material instanceof StandardMaterial))throw Error('legacy instance COLOR conflict '+JSON.stringify({tag,name:c.entity.name,expected:rgb.length/3,actual:old?.numVertices,mesh:!!mi.mesh,vertexColor:mi.mesh?.vertexBuffer.format.hasColor,material:mi.material?.constructor.name}));
+    const conflict=()=>Error('legacy instance COLOR conflict '+JSON.stringify({tag,name:c.entity.name,expected:rgb.length/3,actual:old?.numVertices,mesh:!!mi.mesh,vertexColor:mi.mesh?.vertexBuffer.format.hasColor,material:mi.material?.constructor.name}));
+    if(!old||old.numVertices*3!==rgb.length||!mi.mesh||!(mi.material instanceof StandardMaterial))throw conflict();
+    if(mi.mesh.vertexBuffer.format.hasColor){
+     // Palace carved columns have an authored per-vertex gradient and the
+     // same tint on every original instance. Never drop either color.
+     const original=mi.material,m=foldUniformLegacyTint(original,rgb);if(!m)throw conflict();
+     const key=rgb[0]+'/'+rgb[1]+'/'+rgb[2],row=uniformCopies.get(original)??new Map<string,StandardMaterial>(),cached=row.get(key);
+     if(cached){m.destroy();mi.material=cached;}else{row.set(key,m);uniformCopies.set(original,row);mi.material=m;}
+     stats.groups++;stats.instances+=old.numVertices;
+     continue;
+    }
     const raw=old.lock(),matrices=raw instanceof ArrayBuffer?new Float32Array(raw):new Float32Array(raw.buffer,raw.byteOffset,raw.byteLength/4);
     const data=interleaveInstanceRgb(matrices,rgb);
     format??=new VertexFormat(device,[...([SEMANTIC_ATTR11,SEMANTIC_ATTR12,SEMANTIC_ATTR14,SEMANTIC_ATTR15,SEMANTIC_COLOR].map(semantic=>({semantic,components:4,type:TYPE_FLOAT32})))]);
@@ -88,6 +112,7 @@ export function createLegacyInstanceColorPort(device:GraphicsDevice){
    }
   }
  }
- function destroy(){views.clear();colors.clear();for(const m of copies.values())m.destroy();copies.clear();}
+ function destroy(){views.clear();colors.clear();for(const m of copies.values())m.destroy();copies.clear();
+  for(const row of uniformCopies.values())for(const m of row.values())m.destroy();uniformCopies.clear();}
  return {hooks:{bufferView:{postprocess:(v:View,b:Uint8Array)=>{views.set(v,b);}},global:{postprocess}},apply,destroy,stats};
 }

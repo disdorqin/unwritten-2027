@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {readInstanceRgb,interleaveInstanceRgb} from '../../src/client/engine/assets/legacy-instance-color';
+import {StandardMaterial} from 'playcanvas';
+import {readInstanceRgb,interleaveInstanceRgb,foldUniformLegacyTint} from '../../src/client/engine/assets/legacy-instance-color';
 test('all original street color rows retain exact active TRS prefix without extra instances',()=>{
  const b=readFileSync('assets-source/world-v4/legacy/glb/uw.town.town-street.original-town-walk.01.glb');
  const length=b.readUInt32LE(12),g=JSON.parse(b.subarray(20,20+length).toString()),bin=b.subarray(28+length);
@@ -24,4 +25,28 @@ test('all original street color rows retain exact active TRS prefix without extr
 test('invalid source bounds or transform pairing fail closed',()=>{
  assert.throws(()=>readInstanceRgb({type:'VEC3',componentType:5126,count:2},new Uint8Array(12)));
  assert.throws(()=>interleaveInstanceRgb(new Float32Array(16),new Float32Array(6)));
+});
+
+test('palace carved columns preserve both mesh gradient and native instance tint without replacing the mesh',()=>{
+ let groups=0,count=0;
+ for(const sector of [0,1,2,3,'dynamic']){
+  const b=readFileSync('public/models/world-v4/legacy/original-palace-r1/'+sector+'.glb');
+  const len=b.readUInt32LE(12),g=JSON.parse(b.subarray(20,20+len).toString()),bin=b.subarray(28+len);
+  for(const node of g.nodes){
+   const a=node.extensions?.EXT_mesh_gpu_instancing?.attributes;
+   if(a?._COLOR_0===undefined||!g.meshes[node.mesh].primitives.some((r:any)=>r.attributes.COLOR_0!==undefined))continue;
+   assert.equal(node.name,'goal-a/palace/carved-column-shaft');
+   const source=g.accessors[a._COLOR_0],v=g.bufferViews[source.bufferView],active=g.accessors[a.TRANSLATION].count;
+   const rgb=readInstanceRgb(source,bin.subarray(v.byteOffset??0,(v.byteOffset??0)+v.byteLength),v.byteStride).slice(0,active*3);
+   const m=new StandardMaterial();m.diffuseVertexColor=true;m.diffuse.set(.7,.65,.55);m.emissive.set(.1,.2,.3);m.emissiveIntensity=.4;
+   const before=m.diffuse.clone(),linear=before.clone().linear(),tinted=foldUniformLegacyTint(m,rgb);
+   assert(tinted);assert.notEqual(tinted,m);assert(tinted.diffuseVertexColor);assert(tinted.emissive.equals(m.emissive));assert.equal(tinted.emissiveIntensity,.4);
+   assert(m.diffuse.equals(before));const result=tinted.diffuse.clone().linear();
+   for(const [i,k] of (['r','g','b'] as const).entries())assert(Math.abs(result[k]-linear[k]*rgb[i]!)<1e-6);
+   const mixed=Float32Array.from(rgb);mixed[3]=0;
+   assert.equal(foldUniformLegacyTint(m,mixed),undefined);
+   tinted.destroy();m.destroy();groups++;count+=active;
+  }
+ }
+ assert.equal(groups,3);assert.equal(count,18);
 });
