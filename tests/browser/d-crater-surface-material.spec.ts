@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {installCraterTimeline} from './crater-timeline';
+import {cradleCraterTurnWindows} from './crater-driver-turn';
 import {mixTownSkyColor,townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 
 test('ordinary crater return draws the original packed normal and RGB data without stripes',async({page,context})=>{
@@ -31,37 +32,7 @@ test('ordinary crater return draws the original packed normal and RGB data witho
     &&s.sim.pose.grounded&&(s.sampler.latestFrame?.draws??0)>0;
   }),{timeout:55000}).toBe(true);
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
-  const mark=()=>page.evaluate(()=>{
-   const w=window as any,app=w.__uw4Slice.host.app;
-   if(w.__reviewTurnObserver)app.off('frameend',w.__reviewTurnObserver);
-   const read=()=>w.__uw4Slice.sim.pose.yaw,active={last:read(),rotation:0};
-   w.__reviewTurn=active;
-   w.__reviewTurnObserver=()=>{const y=read();active.rotation+=Math.atan2(Math.sin(y-active.last),Math.cos(y-active.last));active.last=y;};
-   app.on('frameend',w.__reviewTurnObserver);w.__uw4Perf.reset();return performance.now();
-  });
-  const measure=()=>page.evaluate(()=>{
-   const w=window as any,s=w.__uw4Slice;
-   s.host.app.off('frameend',w.__reviewTurnObserver);delete w.__reviewTurnObserver;
-   const endMs=performance.now();
-   const startup=s.startupPrewarm;
-   return {endMs,rotation:w.__reviewTurn.rotation,pose:s.sim.pose,domain:s.presence.currentDomain,
-    warmup:startup?{status:startup.status,steps:startup.steps,wallMs:startup.wallMs,error:startup.error}:null,perf:w.__uw4Perf.summary()};
-  });
-  const turn=async()=>{
-   const startMs=await mark();
-   for(let i=0;i<7;i++){
-    await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(191,400,{steps:8});await page.mouse.up();
-    await page.waitForTimeout(50);
-   }
-   await page.waitForTimeout(1000);
-   const result=await measure();
-   expect(result.domain).toBe('west');expect(result.pose.grounded).toBe(true);
-   expect(Math.abs(result.rotation)).toBeGreaterThan(6.1);
-   expect(result.perf.q2.frame.active.frames).toBeGreaterThan(24);
-   return {startMs,...result};
-  };
-  const first=await turn(),repeat=await turn();
-  const startMs=await mark();await page.waitForTimeout(3500);const idle={startMs,...await measure()};
+  const {first,repeat,idle}=await cradleCraterTurnWindows(page,'west');
   const attribution=traceTurn?await page.evaluate(()=>(window as any).__craterTimeline?.finish()):undefined;
   turnObservation={scope:'Real desktop input at a previously accepted crater foot; not mobile hardware. No screenshots or probing inside sampling windows; all frame tails retained.',prewarm,first,repeat,idle,attribution};
   await writeFile(resolve(evidence,'crater-native-turn.json'),JSON.stringify(turnObservation,null,2));

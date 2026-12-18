@@ -1,5 +1,6 @@
 /** Ordinary entry, trusted input only. No seeded checkpoint or sim mutation. */
 import {installCraterTimeline} from './crater-timeline';
+import {cradleCraterTurnWindows} from './crater-driver-turn';
 import {visitFirstMine,prepareDeepMineAims} from './d-friend-first-mine';
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
@@ -11,7 +12,8 @@ import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/pr
 // ledge on return; the north aisle passes both server sweeps at ±20cm.
 const rimPublicAccessFootway=[[-40,159],[-42,160.4],[-51,160.4],[-55,162],[-66,162],[-67,159]] as const;
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
- const trace=process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline);
+ const transferPerf=process.env.UW4_CRATER_REAL_TRANSITION_PERF==='1';
+ const trace=transferPerf||process.env.UW4_CRATER_TIMELINE==='1';if(trace)await page.addInitScript(installCraterTimeline,transferPerf?50:100);
  const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
  const mine=process.env.UW4_FRIEND_MINE==='1',deep=process.env.UW4_FRIEND_MINE_DEEP==='1';
  if(deep)expect(mine).toBe(true);
@@ -248,6 +250,17 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   evidence.before=await read();
   await cross('west',-Math.PI/2);
   evidence.entered=await read();expect(evidence.entered.revision).toBe(1);
+  if(transferPerf){
+   // Let the freshly accepted west workset actually draw. Capture native
+   // first-look performance without adding any more diagnostic probes.
+   await expect.poll(()=>page.evaluate(()=>{
+    const s=(window as any).__uw4Slice;return s?.worldGroundReady&&s.presence.currentDomain==='west'&&s.sim.pose.grounded
+      &&!s.domainWorksets.pending&&(s.sampler.latestFrame?.draws??0)>0;
+   }),{timeout:12000}).toBe(true);
+   await page.locator('#app-canvas').click({position:{x:640,y:400}});
+   evidence.westFirstTurn=await cradleCraterTurnWindows(page,'west',false);
+   await save();
+  }
   await walkTo(-9,seamNorth,.12);evidence.west=await read();
   expect(evidence.west.pose.east).toBeLessThan(-8);
   if(rim){
@@ -264,6 +277,11 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
       evidence.floor=await read();expect(evidence.floor.pose.height).toBeLessThan(-24.1);
       expect(Math.hypot(evidence.floor.pose.east-route.floor.east,evidence.floor.pose.north-route.floor.north)).toBeLessThan(.15);
       expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+      if(transferPerf){
+       await page.locator('#app-canvas').click({position:{x:640,y:400}});
+       evidence.floorTurn=await cradleCraterTurnWindows(page,'west',false);
+       await page.screenshot({path:resolve(dir,'original-crater-after-continuous-walk.png')});
+      }
       await save();if(downOnly)return;
       if(mine){
         await visitFirstMine(page,walkTo,dir,route.floor,face,deepAims);
