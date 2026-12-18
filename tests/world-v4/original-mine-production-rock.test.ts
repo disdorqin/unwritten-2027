@@ -48,7 +48,7 @@ const fixture=(options:{invalidCandidate?:boolean;rejectLoad?:boolean;sourceData
   unload(){counts.unloads++;return true;},
   disposeInstance(_entry:unknown,root:Entity){counts.disposes++;root.destroy();},
  };
- const mount=()=>mountOriginalMineProductionRock({app,containers:containers as never,owner,signal:signal.signal,identity:{backendGeneration:'test',deviceGeneration:0}});
+ const mount=(onSourceChange?:()=>void)=>mountOriginalMineProductionRock({app,containers:containers as never,owner,signal:signal.signal,identity:{backendGeneration:'test',deviceGeneration:0},onSourceChange});
  return {app,owner,frame,source,sourceMesh,containers,counts,signal,mount,dispose(){
   signal.abort();owner.destroy();artMat.destroy();texture.destroy();material.destroy();app.destroy();
  }};
@@ -92,9 +92,11 @@ test('device generation change automatically retires the visual and restores sou
 test('an aperture installed after the visual lease immediately regains its original draw',async()=>{
  const f=fixture();
  try{
-  await f.mount();f.sourceMesh.primitive[0]!.indexed=true;f.app.fire('update',0);
+  let changed=0;
+  await f.mount(()=>changed++);f.sourceMesh.primitive[0]!.indexed=true;
+  f.app.fire('update',0);f.app.fire('update',0);
   assert.equal(f.source.visible,true);assert.equal(f.frame.children.length,0);
-  assert.equal(f.counts.releases,1);
+  assert.equal(f.counts.releases,1);assert.equal(changed,1);
  }finally{f.dispose();}
 });
 function rockGlb(file:string):RockTriangles[]{
