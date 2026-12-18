@@ -1,5 +1,5 @@
 import {originalCloudTerrace} from '../src/shared/original-cloud-terrace-pin.js';
-import {originalSummitRegistration} from '../src/shared/original-summit-registration-pin.js';
+import {originalCloudRegistration,originalSummitRegistration} from '../src/shared/original-summit-registration-pin.js';
 import {originalWingRackPin} from '../src/shared/original-summit-wing-frame.js';
 import upperDockReceipt from '../src/client/engine/world/original-upper-dock-visual-pins.json';
 import { createReadStream } from 'node:fs';
@@ -148,7 +148,7 @@ const media: Record<string, string> = {
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
 const roomManifest=!preparationOnly&&modelsRoot?parseOriginalWeiyangRooms(exactPinnedJson(await readFile(resolve(modelsRoot,originalWeiyangRoomsPin.uri.slice('/models/'.length))),originalWeiyangRoomsPin.sha256,originalWeiyangRoomsPin.bytes)):undefined;
-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalCloudTerrace,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...eastCliff.pins];
+const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...eastCliff.pins];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';

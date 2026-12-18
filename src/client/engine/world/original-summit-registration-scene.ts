@@ -1,21 +1,23 @@
 import {Entity,type Application} from 'playcanvas';
-import {originalSummitRegistration as source,originalSummitRegistrationBlocks} from '../../../shared/original-summit-registration-pin';
+import {originalCloudRegistration,originalSummitRegistration,originalSummitRegistrationBlocks} from '../../../shared/original-summit-registration-pin';
 import type {SupportIndex} from '../physics/support';
 import {createPinnedHorizonVisual,type PinnedHorizonPool} from './pinned-horizon-visual';
 type Foot={east:number;north:number;height:number};
-export function createOriginalSummitRegistrationScene(app:Application,pool:PinnedHorizonPool,index:SupportIndex,report:(e:unknown)=>void){
- const [e,h,z]=source.position as [number,number,number],id='original-summit-registration';
+export function createOriginalSummitRegistrationScene(app:Application,pool:PinnedHorizonPool,index:SupportIndex,report:(e:unknown)=>void,cloudDeck=false){
+ const source=cloudDeck?originalCloudRegistration:originalSummitRegistration;
+ const [e,h,z]=source.position as [number,number,number],id=cloudDeck?'original-cloud-registration':'original-summit-registration';
  const root=new Entity(id+':world',app);root.setLocalPosition(e,h,z);app.root.addChild(root);
  const {uri,sha256,bytes}=source;
  const visual=createPinnedHorizonVisual(root,pool,{assetId:id,uri,contentHash:sha256,byteLength:bytes,verifiedPins:[{uri,sha256,bytes,kind:'V'}]},report);
  const min=(i:number)=>Math.min(...source.boxes.map(b=>b[i]!)),max=(i:number)=>Math.max(...source.boxes.map(b=>b[i]!));
  const bounds={west:min(0),east:max(3),south:-max(5),north:-min(2),bottomH:min(1),topH:max(4)};
- let release:(()=>void)|undefined;
- const clear=()=>{release?.();release=undefined;visual.update(false);};
- return {update(foot:Foot|undefined){
+ let release:(()=>void)|undefined,boundDomain:string|undefined;
+ const clear=()=>{release?.();release=undefined;boundDomain=undefined;visual.update(false);};
+ return {update(foot:Foot|undefined,domain=cloudDeck?'mountain':'summit'){
    if(!foot||Math.abs(foot.height-h)>10||Math.hypot(foot.east-e,foot.north+z)>65){clear();return;}
    visual.update(true);if(!visual.isReady())return;
-   release??=index.registerSurface({id,chunkId:id,domainId:'summit',bounds,sample:()=>null,
-     blocksBody:q=>originalSummitRegistrationBlocks(q.east,q.north,q.standH,q.radius,q.bodyHeight)});
+   if(boundDomain!==domain){release?.();release=undefined;boundDomain=domain;}
+   release??=index.registerSurface({id,chunkId:id,domainId:domain,bounds,sample:()=>null,
+     blocksBody:q=>originalSummitRegistrationBlocks(q.east,q.north,q.standH,q.radius,q.bodyHeight,cloudDeck)});
  },destroy(){clear();visual.dispose();root.destroy();}};
 }

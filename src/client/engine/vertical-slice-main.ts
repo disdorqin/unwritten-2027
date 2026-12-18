@@ -1065,6 +1065,8 @@ async function main(): Promise<void> {
     host.deferCleanup(originalSummitLodge.destroy);
     const originalCloudTerrace=createOriginalCloudTerraceScene(host.app,containers,support,e=>say(state,'原云海台未就绪：'+String(e)));
     host.deferCleanup(originalCloudTerrace.destroy);
+    const originalCloudStamp=createOriginalSummitRegistrationScene(host.app,containers,support,e=>say(state,'原云台护照碑未就绪：'+String(e)),true);
+    host.deferCleanup(originalCloudStamp.destroy);
     const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
     let cabinNight=false,cabinWasVisible=false;
     const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
@@ -2526,6 +2528,7 @@ async function main(): Promise<void> {
         originalSummitLodge.update(foot);
         const cloud=normalMountain&&worldGroundReady&&!presence.legacyTransportLocked&&(presence.currentDomain==='mountain'||presence.currentDomain==='summit')?pose:undefined;
         originalCloudTerrace.update(cloud,presence.currentDomain,streetLampNight(presence.townEnvironment)===true);
+        originalCloudStamp.update(cloud,presence.currentDomain);
         const t=performance.now();
         if(foot?.grounded&&passportProgress?.snowWingClaimed===undefined&&t>passportReadAt&&Math.abs(foot.height-800)<2&&Math.hypot(foot.east-366.62,foot.north-1692.10)<28){
           passportReadAt=t+5000;passivePassportRead=presence.sendSummitPassport('status');

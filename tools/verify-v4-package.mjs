@@ -110,9 +110,11 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   const rackSource=source('assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb');
   assert.equal(sha256(rackSource),wingRack.sha256);assert.equal(rackSource.length,wingRack.bytes);
   await exact(wingRack.uri,/^model\/gltf-binary\b/i,rackSource,/^no-cache$/);
-  const lodge=JSON.parse(source('src/shared/original-summit-registration-pin.json'));
-  const lodgeBytes=source('public'+lodge.uri);assert.equal(sha256(lodgeBytes),lodge.sha256);assert.equal(lodgeBytes.length,lodge.bytes);
-  await exact(lodge.uri,/^model\/gltf-binary\b/i,lodgeBytes,/^no-cache$/);
+  for(const area of ['summit','cloud']){
+    const pin=JSON.parse(source(`src/shared/original-${area}-registration-pin.json`));
+    const bytes=source('public'+pin.uri);assert.equal(sha256(bytes),pin.sha256);assert.equal(bytes.length,pin.bytes);
+    await exact(pin.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);
+  }
   const terrace=JSON.parse(source('src/shared/original-cloud-terrace-pin.json'));
   const terraceBytes=source('public'+terrace.uri);assert.equal(sha256(terraceBytes),terrace.sha256);assert.equal(terraceBytes.length,terrace.bytes);
   await exact(terrace.uri,/^model\/gltf-binary\b/i,terraceBytes,/^no-cache$/);
