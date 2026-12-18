@@ -259,6 +259,10 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    }),{timeout:12000}).toBe(true);
    await page.locator('#app-canvas').click({position:{x:640,y:400}});
    evidence.westFirstTurn=await cradleCraterTurnWindows(page,'west',false);
+   // A long traversal can hit an independent downstream limit. Preserve
+   // already measured real arrival attribution while that context is alive.
+   evidence.westFirstTurnTimeline=await page.evaluate(()=>(window as any).__craterTimeline?.snapshot());
+   await page.screenshot({path:resolve(dir,'original-crater-natural-entry.png')});
    await save();
   }
   await walkTo(-9,seamNorth,.12);evidence.west=await read();
@@ -303,5 +307,5 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   if(!jumpSeam)expect(evidence.returned.blocked).toBe(evidence.start.blocked);
   else expect(evidence.seamControls.length).toBe(2);
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
- }finally{evidence.final=await read().catch(()=>null);evidence.firstMine=await readFile(resolve(dir,'first-mine.json'),'utf8').then(x=>JSON.parse(x)).catch(()=>undefined);if(trace)evidence.timeline=await page.evaluate(()=>(window as any).__craterTimeline?.finish()).catch(()=>null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
+ }finally{evidence.final=await read().catch(()=>null);evidence.firstMine=await readFile(resolve(dir,'first-mine.json'),'utf8').then(x=>JSON.parse(x)).catch(()=>undefined);if(trace)evidence.timeline=await page.evaluate(()=>(window as any).__craterTimeline?.finish()).catch(()=>evidence.westFirstTurnTimeline??null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
 });
