@@ -9,7 +9,8 @@ import {candidateFootPrefix,readCandidateFoot} from '../../src/presence/candidat
 import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/presence/world-domain-registry';
 test('ordinary visitor walks from spawn to the original front mountain station',async({page,context})=>{
  const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE,dockCookie=process.env.UW4_MOUNTAIN_DOCK_TEST_COOKIE;
- const fixtureCookie=seamCookie??dockCookie;
+ const resumeCookie=process.env.UW4_MOUNTAIN_REPAIR_RESUME_COOKIE;
+ const fixtureCookie=seamCookie??dockCookie??resumeCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
  const continueWeights=weights==='approach'||weights==='first'||weights==='all';
@@ -326,6 +327,12 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
    return;
   }
+  if(resumeCookie){
+    expect(evidence.start.restoreJoin).toMatchObject({restored:true,domain:'town',foot:{east:522.33,north:355.44,height:26}});
+    expect(evidence.start.worldGroundReady).toBe(true);
+    evidence.mode='isolated previously accepted station foot; all mechanics performed anew';
+    evidence.station=evidence.start;evidence.restored=evidence.start;
+  }else{
   if(staged){
     const stages=[[250,185],[280,195],[310,210],[340,225],[370,240],[400,250],[430,255],[460,255],[480,255]];
     for(const [east,north] of stages)await plan({east,north});
@@ -364,6 +371,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   expect(evidence.restored.worldGroundReady).toBe(true);
   expect(evidence.restored.restoreSupport.savedExact?.topH).toBe(26);
   expect(Math.hypot(evidence.restored.pose.east-522.5,evidence.restored.pose.north-355.5)).toBeLessThan(.3);expect(Math.abs(evidence.restored.pose.height-26)).toBeLessThan(.08);
+  }
   // A restored player can already stand on the adjacent ridge at H26.
   // That does not mean the distinct boat/cabin deck support is mounted.
   await expect.poll(()=>page.evaluate(()=>{

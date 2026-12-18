@@ -17,6 +17,9 @@ try{
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!;
  const owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  let foot={east:254.06,north:172.31,height:11.39,yaw:0};
+ // Only the previously observed formal station foot (run-3fbb17a9).
+ // Neither cable mechanics, inventory nor session permissions are seeded.
+ if(process.argv[3]==='--cabinet-repair-resume')foot={east:522.33,north:355.44,height:26,yaw:1.2380183696229552};
  // Native egress at the original upper stop, observed in the prior full outbound run.
  if(process.argv[3]==='--rail-return-stop')foot={east:338.25,north:242.5,height:25.76,yaw:6.241192583111217};
  const dock=process.argv[3]==='--town-dock-restore';
