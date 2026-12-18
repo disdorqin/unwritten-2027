@@ -72,7 +72,6 @@ const spriteShader = {
     }`,
   fragmentGLSL: `
     #include "gammaPS"
-    #include "tonemappingPS"
     varying vec4 vColor; varying vec2 vCorner;
     void main() {
       float d = length(vCorner) * 2.0;
@@ -81,11 +80,12 @@ const spriteShader = {
       // Keep the heart warm, but let each shell's authored hue survive the
       // tone-map. The previous 58% white mix erased the four-layer palette.
       vec3 rgb = mix(vColor.rgb, vec3(1.0, 0.96, 0.84), core * 0.22);
-      gl_FragColor = vec4(gammaCorrectOutput(toneMap(rgb)), vColor.a * (halo * 0.41 + core * 0.59));
+      // Fireworks are emissive, not lit scene materials: retain jewel-channel
+      // energy and let SRC_ALPHA+ONE handle opacity instead of crushing hues.
+      gl_FragColor = vec4(gammaCorrectOutput(rgb), vColor.a * (halo * 0.41 + core * 0.59));
     }`,
   fragmentWGSL: `
     #include "gammaPS"
-    #include "tonemappingPS"
     varying vColor: vec4f; varying vCorner: vec2f;
     @fragment fn fragmentMain(input: FragmentInput) -> FragmentOutput {
       let d = length(input.vCorner) * 2.0;
@@ -93,7 +93,7 @@ const spriteShader = {
       let core = 1.0 - smoothstep(0.08, 0.43, d);
       let rgb = mix(input.vColor.rgb, vec3f(1.0, 0.96, 0.84), core * 0.22);
       var output: FragmentOutput;
-      output.color = vec4f(gammaCorrectOutput(toneMap(rgb)), input.vColor.a * (halo * 0.41 + core * 0.59));
+      output.color = vec4f(gammaCorrectOutput(rgb), input.vColor.a * (halo * 0.41 + core * 0.59));
       return output;
     }`,
 };

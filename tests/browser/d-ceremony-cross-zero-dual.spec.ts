@@ -152,7 +152,7 @@ test('independent ordinary WS and POLL guests see the complete authored show at 
   log.upwardView=await read(panorama);
   await panorama.screenshot({path:resolve(dir,'ceremony-upward.png')});
   await Promise.all(pages.map(async(p,i)=>{
-   await expect.poll(async()=>(await read(p)).time,{timeout:46000}).toBeGreaterThan(midnight+34000);
+   await expect.poll(async()=>(await read(p)).time,{timeout:56000}).toBeGreaterThan(midnight+42000);
    const s=await read(p);log.fullShow??=[];log.fullShow[i]=s;
    log.performance??=[];log.performance[i]=await p.evaluate(()=>{
     const rows=((window as any).__lunaPerf as Array<{relativeMs:number;fps:number;frameMs:number;dtMs:number;renderMs:number;drawCalls:number;sprites:number}>);
