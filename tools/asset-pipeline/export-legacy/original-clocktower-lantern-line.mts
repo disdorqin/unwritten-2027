@@ -70,4 +70,11 @@ if(process.argv.includes('--write')){
  writeFileSync(resolve(scratch,'original-clocktower-east-lanterns.glb'),bytes,{flag:'wx'});
  writeFileSync(resolve(scratch,'original-clocktower-east-lanterns.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 }
+if(process.argv.includes('--publish-in-worktree')){
+ const uri='/models/world-v4/legacy/original-clocktower-east-lanterns-r1.glb';
+ const {authority,...source}=result;
+ writeFileSync('public'+uri,bytes,{flag:'wx'});
+ writeFileSync('src/shared/original-clocktower-east-lanterns-pin.json',
+  JSON.stringify({...source,uri},null,2)+'\n',{flag:'wx'});
+}
 console.log(JSON.stringify(result));

@@ -401,6 +401,16 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
             ready();
           });
         }
+        if(clockSide)await new Promise<void>((resolve,reject)=>{
+          const start=performance.now();
+          function ready(){
+            const signal=app.root.findByName('original-clocktower-east-lanterns');
+            if(signal?.enabled){resolve();return;}
+            if(performance.now()-start>7000){reject(Error('original clocktower east lanterns never mounted'));return;}
+            requestAnimationFrame(ready);
+          }
+          ready();
+        });
         await new Promise<void>(done => app.once('frameend', done));
         const canvas = app.graphicsDevice.canvas;
         const gl = app.graphicsDevice.gl;
@@ -422,6 +432,11 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           }).length;
           return [{ cell, tier, enabled: root.enabled, draws }];
         }));
+        const lanterns=app.root.findByName('original-clocktower-east-lanterns');
+        const lanternDraws=lanterns?[...(culled?.opaque??[]),...(culled?.transparent??[])].filter((draw:any)=>{
+          for(let node=draw.node;node;node=node.parent)if(node===lanterns)return true;
+          return false;
+        }).length:0;
         const scene = app.scene, sun = app.root.findByName('original-town-directional-key');
         const rgb = (c: any) => c ? [c.r, c.g, c.b] : null;
         return {
@@ -448,6 +463,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
               roots: slot?.mounted?.roots.map((root: any) => ({ name: root.name, enabled: root.enabled })) };
           }),
           clockWings: ['Clocktower · west exhibition','Clocktower · east stair and overlook'].map(owner),
+          lanternDraws,
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
@@ -460,6 +476,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           expect(camera.ceremonyDraws).toEqual(expect.arrayContaining(['original-3.6-ceremony:board:clocktower','original-3.6-ceremony:west:clocktower','original-3.6-ceremony:east:clocktower']));
         }
         if(clockSide)expect(camera.clockWings.map(w=>w?.enabled)).toEqual([false,false]);
+        if(id==='clocktower-east')expect(camera.lanternDraws,'actual east-view original lantern draws').toBeGreaterThan(0);
         const shot=await capture(id, { ...camera, intended: view, residency, towerResponses: [...towerResponses], forestResponses: [...forestResponses] });
         if (id === 'birth-0-late' && waitForFarTowers) {
           expect(towerResponses.some(r => r.status === 200), 'The exact far-tower GLB requested by the fresh page').toBe(true);
