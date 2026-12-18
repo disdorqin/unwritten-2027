@@ -11,30 +11,42 @@ async function runCeremonyHostBrowser() {
   const camera = new Entity('test-camera'); camera.addComponent('camera'); app.root.addChild(camera);
   const townRoot = new Entity('test-town-root'); app.root.addChild(townRoot);
   const host = createCeremonyHost({ app, camera, root: townRoot });
-  const events: string[] = [];
-  host.onCue(cue => events.push(cue.type));
+  const secondCanvas = document.createElement('canvas'); secondCanvas.width = 800; secondCanvas.height = 600; document.body.append(secondCanvas);
+  const secondApp = new Application(secondCanvas, { graphicsDevice: new NullGraphicsDevice(secondCanvas) });
+  const secondCamera = new Entity('second-test-camera'); secondCamera.addComponent('camera'); secondApp.root.addChild(secondCamera);
+  const secondTownRoot = new Entity('second-test-town-root'); secondApp.root.addChild(secondTownRoot);
+  const secondHost = createCeremonyHost({ app: secondApp, camera: secondCamera, root: secondTownRoot });
+  const events: string[] = [], secondEvents: string[] = [];
+  host.onCue(cue => events.push(cue.type)); secondHost.onCue(cue => secondEvents.push(cue.type));
   try {
-    const frame = (epochMs: number, domain = 'town', visible = true) =>
-      host.update({ epochMs, domain, worldReady: true, visible, dt: 1 / 60 });
-    frame(beijing(2026, 12, 31, 23, 59, 49));
-    check(townRoot.children.length === 1, 'ceremony root not mounted exactly once');
-    check(document.querySelectorAll('[data-luna-ceremony="true"]').length === 1, 'countdown overlay missing/duplicated');
-    frame(beijing(2026, 12, 31, 23, 59, 50));
-    const overlay = document.querySelector<HTMLElement>('[data-luna-ceremony="true"]')!;
+    const frame = (target: typeof host, epochMs: number, domain = 'town', visible = true) =>
+      target.update({ epochMs, domain, worldReady: true, visible, dt: 1 / 60 });
+    const both = (epochMs: number, hiddenClientDomain?: string) => {
+      frame(host, epochMs, hiddenClientDomain ?? 'town');
+      secondHost.update({ epochMs, domain: 'town', worldReady: true, visible: true, dt: 1 / 60 });
+    };
+    both(beijing(2026, 12, 31, 23, 59, 49));
+    check(townRoot.children.length === 1 && secondTownRoot.children.length === 1, 'ceremony root not mounted exactly once per client');
+    check(document.querySelectorAll('[data-luna-ceremony="true"]').length === 2, 'countdown overlays missing/duplicated');
+    both(beijing(2026, 12, 31, 23, 59, 50));
+    const overlay = canvas.parentElement?.querySelector<HTMLElement>('[data-luna-ceremony="true"]')!;
     check(overlay.children[0]?.textContent === '10', 'countdown starts from wrong shared-clock second');
-    frame(beijing(2026, 12, 31, 23, 59, 51)); frame(beijing(2026, 12, 31, 23, 59, 52), 'sky'); frame(beijing(2026, 12, 31, 23, 59, 53));
+    both(beijing(2026, 12, 31, 23, 59, 51)); both(beijing(2026, 12, 31, 23, 59, 52), 'sky'); both(beijing(2026, 12, 31, 23, 59, 53));
     check(events.filter(e => e === 'countdown-tick').length === 3, 'hidden/domain cue dispatch or replay');
-    frame(beijing(2026, 12, 31, 23, 59, 59));
-    frame(beijing(2027, 1, 1, 0, 0, 0));
+    check(secondEvents.filter(e => e === 'countdown-tick').length === 4, 'ordinary second client missed a shared-clock tick');
+    both(beijing(2026, 12, 31, 23, 59, 59));
+    both(beijing(2027, 1, 1, 0, 0, 0));
     check(events.filter(e => e === 'new-year').length === 1, 'midnight event was duplicated or lost');
+    check(secondEvents.filter(e => e === 'new-year').length === 1, "second client's midnight cue was duplicated or lost");
     check(overlay.children[1]?.textContent === '新年快乐 · 雪镇开镇', 'New Year presentation banner missing');
-    return { mountedLabels: townRoot.children[0]?.children.length ?? 0, overlayCount: document.querySelectorAll('[data-luna-ceremony="true"]').length,
-      countdown: '10', cues: events, nextDayCountdownBoundary: beijing(2027, 1, 1, 0, 0, 1) };
+    return { clientALabels: townRoot.children[0]?.children.length ?? 0, clientBLabels: secondTownRoot.children[0]?.children.length ?? 0,
+      overlayCount: document.querySelectorAll('[data-luna-ceremony="true"]').length, countdown: '10', cuesA: events, cuesB: secondEvents };
   } finally {
-    host.destroy();
-    check(townRoot.children.length === 0, 'ceremony entities survived destroy');
+    host.destroy(); secondHost.destroy();
+    check(townRoot.children.length === 0 && secondTownRoot.children.length === 0, 'ceremony entities survived destroy');
     check(document.querySelectorAll('[data-luna-ceremony="true"]').length === 0, 'ceremony overlay survived destroy');
-    app.destroy(); canvas.remove(); camera.destroy(); townRoot.destroy();
+    app.destroy(); secondApp.destroy(); canvas.remove(); secondCanvas.remove();
+    camera.destroy(); townRoot.destroy(); secondCamera.destroy(); secondTownRoot.destroy();
   }
 }
 

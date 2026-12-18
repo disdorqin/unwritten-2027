@@ -26,9 +26,11 @@ test('PlayCanvas ceremony host mounts, paints and tears down in isolated Chromiu
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     const result = await page.evaluate(() => window.runCeremonyHostBrowser());
     assert.deepEqual(errors, []);
-    assert.equal(result.mountedLabels, 9);
-    assert.equal(result.overlayCount, 1);
-    assert.ok(result.cues.includes('new-year'));
+    assert.equal(result.clientALabels, 9);
+    assert.equal(result.clientBLabels, 9);
+    assert.equal(result.overlayCount, 2);
+    assert.ok(result.cuesA.includes('new-year'));
+    assert.ok(result.cuesB.includes('new-year'));
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
