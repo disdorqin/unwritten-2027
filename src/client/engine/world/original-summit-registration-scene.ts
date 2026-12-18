@@ -1,10 +1,11 @@
 import {Entity,type Application} from 'playcanvas';
-import {originalSummitRegistration as source,originalSummitRegistrationBlocks} from '../../../shared/original-summit-registration-pin';
+import {originalCloudRegistration,originalSummitRegistration,originalSummitRegistrationBlocks} from '../../../shared/original-summit-registration-pin';
 import type {SupportIndex} from '../physics/support';
 import {createPinnedHorizonVisual,type PinnedHorizonPool} from './pinned-horizon-visual';
 type Foot={east:number;north:number;height:number};
-export function createOriginalSummitRegistrationScene(app:Application,pool:PinnedHorizonPool,index:SupportIndex,report:(e:unknown)=>void){
- const [e,h,z]=source.position as [number,number,number],id='original-summit-registration';
+export function createOriginalSummitRegistrationScene(app:Application,pool:PinnedHorizonPool,index:SupportIndex,report:(e:unknown)=>void,cloudDeck=false){
+ const source=cloudDeck?originalCloudRegistration:originalSummitRegistration;
+ const [e,h,z]=source.position as [number,number,number],id=cloudDeck?'original-cloud-registration':'original-summit-registration';
  const root=new Entity(id+':world',app);root.setLocalPosition(e,h,z);app.root.addChild(root);
  const {uri,sha256,bytes}=source;
  const visual=createPinnedHorizonVisual(root,pool,{assetId:id,uri,contentHash:sha256,byteLength:bytes,verifiedPins:[{uri,sha256,bytes,kind:'V'}]},report);
@@ -15,7 +16,7 @@ export function createOriginalSummitRegistrationScene(app:Application,pool:Pinne
  return {update(foot:Foot|undefined){
    if(!foot||Math.abs(foot.height-h)>10||Math.hypot(foot.east-e,foot.north+z)>65){clear();return;}
    visual.update(true);if(!visual.isReady())return;
-   release??=index.registerSurface({id,chunkId:id,domainId:'summit',bounds,sample:()=>null,
-     blocksBody:q=>originalSummitRegistrationBlocks(q.east,q.north,q.standH,q.radius,q.bodyHeight)});
+   release??=index.registerSurface({id,chunkId:id,domainId:cloudDeck?'mountain':'summit',bounds,sample:()=>null,
+     blocksBody:q=>originalSummitRegistrationBlocks(q.east,q.north,q.standH,q.radius,q.bodyHeight,cloudDeck)});
  },destroy(){clear();visual.dispose();root.destroy();}};
 }

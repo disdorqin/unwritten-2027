@@ -4,7 +4,8 @@ import {createMainSummitRegistrationLandmarks} from '../../tools/voxel-tavern/to
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {resolve} from 'node:path';
 test('restored front gate visitor crosses to rear and returns with ordinary unlocked keyboard input',async({page,context})=>{
- const permit=process.env.UW4_SUMMIT_WING_JOURNEY==='1';test.setTimeout(permit?620000:180000);
+ const permit=process.env.UW4_SUMMIT_WING_JOURNEY==='1',cloudArt=process.env.UW4_CLOUD_PASSPORT_ART==='1';
+ test.setTimeout(permit&&!cloudArt?620000:180000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_REAR_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
@@ -56,7 +57,22 @@ test('restored front gate visitor crosses to rear and returns with ordinary unlo
   await expect.poll(async()=>({locked:(await read())?.locked,active:(await read())?.active})).toEqual({locked:false,active:true});
   if(permit){
    ev.scope='same ordinary guest starts at the prior accepted front seam, no profile, item or gameplay state seeded';expect(await stage()).toBe(0);
-   await walkRouted({east:306,north:659,height:347},'mountain',1);await stamp('云台护照盖章',1);
+   await walkRouted({east:306,north:659,height:347},'mountain',1);
+   if(cloudArt){
+    await face(0);
+    await expect.poll(async()=>{
+     ev.monumentDraws=await page.evaluate(()=>{
+      const s=(window as any).__uw4Slice,app=s.host.app;
+      const root=app.root.findByName('original-cloud-registration:world');
+      const culled=app.scene.layers.getLayerById(0)?.getCulledInstances(s.camera.camera.camera);
+      return (culled?.opaque??[]).filter((m:any)=>{for(let n=m.node;n;n=n.parent)if(n===root)return true;return false;}).length;
+     });
+     return ev.monumentDraws;
+    },{timeout:15000}).toBeGreaterThan(0);
+    await page.screenshot({path:resolve(dir,'original-cloud-passport-monument.png')});
+   }
+   await stamp('云台护照盖章',1);
+   if(cloudArt){expect(ev.errors).toEqual([]);expect(ev.http).toEqual([]);return;}
    await walkRouted({east:300,north:665,height:347},'mountain',1);await face(0);
   }
   await go('w','summit',2,672,1);

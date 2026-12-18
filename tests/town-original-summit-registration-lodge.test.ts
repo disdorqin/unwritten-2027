@@ -4,7 +4,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createMainSummitRegistrationLandmarks} from '../tools/voxel-tavern/town-blockout/main-summit-registration';
-import {originalSummitRegistration,originalSummitRegistrationBlocks} from '../src/shared/original-summit-registration-pin';
+import {originalCloudRegistration,originalSummitRegistration,originalSummitRegistrationBlocks} from '../src/shared/original-summit-registration-pin';
 
 test('the summit lodge preserves original pieces, door opening and exact mounted bodies',()=>{
  const source=createMainSummitRegistrationLandmarks().summit,actual=originalSummitRegistration;
@@ -18,4 +18,21 @@ test('the summit lodge preserves original pieces, door opening and exact mounted
   assert.equal(originalSummitRegistrationBlocks(p.east+300,p.north+676,p.height,.27,1.8),false);
  }
  assert.equal(originalSummitRegistrationBlocks(356,1693,800,.27,1.8),true);
+});
+
+test('the cloud terrace renders the nine original monument pieces without obstructing its stamp',()=>{
+ const {cloudDeck:source}=createMainSummitRegistrationLandmarks(),actual=originalCloudRegistration;
+ const {east,north,height}=source.monument;
+ assert.deepEqual(actual.position,[east,height,-north]);
+ assert.equal(actual.parts,9);
+ assert.equal(actual.parts,source.parts.length);
+ assert.deepEqual(actual.boxes,source.colliders.map(({min,max})=>[...min,...max]));
+ const b=readFileSync('public'+actual.uri);
+ assert.equal(b.length,actual.bytes);
+ assert.equal(createHash('sha256').update(b).digest('hex'),actual.sha256);
+ assert.equal(originalSummitRegistrationBlocks(east,north,height,.27,1.8,true),true);
+ const stamp=source.stampPoint;
+ assert.equal(originalSummitRegistrationBlocks(stamp.east,stamp.north,stamp.height,.27,1.8,true),false);
+ assert.equal(originalSummitRegistrationBlocks(east,north,height-.3,.27,1.8,true),true);
+ assert.equal(originalSummitRegistrationBlocks(east,north,800,.27,1.8,true),false);
 });
