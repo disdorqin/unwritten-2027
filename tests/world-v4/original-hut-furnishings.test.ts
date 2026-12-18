@@ -13,5 +13,9 @@ test('the reviewed hut asset preserves native furniture, textures and local lamp
  for(const name of ['hut-bed-frame','stove-firebox','summit-logbook-pages','survey-station-m7-face','hut-interior-lamp'])assert(nodes.has(name));
  assert.equal(json.textures.length,2);
  assert(json.extensionsUsed.includes('KHR_lights_punctual'));
+ const lamp=json.extensions.KHR_lights_punctual.lights[0];
+ assert.equal(lamp.name,'hut-interior-lamp');
+ assert.deepEqual({type:lamp.type,intensity:lamp.intensity,range:lamp.range},{type:'point',intensity:14,range:20});
+ assert.deepEqual(lamp.color,[1,.3515325994898463,.08021982030622662]);
  assert(json.extensionsUsed.includes('KHR_materials_unlit'));
 });

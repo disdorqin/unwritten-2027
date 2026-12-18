@@ -1,4 +1,4 @@
-import {Entity,type Application} from 'playcanvas';
+import {Entity,type Application,type LightComponent} from 'playcanvas';
 import {originalCloudRegistration,originalSummitRegistration,originalSummitRegistrationBlocks} from '../../../shared/original-summit-registration-pin';
 import furniturePin from '../../../shared/original-hut-furnishings-pin.json';
 import type {SupportIndex} from '../physics/support';
@@ -20,11 +20,23 @@ export function createOriginalSummitRegistrationScene(app:Application,pool:Pinne
  const min=(i:number)=>Math.min(...source.boxes.map(b=>b[i]!)),max=(i:number)=>Math.max(...source.boxes.map(b=>b[i]!));
  const bounds={west:min(0),east:max(3),south:-max(5),north:-min(2),bottomH:min(1),topH:max(4)};
  let release:(()=>void)|undefined,boundDomain:string|undefined;
- const clear=()=>{release?.();release=undefined;boundDomain=undefined;visual.update(false);furniture?.update(false);};
- return {update(foot:Foot|undefined,domain=cloudDeck?'mountain':'summit'){
+ let lamp:LightComponent|undefined;
+ const updateLamp=(night:boolean)=>{
+   if(!furniture?.isReady()){lamp=undefined;return;}
+   // The engine instantiates the authored glTF light as a disabled child
+   // of its named node. Reuse that component and its photometric settings.
+   if(!lamp){
+     const node=root.findByName(furnishingId)?.findByName('hut-interior-lamp');
+     if(node instanceof Entity)lamp=node.findComponent('light')??undefined;
+   }
+   if(lamp&&lamp.enabled!==night)lamp.enabled=night;
+ };
+ const clear=()=>{release?.();release=undefined;boundDomain=undefined;visual.update(false);furniture?.update(false);lamp=undefined;};
+ return {update(foot:Foot|undefined,domain=cloudDeck?'mountain':'summit',night=false){
    if(!foot||Math.abs(foot.height-h)>10||Math.hypot(foot.east-e,foot.north+z)>65){clear();return;}
    visual.update(true);if(!visual.isReady())return;
    furniture?.update(domain==='summit'&&Math.hypot(foot.east-e,foot.north+z)<45);
+   updateLamp(night);
    if(boundDomain!==domain){release?.();release=undefined;boundDomain=domain;}
    release??=index.registerSurface({id,chunkId:id,domainId:domain,bounds,sample:()=>null,
      blocksBody:q=>originalSummitRegistrationBlocks(q.east,q.north,q.standH,q.radius,q.bodyHeight,cloudDeck)});

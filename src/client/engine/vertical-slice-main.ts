@@ -2566,7 +2566,7 @@ async function main(): Promise<void> {
       if(frame%6===0){
         const foot=presence.currentDomain==='summit'&&worldGroundReady&&!presence.legacyTransportLocked?pose:undefined;
         originalSummitWing.update(foot,passportProgress?.snowWingClaimed===true);
-        originalSummitLodge.update(foot);
+        originalSummitLodge.update(foot,'summit',streetLampNight(presence.townEnvironment)===true);
         const cloud=normalMountain&&worldGroundReady&&!presence.legacyTransportLocked&&(presence.currentDomain==='mountain'||presence.currentDomain==='summit')?pose:undefined;
         originalCloudTerrace.update(cloud,presence.currentDomain,streetLampNight(presence.townEnvironment)===true);
         originalCloudStamp.update(cloud,presence.currentDomain);
