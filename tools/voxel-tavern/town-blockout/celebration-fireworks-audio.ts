@@ -170,7 +170,8 @@ export function createFireworksAudio(getContext: () => AudioContext | undefined,
     }
   }
 
-  function mountSettings(parent: HTMLElement) {
+  function mountSettings(parent: HTMLElement, onSettings?: (value: Readonly<typeof settings>) => void) {
+    onSettings?.(settings);
     const controls = document.createElement('div');
     controls.className = 'town-bgm-controls';
     const mute = document.createElement('button');
@@ -187,6 +188,7 @@ export function createFireworksAudio(getContext: () => AudioContext | undefined,
     label.append(slider);
     function save() {
       if (graph) graph.master.gain.setTargetAtTime(settings.muted ? 0 : settings.volume / 100, graph.context.currentTime, .06);
+      onSettings?.(settings);
       try { localStorage.setItem(storageKey, JSON.stringify(settings)); } catch { /* Preserve this session's choice. */ }
     }
     mute.onclick = () => {
