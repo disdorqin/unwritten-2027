@@ -3,7 +3,7 @@
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
-- First package `ab997a9c2` was pushed immediately for Dot review. Latest pushed WIP is `45de717dcbf3a45eaddb206c56d76782494bcd11` and adds the mobile countdown/banner, authority-gap baselining and full requested phase-boundary coverage. Both are ordinary commits on Luna's isolated branch; no force-push.
+- First package `ab997a9c2` was pushed immediately for Dot review. Latest pushed WIP at last sync was `1c9d05f82`; the current isolated delta removes the terrain/Three import from the PlayCanvas host and adds a browser lifecycle fixture. All commits are ordinary commits on Luna's isolated branch; no force-push.
 
 ## First production increment
 
@@ -17,8 +17,10 @@ Dot 6 minimal integration when ready: create once after town root/camera are ava
 
 - `node --import tsx --test tests/world-v4/ceremony/host.test.ts`: 5/5 pass (Beijing opening-day boundaries, original eight placements, two independent clients, late join, hidden-frame suppression, reconnect/re-entry dedupe, authority-loss baseline and all requested ceremony phase boundaries).
 - `node node_modules/typescript/bin/tsc --noEmit`: full repository check passed after countdown/banner, authority-gap lifecycle and camera entity type correction.
+- Bundled `host.ts` in memory with esbuild: 496,216 bytes; 0 `three` inputs and 0 `terrain.ts` inputs. This avoids pulling the legacy terrain renderer into the PlayCanvas ceremony module.
+- Added `tests/world-v4/ceremony/host.browser.test.mjs` + `.browser.ts` for 390×844 isolated Chromium DOM, Canvas texture, timeline and lifecycle smoke using NullGraphicsDevice (not a GPU image/render quality claim). Managed browser execution is presently blocked by `managed_temp.py` returning `TOTAL_SCRATCH_BUDGET`; did not bypass scratch controls or clear retained/unknown runs. Browser fixture's esbuild bundle succeeds.
 - UI adds a mobile-safe, pointer-transparent countdown and nine-second New Year banner; `onCue()` exposes the original director cues to the host-owned existing audio/fireworks paths. No fake Presence event, local reward, or second authority was introduced.
-- No browser/renderer integration or live Presence test claimed yet. Remaining: renderer smoke, Dot 6 wiring to existing audio/fireworks and network snapshot, and real dual ordinary-client browser simulation against one isolated authoritative epoch. Keep rehearsal epoch private to isolated tests; no public clock switch.
+- No browser/renderer integration or live Presence test claimed yet. Remaining: execute browser fixture when managed scratch permits; Dot 6 wiring to existing audio/fireworks and network snapshot; and real dual ordinary-client browser simulation against one isolated authoritative epoch. Keep rehearsal epoch private to isolated tests; no public clock switch.
 
 ## Resume
 

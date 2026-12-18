@@ -5,7 +5,9 @@ import {
   PIXELFORMAT_SRGBA8, FILTER_LINEAR, ADDRESS_CLAMP_TO_EDGE,
   type Application,
 } from 'playcanvas';
-import { layout } from '../../../../../tools/voxel-tavern/town-blockout/terrain';
+// Read the frozen layout JSON directly; importing terrain.ts here drags its
+// entire 3.6 Three.js terrain stack into the PlayCanvas bundle.
+import layout from '../../../../../tools/voxel-tavern/town-blockout/layout.json';
 import { tavernModelToPlot } from '../../../../../tools/voxel-tavern/town-blockout/tavern-seats';
 import { createCeremonyDirector, type CeremonyCue, type CeremonyState } from '../../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 
