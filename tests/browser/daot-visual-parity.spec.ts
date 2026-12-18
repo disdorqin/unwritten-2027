@@ -133,7 +133,9 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const gl = app.graphicsDevice.gl;
         const renderer = gl?.getExtension('WEBGL_debug_renderer_info');
         const culled = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
-        const towerRoot = app.root.findByName('original-front-cable-far');
+        // PlayCanvas instantiateRenderEntity options configure RenderComponents,
+        // not scene node names; identify the pinned original hierarchy itself.
+        const towerRoot = app.root.findByName('ridge-cable-5,9-far')?.parent;
         const towerDraws = !towerRoot ? 0 : [...(culled?.opaque ?? []), ...(culled?.transparent ?? [])].filter((draw: any) => {
           for (let node = draw.node; node; node = node.parent) if (node === towerRoot) return true;
           return false;
@@ -189,7 +191,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const rows = s.loader.report().chunks.filter((c: any) => c.domainId === 'town');
         return { signature: JSON.stringify(rows.map((c: any) => [c.chunkId, c.state])),
           loading: rows.some((c: any) => c.state === 'loading'), skyline: s.loader.getSlot('town-skyline')?.state,
-          farTowers: s.host.app.root.findByName('original-front-cable-far')?.enabled === true };
+          farTowers: s.host.app.root.findByName('ridge-cable-5,9-far')?.parent?.enabled === true };
       });
       stableSamples = next.signature === signature && !next.loading && next.skyline === 'mounted'
         && (!waitForFarTowers || next.farTowers) ? stableSamples + 1 : 0;
