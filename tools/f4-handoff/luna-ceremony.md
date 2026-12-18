@@ -3,6 +3,7 @@
 - Branch: `codex/luna-ceremony`; worktree: `.worktrees/luna-ceremony`.
 - Base at start: `769d070e2cb431977ef690231bf20fde87b1f7fa` (`origin/codex/daot-rc`, B successor); 3.6 reference: `dbd2c6e018a0fa989d333f3818a748050cdfc37b`.
 - Scope: Luna-owned ceremony module only. No edits to `vertical-slice-main.ts`, shared environment host, other worktrees, or deployment paths.
+- First package pushed for Dot review: `ab997a9c2` (`[WIP] restore original New Year ceremony decor and timeline`). Current delta adds the mobile countdown/banner, authority-gap baselining and full requested phase-boundary coverage; next commit supersedes the first package without force-push.
 
 ## First production increment
 
@@ -14,9 +15,10 @@ Dot 6 minimal integration when ready: create once after town root/camera are ava
 
 ## Verified so far
 
-- `node --import tsx --test tests/world-v4/ceremony/host.test.ts`: 4/4 pass (Beijing opening-day boundaries, original eight placements, two independent clients, late join, hidden-frame suppression, reconnect/re-entry dedupe, UTC+8 phases).
-- `node node_modules/typescript/bin/tsc --noEmit`: running at handoff draft; record final exit status after completion.
-- No browser/renderer integration or live Presence test claimed yet. Must continue with original ceremony cue parity, renderer interaction/audio wiring, dual ordinary-client browser simulation against one isolated authoritative epoch, and final review. Keep the rehearsal epoch private to isolated tests; do not add a public clock switch.
+- `node --import tsx --test tests/world-v4/ceremony/host.test.ts`: 5/5 pass (Beijing opening-day boundaries, original eight placements, two independent clients, late join, hidden-frame suppression, reconnect/re-entry dedupe, authority-loss baseline and all requested ceremony phase boundaries).
+- `node node_modules/typescript/bin/tsc --noEmit`: full repository check passed after countdown/banner, authority-gap lifecycle and camera entity type correction.
+- UI adds a mobile-safe, pointer-transparent countdown and nine-second New Year banner; `onCue()` exposes the original director cues to the host-owned existing audio/fireworks paths. No fake Presence event, local reward, or second authority was introduced.
+- No browser/renderer integration or live Presence test claimed yet. Remaining: renderer smoke, Dot 6 wiring to existing audio/fireworks and network snapshot, and real dual ordinary-client browser simulation against one isolated authoritative epoch. Keep rehearsal epoch private to isolated tests; no public clock switch.
 
 ## Resume
 

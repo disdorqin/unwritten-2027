@@ -51,10 +51,40 @@ test('two independent clients share the Beijing epoch, dedupe reconnects and ski
   assert.equal(late.state()?.phase, 'afterglow');
 });
 
+test('authority loss and recovery establish a fresh baseline without replaying the gap', () => {
+  const cues: string[] = [];
+  const client = createCeremonyTimeline(c => cues.push(c.type));
+  const t = beijing(2026, 12, 31, 23, 59, 49);
+  client.advance(t, true);
+  client.advance(t + 1000, false);
+  // Presence reconnects after the last 8 countdown ticks and midnight itself.
+  client.advance(t + 11_000, true, true);
+  client.advance(t + 12_000, true);
+  assert.deepEqual(cues, ['bloom-band', 'fireworks-main']);
+  assert.equal(client.state()?.phase, 'climax');
+});
+
 test('the authoritative ceremony state uses UTC+8 regardless of host timezone', () => {
   const timeline = createCeremonyTimeline();
-  const epoch = beijing(2026, 12, 31, 20);
-  assert.equal(timeline.advance(epoch, false).phase, 'mailbox');
-  assert.equal(timeline.advance(beijing(2027, 1, 1, 0), false).phase, 'climax');
-  assert.equal(timeline.advance(beijing(2027, 1, 1, 1), false).phase, 'ordinary');
+  const scheduled: [number, number, number, number, number, number, string][] = [
+    [2026, 12, 31, 19, 59, 50, 'standby'],
+    [2026, 12, 31, 20, 0, 0, 'mailbox'],
+    [2026, 12, 31, 21, 30, 0, 'evening'],
+    [2026, 12, 31, 23, 0, 0, 'converge'],
+    [2026, 12, 31, 23, 50, 0, 'approach'],
+    [2026, 12, 31, 23, 59, 50, 'countdown'],
+    [2026, 12, 31, 23, 59, 59, 'countdown'],
+    [2027, 1, 1, 0, 0, 0, 'climax'],
+    [2027, 1, 1, 0, 0, 30, 'afterglow'],
+    [2027, 1, 1, 0, 59, 59, 'afterglow'],
+    [2027, 1, 1, 1, 0, 0, 'ordinary'],
+  ];
+  const first = beijing(2026, 12, 30);
+  // Explicitly test the task's Dec 30 23:59:59 opening-board edge too.
+  assert.equal(daysUntilTownOpening(beijing(2026, 12, 30, 23, 59, 59)), 1);
+  timeline.advance(first, false);
+  for (const [year, month, day, hour, minute, second, phase] of scheduled) {
+    assert.equal(timeline.advance(beijing(year, month, day, hour, minute, second), false).phase, phase,
+      `${year}-${month}-${day} ${hour}:${minute}:${second} Beijing`);
+  }
 });
