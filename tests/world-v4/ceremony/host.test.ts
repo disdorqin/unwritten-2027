@@ -25,6 +25,10 @@ test('restores the original four two-sided couplet pairs and tower board transfo
   assert.equal(board.plot.id, 'clocktower');
   assert.deepEqual(board.offset, [0, 7.42, 6.858]);
   assert.deepEqual([board.width, board.height], [4.10, 1.33]);
+  const offsets = (id: string) => specs.filter(s => s.plot.id === id).map(s => s.offset);
+  assert.deepEqual(offsets('clocktower'), [[-3.25, 4.94, 6.672], [3.25, 4.94, 6.672], [0, 7.42, 6.858]]);
+  assert.deepEqual(offsets('post-office'), [[-1.52, 1.76, 7.582], [1.52, 1.76, 7.582]]);
+  assert.deepEqual(offsets('tavern'), [[-22 / 17.7 * 1.3, 2.295, 5.2], [22 / 17.7 * 1.3, 2.295, 5.2]]);
   assert.deepEqual(specs.filter(s => s.plot.id === 'lantern-workshop').map(s => s.offset), [
     [-7.56, 2.55, -2.12], [-7.56, 2.55, 2.12],
   ]);
