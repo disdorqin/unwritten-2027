@@ -16,6 +16,8 @@ import {createCableLineAuthority,releaseWakeFront} from '../../src/presence/cabl
 import type {MountedRepairRequest} from '../../src/presence/mounted-cable-policy';
 import {loadOriginalFrontRidgeConnector} from '../../src/client/engine/world/original-front-ridge-connector';
 import {certifyOriginalRidgeGroundStep} from '../../src/client/engine/physics/legacy-front-ridge';
+import {frontRepairSites,frontRepairStaticParts,frontRepairDynamicParts} from '../../src/shared/original-front-repair-parts';
+import {originalFrontRepairBlocker} from '../../src/client/engine/world/original-front-repair-art';
 
 test('real mounted Node policy admits the same original candidate foot both directions, rejects wrong gate and wrong height',{timeout:240000},async()=>{
  let time=Date.now();
@@ -61,6 +63,19 @@ test('real mounted Node policy admits the same original candidate foot both dire
   const index=new SupportIndex();for(const c of [...hallS.floors,...hallS.blockers])index.insert(c);
   const actual=readA31FrontCable(scene.front).frontRepair!;
   assert.deepEqual(actual.anchors,originalFrontRepairAnchors);
+  assert.deepEqual(scene.front.frontOperation?.repairProps?.sites,frontRepairSites);
+  const fixtureIndex=new SupportIndex();
+  for(const site of frontRepairSites){
+   fixtureIndex.insert(originalFrontRepairBlocker(site));
+   assert(fixtureIndex.bodyBlocked({east:site.east,north:site.north,standH:site.height,supportHeight:site.height,radius:.27,domainId:'town'}));
+   assert.equal(fixtureIndex.query({east:site.east,north:site.north,heightH:site.height+2,maxDrop:3,domainId:'town'}),null);
+  }
+  for(const p of [{east:436.8,north:523.2,height:140},{east:439.98,north:515.98,height:140}]){
+   assert(actual.clear(p));
+   assert.equal(fixtureIndex.bodyBlocked({...p,standH:p.height,supportHeight:p.height,radius:.27,domainId:'town'}),false);
+  }
+  assert.equal(frontRepairStaticParts('cableWheel',frontRepairSites[1].foundationDepth).length,7);
+  assert.deepEqual(frontRepairDynamicParts('weightFrame',undefined).slice(0,4).map(p=>p.w),[0,0,0,0]);
   const brake={east:524.6,north:326.6,height:26.14};
   assert.equal(index.query({east:brake.east,north:brake.north,heightH:brake.height+.2,maxDrop:.4,domainId:'town'})?.topH,brake.height);
   assert.equal(index.bodyBlocked({east:brake.east,north:brake.north,standH:brake.height,radius:.27,domainId:'town'}),false);
