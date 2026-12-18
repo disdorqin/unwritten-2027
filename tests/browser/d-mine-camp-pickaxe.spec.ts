@@ -1,16 +1,20 @@
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {undergroundCampPickaxe} from '../../src/shared/underground-camp-pickaxe';
 import {prepareDeepMineAims} from './d-friend-first-mine';
 import {secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
 import {originalPumpSockets} from '../../src/client/engine/world/original-pump-interaction';
+import {originalFirstShaftManifestPin,verifyOriginalFirstShaftManifest} from '../../src/client/engine/world/original-first-shaft';
+import {createOriginalMineReturnLink} from '../../src/client/engine/physics/original-mine-return-link';
+import {verifyOriginalReturnRoom} from '../../src/client/engine/physics/original-return-room';
 type P={east:number;north:number;height:number};
 
 test('a player walks from the previously accepted first mine bed and claims the authentic old pickaxe',async({page,context})=>{
- test.setTimeout(360000);
+ const returnToSurface=process.env.UW4_FIRST_MINE_PUMP_SURFACE==='1';
+ test.setTimeout(returnToSurface?540000:360000);
  const continueToSecondShaft=process.env.UW4_FIRST_MINE_PICKAXE_TRAVEL==='1';
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const url=new URL(process.env.JA02_BASE_URL!),cookie=process.env.UW4_SECOND_SHAFT_TEST_COOKIE!;
@@ -190,6 +194,24 @@ test('a player walks from the previously accepted first mine bed and claims the 
      await expect(button).toContainText('确认受理抵达');await button.click();
      await expect.poll(async()=>{const x=await read();return x?.domain===mine&&x.rev===out.lower.rev+1&&x.ready&&x.pose.grounded&&Math.abs(x.pose.height-out.upper.pose.height)<.12;},{timeout:45000}).toBe(true);
      out.returned=await read();await page.screenshot({path:resolve(dir,'original-pump-guest-returned-to-upper-shaft.png')});
+     if(returnToSurface){
+      for(const point of aims.slice(0,-1).reverse())await walk(point);
+      const raw=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
+      const room=await verifyOriginalReturnRoom(Uint8Array.from(raw).buffer);
+      for(const p of createOriginalMineReturnLink(room,'survey').waypoints.slice(1))await walk(p);
+      const rawShaft=await readFile('public'+originalFirstShaftManifestPin.uri);
+      const {geometry}=await verifyOriginalFirstShaftManifest(Uint8Array.from(rawShaft).buffer);
+      const target=geometry.shaft.domainId,floor=geometry.shaft.height;
+      const offered=async()=>(await read())?.offers.find((a:any)=>a.kind==='return-shaft'&&a.target===target)?.mode;
+      await expect.poll(offered,{timeout:20000}).toMatch(/^(call|board)$/);
+      if(await offered()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}
+      await expect.poll(offered,{timeout:40000}).toBe('board');
+      await expect(button).toContainText('乘坐升降笼');await button.click();
+      await expect.poll(async()=>(await read())?.arrival,{timeout:45000}).toBe('return-shaft');
+      await expect(button).toContainText('确认受理抵达');await button.click();
+      await expect.poll(async()=>{const x=await read();return x?.domain===target&&x.rev===out.returned.rev+1&&x.ready&&x.pose.grounded&&Math.abs(x.pose.height-floor)<.12;},{timeout:45000}).toBe(true);
+      out.surface=await read();await page.screenshot({path:resolve(dir,'original-pump-guest-returned-to-surface.png')});
+     }
     }
 
    }
