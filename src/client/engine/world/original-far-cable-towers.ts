@@ -33,6 +33,7 @@ export function createOriginalFarCableTowers(world:Entity,pool:Pool,error:(e:unk
           finally{pool.release(key);}
         };
         entity=entry.instantiate(key.assetId);
+        entity.name=key.assetId;
         world.addChild(entity);
       }).catch(e=>{
         if(task.signal.aborted||pending!==task)return;

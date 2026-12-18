@@ -9,7 +9,7 @@ function fixture(){
  const loads:{signal:AbortSignal;done:(v:unknown)=>void;fail:(e:Error)=>void}[]=[];
  const errors:unknown[]=[];
  const entry={instantiate:()=>{makes++;return {};}};
- const world={addChild:()=>{adds++;}};
+ const world={addChild:(entity:{name:string})=>{assert.equal(entity.name,'original-front-cable-far');adds++;}};
  const pool={
    load:(key:unknown,{signal}:{signal:AbortSignal})=>{
     assert.deepEqual((key as {verifiedPins:unknown[]}).verifiedPins,[originalFarCableTowerPin]);
