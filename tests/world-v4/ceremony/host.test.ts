@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Color as PlayCanvasColor } from 'playcanvas';
+import { Application, BLENDMODE_ONE, BLENDMODE_SRC_ALPHA, Color as PlayCanvasColor, Entity, NullGraphicsDevice } from 'playcanvas';
 import { Color as ThreeColor } from 'three';
 import { playTowerBell } from '../../../tools/voxel-tavern/tower-chime';
 import { createCeremonyFireworks, linearizeThreeSrgbChannels } from '../../../src/client/engine/world/ceremony/fireworks';
@@ -8,6 +8,9 @@ import {
   ceremonyBellCue, daysUntilTownOpening, openingBoardText, originalCeremonyLabelSpecs, originalTowerBellWorldPosition,
 } from '../../../src/client/engine/world/ceremony/host';
 import { createCeremonyTimeline } from '../../../src/client/engine/world/ceremony/timeline';
+import { estimateFinalePeak, makeFinaleLayerBursts } from '../../../src/client/engine/world/ceremony/finale-layers';
+import { createFinaleAudio } from '../../../src/client/engine/world/ceremony/finale-audio';
+import { ceremonyCueOffsets, makeCeremonyScores, showPointLimit } from '../../../tools/voxel-tavern/town-blockout/celebration-fireworks-score';
 
 const beijing = (year: number, month: number, day: number, hour = 0, minute = 0, second = 0) =>
   Date.UTC(year, month - 1, day, hour - 8, minute, second);
@@ -20,6 +23,28 @@ test('PlayCanvas fireworks colors match the original Three.js sRGB-hex linear ch
     assert.ok(Math.abs(playcanvas.g - three.g) < 1e-7, `${hex} green`);
     assert.ok(Math.abs(playcanvas.b - three.b) < 1e-7, `${hex} blue`);
   }
+});
+
+test('soft sprite shader uses SRC_ALPHA plus ONE so halo/core alpha reaches the framebuffer blend', () => {
+  const canvas = { width: 64, height: 64, style: {}, addEventListener() {}, removeEventListener() {},
+    getBoundingClientRect() { return { width: 64, height: 64, left: 0, top: 0 }; } } as unknown as HTMLCanvasElement;
+  const device = new NullGraphicsDevice(canvas);
+  Object.defineProperty(device, 'isWebGL2', { value: true });
+  const app = new Application(canvas, { graphicsDevice: device });
+  const root = new Entity('ceremony-blend-test'); app.root.addChild(root);
+  const fireworks = createCeremonyFireworks(app, () => 15, () => undefined, root);
+  try {
+    const spriteRoot = root.findByName('luna-ceremony-fireworks') as Entity | null;
+    assert(spriteRoot?.render);
+    const material = spriteRoot!.render!.meshInstances[0]!.material;
+    assert(material);
+    const state = material.blendState;
+    assert.equal(state.blend, true);
+    assert.equal(state.colorSrcFactor, BLENDMODE_SRC_ALPHA);
+    assert.equal(state.colorDstFactor, BLENDMODE_ONE);
+    assert.equal(state.alphaSrcFactor, BLENDMODE_SRC_ALPHA);
+    assert.equal(state.alphaDstFactor, BLENDMODE_ONE);
+  } finally { fireworks.destroy(); app.destroy(); }
 });
 
 test('opening board follows Beijing calendar boundaries and preserves original wording', () => {
@@ -69,7 +94,7 @@ test('authored midnight show scores start once per client and respect visibility
   assert.ok(drawn.every(count => count > 0 && count % 6 === 0));
   show.draw(at + 2_000, true); // reuse the shared vectors after rocket -> burst transition
   assert.ok(drawn.length > 1);
-  show.draw(at + 30_100, false);
+  show.draw(at + 36_100, false); // the new gold-rain afterglow owns a bounded tail beyond the 3.6 score
   assert.equal(show.activeTracks(), 0);
   show.destroy();
 });
@@ -92,6 +117,74 @@ test('the complete show reuses bounded line storage across rockets, echoes and t
   }
   assert(framesWithBurst>100&&frameMax>100);
   assert.equal(show.activeTracks(),0);show.destroy();
+});
+
+test('four spatial finale layers coexist around the plaza under the shared 26k point cap', () => {
+  const ground = (east: number, north: number) => 12 + ((Math.round(east + north) % 5) + 5) % 5;
+  const first = makeFinaleLayerBursts(ground), second = makeFinaleLayerBursts(ground);
+  assert.deepEqual(first, second, 'identical seed/time input must produce byte-stable event data');
+  assert.deepEqual(new Set(first.bursts.map(burst => burst.layer)),
+    new Set(['fountain', 'roof-fan', 'sky-flower', 'mountain-willow']));
+  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 48).length, 40,
+    'each even opposing broad-shell cue creates paired delayed micro-shells for second-stage fragmentation');
+  assert.equal(first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120).length, 160,
+    'each high-shell beat must fire a four-spoke volley and sustain a rotating 360° canopy');
+  const heroShells = first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120);
+  assert(heroShells.every(burst => Math.hypot(burst.x - 224, burst.z + 188) >= 57),
+    'large flowers must clear the plaza clocktower wings instead of hiding behind its silhouette');
+  assert(heroShells.filter(burst => ['#ff354b', '#ffb52e', '#ff6a32', '#ffd15b', '#e89135'].includes(burst.outer)).length >
+    heroShells.length / 2, 'warm vermilion and gold must dominate the hero-shell canopy');
+  const launchById = new Map(first.launchPoints.map(point => [point.id, point]));
+  assert(first.bursts.every(burst => launchById.get(burst.launchId)!.y < burst.y),
+    'each layer must visibly rise from its world-space launch point before bursting');
+  const eyeLevelFlowerAngles = first.bursts.filter(burst => burst.layer === 'sky-flower' && burst.sparks === 120)
+    .map(burst => Math.atan2(burst.y - 13.7, Math.hypot(burst.x - 224, burst.z + 188)) * 180 / Math.PI);
+  assert(eyeLevelFlowerAngles.every(angle => angle >= 20 && angle <= 30),
+    `high-shell centers must remain in natural eye-level FOV; got ${eyeLevelFlowerAngles.join(',')}`);
+  const authored = makeCeremonyScores(ground);
+  const scores = {
+    ...authored.scores,
+    'fireworks-main': {
+      ...authored.scores['fireworks-main'], duration: 35,
+      launchPoints: [...authored.scores['fireworks-main'].launchPoints, ...first.launchPoints],
+      bursts: [...authored.scores['fireworks-main'].bursts, ...first.bursts],
+    },
+  } as Parameters<typeof estimateFinalePeak>[0];
+  const peak = estimateFinalePeak(scores);
+  assert(peak.points <= showPointLimit, `measured peak ${peak.points} > ${showPointLimit}`);
+  assert(peak.blooms >= 20, 'the climax should visibly overlap the four layers');
+  const activeAtClimax = first.bursts.filter(burst => {
+    const start = burst.time + ceremonyCueOffsets['fireworks-main'];
+    return start <= 16 && start + burst.lifetime > 16;
+  });
+  assert.deepEqual(new Set(activeAtClimax.map(burst => burst.layer)),
+    new Set(['fountain', 'roof-fan', 'sky-flower', 'mountain-willow']));
+  assert(first.launchPoints.every(point => [point.x, point.y, point.z].every(Number.isFinite)));
+});
+
+test('spatial crackle bus waits for a running gesture context and bounds panned burst voices', () => {
+  const pans: number[] = [], started: number[] = [];
+  const param = () => ({ value: 0, setValueAtTime(value: number) { this.value = value; },
+    setTargetAtTime(value: number) { this.value = value; }, exponentialRampToValueAtTime(value: number) { this.value = value; } });
+  const node = () => ({ connect() { return this; }, disconnect() {}, gain: param(), pan: param(), Q: param(), frequency: param(),
+    threshold: param(), knee: param(), ratio: param(), attack: param(), release: param(),
+    start(at: number) { started.push(at); }, stop() {}, onended: null as (() => void) | null, buffer: null as AudioBuffer | null, loop: false });
+  const context = { state: 'suspended', currentTime: 100, sampleRate: 8_000, destination: {},
+    createDynamicsCompressor: node, createGain: node, createBiquadFilter: node,
+    createStereoPanner() { const p = node(); const set = p.pan.setValueAtTime.bind(p.pan); p.pan.setValueAtTime = (v: number) => { pans.push(v); set(v); }; return p; },
+    createBuffer(_channels: number, length: number) { const data = new Float32Array(length); return { getChannelData: () => data } as unknown as AudioBuffer; },
+    createBufferSource: node } as unknown as AudioContext;
+  const bus = createFinaleAudio(() => context);
+  const events = Array.from({ length: 10 }, (_, i) => ({ at: .01, distance: 20, pan: i / 9 * 2 - 1,
+    seed: i, layer: 'fountain' as const }));
+  bus.play(events);
+  assert.equal(started.length, 0, 'autoplay must remain gesture-gated');
+  (context as unknown as { state: string }).state = 'running';
+  bus.play(events);
+  assert.equal(started.length, 6, 'burst scheduler caps starts per 100 ms');
+  assert.equal(bus.activeVoices, 6);
+  assert.deepEqual(pans, events.slice(0, 6).map(event => event.pan));
+  bus.destroy(); assert.equal(bus.activeVoices, 0);
 });
 test('restores the original four two-sided couplet pairs and tower board transforms', () => {
   const specs = originalCeremonyLabelSpecs();
