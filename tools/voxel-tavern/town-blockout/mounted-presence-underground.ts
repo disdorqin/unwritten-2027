@@ -242,7 +242,12 @@ export function createMountedPresenceUnderground(options:Readonly<{
    supportsPump:(c,r)=>{
     if(r==='strike-blockage'&&!inventory.inventory(c.principalId)?.pickaxe)return false;
     const installed=withFoot({domainId:c.domainId,...c.foot},()=>{host.mounted.sync();return host.deepHost.mounted?.pumpStats();});
-    return installed?.mountKind==='ready'&&distance(c.foot,pumpHouseActionFootAt(pumpSite,r))<=1.45&&canSee(c,pumpHouseAimAt(pumpSite,r),3,r==='strike-blockage'?'pump-blockage-stones':r==='reset-lever'?'pump-reset-iron-lever':undefined);
+    // The player's ray may first hit the lid's own front surface, before
+    // its registered center. Match that exact live mesh as we do for the
+    // blockage and lever; intervening geometry must still deny the action.
+    const target=r==='open-cover'?'pump-removable-maintenance-lid':
+     r==='strike-blockage'?'pump-blockage-stones':r==='reset-lever'?'pump-reset-iron-lever':undefined;
+    return installed?.mountKind==='ready'&&distance(c.foot,pumpHouseActionFootAt(pumpSite,r))<=1.45&&canSee(c,pumpHouseAimAt(pumpSite,r),3,target);
    },
    piers:c=>withFoot({domainId:c.domainId,...c.foot},()=>{host.mounted.sync();return host.deepHost.mounted?.ferryPiers();}),
    supports:p=>supportsStep(secondMineDomainId,p,p)
