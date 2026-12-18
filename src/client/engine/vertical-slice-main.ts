@@ -329,7 +329,8 @@ async function main(): Promise<void> {
   let disposeHost: (() => void) | undefined;
   try {
     const params = new URLSearchParams(location.search);
-    const mineRockProof=params.get('daotMineRock')==='on'&&['127.0.0.1','[::1]','localhost'].includes(location.hostname);
+    const localMineRockMode=['127.0.0.1','[::1]','localhost'].includes(location.hostname)?params.get('daotMineRock'):null;
+    let mineRockProof=localMineRockMode==='on';
     // Q2 measured the real desktop entry with covered startup (893f5da24).
     // Default only this startup path in the candidate; keep mobile and portal
     // prewarm explicitly opt-in until their own route/device evidence passes.
@@ -1664,6 +1665,10 @@ async function main(): Promise<void> {
     host.deferCleanup(() => remotes.clear());
     const debugSlice=Object.assign(state,{get x01Scene(){return {diagnostics:missionScene.diagnostics(),lease:!!missionScene.lease(presence.spaceMissionPresentation),camera:{...camera.getPosition()}};}});
     Object.defineProperties(debugSlice,{groundTrace:{get:()=>groundTrace.slice()},worldGroundReady:{get:()=>worldGroundReady},groundingMode:{get:()=>groundingMode},streamedDomain:{get:()=>streamedDomain},pendingWorkset:{get:()=>state.domainWorksets.pending}});
+    // Same-visit A/B keeps the real guest transport ticket and light rig unchanged.
+    if(localMineRockMode==='proof')Object.defineProperty(debugSlice,'daotSetMineRockProof',{
+      value:(on:boolean)=>{mineRockProof=on===true;},
+    });
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = debugSlice;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
       residency: ContainerRegistry['residencyDiagnostics'];
