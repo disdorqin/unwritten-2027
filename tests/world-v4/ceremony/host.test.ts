@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Color as PlayCanvasColor } from 'playcanvas';
+import { Application, BLENDMODE_ONE, BLENDMODE_SRC_ALPHA, Color as PlayCanvasColor, Entity, NullGraphicsDevice } from 'playcanvas';
 import { Color as ThreeColor } from 'three';
 import { playTowerBell } from '../../../tools/voxel-tavern/tower-chime';
 import { createCeremonyFireworks, linearizeThreeSrgbChannels } from '../../../src/client/engine/world/ceremony/fireworks';
@@ -20,6 +20,28 @@ test('PlayCanvas fireworks colors match the original Three.js sRGB-hex linear ch
     assert.ok(Math.abs(playcanvas.g - three.g) < 1e-7, `${hex} green`);
     assert.ok(Math.abs(playcanvas.b - three.b) < 1e-7, `${hex} blue`);
   }
+});
+
+test('soft sprite shader uses SRC_ALPHA plus ONE so halo/core alpha reaches the framebuffer blend', () => {
+  const canvas = { width: 64, height: 64, style: {}, addEventListener() {}, removeEventListener() {},
+    getBoundingClientRect() { return { width: 64, height: 64, left: 0, top: 0 }; } } as unknown as HTMLCanvasElement;
+  const device = new NullGraphicsDevice(canvas);
+  Object.defineProperty(device, 'isWebGL2', { value: true });
+  const app = new Application(canvas, { graphicsDevice: device });
+  const root = new Entity('ceremony-blend-test'); app.root.addChild(root);
+  const fireworks = createCeremonyFireworks(app, () => 15, () => undefined, root);
+  try {
+    const spriteRoot = root.findByName('luna-ceremony-fireworks') as Entity | null;
+    assert(spriteRoot?.render);
+    const material = spriteRoot!.render!.meshInstances[0]!.material;
+    assert(material);
+    const state = material.blendState;
+    assert.equal(state.blend, true);
+    assert.equal(state.colorSrcFactor, BLENDMODE_SRC_ALPHA);
+    assert.equal(state.colorDstFactor, BLENDMODE_ONE);
+    assert.equal(state.alphaSrcFactor, BLENDMODE_SRC_ALPHA);
+    assert.equal(state.alphaDstFactor, BLENDMODE_ONE);
+  } finally { fireworks.destroy(); app.destroy(); }
 });
 
 test('opening board follows Beijing calendar boundaries and preserves original wording', () => {

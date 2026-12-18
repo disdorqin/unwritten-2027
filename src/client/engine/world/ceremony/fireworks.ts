@@ -1,5 +1,5 @@
 import {
-  BLEND_ADDITIVE, CULLFACE_NONE, Color, Entity, Mesh, MeshInstance,
+  BLEND_ADDITIVEALPHA, CULLFACE_NONE, Color, Entity, Mesh, MeshInstance,
   PRIMITIVE_TRIANGLES, SEMANTIC_ATTR1, SEMANTIC_COLOR, SEMANTIC_POSITION, ShaderMaterial,
   type Application, type Entity as PcEntity,
 } from 'playcanvas';
@@ -93,7 +93,10 @@ function createPointSpriteBatch(app: Application, parent: PcEntity) {
   mesh.setVertexStream(SEMANTIC_ATTR1, styles, 3, maxVertices); mesh.setIndices(indices, maxIndices);
   mesh.update(PRIMITIVE_TRIANGLES, false);
   const material = new ShaderMaterial(spriteShader);
-  material.blendType = BLEND_ADDITIVE; material.depthWrite = false; material.cull = CULLFACE_NONE;
+  // The fragment shader attenuates alpha for the soft halo/core. ONE+ONE
+  // ignores that alpha and makes every sprite's transparent corner add full RGB.
+  // SRC_ALPHA+ONE honors the authored falloff; do not premultiply RGB as well.
+  material.blendType = BLEND_ADDITIVEALPHA; material.depthWrite = false; material.cull = CULLFACE_NONE;
   const viewport = new Float32Array([app.graphicsDevice.width, app.graphicsDevice.height]);
   material.setParameter('viewportSize', viewport); material.update();
   const entity = new Entity('luna-ceremony-fireworks');
