@@ -139,6 +139,40 @@ test('a player walks from the previously accepted first mine bed and claims the 
    expect(stardust).toEqual([{held:true,stardust:2}]);
    out.stardustOwned=stardust[0];out.stardustAfter=await read();
    await page.screenshot({path:resolve(dir,'original-star-dust-picked-up.png')});
+   if(process.env.UW4_FIRST_MINE_WATERLINE_COMBAT==='1'){
+    const actors=()=>page.evaluate(()=>((window as any).__uw4Slice.presence.originalSnakeViews)
+      .map((x:any)=>({id:String(x.id),east:Number(x.east),north:Number(x.north),hits:Number(x.hits),phase:String(x.phase)}))) as
+     Promise<Array<{id:string;east:number;north:number;hits:number;phase:string}>>;
+    const encounter=await actors();
+    expect(encounter).toHaveLength(28);
+    const id='mine1/90-D-01/1';
+    out.waterlineCombat={first:encounter.find(a=>a.id===id),receipt:[]};
+    expect(out.waterlineCombat.first).toMatchObject({id,hits:1});
+    for(let i=0;i<8;i++){
+     const a=(await actors()).find(s=>s.id===id)!;if(!a.hits)break;
+     const p=(await read())!.pose,dist=Math.hypot(p.east-a.east,p.north-a.north);
+     if(dist>1.85){
+      // Walk a near-side approach using the live capsule, never move the
+      // actual guest with the probe or override a combat or sight decision.
+      const approach={east:a.east+(p.east-a.east)*1.54/dist,north:a.north+(p.north-a.north)*1.54/dist,height:p.height};
+      const path=await planOriginalPumpWalk(page,approach,.18);
+      if(path.length)for(const q of path)await walk(q,.085);
+     }
+     const before=(await actors()).find(s=>s.id===id)!;if(!before.hits)break;
+     await faceOre({...before,height:-91});
+     if(!(await button.textContent())?.includes('挥镐击退岩蛇')){
+      await new Promise(resolve=>setTimeout(resolve,250));continue;
+     }
+     const file=i===0?'original-waterline-snake-offer.png':undefined;
+     if(file)await page.screenshot({path:resolve(dir,file)});
+     await page.keyboard.press('e');
+     await new Promise(resolve=>setTimeout(resolve,700));
+     out.waterlineCombat.receipt.push((await actors()).find(s=>s.id===id));
+    }
+    out.waterlineCombat.final=(await actors()).find(s=>s.id===id);
+    expect(out.waterlineCombat.final).toMatchObject({phase:'defeated',hits:0});
+    expect((await actors()).filter(a=>a.hits===0).length).toBeGreaterThanOrEqual(1);
+   }
   }
   if(continueToSecondShaft){
    const aims=prepareDeepMineAims();
