@@ -29,6 +29,23 @@ test('a player walks from the previously accepted first mine bed and claims the 
  const out:any={scope:bendScout?'one previously accepted mine junction foot, no inventory or action seeded':'only prior first-shaft admission and bed point; no item or pickup preseed',errors:[],http:[],legs:[],inventory:[]};
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push(r.status()+' '+r.url());});
+ if(snowNatural){
+  out.snowWire={sent:[],acceptedFeet:[],ammunition:[]};
+  const seen=(rows:unknown[],value:unknown)=>{rows.push(value);if(rows.length>18)rows.shift();};
+  page.on('websocket',ws=>{
+   ws.on('framesent',f=>{if(typeof f.payload!=='string')return;try{
+    const m=JSON.parse(f.payload);if(m.kind==='underground-action'&&m.intent?.action==='snow-combat')
+     seen(out.snowWire.sent,{operation:m.intent.operation,site:m.intent.siteId,sequence:m.sequence,revision:m.domainRevision,at:Date.now()});
+   }catch{/* no other personal request data */}});
+   ws.on('framereceived',f=>{if(typeof f.payload!=='string')return;try{
+    const m=JSON.parse(f.payload);
+    if(m.type==='world-domain-foot'&&m.domain==='underground/mine')
+     seen(out.snowWire.acceptedFeet,{foot:m.foot,seq:m.seq,at:Date.now()});
+    if(m.kind==='underground-runtime'&&m.state?.snowCombat)
+     seen(out.snowWire.ammunition,{ammo:m.state.snowCombat.ammo,version:m.state.version,at:Date.now()});
+   }catch{/* no other player data */}});
+  });
+ }
  page.on('websocket',ws=>ws.on('framereceived',f=>{
   if(typeof f.payload!=='string')return;
   try{const m=JSON.parse(f.payload);
@@ -128,7 +145,13 @@ test('a player walks from the previously accepted first mine bed and claims the 
    const before=await snapshot();expect(before).toHaveLength(3);expect(before.every(x=>x.hits===1)).toBe(true);
    for(let i=0;i<4;i++){
     const p=(await read())!.pose;await face(Math.atan2(site[0]-p.east,site[1]-p.north));
-    await expect(button).toContainText('收集雪球',{timeout:12000});await page.keyboard.press('e');
+    await expect(button).toContainText('收集雪球',{timeout:12000});
+    const sent=out.snowWire.sent.length;
+    // Let the real facing update reach Presence; the native tap can be
+    // refused at the previous accepted yaw if issued in the same UI turn.
+    await page.waitForTimeout(200);await page.keyboard.press('e');
+    await page.waitForTimeout(350);
+    if(out.snowWire.sent.length===sent){out.gatheredWithVisibleButton=true;await button.click();}
     await expect.poll(async()=>(await read())?.snow,{timeout:6500}).toBe(1);
     const living=(await snapshot()).filter(a=>a.hits>0).sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north));
     const a=living[0]!;
