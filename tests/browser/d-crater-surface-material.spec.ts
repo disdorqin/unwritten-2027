@@ -58,6 +58,14 @@ test('ordinary crater return draws the original packed normal and RGB data witho
  try{
   await expect.poll(async()=>{receipt=await collect();return !!receipt;},{timeout:36000}).toBe(true);
   expect(receipt!.results.every(x=>x.sampled>200&&x.bad===0&&x.normalized)).toBe(true);
+  // The foot and first tile can be ready while the visible crater wall is
+  // still being streamed. Wait for the real neighbouring owners for the photo.
+  await expect.poll(()=>page.evaluate(()=>{
+   const s=(window as any).__uw4Slice;
+   return ['0:-1','0:0','-1:-1'].every(cell=>
+    !!s.loader.getSlot('original-west/q1-crater/'+cell)?.mounted?.roots.length);
+  }),{timeout:45000}).toBe(true);
+  await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   expect(errors).toEqual([]);expect(http).toEqual([]);
  }finally{
   observation=await page.evaluate(()=>{const x=(window as any).__uw4Slice;
