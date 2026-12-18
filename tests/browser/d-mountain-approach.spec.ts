@@ -254,7 +254,19 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   }
   let deckRequested=false;
   if(dockCookie){
-   const deckGate=new Promise<void>(done=>{releaseDeck=done;});
+   await page.addInitScript(()=>{
+    const w=window as any,list:unknown[]=[];w.__dockRestorePhases=list;let previous='';
+    const rc=()=>{
+     const s=w.__uw4Slice,p=s?.sim.pose;
+     if(p&&s.presence.restoredWorldFoot?.height===26){
+      const row={h:Math.round(p.height*100)/100,grounded:p.grounded,ready:!!s.worldGroundReady,deck:s.loader.getSlot('original-front-base-dock')?.state??null};
+      const key=JSON.stringify(row);if(key!==previous){list.push(row);previous=key;}
+     }
+     if(performance.now()<45000&&list.length<500)requestAnimationFrame(rc);
+    };
+    requestAnimationFrame(rc);
+   });
+   const deckGate=new Promise<void>(done=>{releaseDeck=()=>done();});
    await page.route('**/original-front-base-dock-r1/deck.glb*',async route=>{
     deckRequested=true;await deckGate;await route.continue();
    });
@@ -276,7 +288,17 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    expect(evidence.heldDeck.every((f:any)=>Math.abs(f.h-26)<.08),'accepted H26 must not fall while the deck arrives').toBe(true);
    releaseDeck?.();
    await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&Math.abs(x.pose.height-26)<.08);},{timeout:35000}).toBe(true);
-   await page.screenshot({path:resolve(dir,'station-dock-restored.png')});
+   evidence.beforeDockReload=await read();
+   await page.reload({waitUntil:'domcontentloaded'});
+   try{
+    await expect.poll(async()=>{const x=await read();return !!(x?.worldGroundReady&&x.pose.grounded&&!x.cover&&x.status==='connected'&&x.restoreJoin?.restored);},{timeout:45000}).toBe(true);
+    evidence.afterDockReload=await read();
+    await page.screenshot({path:resolve(dir,'station-dock-restored.png')});
+    expect(evidence.afterDockReload.restoredWorldFoot?.height).toBe(26);
+    expect(Math.abs(evidence.afterDockReload.pose.height-26)).toBeLessThan(.08);
+    expect(Math.hypot(evidence.afterDockReload.pose.east-522.42,evidence.afterDockReload.pose.north-355.47)).toBeLessThan(.12);
+   }finally{evidence.reconnectPhases=await page.evaluate(()=>(window as any).__dockRestorePhases??[]).catch(()=>[]);}
+   expect(evidence.reconnectPhases.every((f:any)=>!f.ready||Math.abs(f.h-26)<.08),'post-reload H26 must not drop after readiness').toBe(true);
    expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
    return;
   }
