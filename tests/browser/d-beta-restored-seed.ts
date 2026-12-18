@@ -50,7 +50,9 @@ try{
   assert(height!==undefined&&Number.isFinite(height)&&(dock?height===26:Math.abs(height-9.15)<.6),'pinned ridge support at diagnostic checkpoint');
   foot={east,north,height,yaw:0};
  }
- assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:surveyCorner?'mountain':'town',revision:surveyReturn?2:surveyCorner?1:0,foot}));
+ // The after-seam fixture is a fresh isolated visitor at the audited
+ // town foot, not a replay of someone else's authenticated transfer.
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:surveyCorner?'mountain':'town',revision:surveyCorner?1:0,foot}));
  ledger.release(binding.principal,owner);
  console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}
