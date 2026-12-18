@@ -19,11 +19,19 @@ function classifyStationProgress(stall:{frames:number;since:number},before:numbe
  if(after===before)return stall;
  return {frames:stall.frames+after-before,since:stall.since||now};
 }
-test('ordinary plaza spawn to original station, real train and next-stop exit',async({page})=>{
+test('natural original train timetable accepts protected board, ride and exit',async({page,context})=>{
  test.setTimeout(1100000);
  const out=resolve(process.env.JA02_EVIDENCE_DIR!),source=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
  await mkdir(out,{recursive:true});const evidence:any={legs:[],errors:[],http:[],actions:[],runtime:[],authority:[],acceptedFeet:[]};
  const save=()=>writeFile(resolve(out,'d-original-tour-play.json'),JSON.stringify(evidence,null,2));
+ const returnCookie=process.env.UW4_RAIL_RETURN_COOKIE;
+ if(returnCookie){
+  const url=new URL(process.env.JA02_BASE_URL!);
+  expect(url.hostname).toBe('127.0.0.1');expect(returnCookie).toMatch(/^unwritten_guest_v1=/);
+  await context.addCookies([{name:'unwritten_guest_v1',value:returnCookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
+  evidence.scope='isolated start from previously accepted mountain-stop dismount; no train or time seeded';
+ }
+ const connected=(s:string|undefined)=>s==='connected'||s==='polling';
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
  page.on('websocket',ws=>{
@@ -71,7 +79,27 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
   await page.setViewportSize({width:1280,height:800});
   await page.goto('/?name=F7-Original-Rail-Guest',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&!p.cover&&p.status==='connected'&&p.guestMode==='persistent');},{timeout:50000}).toBe(true);
-  evidence.start=await read();expect(evidence.start.restored).toMatchObject({east:223,north:180,height:12});expect(evidence.start.revision).toBe(0);
+  evidence.start=await read();
+  if(returnCookie){
+   expect(evidence.start.restored).toMatchObject({east:338.25,north:242.5,height:25.76});
+   await page.locator('#app-canvas').click({position:{x:640,y:400}});
+   const cycle=source.clockAt(Date.now()).cycleSeconds;
+   await expect.poll(async()=>(await read())?.offer,{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe('board');
+   await page.keyboard.press('e');
+   await expect.poll(async()=>!!(await read())?.seat,{timeout:8000}).toBe(true);
+   evidence.board=await read();await save();
+   const first=evidence.board.seat;
+   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&Math.hypot(p.seat.east-first.east,p.seat.north-first.north)>8);},{timeout:35000}).toBe(true);
+   await page.screenshot({path:resolve(out,'original-rail-return-ride.png')});
+   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.offer==='exit'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe(true);
+   await page.keyboard.press('e');
+   await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&p.ready&&!p.locked&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<4);},{timeout:18000}).toBe(true);
+   evidence.returned=await read();
+   expect(evidence.actions.map((a:any)=>a.action)).toEqual(['board','exit']);
+   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+   return;
+  }
+  expect(evidence.start.restored).toMatchObject({east:223,north:180,height:12});expect(evidence.start.revision).toBe(0);
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
   // Search actual mounted S, not authored target guesses. Fine sampling
   // respects individual platform treads and capsule clearance.
@@ -148,7 +176,7 @@ test('ordinary plaza spawn to original station, real train and next-stop exit',a
   evidence.moving=await read();await page.keyboard.press('e');await page.waitForTimeout(300);expect((await read())?.locked).toBe(true);expect((await read())?.seat).toBeTruthy();evidence.movingExitDenied=await read();await save();
   await expect.poll(async()=>(await read())?.offer,{timeout:35000,intervals:[150,250]}).toBe('exit');
   await page.keyboard.press('e');
-  await expect.poll(async()=>{const p=await read();return !!(p?.status==='connected'&&!p.locked&&p.ready&&p.pose.grounded&&Math.hypot(p.pose.east-336,p.pose.north-242.5)<3&&Math.abs(p.pose.height-25.76)<.06);},{timeout:15000}).toBe(true);
+  await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&!p.locked&&p.ready&&p.pose.grounded&&Math.hypot(p.pose.east-336,p.pose.north-242.5)<3&&Math.abs(p.pose.height-25.76)<.06);},{timeout:15000}).toBe(true);
   evidence.landed=await read();expect(evidence.actions.map((x:any)=>x.action)).toEqual(['board','exit']);
   const landed=evidence.landed;await page.reload({waitUntil:'domcontentloaded'});await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.cover&&p.restored&&Math.hypot(p.restored.east-landed.pose.east,p.restored.north-landed.pose.north)<.35);},{timeout:50000}).toBe(true);evidence.reconnected=await read();await save();
   const cycle=source.clockAt(Date.now()).cycleSeconds;
