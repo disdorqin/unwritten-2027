@@ -412,10 +412,55 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     { east: door[0], north: door[1] - 6 }, // move across the stair frontage while still on clear ground
     { east: inside[0], north: inside[1] }, // ascend the captured treads and cross the real door gap
   ];
+  // Opt-in route evidence on ordinary player feet. No diagnostic camera,
+  // teleport, clock spoof, or borrowed saved guest.
+  const daotProofRows: unknown[] = [];
+  const daotTavernFrame = async (label: string) => {
+    if (process.env.DAOT_TAVERN_ROUTE_PROOF !== '1') return;
+    const sample = await pageA.evaluate(() => {
+      const s = (window as any).__uw4Slice, app = s.host.app;
+      const cam = app.root.findComponents('camera').find((c: any) => c.enabled);
+      const scene = app.scene, sun = app.root.findByName('original-town-directional-key');
+      const pose = { ...s.sim.pose };
+      const floor = s.support.query({ east: pose.east, north: pose.north, heightH: pose.height + 0.5, maxDrop: 1 });
+      const clock = s.presence.townEnvironment;
+      const rgb = (color: any) => color ? [color.r, color.g, color.b] : null;
+      const culled = cam ? scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera) : null;
+      const visibleTavernMaterials = new Map<number, unknown>();
+      for (const draw of [...(culled?.opaque ?? []), ...(culled?.transparent ?? [])]) {
+        let owner = draw.node;
+        while (owner && !owner.name?.includes('tavern-captured')) owner = owner.parent;
+        const material = draw.material;
+        if (!owner || !material || visibleTavernMaterials.has(material.id)) continue;
+        visibleTavernMaterials.set(material.id, {
+          name: material.name, diffuse: rgb(material.diffuse), emissive: rgb(material.emissive),
+          emissiveIntensity: material.emissiveIntensity, blendType: material.blendType,
+          texture: material.diffuseMap ? { name: material.diffuseMap.name, size: [material.diffuseMap.width, material.diffuseMap.height] } : null,
+        });
+        if (visibleTavernMaterials.size >= 12) break;
+      }
+      const scope = s.loader.getSpatialScopeAt(s.presence.currentDomain, pose.east, pose.north, pose.height);
+      return { pose, support: floor?.canonicalId, room: floor?.roomId ?? null, domain: s.presence.currentDomain,
+        spatial: scope ? { roomId: scope.roomId, layerId: scope.layerId, domainId: scope.domainId } : null,
+        visibleTavernMaterials: [...visibleTavernMaterials.values()],
+        connected: s.presence.currentStatus, gate: s.startupViewGate, environment: s.townEnvironment,
+        clock: { epochMs: clock?.epochMs, dawnEpoch: clock?.dawnEpoch, weather: clock?.weather?.weather },
+        camera: cam ? { matrix: Array.from(cam.entity.getWorldTransform().data), fov: cam.fov, far: cam.farClip } : null,
+        lighting: { exposure: scene.exposure, ambient: rgb(scene.ambientLight), fog: { type: scene.fog.type,
+          color: rgb(scene.fog.color), start: scene.fog.start, end: scene.fog.end },
+          sun: sun ? { enabled: sun.enabled, intensity: sun.light?.intensity, color: rgb(sun.light?.color) } : null } };
+    });
+    await pageA.locator('#app-canvas').screenshot({ path: resolve(EVIDENCE, 'daot-natural-' + label + '.png') });
+    daotProofRows.push({ label, sample });
+    await writeFile(resolve(EVIDENCE, 'daot-natural-tavern-route.json'), JSON.stringify(daotProofRows, null, 2));
+  };
   const q2Clusters = await pageA.evaluate(() => (window as any).__uw4Slice.loader.pinnedQ2Diagnostics);
   expect(q2Clusters.some((c:any)=>c.staticBatchGroups>0)).toBe(true);
   const tavernLegs = [];
-  for (let i = 0; i < route.length; i++) tavernLegs.push(...await walkToPoint(route[i], `Q1 tavern waypoint ${i + 1}`, i < route.length - 1 ? 1 : 0.9));
+  for (let i = 0; i < route.length; i++) {
+    tavernLegs.push(...await walkToPoint(route[i], `Q1 tavern waypoint ${i + 1}`, i < route.length - 1 ? 1 : 0.9));
+    if (i === 1) await daotTavernFrame('tavern-outside');
+  }
   const tavernAt = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
     return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
@@ -424,6 +469,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   expect(tavernAt.support).toBeTruthy();
   expect(tavernAt.support).toContain('tavern-captured');
   expect(tavernAt.pose.north).toBeGreaterThan(q1TavernAnchors.anchors.door.pointENH[1] + 1.5);
+  await daotTavernFrame('tavern-inside');
   expect(Math.hypot(tavernAt.pose.east - plazaBeforeTavern.pose.east, tavernAt.pose.north - plazaBeforeTavern.pose.north)).toBeGreaterThan(50);
   // C independently verified this route against the captured original V/S.
   // Here the player follows it with actual keyboard input from the plaza;
@@ -439,7 +485,10 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
       expect(Math.abs(at.height - height), JSON.stringify({at,east,north,height})).toBeLessThan(0.08);
       await expect.poll(() => acceptedTownFeet.some(f => Math.hypot(f.east-at.east,f.north-at.north)<0.55 && Math.abs(f.height-height)<0.08), {timeout:5000}).toBe(true);
       upperEvidence.push({target:{east,north,height}, at, legs, authority:acceptedTownFeet.filter(f=>Math.hypot(f.east-at.east,f.north-at.north)<0.55&&Math.abs(f.height-height)<0.08).at(-1)});
-      if (height > 21) await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-upper.jpg'), type: 'jpeg', quality: 85 });
+      if (height > 21) {
+        await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-upper.jpg'), type: 'jpeg', quality: 85 });
+        await daotTavernFrame('tavern-upper');
+      }
     }
   } finally {
     await writeFile(resolve(EVIDENCE, 'g1-tavern-upper-authority.json'), JSON.stringify({sourceRun:sourceRoute.run, expected:upperRoute, completed:upperEvidence, lastPose:await pageA.evaluate(()=>({...((window as any).__uw4Slice.sim.pose)})), lastFeet:acceptedTownFeet.slice(-20)},null,2));
@@ -451,6 +500,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   const plazaReturned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   expect(plazaReturned.grounded).toBe(true);
   expect(Math.hypot(plazaReturned.east - plazaBeforeTavern.pose.east, plazaReturned.north - plazaBeforeTavern.pose.north)).toBeLessThan(5);
+  await daotTavernFrame('plaza-returned');
   await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-support.jpg'), type: 'jpeg', quality: 85 });
   await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
     verifiedAt: new Date().toISOString(), from: plazaBeforeTavern, target: tavernTarget, outboundLegs: tavernLegs,
