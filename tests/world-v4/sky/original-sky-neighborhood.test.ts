@@ -14,6 +14,17 @@ test('original annex retains every occupied shell and keeps the closed academy d
  assert.equal(new Set(list.map(i=>i.instanceId)).size,376);
  assert.equal(list.filter(i=>i.assetId.endsWith('.d-r5-aligned')).length,8);
  assert(registry.chunks.every(c=>!Object.hasOwn(c,'portals')));
+ // The shipping loader rejects a strict mount if a blocker is named as
+ // a floor owner. Every exact S pin, including the closed leaves, remains.
+ const pinned=new Map([...Object.values(registry.sharedAssets??{}),...registry.chunks.flatMap(c=>c.assets??[])].map(a=>[a.assetId,a]));
+ for(const a of pinned.values()){
+  const c=a.collision;
+  assert(c.sha256&&c.byteLength,'all physical roles retain their exact S pin');
+  const sidecar=JSON.parse(Buffer.from(await annex.supportBytes(c.uri)).toString('utf8'));
+  assert.equal(c.supportRequired,((sidecar.floors?.length??0)+(sidecar.surfaces?.length??0))>0,a.assetId);
+ }
+ assert.equal(pinned.get('uw.sky.academy.door-left')!.collision.supportRequired,false);
+ assert.equal(pinned.get('uw.sky.academy.decks')!.collision.supportRequired,true);
  const authority=await loadOriginalSkyEastSupport(west.supportBytes,undefined,true,{registry,read:annex.supportBytes});
  assert.equal(authority.sampled(134.87,32,750,.035),750);
  assert.equal(authority.sampled(224,94.5,750,.035),750);

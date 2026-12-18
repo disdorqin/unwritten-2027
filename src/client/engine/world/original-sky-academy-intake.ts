@@ -40,7 +40,8 @@ export function originalSkyAcademySelection(){
    throw Error('invalid original academy resource pin '+id);
   visualDependencies.set(v.uri,[{uri:v.uri,bytes:v.bytes,sha256:v.sha}]);
   return {assetId:id,kind:'fixed-static',revision:v.sha,visual:{materialFamily:'sky',lods:[{level:0,uri:v.uri,byteLength:v.bytes,sha256:v.sha}]},
-   collision:{uri:supportRoot+s.file,sha256:s.sha256,byteLength:s.bytes,supportRequired:true}};
+   collision:{uri:supportRoot+s.file,sha256:s.sha256,byteLength:s.bytes,
+    supportRequired:id==='uw.sky.academy.decks'||id.startsWith('uw.sky.annex.terrain-')}};
  };
  const chunks:CompiledRegistry['chunks']=[];
  for(const row of pack.terrain){
@@ -78,7 +79,9 @@ export function originalSkyAnnexNeighbourhoodSelection(){
   visualDependencies.set(v.uri,[v]);
   assets.set(id,{assetId:id,kind:'fixed-static',revision:v.sha256,
    visual:{materialFamily:'sky',lods:[{level:0,uri:v.uri,sha256:v.sha256,byteLength:v.bytes}]},
-   collision:{uri:neighbourhoodSupportRoot+s.file,sha256:s.sha256,byteLength:s.bytes,supportRequired:true}});
+   // Sidecar is still mandatory and verified for every door, shell and prop.
+   // Only the original aligned house assemblies own walkable floors.
+   collision:{uri:neighbourhoodSupportRoot+s.file,sha256:s.sha256,byteLength:s.bytes,supportRequired:id.endsWith('.d-r5-aligned')}});
  }
  if(assets.size!==62||neighbours.chunks.length!==4)throw Error('wrong original annex closure');
  const sharedProps=new Set(['uw.sky.vki.form_150','uw.sky.vki.table_small']);
