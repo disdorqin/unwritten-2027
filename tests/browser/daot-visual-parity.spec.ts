@@ -73,6 +73,69 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
       delete g.__daotFixedCamera;
     });
+    const proveLeftOcclusion = async () => {
+      const options = { path: resolve(out, 'left-window-occluded.png') };
+      const img = await page.locator('#app-canvas').screenshot(options);
+      const sample = (png: Buffer) => page.evaluate(async encoded => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:'image/png'}));
+        try{
+          const ctx=new OffscreenCanvas(bitmap.width,bitmap.height).getContext('2d')!;
+          ctx.drawImage(bitmap,0,0);
+          const {data}=ctx.getImageData(367,72,11,11);
+          return [0,1,2].map(c=>Array.from({length:121},(_,i)=>data[4*i+c]!).sort((a,b)=>a-b)[60]!);
+        }finally{bitmap.close();}
+      },png.toString('base64'));
+      const initial=await sample(img);
+      const candidates=await page.evaluate(()=>{
+        const w=window as any,app=w.__uw4Slice.host.app;
+        const cam=app.root.findComponents('camera').find((c:any)=>c.enabled);
+        const origin=cam.entity.getPosition(),point=cam.screenToWorld(372,77,1);
+        const d=point.sub(origin).normalize();
+        const results=new Map<any,number>();
+        for(const layer of app.scene.layers.layerList){
+          const culled=layer.getCulledInstances(cam.camera);
+          for(const mesh of [...culled.opaque,...culled.transparent]){
+            if(results.has(mesh)||!mesh.visible||!mesh.aabb)continue;
+            const {center,halfExtents:h}=mesh.aabb;
+            let a=0,b=11.7;
+            for(const k of ['x','y','z'] as const){
+              if(Math.abs(d[k])<1e-7){if(Math.abs(origin[k]-center[k])>h[k]){b=-1;break;}continue;}
+              const t0=(center[k]-h[k]-origin[k])/d[k], t1=(center[k]+h[k]-origin[k])/d[k];
+              a=Math.max(a,Math.min(t0,t1));b=Math.min(b,Math.max(t0,t1));
+            }
+            if(b>=a)results.set(mesh,a);
+          }
+        }
+        const ordered=[...results.entries()].sort((a,b)=>a[1]-b[1]);
+        w.__daotOcclusionRendered=ordered.map(([mesh])=>mesh);
+        return ordered.map(([mesh,entry],i)=>{
+          let n=mesh.node;const path:string[]=[];
+          while(n&&path.length<8){path.unshift(n.name);n=n.parent;}
+          return {i,entry,path:path.join('/'),material:mesh.material?.name,instanced:!!mesh.instancingData};
+        });
+      });
+      const findings=[];
+      try{
+        for(const item of candidates.slice(0,24)){
+          await page.evaluate(i=>{
+            const w=window as any;w.__daotOcclusionRendered[i].visible=false;
+          },item.i);
+          try{
+            const shot=await page.locator('#app-canvas').screenshot(),rgb=await sample(shot);
+            if(Math.max(...rgb.map((x,i)=>Math.abs(x-initial[i]!)))>20){
+              const image='left-window-without-'+item.i+'.png';
+              await writeFile(resolve(out,image),shot);findings.push({...item,rgb,image});
+            }
+          }finally{
+            await page.evaluate(i=>{(window as any).__daotOcclusionRendered[i].visible=true;},item.i);
+          }
+        }
+      }finally{
+        await page.evaluate(()=>{delete (window as any).__daotOcclusionRendered;});
+      }
+      await writeFile(resolve(out,'left-window-occlusion.json'),JSON.stringify({initial,candidates,findings},null,2));
+      expect(candidates.length).toBeGreaterThan(0);
+    };
     const ablateRightPane = async () => {
       const paneFrame = (enabled: boolean | null) => page.evaluate(async enabled => {
         const app = (window as any).__uw4Slice.host.app;
@@ -328,6 +391,7 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
           expect(camera.forest.some(f => f.enabled && f.draws > 0), 'Forest draws actually in the northward camera').toBe(true);
           expect([...new Set(forestResponses.filter(r => r.status === 200 && r.path.endsWith('-wide.glb')).map(r => r.path))].length).toBe(4);
         }
+        if (id === 'tavern-exterior' && process.env.DAOT_LEFT_OCCLUSION === '1') await proveLeftOcclusion();
         if (id === 'tavern-exterior' && process.env.DAOT_WINDOW_ABLATION === '1') await ablateRightPane();
       } finally {
         await releaseCamera();
