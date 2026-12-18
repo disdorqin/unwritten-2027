@@ -108,10 +108,20 @@ test('a visitor operates, releases and jams the original real pump; water opens 
    const end=Date.now()+10000;
    for(;;){
     const pose=(await read())!.pose,e=goal.east-pose.east,n=goal.north-pose.north,d=Math.hypot(e,n);
-    if(d<.22){out.capWalk.push(pose);break;}
+    if(d<.12){out.capWalk.push(pose);break;}
     if(Date.now()>end)throw Error('repair walk blocked: '+JSON.stringify({goal,pose}));
     await face(Math.atan2(e,n));await page.keyboard.down('w');
-    try{await page.waitForTimeout(Math.max(18,Math.min(160,d*155)));}finally{await page.keyboard.up('w');}
+    try{
+     // Stop on observed movement rather than crossing a narrow corner in
+     // one coarse key pulse; do not make a low-FPS frame a fake obstruction.
+     let best=d;const until=Date.now()+140;
+     do{
+      await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve())));
+      const p=(await read())!.pose,left=Math.hypot(goal.east-p.east,goal.north-p.north);
+      if(left<.12||left>best+.04)break;
+      best=Math.min(best,left);
+     }while(Date.now()<until);
+    }finally{await page.keyboard.up('w');}
    }
   }
   const pose=(await read())!.pose;
