@@ -2556,7 +2556,9 @@ async function main(): Promise<void> {
       frontSurveyRopes?.setVisible(showSurveyRopes);
       const towerEye=camera.getPosition();
       farCableTowers.update(showSurveyRopes&&farCableCells.every(([e,n])=>(towerEye.x-e)**2+(towerEye.z+n)**2>=150**2));
-      birthForest.update(originalHorizon&&worldGroundReady&&!recoveringAuthority&&!document.hidden,towerEye.x,-towerEye.z);
+      const earlyForest=originalTownActive&&state.startupViewGate==='released'&&!contextLost&&!pendingTransferDomain;
+      const allowForest=worldGroundReady&&!recoveringAuthority&&!document.hidden;
+      birthForest.update(allowForest&&(originalHorizon||earlyForest),towerEye.x,-towerEye.z,allowForest&&originalHorizon);
       reconcileTownBuilding('clock-face','clocktower',originalTownActive,originalTownClock.attach);
       reconcileTownBuilding('post-plaques','post-office',originalTownActive,originalPostPlaques.attach);
       originalTownClock.update(presence.townEnvironment?.epochMs);

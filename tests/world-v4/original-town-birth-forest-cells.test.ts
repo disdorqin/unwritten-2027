@@ -41,8 +41,12 @@ test('one tier per cell, far remains on detail failure, original boundaries and 
  const v=createOriginalTownBirthForestCells({addChild:(e:Root)=>{assert(!roots.has(e.name));roots.set(e.name,e);}} as unknown as Args[0],
    pool as unknown as Args[1],()=>{errors++;},()=>now);
  const focus='original-town-forest-1-2-',visible=()=>[...roots.values()].filter(e=>e.name.startsWith(focus)&&e.enabled).map(e=>e.name);
+ v.update(true,223,210,false);assert.equal(loads.length,1);
+ assert.equal(loads[0]!.id,focus+'far');
+ v.update(true,223,210,false);assert.equal(loads.length,1);
+ loads[0]!.done();await next();assert.deepEqual(visible(),[]);
  v.update(true,223,210);assert.equal(loads.length,4);
- loads.forEach(l=>l.done());await next();assert.deepEqual(visible(),[focus+'far']);
+ loads.slice(1).forEach(l=>l.done());await next();assert.deepEqual(visible(),[focus+'far']);
  v.update(true,214,210);assert.equal(loads.length,5);assert.equal(loads[4]!.id,focus+'near');
  v.update(true,204,210);loads[4]!.fail();await next();
  assert.equal(errors,1);assert.deepEqual(visible(),[focus+'far']);
@@ -56,5 +60,8 @@ test('one tier per cell, far remains on detail failure, original boundaries and 
  v.update(true,214,210);assert.equal(loads.length,7);
  v.update(false,214,210);assert(loads[6]!.signal.aborted);assert.equal(roots.size,0);
  loads[6]!.done();await next();assert.equal(roots.size,0);
+ v.update(true,223,210,false);assert.equal(loads.length,8);
+ v.update(false,223,210,false);assert(loads[7]!.signal.aborted);
+ loads[7]!.done();await next();assert.equal(roots.size,0);
  v.dispose();
 });

@@ -24,8 +24,31 @@ export function createOriginalTownBirthForestCells(world:Entity,pool:PinnedHoriz
     }
     return {x:cell.x,n:cell.n,far:make('far'),near:make('near'),wantsWide:false};
   });
+  let started=false,wasVisible=false;
   return {
-    update(active:boolean,east:number,north:number){
+    update(active:boolean,east:number,north:number,visible=active){
+      // The first certified ground frame can start one hidden bank resource
+      // while the skyline is still decoding. Do not flood the mount queue,
+      // change terrain authority, or show a partial horizon.
+      const wasShown=wasVisible;
+      wasVisible=active&&visible;
+      if(active&&!visible&&wasShown){
+        for(const c of cells){c.wantsWide=false;c.far.update(false);c.near.update(false);}
+        started=true;
+        return;
+      }
+      if(active&&!visible&&!started&&Number.isFinite(east)&&Number.isFinite(north)){
+        started=true;
+        let nearest=cells[0]!,best=Infinity;
+        for(const c of cells){
+          const distance=originalTownForestCellDistance(east,north,c.x,c.n);
+          if(distance<best){best=distance;nearest=c;}
+        }
+        nearest.far.update(true,false);
+        return;
+      }
+      if(active&&!visible)return;
+      if(!active)started=false;
       for(const c of cells){
         if(!active||!Number.isFinite(east)||!Number.isFinite(north)){
           c.wantsWide=false;c.far.update(false);c.near.update(false);continue;

@@ -534,7 +534,12 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       g.__daotEarlyPositionRestore?.();delete g.__daotEarlyPositionRestore;
     }).catch(() => {});
     const firstObserved = await page.evaluate(() => (window as any).__daotStartupObservation).catch(() => null);
-    await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ entry: '/?backend=webgl2', captures, errors, firstObserved,
+    const forestTiming = waitForForest ? await page.evaluate(() =>
+      (performance.getEntriesByType('resource') as PerformanceResourceTiming[])
+        .filter(e=>e.name.includes('/original-town-birth-forest-cells/')&&e.name.includes('.glb'))
+        .map(e=>({path:new URL(e.name).pathname,start:Math.round(e.startTime),end:Math.round(e.responseEnd)}))
+    ).catch(()=>[]) : undefined;
+    await writeFile(resolve(out, 'daot-visual.json'), JSON.stringify({ forestTiming, entry: '/?backend=webgl2', captures, errors, firstObserved,
       scope: 'official render with a diagnostic camera only, no natural traversal signoff' }, null, 2));
   }
 });
