@@ -17,6 +17,8 @@ try{
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!;
  const owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
  let foot={east:254.06,north:172.31,height:11.39,yaw:0};
+ // Native egress at the original upper stop, observed in the prior full outbound run.
+ if(process.argv[3]==='--rail-return-stop')foot={east:338.25,north:242.5,height:25.76,yaw:6.241192583111217};
  const dock=process.argv[3]==='--town-dock-restore';
  if(process.argv[3]==='--town-overhang-204'||dock){
   const east=dock?522.42:362.2,north=dock?355.47:507.1;
