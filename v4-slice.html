@@ -82,6 +82,10 @@
     #desktop-enter::before { content:'▸'; margin-right:8px; color:#f7dd9d; }
     #desktop-enter:disabled { opacity:.65; cursor:wait; }
     @media not (pointer:coarse) {
+      /* Leave the bottom interaction row and the centre of the view clear. */
+      [data-luna-audio] { --luna-audio-bottom:auto; --luna-audio-top:calc(72px + var(--safe-top));
+        max-inline-size:min(290px,calc(50vw - 12px - var(--safe-right))); }
+      #game-fullscreen-status { z-index:41; }
       body:has(#desktop-enter:not([hidden])) #scene-interact { bottom:calc(var(--desktop-entry-bottom,28px) + 70px + var(--safe-bottom)); }
       body:has(#desktop-enter:not([hidden])) #shaft-winch { bottom:calc(var(--desktop-entry-bottom,28px) + 128px + var(--safe-bottom)); }
     }
