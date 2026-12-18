@@ -344,7 +344,9 @@ async function main(): Promise<void> {
   let disposeHost: (() => void) | undefined;
   try {
     const params = new URLSearchParams(location.search);
-    const localMineRockMode=['127.0.0.1','[::1]','localhost'].includes(location.hostname)?params.get('daotMineRock'):null;
+    const localReviewHost=['127.0.0.1','[::1]','localhost'].includes(location.hostname);
+    const localMineRockMode=localReviewHost?params.get('daotMineRock'):null;
+    const followMountedPrewarm=localReviewHost&&params.get('daotPrewarmSwap')==='follow';
     // Exact verified V-only art is the ordinary version. The local proof starts with the original shell.
     let mineRockRequested=localMineRockMode!=='proof';
     // Q2 measured the real desktop entry with covered startup (893f5da24).
@@ -2411,7 +2413,7 @@ async function main(): Promise<void> {
               if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源…';
               const end=sampler.beginLoading(),started=performance.now(),timer=setTimeout(()=>controller.abort(),30_000);
               const guard=()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&epoch===deviceGeneration&&revision===presence.domainRevisionValue&&domain===presence.currentDomain&&worldGroundReady&&!presence.legacyTransportLocked;
-              void retryHostStartup(timeoutMs=>render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,timeoutMs,maxSteps:512,followMountReplacements:true,onStep:()=>{
+              void retryHostStartup(timeoutMs=>render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,timeoutMs,maxSteps:512,followMountReplacements:followMountedPrewarm,onStep:()=>{
                 if(state.startupPrewarm?.status!=='preparing')return;
                 state.startupPrewarm.steps++;
                 if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源 · 已提交 '+state.startupPrewarm.steps+' 批';
