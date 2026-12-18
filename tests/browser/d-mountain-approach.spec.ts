@@ -10,6 +10,7 @@ import {defaultPresenceWorldDomains,presenceLocalFootToWorld} from '../../src/pr
 test('ordinary visitor walks from spawn to the original front mountain station',async({page,context})=>{
  const seamCookie=process.env.UW4_MOUNTAIN_OVERHANG_TEST_COOKIE,dockCookie=process.env.UW4_MOUNTAIN_DOCK_TEST_COOKIE;
  const resumeCookie=process.env.UW4_MOUNTAIN_REPAIR_RESUME_COOKIE;
+ const frontFenceLook=process.env.UW4_FRONT_FENCE_LOOK==='1';
  const fixtureCookie=seamCookie??dockCookie??resumeCookie;
  let releaseDeck: (()=>void)|undefined;
  const weights=process.env.UW4_MOUNTAIN_WEIGHTS;
@@ -272,7 +273,8 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    evidence.mode='diagnostic checkpoint; not a natural full route';
   }
   let deckRequested=false;
-  if(dockCookie){
+  if(frontFenceLook)await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
+  if(dockCookie&&!frontFenceLook){
    await page.addInitScript(()=>{
     const w=window as any,list:unknown[]=[];w.__dockRestorePhases=list;let previous='';
     const rc=()=>{
@@ -291,6 +293,34 @@ test('ordinary visitor walks from spawn to the original front mountain station',
    });
   }
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Mountain-Approach',{waitUntil:'domcontentloaded'});
+  if(frontFenceLook){
+   // A 3.6 screenshot suggests the original S-12 deck: keep a record of
+   // real photographs in the candidate. Only an actual visit qualifies.
+   expect(dockCookie).toBeTruthy();
+   await expect.poll(async()=>{const s=await read();return !!(s?.worldGroundReady&&s.pose.grounded&&!s.cover&&Math.abs(s.pose.height-26)<.08);},{timeout:45000}).toBe(true);
+   evidence.start=await read();evidence.railFenceViews=[];
+   const capture=async(label:string,yaw:number,pitch:number)=>{
+    await face(yaw);
+    for(let i=0;i<6;i++){
+     const p=(await motion()).pose,d=pitch-p.pitch;if(Math.abs(d)<.02)break;
+     await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640,400+Math.max(-300,Math.min(300,Math.round(d/.002))),{steps:4});await page.mouse.up();
+    }
+    const state=await motion();await page.screenshot({path:resolve(dir,label+'.png')});evidence.railFenceViews.push({label,state});
+   };
+   await capture('s12-west-fence-toward-hall',Math.PI,-.38);
+   await capture('s12-west-fence-toward-line',.2,-.44);
+   await capture('s12-west-fence-toward-deck',Math.PI/2,-.46);
+   const bounds={west:518,east:535,south:342,north:360};
+   const start=evidence.start.pose,inner={east:525.6,north:354.8,height:26};
+   const accepted=async(target:{east:number;north:number})=>{
+    await expect.poll(()=>townFeet.some(q=>Math.hypot(q.east-target.east,q.north-target.north)<.35&&Math.abs(q.height-26)<.08),{timeout:8000}).toBe(true);
+   };
+   townFeet.length=0;await plan(inner,true,bounds);await accepted(inner);evidence.fenceInner=await read();
+   townFeet.length=0;await plan({east:start.east,north:start.north,height:26},true,bounds);await accepted(start);evidence.fenceReturned=await read();
+   expect(evidence.fenceReturned.id).toBe(evidence.start.id);
+   expect(evidence.legs.every((r:any)=>Math.abs(r.pose.height-26)<.09)).toBe(true);
+   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);return;
+  }
   if(dockCookie){
    await expect.poll(()=>deckRequested,{timeout:45000,message:'real station deck bytes requested and deliberately held'}).toBe(true);
    evidence.heldDeck=await page.evaluate(async()=>{
