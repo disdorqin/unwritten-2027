@@ -153,7 +153,11 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
  }
  try{
   await page.setViewportSize({width:1280,height:800});
-  await page.goto('/?name=D-West-Walk',{waitUntil:'domcontentloaded'});
+  const requiredBackend=process.env.UW4_CRATER_AB_BACKEND;
+  if(requiredBackend&&requiredBackend!=='webgpu'&&requiredBackend!=='webgl2')throw Error('Expected explicit native A/B backend');
+  await page.goto('/?name=D-West-Walk'+(requiredBackend?'&backend='+requiredBackend:''),{waitUntil:'domcontentloaded'});
+  if(requiredBackend)await expect.poll(()=>page.evaluate(()=>(window as any).__uw4Slice?.host.backend),
+   {timeout:55000,message:'Do not compare different graphics backends'}).toBe(requiredBackend);
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');expect(evidence.start.revision).toBe(0);
   const rim=floor||process.env.UW4_WEST_RIM==='1',seamNorth=rim?159:180;
