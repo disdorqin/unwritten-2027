@@ -65,6 +65,17 @@ test('original calendar preserves a single authoritative key through the ceremon
   host.apply(scene,'town',foot,true);assert.notDeepEqual(camera.camera!.clearColor,originalClear);
   host.apply(scene,'west',foot,true);assert.equal(key.enabled,true);assert.deepEqual(camera.camera!.clearColor,originalClear,'town sky never follows the guest to west');
   const skySample=townNightWeatherAt(scene.epochMs,dawn),hex=(c:{r:number;g:number;b:number})=>Math.round(c.r*255)*65536+Math.round(c.g*255)*256+Math.round(c.b*255);
+  for(const phase of [.25,.82]){
+   const summit=env(dawn+phase*townNightWeatherDayMs),expected=townNightWeatherAt(summit.epochMs,dawn);
+   host.apply(summit,'summit',{east:876,north:1778,height:567},true);
+   assert.equal(hex(camera.camera!.clearColor),expected.skyColor,'original summit backdrop, not the uninitialised host clear colour');
+   assert.equal(hex(app.scene.fog.color),expected.fogColor);
+   assert.equal(app.scene.fog.type,FOG_LINEAR);
+   assert.deepEqual([app.scene.fog.start,app.scene.fog.end],[170*expected.fogNearScale,1400*expected.fogFarScale]);
+   assert.equal(host.current(),undefined,'summit baseline does not activate town regional snow');
+   host.apply(summit,'summit',{east:876,north:1778,height:567},true,'indoor-ridge-room');
+   assert.deepEqual(camera.camera!.clearColor,originalClear);assert.equal(app.scene.fog.type,originalFog);
+  }
   host.apply(scene,'sky',{...foot,height:750},true);
   assert.equal(hex(camera.camera!.clearColor),skySample.skyColor);
   assert.equal(hex(app.scene.fog.color),skySample.fogColor);
