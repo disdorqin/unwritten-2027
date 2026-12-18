@@ -110,6 +110,9 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   const rackSource=source('assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb');
   assert.equal(sha256(rackSource),wingRack.sha256);assert.equal(rackSource.length,wingRack.bytes);
   await exact(wingRack.uri,/^model\/gltf-binary\b/i,rackSource,/^no-cache$/);
+  const lodge=JSON.parse(source('src/shared/original-summit-registration-pin.json'));
+  const lodgeBytes=source('public'+lodge.uri);assert.equal(sha256(lodgeBytes),lodge.sha256);assert.equal(lodgeBytes.length,lodge.bytes);
+  await exact(lodge.uri,/^model\/gltf-binary\b/i,lodgeBytes,/^no-cache$/);
   const farCable='/models/world-v4/legacy/original-front-cable-far.glb';
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
   const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));
@@ -224,7 +227,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:17+upperDockPins.length+forestPins.length+coreChecks+x01Checks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:18+upperDockPins.length+forestPins.length+coreChecks+x01Checks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));

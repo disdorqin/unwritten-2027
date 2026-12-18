@@ -26,8 +26,10 @@ test('original two fixed summit dock meshes render at the accepted summit foot',
   });
   const frame=app.root.findByName('original-summit-wing-rack:world'),cloth=frame?.findByName('snow-wing-rack-cloth');
   const wingDraws=draws.filter((m:any)=>{for(let n=m.node;n;n=n.parent)if(n===cloth)return true;return false;}).length;
+  const lodge=app.root.findByName('original-summit-registration:world');
+  const lodgeDraws=draws.filter((m:any)=>{for(let n=m.node;n;n=n.parent)if(n===lodge)return true;return false;}).length;
   const p=s.sim.pose;
-  return {docks,p,wingDraws,ready:s.worldGroundReady,gate:s.startupViewGate,domain:s.presence.currentDomain,
+  return {docks,p,wingDraws,lodgeDraws,ready:s.worldGroundReady,gate:s.startupViewGate,domain:s.presence.currentDomain,
    deck:s.support.query({domainId:'summit',east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.4})?.topH,log:s.log.slice(-5)};
  });
  await page.setViewportSize({width:1280,height:800});
@@ -60,6 +62,11 @@ test('original two fixed summit dock meshes render at the accepted summit foot',
     const route=await planOriginalPumpWalk(page,target,.18,.47,58,15000);
     ev.footSegments.push({target,walk:route.length});
     if(route.length)for(const step of route)await go(step.east,step.north);else await go(target.east,target.north);
+    if(t.east===54&&t.north===998){
+     await aim(Math.atan2(362.5-target.east,1680.8-target.north));
+     await expect.poll(async()=>{ev.lodge=await sample();return ev.lodge?.lodgeDraws>0;},{timeout:20000}).toBe(true);
+     await page.screenshot({path:resolve(dir,'original-summit-passport-lodge.png')});
+    }
    }
    await aim(Math.PI/2);
    await expect.poll(async()=>{ev.wing=await sample();return ev.wing?.ready&&ev.wing.wingDraws>0;},{timeout:30000}).toBe(true);
