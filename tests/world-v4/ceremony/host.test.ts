@@ -84,10 +84,11 @@ test('the authoritative ceremony state uses UTC+8 regardless of host timezone', 
     [2027, 1, 1, 0, 59, 59, 'afterglow'],
     [2027, 1, 1, 1, 0, 0, 'ordinary'],
   ];
-  const first = beijing(2026, 12, 30);
   // Explicitly test the task's Dec 30 23:59:59 opening-board edge too.
-  assert.equal(daysUntilTownOpening(beijing(2026, 12, 30, 23, 59, 59)), 1);
-  timeline.advance(first, false);
+  const dec30Close = beijing(2026, 12, 30, 23, 59, 59);
+  assert.equal(daysUntilTownOpening(dec30Close), 1);
+  assert.equal(timeline.advance(dec30Close, false).phase, 'ordinary');
+  assert.equal(timeline.advance(beijing(2026, 12, 31), false).phase, 'standby');
   for (const [year, month, day, hour, minute, second, phase] of scheduled) {
     assert.equal(timeline.advance(beijing(year, month, day, hour, minute, second), false).phase, phase,
       `${year}-${month}-${day} ${hour}:${minute}:${second} Beijing`);
