@@ -14,7 +14,7 @@ const views = [
 
 test('Daot formal host baseline: fixed A cameras, unmodified render layers', async ({ page }) => {
   test.skip(!process.env.JA02_EVIDENCE_DIR, 'Requires isolated official Presence and managed evidence directory');
-  test.setTimeout(150_000);
+  test.setTimeout(180_000);
   const out = resolve(process.env.JA02_EVIDENCE_DIR!);
   await mkdir(out, { recursive: true });
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -36,10 +36,16 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
     await capture('cold', null, true);
     await expect.poll(() => page.evaluate(() => {
       const s = (window as any).__uw4Slice;
-      return !!(s && s.sim.pose.grounded && s.presence.currentStatus === 'connected'
-        && document.getElementById('loading-cover')?.hidden && s.loader.getSlot('town-core-tavern-captured')?.mounted);
+      return !!(s && s.startupViewGate === 'released' && s.sim.pose.grounded
+        && s.presence.currentStatus === 'connected' && document.getElementById('loading-cover')?.hidden
+        && s.loader.getSlot('town-core-tavern-captured')?.mounted);
     }), { timeout: 95_000 }).toBe(true);
-    for (const view of views) {
+    const releaseCamera = () => page.evaluate(() => {
+      const g = window as any;
+      if (g.__daotFixedCamera) g.__uw4Slice?.host.app.off('prerender', g.__daotFixedCamera);
+      delete g.__daotFixedCamera;
+    });
+    const captureView = async (view: (typeof views)[number], id = view.id, residency = 'first-gate-release') => {
       const camera = await page.evaluate(async v => {
         const s = (window as any).__uw4Slice;
         const app = s.host.app;
@@ -62,16 +68,28 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
         const gl = app.graphicsDevice.gl;
         const renderer = gl?.getExtension('WEBGL_debug_renderer_info');
         const culled = app.scene.layers.getLayerByName('World')?.getCulledInstances(cam.camera);
+        const scene = app.scene, sun = app.root.findByName('original-town-directional-key');
+        const rgb = (c: any) => c ? [c.r, c.g, c.b] : null;
         return {
           worldMatrix: Array.from(cam.entity.getWorldTransform().data),
           fov: cam.fov, horizontalFov: cam.horizontalFov, near: cam.nearClip, far: cam.farClip,
           canvas: [canvas.width, canvas.height], dpr: devicePixelRatio,
           backend: s.host.backend, gpu: renderer ? gl.getParameter(renderer.UNMASKED_RENDERER_WEBGL) : null,
-          phase: s.townEnvironment?.phase, pose: s.sim.pose,
+          phase: s.townEnvironment?.phase, pose: s.sim.pose, gate: s.startupViewGate,
+          clock: { epochMs: s.presence.townEnvironment?.epochMs, dawnEpoch: s.presence.townEnvironment?.dawnEpoch },
+          light: { exposure: scene.exposure, ambient: rgb(scene.ambientLight), clear: rgb(cam.clearColor),
+            fog: { type: scene.fog.type, color: rgb(scene.fog.color), start: scene.fog.start, end: scene.fog.end },
+            sun: sun ? { enabled: sun.enabled, intensity: sun.light?.intensity, color: rgb(sun.light?.color),
+              position: sun.getPosition().toArray(), rotation: sun.getRotation().toArray() } : null },
           floor: s.presence.currentDomain,
           drawCount: (culled?.opaque?.length ?? 0) + (culled?.transparent?.length ?? 0),
           terrain: s.loader.getSlot('town-core')?.mounted?.roots.length,
           landmarks: s.loader.getSlot('town-landmark')?.mounted?.roots.map((r: any) => r.name),
+          chunks: s.loader.report().chunks.map((c: any) => {
+            const slot = s.loader.getSlot(c.chunkId);
+            return { id: c.chunkId, state: c.state, error: c.error, blocked: c.blocked,
+              roots: slot?.mounted?.roots.map((root: any) => ({ name: root.name, enabled: root.enabled })) };
+          }),
           tavernCaptured: owner('uw.town.town-core.tavern-captured.01.i01'),
           tavernFallback: owner('uw.town.town-street.original-town-walk.01.i01.node-51'),
         };
@@ -79,8 +97,30 @@ test('Daot formal host baseline: fixed A cameras, unmodified render layers', asy
       expect(camera.drawCount).toBeGreaterThan(0);
       expect(camera.horizontalFov).toBe(false);
       expect(camera.worldMatrix.slice(12, 15)).toEqual(view.eye.map(Math.fround));
-      await capture(view.id, { ...camera, intended: view });
+      try {
+        await capture(id, { ...camera, intended: view, residency });
+      } finally {
+        await releaseCamera();
+      }
+    };
+    await captureView(views[0]);
+    let signature = '', stableSamples = 0, settled = false;
+    const deadline = Date.now() + 30_000;
+    while (Date.now() < deadline) {
+      const next = await page.evaluate(() => {
+        const s = (window as any).__uw4Slice;
+        const rows = s.loader.report().chunks.filter((c: any) => c.domainId === 'town');
+        return { signature: JSON.stringify(rows.map((c: any) => [c.chunkId, c.state])),
+          loading: rows.some((c: any) => c.state === 'loading'), skyline: s.loader.getSlot('town-skyline')?.state };
+      });
+      stableSamples = next.signature === signature && !next.loading && next.skyline === 'mounted' ? stableSamples + 1 : 0;
+      signature = next.signature;
+      if (stableSamples >= 3) { settled = true; break; }
+      await new Promise(done => setTimeout(done, 250));
     }
+    const residency = settled ? 'skyline-mounted-and-town-stable' : 'bounded-residency-timeout';
+    await captureView(views[0], 'birth-0-late', residency);
+    for (const view of views.slice(1)) await captureView(view, view.id, residency);
     expect(errors).toEqual([]);
   } finally {
     await page.evaluate(() => {
