@@ -99,3 +99,24 @@ test('X01 pinned GLBs mount and render through a real WebGL2 scene lease', async
   await writeFile(resolve(out, 'x01-gpu-scene.json'), JSON.stringify(evidence, null, 2));
   console.log('X01_GPU_SCENE ' + JSON.stringify(evidence));
 });
+
+
+test('mobile X01 checkpoint fixture never downloads a PC-only hull', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true,
+    userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Mobile Safari/537.36' });
+  try {
+    const page = await context.newPage();
+    const requests: string[] = [], errors: string[] = [];
+    page.on('request', r => { if (r.url().includes('/d19-landing-kit/')) requests.push(r.url()); });
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto('/tests/browser/x01-mission-scene-harness.html', { waitUntil: 'domcontentloaded' });
+    await expect.poll(() => page.evaluate(() => typeof (window as any).runX01MissionSceneGpu)).toBe('function');
+    const result = await page.evaluate(() => (window as any).runX01MissionSceneGpu());
+    expect(result).toMatchObject({ admitted: false, scene: { active: false, actors: 0, ready: false }, lease: false, errors: [] });
+    expect(requests).toEqual([]);
+    expect(errors).toEqual([]);
+    const out = resolve(process.env.A_P0_EVIDENCE_DIR ?? '.evidence/x01-mobile-download-gate');
+    await mkdir(out, { recursive: true });
+    await writeFile(resolve(out, 'x01-mobile-download-gate.json'), JSON.stringify({ ...result, requests }, null, 2));
+  } finally { await context.close(); }
+});

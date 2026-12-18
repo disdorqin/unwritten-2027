@@ -354,7 +354,8 @@ async function main(): Promise<void> {
     // prewarm explicitly opt-in until their own route/device evidence passes.
     // `prewarm=off` preserves the A/B baseline and emergency candidate fallback.
     const coveredPrewarmEnabled=!!loadingCover&&params.get('prewarm')==='covered'&&!params.has('prepare');
-    let coverActive=coveredPrewarmEnabled||!!loadingCover&&!params.has('prepare')&&params.get('prewarm')!=='off'&&browserAllowsNewSpaceResources();
+    const pcSpaceResources=browserAllowsNewSpaceResources();
+    let coverActive=coveredPrewarmEnabled||!!loadingCover&&!params.has('prepare')&&params.get('prewarm')!=='off'&&pcSpaceResources;
     // Mobile keeps its original engine, frame budget, input and authority gates.
     // The only extra owner is a visible HTML message, not a rendering activity.
     const passiveDisplay=!!loadingCover&&!coverActive&&!params.has('prepare');
@@ -502,7 +503,7 @@ async function main(): Promise<void> {
     })();
     // Candidate metadata is not a permission. On a mobile viewer never index
     // new PC-only space chunks or their V/S resource dependencies.
-    if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
+    if(!pcSpaceResources)registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(normalMountain)registry=retireOriginalCloudTerracePreview(registry);
     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
     if(legacyFinal)registry=includeMirrorIceEdge(registry);
@@ -1109,6 +1110,7 @@ async function main(): Promise<void> {
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
       candidateMotion:true,
+      spaceMissionResourcesAllowed:pcSpaceResources,
       certifyOutgoingFoot:(domain,foot)=>{
         if(deviceWasLost||recoveringAuthority||document.hidden||domain!==streamedDomain||sim.needsEscape)return;
         if(!sim.pose.grounded||!worldGroundReady)return {...foot};
@@ -1273,7 +1275,7 @@ async function main(): Promise<void> {
     // Accepted X01 mission scene. It renders only the server projection and
     // issues a lease; without a mounted, identity-matched lease the pilot input
     // stays unarmed, so a snapshot alone can never authorize flight.
-    const missionScene=createX01MissionScene(host.app,containers,e=>say(state,'宇宙场景未就绪：'+String(e)));
+    const missionScene=createX01MissionScene(host.app,containers,e=>say(state,'宇宙场景未就绪：'+String(e)),pcSpaceResources);
     let announcedMissionTerminal='';
     host.deferCleanup(()=>missionScene.dispose());
     // Space controls never reuse the walking keys: they are captured only while
@@ -2266,9 +2268,10 @@ async function main(): Promise<void> {
       // Never enable blind pilot input on the old ground/diagnostic camera.
       // The actual mission scene owner must supply a matching live lease first.
       if(missionPanel&&frame%6===0){
-        const label=browserAllowsNewSpaceResources()&&!document.hidden&&!params.has('prepare')
+        const label=document.hidden||params.has('prepare')?undefined:pcSpaceResources
           ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionPresentation,
-            !!missionScene.lease(presence.spaceMissionPresentation),missionInput.armed()):undefined;
+            !!missionScene.lease(presence.spaceMissionPresentation),missionInput.armed())
+          :presence.spaceMissionLocked?'宇宙远征仅限电脑。请用同一存档在电脑继续。':undefined;
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
@@ -2715,7 +2718,7 @@ async function main(): Promise<void> {
     // Mobile device admission is independent of performance tiering: the
     // existing PC-only content gate remains in place before resource fetch.
     // Install C/Q2's one render-only controller AFTER the ordinary update.
-    if(!params.has('prepare')&&!browserAllowsNewSpaceResources()){
+    if(!params.has('prepare')&&!pcSpaceResources){
       state.mobileQuality=render.installMobileQuality(sampler,{
         facts:currentMobileFacts(host.device),
         cacheRegistry:containers,

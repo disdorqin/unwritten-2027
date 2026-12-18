@@ -1,6 +1,7 @@
 import { Application, Color, Entity, Vec3, createGraphicsDevice, DEVICETYPE_WEBGL2 } from 'playcanvas';
 import { ContainerRegistry } from '../../src/client/engine/assets/registry';
 import { createX01MissionScene } from '../../src/client/engine/space/x01-mission-scene';
+import { browserAllowsNewSpaceResources } from '../../src/client/engine/player/space-device-admission';
 import { createSpaceMissionInput, type SpaceMissionSceneLease } from '../../src/client/engine/player/space-mission-input';
 import { x01LandingKitPins } from '../../src/shared/world-v4/space/x01-landing-kit-pins';
 import type { SpaceMissionPresentation } from '../../src/client/engine/network/space-mission-bridge';
@@ -47,7 +48,16 @@ async function runX01MissionSceneGpu() {
   sun.addComponent('light', { type: 'directional', intensity: 1.25, castShadows: false }); sun.setEulerAngles(38, 28, 0); app.root.addChild(sun);
   const containers = new ContainerRegistry(app, 0, 0);
   const errors: string[] = [];
-  const scene = createX01MissionScene(app, containers, error => errors.push(String(error)));
+  const admitted = browserAllowsNewSpaceResources();
+  const scene = createX01MissionScene(app, containers, error => errors.push(String(error)), admitted);
+  if (!admitted) {
+    try {
+      scene.update(projection, 1 / 60);
+      await new Promise(resolve => setTimeout(resolve, 150));
+      return { admitted, scene: scene.diagnostics(), lease: !!scene.lease(projection), errors,
+        scope: 'isolated active projection fixture, Chromium mobile emulation; not a handset or campaign verdict' };
+    } finally { scene.dispose(); containers.clear(); app.destroy(); }
+  }
   let current: SpaceMissionPresentation | undefined = projection;
   const sent: unknown[] = [];
   let lease: SpaceMissionSceneLease | undefined;

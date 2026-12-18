@@ -124,3 +124,16 @@ test('X01 scene mounts the exact pinned hulls, issues a matching lease and follo
   app.destroy();
  }
 });
+
+test('an already active X01 checkpoint on a non-PC device never requests a hull',async()=>{
+ const app=createApp(),stub=createContainers(),errors:unknown[]=[];
+ const scene=createX01MissionScene(app,stub.containers as never,e=>errors.push(e),false);
+ try{
+  const p=projection();
+  for(let n=0;n<4;n++) {assert.equal(scene.update(p,1/60),false);await new Promise(r=>setTimeout(r,5));}
+  assert.deepEqual(stub.requested,[]);
+  assert.equal(scene.lease(p),undefined);
+  assert.equal(scene.diagnostics().active,false);
+  assert.deepEqual(errors,[]);
+ }finally{scene.dispose();app.destroy();}
+});

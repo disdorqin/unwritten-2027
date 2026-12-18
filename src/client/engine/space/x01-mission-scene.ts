@@ -41,7 +41,7 @@ export type X01MissionScene=Readonly<{
 }>;
 const identity=(p:SpaceMissionPresentation)=>JSON.stringify([p.domainId,p.domainRevision,p.missionId,p.shipId,p.generation,p.departureEventId]);
 
-export function createX01MissionScene(app:Application,containers:ContainerRegistry,onError:(e:unknown)=>void):X01MissionScene{
+export function createX01MissionScene(app:Application,containers:ContainerRegistry,onError:(e:unknown)=>void,admitted=true):X01MissionScene{
  const root=new Entity('uw-x01-mission-scene');root.enabled=false;app.root.addChild(root);
  const byActor=new Map<string,{entity:Entity;role:Role}>();
  const loaded=new Map<Role,Entity>();
@@ -89,7 +89,7 @@ export function createX01MissionScene(app:Application,containers:ContainerRegist
 
  function update(current:SpaceMissionPresentation|undefined,dt:number){
   void dt;
-  if(disposed||!current){return false;}
+  if(!admitted||disposed||!current){return false;}
   void mount();
   if(!ready)return false;
   const player=current.actors.find(a=>a.id==='player');

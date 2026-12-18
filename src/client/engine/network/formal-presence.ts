@@ -139,6 +139,8 @@ export interface FormalPresenceOptions {
   allowFirstShaftWinch?(offer:WinchOffer):boolean;
   /** Host must verify the actual mounted activity and current grounded foot. */
   allowZodiacAction?(intent:ZodiacIntent):boolean;
+  /** Device download policy only; never changes the server-owned mission. */
+  spaceMissionResourcesAllowed?: boolean;
   /** Exact admitted PC ship/scene lease; absence denies mission controls. */
   allowSpaceMissionControl?(state:SpaceMissionPresentation):boolean;
 }
@@ -388,7 +390,7 @@ export class FormalPresenceClient {
   get spaceMissionLocked(){return this.spaceMission.locked();}
   /** Affordance only: the authority re-checks the certified foot, the earned
   // orbital read and the mounted console before anything is written. */
-  get spaceMissionDepartable(){return this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked()&&this.spaceMission.terminal()===undefined;}
+  get spaceMissionDepartable(){return this.options.spaceMissionResourcesAllowed!==false&&this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked()&&this.spaceMission.terminal()===undefined;}
   requestSpaceDeparture(){
    if(!this.spaceMissionDepartable||!this.haveId||this.domain!=='weiyang-hub'||this.guestHandshake.mode()!=='persistent'||
      this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
