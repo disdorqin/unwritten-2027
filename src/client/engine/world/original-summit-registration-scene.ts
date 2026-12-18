@@ -11,12 +11,13 @@ export function createOriginalSummitRegistrationScene(app:Application,pool:Pinne
  const visual=createPinnedHorizonVisual(root,pool,{assetId:id,uri,contentHash:sha256,byteLength:bytes,verifiedPins:[{uri,sha256,bytes,kind:'V'}]},report);
  const min=(i:number)=>Math.min(...source.boxes.map(b=>b[i]!)),max=(i:number)=>Math.max(...source.boxes.map(b=>b[i]!));
  const bounds={west:min(0),east:max(3),south:-max(5),north:-min(2),bottomH:min(1),topH:max(4)};
- let release:(()=>void)|undefined;
- const clear=()=>{release?.();release=undefined;visual.update(false);};
- return {update(foot:Foot|undefined){
+ let release:(()=>void)|undefined,boundDomain:string|undefined;
+ const clear=()=>{release?.();release=undefined;boundDomain=undefined;visual.update(false);};
+ return {update(foot:Foot|undefined,domain=cloudDeck?'mountain':'summit'){
    if(!foot||Math.abs(foot.height-h)>10||Math.hypot(foot.east-e,foot.north+z)>65){clear();return;}
    visual.update(true);if(!visual.isReady())return;
-   release??=index.registerSurface({id,chunkId:id,domainId:cloudDeck?'mountain':'summit',bounds,sample:()=>null,
+   if(boundDomain!==domain){release?.();release=undefined;boundDomain=domain;}
+   release??=index.registerSurface({id,chunkId:id,domainId:domain,bounds,sample:()=>null,
      blocksBody:q=>originalSummitRegistrationBlocks(q.east,q.north,q.standH,q.radius,q.bodyHeight,cloudDeck)});
  },destroy(){clear();visual.dispose();root.destroy();}};
 }
