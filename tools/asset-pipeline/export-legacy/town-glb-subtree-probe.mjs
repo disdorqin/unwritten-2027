@@ -19,7 +19,7 @@ export function readGlb(bytes) {
   return { json, bin };
 }
 
-function writeGlb(json, bin) {
+export function writeGlb(json, bin) {
   const jsonBytes = Buffer.from(JSON.stringify(json));
   const jsonLength = Math.ceil(jsonBytes.length / 4) * 4, binLength = Math.ceil(bin.length / 4) * 4;
   const out = Buffer.alloc(12 + 8 + jsonLength + 8 + binLength);

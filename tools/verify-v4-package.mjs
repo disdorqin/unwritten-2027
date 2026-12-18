@@ -193,6 +193,12 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   for(const [uri,file] of skyEast){
     await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,source(file),/^no-cache$/);
   }
+  const eastCliff=JSON.parse(source('src/shared/world-v4/original-rear-east-cliff-pins.json'));
+  for(const pin of eastCliff.pins){
+    const bytes=source('public'+pin.uri);
+    assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
+    await exact(pin.uri,pin.uri.endsWith('.glb')?/^model\/gltf-binary\b/i:/^application\/json\b/i,bytes,/^no-cache$/);
+  }
   // X01 mission scene hulls: the client mounts these four through the exact
   // pin route, so the release package must actually serve those bytes.
   const x01=JSON.parse(source('assets-source/world-v4/space/d19-landing-kit/variant.json'));
@@ -208,7 +214,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:16+forestPins.length+coreChecks+x01Checks+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:16+forestPins.length+coreChecks+x01Checks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
