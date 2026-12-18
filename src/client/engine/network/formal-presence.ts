@@ -704,6 +704,8 @@ export class FormalPresenceClient {
         this.workshop.clear();
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        // The previous self-join checkpoint cannot ground a new domain revision.
+        this.restoredFoot = undefined;
         this.spaceMissionConsole=reply.domain==='weiyang-hub'&&reply.spaceMissionConsoleAnchor?{...reply.spaceMissionConsoleAnchor}:undefined;
         this.zodiac.join(this.domain,this.domainRevision);
         this.skyDream.reset(this.domain,this.domainRevision);
