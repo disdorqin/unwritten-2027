@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scope": "original-first-frame-visual-only",
+  "sourceBaseline": "dbd2c6e018a0fa989d333f3818a748050cdfc37b",
+  "exporterCommit": "d162857a43e049d530d88041e4677c47ab8b12ef",
+  "localGalleryZ": 13.2,
+  "instances": {
+    "rock": 10,
+    "wood": 3,
+    "iron": 23
+  },
+  "sha256": "76ecba3ed239009c863232c272bc8a4ccb88aecd1df90443f0a7b3d7df64cd43",
+  "byteLength": 11720,
+  "collision": false,
+  "authority": "none"
+}

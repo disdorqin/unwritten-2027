@@ -1,6 +1,8 @@
 /** Isolated test only, no access to production guest state. */
 import {createServer} from 'node:http';
 import {resolve,sep} from 'node:path';
+import {readFileSync} from 'node:fs';
+import {loadOriginalFrontRidgeConnector} from '../../src/client/engine/world/original-front-ridge-connector';
 import assert from 'node:assert/strict';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 const scratch=process.env.DEVSPACE_MANAGED_TEMP;
@@ -14,7 +16,15 @@ try{
  assert.equal(response.status,204);
  const cookie=response.headers.get('set-cookie')!.split(';')[0]!;
  const owner={},binding=ledger.bind({headers:{cookie}} as any,owner)!;
- assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:'town',revision:0,foot:{east:254.06,north:172.31,height:11.39,yaw:0}}));
+ let foot={east:254.06,north:172.31,height:11.39,yaw:0};
+ if(process.argv[3]==='--town-overhang-204'){
+  const east=362.2,north=507.1;
+  const src=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(readFileSync('public'+uri.split('?')[0])).buffer});
+  const height=src.support.sample(east,north)?.heightH;
+  assert(height!==undefined&&Number.isFinite(height)&&Math.abs(height-9.15)<.6,'pinned lower ridge support at seam checkpoint');
+  foot={east,north,height,yaw:0};
+ }
+ assert(binding);assert(ledger.commit(binding.principal,owner,binding.checkpoint,{...binding.checkpoint,domain:'town',revision:0,foot}));
  ledger.release(binding.principal,owner);
  console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}

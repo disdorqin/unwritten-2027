@@ -69,7 +69,7 @@ import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
 import {createOriginalTownLightTrail} from './world/original-town-light-trail';
 import {createTerrainGrid} from '../../../tools/voxel-tavern/town-blockout/terrain';
-import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
+import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, legacyTownTerrainOwnedSources, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { isCoveredDrawSetChanged } from './rendering/host-startup-retry';
@@ -429,7 +429,7 @@ async function main(): Promise<void> {
     const calmWindows=matchMedia('(prefers-reduced-motion: reduce)');
     const originalTownClouds=createOriginalTownClouds(host.app);
     host.deferCleanup(originalTownClouds.destroy);
-    const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app);
+    const originalDeepWorksArt=createOriginalFirstMineDeepWorksArt(host.app,{pool:containers,error:e=>say(state,'原矿井首道拱架未就绪：'+String(e))});
     host.deferCleanup(originalDeepWorksArt.destroy);
     let deepWorksRoot:Entity|undefined;
     let mineRockOwner:Entity|undefined,mineRockAbort:AbortController|undefined;
@@ -528,12 +528,11 @@ async function main(): Promise<void> {
 
     // S is sourced from the original 1 m Float32 town height triangles, not
     // the legacy 4 m horizontal AABB tiles. Each exact provider is leased to
-    // a mounted chunk and only supersedes that chunk's named terrain sources.
-    const terrainSourceIds = new Set(LEGACY_TOWN_TERRAIN_SOURCES);
+    // a mounted chunk and only supersedes its explicitly certified coarse terrain sources.
     const terrainScopes = new Map(registry.chunks.flatMap(chunk => {
       if (chunk.domainId !== 'town') return [];
       const assetIds = chunk.assets?.map(asset => asset.assetId) ?? chunk.assetIds ?? [];
-      const sourceCanonicalIds = assetIds.filter(id => terrainSourceIds.has(id));
+      const sourceCanonicalIds = legacyTownTerrainOwnedSources(chunk.chunkId, assetIds);
       if (!sourceCanonicalIds.length) return [];
       return [[chunk.chunkId, { chunkId: chunk.chunkId,
         bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
@@ -2472,6 +2471,7 @@ async function main(): Promise<void> {
         deepWorksRoot=nextDeepWorksRoot;
         try{originalDeepWorksArt.attach(deepWorksRoot);}catch(e){say(state,'原矿井深作区纹理恢复失败：'+String(e));}
       }
+      originalDeepWorksArt.updateFirstFrame(!!nextDeepWorksRoot&&worldGroundReady&&!document.hidden&&!recoveringAuthority);
       const nextMineRock=mineRockProof&&worldGroundReady&&!document.hidden&&!recoveringAuthority?nextDeepWorksRoot:undefined;
       if(nextMineRock!==mineRockOwner){
         mineRockAbort?.abort();mineRockOwner=nextMineRock;

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {townNightWeatherAt,townNightWeatherDayMs} from '../../../src/shared/town-night-weather-cycle';
-import {domainLightRig,outdoorLightLevels} from '../../../src/client/engine/world/town-environment-host';
+import {Application,Entity,NullGraphicsDevice} from 'playcanvas';
+import {townOutdoorWeatherAt} from '../../../src/presence/town-outdoor-weather';
+import {createTownEnvironmentHost,domainLightRig,outdoorLightLevels} from '../../../src/client/engine/world/town-environment-host';
 test('day/night retains original tint, continuous key and readable ambient instead of compounded darkness',()=>{
  const dawn=Date.UTC(2026,0,1);
  const levels=(phase:number)=>{const s=townNightWeatherAt(dawn+phase*townNightWeatherDayMs,dawn);return outdoorLightLevels({...s,ambientIntensity:s.ambientIntensity*s.exposure,sunIntensity:s.sunIntensity*s.exposure});};
@@ -29,4 +31,46 @@ test('original shared domains keep the synchronized key, not town snow or a fabr
  assert.equal(domainLightRig('town',t,dawn),undefined);
  assert.equal(domainLightRig('other',t,dawn),undefined);
  assert.deepEqual(domainLightRig('weiyang-hub',t,undefined)?.sunDirection,[12,24,8]);
+});
+
+test('original calendar preserves a single authoritative key through the ceremony without carrying regional weather into rooms',()=>{
+ const canvas={id:'ceremony-light-test',width:64,height:64,style:{},addEventListener(){},removeEventListener(){},getBoundingClientRect(){return {width:64,height:64,left:0,top:0}}} as unknown as HTMLCanvasElement;
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
+ const camera=new Entity('main-camera');camera.addComponent('camera');app.root.addChild(camera);
+ const originalClear=camera.camera!.clearColor.clone();
+ const host=createTownEnvironmentHost(app,camera),key=app.root.findByName('original-town-directional-key');
+ assert(key instanceof Entity&&key.light);
+ const foot={east:223,north:180,height:12},midnight=Date.parse('2027-01-01T00:00:00+08:00');
+ const dawn=midnight-6.4e6;
+ const env=(epochMs:number)=>({epochMs,dawnEpoch:dawn,weather:townOutdoorWeatherAt(epochMs,dawn),night:undefined,warning:undefined});
+ const timeline=[
+  ['2026-12-30T23:59:59',1,true],['2026-12-31T00:00:00',1,false],['2026-12-31T19:59:50',1,false],
+  ['2026-12-31T20:00:00',1,false],['2026-12-31T21:30:00',1,false],['2026-12-31T23:00:00',1,false],
+  ['2026-12-31T23:50:00',.6,false],['2026-12-31T23:59:49',.6,false],['2026-12-31T23:59:50',.3,false],
+  ['2026-12-31T23:59:59',.3,false],['2027-01-01T00:00:00',1,false],['2027-01-01T00:00:30',1,false],
+  ['2027-01-01T00:59:59',1,false],['2027-01-01T01:00:00',1,true],
+ ] as const;
+ try{
+  for(const [at,dim,regional] of timeline){
+   const epoch=Date.parse(at+'+08:00'),sky=townNightWeatherAt(epoch,dawn);
+   host.apply(env(epoch),'town',foot,true);
+   assert.equal(key.enabled,true,at+' should retain the sky key');
+   assert(Math.abs(key.light!.intensity-sky.sunIntensity*sky.exposure*dim*.72)<1e-12,at+' original dim exactly once');
+   assert.equal(!!host.current(),regional,at+' regional weather is still gated');
+   const shared=domainLightRig('summit',epoch,dawn)!;
+   assert.equal(shared.sunIntensity,sky.sunIntensity*(sky.exposure*dim));
+   assert.equal(shared.ambientIntensity,sky.ambientIntensity*(sky.exposure*dim));
+  }
+  const scene=env(midnight-1000);
+  host.apply(scene,'town',foot,true);assert.notDeepEqual(camera.camera!.clearColor,originalClear);
+  host.apply(scene,'west',foot,true);assert.equal(key.enabled,true);assert.deepEqual(camera.camera!.clearColor,originalClear,'town sky never follows the guest to west');
+  host.apply(scene,'town',foot,true,'tavern');assert.equal(key.enabled,false,'interior has no outdoor override');
+  host.apply(scene,'town',foot,false);assert.equal(key.enabled,false,'owner not ready');
+  host.apply(scene,'town',{...foot,east:NaN},true);assert.equal(key.enabled,false,'invalid position');
+  host.apply({...scene,weather:undefined},'town',foot,true);assert.equal(key.enabled,false,'no current weather');
+  host.apply({...scene,weather:{...scene.weather,nextChangeAt:scene.epochMs}},'town',foot,true);assert.equal(key.enabled,false,'expired regional authority');
+  host.apply({...scene,dawnEpoch:NaN},'town',foot,true);assert.equal(key.enabled,false,'invalid clock anchor');
+  host.apply(scene,'unknown-domain',foot,true);assert.equal(key.enabled,false,'unreviewed domain');
+  assert.equal(domainLightRig('summit',NaN,dawn),undefined);
+ }finally{host.destroy();app.destroy();}
 });
