@@ -60,7 +60,8 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
     x.owner==='mounted'&&x.bed?.id.startsWith('original-first-bed:')&&x.source&&x.candidate===on&&x.source.visible!==on);
   },{timeout:45000,message:'real accepted first-bed, mounted support and exclusive visible rock owner'}).toBe(true);
   await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
-  const x=(await read())!;
+  const x=await read();
+  if(!x?.source)throw Error('original R1 render owner missing after settling');
   evidence.arms[name]=x;
   expect((await context.cookies()).find(c=>c.name==='unwritten_guest_v1')?.value).toBe(cookie.split('=')[1]);
   expect(Math.hypot(x.pose.east-bed.east,x.pose.north-bed.north,x.pose.height-bed.height)).toBeLessThan(.035);
@@ -82,7 +83,7 @@ export async function runRestoredMineRockProof(page:Page,context:BrowserContext)
    evidence.candidate={bytes:bytes.byteLength,sha256:pin.sha256};
   }else expect(responses.length).toBe(before);
   await page.screenshot({path:resolve(dir,'first-bed-rock-'+name+'.png')});
-  return x;
+  return {...x,source:x.source};
  }
  try{
   const stock=await shot('stock',false),candidate=await shot('candidate',true),restored=await shot('restored',false);
