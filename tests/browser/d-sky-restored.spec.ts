@@ -50,6 +50,23 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   await page.setViewportSize({width:1280,height:800});await page.goto('/?name=D-Sky-Restore',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&(neighborhood||p.owner==='mounted')&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
   result.start=await read();
+  if(!neighborhood){
+   // The opt-in must stay isolated: ordinary sky routes remain available,
+   // but the dormant annex must neither register nor fetch its large closure.
+   result.neighborhoodGate=await page.evaluate(async()=>{
+    const response=await fetch('/__uw4/sky-neighborhood-ready',{cache:'no-store'});
+    const status=response.status,body=await response.json();
+    const s=(window as any).__uw4Slice;
+    return {status,enabled:body.enabled===true,
+     chunks:s.loader.report().chunks.filter((c:any)=>c.chunkId==='original-sky-academy-closed-r1'||c.chunkId.startsWith('original-sky-residential-')).map((c:any)=>c.chunkId),
+     requested:performance.getEntriesByType('resource').map((r:any)=>new URL(r.name).pathname)};
+   });
+   expect(result.neighborhoodGate.status).toBe(200);
+   expect(result.neighborhoodGate.enabled).toBe(false);
+   expect(result.neighborhoodGate.chunks).toEqual([]);
+   const dormantRoutes=(await skyNeighbourhoodRoutePins()).map(x=>x.uri);
+   expect(result.neighborhoodGate.requested.filter((uri:string)=>dormantRoutes.includes(uri))).toEqual([]);
+  }
   if(neighborhood){
    expect(result.start.restoredFoot?.east).toBeCloseTo(134.87,1);
    const routePins=await skyNeighbourhoodRoutePins();
