@@ -6,23 +6,31 @@ import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 async function skyNeighbourhoodRoutePins(){
  const academy=JSON.parse(await readFile('assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json','utf8'));
  const annex=JSON.parse(await readFile('assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json','utf8'));
+ const islands=JSON.parse(await readFile('assets-source/world-v4/sky/functional-islands-v1/mount-pins-r1.json','utf8'));
  const active=new Set<string>(academy.academy.visual.map((x:any)=>x.assetId));
  for(const row of academy.terrain)if(row.cell!=='0-0')active.add(row.assetId);
  const root='/models/world-v4/sky/';
- const pins:Array<{uri:string;bytes:number;sha:string}> = [];
- for(const row of academy.academy.visual)pins.push({uri:row.uri,bytes:row.bytes,sha:row.sha});
- for(const row of academy.terrain)if(row.cell!=='0-0')pins.push({uri:row.v.uri,bytes:row.v.bytes,sha:row.v.sha});
- for(const row of academy.pins)if(active.has(row.id))pins.push({uri:root+'academy-intake-v1/support/'+row.support.file,bytes:row.support.bytes,sha:row.support.sha256});
+ const pins=new Map<string,{uri:string;bytes:number;sha:string}>();
+ const add=(row:{uri:string;bytes:number;sha:string})=>{const prior=pins.get(row.uri);if(prior&&(prior.bytes!==row.bytes||prior.sha!==row.sha))throw Error('conflicting sky route pin '+row.uri);pins.set(row.uri,row);};
+ for(const row of academy.academy.visual)add({uri:row.uri,bytes:row.bytes,sha:row.sha});
+ for(const row of academy.terrain)if(row.cell!=='0-0')add({uri:row.v.uri,bytes:row.v.bytes,sha:row.v.sha});
+ for(const row of academy.pins)if(active.has(row.id))add({uri:root+'academy-intake-v1/support/'+row.support.file,bytes:row.support.bytes,sha:row.support.sha256});
+ const baseAssetIds=new Set<string>(active);
  for(const row of annex.assets){
-  pins.push({uri:row.visual.uri,bytes:row.visual.bytes,sha:row.visual.sha256});
-  pins.push({uri:root+'annex-neighbourhood-intake-v1/support/'+row.support.file,bytes:row.support.bytes,sha:row.support.sha256});
+  baseAssetIds.add(row.id);
+  add({uri:row.visual.uri,bytes:row.visual.bytes,sha:row.visual.sha256});
+  add({uri:root+'annex-neighbourhood-intake-v1/support/'+row.support.file,bytes:row.support.bytes,sha:row.support.sha256});
  }
- if(pins.length!==154||new Set(pins.map(row=>row.uri)).size!==154)throw Error('Unexpected closed sky neighborhood route count');
- return pins.map(row=>({...row,etag:'"'+row.sha+'"'}));
+ for(const row of islands.assets){
+  for(const lod of row.visual.lods)add({uri:lod.uri,bytes:lod.byteLength,sha:lod.sha256});
+  if(!baseAssetIds.has(row.assetId))add({uri:row.collision.uri,bytes:row.collision.byteLength,sha:row.collision.sha256});
+ }
+ if(pins.size!==213)throw Error('Unexpected closed sky neighborhood route count '+pins.size);
+ return [...pins.values()].map(row=>({...row,etag:'"'+row.sha+'"'}));
 }
 test('ordinary Host restores original sky guest and walks actual dorm route in both directions',async({page,context})=>{
  const neighborhood=process.env.UW4_SKY_NEIGHBOURHOOD_FIXTURE==='1';
- test.setTimeout(neighborhood?190000:120000);
+ test.setTimeout(neighborhood?420000:120000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  const cookie=process.env.UW4_SKY_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
  await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
@@ -80,8 +88,8 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
     }
     return {count:outcomes.length,passed:outcomes.filter(x=>x.ok).length,failed:outcomes.filter(x=>!x.ok)};
    },routePins);
-   expect(result.resourceClosure.count).toBe(154);
-   expect(result.resourceClosure.passed).toBe(154);
+    expect(result.resourceClosure.count).toBe(213);
+    expect(result.resourceClosure.passed).toBe(213);
    expect(result.resourceClosure.failed).toEqual([]);
    const academy=()=>page.evaluate(()=>{
     const s=(window as any).__uw4Slice,l=s.loader.getSlot('original-sky-academy-closed-r1');
@@ -117,6 +125,85 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
     await page.screenshot({path:resolve(dir,`sky-residential-tile-${tileState.chunkId.slice(-3)}.png`)});
    }
    expect(new Set(result.residentialVisits.map((v:any)=>v.tile.chunkId))).toEqual(new Set(residentialIds));
+   const islandIds=['sky-v4-bridge-residential-ecology','sky-v4-bridge-residential-craft',
+    'sky-v4-ecology-terrain-0-0','sky-v4-ecology-terrain-0-1','sky-v4-ecology-terrain-1-0','sky-v4-ecology-terrain-1-1',
+    'sky-v4-craft-terrain-0-0','sky-v4-craft-terrain-0-1','sky-v4-craft-terrain-1-0','sky-v4-craft-terrain-1-1'];
+   const islandStates=()=>page.evaluate((ids:string[])=>{
+    const l=(window as any).__uw4Slice.loader;
+    return ids.map(chunkId=>{const slot=l.getSlot(chunkId),roots=slot?.mounted?.roots??[];return {chunkId,state:slot?.state??'not-indexed',
+     draws:roots.reduce((n:number,r:any)=>n+r.findComponents('render').length,0),lod:slot?.mounted?.lod??null};});
+   },islandIds);
+   const residentialApproach:Array<[number,number]>=[[224,90]];
+   for(let east=223.5;east>=217;east-=.5)residentialApproach.push([east,90]);
+   for(let i=1;i<=5;i++)residentialApproach.push([216.5-i*.5,90+i*.5]);
+   residentialApproach.push([213.5,93.5],[213,94],[212.5,94.5],[212.5,95],[212.5,95.5],[212,96],[211.5,96.5]);
+   for(let north=97;north<=107;north+=.5)residentialApproach.push([211.5,north]);
+   for(let i=1;i<=38;i++)residentialApproach.push([211-i*.5,107.5+i*.5]);
+   residentialApproach.push([192,127],[192,128]);
+   const craftApproach:Array<[number,number]>=[[224,90],[225.5,88],[227.5,86],[229.5,84],[231.5,82],[233.5,80],[235.5,78],[236.5,77],[239.5,77],[241.5,76.5],[243.5,74.5],[245.5,72.5],[247.5,70.5],[249.5,68.5],[251.5,66.5],[253.5,64.5],[255,64]];
+   const ecologyNorthPath:Array<[number,number]>=[];
+   for(let north=206.5;north<=271.5;north+=2.5)ecologyNorthPath.push([214,north]);
+   for(let east=212;east>=194;east-=2)ecologyNorthPath.push([east,271.5]);
+   ecologyNorthPath.push([194,279],[193,280],[192,280]);
+   const walkRoute=async(points:readonly (readonly [number,number])[])=>{for(const [e,n] of points)await walk(e,n);};
+   result.islandSelection=await islandStates();
+   expect(result.islandSelection.filter((x:any)=>x.state!=='not-indexed')).toHaveLength(10);
+   result.islandVisits=[];
+   // Follow the authored connector centerlines using the same ordinary input
+   // and capsule collision as the residential walk; no coordinate restore.
+   for(const [e,n] of [[209,66],[224,90]] as const)await walk(e,n);
+   await walkRoute(residentialApproach);
+   for(const [e,n] of [[192,192],[192,204]] as const)await walk(e,n);
+   const islandVisits=[
+    {chunkId:'sky-v4-ecology-terrain-0-0',route:[[160,204]]},
+    {chunkId:'sky-v4-ecology-terrain-0-1',route:[[192,244],[160,244],[160,280]]},
+    {chunkId:'sky-v4-ecology-terrain-1-0',route:[[192,280],[192,244],[214,244],[214,204]]},
+    {chunkId:'sky-v4-ecology-terrain-1-1',route:[[214,244],...ecologyNorthPath]},
+   ];
+   for(const {chunkId,route} of islandVisits){
+    for(const [e,n] of route)await walk(e,n);
+    const [e,n]=route.at(-1)!;
+    await expect.poll(async()=>{const x=(await islandStates()).find((v:any)=>v.chunkId===chunkId);return x?.state==='mounted'&&x.draws>0;},{timeout:30000}).toBe(true);
+    const x=(await islandStates()).find((v:any)=>v.chunkId===chunkId)!;
+    result.islandVisits.push({chunkId,pose:(await read())!.pose,lod:x.lod,draws:x.draws});
+    await page.screenshot({path:resolve(dir,`sky-island-${chunkId.replaceAll('sky-v4-','')}.png`)});
+   }
+   // Reverse across the ecology bridge to the residential junction, then
+   // cross the second authored 64m bridge to the craft island.
+   for(const [e,n] of [[192,244],[160,244],[160,204],[192,204],[192,128]] as const)await walk(e,n);
+   await walkRoute(residentialApproach.slice(0,-1).reverse());
+   await walkRoute(craftApproach.slice(1));await walk(320,64);
+   const craftVisits=[
+    {chunkId:'sky-v4-craft-terrain-0-0',route:[[350,64],[350,46]]},
+    {chunkId:'sky-v4-craft-terrain-0-1',route:[[350,64],[350,88]]},
+    {chunkId:'sky-v4-craft-terrain-1-0',route:[[362,64],[385,64],[385,38]]},
+    {chunkId:'sky-v4-craft-terrain-1-1',route:[[385,64],[402,64]]},
+   ];
+   for(const {chunkId,route} of craftVisits){
+    for(const [e,n] of route)await walk(e,n);
+    const [e,n]=route.at(-1)!;
+    await expect.poll(async()=>{const x=(await islandStates()).find((v:any)=>v.chunkId===chunkId);return x?.state==='mounted'&&x.draws>0;},{timeout:30000}).toBe(true);
+    const x=(await islandStates()).find((v:any)=>v.chunkId===chunkId)!;
+    result.islandVisits.push({chunkId,pose:(await read())!.pose,lod:x.lod,draws:x.draws});
+    await page.screenshot({path:resolve(dir,`sky-island-${chunkId.replaceAll('sky-v4-','')}.png`)});
+   }
+   expect(new Set(result.islandVisits.map((v:any)=>v.chunkId))).toEqual(new Set(islandIds.filter((id:string)=>!id.startsWith('sky-v4-bridge-'))));
+   result.islandAtReconnect=await read();
+   const bridgeStates=result.islandSelection.filter((x:any)=>x.chunkId.includes('bridge-residential'));
+   expect(bridgeStates).toHaveLength(2);
+   expect(bridgeStates.every((x:any)=>x.state!=='not-indexed')).toBe(true);
+   const acceptedId=result.islandAtReconnect.id,acceptedPose=result.islandAtReconnect.pose;
+   await page.waitForTimeout(1200);await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected'&&p.id===acceptedId);},{timeout:60000}).toBe(true);
+   result.islandRestored=await read();
+   expect(Math.hypot(result.islandRestored.pose.east-acceptedPose.east,result.islandRestored.pose.north-acceptedPose.north)).toBeLessThan(.45);
+   for(const [e,n] of [[402,64],[320,64],[255,64]] as const)await walk(e,n);
+   await walkRoute(craftApproach.slice(0,-1).reverse());await walkRoute(residentialApproach.slice(1));
+   for(const [e,n] of [[192,45],[176,32],[134.87,32]] as const)await walk(e,n);
+   result.islandReturn=await read();
+   expect(result.islandReturn.id).toBe(acceptedId);expect(result.islandReturn.domain).toBe('sky');
+   expect(Math.hypot(result.islandReturn.pose.east-134.87,result.islandReturn.pose.north-32)).toBeLessThan(.45);
+   for(const [e,n] of [[176,32],[209,66],[224,94.5]] as const)await walk(e,n);
    result.academy=await read();
    expect(result.academy.pose.height).toBeCloseTo(750,1);
    result.academyMountStates=[];

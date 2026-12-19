@@ -28,6 +28,9 @@ export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<Arra
  if(neighborhood){
   if(!includeAnnex||neighborhood.registry.domainId!==cloud)throw Error('Detached sky neighborhood authority');
   const decoded=new Map<string,{digest:string;data:CollisionSidecar}>();
+  const functionalIslandChunks=neighborhood.registry.chunks.filter(chunk=>chunk.chunkId.startsWith('sky-v4-'));
+  if(functionalIslandChunks.length!==10||functionalIslandChunks.reduce((n,c)=>n+c.instances.length,0)!==159)
+   throw Error('Incomplete functional-island geometry selection');
   for(const chunk of neighborhood.registry.chunks){
    if(chunk.domainId!==cloud)throw Error('Wrong mounted neighborhood domain');
    const assets=new Map((chunk.assets??[]).map(a=>[a.assetId,a]));
@@ -56,7 +59,9 @@ export async function loadOriginalSkyEastSupport(read:(uri:string)=>Promise<Arra
   const eastLink=east>=43&&east<=101&&Math.abs(north+5)+radius<=1.6;
   const annex=includeAnnex&&east>=95.08&&east<=192&&north>=-6.6&&north<=64;
   const authoredNeighborhood=!!neighborhood&&east>=128&&east<=256&&north>=0&&north<=128;
-  if(!eastLink&&!annex&&!authoredNeighborhood)return;
+  const ecologyIsland=!!neighborhood&&east>=128-radius&&east<=256+radius&&north>=127.5-radius&&north<=320+radius;
+  const craftIsland=!!neighborhood&&east>=255.5-radius&&east<=448+radius&&north>=-radius&&north<=128+radius;
+  if(!eastLink&&!annex&&!authoredNeighborhood&&!ecologyIsland&&!craftIsland)return;
   const hit=support.query({...q,heightH:height+tolerance,maxDrop:tolerance*2});
   if(!hit||blocksOriginalBody?.({east,north,height:hit.topH})||support.bodyBlocked({...q,standH:hit.topH,supportHeight:hit.topH,radius}))return;
   return hit.topH;

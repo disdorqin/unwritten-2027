@@ -7,6 +7,7 @@ import {test} from 'node:test';
 import {originalSkyAcademySelection,originalSkyAnnexNeighbourhoodSelection} from '../../../src/client/engine/world/original-sky-academy-intake';
 import type {CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
 import {originalSkyAnnexLinkPieces} from '../../../src/shared/original-sky-annex-link-pins';
+import {parseCollisionSidecar} from '../../../src/client/engine/physics/collision-sidecar';
 
 test('registers the complete original closed academy against the regular pinned loader contract',()=>{
  const {registry,visualDependencies}=originalSkyAcademySelection();
@@ -36,7 +37,21 @@ test('registers the complete original closed academy against the regular pinned 
  assert(registry.chunks.every(c=>!Object.hasOwn(c,'portals')),'geometry never grants travel');
 });
 
-for(const neighborhood of [false,true])test('isolated sky router serves exactly '+(neighborhood?154:30)+' reviewed V/S routes',async()=>{
+test('mounts both modeled annex islands with their residential bridge ports and authored LOD pins',()=>{
+ const {registry,visualDependencies}=originalSkyAnnexNeighbourhoodSelection();
+ const island=registry.chunks.filter(c=>c.chunkId.startsWith('sky-v4-'));
+ assert.equal(island.length,10,'both expansion islands and both residential bridges mount as one selection');
+ assert.equal(island.reduce((n,c)=>n+c.instances.length,0),159);
+ assert(island.some(c=>c.chunkId==='sky-v4-bridge-residential-ecology'));
+ assert(island.some(c=>c.chunkId==='sky-v4-bridge-residential-craft'));
+ assert.equal(visualDependencies.size,114);
+ for(const id of ['uw.sky.dwelling.25.d-r5-aligned','uw.sky.dwelling.89.d-r5-aligned']){
+  const asset=registry.sharedAssets?.[id];assert(asset,id);
+  assert.deepEqual(asset.visual.lods.map(l=>l.level),[0,1],'authored house LOD is consumed by the selected runtime');
+ }
+});
+
+for(const neighborhood of [false,true])test('isolated sky router serves exactly '+(neighborhood?213:30)+' reviewed V/S routes',async()=>{
  const serve=createOriginalSkyAcademyStatic(process.cwd(),neighborhood);
  const server=createServer((req,res)=>{
   const uri=new URL(req.url??'/','http://127.0.0.1').pathname;
@@ -47,8 +62,8 @@ for(const neighborhood of [false,true])test('isolated sky router serves exactly 
  const base='http://127.0.0.1:'+address.port;
  const registry:CompiledRegistry=(neighborhood?originalSkyAnnexNeighbourhoodSelection():originalSkyAcademySelection()).registry;
  const assets=new Map([...Object.values(registry.sharedAssets??{}),...registry.chunks.flatMap(c=>c.assets??[])].map(a=>[a.assetId,a]));
- assert.equal(assets.size,neighborhood?77:15);
  try{
+  assert.equal(assets.size,neighborhood?99:15);
   for(const a of assets.values()){
    for(const info of [{uri:a.collision.uri,bytes:a.collision.byteLength,sha:a.collision.sha256,mime:'application/json'},
      ...a.visual.lods.map(v=>({uri:v.uri,bytes:v.byteLength,sha:v.sha256,mime:'model/gltf-binary'}))]){
@@ -56,6 +71,7 @@ for(const neighborhood of [false,true])test('isolated sky router serves exactly 
     assert.equal(response.headers.get('content-type'),info.mime);
     const bytes=Buffer.from(await response.arrayBuffer());assert.equal(bytes.length,info.bytes);
     assert.equal(createHash('sha256').update(bytes).digest('hex'),info.sha);
+    if(info.mime==='application/json')parseCollisionSidecar(JSON.parse(bytes.toString('utf8')),a.assetId);
     const checked=await fetch(base+info.uri,{method:'HEAD',headers:{'if-none-match':'"'+info.sha+'"'}});
     assert.equal(checked.status,304);assert.equal((await checked.arrayBuffer()).byteLength,0);
    }

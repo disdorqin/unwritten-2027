@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.annex.bridge64",
+  "source": "functional-islands-v1 pinned static sidecar conversion",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.5,
+        -4.07,
+        0
+      ],
+      "max": [
+        64.5,
+        -3.57,
+        1.24
+      ]
+    },
+    {
+      "min": [
+        -0.5,
+        3.57,
+        0
+      ],
+      "max": [
+        64.5,
+        4.07,
+        1.24
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "bridge-deck",
+      "vertices": [
+        [
+          -0.5,
+          -4,
+          0
+        ],
+        [
+          64.5,
+          -4,
+          0
+        ],
+        [
+          64.5,
+          4,
+          0
+        ],
+        [
+          -0.5,
+          4,
+          0
+        ]
+      ],
+      "triangles": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

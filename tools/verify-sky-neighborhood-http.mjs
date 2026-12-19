@@ -15,23 +15,31 @@ if(!['http:','https:'].includes(base.protocol))throw Error('host URL must use ht
 const root=resolve('assets-source/world-v4/sky');
 const academy=JSON.parse(await readFile(resolve(root,'academy-full-v1/mount-pins-r1.json'),'utf8'));
 const annex=JSON.parse(await readFile(resolve(root,'annex-neighbourhood-intake-v1/mount-pins-r1.json'),'utf8'));
-const visuals=[],supports=[];
+const islands=JSON.parse(await readFile(resolve(root,'functional-islands-v1/mount-pins-r1.json'),'utf8'));
+const visuals=new Map(),supports=new Map();
+const add=(into,row)=>{const prior=into.get(row.uri);if(prior&&(prior.bytes!==row.bytes||prior.sha!==row.sha||prior.mime!==row.mime||prior.file!==row.file))throw Error('conflicting closure pin '+row.uri);into.set(row.uri,row);};
 const active=new Set(academy.academy.visual.map(row=>row.assetId));
-for(const row of academy.academy.visual)visuals.push({uri:row.uri,file:resolve('public',row.uri.slice(1)),bytes:row.bytes,sha:row.sha,mime:'model/gltf-binary'});
+for(const row of academy.academy.visual)add(visuals,{uri:row.uri,file:resolve('public',row.uri.slice(1)),bytes:row.bytes,sha:row.sha,mime:'model/gltf-binary'});
 for(const row of academy.terrain)if(row.cell!=='0-0'){
  active.add(row.assetId);
- visuals.push({uri:row.v.uri,file:resolve('public',row.v.uri.slice(1)),bytes:row.v.bytes,sha:row.v.sha,mime:'model/gltf-binary'});
+ add(visuals,{uri:row.v.uri,file:resolve('public',row.v.uri.slice(1)),bytes:row.v.bytes,sha:row.v.sha,mime:'model/gltf-binary'});
 }
-for(const row of academy.pins)if(active.has(row.id))supports.push({uri:'/models/world-v4/sky/academy-intake-v1/support/'+row.support.file,
+const baseAssetIds=new Set(active);
+for(const row of academy.pins)if(active.has(row.id))add(supports,{uri:'/models/world-v4/sky/academy-intake-v1/support/'+row.support.file,
  file:resolve(root,'academy-full-v1/compiled-support-r1',row.support.file),bytes:row.support.bytes,sha:row.support.sha256,mime:'application/json'});
 for(const row of annex.assets){
- visuals.push({uri:row.visual.uri,file:resolve('public',row.visual.uri.slice(1)),bytes:row.visual.bytes,sha:row.visual.sha256,mime:'model/gltf-binary'});
- supports.push({uri:'/models/world-v4/sky/annex-neighbourhood-intake-v1/support/'+row.support.file,
+ baseAssetIds.add(row.id);
+ add(visuals,{uri:row.visual.uri,file:resolve('public',row.visual.uri.slice(1)),bytes:row.visual.bytes,sha:row.visual.sha256,mime:'model/gltf-binary'});
+ add(supports,{uri:'/models/world-v4/sky/annex-neighbourhood-intake-v1/support/'+row.support.file,
   file:resolve(root,'annex-neighbourhood-intake-v1',row.support.file),bytes:row.support.bytes,sha:row.support.sha256,mime:'application/json'});
 }
-const all=[...visuals,...supports];
-if(all.length!==154||new Set(all.map(row=>row.uri)).size!==154||visuals.length!==77||supports.length!==77)
- throw Error(`Unexpected sky-neighborhood closure: ${visuals.length} visual, ${supports.length} support`);
+for(const row of islands.assets){
+ for(const lod of row.visual.lods)add(visuals,{uri:lod.uri,file:resolve('public',lod.uri.slice(1)),bytes:lod.byteLength,sha:lod.sha256,mime:'model/gltf-binary'});
+ if(!baseAssetIds.has(row.assetId))add(supports,{uri:row.collision.uri,file:resolve(row.collision.file),bytes:row.collision.byteLength,sha:row.collision.sha256,mime:'application/json'});
+}
+const all=[...visuals.values(),...supports.values()];
+if(all.length!==213||visuals.size!==114||supports.size!==99)
+ throw Error(`Unexpected sky-neighborhood closure: ${visuals.size} visual, ${supports.size} support`);
 const sha=buffer=>createHash('sha256').update(buffer).digest('hex');
 const jsonResponse=await fetch(new URL('/__uw4/sky-neighborhood-ready',base),{cache:'no-store'});
 if(!jsonResponse.ok)throw Error(`neighborhood status endpoint returned HTTP ${jsonResponse.status}`);
@@ -70,7 +78,7 @@ if(mode==='--enabled'){
   }catch(error){failed.push({uri:row.uri,error:String(error)});}
  }
 }
-const expected=mode==='--enabled'?154:77;
-console.log(JSON.stringify({mode,host:base.origin,status:status.enabled,visualRoutes:visuals.length,supportRoutes:supports.length,
+const expected=mode==='--enabled'?213:99;
+console.log(JSON.stringify({mode,host:base.origin,status:status.enabled,visualRoutes:visuals.size,supportRoutes:supports.size,
  checked:ok,expected,failures:failed.length,details:failed.slice(0,12)},null,2));
 if(ok!==expected||failed.length)process.exitCode=1;

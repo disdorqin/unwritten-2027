@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.craft.canopy",
+  "source": "functional-islands-v1 pinned static sidecar conversion",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -3.025,
+        -3.025,
+        0
+      ],
+      "max": [
+        -2.475,
+        -2.475,
+        3.2
+      ]
+    },
+    {
+      "min": [
+        -3.025,
+        2.475,
+        0
+      ],
+      "max": [
+        -2.475,
+        3.025,
+        3.2
+      ]
+    },
+    {
+      "min": [
+        2.475,
+        -3.025,
+        0
+      ],
+      "max": [
+        3.025,
+        -2.475,
+        3.2
+      ]
+    },
+    {
+      "min": [
+        2.475,
+        2.475,
+        0
+      ],
+      "max": [
+        3.025,
+        3.025,
+        3.2
+      ]
+    }
+  ]
+}

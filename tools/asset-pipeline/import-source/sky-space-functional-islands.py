@@ -19,7 +19,7 @@ def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def dump(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def pc(p):return np.array([p[0],p[2],-p[1]],float)
-def yawq(a):return [0,math.sin(a/2),0,math.cos(a/2)]
+def yawq(a):return [0,0,math.sin(a/2),math.cos(a/2)]
 def rot(p,a):
     e,n,h=p;return np.array([e*math.cos(a)-n*math.sin(a),e*math.sin(a)+n*math.cos(a),h])
 def bounds(scene):
