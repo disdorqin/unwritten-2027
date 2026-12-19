@@ -186,10 +186,10 @@ try {
     await mkdir(targetDir,{recursive:true});
     for(const name of names){
       try{
-        const source=join(sourceDir,name),info=await stat(source);
+        const source=join(sourceDir,name),target=join(targetDir,name),info=await stat(source);
         if(!info.isFile()||info.size===0)throw Error('empty or non-file artifact');
-        await copyFile(source,join(targetDir,name));
-        const bytes=await readFile(join(targetDir,name));
+        if(resolve(source)!==resolve(target))await copyFile(source,target);
+        const bytes=await readFile(target);
         if(name.endsWith('.png')&&!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))
           throw Error('invalid PNG signature: '+name);
         files.push({path:name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
