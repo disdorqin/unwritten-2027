@@ -53,5 +53,5 @@ LABEL org.opencontainers.image.revision=${TOWN_RELEASE}
 RUN mkdir -p /var/lib/unwritten/guest && chown -R node:node /var/lib/unwritten && chmod -R a+rX /app
 ENV PRESENCE_SECURE_GUEST_COOKIE=on
 USER node
-HEALTHCHECK --interval=10s --timeout=5s --start-period=120s CMD ["node","-e","fetch('http://127.0.0.1:8090/healthz').then(async r=>{if(!r.ok||await r.text()!==(process.env.UW4_MOUNTED_RELEASE==='on'?'town-preview ':'v4-slice ja02 ')+process.env.JA02_TAG)process.exit(1)}).catch(()=>process.exit(1))"]
+HEALTHCHECK --interval=10s --timeout=5s --start-period=120s CMD ["node","-e","fetch('http://127.0.0.1:'+Number(process.env.PRESENCE_PORT??8090)+'/healthz').then(async r=>{if(!r.ok||await r.text()!==(process.env.UW4_MOUNTED_RELEASE==='on'?'town-preview ':'v4-slice ja02 ')+process.env.JA02_TAG)process.exit(1)}).catch(()=>process.exit(1))"]
 CMD ["node","--import","tsx","tools/start-j-a02-v4-slice.ts"]
