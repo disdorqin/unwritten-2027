@@ -277,7 +277,18 @@ export function createMountedPresenceUnderground(options:Readonly<{
      const o=new Vector3(c.foot.east,c.foot.height+1.65,-c.foot.north),d=new Vector3(site.at.east,site.at.height,-site.at.north).sub(o),f=Math.hypot(d.x,d.z);
      if(f>.2&&(d.x*Math.sin(c.foot.yaw)-d.z*Math.cos(c.foot.yaw))/f<Math.cos(.35))return false;
      host.mounted.sync();
-     return snow.aimedSite({domainId:c.domainId,...c.foot},o,d.normalize())?.site.id===site.id;
+     const foot={domainId:c.domainId,...c.foot};
+     if(snow.aimedSite(foot,o,d.normalize())?.site.id===site.id)return true;
+     // A creature can cover the centre while the edge is still reachable.
+     // Each fallback must hit the same snow mesh first, inside the usual view cone.
+     const radius=.33,cy=Math.cos(c.foot.yaw),sy=Math.sin(c.foot.yaw);
+     for(const side of [-1,1]){
+      const ray=new Vector3(site.at.east+side*radius*cy,site.at.height,-site.at.north+side*radius*sy).sub(o);
+      const horizontal=Math.hypot(ray.x,ray.z);
+      if(horizontal>.2&&(ray.x*sy-ray.z*cy)/horizontal<Math.cos(.35))continue;
+      if(snow.aimedSite(foot,o,ray.normalize())?.site.id===site.id)return true;
+     }
+     return false;
     })===true;
    },
    collectSnowballOnce:(id,site)=>inventory.collectSnowballOnce(id,site,clock()),readSnowballCount:id=>inventory.inventory(id)?.snowballs??0,
