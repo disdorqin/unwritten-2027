@@ -51,3 +51,4 @@ The isolated runner enables the feature flag only for that process, creates a re
 - `node --import tsx --test tests/world-v4/sky/original-sky-neighborhood.test.ts tests/world-v4/sky/original-sky-academy-intake.test.ts tests/world-v4/sky/original-sky-east-link.test.ts`: **8/8 pass**.
 - `node node_modules/typescript/bin/tsc --noEmit`: **pass**.
 - No managed browser/image run attempted this round: managed status showed 33 GiB of other active/uncertain reservations (over the existing 32 GiB ceiling). Do not clear or alter other lanes' reservations. Retry once the admission check allows it; do not substitute a source-only test for image proof.
+- Local Docker daemon is unavailable (`docker image ls` and `docker ps` fail to connect to `dockerDesktopLinuxEngine`). No local OCI image exists to inspect; Dot must use the authorized remote/candidate builder or provide an isolated Docker engine before the image gate can run.
