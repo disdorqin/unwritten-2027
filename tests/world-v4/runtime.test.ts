@@ -1402,7 +1402,7 @@ test('mobile distance bias selects the smaller signed crater GLB only at middle 
   assert.equal((await run(unverified,280)).lod,1,'no cheaper tier change on a plain/unverified intake');
 });
 
-test('Sky D-R5 residence swaps to its authored LOD and releases V/S leases on retirement',async()=>{
+test('Sky expansion D-R5 residence swaps to its authored LOD and releases V/S leases on retirement',async()=>{
   const {originalSkyAnnexNeighbourhoodSelection}=await import('../../src/client/engine/world/original-sky-academy-intake');
   const {createOriginalSkyAcademyStatic}=await import('../../src/server/original-sky-academy-static');
   const routes=createOriginalSkyAcademyStatic(process.cwd(),true);
@@ -1412,7 +1412,7 @@ test('Sky D-R5 residence swaps to its authored LOD and releases V/S leases on re
     return Uint8Array.from(readFileSync(resolve('public'+path))).buffer;
   };
   const selected=originalSkyAnnexNeighbourhoodSelection();
-  const chunk=selected.registry.chunks.find(c=>c.chunkId==='original-sky-residential-0-0')!;
+  const chunk=selected.registry.chunks.find(c=>c.chunkId==='sky-v4-ecology-terrain-1-1')!;
   const house=selected.registry.sharedAssets!['uw.sky.dwelling.25.d-r5-aligned']!;
   const lod0=house.visual.lods.find(l=>l.level===0)!,lod1=house.visual.lods.find(l=>l.level===1)!;
   const d=makeDeps({fetchSidecarBytes:bytes,yieldFrame:async()=>{}});
