@@ -31,6 +31,12 @@ assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/*
 assets-source/world-v4/sky/annex-neighbourhood-intake-v1/*
 !assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json
 !assets-source/world-v4/sky/annex-neighbourhood-intake-v1/uw.sky.*.json
+!assets-source/world-v4/sky/functional-islands-v1/
+!assets-source/world-v4/sky/functional-islands-v1/**
+!assets-source/world-v4/sky/ecology-v1/
+assets-source/world-v4/sky/ecology-v1/*
+!assets-source/world-v4/sky/ecology-v1/body-support.json
+!assets-source/world-v4/sky/ecology-v1/glass-support.json
 !assets-source/world-v4/space/
 assets-source/world-v4/space/*
 !assets-source/world-v4/space/d19-landing-kit/

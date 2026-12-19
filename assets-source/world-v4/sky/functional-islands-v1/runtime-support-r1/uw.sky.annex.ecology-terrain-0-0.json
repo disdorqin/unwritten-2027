@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.annex.ecology-terrain-0-0",
+  "source": "functional-islands-v1 pinned static sidecar conversion",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        12,
+        -0.25,
+        0
+      ],
+      "max": [
+        60,
+        0.25,
+        1.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "min": [
+        -26,
+        37.75,
+        0
+      ],
+      "max": [
+        26,
+        38.25,
+        1.15
+      ],
+      "yawRadians": -1.5707963267948966
+    },
+    {
+      "min": [
+        -2.4852813742385695,
+        5.75,
+        0
+      ],
+      "max": [
+        14.48528137423857,
+        6.25,
+        1.15
+      ],
+      "yawRadians": -0.7853981633974483
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "walk-surface",
+      "vertices": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ]
+      ],
+      "triangles": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          4
+        ]
+      ]
+    }
+  ]
+}

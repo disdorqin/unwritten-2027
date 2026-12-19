@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.craft.quenchtub",
+  "source": "functional-islands-v1 pinned static sidecar conversion",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.4300000071525574,
+        -0.4300000071525574,
+        0
+      ],
+      "max": [
+        0.4300000071525574,
+        0.4300000071525574,
+        0.9602652788162231
+      ]
+    }
+  ]
+}
