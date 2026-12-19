@@ -37,7 +37,7 @@ python -B "D:/computer learning/vibe_coding/codex_mcp/tools/managed_temp.py" run
   node tests/browser/d-a01-run-isolated.mjs --sky-neighborhood
 ```
 
-The isolated runner enables the feature flag only for that process, creates a real ordinary guest at the already-authenticated eastern apron, then the browser spec verifies all 154 host routes, walks the authored approach into the residential/academy selection, checks mounted draws and the closed-door collider, reloads from the persisted foot, and walks back. It does not fake the starport flight; the final continuous ordinary-player flight→east-link route must be joined with Dot's accepted arrival evidence, then replayed on the same candidate SHA.
+The isolated runner enables the feature flag only for that process, creates a real ordinary guest at the already-authenticated eastern apron, then the browser spec verifies all 154 host routes and now deliberately visits all four residential tile chunks (`0-0`, `0-1`, `1-0`, `1-1`) with ordinary collision movement. It records per-tile mount/draw evidence and screenshots, then continues into the academy, checks the closed-door collider, reloads from the persisted foot, and walks back. It does not fake the starport flight; the final continuous ordinary-player flight→east-link route must be joined with Dot's accepted arrival evidence, then replayed on the same candidate SHA.
 
 ## Remaining acceptance
 
@@ -50,5 +50,6 @@ The isolated runner enables the feature flag only for that process, creates a re
 
 - `node --import tsx --test tests/world-v4/sky/original-sky-neighborhood.test.ts tests/world-v4/sky/original-sky-academy-intake.test.ts tests/world-v4/sky/original-sky-east-link.test.ts`: **8/8 pass**.
 - `node node_modules/typescript/bin/tsc --noEmit`: **pass**.
-- No managed browser/image run attempted this round: managed status showed 33 GiB of other active/uncertain reservations (over the existing 32 GiB ceiling). Do not clear or alter other lanes' reservations. Retry once the admission check allows it; do not substitute a source-only test for image proof.
+- Targeted source suite: **8/8 pass**, including 154-route router behavior, closed doors, four terrain support, and 865 bidirectional geometry samples. `tsc --noEmit` and `git diff --check` pass after expanding the browser acceptance to all four residential chunks.
+- Browser run requested through `managed_temp.py` with evidence requirements; admission refused it with `TOTAL_SCRATCH_BUDGET`. Do not clear or alter other lanes' reservations. Retry once admission allows it; do not substitute a source-only test for image proof.
 - Local Docker daemon is unavailable (`docker image ls` and `docker ps` fail to connect to `dockerDesktopLinuxEngine`). No local OCI image exists to inspect; Dot must use the authorized remote/candidate builder or provide an isolated Docker engine before the image gate can run.

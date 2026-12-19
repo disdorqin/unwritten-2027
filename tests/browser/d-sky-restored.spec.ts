@@ -73,7 +73,33 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
       neighbouring:s.loader.report().chunks.filter((c:any)=>c.chunkId.startsWith('original-sky-')).map((c:any)=>({id:c.chunkId,state:c.state,error:c.error})),
       requests:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>p.includes('academy')||p.includes('neighbourhood'))};
    });
-   for(const [e,n] of [[156,32],[176,32],[192,45],[209,66],[224,94.5]])await walk(e!,n!);
+   // Exercise all four authored residential tiles, not only the diagonal
+   // approach into the academy. The north-west tile is off that diagonal and
+   // was previously never visited by the browser acceptance route.
+   const residentialIds=['original-sky-residential-0-0','original-sky-residential-0-1',
+    'original-sky-residential-1-0','original-sky-residential-1-1'];
+   const residential=()=>page.evaluate((ids:string[])=>{
+    const s=(window as any).__uw4Slice;
+    return ids.map(chunkId=>{
+     const slot=s.loader.getSlot(chunkId),roots=slot?.mounted?.roots??[];
+     return {chunkId,state:slot?.state??'not-indexed',error:slot?.error??null,
+      draws:roots.reduce((n:number,r:any)=>n+r.findComponents('render').length,0)};
+    });
+   },residentialIds);
+   result.residentialVisits=[];
+   // Positions skirt the authored dwellings while deliberately entering each
+   // 64m tile; this remains ordinary input/collision movement, never teleports.
+   for(const [tile,e,n] of [[0,156,32],[1,190,90],[3,224,90],[2,224,32]] as const){
+    await walk(e,n);
+    await expect.poll(async()=>{
+     const sample=(await residential())[tile]!;
+     return sample.state==='mounted'&&sample.draws>0;
+    },{timeout:25000}).toBe(true);
+    const tileState=(await residential())[tile]!;
+    result.residentialVisits.push({tile:tileState,pose:(await read())!.pose});
+    await page.screenshot({path:resolve(dir,`sky-residential-tile-${tileState.chunkId.slice(-3)}.png`)});
+   }
+   expect(new Set(result.residentialVisits.map((v:any)=>v.tile.chunkId))).toEqual(new Set(residentialIds));
    result.academy=await read();
    expect(result.academy.pose.height).toBeCloseTo(750,1);
    result.academyMountStates=[];
