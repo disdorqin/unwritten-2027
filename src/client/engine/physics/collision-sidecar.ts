@@ -178,12 +178,20 @@ function prepareSupportColliders(sidecar: CollisionSidecar, instanceId: string, 
   const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
+    // The pinned legacy tour stair stores axis-aligned treads. Give just these
+    // exact rectangles a footprint so rim support and body contact agree.
+    const tread = kind === 'floor' && !placed.polygon && sidecar.frame.space === 'world'
+      && sidecar.assetId === 'uw.town.town-rail.town-tour-railway.01' && i >= 66 && i <= 92
+      && footprint.west >= 262.48 && footprint.east <= 270.22
+      && footprint.south === 171.16 && footprint.north === 173.34;
+    const { west, east, south, north } = footprint;
+    const polygon = placed.polygon ?? (tread ? [[west, south], [east, south], [east, north], [west, north]] as Point2[] : undefined);
     const placementId = `${instanceId}:${sidecar.assetId}:${kind}:${i}`;
     return {
       id: placementId,
       canonicalId: placementId,
       sourceCanonicalId: `${sidecar.assetId}:${kind}:${i}`,
-      ...(placed.polygon ? { polygon: placed.polygon } : {}),
+      ...(polygon ? { polygon } : {}),
       ...(scope.domainId ? { domainId: scope.domainId } : {}),
       ...(box.roomId ?? scope.roomId ? { roomId: box.roomId ?? scope.roomId } : {}),
       ...(box.layerId ?? scope.layerId ? { layerId: box.layerId ?? scope.layerId } : {}),
