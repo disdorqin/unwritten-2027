@@ -1,0 +1,291 @@
+{
+  "release": {
+    "publicPreview": "https://town.disdorqin.cn:8443/",
+    "gitSha": "6e61149f107e45536e184a7557d123ec235ea1f6",
+    "ociDigest": "sha256:4e97656fa7eb9ea3dbdde3d41ff023e6c13f541958af6860eb3034aaac0b53b9",
+    "immutableClientSha256": "860283e16dcf3e6ca9f1c8fa7b2d8e9e20c6ef79ada9f8e7a4519c317ebfeb42",
+    "scope": "independent preview only; no change to port 443"
+  },
+  "lunaTool": {
+    "gitSha": "5401d2a647b81dabb85682364fd907a320b14499",
+    "sha256": "acf345a994343f3d98b37d5dec71fa6472006c5b183aa102c86990f3e250e959"
+  },
+  "publicImageOffVerification": {
+    "mode": "--disabled",
+    "host": "https://town.disdorqin.cn:8443",
+    "status": false,
+    "visualRoutes": 77,
+    "supportRoutes": 77,
+    "checked": 77,
+    "expected": 77,
+    "failures": 0,
+    "details": []
+  },
+  "deployedImageFileClosure": {
+    "fileBytesAndSha256": 154,
+    "visual": 77,
+    "support": 77,
+    "failures": 0,
+    "serverFeatureSwitchChanged": false
+  },
+  "sourceHttpOnVerification": {
+    "mode": "--enabled",
+    "status": true,
+    "visualRoutes": 77,
+    "supportRoutes": 77,
+    "checked": 154,
+    "expected": 154,
+    "failures": 0,
+    "details": []
+  },
+  "sourceBrowserOnly": {
+    "warning": "Independent resumed segments with ordinary inputs; not same-visitor flight from the town, not production, not HTTP ON in the real container.",
+    "firstResidentialTile": {
+      "visits": [
+        {
+          "tile": {
+            "chunkId": "original-sky-residential-0-0",
+            "state": "mounted",
+            "error": null,
+            "draws": 109
+          },
+          "pose": {
+            "east": 155.87,
+            "north": 32,
+            "height": 750,
+            "yaw": 1.5707963267948966,
+            "pitch": 0,
+            "grounded": true
+          }
+        }
+      ],
+      "closureHead": {
+        "count": 154,
+        "passed": 154,
+        "failed": []
+      },
+      "errors": [],
+      "httpFailures": [],
+      "ordinaryLegs": 26,
+      "evidenceFileSha256": "9c5ff3ae8de3a0649bd445e0f5e530509606282329e8cffee4a41b896e0c9ea9"
+    },
+    "remainingResidentialTiles": {
+      "visits": [
+        {
+          "tile": "0-1",
+          "pose": {
+            "east": 189.79147946257692,
+            "north": 89.63218951235359,
+            "height": 750,
+            "yaw": 3.656796326794879,
+            "pitch": 0,
+            "grounded": true
+          },
+          "draws": 52,
+          "blocked": 0,
+          "support": "annex-terrain-0-1:uw.sky.annex.terrain-0-1:surface:original-terrain"
+        },
+        {
+          "tile": "1-1",
+          "pose": {
+            "east": 216.16391078606586,
+            "north": 89.89592261675043,
+            "height": 750.0000000000001,
+            "yaw": 1.5607963267948826,
+            "pitch": 0,
+            "grounded": true
+          },
+          "draws": 81,
+          "blocked": 0,
+          "support": "annex-terrain-1-1:uw.sky.annex.terrain-1-1:surface:original-terrain"
+        },
+        {
+          "tile": "1-0",
+          "pose": {
+            "east": 221.3039680843597,
+            "north": 51.99512854811958,
+            "height": 750,
+            "yaw": 3.0067963267948805,
+            "pitch": 0,
+            "grounded": true
+          },
+          "draws": 75,
+          "blocked": 0,
+          "support": "annex-terrain-1-0:uw.sky.annex.terrain-1-0:surface:original-terrain"
+        },
+        {
+          "tile": "1-1",
+          "pose": {
+            "east": 223.09015316367143,
+            "north": 77.18287445485885,
+            "height": 750,
+            "yaw": 0.07079632679488412,
+            "pitch": 0,
+            "grounded": true
+          },
+          "draws": 81,
+          "blocked": 0,
+          "support": "annex-terrain-1-1:uw.sky.annex.terrain-1-1:surface:original-terrain"
+        }
+      ],
+      "errors": [],
+      "httpFailures": [],
+      "ordinaryLegs": 8,
+      "evidenceFileSha256": "32212b4c5288315c9d00e93fb402a9d9398eebb8a1066cd3e2c9c81e554a73b5"
+    },
+    "academy": {
+      "mounted": {
+        "state": "mounted",
+        "roots": 56,
+        "draws": 56
+      },
+      "arrival": {
+        "p": {
+          "east": 223.977129996045,
+          "north": 94.1570971544825,
+          "height": 750,
+          "yaw": 0.038796326794884095,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "annex-terrain-1-1:uw.sky.annex.terrain-1-1:surface:original-terrain"
+      },
+      "sameGuestReload": {
+        "p": {
+          "east": 223.98000000000002,
+          "north": 94.16000000000003,
+          "height": 750,
+          "yaw": 0.03882888869335499,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "annex-terrain-1-1:uw.sky.annex.terrain-1-1:surface:original-terrain"
+      },
+      "return": {
+        "p": {
+          "east": 135.1434573604174,
+          "north": 32.003422713714414,
+          "height": 750,
+          "yaw": 4.736014195872944,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "residential-terrain-0-0:uw.sky.annex.terrain-0-0:surface:deck"
+      },
+      "errors": [],
+      "httpFailures": [],
+      "ordinaryLegs": 18,
+      "evidenceFileSha256": "5321ca637389f180432d8cc3fe1708e3014c983194f53f9cb113b430df063125"
+    },
+    "bridge": {
+      "annexWest": {
+        "p": {
+          "east": 98.75329305675102,
+          "north": -4.935535331402861,
+          "height": 750,
+          "yaw": 4.628014195872943,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "main-terrain-1--1:uw.sky.main-island-r2.main-terrain-1--1:surface:source-triangles"
+      },
+      "mounted": [
+        {
+          "id": "core-link-r3-0--1-0",
+          "state": "mounted",
+          "draws": 1
+        },
+        {
+          "id": "main-island-r2-1--1-0",
+          "state": "mounted",
+          "draws": 1
+        }
+      ],
+      "bridgeMiddle": {
+        "p": {
+          "east": 58.25816085199697,
+          "north": -5.000215826826145,
+          "height": 752.16,
+          "yaw": 4.7280141958729445,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "east-overpass:uw.sky.core-link-r3.east-overpass:surface:step-12"
+      },
+      "firstRiser": {
+        "p": {
+          "east": 43.26497471105305,
+          "north": -4.9547258565939485,
+          "height": 750.1799999999998,
+          "yaw": 4.644014195872945,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "east-overpass:uw.sky.core-link-r3.east-overpass:surface:step-0"
+      },
+      "assertionStoppedOnRiserRatherThanBase": true,
+      "screenshotSha256": "af79afe5538ba8dec124b4c72d4280a5c1f2018cc4d829949033c07ae636f38f",
+      "errors": [],
+      "httpFailures": [],
+      "ordinaryLegs": 22,
+      "evidenceFileSha256": "03959e9cf95564f1915f925342304d04f848b840ef01221797afda61d0efb7d2"
+    },
+    "westernCoreLanding": {
+      "arrival": {
+        "p": {
+          "east": 41.765420286581566,
+          "north": -4.991284413020703,
+          "height": 750,
+          "yaw": 4.688014195872945,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "original-sky:original-sky-core-r1:island"
+      },
+      "sameGuestReload": {
+        "p": {
+          "east": 41.76999999999998,
+          "north": -4.990000000000009,
+          "height": 750,
+          "yaw": 4.688037035377004,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "sky",
+        "rev": 1,
+        "blocked": 0,
+        "support": "original-sky:original-sky-core-r1:island"
+      },
+      "errors": [],
+      "httpFailures": [],
+      "ordinaryLegs": 1,
+      "evidenceFileSha256": "2d00035670b07e35c54b15ccb4039728e7cdb764b37e43906f9cdbcd8d2d067e"
+    }
+  },
+  "releaseGatesUnmet": [
+    "exact OCI ON HTTP and browser route",
+    "natural starport takeoff and same-visitor end-to-end route",
+    "unapproved academy interaction and functional islands not mounted"
+  ]
+}
