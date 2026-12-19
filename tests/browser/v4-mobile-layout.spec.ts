@@ -127,6 +127,16 @@ test('real touch moves forward, looks without drift, and discards old fingers on
     const {build}=await import('esbuild');
     const bundled=await build({stdin:{contents:`
       import {InputBridge,releaseOnTouchRotation} from './src/client/engine/player/input';
+      import {LocalWalkSim,applyWalkCamera,walkInputFrom} from './src/client/engine/player/walk-sim';
+      import {SupportIndex} from './src/client/engine/physics/support';
+      import {Entity} from 'playcanvas';
+      const direction=new LocalWalkSim({east:0,north:0,height:0},new SupportIndex()),camera=new Entity();
+      window.townLookEast=mouse=>{
+        direction.restoreHeading(0);
+        const state={mouse,leftStick:[0,0],rightStick:[0,0],keys:[]};
+        applyWalkCamera(camera,direction.update(1/60,walkInputFrom(state,1/60)));
+        return camera.forward.x;
+      };
       const input=new InputBridge({canvas:document.getElementById('app-canvas'),stickFeedback:document.getElementById('touch-stick-feedback')});
       const resume=()=>input.resumeFromUserGesture();
       document.getElementById('app-canvas').addEventListener('pointerdown',resume,true);
@@ -135,6 +145,17 @@ test('real touch moves forward, looks without drift, and discards old fingers on
       window.resumeTownInput=resume;
       window.readTownInput=()=>{input.update();return input.state};
     `,resolveDir:process.cwd(),loader:'js'},bundle:true,write:false,platform:'browser'});
+    // This headless launcher reports zero screen coordinates for CDP touch.
+    // Supply viewport coordinates in the fixture only; keep native trusted
+    // touch events and the unchanged PlayCanvas input/actual camera pipeline.
+    await page.evaluate(()=>{
+      for(const [screen,client] of [['screenX','clientX'],['screenY','clientY']] as const){
+        const getter=Object.getOwnPropertyDescriptor(MouseEvent.prototype,screen)!.get!;
+        Object.defineProperty(PointerEvent.prototype,screen,{configurable:true,get(this:PointerEvent){
+          const value=getter.call(this);return this.pointerType==='touch'&&value===0?this[client]:value;
+        }});
+      }
+    });
     await page.addScriptTag({content:bundled.outputFiles[0]!.text});
     await page.evaluate(()=>{(window as any).uxTrace=[];for(const event of ['pointerdown','pointermove','pointerup','pointercancel','pointerleave'])document.addEventListener(event,e=>{const p=e as PointerEvent;(window as any).uxTrace.push([event,p.pointerId,p.clientX,p.screenX,(p.target as HTMLElement).id]);},true);});
     const tap=await context.newCDPSession(page);
@@ -151,8 +172,15 @@ test('real touch moves forward, looks without drift, and discards old fingers on
     const moved=await read();
     expect(moved.leftStick[1]).toBeGreaterThan(.4);
     const nativeTrace=JSON.stringify(await page.evaluate(()=>(window as any).uxTrace));
-    expect(moved.mouse[0],nativeTrace).toBeGreaterThan(235);
-    expect(moved.mouse[0],nativeTrace).toBeLessThan(270);
+    expect(moved.mouse[0],nativeTrace).toBeGreaterThan(-270);
+    expect(moved.mouse[0],nativeTrace).toBeLessThan(-235);
+    expect(await page.evaluate(mouse=>(window as any).townLookEast(mouse),moved.mouse)).toBeGreaterThan(.4);
+    expect((await read()).mouse[0]).toBe(0);
+    await touch('touchMove',[up,{...r,x:282}]);
+    await page.waitForFunction(()=>(window as any).uxTrace.some((row:any[])=>row[0]==='pointermove'&&row[2]===282));
+    const swipedLeft=await read();
+    expect(swipedLeft.mouse[0]).toBeGreaterThan(235);
+    expect(await page.evaluate(mouse=>(window as any).townLookEast(mouse),swipedLeft.mouse)).toBeLessThan(-.4);
     expect((await read()).mouse[0]).toBe(0);
     await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
     expect((await read()).active).toBe(false);

@@ -147,7 +147,9 @@ export class InputBridge {
     // About a quarter turn across a third of the viewport. Only touch
     // drags scale; desktop mouse deltas and release semantics stay intact.
     const touchGain = touchX || touchY ? Math.min(8, Math.max(2, 2400 / (window.innerWidth || 480))) : 1;
-    this.state.mouse = this.pointerLocked?[...this.lockedLook]:[(d.mouse?.[0] ?? 0) + touchX * touchGain, (d.mouse?.[1] ?? 0) + touchY * touchGain];
+    // Yaw uses the desktop drag-the-scene convention. Touch swipes instead
+    // point the camera in the finger's horizontal direction.
+    this.state.mouse = this.pointerLocked?[...this.lockedLook]:[(d.mouse?.[0] ?? 0) - touchX * touchGain, (d.mouse?.[1] ?? 0) + touchY * touchGain];
     this.lockedLook=[0,0];
     // CSS pixels point down; world-forward expects positive Y.
     this.state.leftStick = [t.leftInput?.[0] ?? 0, -(t.leftInput?.[1] ?? 0)];
