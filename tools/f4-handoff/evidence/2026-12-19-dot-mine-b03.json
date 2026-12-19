@@ -1,0 +1,89 @@
+{
+  "gameSha": "6e61149f107e45536e184a7557d123ec235ea1f6",
+  "testLaneSha": "3c524366dc746541c98c0f021d39555887d21adf",
+  "scope": "Actual isolated source-host quest input starting at the previously accepted mine camp foot. A new guest, no items/actions or combat results seeded. One B03 encounter only, not full crystal sign-off.",
+  "ordinaryLegs": 81,
+  "inventory": [
+    {
+      "claimed": false,
+      "version": 1
+    },
+    {
+      "claimed": true,
+      "version": 10
+    }
+  ],
+  "actions": [
+    {
+      "action": "hit",
+      "id": "mine1/90-B-03/1",
+      "progressed": true,
+      "ammo": 0,
+      "remaining": 1
+    },
+    {
+      "action": "hit",
+      "id": "mine1/90-B-03/1",
+      "progressed": true,
+      "ammo": 0,
+      "remaining": 0
+    },
+    {
+      "action": "clear",
+      "defeated": [
+        "mine1/90-B-03/1"
+      ]
+    },
+    {
+      "action": "single-encounter-only",
+      "id": "mine1/90-B-03/1",
+      "frame": {
+        "pose": {
+          "east": -67.52990040912906,
+          "north": 89.18213834743302,
+          "height": -91,
+          "yaw": 6.09959849369849,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "underground/mine",
+        "ready": true,
+        "gate": "released",
+        "blocked": 0,
+        "active": true,
+        "waterline": {
+          "hits": 0,
+          "pickaxe": true
+        },
+        "snow": 0,
+        "transport": "ws",
+        "status": "connected",
+        "guestMode": "persistent",
+        "locked": false,
+        "transfer": 0,
+        "visibility": "visible",
+        "rev": 1,
+        "offers": [],
+        "text": ""
+      }
+    }
+  ],
+  "vitals": [
+    {
+      "health": 100,
+      "locked": false,
+      "knockedDown": false,
+      "version": 1
+    },
+    {
+      "health": 84,
+      "locked": false,
+      "knockedDown": false,
+      "version": 153
+    }
+  ],
+  "errors": [],
+  "httpFailures": [],
+  "rawEvidenceSha256": "3889fc739a968301fd329f3c0bd7d50578b66bbd95a34948ff0a35f060a9590f",
+  "nextGate": "28 real encounter clears and crystal winch acceptance by the same visitor"
+}
