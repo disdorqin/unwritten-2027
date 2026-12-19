@@ -183,7 +183,7 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    await walkRoute(residentialApproach.slice(0,-1).reverse());
    await walkRoute(craftApproach.slice(1));await walk(320,64);
    const craftVisits=[
-    {chunkId:'sky-v4-craft-terrain-0-0',route:[[350,64],[350,46]]},
+    {chunkId:'sky-v4-craft-terrain-0-0',route:[[350,64],[350,62.5],[350,61],[350,59.5],[350,58],[350,56.5],[350,55],[350,53.5],[350,52],[350,50.5],[351,49],[351.5,48.5],[352,47.5],[351.5,46],[351,46],[351.5,46],[352,47.5],[351.5,48.5],[351,49],[350,50.5],[350,52],[350,53.5],[350,55],[350,56.5],[350,58],[350,59.5],[350,61],[350,62.5],[350,64]]},
     {chunkId:'sky-v4-craft-terrain-0-1',route:[[350,64],[350,88]]},
     {chunkId:'sky-v4-craft-terrain-1-0',route:[[362,64],[385,64],[385,38]]},
     {chunkId:'sky-v4-craft-terrain-1-1',route:[[385,64],[402,64]]},
@@ -206,7 +206,7 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.ready&&p.pose.grounded&&!p.cover&&p.status==='connected'&&p.id===acceptedId);},{timeout:60000}).toBe(true);
    result.islandRestored=await read();
    expect(Math.hypot(result.islandRestored.pose.east-acceptedPose.east,result.islandRestored.pose.north-acceptedPose.north)).toBeLessThan(.45);
-   for(const [e,n] of [[402,64],[320,64],[255,64]] as const)await walk(e,n);
+   for(const [e,n] of [[402,64],[385,64],[362,64],[350,64],[320,64],[255,64]] as const)await walk(e,n);
    await walkRoute(craftApproach.slice(0,-1).reverse());await walkRoute(residentialApproach.slice(1));
    for(const [e,n] of [[192,45],[176,32],[134.87,32]] as const)await walk(e,n);
    result.islandReturn=await read();
