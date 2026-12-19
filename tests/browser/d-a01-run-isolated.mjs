@@ -196,9 +196,11 @@ try {
       }catch(error){missing.push({path:name,error:String(error)});}
     }
     if(files.some(file=>file.path==='d-sky-restored.json')){
-      const result=JSON.parse(await readFile(join(targetDir,'d-sky-restored.json'),'utf8'));
-      if(result.residentialVisits?.length!==4||result.islandVisits?.length!==8)
-        missing.push({path:'d-sky-restored.json',error:'expected 4 residential and 8 island visits'});
+      try{
+        const result=JSON.parse(await readFile(join(targetDir,'d-sky-restored.json'),'utf8'));
+        if(result.residentialVisits?.length!==4||result.islandVisits?.length!==8)
+          missing.push({path:'d-sky-restored.json',error:'expected 4 residential and 8 island visits'});
+      }catch(error){missing.push({path:'d-sky-restored.json',error:'invalid JSON: '+String(error)});}
     }
     await writeFile(join(targetDir,'evidence-index.json'),JSON.stringify({schemaVersion:1,gameSha:codeSha,
       run:runName,sourceDir,playwrightExitCode:code===null?null:Number(code),files,missing},null,2)+'\n');
