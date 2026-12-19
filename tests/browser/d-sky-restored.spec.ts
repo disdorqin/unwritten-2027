@@ -56,10 +56,10 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    result.resourceClosure=await page.evaluate(async pins=>{
     const outcomes=[] as Array<{uri:string;status:number;length:string|null;etag:string|null;ok:boolean}>;
     for(const pin of pins){
-     const r=await fetch(pin.uri,{method:'HEAD',headers:{'if-none-match':pin.etag},cache:'no-store'});
+     const r=await fetch(pin.uri,{method:'HEAD',cache:'no-store'});
      const length=r.headers.get('content-length'),etag=r.headers.get('etag');
      outcomes.push({uri:pin.uri,status:r.status,length,etag,
-      ok:r.status===304&&length===String(pin.bytes)&&etag===pin.etag});
+      ok:r.status===200&&length===String(pin.bytes)&&etag===pin.etag});
     }
     return {count:outcomes.length,passed:outcomes.filter(x=>x.ok).length,failed:outcomes.filter(x=>!x.ok)};
    },routePins);
