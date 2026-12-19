@@ -1,6 +1,14 @@
 # Luna Sky Close handoff
 
-## 2026-12-19 resumed-goal differential (source audit; not runtime acceptance)
+## LIVE DOT HANDOFF · 2026-12-19 11:17 CST sync
+
+- Execution instruction: `origin/codex/dot-go-live` / `633724f0dc9f270b838590df9c95f3cfd91f3022`. Dot owns candidate image/cloud validation and integration; do not rerun local Docker or the obsolete 154-route test. Mobile is explicitly post-release, not a gate.
+- Latest fetched Dot evidence refs: `origin/dot-v4-preview-handoff`=`88d79305e` and `origin/dot-v4-preview-runtime-fixes`=`56e54ecea`; current candidate/status recorded there is still `6e61149f107e45536e184a7557d123ec235ea1f6` / OCI `sha256:4e97656fa7eb9ea3dbdde3d41ff023e6c13f541958af6860eb3034aaac0b53b9`. That cloud run does **not** contain this patch. Its latest 11:17 sky record is the prior `9c5ff3ae...` restore-point run: 26 actual steps, reached the edge of residential tile 0-1, then browser timeout before four tiles/islands/academy/return. Treat as historical partial evidence, not same-SHA completion.
+- New exact patch is pushed: branch `codex/luna-sky-close`, commit `cca7b8127d5668d6caf9cef704e3076afef5e630`; Draft PR [#10](https://github.com/disdorqin/unwritten-2027/pull/10) targets Dot's candidate branch `codex/daot-rc` only so Dot can build/review, not deployment. The sole final integration destination remains `town-blockout-integration` after review and same-candidate acceptance.
+- **First remaining external failure:** no isolated image digest/host or receipt exists for `cca7b8127...` yet. The fetched public preview is a different SHA; do not certify this code against it. The Simular Box session is currently unauthorized in this agent session; Dot owns remote execution. Exact rerun after applying the patch: `node tools/verify-sky-neighborhood-http.mjs <ON-host> --enabled` (213/213), same-image `node tools/verify-sky-neighborhood-http.mjs <OFF-host> --disabled` (99/99 support 404 + disabled status), then `node tests/browser/d-a01-run-isolated.mjs --sky-neighborhood`. Save the actual generated JSON/screenshots/trace under `.evidence/daot/cca7b8127d5668d6caf9cef704e3076afef5e630/sky/<run>/`; report first error, exact commit and OCI digest.
+- Source implementation on that SHA: 10 functional-island chunks / 159 placements / 49 assets / 64 authored LOD pins, both bridge ports, 213 route closure; focused tests **5/5**, 10,556 bidirectional source-space movement samples with 0 blocked, full `tsc --noEmit` and `git diff --check` pass. No cloud browser, screenshot or image claim is made from those source checks.
+
+## Historical before-implementation differential (superseded below; not runtime acceptance)
 
 Compared the current formal sky intake against the approved D sky packages and their own scope/entry contracts. This is a boundary audit, not a claim that the cloud candidate passed.
 
