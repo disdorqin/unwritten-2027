@@ -10,6 +10,8 @@ COPY src/presence/ ./src/presence/
 COPY src/shared/ ./src/shared/
 COPY src/server/ ./src/server/
 COPY src/client/engine/physics/original-sky-core.ts src/client/engine/physics/original-sky-east-support.ts src/client/engine/physics/support.ts src/client/engine/physics/collision-sidecar.ts ./src/client/engine/physics/
+COPY src/client/engine/player/walk-sim.ts ./src/client/engine/player/
+COPY src/client/engine/world/original-tour-restore-foot.ts ./src/client/engine/world/
 COPY tools/start-j-a02-v4-slice.ts ./tools/
 COPY tools/asset-pipeline/ ./tools/asset-pipeline/
 COPY tools/voxel-tavern/town-blockout/ ./tools/voxel-tavern/town-blockout/

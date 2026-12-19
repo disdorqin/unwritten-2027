@@ -38,6 +38,7 @@ import {originalGalleryPins,originalRiverBankPins,originalRiverCenterPins,origin
 import {originalWarriorCityPins} from '../src/shared/original-warrior-city-pins.js';
 import {originalDepthCorridorPins} from '../src/shared/original-depth-corridor-pins.js';
 import {originalPalacePins} from '../src/shared/original-palace-pins.js';
+import {makeOriginalTourStairStep} from '../src/presence/original-tour-stair-motion.js';
 import {originalTourPackagePins,originalTourRoutePin,originalTourClockSource} from '../src/shared/world-v4/original-tour-package.js';
 import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mount.js';
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
@@ -158,14 +159,18 @@ const skyCore=originalSkySupport?createOriginalSkyCorePolicy(JSON.parse(original
 const skyEastSupport=skyEast&&skyCore?await loadOriginalSkyEastSupport(skyEast.supportBytes,
  p=>p.east<=70&&skyCore.blocked(p.east,-p.north,p.height-750,.27),true,
  skyNeighborhood?{registry:skyNeighborhood.registry,read:skyNeighborhood.assets.supportBytes}:undefined):undefined;
+let originalTourStairStep: ReturnType<typeof makeOriginalTourStairStep>|undefined;
 if(tourEnabled){
+ const verifiedGeometry=new Map<string,Buffer>();
  if(!modelsRoot||!tourRoute)throw Error('Original rail package unavailable');
  for(const pin of originalTourPackagePins){
   const file=await realpath(resolve(modelsRoot,pin.uri.slice('/models/'.length)));
   if(!file.startsWith(modelsRoot+sep))throw Error('Original rail resource path escape');
   const raw=await readFile(file),bytes=pin.uri.endsWith('.json')?exactPinnedJson(raw,pin.sha256,pin.bytes):raw;
   if(bytes.length!==pin.bytes||createHash('sha256').update(bytes).digest('hex')!==pin.sha256)throw Error('Original rail resource pin mismatch '+pin.uri);
+  if(pin===originalTourPackagePins[1]||pin===originalTourPackagePins[3])verifiedGeometry.set(pin.uri,bytes);
  }
+ originalTourStairStep=makeOriginalTourStairStep(verifiedGeometry.get(originalTourPackagePins[1].uri)!,verifiedGeometry.get(originalTourPackagePins[3].uri)!);
 }
 const server = await startPresence((req, res) => {
   // Error/denied routes and health/HTML must never be cached as a shell
@@ -302,9 +307,11 @@ const server = await startPresence((req, res) => {
           for(let k=0;k<=n;k++){const t=k/n;if(tourRailBodyBlocks(vehicles,from.east+(to.east-from.east)*t,from.north+(to.north-from.north)*t,from.height+(to.height-from.height)*t,1.8,.27))return false;}
           return true;
         };
+        const certifyStairSubstep=(from:Parameters<typeof motion.supportsStep>[1],to:Parameters<typeof motion.supportsStep>[2],elapsed:number)=>
+          motion.supportsStep('town',from,to,elapsed)&&clear(from,to);
         const mountedGuestMotion={...motion,
           supportsStep:(domain:string,from:Parameters<typeof motion.supportsStep>[1],to:Parameters<typeof motion.supportsStep>[2],elapsed?:number)=>
-            motion.supportsStep(domain,from,to,elapsed)&&(domain!=='town'||clear(from,to)),
+            domain==='town' ? (motion.supportsStep(domain,from,to,elapsed)&&clear(from,to))||originalTourStairStep?.(from,to,elapsed,certifyStairSubstep)===true : motion.supportsStep(domain,from,to,elapsed),
           ...(motion.supportsAirStep?{supportsAirStep:(domain:string,from:Parameters<NonNullable<typeof motion.supportsAirStep>>[1],to:Parameters<NonNullable<typeof motion.supportsAirStep>>[2],ground:Parameters<NonNullable<typeof motion.supportsAirStep>>[3])=>
             motion.supportsAirStep!(domain,from,to,ground)&&(domain!=='town'||clear(from,to))}:{})};
         return {...mounted,originalTourRail,mountedGuestMotion};
