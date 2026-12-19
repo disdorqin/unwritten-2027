@@ -1402,6 +1402,34 @@ test('mobile distance bias selects the smaller signed crater GLB only at middle 
   assert.equal((await run(unverified,280)).lod,1,'no cheaper tier change on a plain/unverified intake');
 });
 
+test('Sky D-R5 residence swaps to its authored LOD and releases V/S leases on retirement',async()=>{
+  const {originalSkyAnnexNeighbourhoodSelection}=await import('../../src/client/engine/world/original-sky-academy-intake');
+  const {createOriginalSkyAcademyStatic}=await import('../../src/server/original-sky-academy-static');
+  const routes=createOriginalSkyAcademyStatic(process.cwd(),true);
+  const bytes=async(uri:string)=>{
+    const path=uri.split('?')[0]!;
+    if(path.includes('/support/'))return routes.supportBytes(path);
+    return Uint8Array.from(readFileSync(resolve('public'+path))).buffer;
+  };
+  const selected=originalSkyAnnexNeighbourhoodSelection();
+  const chunk=selected.registry.chunks.find(c=>c.chunkId==='original-sky-residential-0-0')!;
+  const house=selected.registry.sharedAssets!['uw.sky.dwelling.25.d-r5-aligned']!;
+  const lod0=house.visual.lods.find(l=>l.level===0)!,lod1=house.visual.lods.find(l=>l.level===1)!;
+  const d=makeDeps({fetchSidecarBytes:bytes,yieldFrame:async()=>{}});
+  d.loader.indexVerifiedSelection(selected);
+  const near=await d.loader.mountChunk(chunk.chunkId,{lod:0,requireReady:true});
+  assert.equal(near.state,'mounted',JSON.stringify(near));assert.equal(near.runtime.lod,0);
+  assert(d.containers.calls.some(key=>key.includes(lod0.sha256!)),'near tier loads the exact full-detail house');
+  const supportCount=d.support.size;assert(supportCount>0,'residential S mounts with its visual tier');
+  const middle=await d.loader.mountChunk(chunk.chunkId,{lod:1,requireReady:true});
+  assert.equal(middle.state,'mounted');assert.equal(middle.runtime.lod,1);
+  assert(d.containers.calls.some(key=>key.includes(lod1.sha256!)),'middle tier loads the authored lower-detail house');
+  assert.equal(d.support.size,supportCount,'visual swap keeps the same residential collision lease');
+  assert.equal(d.loader.unmountChunk(chunk.chunkId),true);
+  assert.equal(d.support.size,0,'retirement releases the residential S lease');
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount,'retirement releases every old/new V lease');
+});
+
 test('C crater compiler mounts all fifty pinned V/S tiles with original world ground and oriented boxes',async()=>{
   const {loadCraterIntake}=await import('../../src/client/engine/world/crater-intake');
   const {mountWestCraterRoad}=await import('../../tools/voxel-tavern/town-blockout/town-za22-crater-road');
