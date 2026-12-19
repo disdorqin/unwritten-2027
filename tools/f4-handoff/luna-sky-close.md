@@ -1,5 +1,21 @@
 # Luna Sky Close handoff
 
+## 2026-12-19 resumed-goal differential (source audit; not runtime acceptance)
+
+Compared the current formal sky intake against the approved D sky packages and their own scope/entry contracts. This is a boundary audit, not a claim that the cloud candidate passed.
+
+| Area | Current formal selection | Difference / decision |
+|---|---|---|
+| East bridge and return | Existing east-link and annex-link selections are indexed beside the original sky core; the original 8 m east bridge / receiving terrain remains the owned route. | Source geometry supports the same bridge in both directions. The natural H347 flight arrival and same-visitor refresh/return are still Dot's same-candidate browser gate, not established by this selection. |
+| Academy | `originalSkyAcademySelection()` includes the 12 original visual groups / 63 authored instances and uses the existing receiving `0-0` support owner. Both original leaves remain closed; the remaining three approach cells and academy use pinned S sidecars. | The `d04-academy-leaves` opening/hinge variant is explicitly candidate-only and not mounted. There is no approved live door-state interaction or story action to wire here. |
+| Residences/interiors | `originalSkyAnnexNeighbourhoodSelection()` adds all four `0-0..1-1` residential chunks; the two chosen D-R5 house assemblies and their static authored furnishing/window/door assets are included. Existing path had 376 placed instances and 77 unique served assets in the selection. | The four house interiors are static assembly content; there is no runtime room/door interaction binding in the approved closed-dwelling scope. Do not infer one from interior meshes. |
+| Expansion islands | None of the `functional-islands-v1` 10 chunks / 159 placements are in the formal selection. | The source's own README/index label this package offline-only, with no old-city entry and with the residential island's two new bridge ports required atomically. Its two islands, rooms, routes, open-door state and workstations are candidates, not runtime-approved additions. Mounting just the candidate islands would leave unmatched ports and create unsupported entry/return; no such partial mount was added. |
+| Collision | Formal academy/residential assets retain their exact S pins; every sidecar is resolved, including blocker-only leaves/walls; only the aligned residence assemblies and authored walk tiles own floors. | No missing sidecar or unowned support was found in the current selected package. Candidate functional-island S must not be mixed into this selection until its residential ports are selected atomically. |
+| LOD | Current academy/neighborhood intake pins a single visual LOD0 for each declared visual; `domain-loader` can swap LOD but the intake manifests do not provide alternate LOD pins. | This is an explicit content gap for multi-range sky coverage, not a loader bug. No approved lower-detail sky assets are declared in these intake manifests; do not synthesize decimated art in a release patch. |
+| Interactions | Current selection carries static art, support and closed doors only. | No source-authorized interaction/action contract exists for the annex workstations or candidate academy door. Dot must keep these as presentation-only; adding inventory, rewards, door authority or story state would invent gameplay and a second authority. |
+
+Cloud sync attempted after fetch: `origin/codex/daot-rc` still points to the historical `6e61149f...` status record, which contains no current sky preview URL, candidate game SHA, image digest or current sky receipt. The assigned Simular Box connector currently requires reauthentication, so no cloud filesystem/receipt was accessible from this session. Do not reuse historical receipts as same-SHA evidence. Dot needs to publish the current P/URL/digest and its sky run artifacts to the prescribed handoff/evidence location; otherwise continue with the exact verifier and browser runner from the candidate cloud checkout. This did not stop source/manifest audit.
+
 ## Current status
 
 - Branch: `codex/luna-sky-close`; starting base: `origin/codex/daot-rc` / reviewed SHA `6e61149f107e45536e184a7557d123ec235ea1f6`.
