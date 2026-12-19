@@ -2,6 +2,24 @@ import {test,expect} from '@playwright/test';
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
+
+async function skyNeighbourhoodRoutePins(){
+ const academy=JSON.parse(await readFile('assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json','utf8'));
+ const annex=JSON.parse(await readFile('assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json','utf8'));
+ const active=new Set<string>(academy.academy.visual.map((x:any)=>x.assetId));
+ for(const row of academy.terrain)if(row.cell!=='0-0')active.add(row.assetId);
+ const root='/models/world-v4/sky/';
+ const pins:Array<{uri:string;bytes:number;sha:string}> = [];
+ for(const row of academy.academy.visual)pins.push({uri:row.uri,bytes:row.bytes,sha:row.sha});
+ for(const row of academy.terrain)if(row.cell!=='0-0')pins.push({uri:row.v.uri,bytes:row.v.bytes,sha:row.v.sha});
+ for(const row of academy.pins)if(active.has(row.id))pins.push({uri:root+'academy-intake-v1/support/'+row.support.file,bytes:row.support.bytes,sha:row.support.sha256});
+ for(const row of annex.assets){
+  pins.push({uri:row.visual.uri,bytes:row.visual.bytes,sha:row.visual.sha256});
+  pins.push({uri:root+'annex-neighbourhood-intake-v1/support/'+row.support.file,bytes:row.support.bytes,sha:row.support.sha256});
+ }
+ if(pins.length!==154||new Set(pins.map(row=>row.uri)).size!==154)throw Error('Unexpected closed sky neighborhood route count');
+ return pins.map(row=>({...row,etag:'"'+row.sha+'"'}));
+}
 test('ordinary Host restores original sky guest and walks actual dorm route in both directions',async({page,context})=>{
  const neighborhood=process.env.UW4_SKY_NEIGHBOURHOOD_FIXTURE==='1';
  test.setTimeout(neighborhood?190000:120000);
@@ -34,6 +52,20 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   result.start=await read();
   if(neighborhood){
    expect(result.start.restoredFoot?.east).toBeCloseTo(134.87,1);
+   const routePins=await skyNeighbourhoodRoutePins();
+   result.resourceClosure=await page.evaluate(async pins=>{
+    const outcomes=[] as Array<{uri:string;status:number;length:string|null;etag:string|null;ok:boolean}>;
+    for(const pin of pins){
+     const r=await fetch(pin.uri,{method:'HEAD',headers:{'if-none-match':pin.etag},cache:'no-store'});
+     const length=r.headers.get('content-length'),etag=r.headers.get('etag');
+     outcomes.push({uri:pin.uri,status:r.status,length,etag,
+      ok:r.status===304&&length===String(pin.bytes)&&etag===pin.etag});
+    }
+    return {count:outcomes.length,passed:outcomes.filter(x=>x.ok).length,failed:outcomes.filter(x=>!x.ok)};
+   },routePins);
+   expect(result.resourceClosure.count).toBe(154);
+   expect(result.resourceClosure.passed).toBe(154);
+   expect(result.resourceClosure.failed).toEqual([]);
    const academy=()=>page.evaluate(()=>{
     const s=(window as any).__uw4Slice,l=s.loader.getSlot('original-sky-academy-closed-r1');
     return {mounted:!!l?.mounted,state:l?.state??'not-indexed',error:l?.error,blocked:l?.blocked,
