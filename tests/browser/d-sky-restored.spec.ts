@@ -156,12 +156,21 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    for(const [e,n] of [[192,192],[192,204]] as const)await walk(e,n);
    const islandVisits=[
     {chunkId:'sky-v4-ecology-terrain-0-0',route:[[160,204]]},
-    {chunkId:'sky-v4-ecology-terrain-0-1',route:[[192,244],[160,244],[160,280]]},
+    {chunkId:'sky-v4-ecology-terrain-0-1',route:[[160,224],[160,244],[192,244],[160,244],[160,280]]},
     {chunkId:'sky-v4-ecology-terrain-1-0',route:[[192,280],[192,244],[214,244],[214,204]]},
     {chunkId:'sky-v4-ecology-terrain-1-1',route:[[214,244],...ecologyNorthPath]},
    ];
    for(const {chunkId,route} of islandVisits){
-    for(const [e,n] of route)await walk(e,n);
+    for(const [e,n] of route){
+     await walk(e,n);
+     if(chunkId==='sky-v4-ecology-terrain-0-1'&&e===160&&n===224){
+      result.conservatoryInterior=await read();
+      const conservatory=(await islandStates()).find((v:any)=>v.chunkId==='sky-v4-ecology-terrain-0-0')!;
+      expect(conservatory.state).toBe('mounted');expect(conservatory.draws).toBeGreaterThan(0);
+      expect(result.conservatoryInterior.pose.grounded).toBe(true);
+      await page.screenshot({path:resolve(dir,'sky-conservatory-interior.png')});
+     }
+    }
     const [e,n]=route.at(-1)!;
     await expect.poll(async()=>{const x=(await islandStates()).find((v:any)=>v.chunkId===chunkId);return x?.state==='mounted'&&x.draws>0;},{timeout:30000}).toBe(true);
     const x=(await islandStates()).find((v:any)=>v.chunkId===chunkId)!;
