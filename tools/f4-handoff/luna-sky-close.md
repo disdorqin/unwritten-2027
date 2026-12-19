@@ -24,6 +24,8 @@ UW4_ORIGINAL_SKY_NEIGHBOURHOOD=on
 
 Do not put this into the 3.6 process, preparation-only host, or unrelated preview. No asset COPY edit is proposed yet: current patterns appear to include the complete source closure, but Dot must build the exact candidate image and verify the same 154 routes from inside it before enabling the switch in the selected preview. If image validation finds an omitted path, send the precise missing path and add only that COPY/ignore exception.
 
+For an immutable candidate image bound to a direct isolated host port, the source-owned image probe is `node tools/verify-sky-neighborhood-http.mjs http://127.0.0.1:<port> --enabled`; repeat against the same image with the flag omitted and `--disabled`. It compares GET bodies against the pinned SHA/length/MIME/ETag for all 154 routes when enabled, and requires false readiness plus 404 for every feature-owned support sidecar when disabled. The browser case additionally proves that disabled ordinary sky play does not register or request any of those 154 routes.
+
 ## Candidate browser repro
 
 After managed scratch admission is available, from this worktree:
@@ -51,5 +53,6 @@ The isolated runner enables the feature flag only for that process, creates a re
 - `node --import tsx --test tests/world-v4/sky/original-sky-neighborhood.test.ts tests/world-v4/sky/original-sky-academy-intake.test.ts tests/world-v4/sky/original-sky-east-link.test.ts`: **8/8 pass**.
 - `node node_modules/typescript/bin/tsc --noEmit`: **pass**.
 - Targeted source suite: **8/8 pass**, including 154-route router behavior, closed doors, four terrain support, and 865 bidirectional geometry samples. `tsc --noEmit` and `git diff --check` pass after expanding browser coverage to all four residential chunks and the flag-off/no-early-fetch invariant. The browser assertions themselves still require an admitted run.
+- New candidate image probe self-check against the actual source router: enabled mode validated **154/154 GET bodies** (content length, MIME, ETag and body SHA); a separate disabled-mode stub validated false readiness and **77/77 support-sidecar 404s**. This verifies the probe logic and source router contract only, not a Docker image.
 - Browser run requested through `managed_temp.py` with evidence requirements; admission refused it with `TOTAL_SCRATCH_BUDGET`. Do not clear or alter other lanes' reservations. Retry once admission allows it; do not substitute a source-only test for image proof.
 - Local Docker daemon is unavailable (`docker image ls` and `docker ps` fail to connect to `dockerDesktopLinuxEngine`). No local OCI image exists to inspect; Dot must use the authorized remote/candidate builder or provide an isolated Docker engine before the image gate can run.
