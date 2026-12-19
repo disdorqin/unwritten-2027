@@ -49,6 +49,16 @@ test('mounts both modeled annex islands with their residential bridge ports and 
   const asset=registry.sharedAssets?.[id];assert(asset,id);
   assert.deepEqual(asset.visual.lods.map(l=>l.level),[0,1],'authored house LOD is consumed by the selected runtime');
  }
+ // The source package marks house interiors as reviewed candidates, not
+ // runtime permissions. Keep portal/interaction authority out of Selection;
+ // the greenhouse's physical opening remains traversable geometry only.
+ const source=JSON.parse(readFileSync('assets-source/world-v4/sky/functional-islands-v1/index.json','utf8'));
+ assert.equal(source.houses.length,2);
+ assert(source.houses.every((house:{interiorRouteStatus:string})=>house.interiorRouteStatus==='D r5 verified candidate; no runtime permission'));
+ assert.equal(source.interactions,undefined);
+ assert.equal(source.roomPortalCandidates.length,1);
+ assert(island.every(c=>!Object.hasOwn(c,'portals')&&!Object.hasOwn(c,'interactions')),
+  'approved model geometry cannot silently grant a door, portal or gameplay interaction');
 });
 
 for(const neighborhood of [false,true])test('isolated sky router serves exactly '+(neighborhood?213:30)+' reviewed V/S routes',async()=>{
