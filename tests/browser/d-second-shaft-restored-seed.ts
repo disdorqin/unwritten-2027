@@ -38,7 +38,7 @@ try{
   foot:craterSurface?{east:-124.8922405728251,north:178.91014327552406,height:-24.22269,yaw:1.9144372352752264}:bend?{east:4.27,north:162.48,height:-91,yaw:1.946429872228393}:firstBed?{east:firstFallBed.east,north:firstFallBed.north,height:firstFallBed.height,yaw:1.7784131865189075}:pump?pumpFoot:nearPier?{...secondMineToWorld({east:0,north:124.6,height:0}),yaw:-secondMineWorldFrame.yaw}:{...(upper?source.upper:source.lower),yaw:source.frame.yaw+(upper?Math.PI:0)}}));
  // The restricted local fixture exercises the ferry after prior descent.
  // No production path receives this checkpoint or its admission state.
- if(nearPier||pump||pickaxe)createUndergroundFirstShaftFileStore(resolve(process.argv[2]!)).save({version:1,revision:1,lastTripId:1,
+ if(nearPier||pump||pickaxe||process.argv.includes('--lower-admitted'))createUndergroundFirstShaftFileStore(resolve(process.argv[2]!)).save({version:1,revision:1,lastTripId:1,
   entry:{well:{kind:'open',openedBy:binding.principal,firstFallPending:false},players:[{playerId:binding.principal,hasEntered:true,mode:'survival'}]}});
  ledger.release(binding.principal,owner);console.log(cookie);
 }finally{await new Promise<void>(r=>server.close(()=>r()));ledger.close();}
