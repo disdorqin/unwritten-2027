@@ -28,7 +28,11 @@ test('original second shaft actual board, descend, arrive, ascend and return',as
    await expect.poll(async()=>{const s=await read();return !!(s?.locked&&s.arrival?.targetDomain===target&&s.arrival.receipt?.kind==='lift');},{timeout:38000}).toBe(true);
    const arrival=(await read())!;expect(Date.now()-before).toBeGreaterThanOrEqual(24500);
    await expect(button).toContainText('确认受理抵达');await button.click();
-   const landing=await waitReady(target,rev,h);expect(landing.travelRoots?.every((r:any)=>!r.enabled)??true).toBe(true);expect(Math.abs(Math.sin((landing.p.yaw-arrival.arrival.foot.yaw)/2))).toBeLessThan(.002);evidence.rides.push({departure,riding,arrival,landing,elapsed:Date.now()-before});
+   await waitReady(target,rev,h);
+   // Transfer receipt and grounding can update before the render callback
+   // clears the ride-only roots. Require the actual hidden state after settling.
+   await expect.poll(async()=>{const s=await read();return s?.travelRoots?.every((r:any)=>!r.enabled)??true;},{timeout:3000}).toBe(true);
+   const landing=(await read())!;expect(Math.abs(Math.sin((landing.p.yaw-arrival.arrival.foot.yaw)/2))).toBeLessThan(.002);evidence.rides.push({departure,riding,arrival,landing,elapsed:Date.now()-before});
   }
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }catch(e){evidence.failure=String(e);throw e;}finally{evidence.final=await read().catch(()=>null);await page.screenshot({path:resolve(dir,'second-shaft-ride.png')}).catch(()=>{});await writeFile(resolve(dir,'second-shaft-ride.json'),JSON.stringify(evidence,null,2));console.log('SECOND_SHAFT_RIDE '+JSON.stringify(evidence));}
