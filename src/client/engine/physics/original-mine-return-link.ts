@@ -39,6 +39,13 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
   }
   return p;
  }
+ // The signed frontier mask describes floor coverage, not all wall edges.
+ // At the A03 inside bend do not let generic floor probes bypass the
+ // original capsule clearance when the centre lies outside that mask.
+ const blocksA03Bend=(x:number,z:number,r:number,h:number)=>!!frontier&&
+  x>=-65.6&&x<=-64.9&&z>=71.35&&z<=72.15&&
+  !!layout!.queryPassage(x,z,0,.1,'closed',closedThinWalls,true)&&
+  !layout!.queryPassage(x,z,r,h,'closed',closedThinWalls,true);
  const corners=lateRegion?[[-13,1],[-13,138.2],[19.4,1],[19.4,138.2]]:[[-12,1],[-12,76],[10,1],[10,76]];
  if(frontier){const [west,east,south,north]=frontier.bounds;corners.push([west,south],[west,north],[east,south],[east,north]);}
  if(crystalStage)corners.push([-2,137.7],[-2,140],[2,137.7],[2,140]);
@@ -48,7 +55,7 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
   bounds:{west:Math.min(...worldCorners.map(p=>p.east)),east:Math.max(...worldCorners.map(p=>p.east)),south:Math.min(...worldCorners.map(p=>p.north)),north:Math.max(...worldCorners.map(p=>p.north)),bottomH:-91.2,topH:-90},
   sample(e,n){const {x,z}=room.toLocal(e,n),q=passage(x,z,0,1.8);if(!q)return null;const slope=z>=4&&z<12?.15:z>=12&&z<=16.5?-.05:0,k=Math.hypot(slope,1);return {heightH:world(x,z,q.floor).height,normal:[-slope*s/k,slope*c/k,1/k]}},
   walkSupport(q){const {x,z}=room.toLocal(q.east,q.north);if(!hasOwnership(x,z))return undefined;const p=passage(x,z,q.radius,1.8);return p?world(x,z,p.floor).height:null},
-  blocksBody(q){const {x,z}=room.toLocal(q.east,q.north);if(!hasOwnership(x,z))return false;const p=passage(x,z,q.radius,q.bodyHeight);return !p||q.standH<world(x,z,p.floor).height-.025||q.standH+q.bodyHeight>world(x,z,p.floor+p.clearance).height+.025}
+  blocksBody(q){const {x,z}=room.toLocal(q.east,q.north);if(!hasOwnership(x,z))return blocksA03Bend(x,z,q.radius,q.bodyHeight);const p=passage(x,z,q.radius,q.bodyHeight);return !p||q.standH<world(x,z,p.floor).height-.025||q.standH+q.bodyHeight>world(x,z,p.floor+p.clearance).height+.025}
  };
  const waypoints=[[0,2],[0,12],[0,15.8],...data.plan.path.slice(0,-1),[data.plan.approach[0],data.plan.path.at(-1)![1]],[data.plan.approach[0],data.plan.approach[2]]] as readonly (readonly [number,number])[];
  return {provider,waypoints:waypoints.map(([x,z])=>{const p=passage(x,z,.27,1.8);return p?world(x,z,p.floor):room.toWorld(x,z)}),poolBed:world(0,2,-91.2),samplePassage:passage};
