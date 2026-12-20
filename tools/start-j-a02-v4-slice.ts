@@ -28,6 +28,7 @@ import {createOriginalSkyEastStatic} from '../src/server/original-sky-east-stati
 import {originalSkyNeighborhoodStatusUri} from '../src/shared/original-sky-annex-link-pins.js';
 import {loadOriginalSkyEastSupport} from '../src/client/engine/physics/original-sky-east-support.js';
 import {createOriginalSkyCorePolicy} from '../src/client/engine/physics/original-sky-core.js';
+import {sendPinnedAssetRange} from '../src/server/pinned-asset-range.js';
 import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 import {originalWeiyangRingPins} from '../src/shared/original-weiyang-ring-pins.js';
@@ -243,8 +244,9 @@ const server = await startPresence((req, res) => {
       // Text worker may have checkout CRLF; only the exact frozen byte pin is accepted.
       const bytes=pathname===cosmosArtifacts.worker.uri||pathname.endsWith('.json')?exactPinnedJson(raw,exactPackagePin.sha256,exactPackagePin.bytes):raw;
       if(bytes.length!==exactPackagePin.bytes||createHash('sha256').update(bytes).digest('hex')!==exactPackagePin.sha256)throw Error('exact package pin mismatch');
-      res.writeHead(200,{'content-type':media[extname(file)]!, 'content-length':bytes.length,'cache-control':staticCacheControl(pathname)})
-        .end(req.method==='HEAD'?undefined:bytes);
+      const headers={'content-type':media[extname(file)]!, 'cache-control':staticCacheControl(pathname)};
+      if(pathname==='/models/world-v4/weiyang/original-rooms-v1/life-band.glb')sendPinnedAssetRange(req,res,bytes,exactPackagePin.sha256,headers);
+      else res.writeHead(200,{...headers,'content-length':bytes.length}).end(req.method==='HEAD'?undefined:bytes);
     }).catch(()=>res.writeHead(404).end());
     return;
   }

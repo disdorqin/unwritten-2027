@@ -5,6 +5,7 @@
  * subasset detaches its resource on unload and releases our shared owner. */
 import {Texture,StandardMaterial,type Asset} from 'playcanvas';
 import type {LoadKey} from './registry';
+import {fetchResumableVisual} from './resume-pinned-visual';
 export interface VerifiedVisualPin {uri:string;sha256:string;bytes:number;kind?:string}
 export interface PreparedImages {
  glb:ArrayBuffer;
@@ -36,8 +37,11 @@ export class VerifiedTexturePool {
  }
  matchesPins(pins:readonly VerifiedVisualPin[]):boolean{return pins.every(p=>{const v=this.pins.get(p.uri);return !!v&&v.sha256===p.sha256&&v.bytes===p.bytes&&(!p.kind||p.kind==='V')})}
  private async fetchPin(p:VerifiedVisualPin,signal:AbortSignal){
-  const response=await fetch(p.uri+'?v='+p.sha256,{signal});if(!response.ok)throw Error('verified visual HTTP '+response.status);
-  const bytes=await response.arrayBuffer();signal.throwIfAborted();
+  const url=p.uri+'?v='+p.sha256;
+  const bytes=p.uri==='/models/world-v4/weiyang/original-rooms-v1/life-band.glb'
+   ? await fetchResumableVisual(url,p.bytes,signal)
+   : await fetch(url,{signal}).then(response=>{if(!response.ok)throw Error('verified visual HTTP '+response.status);return response.arrayBuffer()});
+  signal.throwIfAborted();
   if(bytes.byteLength!==p.bytes||await digest(bytes)!==p.sha256)throw Error('verified visual integrity mismatch '+p.uri);
   signal.throwIfAborted();this.verified++;return bytes;
  }
