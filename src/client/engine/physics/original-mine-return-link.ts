@@ -40,10 +40,10 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
   return p;
  }
  // The signed frontier mask describes floor coverage, not all wall edges.
- // At the A03 inside bend do not let generic floor probes bypass the
+ // At the two surveyed A03 inside bends do not let generic floor probes bypass the
  // original capsule clearance when the centre lies outside that mask.
  const blocksA03Bend=(x:number,z:number,r:number,h:number)=>!!frontier&&
-  x>=-65.6&&x<=-64.9&&z>=71.35&&z<=72.15&&
+  ((x>=-65.6&&x<=-64.9&&z>=71.35&&z<=72.15)||(x>=-65.75&&x<=-64.06&&z>=67.90&&z<=68.72))&&
   !!layout!.queryPassage(x,z,0,.1,'closed',closedThinWalls,true)&&
   !layout!.queryPassage(x,z,r,h,'closed',closedThinWalls,true);
  const corners=lateRegion?[[-13,1],[-13,138.2],[19.4,1],[19.4,138.2]]:[[-12,1],[-12,76],[10,1],[10,76]];
