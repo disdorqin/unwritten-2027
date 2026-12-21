@@ -317,7 +317,8 @@ export class FormalPresenceClient {
     this.spaceMission=createSpaceMissionBridge(this.now);
     this.visibility = options.visibility ?? (() => document.visibilityState);
     this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
-    this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
+    // A cold HTTPS connection can spend over 4 s in TLS before asking for a guest.
+    this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch, 8_000);
     this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
     this.legacyTransport = createLegacyTransportBridge(message => this.sendEvent(message), this.now);
     this.undergroundMotion=createUndergroundMotionBridge((d,f)=>{const registration=wireDomains.get(d);return !!registration&&!!worldFootToPresenceLocal(registration,f);},this.now);

@@ -10,3 +10,11 @@ test('legacy 404 allowed only before persistent authority, outages never silentl
  let status=404;const handshake=createPersistentGuestHandshake(async()=>new Response(null,{status}));
  assert.equal(await handshake.ensure(),'legacy');status=503;await assert.rejects(handshake.ensure());status=204;assert.equal(await handshake.ensure(),'persistent');status=404;await assert.rejects(handshake.ensure());assert.equal(handshake.mode(),'persistent');
 });
+test('formal cold connection gets a bounded budget without changing the legacy deadline',async t=>{
+ const budgets:number[]=[];
+ t.mock.method(AbortSignal,'timeout',(ms:number)=>{budgets.push(ms);return new AbortController().signal;});
+ const issue:typeof fetch=async()=>new Response(null,{status:204});
+ assert.equal(await createPersistentGuestHandshake(issue,8_000).ensure(),'persistent');
+ assert.equal(await createPersistentGuestHandshake(issue).ensure(),'persistent');
+ assert.deepEqual(budgets,[8_000,4_000]);
+});
