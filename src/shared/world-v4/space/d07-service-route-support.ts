@@ -4,9 +4,11 @@ import {d07BodyHitsBox,type D07Body} from './d07-joint-geometry.js';
 import {d07ApproachRawFloor} from './d07-approach-support.js';
 type Vec=readonly [number,number,number];
 type Box=Readonly<{min:Vec;max:Vec;position:Vec;yaw:number}>;
-type Pin=Readonly<{path?:string;uri?:string;bytes:number;sha256:string}>;
+export type D07ServicePin=Readonly<{path?:string;uri?:string;bytes:number;sha256:string}>;
+type Pin=D07ServicePin;
 type RawBox=Readonly<{centerENH:Vec;sizeENH:Vec;yawRadians:number}>;
-type Placement=Readonly<{instanceId:string;assetId:string;transform:{position:Vec;rotation:readonly [number,number,number,number];scale:Vec};collision:Pin|null}>;
+export type D07ServicePlacement=Readonly<{instanceId:string;assetId:string;visual:Pin;transform:{position:Vec;rotation:readonly [number,number,number,number];scale:Vec};collision:Pin|null}>;
+type Placement=D07ServicePlacement;
 type Leaf=Readonly<{instanceId:string;closed:Vec;open:Vec;rotation:readonly [number,number,number,number]}>;
 export const d07ServiceRoutePin={path:'assets-source/world-v4/space/d07-pressure-leaves/native-service-route-candidate.json',bytes:52879,sha256:'0e341278054208f5b6e92d4f435eb561fd39f1a2a5822daf475af18e8932186a'} as const;
 const centerIds=['spine--6','landing--6','core-catwalk--6','expedition-outfit-airlock','port-connector','port-dock-spine'] as const;
@@ -15,7 +17,8 @@ const vec=(a:unknown):a is Vec=>Array.isArray(a)&&a.length===3&&a.every(finite);
 const yaw=(q:readonly number[])=>2*Math.atan2(q[2]!,q[3]!);
 const transform=(v:Vec,p:Vec,a:number):Vec=>[p[0]+v[0]*Math.cos(a)-v[1]*Math.sin(a),p[1]+v[0]*Math.sin(a)+v[1]*Math.cos(a),p[2]+v[2]];
 const brand:unique symbol=Symbol('verified service route source');
-type Verified=Readonly<{[brand]:true;floors:readonly (readonly Vec[])[];staticBoxes:readonly Box[];leaves:ReadonlyMap<string,{pose:Leaf;local:readonly {min:Vec;max:Vec;offset?:Vec;yaw?:number}[]}>;placements:number;visual:number;sidecars:number}>;
+export type D07ServiceVerified=Readonly<{[brand]:true;floors:readonly (readonly Vec[])[];staticBoxes:readonly Box[];leaves:ReadonlyMap<string,{pose:Leaf;local:readonly {min:Vec;max:Vec;offset?:Vec;yaw?:number}[]}>;placements:number;visual:number;sidecars:number;rows:readonly Placement[];resources:readonly Pin[];collisionPins:readonly Pin[];visualDependencies:ReadonlyMap<string,readonly Pin[]>}>;
+type Verified=D07ServiceVerified;
 const leafIds=['west-leaf--6--1','west-leaf--6-1','outfit-airlock-left','outfit-airlock-right','dock-outer-airlock-left','dock-outer-airlock-right'];
 export const d07ServiceLeafSteps=20;
 function parseBox(x:RawBox,p:Vec,a:number):Box{
@@ -30,7 +33,18 @@ export async function readVerifiedD07ServiceRoute(read:(p:string)=>Promise<Array
  if(manifest.candidateOnly!==true||manifest.mountAllowed!==false||manifest.authority!==null||manifest.placements.length!==32||manifest.resources.length!==24||manifest.sidecars.length!==21)throw Error('service route candidate manifest mismatch');
  const rows=manifest.placements as Placement[],resources=manifest.resources as Pin[],sides=manifest.sidecars as Pin[];
  const sources=new Map<string,any>();
- await Promise.all(resources.map(pin));
+ const visualDependencies=new Map<string,readonly Pin[]>();
+ await Promise.all(resources.map(async p=>{
+  const b=await pin(p);if(!p.uri?.endsWith('.glb'))return;
+  const view=new DataView(b);if(view.getUint32(0,true)!==0x46546c67||view.getUint32(4,true)!==2||view.getUint32(8,true)!==b.byteLength||view.getUint32(16,true)!==0x4e4f534a)throw Error('service GLB header');
+  const j=JSON.parse(new TextDecoder().decode(b.slice(20,20+view.getUint32(12,true))));
+  const deps=[p];for(const x of [...(j.images??[]),...(j.buffers??[])])if(x.uri){
+   const u=new URL(x.uri,'https://source.invalid'+p.uri);
+   const dep=u.origin==='https://source.invalid'&&!u.search&&!u.hash&&resources.find(r=>r.uri===u.pathname);
+   if(!dep)throw Error('service external resource not pinned '+x.uri);deps.push(dep);
+  }
+  visualDependencies.set(p.uri,deps);
+ }));
  await Promise.all(sides.map(async p=>sources.set(p.path!,JSON.parse(new TextDecoder().decode(await pin(p))))));
  const floors:Vec[][]=[],staticBoxes:Box[]=[];
  for(const id of centerIds){
@@ -57,7 +71,7 @@ export async function readVerifiedD07ServiceRoute(read:(p:string)=>Promise<Array
   leaves.set(pose.instanceId,{pose,local});
  }
  if(leaves.size!==6)throw Error('service leaf cardinality');
- return {[brand]:true,floors,staticBoxes,leaves,placements:rows.length,visual:resources.length,sidecars:sides.length};
+ return {[brand]:true,floors,staticBoxes,leaves,placements:rows.length,visual:resources.length,sidecars:sides.length,rows,resources,collisionPins:sides,visualDependencies};
 }
 function inside(poly:readonly Vec[],e:number,n:number){
  let pos=false,neg=false;
@@ -90,4 +104,12 @@ export function d07ServiceLeafSweepClear(v:Verified,id:string,from:number,to:num
  const l=v?.leaves.get(id);if(!v?.[brand]||!l||Math.abs(from-to)!==1||bodies.some(b=>![b.east,b.north,b.height,b.radius,b.bodyHeight].every(finite)||b.radius<.28||b.bodyHeight<1.8))return false;
  const a=leafPose(l.pose,from),b=leafPose(l.pose,to),margin=Math.hypot(a.position[0]-b.position[0],a.position[1]-b.position[1]);
  return [...leafBoxes(l,from),...leafBoxes(l,to)].every(x=>bodies.every(body=>!d07BodyHitsBox(x,x,body,margin)));
+}
+/** Render and physics consume the same exact leaf interpolation. */
+export function d07ServiceLeafTransform(v:D07ServiceVerified,id:string,step:number){
+ const l=v?.leaves.get(id);if(!v?.[brand]||!l)return;
+ const p=leafPose(l.pose,step);return {position:p.position,rotation:l.pose.rotation};
+}
+export function d07ServiceRegion(p:{east:number;north:number;height:number}){
+ return [p.east,p.north,p.height].every(finite)&&Math.abs(p.height+6)<=.045&&Math.abs(p.east-256)<=4.3&&p.north>=319&&p.north<=425;
 }

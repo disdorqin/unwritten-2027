@@ -29,7 +29,9 @@ import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalDeepInteraction} from './world/original-deep-interaction';
 import {originalOrbitalDoor} from './world/original-orbital-door';
 import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
-import {d07NarrowMotionAt} from '../../shared/world-v4/space/d07-approach-support';
+import {readVerifiedD07ServiceRoute,type D07ServiceVerified} from '../../shared/world-v4/space/d07-service-route-support';
+import {serviceLeafIds} from '../../shared/world-v4/space/d07-service-wire';
+import {d07NativeServiceCandidate,createD07ServicePresentation} from './world/d07-native-service-candidate';
 import {d07NativeApproachCandidate,readVerifiedD07Candidate,d07NativeLowerPin,createD07CandidatePresentation} from './world/d07-native-approach-candidate';
 import {createSkyDreamHud} from './player/sky-dream-hud';
 import {syncOriginalSkyDreamArt,originalSkyDreamOffer} from './world/original-sky-dream-art';
@@ -1002,22 +1004,32 @@ async function main(): Promise<void> {
     if(normalMountain)admittedDomains.add('weiyang-hub');
     let weiyangIndexed=false,d07NativeSelected=false;
     let d07Presentation:ReturnType<typeof createD07CandidatePresentation>|undefined,d07PresentationRevision=-1;
+    let d07ServiceVerified:D07ServiceVerified|undefined,d07ServiceSelected=false,d07ServicePresentation:ReturnType<typeof createD07ServicePresentation>|undefined,d07ServicePresentationRevision=-1;
     const d07Root=(name:string)=>loader.getSlot('original-weiyang-ring-lower')?.mounted?.roots.find(r=>r.name===name);
     const tryWeiyangIntake=mountainIntakeGate(async()=>{
       const original=await loadOriginalWeiyangRooms({signal:mountainAbort.signal,readElevator:()=>readWeiyangElevator()});
       if(!presence.nativeD07CandidateSupported)return original;
-      const verified=await readVerifiedD07Candidate(async path=>{
+      const readNative=async(path:string)=>{
         const url=path.startsWith('/models/')?path:'/__uw4/native-d07-source/'+path;
         const r=await fetch(url,{signal:mountainAbort.signal});if(!r.ok)throw Error('D07 native source HTTP '+r.status);return r.arrayBuffer();
-      });
+      };
+      const verified=await readVerifiedD07Candidate(readNative);
       if(!presence.nativeD07CandidateSupported)throw Error('D07 isolated candidate capability changed');
-      return d07NativeApproachCandidate(original,verified,()=>{
+      const approach=d07NativeApproachCandidate(original,verified,()=>{
         const p=presence.d07Joint;
         return p&&d07Presentation?.revision()===p.revision&&d07PresentationRevision===p.domainRevision?d07Presentation.pair():undefined;
+      });
+      if(!presence.nativeD07ServiceCandidateSupported)return approach;
+      d07ServiceVerified=await readVerifiedD07ServiceRoute(readNative);
+      if(!presence.nativeD07ServiceCandidateSupported)throw Error('D07 service capability changed');
+      return d07NativeServiceCandidate(approach,d07ServiceVerified,id=>{
+        const p=presence.d07Service;
+        return p&&d07ServicePresentation?.revision()===p.revision&&d07ServicePresentationRevision===p.domainRevision?d07ServicePresentation.step(id):0;
       });
     },selection=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);weiyangIndexed=true;
+      d07ServiceSelected=!!d07ServiceVerified&&selection.registry.chunks.some(c=>c.instances.some(i=>i.instanceId==='dock-outer-airlock-left'));
       d07NativeSelected=selection.registry.chunks.some(c=>c.assets?.some(a=>a.visual.lods.some(l=>l.sha256===d07NativeLowerPin.sha256)));
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});
     const skyEastRimSupport=createOriginalSkyEastRimSupport(support,id=>!!loader.getSlot(id)?.mounted);
@@ -1727,6 +1739,14 @@ async function main(): Promise<void> {
       !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&!sim.needsEscape&&
       loader.getSlot('ice-palace')?.state==='mounted';
     const certifyIceSlideFoot=(foot:{east:number;north:number;height:number})=>certifiedPortalFoot('town',foot)!==undefined;
+    const d07ServiceOffer=()=>{
+      const p=presence.d07Service;
+      if(!d07ServiceSelected||!p?.offer||d07ServicePresentation?.revision()!==p.revision||d07ServicePresentationRevision!==p.domainRevision||
+        !serviceLeafIds.every(d07Root)||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||presence.legacyTransportLocked||coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
+      if(!certifiedPortalFoot('weiyang-hub',sim.pose))return;
+      const name={west:'西门',inner:'内气闸',outer:'外气闸'}[p.offer.gate];
+      return {intent:p.offer,label:'E · '+name+({balance:'平衡压力',open:'复核气压后开启',close:'关闭'} as const)[p.offer.action]};
+    };
     const d07Offer=()=>{
       const p=presence.d07Joint;
       if(!d07NativeSelected||!p?.offer||d07Presentation?.revision()!==p.revision||d07PresentationRevision!==p.domainRevision||
@@ -1738,6 +1758,7 @@ async function main(): Promise<void> {
     const triggerInteraction = () => {
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(dreamHud.open())return true;
+      const nativeService=d07ServiceOffer();if(nativeService){input.release();if(!presence.requestD07Service(nativeService.intent))say(state,'服务气闸未受理，请在原位等待复核。');return true;}
       const nativeJoint=d07Offer();if(nativeJoint){input.release();if(!presence.requestD07Joint(nativeJoint.intent))say(state,'气闸操作未受理，请在原位等待复核。');return true;}
       const elevatorOffers=eligibleWeiyangElevator();
       if(elevatorOffers.length){if(elevatorOffers.length===1){input.release();presence.requestLegacyTransport({kind:'weiyang-elevator',intent:elevatorOffers[0]});}else input.release();return true;}
@@ -2450,6 +2471,10 @@ async function main(): Promise<void> {
         const revision=presence.domainRevisionValue;
         if(d07PresentationRevision!==revision){d07Presentation=createD07CandidatePresentation(d07Root,revision);d07PresentationRevision=revision;}
         const p=presence.d07Joint;if(p)d07Presentation?.applyWire(p);
+        if(d07ServiceSelected&&d07ServiceVerified){
+          if(d07ServicePresentationRevision!==revision){d07ServicePresentation=createD07ServicePresentation(d07ServiceVerified,d07Root,revision);d07ServicePresentationRevision=revision;}
+          const service=presence.d07Service;if(service)d07ServicePresentation?.applyWire(service);
+        }
       }
       syncOriginalSkyDreamArt(dreamRoot(),presence.currentDomain==='sky'&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&presence.skyDreamState?.active===true);
       dreamHud.sync(presence.currentDomain==='sky'&&!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.skyDreamDialogue:undefined);
@@ -2510,7 +2535,7 @@ async function main(): Promise<void> {
         ()=>!support.bodyBlocked({east:coldFoot.east,north:coldFoot.north,radius:.08,standH:coldFoot.height+1.81,
           bodyHeight:Math.max(.1,900-coldFoot.height-1.81),domainId:'sky'}));
       if(cold&&coldFoot.grounded)walk.speedScale=skyColdWalkScale(cold.weather,coldFoot.yaw,walk.forward,walk.right);
-      if(d07NativeSelected&&presence.currentDomain==='weiyang-hub'&&d07NarrowMotionAt(sim.pose)){
+      if(d07NativeSelected&&presence.currentDomain==='weiyang-hub'&&presence.nativeD07NarrowAt(sim.pose)){
         walk.speedScale=Math.min(walk.speedScale??1,.82);walk.sprintHeld=false;walk.jumpPressed=false;
         if(presence.nativeD07MotionWaitForPoll){walk.forward=0;walk.right=0;}
       }
@@ -2697,7 +2722,7 @@ async function main(): Promise<void> {
         const missionDeparture=canInteract&&eligibleSpaceMissionDeparture();
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
-        const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer(),nativeJoint=canInteract?d07Offer():undefined;
+        const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer(),nativeJoint=canInteract?(d07ServiceOffer()??d07Offer()):undefined;
         const label = nativeJoint?nativeJoint.label:liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='wake'?'E · 回到小镇苏醒':arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           ferry?ferry.label:currentPumpOffer?currentPumpOffer.label:
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :

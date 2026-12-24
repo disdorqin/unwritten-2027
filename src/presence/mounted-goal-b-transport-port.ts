@@ -1,3 +1,4 @@
+import type {createMountedD07ServiceCandidate} from './d07-service-mounted-candidate.js';
 import type {createMountedD07Candidate} from './d07-mounted-candidate.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {ElevatorFoot,ElevatorPacket} from '../shared/goal-b-elevator-wire.js';
@@ -16,6 +17,7 @@ export type GoalBTransportPeerPorts=Readonly<{
  commitGuest(id:string,source:GuestCheckpoint,target:GuestCheckpoint):boolean;
 }>;
 export type MountedGoalBTransport=Readonly<{
+ nativeD07Service?:ReturnType<typeof createMountedD07ServiceCandidate>;
  nativeD07?:ReturnType<typeof createMountedD07Candidate>;
  blocksMotion(id:string):boolean;
  allowsTransfer(id:string,target:string):boolean;

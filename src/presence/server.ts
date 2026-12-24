@@ -868,6 +868,10 @@ export async function createPresenceServer(options: Options = {}) {
     if(!mountedGoalB||!p.guestPrincipal||!['sky','weiyang-hub'].includes(p.worldDomain)||goalBFault.has(p))return;
     try{const v=(goalBVersions.get(p)??0)+1,m=mountedGoalB.snapshot(p.guestPrincipal,p.worldRevision,v,exitFoot);
       if(m){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',...m}));}
+      if(mountedGoalB.nativeD07Service&&p.worldDomain==='weiyang-hub'){
+        const state=mountedGoalB.nativeD07Service.packet(p.guestPrincipal,p.worldRevision);
+        if(state){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',kind:'d07-service-runtime',version:v,state}));}
+      }
       if(mountedGoalB.nativeD07&&p.worldDomain==='weiyang-hub'){
         const state=mountedGoalB.nativeD07.packet(p.guestPrincipal,p.worldRevision);
         if(state){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',kind:'d07-joint-runtime',version:v,state}));}
@@ -877,6 +881,11 @@ export async function createPresenceServer(options: Options = {}) {
   async function receiveGoalBAction(p:Peer,m:Record<string,unknown>){
     if(!mountedGoalB||!p.guestPrincipal||m.domainRevision!==p.worldRevision||goalBBusy.has(p)||goalBFault.has(p)||!allowEvent(p,now()))return;
     const c=goalBContext(p.guestPrincipal);if(!c?.fresh)return;
+    if(m.kind==='d07-service-action'){
+      if(!mountedGoalB.nativeD07Service||!d07Contact(p))return;
+      try{mountedGoalB.nativeD07Service.action(c.principalId,c.domainRevision,m.intent);publishGoalB(p);}catch{/* fail closed */}
+      return;
+    }
     if(m.kind==='d07-joint-action'){
       if(!mountedGoalB.nativeD07||!d07Contact(p))return;
       try{mountedGoalB.nativeD07.action(c.principalId,c.domainRevision,m.intent);publishGoalB(p);}catch{/* fail closed; never advance game authority */}return;
@@ -2485,7 +2494,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','space-mission-action','space-mission-depart','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','d07-service-action','space-mission-action','space-mission-depart','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -2548,7 +2557,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       // Airborne samples cannot grant grounded action or transfer authority.
       if(peer.guestAir&&message.kind==='world-domain-transfer'){send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId:'requestId' in message?message.requestId:undefined,kind:'rejected',reason:'airborne'}));return;}
-      if(peer.guestAir&&['flight-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','zodiac-star-action','underground-action','cable-ride-request','cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind)))return;
+      if(peer.guestAir&&['flight-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','d07-service-action','zodiac-star-action','underground-action','cable-ride-request','cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind)))return;
       if (message.kind === 'world-domain-transfer') {
         const requestId = 'requestId' in message ? message.requestId : undefined;
         const targetDomain = 'targetDomain' in message ? message.targetDomain : undefined;
@@ -2560,7 +2569,7 @@ export async function createPresenceServer(options: Options = {}) {
       if(spaceBlocks(peer))return;
       if(message.kind==='sky-dream-dialogue'){receiveSkyDream(peer,message as Record<string,unknown>);return;}
       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
-      if(message.kind==='sky-wing-action'||message.kind==='weiyang-elevator-action'||message.kind==='d07-joint-action'){void receiveGoalBAction(peer,message as Record<string,unknown>);return;}
+      if(message.kind==='sky-wing-action'||message.kind==='weiyang-elevator-action'||message.kind==='d07-joint-action'||message.kind==='d07-service-action'){void receiveGoalBAction(peer,message as Record<string,unknown>);return;}
       if((flightBlocks(peer)||goalBBlocked(peer))&&message.kind!=='world-domain-transfer')return;
       if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
@@ -2782,6 +2791,7 @@ export async function createPresenceServer(options: Options = {}) {
       // ignore this additive field; it grants no permission.
       ...(peer.guestPrincipal&&spaceRuntime?{spaceMissionSupported:true,spaceMissionActive:spaceBlocks(peer)}:{}),
       ...(peer.guestPrincipal&&spaceRuntime?(()=>{try{const a=options.spaceMissionConsoleAnchor?.();return a&&[a.east,a.north,a.height].every(Number.isFinite)?{spaceMissionConsoleAnchor:a}:{};}catch{return {};}})():{}),
+      ...(peer.guestPrincipal&&mountedGoalB?.nativeD07Service?{nativeD07ServiceCandidateSupported:true}:{}),
       ...(peer.guestPrincipal&&mountedGoalB?.nativeD07?{nativeD07CandidateSupported:true}:{}),
       ...(peer.guestPrincipal ? {protectedTransportDomains:[
         ...(mountedFlight?['mountain']:[]),
@@ -3003,7 +3013,7 @@ export async function createPresenceServer(options: Options = {}) {
     const priorSkyFoot=peer.record;
     peer.record = record;
     peer.recordAt=time;
-    if(priorD07){const next=d07Contact(peer);if(next)try{mountedGoalB?.nativeD07?.observeAccepted(priorD07,next);}catch{/* no crossing receipt on failure */}}
+    if(priorD07){const next=d07Contact(peer);if(next)try{mountedGoalB?.nativeD07?.observeAccepted(priorD07,next);mountedGoalB?.nativeD07Service?.observeAccepted(priorD07,next);}catch{/* no crossing receipt on failure */}}
     const walkLedger=options.anonymousGuest,walkId=peer.guestPrincipal,wc=peer.guestCheckpoint;
     if(peer.worldDomain==='sky'&&domain&&options.mountedGuestMotion&&options.skyDreamVisit&&walkLedger&&walkId&&wc?.domain==='sky'&&wc.revision===peer.worldRevision&&dreamActive(peer)&&
       priorSkyFoot&&(record.east!==priorSkyFoot.east||record.north!==priorSkyFoot.north)&&!wc.ride&&!wc.tourRail&&!peer.guestAir&&!pendingPresentation(peer)&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)){

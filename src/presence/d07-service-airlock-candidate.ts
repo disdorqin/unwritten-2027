@@ -5,12 +5,8 @@ import type {D07Contact} from './d07-canonical-joint.js';
 import {d07ServiceLeafSteps,d07ServiceLeafSweepClear,type readVerifiedD07ServiceRoute} from '../shared/world-v4/space/d07-service-route-support.js';
 import type {D07Body} from '../shared/world-v4/space/d07-joint-geometry.js';
 type Verified=Awaited<ReturnType<typeof readVerifiedD07ServiceRoute>>;
-const gates={
- west:{leaves:['west-leaf--6--1','west-leaf--6-1'] as const,plane:319.54,south:319,north:320.8},
- inner:{leaves:['outfit-airlock-left','outfit-airlock-right'] as const,plane:409.24,south:408.7,north:414.29},
- outer:{leaves:['dock-outer-airlock-left','dock-outer-airlock-right'] as const,plane:419.34,south:414.29,north:422},
-} as const;
-export type ServiceGate=keyof typeof gates;
+import {d07ServiceGates as gates,readD07ServiceIntent,type ServiceGate} from '../shared/world-v4/space/d07-service-wire.js';
+export {readD07ServiceIntent,type ServiceGate} from '../shared/world-v4/space/d07-service-wire.js';
 type Direction='northbound'|'southbound';
 type Receipt=Readonly<{principal:string;domainRevision:number;sealedRevision:number}>;
 type Pressure=Readonly<{principal:string;domainRevision:number;gate:ServiceGate;at:number}>;
@@ -22,17 +18,9 @@ type Host=Readonly<{
  pressureValid:(p:Pressure,c:D07Contact,now:number)=>boolean;
  acceptedSweep:(a:D07Contact,b:D07Contact)=>boolean;
 }>;
-type Intent=Readonly<{action:'balance'|'open'|'close';gate:ServiceGate;expectedRevision:number}>;
 type Phase='sealed'|'balanced'|'opening'|'open'|'closing';
 const gateIds=Object.keys(gates) as ServiceGate[];
 const order:Readonly<Record<Direction,readonly ServiceGate[]>>={northbound:['west','inner','outer'],southbound:['outer','inner','west']};
-const validGate=(v:unknown):v is ServiceGate=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(gates,v);
-export function readD07ServiceIntent(v:unknown):Intent|undefined{
- if(!v||typeof v!=='object'||Object.keys(v).sort().join(',')!=='action,expectedRevision,gate')return;
- const a=v as Record<string,unknown>;
- if(!validGate(a.gate)||(a.action!=='balance'&&a.action!=='open'&&a.action!=='close')||!Number.isSafeInteger(a.expectedRevision)||Number(a.expectedRevision)<0)return;
- return {gate:a.gate,action:a.action,expectedRevision:Number(a.expectedRevision)};
-}
 export function createD07ServiceAirlock(v:Verified,host:Host){
  const steps=new Map(gateIds.flatMap(g=>gates[g].leaves.map(x=>[x,0] as const))) as Map<string,number>;
  let revision=0,phase:Phase='sealed',owner:string|undefined,domainRevision:number|undefined,direction:Direction|undefined,index=0;
@@ -68,6 +56,18 @@ export function createD07ServiceAirlock(v:Verified,host:Host){
   }
   if(phase!=='open'||!arrived||!host.atGate(c,a.gate,direction==='northbound'?'north':'south'))return false;
   phase='closing';at=now;bump();return true;
+ }
+ function offer(c:D07Contact){
+  const now=host.now();if(!live(c)||owner!==undefined&&!same(c))return;
+  if(phase==='sealed'||phase==='balanced'){
+   if(!allSealed())return;
+   const next=direction?order[direction][index]:undefined;
+   if(phase==='balanced'&&gate&&pressure&&same(c)&&now-pressure.at<=2000&&host.pressureValid(pressure,c,now)&&host.atGate(c,gate,direction==='southbound'?'north':'south'))return {gate,action:'open' as const};
+   if(next&&host.atGate(c,next,direction==='southbound'?'north':'south'))return {gate:next,action:'balance' as const};
+   if(!direction&&host.sealedCanonical(c.principal,c.revision)&&host.atGate(c,'west','south'))return {gate:'west' as const,action:'balance' as const};
+   if(!direction&&host.returnAllowed(c))for(const g of order.southbound)if(host.atGate(c,g,'north'))return {gate:g,action:'balance' as const};
+  }
+  if(phase==='open'&&gate&&direction&&same(c)&&arrived&&host.atGate(c,gate,direction==='northbound'?'north':'south'))return {gate,action:'close' as const};
  }
  function tick(c:D07Contact|undefined){
   const now=host.now();if(!gate||!host.mounted()||!Number.isFinite(now)||now-at<100||!['opening','closing'].includes(phase))return false;
@@ -108,5 +108,5 @@ export function createD07ServiceAirlock(v:Verified,host:Host){
  }
  function sealedPortReceipt(c:D07Contact){return live(c)&&allSealed()&&receipt?.principal===c.principal&&receipt.domainRevision===c.revision&&receipt.sealedRevision===revision&&
   !!host.sealedCanonical(c.principal,c.revision)?{...receipt}:undefined;}
- return {step,action,tick,observeAccepted,disconnect,sealedPortReceipt,snapshot:()=>({revision,phase,gate,direction,index,steps:Object.fromEntries(steps)})};
+ return {step,action,offer,tick,observeAccepted,disconnect,sealedPortReceipt,owner:()=>owner,snapshot:()=>({revision,phase,gate,direction,index,steps:Object.fromEntries(steps)})};
 }

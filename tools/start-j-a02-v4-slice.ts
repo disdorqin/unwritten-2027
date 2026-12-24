@@ -48,6 +48,7 @@ import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mou
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
 import {d07JointSpecPin,d07JointPins} from '../src/shared/world-v4/space/d07-joint-geometry.js';
 import {d07ApproachPins} from '../src/shared/world-v4/space/d07-approach-support.js';
+import {d07ServiceRoutePin,readVerifiedD07ServiceRoute} from '../src/shared/world-v4/space/d07-service-route-support.js';
 import {d07NativeLowerManifestPin,d07NativeLowerPin,readVerifiedD07Candidate} from '../src/shared/world-v4/space/d07-verified-candidate.js';
 import eastCliff from '../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 import {x01LandingKitPins} from '../src/shared/world-v4/space/x01-landing-kit-pins.js';
@@ -78,6 +79,8 @@ await mkdir(ledger, { recursive: true });
 const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
 const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 const nativeD07Candidate=process.env.UW4_NATIVE_D07_CANDIDATE==='on';
+const nativeD07ServiceCandidate=process.env.UW4_NATIVE_D07_SERVICE_CANDIDATE==='on';
+if(nativeD07ServiceCandidate&&!nativeD07Candidate)throw Error('Native D07 service requires isolated canonical candidate');
 if(nativeD07Candidate&&(preparationOnly||!isolatedPreviewGuestCookie||process.env.UW4_MOUNTED_RELEASE!=='on'||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'))throw Error('Native D07 candidate requires isolated mounted preview QA');
 if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
 // Only the ordinary 4.0 entry opts into the tested, negotiated extension.
@@ -166,9 +169,11 @@ const media: Record<string, string> = {
 };
 const roomManifest=!preparationOnly&&modelsRoot?parseOriginalWeiyangRooms(exactPinnedJson(await readFile(resolve(modelsRoot,originalWeiyangRoomsPin.uri.slice('/models/'.length))),originalWeiyangRoomsPin.sha256,originalWeiyangRoomsPin.bytes)):undefined;
 const nativeD07Resources=nativeD07Candidate?await readVerifiedD07Candidate(async name=>Uint8Array.from(await readFile(resolve(projectRoot,name.startsWith('/models/')?'public'+name:name))).buffer):undefined;
+const nativeD07ServiceResources=nativeD07ServiceCandidate?await readVerifiedD07ServiceRoute(async name=>Uint8Array.from(await readFile(resolve(projectRoot,name.startsWith('/models/')?'public'+name:name))).buffer):undefined;
+const serviceVisualPins=nativeD07ServiceResources?.resources.flatMap(p=>p.uri?[{uri:p.uri,bytes:p.bytes,sha256:p.sha256}]:[])??[];
 const nativeD07VisualPins=nativeD07Resources?[d07NativeLowerPin,...Object.values(d07JointPins),
  ...nativeD07Resources.service.flatMap(a=>[...a.visual.map(v=>({uri:v.uri,bytes:v.byteLength,sha256:v.sha256})),...a.textures])]:[];
-const mountPins=[...nativeD07VisualPins,townHousing,townObstacles,townStreetscape,originalTavernStreetBanner.visual,...Object.values(originalGardenPins).flatMap(s=>Object.values(s.pins)),cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalHutFurnishings,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...Object.values(originalRedLandingPins),...Object.values(originalGa21ExpeditionPins).flatMap(s=>Object.values(s.pins)),...eastCliff.pins];
+const mountPins=[...nativeD07VisualPins,...serviceVisualPins,townHousing,townObstacles,townStreetscape,originalTavernStreetBanner.visual,...Object.values(originalGardenPins).flatMap(s=>Object.values(s.pins)),cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalHutFurnishings,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...Object.values(originalRedLandingPins),...Object.values(originalGa21ExpeditionPins).flatMap(s=>Object.values(s.pins)),...eastCliff.pins];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
@@ -201,7 +206,8 @@ const server = await startPresence((req, res) => {
   if(pathname.startsWith('/__uw4/native-d07-source/')){
     if(!nativeD07Candidate){res.writeHead(404).end();return;}
     const sourcePath=pathname.slice('/__uw4/native-d07-source/'.length);
-    const pins=[d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
+    const servicePins=nativeD07ServiceResources?[d07ServiceRoutePin,...nativeD07ServiceResources.collisionPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
+    const pins=[...servicePins,d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
     const pin=pins.find(p=>p.path===sourcePath);if(!pin){res.writeHead(404).end();return;}
     void readFile(resolve(projectRoot,pin.path)).then(bytes=>{
       if(bytes.length!==pin.bytes||createHash('sha256').update(bytes).digest('hex')!==pin.sha256)throw Error('Native D07 source pin mismatch');
@@ -311,7 +317,7 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }

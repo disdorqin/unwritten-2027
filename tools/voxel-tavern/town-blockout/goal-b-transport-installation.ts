@@ -3,6 +3,7 @@ import type {GoalBTransportPeerPorts,MountedGoalBTransportFactory} from '../../.
 import type {SkyWingHost} from './goal-b-sky-wing-runtime';
 import type {createGoalBSkyWingRuntime} from './goal-b-sky-wing-runtime';
 import type {createGoalBExpeditionService} from './goal-b-expedition-service';
+import type {createMountedD07ServiceCandidate} from '../../../src/presence/d07-service-mounted-candidate';
 import type {createMountedD07Candidate} from '../../../src/presence/d07-mounted-candidate';
 import {installMountedWeiyangElevator} from './goal-b-elevator-installation';
 /** All mutable character state uses the existing guest writer. This combines
@@ -12,6 +13,7 @@ export function createGoalBTransportFactory(options:{
  service:Pick<ReturnType<typeof createGoalBExpeditionService>,'installElevator'|'expedition'>;
  createWing:(host:SkyWingHost)=>ReturnType<typeof createGoalBSkyWingRuntime>;
  canUseSnowWing(id:string):boolean;
+ nativeD07Service?:(ports:GoalBTransportPeerPorts,canonical:ReturnType<typeof createMountedD07Candidate>)=>ReturnType<typeof createMountedD07ServiceCandidate>;
  nativeD07?:(ports:GoalBTransportPeerPorts)=>ReturnType<typeof createMountedD07Candidate>;
 }):MountedGoalBTransportFactory{
  return async ports=>{
@@ -22,7 +24,9 @@ export function createGoalBTransportFactory(options:{
   const elevator=await installMountedWeiyangElevator(options.service,{...ports,now:ports.wallNow,store:createWeiyangElevatorFileStore(options.guestDirectory)});
   if(!elevator)throw Error('Original Weiyang elevator installation failed');
   const nativeD07=options.nativeD07?.(ports);
+  const nativeD07Service=nativeD07&&options.nativeD07Service?.(ports,nativeD07);
   return {
+   ...(nativeD07Service?{nativeD07Service}:{}),
    ...(nativeD07?{nativeD07}:{}),
    blocksMotion:id=>wing.blocksMotion(id)||elevator.blocksMotion(id),
    allowsTransfer:(id,target)=>wing.allowsTransfer(id,target)&&elevator.allowsTransfer(id),
@@ -33,13 +37,13 @@ export function createGoalBTransportFactory(options:{
     if((intent as {action?:unknown})?.action==='launch'&&!ports.checkpointWalk(id))return {accepted:false};
     return {accepted:await wing.action(id,intent)};
    },
-   async tick(ids){await elevator.tick();for(const id of ids)if(wing.blocksMotion(id))await wing.tick(id);nativeD07?.tick();},
+   async tick(ids){await elevator.tick();for(const id of ids)if(wing.blocksMotion(id))await wing.tick(id);nativeD07?.tick();nativeD07Service?.tick();},
    snapshot(id,revision,version,exitFoot){
     const c=ports.context(id);if(!c||c.domainRevision!==revision)return;
     if(c.domainId==='sky'){const state=wing.snapshot(id,version);return state&&{kind:'sky-wing-runtime',state};}
     if(c.domainId==='weiyang-hub'){const state=elevator.packet(id,revision,version,exitFoot);return state&&{kind:'weiyang-elevator-runtime',state};}
    },
-   transfer:wing.transfer,disconnect(id){wing.disconnect(id);nativeD07?.disconnect(id);},
+   transfer:wing.transfer,disconnect(id){wing.disconnect(id);nativeD07?.disconnect(id);nativeD07Service?.disconnect(id);},
   };
  };
 }

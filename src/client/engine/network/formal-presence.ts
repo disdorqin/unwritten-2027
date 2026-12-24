@@ -47,6 +47,7 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import {readD07ServicePacket,readD07ServiceIntent,serviceLeafIds,type D07ServicePacket} from '../../../shared/world-v4/space/d07-service-wire';
 import {d07NarrowMotionAt} from '../../../shared/world-v4/space/d07-approach-support';
 import {readD07JointIntent,readD07JointPacket,type D07JointPacket} from '../../../shared/world-v4/space/d07-joint-wire';
 import {deferOriginalPumpPress,takeOriginalPumpPress,type DeferredPumpPress} from './original-pump-wire';
@@ -211,8 +212,21 @@ export class FormalPresenceClient {
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
   private nativeD07Supported=false;
+  private nativeD07ServiceSupported=false;
+  private d07ServiceView?:{packet:D07ServicePacket;version:number;receivedAt:number};
   private d07View?:{packet:D07JointPacket;version:number;receivedAt:number};
-  get nativeD07MotionWaitForPoll(){return this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&d07NarrowMotionAt(this.local)&&!!this.poll?.inFlight;}
+  get nativeD07ServiceCandidateSupported(){return this.nativeD07CandidateSupported&&this.nativeD07ServiceSupported;}
+  nativeD07NarrowAt(p:{east:number;north:number;height:number}){
+    return d07NarrowMotionAt(p)||this.nativeD07ServiceCandidateSupported&&Math.abs(p.height+6)<=.05&&Math.abs(p.east-256)<=4.5&&p.north>=318.6&&p.north<=425.3;
+  }
+  get d07Service(){const v=this.d07ServiceView;return this.nativeD07ServiceCandidateSupported&&this.domain==='weiyang-hub'&&v?.packet.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=2000?v.packet:undefined;}
+  requestD07Service(raw:unknown){
+    const v=this.d07Service,a=readD07ServiceIntent(raw),offer=v?.offer,channel=this.poll;
+    if(!offer||!a||a.action!==offer.action||a.gate!==offer.gate||a.expectedRevision!==offer.expectedRevision||this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&!channel.session||!this.sendPose(0,true,channel?.inFlight===true&&!channel.pendingState))return false;
+    const sent=this.sendEvent(JSON.stringify({type:'event',kind:'d07-service-action',domainRevision:this.domainRevision,intent:a}));
+    if(sent&&channel&&!channel.inFlight)void this.flushPoll(channel);return sent;
+  }
+  get nativeD07MotionWaitForPoll(){return this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&this.nativeD07NarrowAt(this.local)&&!!this.poll?.inFlight;}
   get nativeD07CandidateSupported(){return this.haveId&&this.nativeD07Supported&&this.guestHandshake.mode()==='persistent';}
   get d07Joint(){const v=this.d07View;return this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&v?.packet.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=2000?v.packet:undefined;}
   requestD07Joint(raw:unknown):boolean{
@@ -836,6 +850,14 @@ export class FormalPresenceClient {
       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
       this.options.onEvent?.(message);return;
     }
+    if(message.type==='event'&&message.kind==='d07-service-runtime'){
+      if(!this.nativeD07ServiceCandidateSupported||this.domain!=='weiyang-hub'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      const packet=readD07ServicePacket(message.state),version=message.version,prior=this.d07ServiceView;
+      if(!packet||packet.domainRevision!==this.domainRevision||typeof version!=='number'||!Number.isSafeInteger(version)||version<0)return;
+      if(prior?.packet.domainRevision===this.domainRevision&&(version<=prior.version||packet.revision<prior.packet.revision||
+        packet.revision===prior.packet.revision&&(packet.phase!==prior.packet.phase||packet.gate!==prior.packet.gate||serviceLeafIds.some(id=>packet.steps[id]!==prior.packet.steps[id]))))return;
+      this.d07ServiceView={packet,version,receivedAt:this.now()};return;
+    }
     if(message.type==='event'&&message.kind==='d07-joint-runtime'){
       if(!this.nativeD07CandidateSupported||this.domain!=='weiyang-hub'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
       const packet=readD07JointPacket(message.state),version=message.version,prior=this.d07View;
@@ -1004,7 +1026,7 @@ export class FormalPresenceClient {
       [missionConsole.east,missionConsole.north,missionConsole.height].every(v=>typeof v==='number'&&Number.isFinite(v))
       ?{east:missionConsole.east as number,north:missionConsole.north as number,height:missionConsole.height as number}:undefined;
     if(this.spaceMission.locked())this.publishReady=false;
-    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;
+    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;this.nativeD07ServiceSupported=message.persistentGuest===true&&message.nativeD07ServiceCandidateSupported===true;this.d07ServiceView=undefined;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
@@ -1120,7 +1142,7 @@ export class FormalPresenceClient {
     if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
     const fastPoll=this.poll&&(fastInteriorPollMotion(this.domain,this.clientLed,this.guestHandshake.mode()==='persistent')||
-       this.clientLed&&this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&d07NarrowMotionAt(this.local));
+       this.clientLed&&this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&this.nativeD07NarrowAt(this.local));
     const interval = this.poll&&!fastPoll ? pollSampleIntervalSeconds : sampleInterval;
     if (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes) return false;
     // An empty idle tick reserved no wire bandwidth. Rephase the existing
@@ -1150,7 +1172,7 @@ export class FormalPresenceClient {
     const activePreparationHeartbeat = !force && !changed && !this.moving &&
       this.visibility() === 'visible' && this.now() - this.lastPoseSentAt >= 1000 &&
       (this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'))||
-        this.d07Joint?.actuating===true);
+        this.d07Joint?.actuating===true||this.d07Service?.actuating===true||this.nativeD07ServiceCandidateSupported&&this.domain==='weiyang-hub'&&this.nativeD07NarrowAt(this.local));
     if (!force && !changed && !this.moving && !activePreparationHeartbeat) {
       // A quantization/blocked-foot miss on the expedited probe may not
       // re-arm it every render frame. Wait for the next original tick.

@@ -2,6 +2,8 @@ import {mkdirSync} from 'node:fs';
 import {join,resolve,dirname,sep} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {readVerifiedD07ServiceRoute} from '../../../src/shared/world-v4/space/d07-service-route-support';
+import {composeD07ServiceGeometry,createMountedD07ServiceCandidate} from '../../../src/presence/d07-service-mounted-candidate';
 import {readVerifiedD07Candidate} from '../../../src/shared/world-v4/space/d07-verified-candidate';
 import {createD07SourceHost} from '../../../src/presence/d07-approach-source-host';
 import {createMountedD07Candidate} from '../../../src/presence/d07-mounted-candidate';
@@ -18,7 +20,7 @@ type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub';
 /** Existing mounted production host wrapper. The only added permission port
  * is read-only and fails closed when absent. No alternate world or ledger. */
-export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean},story?:Story){
+export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean},story?:Story){
  const base=await createMountedPresenceCablePolicy(context);
  if(!context.guestDirectory||!context.undergroundInventory||!base.createSkyWingRuntime)return base;
  let earned:NonNullable<Story>['orbital']|undefined;
@@ -32,16 +34,20 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  });
  // Explicit isolated native candidate only. Exact assets and source hashes
  // are verified before any original lower-ring geometry is replaced.
- const nativeVerified=context.nativeD07Candidate?await readVerifiedD07Candidate(async name=>{
+ const readNative=async(name:string)=>{
   const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..'),p=resolve(root,name.startsWith('/models/')?'public'+name:name);
   if(!p.startsWith(root+sep))throw Error('native candidate source path escape');
   return Uint8Array.from(await readFile(p)).buffer;
- }):undefined;
+ };
+ const nativeVerified=context.nativeD07Candidate?await readVerifiedD07Candidate(readNative):undefined;
+ const serviceVerified=nativeVerified&&context.nativeD07ServiceCandidate?await readVerifiedD07ServiceRoute(readNative):undefined;
+ let nativeService:ReturnType<typeof createMountedD07ServiceCandidate>|undefined;
  let nativeD07:ReturnType<typeof createMountedD07Candidate>|undefined;
  const initialNative=nativeVerified?createD07SourceHost(nativeVerified,()=>undefined):undefined;
+ const initialService=serviceVerified&&initialNative?composeD07ServiceGeometry(serviceVerified,initialNative,()=>0):undefined;
  const nativeGeometry=initialNative?{
-  stand:(p:Foot)=>(nativeD07?.geometry??initialNative).stand(p),
-  step:(from:Foot,to:Foot,original:(a:Foot,b:Foot)=>Foot|undefined)=>(nativeD07?.geometry??initialNative).step(from,to,original),
+  stand:(p:Foot)=>(nativeService?.geometry??initialService??nativeD07?.geometry??initialNative).stand(p),
+  step:(from:Foot,to:Foot,original:(a:Foot,b:Foot)=>Foot|undefined)=>(nativeService?.geometry??initialService??nativeD07?.geometry??initialNative).step(from,to,original),
  }:undefined;
  const service=createGoalBExpeditionService(base,story??(context.useEarnedOrbitalGate?{
   orbital:(id,d)=>earned?.(id,d)===true,expedition:earnedExpedition,
@@ -70,6 +76,15 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
       acceptedSweep:(a,b)=>!!nativeD07?.geometry.step(a.foot,b.foot,()=>undefined),
     });
     return nativeD07;
+  }}:{}),
+  ...(serviceVerified?{nativeD07Service:(ports,canonical)=>{
+    nativeService=createMountedD07ServiceCandidate(serviceVerified,canonical,{
+      mounted:()=>service.expedition.ready(hub),now:ports.now,
+      context(id){const c=ports.context(id);return c&&c.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?
+       {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
+      yaw:id=>ports.context(id)?.foot.yaw,
+      bodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,radius:.28,bodyHeight:1.8})),
+    });return nativeService;
   }}:{}),
  });
  const createGoalBTransport:typeof install=async ports=>{
