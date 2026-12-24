@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "originalForecourtSha256": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d",
+  "originalBinSha256": "f25eb9405cc9f9697ef1af813120471fef4f17c0d4018e44c06403b2c08d7f6d",
+  "visual": {
+    "uri": "/models/world-v4/legacy/original-ice-palace-core-r1/forecourt-dynamic.glb",
+    "sha256": "8d972c048e98b9ea905000345e37cd7c6838db6de0a72685e3c11df621c4c689",
+    "bytes": 27688
+  },
+  "plate": {
+    "east": 507.25,
+    "north": 46.25,
+    "height": 12.12
+  },
+  "key": {
+    "east": 499.75,
+    "north": 44.75,
+    "height": 12.12
+  },
+  "throne": {
+    "east": 503.35,
+    "north": 78.7,
+    "height": 12.15
+  },
+  "blocks": [
+    {
+      "name": "original-ice-palace-block-0",
+      "home": {
+        "east": 507.25,
+        "north": 47.75,
+        "height": 12.12
+      },
+      "target": {
+        "east": 507.25,
+        "north": 46.25,
+        "height": 12.12
+      },
+      "sourceTranslation": [
+        23.25,
+        0.6000000238418579,
+        5.25
+      ],
+      "sourceRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceScale": [
+        1.2000000476837158,
+        1.2000000476837158,
+        1.2000000476837158
+      ]
+    },
+    {
+      "name": "original-ice-palace-block-1",
+      "home": {
+        "east": 486.25,
+        "north": 46.25,
+        "height": 12.12
+      },
+      "target": {
+        "east": 486.25,
+        "north": 44.75,
+        "height": 12.12
+      },
+      "sourceTranslation": [
+        2.25,
+        0.6000000238418579,
+        6.75
+      ],
+      "sourceRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceScale": [
+        1.2000000476837158,
+        1.2000000476837158,
+        1.2000000476837158
+      ]
+    },
+    {
+      "name": "original-ice-palace-block-2",
+      "home": {
+        "east": 495.25,
+        "north": 44.75,
+        "height": 12.12
+      },
+      "target": {
+        "east": 495.25,
+        "north": 43.25,
+        "height": 12.12
+      },
+      "sourceTranslation": [
+        11.25,
+        0.6000000238418579,
+        8.25
+      ],
+      "sourceRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceScale": [
+        1.2000000476837158,
+        1.2000000476837158,
+        1.2000000476837158
+      ]
+    }
+  ],
+  "doors": {
+    "grotto": {
+      "min": [
+        501.82,
+        44.2,
+        12.12
+      ],
+      "max": [
+        502.18,
+        45.3,
+        14.32
+      ]
+    },
+    "throne": {
+      "min": [
+        504.29,
+        77.95,
+        12.12
+      ],
+      "max": [
+        505.27,
+        79.45,
+        14.65
+      ]
+    },
+    "gallery": {
+      "min": [
+        486.2,
+        85.43,
+        12.12
+      ],
+      "max": [
+        487.8,
+        85.77,
+        14.629999999999999
+      ]
+    },
+    "stair": {
+      "min": [
+        491.34,
+        81.92,
+        12.12
+      ],
+      "max": [
+        491.64,
+        83.38,
+        14.629999999999999
+      ]
+    },
+    "vault": {
+      "min": [
+        496.04,
+        78.3,
+        12.15
+      ],
+      "max": [
+        496.34,
+        79.7,
+        14.65
+      ]
+    }
+  },
+  "pressureRadius": 0.55,
+  "plateReleaseMs": 1500,
+  "pushSpeed": 6,
+  "blockHalfWidth": 0.6,
+  "bodyRadius": 0.27,
+  "scope": "exact original 3.6 source positions and existing forecourt V BIN. No state or gameplay grant."
+}
