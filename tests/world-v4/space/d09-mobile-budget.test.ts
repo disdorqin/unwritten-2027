@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import {Entity} from 'playcanvas';
+import {VerifiedTexturePool} from '../../../src/client/engine/assets/verified-texture-pool';
 import {DomainLoader,type CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
@@ -81,4 +82,36 @@ test('D09 oversized mobile decode rejects before scheduling and its failed optio
   await loader.updateFromFoot({east:274,north:434,height:-6},request);
   assert.equal(loads,1);
  }finally{loader.unmountChunk(id);}
+});
+
+test('actual pinned cockpit image preparation fetches only the selected mobile/PC image bytes',async()=>{
+ const globals=globalThis as unknown as Record<string,unknown>;
+ const priorDocument=globals.document,priorLocation=globals.location,realFetch=globalThis.fetch;
+ const origin='http://127.0.0.1:7',fetched:string[]=[];
+ globals.document={baseURI:origin+'/'};globals.location={origin};
+ globalThis.fetch=async(input)=>{
+  const uri=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,origin).pathname;fetched.push(uri);
+  return new Response(Uint8Array.from(await readFile('public'+uri)));
+ };
+ const cockpit=d07ServiceAOPins.find(p=>p.uri.endsWith('/cockpit-body.glb'))!;
+ const key={assetId:'d09-expedition:cockpit',uri:cockpit.uri,contentHash:cockpit.sha256,byteLength:cockpit.bytes,verifiedPins:[cockpit,d09OriginalAOPin]};
+ try{
+  for(const mobile of [true,false]){
+   fetched.length=0;
+   const selected=mobile?d09MobileAOPin:d09OriginalAOPin;
+   const pool=new VerifiedTexturePool(d07ServiceAOPins,mobile);
+   const prepared=await pool.prepare(key,new AbortController().signal);assert(prepared);
+   try{
+    const url=prepared.imageUrl('shared/kit_ao.png');
+    assert.equal(prepared.hashes.get(url),selected.sha256);
+    const bytes=Buffer.from(await (await realFetch(url)).arrayBuffer());
+    assert.equal(bytes.length,selected.bytes);assert.equal(sha(bytes),selected.sha256);
+    assert.deepEqual(fetched,[cockpit.uri,selected.uri]);
+   }finally{prepared.dispose();}
+  }
+ }finally{
+  globalThis.fetch=realFetch;
+  if(priorDocument===undefined)delete globals.document;else globals.document=priorDocument;
+  if(priorLocation===undefined)delete globals.location;else globals.location=priorLocation;
+ }
 });
