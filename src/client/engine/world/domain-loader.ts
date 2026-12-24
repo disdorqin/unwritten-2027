@@ -1,5 +1,6 @@
-import {D19_LANDING_DECK_PIN,D19_LANDING_GEAR_PIN,D19_LANDING_RAMP_PIN,d19LandingProviders,d19FoldTransform,type D19LandingSource} from '../../../shared/world-v4/space/d19-landing-source';
+import {D19_LANDING_DECK_PIN,D19_LANDING_GEAR_PIN,D19_LANDING_RAMP_PIN,d19LandingProviders,d19FoldTransform,d19ClosedHatchProvider,type D19LandingSource} from '../../../shared/world-v4/space/d19-landing-source';
 import {d19MovingProvider,d19MovingTransforms,type D19MotionPose} from '../../../shared/world-v4/space/d09-dynamic-berth-source';
+import type {D09Verified} from '../../../shared/world-v4/space/d09-hatch-geometry';
 import type {D09ExpeditionVerified} from '../../../shared/world-v4/space/d09-expedition-support';
 import type {X01PrelaunchFrame} from '../../../shared/world-v4/space/x01-prelaunch-wire';
 import {D19_THRESHOLD_ASSET,D19_THRESHOLD_INSTANCE,D19_THRESHOLD_SUPPORT,D19_THRESHOLD_VISUAL} from '../../../shared/world-v4/space/d19-threshold-source';
@@ -586,7 +587,7 @@ export class DomainLoader {
   /** Authoritative prelaunch frame moves actual scene roots and replaces the
    * stationary accepted source grid by exact per-source translated S.
    * Old ship support is never left behind, the revised deck is never moved. */
-  applyD19Prelaunch(source:D09ExpeditionVerified,landing:D19LandingSource,frame:X01PrelaunchFrame):boolean{
+  applyD19Prelaunch(source:D09ExpeditionVerified,landing:D19LandingSource,hatch:D09Verified,frame:X01PrelaunchFrame):boolean{
     const slot=this.slots.get('original-weiyang-d09-expedition'),m=slot?.mounted,prior=m&&this.d19Motion.get(m);
     if(!slot||!m||slot.state!=='mounted'||slot.blocked.length||!source.threshold||!('berth' in source)||!source.berth||m.roots.length!==25||m.colliders.length!==0)return false;
     if(!prior&&!this.readD19LandingMount(slot.chunk.chunkId)||prior&&(prior.mission!==frame.missionId||frame.tick<prior.tick))return false;
@@ -600,7 +601,9 @@ export class DomainLoader {
     if(Math.abs(exact-frame.heightDelta)>1e-6)return false;
     const transforms=d19MovingTransforms(source,{...p,heightDelta:exact},landing.components),newLanding=d19LandingProviders(landing,exact,foldTransform);
     const original=[...source.surfaces,...source.obstacles].filter(s=>!s.id.startsWith('port-dock-expedition:')&&!s.id.startsWith('d19-expedition-stowed-gear:')&&!s.id.startsWith('d19-expedition-folding-ramp:'));
-    const nextSurfaces=[...newLanding.deck,...original.map(s=>d19MovingProvider(s,exact)),...newLanding.ship];
+    const stationary=prior?m.supportSurfaces.filter(s=>s.id.startsWith("port-dock-expedition:")):newLanding.deck;
+    if(stationary.length!==2)return false;
+    const nextSurfaces=[...stationary,...original.map(s=>d19MovingProvider(s,exact)),...newLanding.ship,d19ClosedHatchProvider(hatch,exact)];
     const next=new Map<string,Transform>();
     for(const place of source.placements){
       if(place.instanceId==='port-dock-expedition')continue;
@@ -616,18 +619,43 @@ export class DomainLoader {
       const root=m.roots.find(r=>r.name===id);if(!root||root.parent!==this.sceneRoot||!root.enabled)return false;
       oldPoses.set(root,{position:root.getLocalPosition().clone(),rotation:root.getLocalRotation().clone(),scale:root.getLocalScale().clone()});
     }
-    const old=m.supportSurfaces,inserted:(()=>void)[]=[];
-    for(const release of m.surfaceLeases.splice(0))release();
+    const old=m.supportSurfaces,oldLeases=m.surfaceLeases.splice(0),inserted:(()=>void)[]=[],kept=new Map<SupportSurfaceProvider,()=>void>();
+    for(const [i,s] of old.entries()){if(prior&&stationary.includes(s))kept.set(s,oldLeases[i]!);else oldLeases[i]!();}
     try{
-      for(const s of nextSurfaces)inserted.push(this.deps.support.registerSurface(s));
+      for(const s of nextSurfaces)if(!kept.has(s))inserted.push(this.deps.support.registerSurface(s));
       for(const [id,t] of next){const root=m.roots.find(r=>r.name===id)!;this.applyTransform(root,t);if(!this.d19RootPoseMatches(root,t))throw Error('D19 actual root failed transform '+id);}
-      m.supportSurfaces=nextSurfaces;m.surfaceLeases.push(...inserted);m.walkableSurfaceCount=nextSurfaces.filter(s=>!s.obstacleOnly).length;
+      m.supportSurfaces=nextSurfaces;let nextIndex=0;m.surfaceLeases.push(...nextSurfaces.map(s=>kept.get(s)??inserted[nextIndex++]!));m.walkableSurfaceCount=nextSurfaces.filter(s=>!s.obstacleOnly).length;
       this.d19Motion.set(m,{mission:frame.missionId,tick:frame.tick,transforms:next});return true;
     }catch{
       for(const release of inserted)release();
       for(const root of oldPoses.keys()){const t=oldPoses.get(root)!;root.setLocalPosition(t.position);root.setLocalRotation(t.rotation);root.setLocalScale(t.scale);}
-      for(const s of old)m.surfaceLeases.push(this.deps.support.registerSurface(s));return false;
+      for(const s of old)m.surfaceLeases.push(kept.get(s)??this.deps.support.registerSurface(s));return false;
     }
+  }
+  /** D22 handoff has its own authority and presentation. Retire only the
+   * vessel root/support leases, never unload the still-public revised deck.
+   * The ordinary near-chunk lifecycle may later safely retire that deck. */
+  retireD19Moving(handoff:Readonly<{missionId:string;hostTick:number;missionTick:number}>):boolean{
+    const slot=this.slots.get('original-weiyang-d09-expedition'),m=slot?.mounted,p=m&&this.d19Motion.get(m);
+    if(!slot||!m||!p||p.mission!==handoff.missionId||!Number.isSafeInteger(handoff.hostTick)||!Number.isSafeInteger(handoff.missionTick)||handoff.missionTick<0||handoff.hostTick-handoff.missionTick!==1800)return false;
+    const deck=m.roots.find(r=>r.name==='port-dock-expedition'),deckInst=slot.chunk.instances.find(i=>i.instanceId==='port-dock-expedition');
+    if(!deck||!deckInst||!this.d19RootPoseMatches(deck,deckInst.transform))return false;
+    const keep=m.supportSurfaces.map((s,i)=>({s,release:m.surfaceLeases[i]!})).filter(x=>x.s.id.startsWith('port-dock-expedition:'));
+    if(keep.length!==2||!keep.every(x=>this.deps.support.hasRegisteredSurface(x.s)&&!!x.release))return false;
+    if(m.roots.length===1)return true;
+    const deckEntitySet=new Set<Entity>([deck]);
+    const collect=(r:Entity)=>{for(const c of r.children)if(c instanceof Entity){deckEntitySet.add(c);collect(c);}};
+    collect(deck);
+    const keepLoads=m.loads.filter(l=>l.key.assetId===deckInst.assetId);
+    if(keepLoads.length!==1||!deckEntitySet.has(keepLoads[0]!.visual))return false;
+    for(const [i,s] of m.supportSurfaces.entries())if(!s.id.startsWith('port-dock-expedition:'))m.surfaceLeases[i]!();
+    for(const l of m.loads)if(l!==keepLoads[0]){
+      this.deps.containers.disposeInstance(l.entry,l.visual);this.deps.containers.release(l.key);
+    }
+    for(const root of m.roots)if(root!==deck){this.sceneRoot.removeChild(root);root.destroy();}
+    m.roots=[deck];m.entities=m.entities.filter(x=>deckEntitySet.has(x));m.loads=keepLoads;
+    m.supportSurfaces=keep.map(x=>x.s);m.surfaceLeases=keep.map(x=>x.release);m.walkableSurfaceCount=1;
+    return true;
   }
   indexPartition(manifest: PartitionManifest): void { this.partition.attach(manifest); }
   get partitionDiagnostics() { return this.partition.counts; }

@@ -1,3 +1,4 @@
+import {d09HatchBlocks,d09HatchPose,isD09Verified,type D09Verified} from './d09-hatch-geometry.js';
 /** Original D19 revised dock, gear and ramp preparation. Source bytes remain
  * candidate-only; caller must acquire actual selected V/S runtime ownership.
  * No new walkable support is granted by the stowed/compressed landing kit. */
@@ -108,3 +109,16 @@ export function d19LandingProviders(s:D19LandingSource,height:number,localFold:T
 }
 
 
+
+/** Exact original closed moving mount-and-leaf body blocker, including the
+ * dynamic placements deliberately omitted from static D09 triangle extraction. */
+export function d19ClosedHatchProvider(hatch:D09Verified,delta:number):SupportSurfaceProvider{
+ if(!isD09Verified(hatch)||!Number.isFinite(delta)||delta<0||delta>434)throw Error('D19 closed hatch source unavailable');
+ const p=d09HatchPose('expedition',0);
+ const rows=[...hatch.mount.map(b=>({b,p:p.mount.position})),...hatch.leaf.map(b=>({b,p:p.leaf.position}))];
+ return {id:'d19-expedition-hatch:closed',domainId:'weiyang-hub',obstacleOnly:true,bounds:{
+  west:Math.min(...rows.map(x=>x.b.min[0]+x.p[0])),east:Math.max(...rows.map(x=>x.b.max[0]+x.p[0])),
+  south:Math.min(...rows.map(x=>x.b.min[1]+x.p[1])),north:Math.max(...rows.map(x=>x.b.max[1]+x.p[1])),
+  bottomH:Math.min(...rows.map(x=>x.b.min[2]+x.p[2]+delta)),topH:Math.max(...rows.map(x=>x.b.max[2]+x.p[2]+delta))},sample:()=>null,
+  blocksBody:q=>d09HatchBlocks(hatch,'expedition',0,{east:q.east,north:q.north,height:q.standH-delta,radius:Math.max(.28,q.radius),bodyHeight:Math.max(1.8,q.bodyHeight)})};
+}
