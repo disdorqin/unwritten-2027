@@ -15,22 +15,24 @@ const tileHeight = 192;
 const boardWidth = 2.42;
 const boardHeight = .91;
 
-export function addTownRailWayfinding(scene: Scene, heightAt: (east: number, north: number) => number) {
-  const canvas = document.createElement('canvas');
-  canvas.width = sheetWidth;
-  // Power-of-two texture leaves padding between the last tile and its mipmaps.
-  canvas.height = 1024;
-  const ink = canvas.getContext('2d');
-  if (!ink) return;
-  const borders = new InstancedMesh(new BoxGeometry(), new MeshLambertMaterial(), markers.length * 2);
-  borders.name = 'Railway wayfinding posts';
-  const transform = new Object3D();
-  const posts = new Color('#6c5053');
-  const backing = new Color('#a9815b');
-  const vertices: number[] = [];
-  const uv: number[] = [];
-
-  for (const [i, marker] of markers.entries()) {
+// Shared by the exact original Three presentation and its PlayCanvas adapter.
+export const originalRailWayfindingDimensions={sheetWidth,tileHeight,boardWidth,boardHeight,atlasHeight:1024} as const;
+export const originalRailWayfindingSites=markers.map((marker,i)=>{
+    const [ax, an] = stationRoad.points[marker.leg + 1];
+    const [bx, bn] = stationRoad.points[marker.leg];
+    const length = Math.hypot(bx - ax, bn - an);
+    const dx = (bx - ax) / length;
+    const dn = (bn - an) / length;
+    const shoulder = stationRoad.width / 2 + 1.3;
+    const east = ax + (bx - ax) * marker.along - dn * shoulder;
+    const north = an + (bn - an) * marker.along + dx * shoulder;
+    return {i,east,north,faceX:-dx,faceZ:dn,roadHeight:stationRoad.points[marker.leg+1][2]+
+      (stationRoad.points[marker.leg][2]-stationRoad.points[marker.leg+1][2])*marker.along};
+});
+export function paintRailWayfindingAtlas(canvas:HTMLCanvasElement){
+  canvas.width=sheetWidth;canvas.height=originalRailWayfindingDimensions.atlasHeight;
+  const ink=canvas.getContext('2d');if(!ink)return false;
+  for(const [i,marker] of markers.entries()){
     const tileY = i * tileHeight;
     ink.fillStyle = '#a98a62';
     ink.fillRect(0, tileY, sheetWidth, tileHeight);
@@ -45,6 +47,23 @@ export function addTownRailWayfinding(scene: Scene, heightAt: (east: number, nor
     ink.fillStyle = '#cbdce8';
     ink.font = '34px system-ui, sans-serif';
     ink.fillText(marker.direction, 127, tileY + 141);
+  }
+  return true;
+}
+
+export function addTownRailWayfinding(scene: Scene, heightAt: (east: number, north: number) => number) {
+  const canvas = document.createElement('canvas');
+  if(!paintRailWayfindingAtlas(canvas))return;
+  const borders = new InstancedMesh(new BoxGeometry(), new MeshLambertMaterial(), markers.length * 2);
+  borders.name = 'Railway wayfinding posts';
+  const transform = new Object3D();
+  const posts = new Color('#6c5053');
+  const backing = new Color('#a9815b');
+  const vertices: number[] = [];
+  const uv: number[] = [];
+
+  for (const [i, marker] of markers.entries()) {
+    const tileY = i * tileHeight;
 
     const [ax, an] = stationRoad.points[marker.leg + 1];
     const [bx, bn] = stationRoad.points[marker.leg];

@@ -130,6 +130,7 @@ import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
 import {loadOriginalTownOffice} from './world/original-town-office';
 import {createOriginalSnowWallArt} from './world/original-snow-wall-art';
+import {createOriginalRailWayfinding} from './world/original-rail-wayfinding';
 import {createOriginalRearHikingGuides} from './world/original-rear-hiking-guides';
 import {startupBytes} from './world/startup-resource';
 import {includeMirrorIceEdge,mirrorEdgeOwner,originalMirrorIceEdge} from './world/original-mirror-ice-edge';
@@ -613,6 +614,7 @@ async function main(): Promise<void> {
     };
     let trailStorage:Storage|undefined;try{trailStorage=localStorage;}catch{/* original local progress is optional */}
     const rearHikingGuides=createOriginalRearHikingGuides(host.app,support);
+    const railWayfinding=createOriginalRailWayfinding(host.app);host.deferCleanup(railWayfinding.dispose);
     host.deferCleanup(rearHikingGuides.dispose);
     const rearHikingGround=(east:number,north:number,height:number)=>loader.hasMountedGroundAt('summit',east,north,height+.12);
     const townLightTrail=createOriginalTownLightTrail(host.app,support,trailGrid.heightAt,trailStorage);
@@ -2600,6 +2602,10 @@ async function main(): Promise<void> {
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
       const snowWallVisible=legacyFinal&&worldGroundReady&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&streamedDomain==='town';
       if(!snowWallVisible||frame%12===0)originalSnowWalls.update(snowWallVisible?presence.originalSnowWallBlocks:undefined,snowWallGround);
+      if(!snowWallVisible||frame%12===0)railWayfinding.update(sim.pose,snowWallVisible,(east,north,reference)=>{
+        const h=support.query({east,north,heightH:reference+3,maxDrop:6,domainId:'town'})?.topH;
+        return h!==undefined&&loader.hasMountedGroundAt('town',east,north,h+.12)?h:undefined;
+      });
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
         const hit=support.query({east:point.east,north:point.north,heightH:point.height+.12,maxDrop:.24,domainId:'town'});
