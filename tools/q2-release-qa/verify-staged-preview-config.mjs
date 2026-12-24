@@ -29,7 +29,8 @@ export function verifyStagedPreviewConfig(config,approved, candidateImage, caddy
   for(const k of ['UW4_MOUNTED_RELEASE','UW4_PREVIEW_GUEST_COOKIE','PRESENCE_SECURE_GUEST_COOKIE','PRESENCE_PERSISTENT_GUESTS','PRESENCE_UNIFIED_DOMAINS'])assert(e[k]==='on',k+' must be on');
   assert(e.TEST_FIREWORKS==='off'&&typeof e.PRESENCE_TIERS==='string'&&e.PRESENCE_TIERS.length>0,'preview tiers/fireworks policy absent');
   assert(e.PRESENCE_GUEST_LEDGER_DIR===guest&&e.TOWN_NIGHT_BEACON_RECEIPT===guest+'/night-beacon.json'&&e.TOWN_WEATHER_WARNING_RECEIPT===guest+'/weather-warning.json','ledger or receipt path mismatch');
-  for(const k of ['UW4_ORIGINAL_TOUR','UW4_ORIGINAL_SKY_NEIGHBOURHOOD','UW4_NATIVE_D07_CANDIDATE','UW4_NATIVE_D07_SERVICE_CANDIDATE','UW4_NATIVE_D09_EXPEDITION_CANDIDATE','UW4_NATIVE_D09_FLEET_CANDIDATE','UW4_NATIVE_D19_THRESHOLD_CANDIDATE','UW4_NATIVE_ICE_PUZZLE_CANDIDATE'])assert(onOff.includes(e[k]),k+' must be explicit on/off');
+  for(const k of ['UW4_ORIGINAL_TOUR','UW4_ORIGINAL_SKY_NEIGHBOURHOOD','UW4_NATIVE_D07_CANDIDATE','UW4_NATIVE_D07_SERVICE_CANDIDATE','UW4_NATIVE_D09_EXPEDITION_CANDIDATE','UW4_NATIVE_D09_FLEET_CANDIDATE','UW4_NATIVE_D19_THRESHOLD_CANDIDATE','UW4_NATIVE_D19_DYNAMIC_CANDIDATE','UW4_NATIVE_ICE_PUZZLE_CANDIDATE'])assert(onOff.includes(e[k]),k+' must be explicit on/off');
+  assert(e.UW4_NATIVE_D19_DYNAMIC_CANDIDATE!=='on'||e.UW4_NATIVE_D19_THRESHOLD_CANDIDATE==='on','D19 dynamic requires threshold');
   assert(e.UW4_NATIVE_D19_THRESHOLD_CANDIDATE!=='on'||e.UW4_NATIVE_D09_FLEET_CANDIDATE==='on','D19 threshold requires fleet');
   assert(e.UW4_NATIVE_D09_FLEET_CANDIDATE!=='on'||e.UW4_NATIVE_D09_EXPEDITION_CANDIDATE==='on','D09 fleet requires expedition');
   assert(e.UW4_NATIVE_D09_EXPEDITION_CANDIDATE!=='on'||e.UW4_NATIVE_D07_SERVICE_CANDIDATE==='on','D09 requires D07 service');
