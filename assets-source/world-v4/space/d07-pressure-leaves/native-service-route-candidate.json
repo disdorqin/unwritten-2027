@@ -1,0 +1,1805 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null,
+  "sourcePins": {
+    "registry": {
+      "path": "assets-source/world-v4/review-d6-pre/registry-candidate.json",
+      "sha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+      "bytes": 9271792
+    },
+    "contract": {
+      "path": "assets-source/world-v4/review-d6-pre/d-firstpiece-entry-contract.json",
+      "sha256": "cf26ba4b73557e9c4c60516a28c76cecf8b60334ac942ba64d00195f414c7fa6",
+      "bytes": 67835
+    },
+    "streaming": {
+      "path": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json",
+      "sha256": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7",
+      "bytes": 440941
+    },
+    "service": {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/index.json",
+      "sha256": "fd54de926bc58991e1275b84d8fad83b9c1c6ebf84ee3012eb06da367e87d488",
+      "bytes": 25260
+    },
+    "pressure": {
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/variant.json",
+      "sha256": "60c976ce6869b7a2cffaa784cc33817960324793cdc4287b0f378bd38aca9aa9",
+      "bytes": 4571
+    }
+  },
+  "groups": [
+    "deck--6",
+    "expedition-outfit",
+    "expedition-outfit-airlock",
+    "port-common"
+  ],
+  "placements": [
+    {
+      "group": "deck--6",
+      "instanceId": "landing--6",
+      "assetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+      "sourceAssetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+      "transform": {
+        "position": [
+          256,
+          368,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+        "bytes": 1748,
+        "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+        "bytes": 550,
+        "sha256": "ad1f54e19c7beef1b87afa7c8834d55c96d78030a3161029c670cbf801b8fddf",
+        "historical": {
+          "bytes": 594,
+          "sha256": "0b98cb31dcb8a3e2d66ea135857431d9fdaa0e21b7a841084f09cbec0b7246ca",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "r5-close-sign-cargo-sorting",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "sourceAssetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "transform": {
+        "position": [
+          252.06,
+          334,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+        "bytes": 2152,
+        "sha256": "550fcc14c9ced0f7c27fe7804bb572db7978c726b87fc9bf93c1c7255b9bc2f5"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+        "bytes": 252,
+        "sha256": "fb22db83a91c4a546134bdfa7bed80e4b5362f149a9ed5e35fdb0c3a6a2cf9e9",
+        "historical": {
+          "bytes": 261,
+          "sha256": "366fe53a8ac6367dea4432929f5b9ea2c77df9fcb041298683f6251378fedf90",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "r5-close-sign-engine-reserve",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "sourceAssetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "transform": {
+        "position": [
+          259.94,
+          334,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+        "bytes": 2152,
+        "sha256": "b372648a5b6f4eb590eb0c2bebea20947947063eb5ecc06564a99ff30835e79c"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+        "bytes": 253,
+        "sha256": "141e0540eeccf81fe2e8bd5232a7fb99d404fc202df7ecadc781fce7797a162f",
+        "historical": {
+          "bytes": 262,
+          "sha256": "7155a5efbbd6cfb4d15b7cb7dedf4a42fcb70a36a53db1c14dc757c2dbdce29e",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "r5-close-sign-expedition-outfit",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "sourceAssetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "transform": {
+        "position": [
+          259.94,
+          354,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+        "bytes": 2152,
+        "sha256": "a5c36cd384bb68fb716d90f33afbb9d85d9129483e9faeb362e116484d86b5dd"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+        "bytes": 256,
+        "sha256": "6eb78bc7d47ad0ee89b812f4ee4d2172d5dc2e9aad0c2efc74634686328ffc3a",
+        "historical": {
+          "bytes": 265,
+          "sha256": "671ee151cbcb0e4069e714d131cb4c54799952b118397aee13cb16f460a53f3f",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "r5-close-sign-repair-tools",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "sourceAssetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "transform": {
+        "position": [
+          252.06,
+          354,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+        "bytes": 2152,
+        "sha256": "fb5c15cdd2a4c1a8dba88bc2d873b23e400c24279afb84b1ee285e3e45fab03d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+        "bytes": 251,
+        "sha256": "832da3f01942f26f32380ac3c693342041a977c73991706a21f524c8fe104ed7",
+        "historical": {
+          "bytes": 260,
+          "sha256": "a13b21c515ed11647481e9f7180b004c7848b822a9670119a60a68caf52e28ce",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "spine--6",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "sourceAssetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "transform": {
+        "position": [
+          256,
+          344,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+        "bytes": 10492,
+        "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "bytes": 4396,
+        "sha256": "1d843d466f61e04c6dcb27f7fbb6b8eb7a9a4bae3ccf1f7ddfb1bb2508c8953d",
+        "historical": {
+          "bytes": 4732,
+          "sha256": "c0b5bd56126154ef150d65aa8c2bd03e5ba13da13052df97b41aceb61e17c0dc",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "west-leaf--6--1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "sourceAssetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "transform": {
+        "position": [
+          256.945,
+          319.53999999999996,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+        "bytes": 1792,
+        "sha256": "2810c385cf5c5c34c268ae2286758e43a51af28b4c8ed335889820eade504eb7"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json",
+        "bytes": 622,
+        "sha256": "8caa9cfb5ac3ca699e01a1978faee6b12328589e6ab58f27a72406d0f5267c1b",
+        "historical": {
+          "bytes": 668,
+          "sha256": "9bb007f76b5bb9a3820b8e11f589a864f45be505bdd773ebadf8985bcc11d183",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "deck--6",
+      "instanceId": "west-leaf--6-1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "sourceAssetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "transform": {
+        "position": [
+          255.055,
+          319.53999999999996,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+        "bytes": 1792,
+        "sha256": "2810c385cf5c5c34c268ae2286758e43a51af28b4c8ed335889820eade504eb7"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json",
+        "bytes": 622,
+        "sha256": "8caa9cfb5ac3ca699e01a1978faee6b12328589e6ab58f27a72406d0f5267c1b",
+        "historical": {
+          "bytes": 668,
+          "sha256": "9bb007f76b5bb9a3820b8e11f589a864f45be505bdd773ebadf8985bcc11d183",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-0",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          263.35,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-1",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          264.45,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-10",
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "sourceAssetId": "uw.alien.shared-r2.rear-endcap",
+      "transform": {
+        "position": [
+          271.6,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+        "bytes": 1792,
+        "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+        "bytes": 304,
+        "sha256": "e7a83988b7e47ebc294022ec26b2a9f1553cb10c516f4ed01787ce353c0d9b55",
+        "historical": {
+          "bytes": 311,
+          "sha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-11",
+      "assetId": "uw.alien.shared-r2.locker",
+      "sourceAssetId": "uw.alien.shared-r2.locker",
+      "transform": {
+        "position": [
+          265.15,
+          355.5,
+          -5.932
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/locker.glb",
+        "bytes": 195996,
+        "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "bytes": 286,
+        "sha256": "b5ab7ad895b3c90e32aebad896915039b375aa5ec1bbdfcb59ae83741aaa9be0",
+        "historical": {
+          "bytes": 293,
+          "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-12",
+      "assetId": "uw.alien.shared-r2.locker",
+      "sourceAssetId": "uw.alien.shared-r2.locker",
+      "transform": {
+        "position": [
+          266.65,
+          352.5,
+          -5.932
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/locker.glb",
+        "bytes": 195996,
+        "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "bytes": 286,
+        "sha256": "b5ab7ad895b3c90e32aebad896915039b375aa5ec1bbdfcb59ae83741aaa9be0",
+        "historical": {
+          "bytes": 293,
+          "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-13",
+      "assetId": "uw.alien.shared-r2.rack",
+      "sourceAssetId": "uw.alien.shared-r2.rack",
+      "transform": {
+        "position": [
+          269.55,
+          352.55,
+          -5.932
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0000000000000002,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/rack.glb",
+        "bytes": 640784,
+        "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "bytes": 284,
+        "sha256": "3bf3065872b4419f33c8d84e30657de886c86615f888233ecc16646138d5468a",
+        "historical": {
+          "bytes": 291,
+          "sha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-14",
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "sourceAssetId": "uw.alien.shared-r2.crate_a",
+      "transform": {
+        "position": [
+          269.95,
+          355.5,
+          -5.932
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+        "bytes": 181392,
+        "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "bytes": 287,
+        "sha256": "e3a2408487e372bcf689b41309efee236b19d4a2c007b799e0bfc5a684cd9cb4",
+        "historical": {
+          "bytes": 294,
+          "sha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-15",
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "sourceAssetId": "uw.alien.shared-r2.entry-leaf",
+      "transform": {
+        "position": [
+          262.55,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+        "bytes": 1808,
+        "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "bytes": 303,
+        "sha256": "1d5f838319380ff6fd3b784cb50936e34e007630acd021b298ec71254bb36e58",
+        "historical": {
+          "bytes": 310,
+          "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-2",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          265.55,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-3",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          266.65,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-4",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          267.75,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-5",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          268.85,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-6",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          269.95,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-7",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "sourceAssetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          271.05,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "bytes": 508107,
+        "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+        "historical": {
+          "bytes": 548930,
+          "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-8",
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "sourceAssetId": "uw.alien.shared-r2.entry-frame",
+      "transform": {
+        "position": [
+          262.8,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+        "bytes": 3160,
+        "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "bytes": 2580,
+        "sha256": "8d0bab1a6c3108f2dcb592b67fa9afb5137e2140b07198aa677dfefc1b2d2e73",
+        "historical": {
+          "bytes": 2783,
+          "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit",
+      "instanceId": "expedition-outfit-9",
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "sourceAssetId": "uw.alien.shared-r2.entry-landing",
+      "transform": {
+        "position": [
+          261.35,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+        "bytes": 1792,
+        "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "bytes": 1791,
+        "sha256": "c3f9ab8eb0dd842ef6ba2ec789e68c95703c453d405d7a1c8bc6b81f410330eb",
+        "historical": {
+          "bytes": 1924,
+          "sha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit-airlock",
+      "instanceId": "core-catwalk--6",
+      "assetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "transform": {
+        "position": [
+          256,
+          371,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+        "bytes": 5032,
+        "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "bytes": 2662,
+        "sha256": "58981ff77b2f16557496f44266a7695ed0c78f26605485ff97f0c16e2837452f",
+        "historical": {
+          "bytes": 2871,
+          "sha256": "c502f5cf4fbc288c7b1ecc53e5dc24b9d37b1b1b6d8f038e805be1ff5c36f116",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit-airlock",
+      "instanceId": "expedition-outfit-airlock",
+      "assetId": "uw.space.weiyang-expedition-r3.expedition-room",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.expedition-room",
+      "transform": {
+        "position": [
+          256,
+          387,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+        "bytes": 301644,
+        "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+        "bytes": 20137,
+        "sha256": "8e49c3d20df33b37f16f93120166e85be5f49a026226cb879cdf92c6a2242fd7",
+        "historical": {
+          "bytes": 21653,
+          "sha256": "fb03097fe4ff0eefed0b964ef6c643528c53d7f08f676b2861c31f9cd314c70c",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "expedition-outfit-airlock",
+      "instanceId": "outfit-airlock-left",
+      "assetId": "uw.space.d07-pressure.left",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "transform": {
+        "position": [
+          256.93,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb",
+        "bytes": 2336,
+        "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+        "bytes": 1106,
+        "sha256": "a852b32fa5ed5e565ffbe12b4486c5febd8d3d75803baa8517864036091df2eb"
+      }
+    },
+    {
+      "group": "expedition-outfit-airlock",
+      "instanceId": "outfit-airlock-right",
+      "assetId": "uw.space.d07-pressure.right",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "transform": {
+        "position": [
+          255.07,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+        "bytes": 1788,
+        "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+        "bytes": 745,
+        "sha256": "176017d7c15af28967865458c9ee8b87d22e5aa4365c6502813c9927ec535f74"
+      }
+    },
+    {
+      "group": "port-common",
+      "instanceId": "dock-outer-airlock-left",
+      "assetId": "uw.space.d07-pressure.left",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "transform": {
+        "position": [
+          256.93,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb",
+        "bytes": 2336,
+        "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+        "bytes": 1106,
+        "sha256": "a852b32fa5ed5e565ffbe12b4486c5febd8d3d75803baa8517864036091df2eb"
+      }
+    },
+    {
+      "group": "port-common",
+      "instanceId": "dock-outer-airlock-right",
+      "assetId": "uw.space.d07-pressure.right",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "transform": {
+        "position": [
+          255.07,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+        "bytes": 1788,
+        "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+        "bytes": 745,
+        "sha256": "176017d7c15af28967865458c9ee8b87d22e5aa4365c6502813c9927ec535f74"
+      }
+    },
+    {
+      "group": "port-common",
+      "instanceId": "port-connector",
+      "assetId": "uw.space.weiyang-expedition-r3.port-connector",
+      "sourceAssetId": "uw.space.weiyang-expedition-r3.port-connector",
+      "transform": {
+        "position": [
+          255.99999999999997,
+          409,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+        "bytes": 62924,
+        "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json",
+        "bytes": 5168,
+        "sha256": "328ffdf24b274766d2cc6730c7a525c9d26edf205f0971b2ecc8a8489dea093c",
+        "historical": {
+          "bytes": 5560,
+          "sha256": "377ff439e73f4251a4164e1faeb8cc01c5317026e73128bac592958c9f6555c8",
+          "representation": "CRLF"
+        }
+      }
+    },
+    {
+      "group": "port-common",
+      "instanceId": "port-dock-spine",
+      "assetId": "uw.space.fleet-r3.hangar-approach-spine",
+      "sourceAssetId": "uw.space.fleet-r3.hangar-approach-spine",
+      "transform": {
+        "position": [
+          255.99999999999997,
+          422,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+        "bytes": 1168,
+        "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7"
+      },
+      "collision": {
+        "path": "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+        "bytes": 214,
+        "sha256": "73856b6828d6f0aa71319dc41d0a6ffb617e1bc52d1967faa6e9a902ad2dc423",
+        "historical": {
+          "bytes": 239,
+          "sha256": "fc25131e54b6435bbf023cae816801c0586eb6c4e001a8a3139b690330108366",
+          "representation": "CRLF"
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+      "bytes": 11537,
+      "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524"
+    },
+    {
+      "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+      "bytes": 33250,
+      "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb",
+      "bytes": 2336,
+      "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+      "bytes": 1788,
+      "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+      "bytes": 1168,
+      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "bytes": 181392,
+      "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "bytes": 641528,
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "bytes": 3160,
+      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "bytes": 1792,
+      "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "bytes": 1808,
+      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "bytes": 1792,
+      "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/locker.glb",
+      "bytes": 195996,
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/rack.glb",
+      "bytes": 640784,
+      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "bytes": 719530,
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+      "bytes": 5032,
+      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+      "bytes": 301644,
+      "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+      "bytes": 62924,
+      "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+      "bytes": 10492,
+      "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+      "bytes": 2152,
+      "sha256": "550fcc14c9ced0f7c27fe7804bb572db7978c726b87fc9bf93c1c7255b9bc2f5"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+      "bytes": 2152,
+      "sha256": "b372648a5b6f4eb590eb0c2bebea20947947063eb5ecc06564a99ff30835e79c"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+      "bytes": 2152,
+      "sha256": "a5c36cd384bb68fb716d90f33afbb9d85d9129483e9faeb362e116484d86b5dd"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+      "bytes": 2152,
+      "sha256": "fb5c15cdd2a4c1a8dba88bc2d873b23e400c24279afb84b1ee285e3e45fab03d"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+      "bytes": 1748,
+      "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+      "bytes": 1792,
+      "sha256": "2810c385cf5c5c34c268ae2286758e43a51af28b4c8ed335889820eade504eb7"
+    }
+  ],
+  "sidecars": [
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "bytes": 287,
+      "sha256": "e3a2408487e372bcf689b41309efee236b19d4a2c007b799e0bfc5a684cd9cb4",
+      "historical": {
+        "bytes": 294,
+        "sha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "bytes": 2580,
+      "sha256": "8d0bab1a6c3108f2dcb592b67fa9afb5137e2140b07198aa677dfefc1b2d2e73",
+      "historical": {
+        "bytes": 2783,
+        "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "bytes": 1791,
+      "sha256": "c3f9ab8eb0dd842ef6ba2ec789e68c95703c453d405d7a1c8bc6b81f410330eb",
+      "historical": {
+        "bytes": 1924,
+        "sha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "bytes": 303,
+      "sha256": "1d5f838319380ff6fd3b784cb50936e34e007630acd021b298ec71254bb36e58",
+      "historical": {
+        "bytes": 310,
+        "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "bytes": 508107,
+      "sha256": "29a9d1db670e58add004107ad8a5bb132a6f454c5d2565ea3d738f17748a3362",
+      "historical": {
+        "bytes": 548930,
+        "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "bytes": 286,
+      "sha256": "b5ab7ad895b3c90e32aebad896915039b375aa5ec1bbdfcb59ae83741aaa9be0",
+      "historical": {
+        "bytes": 293,
+        "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "bytes": 284,
+      "sha256": "3bf3065872b4419f33c8d84e30657de886c86615f888233ecc16646138d5468a",
+      "historical": {
+        "bytes": 291,
+        "sha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "bytes": 304,
+      "sha256": "e7a83988b7e47ebc294022ec26b2a9f1553cb10c516f4ed01787ce353c0d9b55",
+      "historical": {
+        "bytes": 311,
+        "sha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+      "bytes": 1106,
+      "sha256": "a852b32fa5ed5e565ffbe12b4486c5febd8d3d75803baa8517864036091df2eb"
+    },
+    {
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+      "bytes": 745,
+      "sha256": "176017d7c15af28967865458c9ee8b87d22e5aa4365c6502813c9927ec535f74"
+    },
+    {
+      "path": "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+      "bytes": 214,
+      "sha256": "73856b6828d6f0aa71319dc41d0a6ffb617e1bc52d1967faa6e9a902ad2dc423",
+      "historical": {
+        "bytes": 239,
+        "sha256": "fc25131e54b6435bbf023cae816801c0586eb6c4e001a8a3139b690330108366",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+      "bytes": 2662,
+      "sha256": "58981ff77b2f16557496f44266a7695ed0c78f26605485ff97f0c16e2837452f",
+      "historical": {
+        "bytes": 2871,
+        "sha256": "c502f5cf4fbc288c7b1ecc53e5dc24b9d37b1b1b6d8f038e805be1ff5c36f116",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+      "bytes": 20137,
+      "sha256": "8e49c3d20df33b37f16f93120166e85be5f49a026226cb879cdf92c6a2242fd7",
+      "historical": {
+        "bytes": 21653,
+        "sha256": "fb03097fe4ff0eefed0b964ef6c643528c53d7f08f676b2861c31f9cd314c70c",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json",
+      "bytes": 5168,
+      "sha256": "328ffdf24b274766d2cc6730c7a525c9d26edf205f0971b2ecc8a8489dea093c",
+      "historical": {
+        "bytes": 5560,
+        "sha256": "377ff439e73f4251a4164e1faeb8cc01c5317026e73128bac592958c9f6555c8",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+      "bytes": 4396,
+      "sha256": "1d843d466f61e04c6dcb27f7fbb6b8eb7a9a4bae3ccf1f7ddfb1bb2508c8953d",
+      "historical": {
+        "bytes": 4732,
+        "sha256": "c0b5bd56126154ef150d65aa8c2bd03e5ba13da13052df97b41aceb61e17c0dc",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+      "bytes": 252,
+      "sha256": "fb22db83a91c4a546134bdfa7bed80e4b5362f149a9ed5e35fdb0c3a6a2cf9e9",
+      "historical": {
+        "bytes": 261,
+        "sha256": "366fe53a8ac6367dea4432929f5b9ea2c77df9fcb041298683f6251378fedf90",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+      "bytes": 253,
+      "sha256": "141e0540eeccf81fe2e8bd5232a7fb99d404fc202df7ecadc781fce7797a162f",
+      "historical": {
+        "bytes": 262,
+        "sha256": "7155a5efbbd6cfb4d15b7cb7dedf4a42fcb70a36a53db1c14dc757c2dbdce29e",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+      "bytes": 256,
+      "sha256": "6eb78bc7d47ad0ee89b812f4ee4d2172d5dc2e9aad0c2efc74634686328ffc3a",
+      "historical": {
+        "bytes": 265,
+        "sha256": "671ee151cbcb0e4069e714d131cb4c54799952b118397aee13cb16f460a53f3f",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+      "bytes": 251,
+      "sha256": "832da3f01942f26f32380ac3c693342041a977c73991706a21f524c8fe104ed7",
+      "historical": {
+        "bytes": 260,
+        "sha256": "a13b21c515ed11647481e9f7180b004c7848b822a9670119a60a68caf52e28ce",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+      "bytes": 550,
+      "sha256": "ad1f54e19c7beef1b87afa7c8834d55c96d78030a3161029c670cbf801b8fddf",
+      "historical": {
+        "bytes": 594,
+        "sha256": "0b98cb31dcb8a3e2d66ea135857431d9fdaa0e21b7a841084f09cbec0b7246ca",
+        "representation": "CRLF"
+      }
+    },
+    {
+      "path": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json",
+      "bytes": 622,
+      "sha256": "8caa9cfb5ac3ca699e01a1978faee6b12328589e6ab58f27a72406d0f5267c1b",
+      "historical": {
+        "bytes": 668,
+        "sha256": "9bb007f76b5bb9a3820b8e11f589a864f45be505bdd773ebadf8985bcc11d183",
+        "representation": "CRLF"
+      }
+    }
+  ],
+  "gates": {
+    "west": [
+      {
+        "instanceId": "west-leaf--6--1",
+        "closed": [
+          256.945,
+          319.53999999999996,
+          -6
+        ],
+        "open": [
+          258.95,
+          319.54,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      },
+      {
+        "instanceId": "west-leaf--6-1",
+        "closed": [
+          255.055,
+          319.53999999999996,
+          -6
+        ],
+        "open": [
+          253.05,
+          319.54,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      }
+    ],
+    "inner": [
+      "outfit-airlock-left",
+      "outfit-airlock-right"
+    ],
+    "outer": [
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right"
+    ],
+    "pressureLeaves": [
+      {
+        "instanceId": "outfit-airlock-left",
+        "closed": [
+          256.93,
+          409.24,
+          -6
+        ],
+        "open": [
+          259.02,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      },
+      {
+        "instanceId": "outfit-airlock-right",
+        "closed": [
+          255.07,
+          409.24,
+          -6
+        ],
+        "open": [
+          252.98,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      },
+      {
+        "instanceId": "dock-outer-airlock-left",
+        "closed": [
+          256.93,
+          419.34000000000003,
+          -6
+        ],
+        "open": [
+          259.02,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      },
+      {
+        "instanceId": "dock-outer-airlock-right",
+        "closed": [
+          255.07,
+          419.34000000000003,
+          -6
+        ],
+        "open": [
+          252.98,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      }
+    ],
+    "chamberWaitENH": [
+      256,
+      414.29,
+      -6
+    ],
+    "sequence": [
+      "verify selected V/S + current room/frame/clock/generation",
+      "authorize actor and occupancy-clear swept volume",
+      "close and confirm other pair",
+      "confirm pressure readback",
+      "open requested pair and verify both leaf transforms + S",
+      "traverse physical path",
+      "close and verify before other side",
+      "on stale/failure deny motion and retain last accepted state; never close onto occupant"
+    ],
+    "forbidden": [
+      "both-open",
+      "client pressure value",
+      "teleport through unprepared target",
+      "remove old wall without approved atomic variant"
+    ]
+  },
+  "routeENH": [
+    [
+      256,
+      294,
+      -6
+    ],
+    [
+      256,
+      296,
+      -6
+    ],
+    [
+      256,
+      298,
+      -6
+    ],
+    [
+      256,
+      320,
+      -6
+    ],
+    [
+      256,
+      364,
+      -6
+    ],
+    [
+      256,
+      371,
+      -6
+    ],
+    [
+      256,
+      387,
+      -6
+    ],
+    [
+      256,
+      404,
+      -6
+    ],
+    [
+      256,
+      409,
+      -6
+    ],
+    [
+      256,
+      422,
+      -6
+    ]
+  ],
+  "blockedNeighborGroups": [
+    "cargo-sorting",
+    "engine-reserve",
+    "exterior-escort",
+    "exterior-expedition",
+    "exterior-interceptor",
+    "exterior-transport-engineering",
+    "repair-tools",
+    "stair--6"
+  ],
+  "scope": "exact authored center service V/S source selection; no support provider, pressure authority, mount, other ship or transfer permission"
+}

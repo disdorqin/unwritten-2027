@@ -39,7 +39,7 @@ export function parseD07ApproachSupport(lower:unknown,vestibule:unknown,frames:u
 }
 const rim=Array.from({length:16},(_,i)=>[Math.cos(Math.PI*i/8),Math.sin(Math.PI*i/8)] as const);
 const ringOuter=40*Math.cos(Math.PI/192);
-function rawFloor(e:number,n:number){
+export function d07ApproachRawFloor(e:number,n:number){
  const r=Math.hypot(e-256,n-256);
  let h=-Infinity;
  if(r>=36&&r<=ringOuter&&n>=293.5)h=-6;
@@ -55,9 +55,9 @@ function rawFloor(e:number,n:number){
 export function d07ApproachFloor(e:number,n:number,standH:number,maxStep:number,radius:number):number|null|undefined{
  if(![e,n,standH,maxStep,radius].every(Number.isFinite)||radius<.28||maxStep<0)return null;
  if(Math.abs(standH+6)>maxStep+.02||n<293.5||n>320||Math.abs(e-256)>4.3)return undefined;
- const h=rawFloor(e,n);
+ const h=d07ApproachRawFloor(e,n);
  if(h===undefined||Math.abs(h-standH)>maxStep)return null;
- for(const [a,b] of rim){const q=rawFloor(e+a*radius,n+b*radius);if(q===undefined||Math.abs(q-standH)>maxStep)return null;}
+ for(const [a,b] of rim){const q=d07ApproachRawFloor(e+a*radius,n+b*radius);if(q===undefined||Math.abs(q-standH)>maxStep)return null;}
  return h;
 }
 export function d07ApproachBodyBlocked(s:D07ApproachSupport,joint:D07Parts,leaves:D07LeafPair,b:D07Body){

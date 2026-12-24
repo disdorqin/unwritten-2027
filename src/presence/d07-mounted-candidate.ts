@@ -22,7 +22,7 @@ export function createMountedD07Candidate(v:D07VerifiedCandidate,host:Host){
  const geometry=createD07SourceHost(v,()=>runtime?.snapshot());
  runtime=createD07CanonicalJoint({...host,current:c=>{
    const q=host.context(c.principal);
-   return !!q&&identical(q,c)&&geometry.stand(c.foot)!=null;
+   return !!q&&identical(q,c);
   },sweepClear:(before,after)=>geometry.sweepClear(before,after,host.bodies())});
  const ready=(id:string,revision:number)=>{
   const c=host.context(id),now=host.now();
@@ -46,12 +46,17 @@ export function createMountedD07Candidate(v:D07VerifiedCandidate,host:Host){
   return readD07JointPacket({domain:'weiyang-hub',domainRevision:revision,revision:s.revision,phase:s.phase,left:s.left,right:s.right,...(offer?{offer}:{}),...(same&&(s.phase==='opening'||s.phase==='closing')?{actuating:true}:{})});
  }
  function tick(){
-  const s=runtime.snapshot(),now=host.now(),c=s.owner&&host.context(s.owner);
-  if(s.owner&&!c)runtime.ownerDisconnected(s.owner,now);
+  const s=runtime.snapshot(),now=host.now(),raw=s.owner&&host.context(s.owner),c=raw&&geometry.stand(raw.foot)!=null?raw:undefined;
+  if(s.owner&&!c&&s.phase!=='sealed')runtime.ownerDisconnected(s.owner,now);
   return runtime.tick(c||undefined,now);
  }
  function observeAccepted(previous:Contact,next:Contact){return runtime.observeAcceptedSweep(previous,next,host.now());}
  function disconnect(id:string){return runtime.ownerDisconnected(id,host.now());}
- function sealedNorthReceipt(id:string,revision:number){const r=ready(id,revision);return r&&runtime.sealedNorthReceipt(r.c,r.now);}
+ function sealedNorthReceipt(id:string,revision:number){
+  const c=host.context(id),now=host.now();
+  // Downstream authorization reads the real accepted same-domain contact,
+  // not the canonical joint's local floor region or a recursive dock query.
+  return c&&c.principal===id&&c.revision===revision?runtime.sealedNorthReceipt(c,now):undefined;
+ }
  return {geometry,action,packet,tick,observeAccepted,disconnect,sealedNorthReceipt};
 }

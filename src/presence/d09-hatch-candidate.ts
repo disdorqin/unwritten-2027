@@ -12,6 +12,7 @@ type Host=Readonly<{
  mounted:(ship:D09Ship)=>boolean;
  context:(principal:string)=>Contact|undefined;
  sealedD07:(principal:string,revision:number)=>NorthReceipt|undefined;
+ serviceSealed:(principal:string,revision:number)=>NorthReceipt|undefined;
  dockAllowed:(contact:Contact,ship:D09Ship)=>boolean;
  atOriginalHatch:(contact:Contact,ship:D09Ship)=>boolean;
  bodies:()=>readonly D07Body[];now:()=>number;
@@ -30,8 +31,8 @@ export function createD09HatchCandidate(v:D09Verified,host:Host){
   const c=host.context(id),now=host.now();
   if(!host.mounted(ship)||!c||c.principal!==id||c.revision!==revision||c.domain!=='weiyang-hub'||!c.grounded||
     ![c.foot.east,c.foot.north,c.foot.height,c.acceptedAt,now].every(Number.isFinite)||now<c.acceptedAt||now-c.acceptedAt>2000)return;
-  const proof=host.sealedD07(id,revision);
-  if(!proof||proof.principal!==id||proof.domainRevision!==revision||!Number.isSafeInteger(proof.sealedRevision)||proof.sealedRevision<0||!host.dockAllowed(c,ship))return;
+  const proof=host.sealedD07(id,revision),port=host.serviceSealed(id,revision);
+  if(!proof||!port||[proof,port].some(x=>x.principal!==id||x.domainRevision!==revision||!Number.isSafeInteger(x.sealedRevision)||x.sealedRevision<0)||!host.dockAllowed(c,ship))return;
   return {c,now};
  }
  const owns=(s:State,id:string,revision:number)=>s.owner===id&&s.domainRevision===revision;

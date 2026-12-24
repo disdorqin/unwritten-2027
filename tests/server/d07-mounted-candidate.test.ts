@@ -33,6 +33,7 @@ test('verified mounted adapter: actual accepted source foot sequence, one pressu
  assert.equal(p().offer,'close');assert(host.action('guest-a',7,{action:'close',expectedRevision:p().revision}));
  for(let i=0;i<40;i++){now+=100;context={...context,acceptedAt:now};assert(host.tick());}
  assert.equal(p().phase,'sealed');assert(host.sealedNorthReceipt('guest-a',7));
+ context={...context,foot:{east:256,north:422,height:-6},acceptedAt:now};assert(host.sealedNorthReceipt('guest-a',7),'trusted downstream accepted foot must not recurse into canonical approach scope');
  assert(!host.sealedNorthReceipt('guest-b',7));assert(!host.sealedNorthReceipt('guest-a',8));
  assert(host.disconnect('guest-a'));assert(!host.sealedNorthReceipt('guest-a',7));
 });
