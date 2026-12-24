@@ -97,8 +97,28 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
   expect(s.view!.carried).toHaveLength(0);expect(dist(s.pose,s.view!.ring)).toBeLessThan(1.25);
   return {skip:false as const,peer:s.peer};
  }
- async function townStone(id:'mouse'|'ox'|'tiger'){
-  const state=await fromRing(id);if(state.skip)return state;
+ const tigerIceAccess=originalWestTownApproach.slice(0,11);
+ const tigerRouteContact=(p:P)=>{
+  let closest={metres:Infinity,next:0};
+  for(let i=0;i<tigerIceAccess.length-1;i++){const a=tigerIceAccess[i]!,b=tigerIceAccess[i+1]!,e=b.east-a.east,n=b.north-a.north,q=e*e+n*n;
+   const t=q?Math.max(0,Math.min(1,((p.east-a.east)*e+(p.north-a.north)*n)/q)):0;
+   const metres=Math.hypot(p.east-a.east-e*t,p.north-a.north-n*t,p.height-a.height-(b.height-a.height)*t);
+   if(metres<closest.metres)closest={metres,next:i+1};
+  }return closest;
+ };
+ const canResumeTigerApproach=(p:P)=>tigerRouteContact(p).metres<=1;
+ const walkTigerLeg=async(p:P,tolerance=.13)=>{
+  const at=(await readOriginalZodiac(page)).pose;if(dist(at,p)<tolerance)return;
+  // Short exact live capsule aims rather than reproducing a long historical
+  // chord: the prior empty-handed visitor actually stopped near E159.
+  const path=await planOriginalPumpWalk(page,p,Math.min(.16,tolerance),.25,Math.min(180,Math.ceil(dist(at,p)/.25)+20),32000,1.2);
+  if(!path.length)throw Error('Actual streamed tiger path has no source support to '+JSON.stringify(p));
+  await walkPath(path,.10);await c.walk(p,tolerance);
+ };
+ async function townStone(id:'mouse'|'ox'|'tiger',options:{resumeTigerApproach?:boolean}={}){
+  const resume=id==='tiger'&&options.resumeTigerApproach===true,initial=await readOriginalZodiac(page);
+  if(resume){expect(initial.domain).toBe('town');expect(initial.view?.carried).toEqual([]);expect(canResumeTigerApproach(initial.pose),'actual empty checkpoint on earlier proven route').toBe(true);}
+  const state=resume?{skip:false as const,peer:initial.peer}:await fromRing(id);if(state.skip)return state;
   const {peer}=state;
   if(id==='mouse'){
    await acquireOriginalStone(page,id,async(target,tol)=>{
@@ -109,7 +129,7 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
    await walkPath(reverse(officeStairs).slice(1),.12);
    await walkPath(reverse(officeGuideApproach),.12);
   }else{
-   await leaveOffice();
+   if(!resume)await leaveOffice();
    const site=(await readOriginalZodiac(page)).view?.sites.find(x=>x.id===id);expect(site,'live original town site').toBeDefined();
    if(id==='tiger'){
     // Original mirror-lake-sculpture-island.ts: south stairs [-8.8,-7.8]
@@ -121,12 +141,16 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
     // (last pinned point E48.303785/N158.997277/H10). This also
     // loads original-town-west-approach; distant office A* cannot see
     // that owner before the real normal movement streams it in.
-    const iceAccess=originalWestTownApproach.slice(0,11);
-    await outdoor(iceAccess[0]!,townBounds);await walkPath(iceAccess.slice(1),.18);
+    const iceAccess=tigerIceAccess;
+    if(!resume)await outdoor(iceAccess[0]!,townBounds);
+    // In the same live empty-handed continuation, start at the real
+    // accepted route foot instead of repeating the completed office run.
+    const i=resume?tigerRouteContact((await readOriginalZodiac(page)).pose).next:1;
+    for(const p of iceAccess.slice(i))await walkTigerLeg(p,.13);
     await short(lake,.18);await walkPath(stairs,.10);await c.walk(site!.stand,.08);
     await acquireOriginalStone(page,id,c.walk,c.face);
     await c.walk(site!.stand,.12);await walkPath(reverse(stairs),.12);await c.walk(lake,.15);
-    await short(iceAccess.at(-1)!, .17);await walkPath(reverse(iceAccess).slice(1),.18);
+    await short(iceAccess.at(-1)!, .17);for(const p of reverse(iceAccess).slice(1))await walkTigerLeg(p,.13);
    }else{
     await outdoor(site!.stand,townBounds);
     await acquireOriginalStone(page,id,c.walk,c.face);
@@ -320,5 +344,5 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
   await leaveOffice();if(hooks)await hooks.toWestCrater();else await westCraterOut(peer);await scope(page,peer,'west');await acquireOriginalStone(page,'snake',short,c.face);
   if(hooks)await hooks.fromWestCrater();else await westCraterBack(peer);await scope(page,peer,'town');await enterOffice();return depositOriginalStone(page,'snake',c.walk,peer);
  }
- return {townStone,mountainStone,undergroundStone,snakeStone,rideMine,rideCable,walkPath,short,outdoor,enterOffice,leaveOffice,westCraterOut,westCraterBack};
+ return {townStone,canResumeTigerApproach,mountainStone,undergroundStone,snakeStone,rideMine,rideCable,walkPath,short,outdoor,enterOffice,leaveOffice,westCraterOut,westCraterBack};
 }
