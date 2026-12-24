@@ -17,6 +17,7 @@ import { createLegacyBudgetPreparation } from '../src/server/d-legacy-budget-pre
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { v4HealthMarker } from '../src/server/v4-mounted-release-mode.js';
+import { isolatedCeremonyQaStart } from '../src/server/v4-isolated-ceremony-qa.js';
 import { staticCacheControl } from '../src/server/static-cache-policy.js';
 import {sendStaticGlbOrIdentity} from '../src/server/glb-transfer-encoding.js';
 import cosmosArtifacts from '../src/client/engine/world/cosmos-runtime-artifacts.generated.json';
@@ -64,7 +65,7 @@ import originalGardenPins from '../src/shared/world-v4/space/original-garden-exp
  * automation. Mirrors tools/start-d-j01-mounted-local.ts semantics. */
 if (process.env.PRESENCE_PERSISTENT_GUESTS !== 'on' || process.env.PRESENCE_UNIFIED_DOMAINS !== 'on' || process.env.PRESENCE_HOST !== '127.0.0.1')
   throw Error('Explicit local unified persistent configuration required.');
-const healthMarker = v4HealthMarker(process.env);
+const normalHealthMarker = v4HealthMarker(process.env);
 // Enabled only by the separate preview service running its own durable ledger.
 const isolatedPreviewGuestCookie=process.env.UW4_PREVIEW_GUEST_COOKIE==='on';
 const supplied = process.env.PRESENCE_LOCAL_WEB_DIR;
@@ -75,6 +76,8 @@ const suppliedAssets = process.env.PRESENCE_LOCAL_ASSET_DIR;
 const assetRoot = suppliedAssets ? await realpath(suppliedAssets) : resolve(root, 'vertical-slice');
 const ledger = process.env.PRESENCE_GUEST_LEDGER_DIR;
 if (!ledger) throw Error('PRESENCE_GUEST_LEDGER_DIR must point at an isolated guest ledger directory.');
+const ceremonyQaStart=await isolatedCeremonyQaStart(process.env);
+const healthMarker=ceremonyQaStart===undefined?normalHealthMarker:normalHealthMarker+' qa-ceremony-clock='+ceremonyQaStart;
 await mkdir(ledger, { recursive: true });
 // Explicit isolated candidate asset intake, not a player-entry grant.
 // Only this local entry exposes the D source sidecars (the exact frozen list).
@@ -315,7 +318,7 @@ const server = await startPresence((req, res) => {
     // build output is immutable. V/S mutable paths revalidate.
     await sendStaticGlbOrIdentity(req,res,pathname,info.size,media[extname(file)]??'application/octet-stream',staticCacheControl(pathname),()=>createReadStream(file));
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
-}, undefined, {
+}, ceremonyQaStart, {
   secureGuestCookie: process.env.PRESENCE_SECURE_GUEST_COOKIE === 'on',
   isolatedPreviewGuestCookie,
   // The original front line ships dormant; the operator release wakes it to

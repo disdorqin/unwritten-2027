@@ -10,6 +10,7 @@ import {createUndergroundInventoryStore} from '../../src/presence/underground-in
 import {createUndergroundFirstShaftFileStore} from '../../src/presence/underground-first-shaft-runtime';
 import {createUndergroundWaterState} from '../../src/presence/underground-water-state';
 import {originalDeepSharedSites} from '../../src/client/engine/interaction/zodiac-drop-visual';
+import type {MountedStoneSite} from '../../src/presence/mounted-zodiac-runtime';
 import type {StarStoneLocation} from '../../src/shared/zodiac-star-stones';
 const shape=(p:StarStoneLocation)=>({layer:p.layer,east:p.east,north:p.north,height:p.height});
 test('all four native deep shared stone marker pins match actual original mounted authority sockets',{timeout:180000},async()=>{
@@ -26,7 +27,7 @@ test('all four native deep shared stone marker pins match actual original mounte
   });
   const geometry=policy.zodiacGeometry;assert.ok(geometry);
   for(const id of ['snake','horse','rooster','dog'] as const){
-   const site:typeof geometry.sites[number]|undefined=geometry.sites.find(s=>s.id===id);const pin=originalDeepSharedSites[id];assert.ok(site,id);
+   const site:MountedStoneSite|undefined=geometry.sites.find(s=>s.id===id);const pin=originalDeepSharedSites[id];assert.ok(site,id);
    assert.deepEqual(shape(site.stand),shape(pin.stand));
    assert.deepEqual(shape(site.origin),shape(pin.origin));
    assert.equal(site.reach??1,pin.reach);
