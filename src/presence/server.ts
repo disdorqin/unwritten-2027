@@ -1,3 +1,6 @@
+import {createScopedNativeApertureTransaction,type CScopedNativeOwnerPort} from '../server/c-scoped-native-aperture-transaction.js';
+import type {ScopedApertureSource,CScopedFoot} from '../server/c-scoped-aperture-readiness.js';
+import type {CScopedContact} from './c-scoped-aperture-admission.js';
 import { zodiacOrbitIdleMs } from './mounted-zodiac-runtime.js';
 import {createSkyDreamDialogueHost,parseSkyDreamDialogueIntent} from './sky-dream-dialogue-host.js';
 import {skyDreamCandidateLines,skyDreamCandidateHandoff} from './sky-dream-dialogue-candidate.js';
@@ -183,6 +186,12 @@ type Options = {
   resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
+  /** Author-reviewed, isolated mounted source only. Not a public flag,
+   * wire assertion, portal, or fallback when the native owner is absent. */
+  mountedScopedNativeAperture?:Readonly<{
+    modelsRoot:string;source:ScopedApertureSource;owner:CScopedNativeOwnerPort;generation:number;
+    originalVisitorAllowed:(principalId:string)=>boolean;
+  }>;
   /** Must return zero outside this visitor's authoritative dream. */
   skyDreamVisit?:(id:string,owner:object,foot:NonNullable<GuestCheckpoint['foot']>)=>0|1|2|4;
   skyDreamGeometry?:import('./mounted-cable-policy.js').MountedCablePolicy['skyDreamGeometry'];
@@ -2390,6 +2399,61 @@ export async function createPresenceServer(options: Options = {}) {
     }catch{/* no grant on failure */}
   }
 
+  const scopedSetup=options.mountedScopedNativeAperture;
+  const scopedPeer=(id:string)=>[...peers.values()].find(p=>p.guestPrincipal===id);
+  function scopedContact(id:string):CScopedContact|undefined{
+    const p=scopedPeer(id),ledger=options.anonymousGuest;
+    if(!p?.record||p.recordAt===undefined||p.dropReason||!ledger||ledger.principal(id,p)!==id||
+       p.guestAir||pendingPresentation(p)||trainLocked(p)||p.guestCheckpoint?.ride)return;
+    const d=worldDomains.get(p.worldDomain),r=p.record,foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot)return;const age=now()-p.recordAt;
+    return {principalId:id,domainId:p.worldDomain,domainRevision:p.worldRevision,foot,connected:true,fresh:age>=0&&age<=2000,grounded:true,acceptedAt:wallNow()-age};
+  }
+  function scopedOriginalContact(c:CScopedContact){
+    const p=scopedPeer(c.principalId),r=p?.record;
+    return !!p&&!!r&&!!scopedSetup?.originalVisitorAllowed(c.principalId)&&
+      !options.undergroundRuntime?.blocksMotion({principalId:c.principalId,domainId:c.domainId,domainRevision:c.domainRevision,foot:{...c.foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()});
+  }
+  const scopedNative=scopedSetup&&options.anonymousGuest&&createScopedNativeApertureTransaction(scopedSetup.modelsRoot,scopedSetup.source,scopedSetup.owner,{
+    contact:scopedContact,checkpoint:id=>scopedPeer(id)?.guestCheckpoint,
+    originalContactAllowed:scopedOriginalContact,
+    originalEntrySupports:c=>options.mountedGuestMotion?.supportsStep(c.domainId,{...c.foot,yaw:0},{...c.foot,yaw:0},0)===true,
+    readEntry:id=>{const p=scopedPeer(id);return p&&options.anonymousGuest?.scopedEntryFor(id,p);},
+    commitEntry:(c,r)=>{const p=scopedPeer(c.principalId);return !!p?.guestCheckpoint&&options.anonymousGuest?.commitScopedEntry(c.principalId,p,p.guestCheckpoint,undefined,r,()=>scopedOriginalContact(c))===true;},
+    clearEntry:(c,r)=>{const p=scopedPeer(c.principalId);return !!p?.guestCheckpoint&&options.anonymousGuest?.commitScopedEntry(c.principalId,p,p.guestCheckpoint,r,undefined,()=>scopedOriginalContact(c))===true;},
+    durableEntries:()=>options.anonymousGuest!.durableScopedEntries(),
+  });
+  if(scopedNative&&scopedSetup&&!scopedNative.replace(scopedSetup.generation))throw Error('Exact isolated C native owner transaction unavailable');
+  /** undefined = existing original motion path; false = do not accept or
+   * publish presentation/air fallback; true = same guest checkpoint CAS
+   * already committed, before the shared accepted wire foot is published. */
+  function scopedNativeStep(peer:Peer,record:PresenceRecord,domain:NonNullable<ReturnType<typeof worldDomains.get>>):boolean|undefined{
+    const ledger=options.anonymousGuest,id=peer.guestPrincipal,prior=peer.record,cp=peer.guestCheckpoint;
+    if(!ledger||!id||!prior||!cp||!["underground/mine-2","underground/warrior-city"].includes(peer.worldDomain))return;
+    const receipt=ledger.scopedEntryFor(id,peer);
+    if(!receipt&&(!scopedNative||peer.worldDomain!==scopedSetup?.source.domainId))return;
+    if(!scopedNative||peer.worldDomain!==scopedSetup?.source.domainId)return false;
+    const from=presenceLocalFootToWorld(domain,{east:prior.east/100,north:prior.north/100,height:prior.height/100}),to=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+    if(!from||!to)return receipt?false:undefined;
+    const a={...from,yaw:prior.yaw*Math.PI*2/65536},b={...to,yaw:record.yaw*Math.PI*2/65536};
+    try{
+      if(!receipt){
+        // Keep every already certified ordinary source path untouched,
+        // including the existing city mainline. Only a rejected old step
+        // at the reviewed entry can request the isolated same-guest owner.
+        if(!scopedSetup.originalVisitorAllowed(id)||options.mountedGuestMotion?.supportsStep(peer.worldDomain,a,b,Math.max(0,Math.min(3,(now()-(peer.guestMotionAt??now()))/1000)))===true)return;
+        if(Math.hypot(a.east-scopedSetup.source.oldSafeFoot.east,a.north-scopedSetup.source.oldSafeFoot.north,a.height-scopedSetup.source.oldSafeFoot.height)>.35)return;
+        checkpointGuestWalk(peer,true);
+        if(!scopedNative.admit(id,wallNow()))return;
+      }
+      const r=ledger.scopedEntryFor(id,peer),expected=peer.guestCheckpoint;
+      if(!r||!expected||options.undergroundRuntime?.blocksStep?.(id,peer.worldDomain,a,b)===true)return false;
+      const next={domain:peer.worldDomain,revision:peer.worldRevision,foot:b};
+      if(!ledger.commitScopedStep(id,peer,expected,next,r,()=>scopedNative.supportsStep(id,a,b,wallNow())))return false;
+      peer.guestCheckpoint=next;peer.guestMotionAt=now();peer.guestPresentation=undefined;peer.guestAir=undefined;peer.guestMotionCarry=undefined;
+      return true;
+    }catch{return false;}
+  }
   function persistGuest(peer:Peer,next:GuestCheckpoint){
     if(!options.anonymousGuest)return true;
     if(!peer.guestPrincipal||!peer.guestCheckpoint)return false;
@@ -3015,7 +3079,10 @@ export async function createPresenceServer(options: Options = {}) {
     if(trainLocked(peer)||spaceBlocks(peer)||flightBlocks(peer)||goalBBlocked(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
     if (displayedRecord(peer)?.seq === record.seq) return;
     const priorD07=d07Contact(peer);
-    if(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion&&peer.record&&domain){
+    const scopedStep=domain&&scopedNativeStep(peer,record,domain);
+    if(scopedStep===false)return;
+    if(scopedStep===true){/* durable source movement already certified */}
+    else if(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion&&peer.record&&domain){
       const certified=peer.record, pending=pendingPresentation(peer);
       const last=pending?.record??certified;
       const decode=(r:PresenceRecord)=>{
@@ -3147,6 +3214,12 @@ export async function createPresenceServer(options: Options = {}) {
     const priorSkyFoot=peer.record;
     peer.record = record;
     peer.recordAt=time;
+    if(scopedStep===true&&scopedNative&&scopedSetup&&peer.guestPrincipal&&priorSkyFoot&&domain){
+      const before=presenceLocalFootToWorld(domain,{east:priorSkyFoot.east/100,north:priorSkyFoot.north/100,height:priorSkyFoot.height/100});
+      const after=peer.guestCheckpoint?.foot,old=scopedSetup.source.oldSafeFoot;
+      const gap=(p:CScopedFoot)=>Math.hypot(p.east-old.east,p.north-old.north,p.height-old.height);
+      if(before&&after&&gap(after)<.035&&gap(after)<gap(before))scopedNative.releaseAtSource(peer.guestPrincipal,wallNow());
+    }
     if(priorD07){const next=d07Contact(peer);if(next)try{mountedGoalB?.nativeD07?.observeAccepted(priorD07,next);mountedGoalB?.nativeD07Service?.observeAccepted(priorD07,next);}catch{/* no crossing receipt on failure */}}
     const walkLedger=options.anonymousGuest,walkId=peer.guestPrincipal,wc=peer.guestCheckpoint;
     if(peer.worldDomain==='sky'&&domain&&options.mountedGuestMotion&&options.skyDreamVisit&&walkLedger&&walkId&&wc?.domain==='sky'&&wc.revision===peer.worldRevision&&dreamActive(peer)&&
