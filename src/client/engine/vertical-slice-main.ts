@@ -101,7 +101,7 @@ import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-d
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud, createSpaceMissionInput, spaceMissionSceneReady } from './player/space-mission-input';
 import { createSpaceMissionTouchControls } from './player/space-mission-touch-controls';
-import { spaceMissionDepartureOffer } from './network/space-mission-bridge';
+import { x01CockpitFoot } from '../../shared/world-v4/space/x01-seat-wire';
 import { createX01MissionScene } from './space/x01-mission-scene';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
@@ -1840,9 +1840,13 @@ async function main(): Promise<void> {
       const frame=readWeiyangElevator();
       return weiyangElevatorOffers(frame,sim.pose,worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('weiyang-hub',sim.pose)!==undefined);
     };
-    const eligibleSpaceMissionDeparture=()=>spaceMissionDepartureOffer({enabled:presence.spaceMissionDepartable,domain:presence.currentDomain,
-      anchor:presence.spaceMissionConsoleAnchor,foot:sim.pose,worldGroundReady,grounded:sim.pose.grounded,
-      certified:certifiedPortalFoot('weiyang-hub',sim.pose)!==undefined});
+    const eligibleSpaceMissionDeparture=(): 'seat'|'depart'|undefined=>{
+      const near=fleetNear,p=presence.d09Fleet;
+      if(!pcSpaceResources||presence.currentDomain!=='weiyang-hub'||!near||near.ship!=='expedition'||!p?.ready||p.ship!==near.ship||p.epoch!==near.epoch||p.domainRevision!==near.domainRevision||!fleetRoot(near.ship,d09NativeShipLeaf(near.ship))||
+        !worldGroundReady||!sim.pose.grounded||sim.needsEscape||presence.legacyTransportLocked||!certifiedPortalFoot('weiyang-hub',sim.pose)||
+        Math.hypot(sim.pose.east-x01CockpitFoot.east,sim.pose.north-x01CockpitFoot.north)>.18||Math.abs(sim.pose.height-x01CockpitFoot.height)>.025)return;
+      return presence.spaceMissionDepartable?'depart':presence.spaceMissionSeatable?'seat':undefined;
+    };
     const elevatorHud=createWeiyangElevatorHud(intent=>presence.requestLegacyTransport({kind:'weiyang-elevator',intent}),()=>input.release());
     host.deferCleanup(()=>{elevatorArt.dispose();elevatorHud.dispose();});
     const dreamRoot=()=>loader.getSlot(originalSkyChunk)?.mounted?.roots.find(r=>r.name===originalSkyChunk+'.scene');
@@ -1989,8 +1993,11 @@ async function main(): Promise<void> {
         }).catch(error => say(state, '入口异常：' + String(error)));
         return true;
       }
-      if(eligibleSpaceMissionDeparture()){
-        if(presence.requestSpaceDeparture())say(state,'远征出发请求已发送，等待服务端裁定…');
+      const x01Offer=eligibleSpaceMissionDeparture();
+      if(x01Offer){
+        input.release();
+        if(x01Offer==='seat'){if(presence.requestSpaceSeat())say(state,'驾驶位就座请求已发送，等待真实舱室复核…');}
+        else if(presence.requestSpaceDeparture())say(state,'远征出发请求已发送，等待服务端裁定…');
         return true;
       }
       const zodiac=eligibleZodiac();
@@ -2929,7 +2936,7 @@ async function main(): Promise<void> {
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
           iceSlide.active()?'E · 停止滑行':icePuzzle?icePuzzle.label:iceRite?iceRite.label:canInteract&&iceSlide.offer(sim.pose,iceSlideLive(),certifyIceSlideFoot)?'E · 坐上冰滑梯':
-          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : missionDeparture?'E · 远征出发':zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
+          workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : missionDeparture?(missionDeparture==='seat'?'E · 就座驾驶位':'E · 远征出发'):zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
         paintInteraction(label,pumpHold?3*(presence.undergroundPump?.pumpedMs??0)/5200:winch?.turns,pumpHold?'pump':'winch',stockDonation?.label);
       }
       if(tripHud&&tripLabel&&tripProgress){

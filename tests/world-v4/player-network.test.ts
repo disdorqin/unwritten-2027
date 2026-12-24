@@ -184,6 +184,22 @@ test('J-A01 join: persistent guest handshake + WS join message + self validation
   h2.client.close();
 });
 
+test('X01 seat offer accepts current monotonic private authority only, never an implicit console launch',async()=>{
+ const h=harness({knownDomains:new Set(['weiyang-hub'])});h.client.connect();
+ await new Promise(r=>setTimeout(r,0));
+ h.socket.deliver(selfJoin({worldDomain:'weiyang-hub',worldRevision:3,spaceMissionSupported:true}));
+ const frame=(version:number,state:Record<string,unknown>)=>h.socket.deliver(JSON.stringify({type:'event',kind:'x01-seat-runtime',version,state}));
+ const base={domain:'weiyang-hub',domainRevision:3,seatable:true,seated:false,departureReady:false};
+ assert.equal(h.client.spaceMissionDepartable,false);
+ frame(1,{...base,domainRevision:2});assert.equal(h.client.spaceMissionSeatable,false);
+ frame(2,{...base,departureReady:true});assert.equal(h.client.spaceMissionDepartable,false);
+ frame(3,base);assert.equal(h.client.spaceMissionSeatable,true);assert.equal(h.client.spaceMissionDepartable,false);
+ frame(4,{...base,seated:true});assert.equal(h.client.spaceMissionSeated,true);assert.equal(h.client.spaceMissionDepartable,false);
+ frame(5,{...base,seated:true,departureReady:true});assert.equal(h.client.spaceMissionDepartable,true);
+ frame(4,base);assert.equal(h.client.spaceMissionDepartable,true);
+ frame(6,{...base,seatable:false});assert.equal(h.client.spaceMissionDepartable,false);
+ h.client.close();assert.equal(h.client.spaceMissionDepartable,false);
+});
 test('X01 departure rejection is surfaced only for the current Weiyang revision',async()=>{
  const h=harness({knownDomains:new Set(['weiyang-hub'])});h.client.connect();
  await new Promise(r=>setTimeout(r,0));

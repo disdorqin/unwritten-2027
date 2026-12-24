@@ -59,7 +59,10 @@ export type MountedCablePolicy=Readonly<{
  /** No owner means no accepted space mission. Only an actual durable runtime may supply this. */
  mountedSpaceMission?:import('./mounted-space-mission.js').MountedSpaceMissionRuntime;
  /** Production X01 departure authority; absent means the launch action is not offered. */
- spaceMissionDepart?:(principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}})=>boolean;
+ spaceMissionDepart?:(principal:string,context:import('../shared/world-v4/space/x01-seat-wire.js').X01SeatContext)=>boolean;
+ spaceMissionSeat?:(principal:string,context:import('../shared/world-v4/space/x01-seat-wire.js').X01SeatContext)=>boolean;
+ spaceMissionSeatStatus?:(principal:string,context:import('../shared/world-v4/space/x01-seat-wire.js').X01SeatContext)=>import('../shared/world-v4/space/x01-seat-wire.js').X01SeatStatus;
+ spaceMissionSeatDisconnect?:(principal:string)=>void;
  /** Read-only approach used to offer X01 on the same keyboard/touch interaction path. */
  spaceMissionConsoleAnchor?:()=>Foot|undefined;
  prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;

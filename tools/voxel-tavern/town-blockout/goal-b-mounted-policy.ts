@@ -16,7 +16,7 @@ import {createMountedPresenceCablePolicy} from './mounted-presence-cable-policy'
 import {createGoalBExpeditionService} from './goal-b-expedition-service';
 import {createGoalBTransportFactory} from './goal-b-transport-installation';
 import {goalBExpeditionManifests} from './goal-b-expedition-manifest';
-import {createX01DepartureAuthority,createX01SpaceMissionHost,type X01SpaceMissionHost} from './x01-space-mission-host';
+import {createX01DepartureAuthority,createX01SpaceMissionHost,type X01SpaceMissionHost,type X01CockpitRead,type X01MountedThresholdLease,x01CockpitFoot} from './x01-space-mission-host';
 import {createOriginalExpeditionReleaseRead} from '../../../src/presence/original-expedition-release';
 type Context=Parameters<typeof createMountedPresenceCablePolicy>[0]&{guestDirectory?:string};
 type Story=Parameters<typeof createGoalBExpeditionService>[1];
@@ -143,11 +143,20 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  const spaceMissionDepart=x01?createX01DepartureAuthority({
    host:x01,
    earned:(principal,direction)=>earned?.(principal,direction)===true,
-   consoleAnchor:()=>{try{return service.expedition.hubSurvey()?.console;}catch{return undefined;}},
+   cockpitReady:(principal,revision)=>{
+     // Optional until the independent verified D09 cockpit read is mounted.
+     const fleet=nativeFleet as (typeof nativeFleet&{cockpitReady?:(id:string,r:number)=>X01CockpitRead|undefined})|undefined;
+     return fleet?.cockpitReady?.(principal,revision);
+   },
+   thresholdLease:(principal,revision,epoch)=>{
+     const fleet=nativeFleet as (typeof nativeFleet&{x01DepartureLease?:(id:string,r:number,e:number)=>X01MountedThresholdLease|undefined})|undefined;
+     return fleet?.x01DepartureLease?.(principal,revision,epoch);
+   },
    canStand:(domainId,foot)=>{try{return service.expedition.canStand(domainId,foot);}catch{return false;}},
   }):undefined;
  return {...service.policy,createGoalBTransport,prepareAcceptedDomains:service.prepareAcceptedDomains,
   ...(x01?{mountedSpaceMission:x01.mountedSpaceMission}:{}),
-  ...(x01?{spaceMissionConsoleAnchor:()=>{try{return service.expedition.hubSurvey()?.console;}catch{return undefined;}}}:{}),
-  ...(spaceMissionDepart?{spaceMissionDepart}:{})};
+  // Read-only surveyed original cockpit standing approach; not the legacy H0 console.
+  ...(x01&&fleetEnabled?{spaceMissionConsoleAnchor:()=>x01CockpitFoot}:{}),
+  ...(spaceMissionDepart?{spaceMissionDepart,spaceMissionSeat:spaceMissionDepart.seat,spaceMissionSeatStatus:spaceMissionDepart.status,spaceMissionSeatDisconnect:spaceMissionDepart.disconnect}:{})};
 }

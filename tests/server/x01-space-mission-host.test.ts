@@ -96,37 +96,61 @@ test('X01 host: malformed requests never create a departure',()=>{
  }finally{rmSync(d,{recursive:true,force:true});}
 });
 
-test('X01 departure authority: only an earned guest standing at the mounted console departs',async()=>{
- const {createX01DepartureAuthority}=await import('../../tools/voxel-tavern/town-blockout/x01-space-mission-host');
- const d=mkdtempSync(join(tmpdir(),'uw-x01-auth-'));
+test('X01 seat restricts the actual connection device and rejects invented status frames',async()=>{
+ const {desktopX01Request,readX01SeatFrame}=await import('../../src/shared/world-v4/space/x01-seat-wire');
+ assert.equal(desktopX01Request({'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131','sec-ch-ua-mobile':'?0'}),true);
+ assert.equal(desktopX01Request({'user-agent':'Mozilla/5.0 (Linux; Android 14) Mobile Chrome/131'}),false);
+ assert.equal(desktopX01Request({'user-agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)','sec-ch-ua-mobile':'?1'}),false);
+ assert.equal(desktopX01Request(undefined),false);
+ const s={domain:'weiyang-hub',domainRevision:4,seatable:true,seated:false,departureReady:false};
+ assert.ok(readX01SeatFrame(s));assert.equal(readX01SeatFrame({...s,pc:true}),undefined);
+ assert.equal(readX01SeatFrame({...s,departureReady:true}),undefined);
+});
+test('X01 departure uses original same-domain earned return read and explicit seat plus matching D19 active lease',async()=>{
+ const {createX01DepartureAuthority,x01CockpitFoot,x01ExpeditionShip,x01OriginalBerth}=await import('../../tools/voxel-tavern/town-blockout/x01-space-mission-host');
+ const {createSkyDreamOrbitalRead}=await import('../../src/presence/sky-dream-orbital-read');
+ const {THRESHOLD_GRAPH,THRESHOLD_PROOF,THRESHOLD_ASSET}=await import('../../tools/asset-pipeline/import-source/sky-space-core/expedition-threshold-interlocks');
+ const d=mkdtempSync(join(tmpdir(),'uw-x01-seat-auth-'));
  try{
   const host=createX01SpaceMissionHost({dir:d});
-  let earned=false,anchor:{east:number;north:number;height:number}|undefined={east:274,north:444,height:-6},stand=true;
-  const depart=createX01DepartureAuthority({host,earned:()=>earned,consoleAnchor:()=>anchor,canStand:()=>stand,now:()=>5000});
-  const at={domainId:'weiyang-hub',domainRevision:4,foot:{east:274,north:444,height:-6}};
-  // Not earned: no departure, nothing written.
-  assert.equal(depart(id,at),false);
+  const identity={};let domain='weiyang-hub',dream=14,ignited=true,stand=true,epoch=3,ready=true;
+  const earned=createSkyDreamOrbitalRead({
+   active:principal=>({principal,owner:identity,domain,fresh:true,connected:true}),
+   skyDreamFor:()=>dream,
+   readAssembly:()=>({revision:4,installed:['booster','snow-wing','navigation-core'],ignited}),
+  });
+  const liveLease={ship:x01ExpeditionShip,berth:x01OriginalBerth,generation:3,selectionDigest:host.sourceSelectionDigest(),scope:'mounted-game',
+   mountAllowed:true,candidateOnly:false,graph:THRESHOLD_GRAPH,proof:THRESHOLD_PROOF,
+   visualPin:THRESHOLD_ASSET.visualSha256,supportPin:THRESHOLD_ASSET.supportSha256,visualLease:'fixture-v-3',supportLease:'fixture-s-3'};
+  // Pure source-port fixture: the actual game host must independently own
+  // both leases. This test never supplies an ordinary guest or grants live play.
+  let lease:import('../../tools/voxel-tavern/town-blockout/x01-space-mission-host').X01MountedThresholdLease|undefined;
+  const depart=createX01DepartureAuthority({host,earned,cockpitReady:(_id,revision)=>ready?{ship:'expedition',epoch,domainRevision:revision,foot:x01CockpitFoot}:undefined,
+   thresholdLease:()=>lease,canStand:()=>stand,now:()=>5000});
+  const at={domainId:'weiyang-hub',domainRevision:4,pc:true,foot:x01CockpitFoot};
+  assert.equal(depart.seat(id,at),false,'dream 14 denied');
+  dream=15;ignited=false;assert.equal(depart.seat(id,at),false,'not ignited denied');
+  ignited=true;assert.equal(earned(id,'enter'),false);assert.equal(earned(id,'return'),true);
+  assert.equal(depart.seat(id,{...at,pc:false}),false);
+  assert.equal(depart.seat(id,{...at,foot:{east:254,north:209.1,height:0}}),false,'old H0 console is not a pilot');
+  domain='sky';assert.equal(depart.seat(id,at),false,'wrong live domain');
+  domain='weiyang-hub';stand=false;assert.equal(depart.seat(id,at),false);stand=true;
+  ready=false;assert.equal(depart.seat(id,at),false);ready=true;
+  assert.equal(depart(id,at),false,'no implicit seat from good foot');
+  assert.equal(depart.seat(id,at),true);
+  assert.deepEqual(depart.status(id,at),{seatable:true,seated:true,departureReady:false});
+  assert.equal(depart(id,at),false,'missing D19 runtime lease');
+  lease={...liveLease,candidateOnly:true};assert.equal(depart(id,at),false,'candidate is not a mounted lease');
+  lease={...liveLease,visualPin:'a'.repeat(64)};assert.equal(depart(id,at),false,'wrong V pin');
+  lease={...liveLease,supportLease:liveLease.visualLease};assert.equal(depart(id,at),false,'aliased V/S leases');
+  lease={...liveLease,generation:4};assert.equal(depart(id,at),false,'foreign lease epoch');
+  epoch=4;assert.equal(depart(id,at),false,'seat invalidated at selection change');
   assert.equal(host.hasDeparture(id),false);
-  earned=true;
-  // Not standing on the mounted console.
-  assert.equal(depart(id,{...at,foot:{east:280,north:444,height:-6}}),false);
-  anchor=undefined;
-  assert.equal(depart(id,at),false);
-  anchor={east:274,north:444,height:-6};
-  stand=false;
-  assert.equal(depart(id,at),false);
-  stand=true;
-  // Wrong domain never departs.
-  assert.equal(depart(id,{...at,domainId:'sky'}),false);
-  assert.equal(host.hasDeparture(id),false);
-  // The real path: earned + at the console + standable.
+  // Explicit re-seat and matching fixture lease prove the source contract.
+  assert.equal(depart.seat(id,at),true);
+  assert.deepEqual(depart.status(id,at),{seatable:true,seated:true,departureReady:true});
   assert.equal(depart(id,at),true);
-  assert.equal(host.hasDeparture(id),true);
-  assert.equal(host.mountedSpaceMission.blocksMotion(contact()),true);
-  // A second call resumes the same ship instead of minting another.
-  const first=host.read(id)!.identity.departureEventId;
-  assert.equal(depart(id,at),true);
-  assert.equal(host.read(id)!.identity.departureEventId,first);
+  assert.equal(host.read(id)?.identity.generation,4);
   host.dispose();
  }finally{rmSync(d,{recursive:true,force:true});}
 });

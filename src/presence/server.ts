@@ -51,6 +51,7 @@ import {originalTourHostSession} from './policy/original-tour-host-session.js';
 import {originalTourPresence} from './policy/original-tour-presence.js';
 import type {OriginalTourMount} from './policy/original-tour-mount.js';
 import {createSkyDreamOrbitalRead} from './sky-dream-orbital-read.js';
+import {desktopX01Request,type X01SeatContext,type X01SeatStatus} from '../shared/world-v4/space/x01-seat-wire.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-port.js';
 import {parseSpaceMissionIntent,type MountedSpaceMissionRuntime,type SpaceMissionContact} from './mounted-space-mission.js';
@@ -171,7 +172,10 @@ type Options = {
   mountedSpaceMission?:MountedSpaceMissionRuntime;
   /** Production X01 departure authority. Returns true only after it has written
    * the durable departure and admitted the mission for this exact guest. */
-  mountedSpaceDepart?:(principal:string,context:{domainId:string;domainRevision:number;foot:{east:number;north:number;height:number}})=>boolean;
+  mountedSpaceDepart?:(principal:string,context:X01SeatContext)=>boolean;
+  mountedSpaceSeat?:(principal:string,context:X01SeatContext)=>boolean;
+  mountedSpaceSeatStatus?:(principal:string,context:X01SeatContext)=>X01SeatStatus;
+  mountedSpaceSeatDisconnect?:(principal:string)=>void;
  /** Read-only current mounted console approach; never grants departure. */
  spaceMissionConsoleAnchor?:()=>Readonly<{east:number;north:number;height:number}>|undefined;
   readCableStationScene?:import('./mounted-cable-policy.js').ReadCableStationScene;
@@ -287,6 +291,7 @@ type Peer = {
   worldRevision: number;
   resumeTicket?: PresenceResumeTicket;
   guestRequest?: IncomingMessage;
+  x01Desktop?:boolean;
   guestPrincipal?: string;
   guestCheckpoint?: GuestCheckpoint;
   guestExpiresAt?: number;
@@ -935,6 +940,7 @@ export async function createPresenceServer(options: Options = {}) {
         const state=mountedGoalB.nativeD07Service.packet(p.guestPrincipal,p.worldRevision);
         if(state){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',kind:'d07-service-runtime',version:v,state}));}
       }
+      publishX01Seat(p);
       if(mountedGoalB.nativeD07&&p.worldDomain==='weiyang-hub'){
         const state=mountedGoalB.nativeD07.packet(p.guestPrincipal,p.worldRevision);
         if(state){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',kind:'d07-joint-runtime',version:v,state}));}
@@ -1076,23 +1082,52 @@ export async function createPresenceServer(options: Options = {}) {
   function rejectSpaceMissionDeparture(p:Peer,reason:string){
     send(p,JSON.stringify({type:'space-mission-departure-result',domain:p.worldDomain,revision:p.worldRevision,accepted:false,reason}));
   }
-  function receiveSpaceMissionDeparture(p:Peer){
-    // Server-side only: the guest's certified foot, the existing earned read
-    // inside the departure authority, and one durable departure per pilot.
-    if(!spaceRuntime||!options.mountedSpaceDepart){rejectSpaceMissionDeparture(p,'unavailable');return;}
+  const x01SeatFrames=new WeakMap<Peer,{key:string;at:number;version:number}>();
+  function x01Context(p:Peer):{principal:string;context:X01SeatContext}|undefined{
     const c=spaceContext(p);
-    if(!c||!c.fresh){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
-    if(spaceFault.has(p)){rejectSpaceMissionDeparture(p,'host-fault');return;}
-    try{if(spaceRuntime.blocksMotion(c)){rejectSpaceMissionDeparture(p,'mission-active');return;}}catch{spaceFault.add(p);rejectSpaceMissionDeparture(p,'host-fault');return;}
-    const domain=worldDomains.get(c.domainId);
-    const record=p.record;
-    if(!domain||!record){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
+    if(!c?.fresh||c.domainId!=='weiyang-hub'||spaceFault.has(p)||spaceConflicts(p))return;
+    const domain=worldDomains.get(c.domainId),record=p.record;
+    if(!domain||!record)return;
     const foot=presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
-    if(!foot){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
+    if(!foot)return;
+    return {principal:c.principalId,context:{domainId:c.domainId,domainRevision:c.domainRevision,foot,pc:p.x01Desktop===true}};
+  }
+  function publishX01Seat(p:Peer,force=false){
+    if(!options.mountedSpaceSeatStatus||p.worldDomain!=='weiyang-hub')return;
+    const q=x01Context(p);
+    let status:X01SeatStatus={seatable:false,seated:false,departureReady:false};
+    if(q)try{status=options.mountedSpaceSeatStatus(q.principal,q.context);}catch{/* keep closed */}
+    const state={domain:p.worldDomain,domainRevision:p.worldRevision,...status},key=JSON.stringify(state);
+    const old=x01SeatFrames.get(p),t=now();
+    if(!force&&old?.key===key&&t-old.at<500)return;
+    const version=(old?.version??0)+1;
+    if(send(p,JSON.stringify({type:'event',kind:'x01-seat-runtime',version,state})))x01SeatFrames.set(p,{key,at:t,version});
+  }
+  function receiveX01Seat(p:Peer,m:Record<string,unknown>){
+    if(!options.mountedSpaceSeat||m.domainRevision!==p.worldRevision||Object.keys(m).sort().join(',')!=='domainRevision,kind,type'||!allowEvent(p,now()))return;
+    const q=x01Context(p);
+    if(q&&!spaceBlocks(p))try{options.mountedSpaceSeat(q.principal,q.context);}catch{/* rejected */}
+    publishX01Seat(p,true);
+  }
+  function receiveSpaceMissionDeparture(p:Peer,m:Record<string,unknown>){
+    // Always use current actual certified foot and the server-owned explicit
+    // seat/lease in the production authority, never wire position or flags.
+    if(!spaceRuntime||!options.mountedSpaceDepart){rejectSpaceMissionDeparture(p,'unavailable');return;}
+    if(m.domainRevision!==p.worldRevision||Object.keys(m).sort().join(',')!=='domainRevision,kind,type'||!allowEvent(p,now()))return;
+    const q=x01Context(p);
+    if(!q){rejectSpaceMissionDeparture(p,'unconfirmed-foot');return;}
+    const c=spaceContext(p)!;
+    try{if(spaceRuntime.blocksMotion(c)){rejectSpaceMissionDeparture(p,'mission-active');return;}}catch{spaceFault.add(p);rejectSpaceMissionDeparture(p,'host-fault');return;}
     let admitted=false;
-    try{admitted=options.mountedSpaceDepart(c.principalId,{domainId:c.domainId,domainRevision:c.domainRevision,foot});}catch{admitted=false;}
+    try{
+      // Old isolated wire-only test adapters without the seat module keep
+      // their historical callback shape. Production always installs it.
+      if(options.mountedSpaceSeat&&!q.context.pc){rejectSpaceMissionDeparture(p,'desktop-only');return;}
+      const contact=options.mountedSpaceSeat?q.context:{domainId:q.context.domainId,domainRevision:q.context.domainRevision,foot:q.context.foot};
+      admitted=options.mountedSpaceDepart(q.principal,contact);
+    }catch{/* fail closed */}
     if(admitted)publishSpaceMission(p,c);
-    else rejectSpaceMissionDeparture(p,'console-or-orbital-prerequisite');
+    else rejectSpaceMissionDeparture(p,options.mountedSpaceSeat?'original-seat-or-orbital-prerequisite':'console-or-orbital-prerequisite');
   }
   function tickSpaceMissions(time:number){
     if(!spaceRuntime||time-lastSpaceTick<50)return;
@@ -1240,7 +1275,7 @@ export async function createPresenceServer(options: Options = {}) {
     nextId = nextId % 65535 + 1;
     const t = now();
     const peer: Peer = {
-      transport, socket, id, worldDomain: initialDomain, worldRevision: 0,guestRequest,
+      transport, socket, id, worldDomain: initialDomain, worldRevision: 0,guestRequest,x01Desktop:desktopX01Request(guestRequest?.headers),
       visible: [], version: 0, alive: true, tokens: rateBurst,
       tokenAt: t, outbox: [], outboxBytes: 0, lastPollAt: t,
       throws: { tokens: throwBurst, at: t }, chat: { tokens: 2, at: t }, poseRate: { tokens: 5, at: t },
@@ -1860,7 +1895,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(peer.guestPrincipal){
       icePuzzle?.disconnect(peer.guestPrincipal);
       mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);
-      try{spaceRuntime?.disconnect(peer.guestPrincipal);}catch{/* preserve identity cleanup */}
+      try{options.mountedSpaceSeatDisconnect?.(peer.guestPrincipal);spaceRuntime?.disconnect(peer.guestPrincipal);}catch{/* preserve identity cleanup */}
       try{if(peer.name&&options.anonymousGuest?.principal(peer.guestPrincipal,peer)===peer.guestPrincipal)options.undergroundRuntime?.disconnect?.(peer.guestPrincipal);}catch{/* preserve transport cleanup */}
       options.anonymousGuest?.release(peer.guestPrincipal,peer);
     }
@@ -2568,7 +2603,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','d07-service-action','d09-expedition-action','d09-fleet-action','space-mission-action','space-mission-depart','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','d07-service-action','d09-expedition-action','d09-fleet-action','space-mission-action','space-mission-depart','space-mission-seat','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -2638,7 +2673,8 @@ export async function createPresenceServer(options: Options = {}) {
         void requestWorldDomainTransfer(peer, requestId, targetDomain);
         return;
       }
-      if(message.kind==='space-mission-depart'){receiveSpaceMissionDeparture(peer);return;}
+      if(message.kind==='space-mission-seat'){receiveX01Seat(peer,message as Record<string,unknown>);return;}
+      if(message.kind==='space-mission-depart'){receiveSpaceMissionDeparture(peer,message as Record<string,unknown>);return;}
       if(message.kind==='space-mission-action'){receiveSpaceMissionAction(peer,message as Record<string,unknown>);return;}
       if(spaceBlocks(peer))return;
       if(message.kind==='sky-dream-dialogue'){receiveSkyDream(peer,message as Record<string,unknown>);return;}

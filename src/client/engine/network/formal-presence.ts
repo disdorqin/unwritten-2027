@@ -65,6 +65,7 @@ import {createTownEnvironmentBridge} from './town-environment-bridge';
 import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
 import {createOriginalSnowWallBridge} from './original-snow-wall-bridge';
 import {SNOWBALL_EVENT_PREFIX} from '../../../presence/snowball-events';
+import {readX01SeatFrame,type X01SeatFrame} from '../../../shared/world-v4/space/x01-seat-wire';
 import {createSpaceMissionBridge,isSpaceMissionAction,type SpaceMissionPresentation} from './space-mission-bridge';
 import {createSkyDreamBridge} from './sky-dream-bridge';
 import type {SpaceMissionPilot} from '../../../presence/mounted-space-mission';
@@ -297,6 +298,7 @@ export class FormalPresenceClient {
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
   private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
+  private x01SeatView?:{frame:X01SeatFrame;version:number;receivedAt:number};
   private spaceMissionConsole?:Readonly<{east:number;north:number;height:number}>;
   get spaceMissionConsoleAnchor(){return this.spaceMissionConsole?{...this.spaceMissionConsole}:undefined;}
 
@@ -480,14 +482,20 @@ export class FormalPresenceClient {
   /** Immutable live view for the trusted render/input host only. */
   get spaceMissionView(){return this.spaceMission.view();}
   get spaceMissionLocked(){return this.spaceMission.locked();}
-  /** Affordance only: the authority re-checks the certified foot, the earned
-  // orbital read and the mounted console before anything is written. */
-  get spaceMissionDepartable(){return this.options.spaceMissionResourcesAllowed!==false&&this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked()&&this.spaceMission.terminal()===undefined;}
-  requestSpaceDeparture(){
-   if(!this.spaceMissionDepartable||!this.haveId||this.domain!=='weiyang-hub'||this.guestHandshake.mode()!=='persistent'||
-     this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
-   return this.sendEvent(JSON.stringify({type:'event',kind:'space-mission-depart',domainRevision:this.domainRevision}));
+  /** A short-lived authority presentation, never itself a departure credential. */
+  get x01SeatStatus(){const v=this.x01SeatView;return this.haveId&&this.domain==='weiyang-hub'&&this.guestHandshake.mode()==='persistent'&&v?.frame.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=1500?v.frame:undefined;}
+  private get x01Available(){return this.options.spaceMissionResourcesAllowed!==false&&this.spaceMission.enabled()&&this.domain==='weiyang-hub'&&!this.spaceMission.locked()&&this.spaceMission.terminal()===undefined;}
+  get spaceMissionSeatable(){return this.x01Available&&this.x01SeatStatus?.seatable===true&&!this.x01SeatStatus.seated;}
+  get spaceMissionSeated(){return this.x01Available&&this.x01SeatStatus?.seated===true;}
+  get spaceMissionDepartable(){return this.x01Available&&this.x01SeatStatus?.departureReady===true;}
+  private requestX01(kind:'space-mission-seat'|'space-mission-depart'){
+   if(!this.haveId||this.domain!=='weiyang-hub'||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||
+     this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.poll?.inFlight||!this.sendPose(0,true))return false;
+   const sent=this.sendEvent(JSON.stringify({type:'event',kind,domainRevision:this.domainRevision}));
+   if(sent&&this.poll)void this.flushPoll(this.poll);return sent;
   }
+  requestSpaceSeat(){return this.spaceMissionSeatable&&this.requestX01('space-mission-seat');}
+  requestSpaceDeparture(){return this.spaceMissionDepartable&&this.requestX01('space-mission-depart');}
   releaseSpaceMissionControl(){return this.spaceMission.send(undefined,m=>this.sendEvent(m),false);}
   controlSpaceMission(pilot:SpaceMissionPilot):boolean{
     const s=this.spaceMission.view();if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.options.allowSpaceMissionControl?.(s)!==true)return false;
@@ -741,7 +749,7 @@ export class FormalPresenceClient {
     this.environment.disconnect();
     this.originalSnowWalls.disconnect();
     this.zodiac.disconnect();
-    this.spaceMission.disconnect();
+    this.x01SeatView=undefined;this.spaceMission.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
     this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;this.tourSupported=false;this.tour.disconnect();this.cable.disconnect();
@@ -846,7 +854,7 @@ export class FormalPresenceClient {
         this.spaceMissionConsole=reply.domain==='weiyang-hub'&&reply.spaceMissionConsoleAnchor?{...reply.spaceMissionConsoleAnchor}:undefined;
         this.zodiac.join(this.domain,this.domainRevision);
         this.skyDream.reset(this.domain,this.domainRevision);
-        this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
+        this.x01SeatView=undefined;this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
         this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',false);
         this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
         this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported);
@@ -1006,6 +1014,12 @@ export class FormalPresenceClient {
       this.options.onEvent?.(message);
       return;
     }
+    if(message.type==='event'&&message.kind==='x01-seat-runtime'){
+      if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.domain!=='weiyang-hub'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      const frame=readX01SeatFrame(message.state),version=message.version,prior=this.x01SeatView;
+      if(!frame||frame.domainRevision!==this.domainRevision||typeof version!=='number'||!Number.isSafeInteger(version)||version<0||prior&&version<=prior.version)return;
+      this.x01SeatView={frame,version,receivedAt:this.now()};return;
+    }
     if(message.type==='space-mission-departure-result'){
       if(this.haveId&&this.guestHandshake.mode()==='persistent'&&message.accepted===false&&
          message.domain===this.domain&&message.revision===this.domainRevision){
@@ -1120,7 +1134,7 @@ export class FormalPresenceClient {
     this.originalSnowWalls.join(message.freeSnowWalls===true||message.snowfight===true);
     this.zodiac.join(this.domain,this.domainRevision);
     this.skyDream.reset(this.domain,this.domainRevision);
-    this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
+    this.x01SeatView=undefined;this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
     const missionConsole=message.spaceMissionConsoleAnchor as {east?:unknown;north?:unknown;height?:unknown}|undefined;
     this.spaceMissionConsole=message.spaceMissionSupported===true&&missionConsole&&typeof missionConsole==='object'&&
       [missionConsole.east,missionConsole.north,missionConsole.height].every(v=>typeof v==='number'&&Number.isFinite(v))
@@ -1482,7 +1496,7 @@ export class FormalPresenceClient {
         // Session recycled: replay safe events and re-join the room.
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
-        this.workshop.clear();this.spaceMission.disconnect();this.skyDream.reset();this.zodiac.disconnect();this.originalSnowWalls.disconnect();
+        this.workshop.clear();this.x01SeatView=undefined;this.spaceMission.disconnect();this.skyDream.reset();this.zodiac.disconnect();this.originalSnowWalls.disconnect();
         this.transfer.disconnect();
         channel.session = '';
         this.haveId = false;
