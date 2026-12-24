@@ -1,3 +1,4 @@
+import {readD19LandingSource,D19_LANDING_GEAR_PIN,D19_LANDING_SOURCE_PINS} from '../src/shared/world-v4/space/d19-landing-source.ts';
 import {readVerifiedD19Threshold,createD19ThresholdSurfaces,D19_THRESHOLD_PROOF} from '../src/shared/world-v4/space/d19-threshold-source.ts';
 // Byte/selection check only. Does not mount a candidate or grant travel.
 import assert from 'node:assert/strict';
@@ -11,6 +12,11 @@ import {readVerifiedD07ServiceRoute} from '../src/shared/world-v4/space/d07-serv
 import {readVerifiedD09Expedition} from '../src/shared/world-v4/space/d09-expedition-support.ts';
 import {readVerifiedD09Candidate,d09Ships} from '../src/shared/world-v4/space/d09-hatch-geometry.ts';
 const read=async p=>Uint8Array.from(await readFile(p.startsWith('/models/')?'public'+p:p)).buffer;
+const landing=await readD19LandingSource(read),landingFile=await read(D19_LANDING_GEAR_PIN.uri);
+assert.equal(landingFile.byteLength,D19_LANDING_GEAR_PIN.bytes);
+assert.equal(createHash('sha256').update(new Uint8Array(landingFile)).digest('hex'),D19_LANDING_GEAR_PIN.sha256);
+assert.deepEqual(new Uint8Array(landingFile),new Uint8Array(landing.gearStowedV));
+console.log(JSON.stringify({d19Landing:{originalPins:D19_LANDING_SOURCE_PINS.length,derivedGear:D19_LANDING_GEAR_PIN.sha256,gearComponents:landing.components.length},scope:'byte/geometry source only; no departure authority'}));
 const d19Threshold=await readVerifiedD19Threshold(read,true);assert(d19Threshold.proofVerified);assert.equal(createD19ThresholdSurfaces(d19Threshold).length,2);
 console.log(JSON.stringify({d19Threshold:{visual:d19Threshold.visualBytes.byteLength,embedded:d19Threshold.embeddedBytes.byteLength,support:d19Threshold.supportBytes.byteLength,sourceProof:D19_THRESHOLD_PROOF},scope:'source only; actual mounted resource lease separate'}));
 // Newly restored source core is inside public/models, and its pin inside

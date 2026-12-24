@@ -1,5 +1,6 @@
+import {readD19LandingSource,type D19LandingSource} from '../../shared/world-v4/space/d19-landing-source';
 import {readVerifiedD19Threshold} from '../../shared/world-v4/space/d19-threshold-source';
-import {attachD19Threshold} from '../../shared/world-v4/space/d09-expedition-support';
+import {attachD19Threshold,attachD19BerthSupport,readD19BerthRoute} from '../../shared/world-v4/space/d09-expedition-support';
 import {shouldPrepareNativeD09,clipD09MobileRetreat} from './network/native-weiyang-motion';
 import { validName } from '../../shared/presence-name';
 import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
@@ -1091,7 +1092,7 @@ async function main(): Promise<void> {
     e=>{if(!mountainAbort.signal.aborted){if(pcSpaceResources)say(state,'远征舰舱室资源未就绪：'+String(e));else failD09Mobile(d09AttemptRevision,e);}});
     // Fleet mode is optional isolated QA. Server accepted port-foot chooses
     // a single near berth; the client cannot choose a ship via the wire.
-    let fleetNear:{ship:D09Ship;epoch:number;domainRevision:number;joinSerial:number;presentation:ReturnType<typeof createD09ShipPresentation>}|undefined;
+    let fleetNear:{ship:D09Ship;epoch:number;domainRevision:number;joinSerial:number;presentation:ReturnType<typeof createD09ShipPresentation>;source:D09ExpeditionVerified;landing?:D19LandingSource;moving?:boolean;movingReady?:boolean;motionMission?:string}|undefined;
     let fleetLoad:{ship:D09Ship;epoch:number;domainRevision:number;joinSerial:number;controller:AbortController}|undefined,fleetRetryAt=0,fleetFailedEpoch:number|undefined,fleetSeenJoin=-1;
     const fleetRoot=(ship:D09Ship,name:string)=>loader.getSlot(d09NativeShipChunk(ship))?.mounted?.roots.find(r=>r.name===name);
     const retireFleetNear=()=>{
@@ -1103,6 +1104,19 @@ async function main(): Promise<void> {
     };
     const syncD09Fleet=()=>{
       const p=presence.d09Fleet,joinSerial=presence.nativeD09FleetJoinSerial;
+      const launch=presence.spaceMissionPrelaunchView;
+      if(launch&&fleetNear?.landing&&fleetNear.ship==='expedition'&&fleetNear.epoch===launch.generation&&fleetNear.domainRevision===launch.domainRevision){
+        // Once authoritative motion starts, the old static hatch presentation
+        // never overwrites the leaf or makes a moving vessel a static platform.
+        fleetNear.moving=true;fleetNear.motionMission=launch.missionId;
+        fleetNear.movingReady=loader.applyD19Prelaunch(fleetNear.source,fleetNear.landing,launch);
+        return;
+      }
+      if(fleetNear?.moving&&presence.currentDomain==='weiyang-hub'){
+        if(presence.spaceMissionView?.missionId===fleetNear.motionMission&&loader.removeD09NearChunk(d09NativeShipChunk('expedition')))fleetNear=undefined;
+        return;
+      }
+      if(presence.spaceMissionLocked&&presence.spaceMissionView)return;
       if(fleetSeenJoin!==joinSerial){
         fleetSeenJoin=joinSerial;fleetFailedEpoch=undefined;fleetRetryAt=0;
         fleetLoad?.controller.abort();fleetLoad=undefined;fleetNear?.presentation.suspend();
@@ -1130,6 +1144,10 @@ async function main(): Promise<void> {
         if(p.ready&&pcSpaceResources&&p.ship==='expedition'&&p.threshold){
           const mounted=loader.readD19ThresholdMount(d09NativeShipChunk('expedition'));
           if(mounted)presence.reportD19ThresholdReady(mounted.mountedGeneration);
+          if(p.landing===true&&fleetNear.landing){
+           const ready=loader.readD19LandingMount(d09NativeShipChunk('expedition'));
+           if(ready)presence.reportD19LandingReady(ready.mountedGeneration);
+          }
         }
         return;
       }
@@ -1148,13 +1166,20 @@ async function main(): Promise<void> {
       void staged.then(async ([v,h])=>{
         let q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||presence.nativeD09FleetJoinSerial!==pending.joinSerial||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==pending.domainRevision)return;
         const threshold=q.threshold;
-        const selected=threshold&&ship==='expedition'?attachD19Threshold(v,await readVerifiedD19Threshold(read)):v;
+        let selected=threshold&&ship==='expedition'?attachD19Threshold(v,await readVerifiedD19Threshold(read)):v;
+        const wantsLanding=q.landing===true;
+        let landing:D19LandingSource|undefined;
+        if(wantsLanding){
+          if(!pcSpaceResources||ship!=='expedition'||!threshold)throw Error('D19 dynamic landing resource not available on this device');
+          const [source,route]=await Promise.all([readD19LandingSource(read),readD19BerthRoute(read)]);
+          selected=attachD19BerthSupport(selected,source,route.initialFold,route);landing=source;
+        }
         q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||presence.nativeD09FleetJoinSerial!==pending.joinSerial||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==pending.domainRevision||
-          q.threshold?.visualLease!==threshold?.visualLease||q.threshold?.supportLease!==threshold?.supportLease)return;
-        const near={ship,epoch:q.epoch,domainRevision:q.domainRevision,joinSerial:pending.joinSerial,presentation:createD09ShipPresentation(ship,id=>fleetRoot(ship,id),q.domainRevision)};
+          q.threshold?.visualLease!==threshold?.visualLease||q.threshold?.supportLease!==threshold?.supportLease||(q.landing===true)!==wantsLanding)return;
+        const near={ship,epoch:q.epoch,domainRevision:q.domainRevision,joinSerial:pending.joinSerial,presentation:createD09ShipPresentation(ship,id=>fleetRoot(ship,id),q.domainRevision),source:selected,landing};
         const selection=d09NativeShipSelection(selected,h,service,()=>{
           const live=presence.d09Fleet;return live?.ready&&live.ship===ship&&live.epoch===near.epoch&&live.domainRevision===near.domainRevision&&presence.nativeD09FleetJoinSerial===near.joinSerial&&live.gate?.revision===near.presentation.revision()?near.presentation.step():0;
-        },true);
+        },true,landing);
         loader.indexVerifiedSelection(selection);fleetNear=near;
       }).catch(e=>{if(fleetLoad===pending&&!mountainAbort.signal.aborted){fleetRetryAt=performance.now()+5000;fleetFailedEpoch=p.epoch;say(state,'舰船资源未就绪，可在港口安全返回：'+String(e));}})
         .finally(()=>{if(timer!==undefined)clearTimeout(timer);mountainAbort.signal.removeEventListener('abort',abort);if(fleetLoad===pending)fleetLoad=undefined;});
@@ -1859,7 +1884,7 @@ async function main(): Promise<void> {
     const x01PilotView=()=>{
       const p=presence.d09Fleet,near=fleetNear,launch=presence.spaceMissionPrelaunchView;
       if(!pcSpaceResources||!p?.ready||!near||near.ship!=='expedition'||near.epoch!==p.epoch||near.domainRevision!==p.domainRevision||
-        !presence.spaceMissionSeated&&!launch)return false;
+        !presence.spaceMissionSeated&&!launch||launch&&!near.movingReady)return false;
       const root=fleetRoot('expedition',X01_COCKPIT_VIEW.root);if(!root)return false;
       const origin=root.getPosition(),height=X01_COCKPIT_VIEW.height+(launch?.heightDelta??0);
       if(Math.hypot(origin.x-X01_COCKPIT_VIEW.east,origin.z+X01_COCKPIT_VIEW.north)>.02||Math.abs(origin.y-height)>.05)return false;
@@ -2831,6 +2856,7 @@ async function main(): Promise<void> {
             ?new Set([d09NativeExpeditionChunk]):undefined,
           protectedChunkIds: (()=>{
             const ids=new Set<string>();
+            if(fleetNear?.moving&&presence.currentDomain==='weiyang-hub')ids.add(d09NativeShipChunk('expedition'));
             for(const foot of [streamFoot, ...(followsCabin?[pose]:[])]){
               for(const chunk of loader.getChunkStatesAt(domain, foot.east, foot.north, foot.height)) ids.add(chunk.chunkId);
             }

@@ -135,3 +135,12 @@ public/models/world-v4/legacy/original-tavern-street-banner-r1.gltf text eol=lf
 src/shared/original-ice-palace-puzzle-pin.json text eol=lf
 
 /src/shared/original-c-native-aperture-variants.json text eol=lf
+assets-source/world-v4/space/d19-expedition-berth/variant.json text eol=lf
+assets-source/world-v4/space/d19-expedition-berth/dock-deck.support.json text eol=lf
+assets-source/world-v4/space/d19-landing-kit/variant.json text eol=lf
+assets-source/world-v4/space/d19-landing-kit/expedition.support.json text eol=lf
+assets-source/world-v4/space/d19-landing-kit/ramp.support.json text eol=lf
+assets-source/world-v4/review-d6-pre/d19-gear-motion-survey.json text eol=lf
+assets-source/world-v4/review-d6-pre/d19-ramp-motion-survey.json text eol=lf
+assets-source/world-v4/review-d6-pre/d19-expedition-berth-survey.json text eol=lf
+assets-source/world-v4/review-d6-pre/d19-expedition-berth-route-receipt.json text eol=lf

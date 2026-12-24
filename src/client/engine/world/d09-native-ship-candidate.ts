@@ -1,3 +1,4 @@
+import {D19_LANDING_DECK_PIN,D19_LANDING_GEAR_PIN,D19_LANDING_RAMP_PIN,d19LandingProviders,type D19LandingSource} from '../../../shared/world-v4/space/d19-landing-source';
 import {D19_THRESHOLD_ASSET,D19_THRESHOLD_INSTANCE,D19_THRESHOLD_SUPPORT} from '../../../shared/world-v4/space/d19-threshold-source';
 /** Reusable exact single-ship V/S staging. Source-only, not connected to the
  * current main loader. Caller must hold one authorized berth lease. */
@@ -11,7 +12,7 @@ import {d09HatchPose,type D09Ship,type D09Verified} from '../../../shared/world-
 import type {D07ServiceVerified} from '../../../shared/world-v4/space/d07-service-route-support';
 export const d09NativeShipChunk=(ship:D09Ship)=>'original-weiyang-d09-'+ship;
 export const d09NativeShipLeaf=(ship:D09Ship)=>'port-'+ship+'-cabin-17';
-export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,readStep:()=>number,sharedSpine=false){
+export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,readStep:()=>number,sharedSpine=false,landing?:D19LandingSource){
  const ship=v.ship,domainId='weiyang-hub',chunkId=d09NativeShipChunk(ship),registry:CompiledRegistry={schemaVersion:1,domainId,chunks:[]};
  const assets:NonNullable<CompiledRegistry['chunks'][number]['assets']>=[],instances:CompiledRegistry['chunks'][number]['instances']=[],visualDependencies=new Map<string,readonly VerifiedVisualPin[]>();
  const owner=v.placements.find(p=>p.instanceId==='port-dock-'+ship);if(!owner?.visual.uri)throw Error('D09 source support owner missing');
@@ -22,6 +23,16 @@ export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D
    collision:threshold?{uri:'/__uw4/native-d07-source/'+D19_THRESHOLD_SUPPORT.path,sha256:D19_THRESHOLD_SUPPORT.sha256,byteLength:D19_THRESHOLD_SUPPORT.bytes,supportRequired:true}:p.instanceId===owner.instanceId?{uri:'source-grid://'+chunkId,supportRequired:true}:{uri:'unresolved://d09-'+ship+'-exact-source-grid',supportRequired:false}});
   instances.push({instanceId:p.instanceId,assetId,domainId,chunkId,transform:{position:[...p.transform.position],rotation:[...p.transform.rotation],scale:[...p.transform.scale]}});
   visualDependencies.set(uri,deps.map(x=>({uri:x.uri!,sha256:x.sha256,bytes:x.bytes})));
+ }
+ if(landing){
+  if(ship!=='expedition'||!v.threshold||!('berth' in v)||!v.berth||owner.visual.sha256!==D19_LANDING_DECK_PIN.sha256)throw Error('D19 revised deck source not exclusively selected');
+  const stage=d19LandingProviders(landing,0,(v.berth as {initialFold:Parameters<typeof d19LandingProviders>[2]}).initialFold);
+  for(const [id,pin,t] of [['d19-expedition-stowed-gear',D19_LANDING_GEAR_PIN,stage.gearTransform],['d19-expedition-folding-ramp',D19_LANDING_RAMP_PIN,stage.rampTransform]] as const){
+   const assetId='d09-expedition:'+id;
+   assets.push({assetId,kind:'dynamic-interactive',revision:pin.sha256,visual:{materialFamily:'original-weiyang-expedition',lods:[{level:0,uri:pin.uri,sha256:pin.sha256,byteLength:pin.bytes}]},collision:{uri:'unresolved://d19-selected-landing-source-grid',supportRequired:false}});
+   instances.push({instanceId:id,assetId,domainId,chunkId,transform:{position:[...t.position],rotation:[...t.rotation],scale:[...t.scale]}});
+   visualDependencies.set(pin.uri,[pin]);
+  }
  }
  const eastbound=v.centerE>256;
  const west=eastbound?260.3:v.centerE-.45,east=eastbound?v.centerE+.92+.58:251.7;
