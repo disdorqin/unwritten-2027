@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {selectOriginalMirrorTown} from '../../src/client/engine/world/original-mirror-town';
+import puzzle from '../../src/shared/original-ice-palace-puzzle-pin.json';
 import {appendOriginalIcePalaceCore} from '../../src/client/engine/world/original-ice-palace-core';
 import type {CompiledRegistry} from '../../src/client/engine/world/domain-loader';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
@@ -46,4 +48,14 @@ test('source core exact V/S: original west hall and crystal floor restore actual
   assert(index.bodyBlocked(center));
   console.log('ICE_CORE_SOURCE '+JSON.stringify({samples,floors:support.floors.length,blockers:support.blockers.length,harvestFloor:harvest.height,scope:'exact source V/S; no browser or puzzle grant'}));
  }finally{for(const g of [group,full])g.traverse(n=>{if('geometry' in n)(n as any).geometry?.dispose();if('material' in n)for(const m of Array.isArray((n as any).material)?(n as any).material:[(n as any).material])m?.dispose();});}
+});
+
+test('native puzzle explicit selection uses original exact derived V and static-only S, default remains closed',()=>{
+ const raw=JSON.parse(readFileSync('assets-source/world-v4/legacy/legacy-world.registry.json','utf8')) as CompiledRegistry;
+ const mirror=selectOriginalMirrorTown(raw,true),coreChoice=appendOriginalIcePalaceCore(mirror.registry,true);
+ const doorVisual=mirror.registry.sharedAssets!['uw.mirror-lake.ice-palace.forecourt.01'].visual.lods[0]!;
+ assert.equal(doorVisual.uri,puzzle.visual.uri);assert.equal(doorVisual.sha256,puzzle.visual.sha256);
+ const side=coreChoice.registry.chunks.at(-1)!.assets![0]!.collision;assert.equal(side.uri,pin.dynamicSupport.uri);
+ const b=readFileSync('public'+side.uri);assert.equal(sha(b),side.sha256);assert.equal(JSON.parse(b.toString()).colliders.length,pin.staticBlockers);
+ assert.equal(appendOriginalIcePalaceCore(raw).registry.chunks.at(-1)!.assets![0]!.collision.uri,pin.support.uri);
 });

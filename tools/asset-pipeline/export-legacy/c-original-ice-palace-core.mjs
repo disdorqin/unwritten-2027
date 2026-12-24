@@ -36,10 +36,11 @@ const named=[];palace.traverse(n=>{if(n.isMesh){assert(!n.isSkinnedMesh&&!n.isIn
 const bytes=Buffer.from(await new GLTFExporter().parseAsync(palace,{binary:true,onlyVisible:false,trs:true}));
 assert.equal(bytes.subarray(0,4).toString(),'glTF');
 const collision=json({schemaVersion:2,assetId,source:'tools/voxel-tavern/town-blockout/landmark-ice-castle.ts',frame:{space:'world',axes:'ENH'},floors,colliders:[...colliders,...Object.values(doors)],surfaces});
+const dynamicCollision=json({schemaVersion:2,assetId,source:'tools/voxel-tavern/town-blockout/landmark-ice-castle.ts',frame:{space:'world',axes:'ENH'},floors,colliders,surfaces});
 const pin=(name,b)=>({uri:uri+name,bytes:b.length,sha256:sha(b)});
-const manifest={schemaVersion:1,assetId,chunkId,instanceId,origin:[...icePalaceOriginENH],bounds:visualBounds,visual:pin('core.glb',bytes),support:pin('core-collision.json',collision),floors:floors.length,blockers:colliders.length+Object.keys(doors).length,staticBlockers:colliders.length,ramps:surfaces.length,doors,namedMeshes:named,scope:'original 3.6 core only; existing forecourt and slide remain separate; custom render shaders are not baked; puzzle authority remains separate'};
+const manifest={schemaVersion:1,assetId,chunkId,instanceId,origin:[...icePalaceOriginENH],bounds:visualBounds,visual:pin('core.glb',bytes),support:pin('core-collision.json',collision),dynamicSupport:pin('core-collision-dynamic.json',dynamicCollision),floors:floors.length,blockers:colliders.length+Object.keys(doors).length,staticBlockers:colliders.length,ramps:surfaces.length,doors,namedMeshes:named,scope:'original 3.6 core only; existing forecourt and slide remain separate; custom render shaders are not baked; puzzle authority remains separate'};
 mkdirSync(root,{recursive:true});
-for(const [path,data] of [[root+'core.glb',bytes],[root+'core-collision.json',collision],['src/shared/original-ice-palace-core-pin.json',json(manifest)]]){
+for(const [path,data] of [[root+'core.glb',bytes],[root+'core-collision.json',collision],[root+'core-collision-dynamic.json',dynamicCollision],['src/shared/original-ice-palace-core-pin.json',json(manifest)]]){
  if(process.argv.includes('--check'))assert.deepEqual(readFileSync(path),data,'exact source export diff '+path);else writeFileSync(path,data);
 }
 console.log(JSON.stringify({assetId,visual:manifest.visual,support:manifest.support,floors:floors.length,blockers:manifest.blockers,ramps:surfaces.length,meshes:named.length,bounds:visualBounds}));

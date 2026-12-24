@@ -37,7 +37,9 @@ export type PresenceWorldTransferResolver = NonNullable<
 export type PresenceCableRideResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveCableRideRequest']
 >;
+import {createIcePalacePuzzleStore} from './ice-palace-puzzle-authority.js';
 export type PresenceStartOptions = Readonly<{
+  nativeIcePuzzleCandidate?:boolean;
   originalTourRail?:import("./policy/original-tour-mount.js").OriginalTourMount;
   /** Explicit 3.5 operator release exception. Never accepted from clients. */
   wakeFrontOnStart?:boolean;
@@ -62,7 +64,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;guestDirectory?:string;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{nativeIcePuzzleCandidate?:boolean;authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;guestDirectory?:string;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -142,6 +144,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     await access(dir,constants.R_OK|constants.W_OK);
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
+  if(options.nativeIcePuzzleCandidate&&(!guestDirectory||!options.createCablePolicy))throw Error('Native ice puzzle requires mounted durable guest host');
   const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:options.secureGuestCookie===true,previewCookie:options.isolatedPreviewGuestCookie===true}):undefined;
   let server:Awaited<ReturnType<typeof createPresenceServer>>;
   let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
@@ -152,7 +155,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
   let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
   const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  cablePolicy=await options.createCablePolicy?.({nativeIcePuzzleCandidate:options.nativeIcePuzzleCandidate,authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  if(options.nativeIcePuzzleCandidate&&!cablePolicy?.supportsIceRite)throw Error('Native ice puzzle original mounted source missing');
   if(options.wakeFrontOnStart){
     if(!guestLedger)throw Error('Front release wake requires durable guest authority');
     if(releaseWakeFront(cableLineAuthority,cablePolicy?.frontReleaseReady===true))console.info('Operator release: front cable woken to one-station; repair remains required.');
@@ -192,6 +196,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(undergroundInventory&&cablePolicy?.craterWorkshop?{craterWorkshop:{...cablePolicy.craterWorkshop,inventory:undergroundInventory,dawnEpoch:townNight!.dawnEpoch!}}:{}),
     ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
+    ...(options.nativeIcePuzzleCandidate&&guestDirectory&&guestLedger&&cablePolicy?.supportsIceRite?{mountedIcePalacePuzzle:createIcePalacePuzzleStore(guestDirectory)}:{}),
     ...(undergroundInventory&&cablePolicy?.supportsIceRite?{mountedIcePalace:{inventory:undergroundInventory,supports:cablePolicy.supportsIceRite}}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{readCableDockOffer:cablePolicy.readCableDockOffer,readCableStationScene:cablePolicy.readCableStationScene,resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,

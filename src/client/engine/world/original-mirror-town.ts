@@ -3,6 +3,7 @@
  * Select exactly once before indexing; the captured old mirror rows are not
  * mounted alongside these corrected frames. No portal or activity grant. */
 import island from '../../../../assets-source/world-v4/legacy/runtime/c-mirror-lake-frame-r2.review.json';
+import puzzle from '../../../shared/original-ice-palace-puzzle-pin.json';
 import palace from '../../../../assets-source/world-v4/legacy/runtime/c-ice-palace-frame-r2.review.json';
 import type {CompiledRegistry,CompiledChunk,CompiledAsset} from './domain-loader';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
@@ -11,7 +12,7 @@ const rows=[
  {id:island.chunk.assets[0]!.assetId,sha:island.vHash,s:island.sidecarSha256,vBytes:22004,sBytes:17111,uri:island.sidecarUri},
  ...palace.rows.map((a,i)=>({id:a.assetId,sha:a.vHash,s:a.sidecarSha256,vBytes:[27232,9260][i]!,sBytes:[5531,4726][i]!,uri:a.sidecarUri}))
 ];
-export function selectOriginalMirrorTown(registry:CompiledRegistry){
+export function selectOriginalMirrorTown(registry:CompiledRegistry,nativePuzzle=false){
  const assets=registry.sharedAssets;if(!assets||!registry.sharedAssetDigests)throw Error('missing original legacy assets');
  const originals=[island.chunk,palace.chunk],ids=new Set(originals.map(c=>c.chunkId));
  const selected=registry.chunks.filter(c=>ids.has(c.chunkId));
@@ -21,10 +22,10 @@ export function selectOriginalMirrorTown(registry:CompiledRegistry){
  for(const row of rows){
   const old=assets[row.id],c=originals.flatMap(c=>c.assets).find(a=>a.assetId===row.id);
   if(!old||!c||old.visual.lods.length!==1||old.visual.lods[0]?.sha256!==row.sha||old.visual.lods[0]?.byteLength!==row.vBytes||old.visual.lods[0]?.uri!==c.visual.lods[0]?.uri)throw Error('mirror original V mismatch '+row.id);
-  const v=prefix+row.id+'.glb',s=prefix+row.uri.split('/').at(-1);
-  const def={...c,visual:{...c.visual,lods:[{level:0,uri:v,sha256:row.sha,byteLength:row.vBytes}]},collision:{uri:s,sha256:row.s,byteLength:row.sBytes,supportRequired:true}} as unknown as CompiledAsset;
+  const dynamic=nativePuzzle&&row.id==='uw.mirror-lake.ice-palace.forecourt.01',v=dynamic?puzzle.visual.uri:prefix+row.id+'.glb',vSha=dynamic?puzzle.visual.sha256:row.sha,vBytes=dynamic?puzzle.visual.bytes:row.vBytes,s=prefix+row.uri.split('/').at(-1);
+  const def={...c,...(dynamic?{revision:vSha}:{}),visual:{...c.visual,lods:[{level:0,uri:v,sha256:vSha,byteLength:vBytes}]},collision:{uri:s,sha256:row.s,byteLength:row.sBytes,supportRequired:true}} as unknown as CompiledAsset;
   sharedAssets[row.id]=def;delete digests[row.id]; // old digest must never certify new S.
-  visualDependencies.set(v,[{uri:v,sha256:row.sha,bytes:row.vBytes,kind:'V'}]);
+  visualDependencies.set(v,[{uri:v,sha256:vSha,bytes:vBytes,kind:'V'}]);
  }
  const chunks=registry.chunks.map(old=>{
   if(!ids.has(old.chunkId))return old;

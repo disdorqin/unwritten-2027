@@ -36,6 +36,8 @@ import {
 import {parseGuardianIntent} from '../shared/vault-guardian-protocol.js';
 import {parseMineCombatIntent} from './mounted-mine-combat-runtime.js';
 import {parseMountedCrystalIntent} from './mounted-crystal-runtime.js';
+import {createIcePalacePuzzleAuthority,type createIcePalacePuzzleStore} from './ice-palace-puzzle-authority.js';
+import {palaceScope} from '../shared/ice-palace-puzzle.js';
 import {atIcePalaceRite} from '../shared/ice-palace-rites.js';
 import { createIcePalaceRiteAuthority } from './ice-palace-rite-authority.js';
 import { createIcePalaceFragment } from './ice-palace-fragment.js';
@@ -185,6 +187,7 @@ type Options = {
   undergroundRuntime?:MountedUndergroundRuntime;
   mountedZodiac?:ReturnType<typeof import('./mounted-zodiac-runtime.js').createMountedZodiacRuntime>;
   mountedFlight?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;create:MountedFlightFactory;readKeyOne?:(principal:string)=>boolean}>;
+  mountedIcePalacePuzzle?:ReturnType<typeof createIcePalacePuzzleStore>;
   mountedIcePalace?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;supports:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean}>;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
   resolveCableRideRequest?: (request: Readonly<{
@@ -635,6 +638,25 @@ export async function createPresenceServer(options: Options = {}) {
       if(iceRiteSent.get(p)===frame)continue;iceRiteSent.set(p,frame);send(p,frame);
     }
   }
+  const icePuzzle=options.mountedIcePalacePuzzle&&iceMaterials?createIcePalacePuzzleAuthority({
+    store:options.mountedIcePalacePuzzle,now,
+    mounted:f=>options.mountedGuestMotion?.supportsStep('town',{...f,yaw:0},{...f,yaw:0},0)===true,
+    contact(id){const p=[...peers.values()].find(x=>x.guestPrincipal===id),c=p&&icePeer(p.id),r=c?.record;
+      if(!c||!r||c.recordAt===undefined)return;
+      return {id,revision:c.worldRevision,acceptedAt:c.recordAt,grounded:true,foot:{east:r.east/100,north:r.north/100,height:r.height/100}};
+    }
+  }):undefined;
+  let icePuzzleAt=0;
+  const icePuzzleSent=new WeakMap<Peer,{version:number;at:number;signature:string}>();
+  function publishIcePuzzle(p:Peer,time:number,force=false){
+    if(!icePuzzle||!p.guestPrincipal||p.worldDomain!=='town'||!p.record)return;
+    const f={east:p.record.east/100,north:p.record.north/100,height:p.record.height/100};if(!palaceScope(f))return;
+    const state=icePuzzle.view(p.guestPrincipal);if(!state)return;
+    const sig=JSON.stringify(state),old=icePuzzleSent.get(p);if(!force&&old?.signature===sig&&time-old.at<1000)return;
+    const version=(old?.version??0)+1;icePuzzleSent.set(p,{version,at:time,signature:sig});
+    send(p,JSON.stringify({type:'event',kind:'ice-palace-puzzle-runtime',domainRevision:p.worldRevision,version,state}));
+  }
+  function tickIcePuzzle(time:number){if(!icePuzzle||time<icePuzzleAt)return;icePuzzleAt=time+100;for(const p of peers.values())try{publishIcePuzzle(p,time);}catch{/* reject unavailable puzzle */}}
   // The palace wreckage fragment is room-local: one per room, consumed by
   // the first admitted pickup, then gone for everyone in the room.
   const icePalaceFragment = createIcePalaceFragment();
@@ -1836,6 +1858,7 @@ export async function createPresenceServer(options: Options = {}) {
     // Flush the last server-validated pedestrian foot before releasing the identity.
     checkpointGuestWalk(peer,true);
     if(peer.guestPrincipal){
+      icePuzzle?.disconnect(peer.guestPrincipal);
       mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);
       try{spaceRuntime?.disconnect(peer.guestPrincipal);}catch{/* preserve identity cleanup */}
       try{if(peer.name&&options.anonymousGuest?.principal(peer.guestPrincipal,peer)===peer.guestPrincipal)options.undergroundRuntime?.disconnect?.(peer.guestPrincipal);}catch{/* preserve transport cleanup */}
@@ -2688,6 +2711,12 @@ export async function createPresenceServer(options: Options = {}) {
         }
         return;
       }
+      if(message.kind==='ice-palace-puzzle-action'){
+        const p=icePeer(peer.id),m=message as unknown as {domainRevision?:unknown;expectedRevision?:unknown;intent?:unknown};
+        if(icePuzzle&&p?.guestPrincipal&&m.domainRevision===p.worldRevision&&Number.isSafeInteger(m.expectedRevision)&&allowEvent(peer,now())){
+          icePuzzle.action(p.guestPrincipal,m.expectedRevision as number,m.intent);publishIcePuzzle(p,now(),true);
+        }return;
+      }
       if (message.kind === 'ice-palace-rite') {
         if (allowEvent(peer, now())) {
           const requestId = 'requestId' in message && typeof message.requestId === 'string' ? message.requestId : undefined;
@@ -2825,7 +2854,7 @@ export async function createPresenceServer(options: Options = {}) {
     connLog(peer.transport, peer.id, 'join', 'ok');
     const resumeRegistration=worldDomains.get(peer.worldDomain);
     const resumeWorldFoot=resumeRegistration&&(resumed.ticket||restoredCableRide)&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
-    send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
+    send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,...(icePuzzle&&peer.guestPrincipal?{nativeIcePuzzleSupported:true}:{}),
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
       ...(peer.candidateMotion?{candidateMotion:peer.candidateCapability??candidateMotionCapability}:{}),
       clientLedGuestMotion:!!(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion),
@@ -2971,6 +3000,7 @@ export async function createPresenceServer(options: Options = {}) {
           supported=(motion.supportsStep(peer.worldDomain,open?b:a,b,open?0:Math.min(3,elapsed))===true||
             !!westFall&&motion.supportsStep(peer.worldDomain,b,b,0)===true)&&
             options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,a,b)!==true&&
+            (peer.worldDomain!=='town'||!icePuzzle||icePuzzle.permitsStep(peer.guestPrincipal??'',a,b))&&
             (peer.worldDomain!=='weiyang-hub'||!mountedGoalB?.nativeD09Expedition||mountedGoalB.nativeD09Expedition.permitsStep(peer.guestPrincipal??'',peer.worldRevision,a,b))&&
             (peer.worldDomain!=='weiyang-hub'||!mountedGoalB?.nativeD09Fleet||mountedGoalB.nativeD09Fleet.permitsStep(peer.guestPrincipal??'',peer.worldRevision,a,b));
         }catch{/* keep a presentation-only foot; never grant on exception */}
@@ -3018,13 +3048,14 @@ export async function createPresenceServer(options: Options = {}) {
           const shadow=air&&domain?presenceLocalFootToWorld(domain,{east:air.ground.east/100,north:air.ground.north/100,height:air.ground.height/100}):undefined;
           const base=shadow?{...shadow,yaw:a.yaw}:a;
           airAnchor=base;
-          const groundSupported=motion.supportsStep(peer.worldDomain,base,b,elapsed)===true;
+          const iceDoorClear=peer.worldDomain!=='town'||!icePuzzle||icePuzzle.permitsStep(peer.guestPrincipal??'',base,b);
+          const groundSupported=motion.supportsStep(peer.worldDomain,base,b,elapsed)===true&&iceDoorClear;
           supported=groundSupported&&options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,base,b)!==true&&
             (peer.worldDomain!=='weiyang-hub'||!mountedGoalB?.nativeD09Expedition||mountedGoalB.nativeD09Expedition.permitsStep(peer.guestPrincipal??'',peer.worldRevision,base,b))&&
             (peer.worldDomain!=='weiyang-hub'||!mountedGoalB?.nativeD09Fleet||mountedGoalB.nativeD09Fleet.permitsStep(peer.guestPrincipal??'',peer.worldRevision,base,b));
           rejection=groundRejection=groundSupported?'underground-block':'ground-support';
           if(supported)peer.guestAir=undefined;
-          else if(!(peer.worldDomain==='weiyang-hub'&&mountedGoalB?.nativeD09Fleet)&&motion.supportsAirStep&&distance<=15*elapsed+.06){
+          else if(iceDoorClear&&!(peer.worldDomain==='weiyang-hub'&&mountedGoalB?.nativeD09Fleet)&&motion.supportsAirStep&&distance<=15*elapsed+.06){
             // Idle heartbeat time before the first observed airborne sample
             // is a movement budget, not time spent in the air.
             const startedAt=air?.startedAt??time,firstElapsed=air?.firstElapsed??elapsed;
@@ -3304,7 +3335,7 @@ export async function createPresenceServer(options: Options = {}) {
     const epoch = wallNow();
     updateTownNight();
     updateUndergroundWater();
-    try{iceMaterials?.inventory.tickIceWindow(epoch);publishNearbyIceRites(time);}catch{/* keep last durable state */}
+    try{iceMaterials?.inventory.tickIceWindow(epoch);publishNearbyIceRites(time);tickIcePuzzle(time);}catch{/* keep last durable state */}
     updateTownWeather();
     updateCeremony(epoch);
     updateBell(epoch);

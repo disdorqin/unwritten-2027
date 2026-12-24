@@ -30,6 +30,11 @@
     "bytes": 64582,
     "sha256": "1fdd772447578f83bbbdfc5379316735f1218ef62292e426b2f8977145f43c95"
   },
+  "dynamicSupport": {
+    "uri": "/models/world-v4/legacy/original-ice-palace-core-r1/core-collision-dynamic.json",
+    "bytes": 63960,
+    "sha256": "dd42ce7f7dcab1886fac1d329b411207ad8d3a776e920ad7e761ced87ecbeae4"
+  },
   "floors": 129,
   "blockers": 267,
   "staticBlockers": 263,

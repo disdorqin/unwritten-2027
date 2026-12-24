@@ -1,6 +1,6 @@
 /** Exact first stage of original town palace puzzle, sourced from the
  * original forecourt and castle door transforms. ENH metres. */
-import source from './original-ice-palace-puzzle-pin.json';
+import source from './original-ice-palace-puzzle-pin.json' with {type:'json'};
 export type PalaceFoot=Readonly<{east:number;north:number;height:number}>;
 type Box=Readonly<{min:readonly number[];max:readonly number[]}>;
 export type IcePuzzleAction=Readonly<{kind:'push';index:number}|{kind:'key'}|{kind:'throne'}>;

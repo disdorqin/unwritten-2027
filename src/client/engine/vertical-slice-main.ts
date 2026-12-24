@@ -30,6 +30,7 @@ import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalDeepInteraction} from './world/original-deep-interaction';
 import {originalOrbitalDoor} from './world/original-orbital-door';
 import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
+import {createOriginalIcePalacePuzzleProjection} from './world/original-ice-palace-puzzle-projection';
 import {appendOriginalIcePalaceCore,originalIcePalaceCoreChunk} from './world/original-ice-palace-core';
 import {atIcePalaceRite,type IcePalaceRite} from '../../shared/ice-palace-rites';
 import {readVerifiedD09Ship,readVerifiedD09Expedition,type D09ExpeditionVerified} from '../../shared/world-v4/space/d09-expedition-support';
@@ -544,7 +545,8 @@ async function main(): Promise<void> {
     // new PC-only space chunks or their V/S resource dependencies.
     if(!pcSpaceResources)registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(normalMountain)registry=rebindOriginalMiddleStation(retireOriginalCloudTerracePreview(registry));
-    if(legacyFinal){const mirror=selectOriginalMirrorTown(registry),core=appendOriginalIcePalaceCore(mirror.registry);registry=core.registry;for(const [uri,pins] of [...mirror.visualDependencies,...core.visualDependencies])activeVisualDependencies.set(uri,pins);}
+    const originalIcePuzzleEnabled=legacyFinal&&await fetch('/vertical-slice/original-ice-puzzle-mode.json',{signal:AbortSignal.timeout(3000),cache:'no-store'}).then(async r=>r.ok&&(await r.json())?.enabled===true).catch(()=>false);
+    if(legacyFinal){const mirror=selectOriginalMirrorTown(registry,originalIcePuzzleEnabled),core=appendOriginalIcePalaceCore(mirror.registry,originalIcePuzzleEnabled);registry=core.registry;for(const [uri,pins] of [...mirror.visualDependencies,...core.visualDependencies])activeVisualDependencies.set(uri,pins);}
     if(legacyFinal)registry=includeMirrorIceEdge(registry);
     // Operator-selected formal candidate, not a query-parameter travel bypass.
     const originalTourSelection=legacyFinal?await (async()=>{
@@ -1852,6 +1854,14 @@ async function main(): Promise<void> {
       !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&!sim.needsEscape&&
       loader.getSlot('ice-palace')?.state==='mounted';
     const certifyIceSlideFoot=(foot:{east:number;north:number;height:number})=>certifiedPortalFoot('town',foot)!==undefined;
+    const icePuzzleProjection=originalIcePuzzleEnabled?createOriginalIcePalacePuzzleProjection(support,()=>presence.icePuzzleView):undefined;
+    if(icePuzzleProjection)host.deferCleanup(()=>icePuzzleProjection.dispose());
+    const icePuzzleOffer=()=>{
+      const p=presence.icePuzzleView;
+      if(!icePuzzleProjection?.ready()||!p?.offer||!iceSlideLive()||!sim.pose.grounded||!certifiedPortalFoot('town',sim.pose))return;
+      const label=p.offer.kind==='push'?'E · 推雪块':p.offer.kind==='key'?'E · 拾取冰钥匙':'E · 以冰钥匙开启';
+      return {intent:p.offer,label};
+    };
     const iceRiteOffer=()=>{
       const p=presence.icePalaceRiteView;
       if(!p||p.busy||!iceSlideLive()||loader.getSlot(originalIcePalaceCoreChunk)?.state!=='mounted'||!sim.pose.grounded||!certifiedPortalFoot('town',sim.pose))return;
@@ -1921,6 +1931,7 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      const icePuzzle=icePuzzleOffer();if(icePuzzle&&!iceSlide.active()){if(!presence.requestIcePuzzle(icePuzzle.intent))say(state,'冰宫机关请求未发送。');return true;}
       const iceRite=iceRiteOffer();if(iceRite&&!iceSlide.active()){if(!presence.requestIcePalaceRite(iceRite.rite))say(state,'冰宫操作未发送，请在原处稍候。');return true;}
       if(iceSlide.active()){iceSlide.stop();return true;}
       if(iceSlide.start(sim.pose,iceSlideLive(),certifyIceSlideFoot)){say(state,'坐稳，沿冰滑道滑到底');return true;}
@@ -2691,6 +2702,7 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
+      if(icePuzzleProjection){const fore=loader.getSlot('ice-palace')?.mounted?.roots.find(r=>!!r.findByName('石窟冰门')),core=loader.getSlot(originalIcePalaceCoreChunk)?.mounted?.roots[0];icePuzzleProjection.sync(presence.currentDomain==='town'?fore:undefined,presence.currentDomain==='town'?core:undefined);}
       const walkReady=townVisualReady&&!coverActive&&!startupRecovery&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&
         !pendingTransferDomain&&!state.domainWorksets.pending&&!dreamHud.open()&&palaceStateReady();
       // The same mounted sky contact controls fog, snow and walking. An
@@ -2902,7 +2914,7 @@ async function main(): Promise<void> {
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
         const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer(),nativeJoint=canInteract?(d09FleetOffer()??d09Offer()??d07ServiceOffer()??d07Offer()):undefined;
-        const iceRite=canInteract?iceRiteOffer():undefined;
+        const icePuzzle=canInteract?icePuzzleOffer():undefined,iceRite=canInteract?iceRiteOffer():undefined;
         const label = nativeJoint?nativeJoint.label:liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='wake'?'E · 回到小镇苏醒':arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           ferry?ferry.label:currentPumpOffer?currentPumpOffer.label:
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
@@ -2916,7 +2928,7 @@ async function main(): Promise<void> {
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
-          iceSlide.active()?'E · 停止滑行':iceRite?iceRite.label:canInteract&&iceSlide.offer(sim.pose,iceSlideLive(),certifyIceSlideFoot)?'E · 坐上冰滑梯':
+          iceSlide.active()?'E · 停止滑行':icePuzzle?icePuzzle.label:iceRite?iceRite.label:canInteract&&iceSlide.offer(sim.pose,iceSlideLive(),certifyIceSlideFoot)?'E · 坐上冰滑梯':
           workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : missionDeparture?'E · 远征出发':zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
         paintInteraction(label,pumpHold?3*(presence.undergroundPump?.pumpedMs??0)/5200:winch?.turns,pumpHold?'pump':'winch',stockDonation?.label);
       }

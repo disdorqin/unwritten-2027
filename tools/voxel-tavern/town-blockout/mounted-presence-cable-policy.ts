@@ -1,4 +1,5 @@
 import {Group,type Object3D,type Mesh,type Material} from 'three';
+import {icePalaceForecourt} from './ice-palace-forecourt';
 import {icePalaceDoorBounds} from './ice-palace-expansion';
 import {offsetBox} from './landmark-kit';
 import {buildTownOfficeLandmark} from './landmark-town-office';
@@ -171,7 +172,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const palace=buildIceCastle(),[iceE,iceN,iceY]=icePalaceBuildingOrigin;
   palace.position.set(iceE,iceY,-iceN);root.add(palace);
   const palaceWalk=readWalkGeometry(palace);
-  const palaceClosedDoors=Object.values(icePalaceDoorBounds).map(b=>offsetBox(b,palace.position));
+  const palaceClosedDoors=context.nativeIcePuzzleCandidate?[]:Object.values(icePalaceDoorBounds).map(b=>offsetBox(b,palace.position));
   const slideSupport=originalIceSlideWalkSurface(palaceWalk.ramps,icePalaceBuildingOrigin);
   const palacePlot=extensionPlots.find(p=>p.id==='ice-castle');
   const officePlot=layout.plots.find(p=>p.id==='town-office')!;
@@ -196,6 +197,22 @@ export async function createMountedPresenceCablePolicy(context:Context){
    if(!floor)return false;
    return !palaceWalk.colliders.concat(palaceClosedDoors).some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
   }
+  // The original south-gate and station paths traverse the small gap
+  // between the two real palace floor owners. The old plot-wide exclusion
+  // sealed that authored path. Admit only source-trail terrain feet, still
+  // checking actual original wall/door geometry (no general plot opening).
+  function palaceTrailSupport(p:Foot,tolerance:number){
+   if(!context.nativeIcePuzzleCandidate||!finite(p)||Math.abs(grid.heightAt(p.east,p.north)-p.height)>tolerance)return false;
+   const near=(path:readonly (readonly number[])[],radius:number)=>path.slice(1).some((b,i)=>{
+    const a=path[i]!,dx=b[0]!-a[0]!,dn=b[1]!-a[1]!,length=dx*dx+dn*dn;
+    const t=length?Math.max(0,Math.min(1,((p.east-a[0]!)*dx+(p.north-a[1]!)*dn)/length)):0;
+    return Math.hypot(p.east-a[0]!-t*dx,p.north-a[1]!-t*dn)<=radius;
+   });
+   if(!near(icePalaceForecourt.stationTrail,icePalaceForecourt.stationTrailWidth/2-.27)&&!near(icePalaceForecourt.southGateTrail,.75))return false;
+   const overlap=(b:{min:number[];max:number[]})=>Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27;
+   if(palaceWalk.floors.some(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!&&b.max[1]!>p.height+.10&&b.min[1]!<p.height+.025))return false;
+   return !palaceWalk.colliders.concat(palaceClosedDoors).some(b=>overlap(b)&&p.height+.025<b.max[1]!&&p.height+1.775>b.min[1]!);
+  }
   function supportsIceRite(rite:IcePalaceRite,p:Foot){
    const [e,y,z]=icePalaceRiteSites[rite].stand;
    return Math.hypot(p.east-iceE-e,p.north-iceN+z)<=icePalaceRiteReach&&Math.abs(p.height-iceY-y)<=.10&&palaceSupport(p);
@@ -216,7 +233,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    if(palaceSupport(p,tolerance)||officeSupport(p,tolerance))return true;
    if(Math.abs(p.east-officeE)<officePlot.footprint[0]/2+.27&&Math.abs(p.north-officeN)<officePlot.footprint[1]/2+.27)return false;
    // Never allow the fallback terrain to bypass the castle's actual walls.
-   if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return false;
+   if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return palaceTrailSupport(p,tolerance);
    const deck=finite(p)?bridgeFloors.find(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!):undefined;
    const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
    // The 4.0 front-ridge extends east of the legacy 448 m town layout. A foot
