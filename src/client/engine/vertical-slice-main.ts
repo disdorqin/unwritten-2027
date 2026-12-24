@@ -1,3 +1,4 @@
+import {shouldPrepareNativeD09} from './network/native-weiyang-motion';
 import { validName } from '../../shared/presence-name';
 import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft,needsOriginalUpperShaftIntake} from './world/original-second-shaft';
@@ -828,6 +829,7 @@ async function main(): Promise<void> {
     let walkingSeamPending=false;
     let seamHandshakeInput:{domain:string;revision:number}|undefined;
     const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
+      const narrow=presence.clipNativeD07GroundStep(from,to);if(narrow)return narrow;
       if(from.grounded&&westWell&&presence.currentDomain==='west'&&westWell.rim(from,to))return from;
       const west=westReady?westCrossing(presence.currentDomain,from,to):undefined;
       if(west){seamAttempt=west;return west.point;}
@@ -1035,6 +1037,7 @@ async function main(): Promise<void> {
       d07ServiceSelected=!!d07ServiceVerified&&selection.registry.chunks.some(c=>c.instances.some(i=>i.instanceId==='dock-outer-airlock-left'));
       d07NativeSelected=selection.registry.chunks.some(c=>c.assets?.some(a=>a.visual.lods.some(l=>l.sha256===d07NativeLowerPin.sha256)));
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});
+    let d09IntakeRevision:number|undefined;
     let d09NativeSelected=false,d09Presentation:ReturnType<typeof createD09ExpeditionPresentation>|undefined,d09PresentationRevision=-1;
     const d09Root=(name:string)=>loader.getSlot(d09NativeExpeditionChunk)?.mounted?.roots.find(r=>r.name===name);
     const tryD09Intake=mountainIntakeGate(async()=>{
@@ -2492,7 +2495,13 @@ async function main(): Promise<void> {
         const revision=presence.domainRevisionValue;
         if(d07PresentationRevision!==revision){d07Presentation=createD07CandidatePresentation(d07Root,revision);d07PresentationRevision=revision;}
         const p=presence.d07Joint;if(p)d07Presentation?.applyWire(p);
-        if(d07ServiceSelected&&presence.nativeD09ExpeditionCandidateSupported&&sim.pose.north>=380)void tryD09Intake(performance.now());
+        // D09 exact source decoding/22-root staging is substantial. Do it
+        // only at the sealed port (or a real cold restore), never midway
+        // through the D07 service interlock whose owner needs timely ACKs.
+        if(d07ServiceSelected&&presence.nativeD09ExpeditionCandidateSupported){
+          if(shouldPrepareNativeD09(sim.pose,worldGroundReady,presence.d07Service?.phase))d09IntakeRevision=revision;
+          if(d09IntakeRevision===revision)void tryD09Intake(performance.now());
+        }
         if(d09NativeSelected){
           if(d09PresentationRevision!==revision){d09Presentation=createD09ExpeditionPresentation(d09Root,revision);d09PresentationRevision=revision;}
           const q=presence.d09Expedition;if(q)d09Presentation?.apply(q);
@@ -2563,7 +2572,11 @@ async function main(): Promise<void> {
       if(cold&&coldFoot.grounded)walk.speedScale=skyColdWalkScale(cold.weather,coldFoot.yaw,walk.forward,walk.right);
       if(d07NativeSelected&&presence.currentDomain==='weiyang-hub'&&presence.nativeD07NarrowAt(sim.pose)){
         walk.speedScale=Math.min(walk.speedScale??1,.82);walk.sprintHeld=false;walk.jumpPressed=false;
-        if(presence.nativeD07MotionWaitForPoll){walk.forward=0;walk.right=0;}
+        const preparingD09=presence.nativeD09ExpeditionCandidateSupported&&d09IntakeRevision===presence.domainRevisionValue&&
+          (!d09NativeSelected||loader.getSlot(d09NativeExpeditionChunk)?.state!=='mounted');
+        // Hold true local horizontal contact until the exact new support is
+        // mounted. Do not suppress regular Presence foot sampling/heartbeat.
+        if(preparingD09||presence.nativeD07MotionWaitForPoll){walk.forward=0;walk.right=0;}
       }
       if(skyFrost){const level=cold?String(cold.frost):'0';if(skyFrost.style.opacity!==level)skyFrost.style.opacity=level;}
       const iceSlideInput=iceSlide.active()?iceSlide.drive(sim.pose,dt,walkReady&&iceSlideLive()):undefined;

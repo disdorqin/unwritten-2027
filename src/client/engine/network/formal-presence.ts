@@ -1,3 +1,4 @@
+import {createNativeWeiyangMotionEnvelope} from './native-weiyang-motion';
 import {createCraterDisplayReader} from '../../../shared/crater-workshop-display-wire';
 import {originalTourTransport} from './original-tour-transport';
 import {createCraterWorkshopBridge,isCraterWorkshopEvent,type CraterWorkshopAction} from './crater-workshop-bridge';
@@ -212,6 +213,7 @@ export class FormalPresenceClient {
   private readonly cable: ReturnType<typeof createCableTransportBridge>;
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
+  private readonly nativeWeiyangMotion=createNativeWeiyangMotionEnvelope();
   private nativeD07Supported=false;
   private nativeD09ExpeditionSupported=false;
   private d09ExpeditionView?:{packet:D09ExpeditionPacket;version:number;receivedAt:number};
@@ -229,6 +231,16 @@ export class FormalPresenceClient {
   get nativeD07ServiceCandidateSupported(){return this.nativeD07CandidateSupported&&this.nativeD07ServiceSupported;}
   nativeD07NarrowAt(p:{east:number;north:number;height:number}){
     return this.nativeD09ExpeditionCandidateSupported&&p.height>=-6.24&&p.height<=-5.73&&p.east>=255.5&&p.east<=276&&p.north>=421.5&&p.north<=449.5||d07NarrowMotionAt(p)||this.nativeD07ServiceCandidateSupported&&Math.abs(p.height+6)<=.05&&Math.abs(p.east-256)<=4.5&&p.north>=318.6&&p.north<=425.3;
+  }
+  clipNativeD07GroundStep(from:{east:number;north:number;height:number},to:{east:number;north:number}){
+    if(!this.nativeD07CandidateSupported||this.domain!=='weiyang-hub'||!this.nativeD07NarrowAt(from)&&!this.nativeD07NarrowAt({...to,height:from.height}))return;
+    return this.nativeWeiyangMotion.clip(this.domain,this.domainRevision,from,to);
+  }
+  private acceptNativeWeiyangFoot(domain:unknown,revision:unknown,version:unknown,foot:unknown){
+    const p=foot as PresencePose|undefined,registration=wireDomains.get(this.domain);
+    if(this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&domain===this.domain&&revision===this.domainRevision&&
+      this.haveId&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&p&&registration&&Number.isFinite(p.yaw)&&worldFootToPresenceLocal(registration,p)&&typeof version==='number')
+      this.nativeWeiyangMotion.accept(this.domain,this.domainRevision,version,p);
   }
   get d07Service(){const v=this.d07ServiceView;return this.nativeD07ServiceCandidateSupported&&this.domain==='weiyang-hub'&&v?.packet.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=2000?v.packet:undefined;}
   requestD07Service(raw:unknown){
@@ -727,7 +739,7 @@ export class FormalPresenceClient {
         const a=readCandidateFoot(bytes),d=wireDomains.get(this.domain);
         if(a&&d&&a.record.id===this.selfId&&a.revision===this.domainRevision){
           const p=presenceLocalFootToWorld(d,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
-          if(p)this.options.onEvent?.({type:'world-domain-foot',domain:this.domain,revision:a.revision,version:a.version,foot:{...p,yaw:a.record.yaw*Math.PI*2/65536}});
+          if(p){const foot={...p,yaw:a.record.yaw*Math.PI*2/65536};this.acceptNativeWeiyangFoot(this.domain,a.revision,a.version,foot);this.options.onEvent?.({type:'world-domain-foot',domain:this.domain,revision:a.revision,version:a.version,foot});}
         }
         return;
       }
@@ -781,6 +793,7 @@ export class FormalPresenceClient {
         this.workshop.clear();
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        this.nativeWeiyangMotion.reset(this.domain,this.domainRevision,reply.landing);
         // The previous self-join checkpoint cannot ground a new domain revision.
         this.restoredFoot = undefined;
         this.spaceMissionConsole=reply.domain==='weiyang-hub'&&reply.spaceMissionConsoleAnchor?{...reply.spaceMissionConsoleAnchor}:undefined;
@@ -924,6 +937,7 @@ export class FormalPresenceClient {
       return;
     }
     if (message.type === 'world-domain-foot') {
+      this.acceptNativeWeiyangFoot(message.domain,message.revision,message.version,message.foot);
       this.options.onEvent?.(message);
       return;
     }
@@ -998,6 +1012,7 @@ export class FormalPresenceClient {
       this.domain = joinedDomain;
       this.domainRevision = Number(message.worldRevision);
       this.restoredFoot = undefined;
+      this.nativeWeiyangMotion.reset(this.domain,this.domainRevision);
       const restored = message.restoredWorldFoot as PresencePose | undefined;
       if (restored) {
         if (!Number.isFinite(restored.yaw) || !worldFootToPresenceLocal(registration, restored)) {
@@ -1005,6 +1020,7 @@ export class FormalPresenceClient {
           return;
         }
         this.restoredFoot = { ...restored };
+        this.nativeWeiyangMotion.reset(this.domain,this.domainRevision,restored);
         // Durable checkpoints are already world ENH, not wire-local metres.
         Object.assign(this.local, restored);
       }
