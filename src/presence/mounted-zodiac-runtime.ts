@@ -1,7 +1,7 @@
 import {createZodiacStarStoneAuthority} from './zodiac-star-stone-authority.js';
 import {zodiacStarStoneIds,type ScatteredStarStoneId,type StarStoneLocation,type ZodiacStarStoneStore} from '../shared/zodiac-star-stones.js';
 import type {UndergroundContext} from './underground-interlayer-transport.js';
-import {townCeremonyMidnight,ceremonyLandingLeadMs,ceremonyLateWindowMs} from './ceremony-arrival.js';
+import {townCeremonyMidnight,ceremonyLateWindowMs} from './ceremony-arrival.js';
 
 export type MountedStoneSite=Readonly<{id:ScatteredStarStoneId;origin:StarStoneLocation;stand:StarStoneLocation;verb:string;steps:number;nightOnly?:boolean;reach?:number;authoredArt?:boolean;preparation?:Readonly<{kind:'chop';minGapMs:number;maxGapMs:number}|{kind:'overnight';bed:StarStoneLocation;nightAt:(time:number)=>boolean;stay:(p:StarStoneLocation)=>boolean}|{kind:'guide';entry:StarStoneLocation;stay:(p:StarStoneLocation)=>boolean}|{kind:'orbit';center:StarStoneLocation;minRadius:number;maxRadius:number}>}>;
 export type MountedStoneSiteView=Omit<MountedStoneSite,'preparation'>&Readonly<{prepared:number;available:boolean;prepareStand?:StarStoneLocation;preparationKind?:'guide'|'overnight'|'orbit';resting?:boolean;canRest?:boolean}>;
@@ -52,7 +52,9 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
  const metres=lengths.reduce((a,b)=>a+b,0),duration=metres/1.1*1000;
  const witness=route?.[0],ringEnd=route?.at(-1);
  const ceremonyAt=o.ceremonyStartAt??townCeremonyMidnight;
- const ceremonyOpen=()=>o.now()>=ceremonyAt-ceremonyLandingLeadMs&&o.now()<ceremonyAt+ceremonyLateWindowMs;
+ // The original flight/landing lead is not the sheep handoff. The
+ // first key only opens from the actual Beijing midnight.
+ const ceremonyOpen=()=>o.now()>=ceremonyAt&&o.now()<ceremonyAt+ceremonyLateWindowMs;
  const storyReady=!!story&&!!witness&&!!ringEnd&&metres>0&&route!.every(p=>p.layer==='town'&&o.geometry.supports(p))&&near(ringEnd,o.geometry.ring,.2)&&route!.every((p,i)=>!i||(o.geometry.approach?.(route![i-1]!,p)??false)&&(o.geometry.approach?.(p,route![i-1]!)??false));
  let phase:XiaoweiStoryView['phase']|undefined,phaseAt=0,handoff=false;
  const sample=(reverse:boolean,fraction:number)=>{
