@@ -4,8 +4,7 @@
 import {expect,type Page} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-export async function driveD19Real(page:Page,dir:string){
- await mkdir(dir,{recursive:true});
+export function observeD19Real(page:Page){
  const evidence:{[key:string]:any}={scope:'same-live-guest ordinary browser after actual D07 receipts; isolated authorized fixture only; no natural orbit claim',errors:[],badHTTP:[],sent:[],received:[],motion:[]};
  const packet=(payload:string|Buffer)=>{if(typeof payload!=='string')return;try{return JSON.parse(payload);}catch{return;}};
  page.on('websocket',ws=>{
@@ -14,6 +13,10 @@ export async function driveD19Real(page:Page,dir:string){
  });
  page.on('pageerror',e=>evidence.errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.badHTTP.push({status:r.status(),url:r.url()});});
+ return evidence;
+}
+export async function driveD19Real(page:Page,dir:string,evidence=observeD19Real(page)){
+ await mkdir(dir,{recursive:true});
  const read=()=>page.evaluate(()=>{
   const s=(window as any).__uw4Slice;if(!s)return null;const slot=s.loader.getSlot('original-weiyang-d09-expedition'),m=slot?.mounted;
   const root=(name:string)=>m?.roots.find((r:any)=>r.name===name);
@@ -69,7 +72,7 @@ export async function driveD19Real(page:Page,dir:string){
   evidence.closed=await read();await walk(274,448.05);await walk(274.92,448.05);await walk(274.92,448.53,.07);
   await wait(s=>s.seatable,18000);await expect(btn).toContainText('就座驾驶位');evidence.seatOffer=await read();await page.keyboard.press('e');
   await wait(s=>s.seated&&s.departable,18000);await expect(btn).toContainText('远征出发');evidence.seated=await read();
-  await page.screenshot({path:join(dir,'D19-actual-seat.png')});
+  await page.screenshot({path:join(dir,'D19-actual-seat.png')});await activate();
   await page.keyboard.press('e');await wait(s=>!!s.launch,12000);evidence.launch=await read();
   const deadline=Date.now()+75000;
   for(;;){
@@ -83,6 +86,7 @@ export async function driveD19Real(page:Page,dir:string){
   expect(samples.length).toBeGreaterThan(5);expect(samples.at(-1).frame.tick).toBeGreaterThan(1740);
   const start=evidence.mounted;for(const x of samples){expect(Math.abs(x.deck.y-start.deck.y)).toBeLessThan(.05);}
   expect(samples.some((x:any)=>x.cockpit.y-start.cockpit.y>420&&x.leaf.y-start.leaf.y>420)).toBe(true);
+  expect(evidence.sent.map((p:any)=>p.kind)).toEqual(expect.arrayContaining(['d19-threshold-ready','d19-landing-ready','space-mission-seat','space-mission-depart']));
   expect(evidence.errors).toEqual([]);expect(evidence.badHTTP).toEqual([]);
   await page.screenshot({path:join(dir,'D22-actual-handoff.png')});
   return evidence;
