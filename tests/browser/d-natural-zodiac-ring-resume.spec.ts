@@ -10,10 +10,9 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createZodiacStageRoutes} from './helpers/original-zodiac-route-stages';
 import {readOriginalZodiac} from './helpers/original-zodiac-natural';
-import {officeExterior,officeHall,originalMineCamp,secondMineLocalAims} from './helpers/original-zodiac-route-pins';
+import {officeExterior,officeHall,originalMineCamp,secondMineLocalAims,originalCampToCrystalApproach} from './helpers/original-zodiac-route-pins';
 import {planOriginalPumpWalk} from './helpers/original-pump-walk';
-import {snowSites} from '../../src/shared/original-mine-encounter-pins';
-import {meleeSpecies,type OriginalSnakeId} from '../../src/client/engine/world/original-r30-snake';
+import {clearOriginalMineForWinch} from './helpers/original-mine-clear';
 import {secondMineRegisteredFeet,secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
 import {r30DeepFrames,r30LayerWorld,r30DepthLinks,r30LinkPoint} from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import {originalForgeSockets} from '../../src/client/engine/world/original-deep-interaction';
@@ -45,6 +44,13 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  let sequence=0,activeWs=0,heldWs=0,carrying=false,lost=false,peer:number|null=null,heldId:string|undefined,heldRing=-1,heldTransport:'ws'|'poll'|undefined,pollSession='',heldPollSession='',pollObserved=0,heldPollStart=0,observedRing=-1;
  const out:any={scope:'same actual isolated ordinary guest; no fake pose, state, authority or time',requested,ringBefore,steps:[],pending:[],errors:[],http:[],legs:[],transport:[]};
  const save=()=>writeFile(join(dir,'natural-zodiac-ring-resume.json'),JSON.stringify(out,null,2));
+ let healthSample:number|undefined,healthRev=-1,healthVersion=-1;
+ function observeHealth(raw:unknown){
+  try{const m=typeof raw==='string'?JSON.parse(raw):raw as any,v=m?.kind==='underground-runtime'?m.state:null;
+   if(v?.domainId!=='underground/mine'||!Number.isFinite(v.survival?.health)||!Number.isSafeInteger(v.domainRevision)||!Number.isSafeInteger(v.version))return;
+   if(v.domainRevision>healthRev||v.domainRevision===healthRev&&v.version>healthVersion){healthRev=v.domainRevision;healthVersion=v.version;healthSample=v.survival.health;}
+  }catch{/* no private health receipt */}
+ }
  function observeCarrier(value:unknown,transport:'ws'|'poll',socket=0){
   let m:any;try{m=typeof value==='string'?JSON.parse(value):value;}catch{return;}
   if(m?.kind!=='zodiac-star-runtime'||!Array.isArray(m.state?.carried))return;
@@ -60,7 +66,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
    else if(v.stones?.some((s:any)=>s.id===heldId&&s.phase==='dropped'))lost=true;
   }
  }
- page.on('websocket',ws=>{if(!new URL(ws.url()).pathname.startsWith('/presence'))return;const n=++sequence;if(carrying&&heldWs!==0&&heldWs!==n)lost=true;activeWs=n;ws.on('close',()=>{if(carrying&&heldWs===n)lost=true;});ws.on('framereceived',({payload})=>{if(typeof payload==='string')observeCarrier(payload,'ws',n);});});
+ page.on('websocket',ws=>{if(!new URL(ws.url()).pathname.startsWith('/presence'))return;const n=++sequence;if(carrying&&heldWs!==0&&heldWs!==n)lost=true;activeWs=n;ws.on('close',()=>{if(carrying&&heldWs===n)lost=true;});ws.on('framereceived',({payload})=>{if(typeof payload==='string'){observeCarrier(payload,'ws',n);observeHealth(payload);}});});
  // Like the accepted dog carrier witness: the same authenticated poll
  // session, not just its potentially reused numeric peer ID. Hash in memory
  // only; neither raw session nor its digest is ever written to evidence.
@@ -75,7 +81,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  page.on('response',async r=>{
   if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push({status:r.status(),path:new URL(r.url()).pathname});
   if(!r.url().includes('/presence/poll')||r.request().method()!=='POST')return;
-  try{const json=await r.json();for(const frame of json.messages??[])if(frame.t==='text')observeCarrier(frame.d,'poll');}catch{/* poll transport failure is not an authorization */}
+  try{const json=await r.json();for(const frame of json.messages??[])if(frame.t==='text'){observeCarrier(frame.d,'poll');observeHealth(frame.d);}}catch{/* poll transport failure is not an authorization */}
  });
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.presence;return {id:p.id,transport:p.transportKind,pose:{...s.sim.pose},domain:p.currentDomain,rev:p.domainRevisionValue,status:p.currentStatus,active:s.input.state.active,ready:s.worldGroundReady,gate:s.startupViewGate,arrival:p.protectedArrival?.receipt?.kind,arrivalTarget:p.protectedArrival?.targetDomain,arrivalFoot:p.protectedArrival?.foot??p.protectedArrival?.receipt?.foot,zodiac:p.zodiacActivity,clock:p.cableServerNow(),tour:p.tourOffer??null,rideId:p.originalTourPassengerView?.rideId??null,stop:p.tourDockOffer?.station?.id??null,line1:p.getCableLineState(1),label:document.getElementById('scene-interact')?.textContent};});
  const button=page.locator('#scene-interact');
@@ -86,7 +92,18 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  };
  const activate=async()=>{if(!(await check()).active){await page.locator('#app-canvas').click({position:{x:640,y:400}});await expect.poll(async()=>(await check()).active,{timeout:8000}).toBe(true);}};
  const settled=async(domain?:string,rev?:number)=>{await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&x.gate==='released'&&['connected','polling'].includes(x.status)&&!x.arrival&&(domain===undefined||x.domain===domain)&&(rev===undefined||x.rev===rev));},{timeout:90000}).toBe(true);await activate();return check();};
- async function face(yaw:number,pitch=0){await activate();for(let i=0;i<12;i++){const p=(await check()).pose,d=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),dp=pitch-p.pitch;if(Math.abs(d)<.025&&Math.abs(dp)<.025)return;await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-d/.002))),400+Math.max(-220,Math.min(220,Math.round(dp/.002))),{steps:4});await page.mouse.up();}throw Error('original real input heading did not settle');}
+ async function face(yaw:number,pitch=0){
+  await activate();let unchanged=0;
+  for(let i=0;i<24;i++){
+   const p=(await check()).pose,d=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),dp=pitch-p.pitch;
+   if(Math.abs(d)<.025&&Math.abs(dp)<.025)return;
+   await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-d/.002))),400+Math.max(-220,Math.min(220,Math.round(dp/.002))),{steps:4});await page.mouse.up();
+   await page.waitForTimeout(55);
+   const q=(await check()).pose;unchanged=Math.abs(Math.atan2(Math.sin(q.yaw-p.yaw),Math.cos(q.yaw-p.yaw)))<.002&&Math.abs(q.pitch-p.pitch)<.002?unchanged+1:0;
+   if(unchanged>=4){await page.keyboard.press('Escape');await page.locator('#app-canvas').click({position:{x:640,y:400}});await page.waitForTimeout(120);await activate();unchanged=0;}
+  }
+  throw Error('original real drag input heading did not settle');
+ }
  let walkCount=0;
  class OrdinaryRouteBlocked extends Error{}
  async function directWalk(goal:P,tolerance=.14){
@@ -200,36 +217,20 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
   await routes.short(at('minus165',142,4.9,0),.10);await routes.short(at('minus165',142,0,0),.10);await walk(at('minus165',140,0,0));
   for(const e of [137,129,121,113,105,97])await walk(at('minus165',e,0,0),.14);
  }
- async function clearCrystalSnakes(){
-  const actors=()=>page.evaluate(()=>{const c=(window as any).__uw4Slice.presence;return {actors:c.originalSnakeViews as Array<{id:string;east:number;north:number;hits:number;pickaxe:boolean}>,ammo:c.originalSnow?.ammo??0,sites:[...(c.originalSnow?.gatherSiteIds??[])] as string[]};});
-  let noProgress=0;const approach=(await check()).pose;
-  for(let action=0;action<400;action++){
-   const live=await actors();expect(live.actors).toHaveLength(28);const left=live.actors.filter(a=>a.hits>0);if(!left.length){await firstMinePath((await check()).pose,approach);return;}
-   const p=(await check()).pose;left.sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north));
-   const a=left[0]!,species=meleeSpecies(a.id as OriginalSnakeId);
-   if(species==='snow-clump'&&!live.ammo){const ids=live.sites.filter(id=>Object.hasOwn(snowSites,id));if(!ids.length){await page.waitForTimeout(1000);continue;}ids.sort((x,y)=>{const A=snowSites[x as keyof typeof snowSites],B=snowSites[y as keyof typeof snowSites];return Math.hypot(A[0]-p.east,A[1]-p.north)-Math.hypot(B[0]-p.east,B[1]-p.north);});
-    const [east,north,height]=snowSites[ids[0]! as keyof typeof snowSites],spot={east,north,height};await firstMinePath(p,spot);await face(Math.atan2(east-(await check()).pose.east,north-(await check()).pose.north));await expect(button).toContainText('收集雪球',{timeout:6000});await page.keyboard.press('e');await expect.poll(async()=>(await actors()).ammo,{timeout:6000}).toBeGreaterThan(0);continue;
-   }
-   const distance=Math.hypot(p.east-a.east,p.north-a.north);if(distance>1.7){
-    const bearing=Math.atan2(p.east-a.east,p.north-a.north);let route:P[]=[];
-    for(const turn of [0,.7,-.7,1.4,-1.4]){const g={east:a.east+1.35*Math.sin(bearing+turn),north:a.north+1.35*Math.cos(bearing+turn),height:p.height};route=await planOriginalPumpWalk(page,g,.18,.30,90,24000,1.1);if(route.length)break;}
-    if(route.length)for(const q of route)await walk(q,.08);
-    else{const g={east:a.east+1.35*Math.sin(bearing),north:a.north+1.35*Math.cos(bearing),height:p.height};await firstMinePath(p,g);}
-   }
-   const b=(await actors()).actors.find(x=>x.id===a.id)!;if(!b.hits)continue;const q=(await check()).pose;
-   await face(Math.atan2(b.east-q.east,b.north-q.north));
-   const label=species==='snow-clump'?'投掷雪球':species==='rock-snake'?'挥镐击退岩蛇':species==='skeleton-miner'?'挥镐击退骷髅矿工':'挥镐击退僵尸矿工';
-   if((await button.textContent())?.includes(label))await page.keyboard.press('e');
-   await page.waitForTimeout(720);
-   const end=(await actors()).actors.find(x=>x.id===a.id)!;
-   noProgress=end.hits<b.hits?0:noProgress+1;
-   if(noProgress>=20)throw Error('Actual crystal-gate encounter still blocked: '+a.id);
-   if(end.hits===0){out.transport.push({kind:'natural-crystal-encounter-cleared',id:a.id,remaining:left.length-1});await save();}
-  }
-  throw Error('Original 28-creature clearance remains incomplete');
+ async function prepareCrystalWinch(){
+  const gate=await page.evaluate(()=>((window as any).__uw4Slice.presence.originalCrystalGate));
+  if(gate==='open'){await routes.walkPath(originalCampToCrystalApproach,.13);return;}
+  const plan=JSON.parse(await readFile(process.env.UW4_ORIGINAL_MINE_COMBAT_PLAN??join(tmpdir(),'uw4-original-mine-combat-plan.json'),'utf8'));
+  await clearOriginalMineForWinch({page,plan,walk,start:'camp',health:()=>healthSample,
+   mark:async(kind,data)=>{out.transport.push({kind,data});console.log('NATURAL_ZODIAC_MINE '+JSON.stringify({kind,data}));await save();}});
  }
  try{
-  await page.setViewportSize({width:1280,height:800});await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
+  await page.setViewportSize({width:1280,height:800});
+  // Existing ordinary browser tests use real drag input when headless
+  // Pointer Lock is not reliable. Select that UI fallback, never inject
+  // sim/input state or a synthetic pose.
+  await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
+  await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
   // Same real reconnect-fire is allowed only while empty-handed.
   await expect.poll(async()=>{const p=await read();return !!(p?.pose.grounded&&['connected','polling'].includes(p.status)&&p.gate==='released'&&(p.ready||p.arrival==='reconnect-fire'||!!guest.checkpoint?.tourRail&&p.rideId===guest.checkpoint.tourRail.id));},{timeout:90000}).toBe(true);
   let start=(await read())!;peer=start.id;expect(peer).not.toBeNull();
@@ -238,6 +239,20 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
    if(already)await settled(start.arrivalTarget??start.domain,start.rev);else{await button.click();await settled(start.arrivalTarget??start.domain,start.rev+1);}
   }else await activate();
   const current=await check();expect(current.zodiac?.carried??[]).toEqual([]);
+  if(!current.rideId){
+   // One actual ordinary drag yaw readback before a long source route.
+   // A restored camp can have an active input flag while headless mouse
+   // lock is not delivering movement. Diagnose on this same page.
+   const goal=current.pose.yaw+.24;
+   try{await face(goal,current.pose.pitch);}
+   catch(error){
+    const diagnostic=await page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pointerLock:document.pointerLockElement?.id??null,active:s.input.state.active,locked:s.input.pointerLocked,yaw:s.sim.pose.yaw,visibility:document.visibilityState};});
+    out.transport.push({kind:'real-yaw-input-diagnostic',diagnostic});await save();
+    await page.keyboard.press('Escape');await page.locator('#app-canvas').click({position:{x:640,y:400}});await activate();await face(goal,current.pose.pitch);
+   }
+   const turned=(await check()).pose;expect(Math.abs(Math.atan2(Math.sin(goal-turned.yaw),Math.cos(goal-turned.yaw)))).toBeLessThan(.03);
+   console.log('NATURAL_ZODIAC_REAL_YAW '+JSON.stringify({domain:current.domain,before:current.pose.yaw,after:turned.yaw}));await face(current.pose.yaw,current.pose.pitch);
+  }
   const resumeRooster=requested[0]==='rooster'&&[mine,deep,'underground/link/minus140-to-minus165',city].includes(current.domain)&&!(current.zodiac?.carried?.length);
   if(resumeRooster)console.log('NATURAL_ZODIAC_RESUME_ROOSTER '+JSON.stringify({domain:current.domain,foot:current.pose,ringCount:current.zodiac?.ringCount}));
   else if(current.domain===city){await returnCity();}
@@ -260,7 +275,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
    out.current=id;console.log('NATURAL_ZODIAC_STAGE '+id);await save();
    if(id==='mouse'||id==='ox'||id==='tiger')await routes.townStone(id,{resumeTigerApproach:id==='tiger'&&resumeTiger});
    else if(id==='snake')await routes.snakeStone({toWestCrater:westFromOffice,fromWestCrater:westToOffice});
-   else if(id==='horse'||id==='rooster'||id==='monkey')await routes.undergroundStone(id,{toFirstMine,fromFirstMine,clearCrystalSnakes,beforeRoosterPickup:storeIceBeforeRooster},{resumeRoosterRealm:id==='rooster'&&resumeRooster});
+   else if(id==='horse'||id==='rooster'||id==='monkey')await routes.undergroundStone(id,{toFirstMine,fromFirstMine,toCrystalWinch:prepareCrystalWinch,beforeRoosterPickup:storeIceBeforeRooster},{resumeRoosterRealm:id==='rooster'&&resumeRooster});
    else await routes.mountainStone(id,{toFrontBase,fromFrontBase});
    const after=await durableRing(),at=await check();expect(after.installed).toContain(id);expect(after.installed.length).toBe(before.installed.length+1);expect(after.held).toEqual([]);expect(at.zodiac?.ringCount).toBe(after.installed.length);expect(at.zodiac?.carried).toEqual([]);expect(at.domain).toBe('town');expect(lost).toBe(false);
    carrying=false;heldWs=0;out.steps.push({id,ringCount:after.installed.length,domain:at.domain,revision:at.rev,foot:at.pose,transport:at.transport});out.current=null;console.log('NATURAL_ZODIAC_DEPOSIT '+JSON.stringify({id,ringCount:after.installed.length,domain:at.domain,revision:at.rev,transport:at.transport}));
