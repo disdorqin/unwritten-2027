@@ -1,3 +1,4 @@
+import type {createMountedD09FleetCandidate} from './d09-mounted-fleet-candidate.js';
 import type {createMountedD09ExpeditionCandidate} from './d09-mounted-expedition-candidate.js';
 import type {createMountedD07ServiceCandidate} from './d07-service-mounted-candidate.js';
 import type {createMountedD07Candidate} from './d07-mounted-candidate.js';
@@ -9,6 +10,8 @@ export type GoalBContact=Readonly<{principalId:string;domainId:string;domainRevi
 export type GoalBTransportPeerPorts=Readonly<{
  now():number;wallNow():number;
  orbitalAllowed?(id:string,direction:'enter'|'return'):boolean;
+ /** Read-only authenticated durable rejoin, not a fresh movement pose. */
+ fleetDurableRecovery?(id:string):GuestCheckpoint|undefined;
  context(id:string):GoalBContact|undefined;
  checkpoint(id:string):GuestCheckpoint|undefined;
  checkpointWalk(id:string):boolean;
@@ -18,6 +21,7 @@ export type GoalBTransportPeerPorts=Readonly<{
  commitGuest(id:string,source:GuestCheckpoint,target:GuestCheckpoint):boolean;
 }>;
 export type MountedGoalBTransport=Readonly<{
+ nativeD09Fleet?:ReturnType<typeof createMountedD09FleetCandidate>;
  nativeD09Expedition?:ReturnType<typeof createMountedD09ExpeditionCandidate>;
  nativeD07Service?:ReturnType<typeof createMountedD07ServiceCandidate>;
  nativeD07?:ReturnType<typeof createMountedD07Candidate>;

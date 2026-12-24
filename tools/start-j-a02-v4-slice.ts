@@ -51,7 +51,7 @@ import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mou
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
 import {d07JointSpecPin,d07JointPins} from '../src/shared/world-v4/space/d07-joint-geometry.js';
 import {d07ApproachPins} from '../src/shared/world-v4/space/d07-approach-support.js';
-import {d09ExpeditionPin,readVerifiedD09Expedition} from '../src/shared/world-v4/space/d09-expedition-support.js';
+import {d09ExpeditionPin,d09ShipPins,readVerifiedD09Expedition,type D09ExpeditionVerified} from '../src/shared/world-v4/space/d09-expedition-support.js';
 import {d09Pins} from '../src/shared/world-v4/space/d09-hatch-geometry.js';
 import {d07ServiceRoutePin,readVerifiedD07ServiceRoute} from '../src/shared/world-v4/space/d07-service-route-support.js';
 import {d07NativeLowerManifestPin,d07NativeLowerPin,readVerifiedD07Candidate} from '../src/shared/world-v4/space/d07-verified-candidate.js';
@@ -88,6 +88,8 @@ const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 const nativeD07Candidate=process.env.UW4_NATIVE_D07_CANDIDATE==='on';
 const nativeD07ServiceCandidate=process.env.UW4_NATIVE_D07_SERVICE_CANDIDATE==='on';
 const nativeD09ExpeditionCandidate=process.env.UW4_NATIVE_D09_EXPEDITION_CANDIDATE==='on';
+const nativeD09FleetCandidate=process.env.UW4_NATIVE_D09_FLEET_CANDIDATE==='on';
+if(nativeD09FleetCandidate&&!nativeD09ExpeditionCandidate)throw Error('Native D09 fleet requires isolated expedition candidate');
 if(nativeD09ExpeditionCandidate&&!nativeD07ServiceCandidate)throw Error('Native D09 expedition requires isolated service candidate');
 if(nativeD07ServiceCandidate&&!nativeD07Candidate)throw Error('Native D07 service requires isolated canonical candidate');
 if(nativeD07Candidate&&(preparationOnly||!isolatedPreviewGuestCookie||process.env.UW4_MOUNTED_RELEASE!=='on'||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'))throw Error('Native D07 candidate requires isolated mounted preview QA');
@@ -179,7 +181,8 @@ const media: Record<string, string> = {
 const roomManifest=!preparationOnly&&modelsRoot?parseOriginalWeiyangRooms(exactPinnedJson(await readFile(resolve(modelsRoot,originalWeiyangRoomsPin.uri.slice('/models/'.length))),originalWeiyangRoomsPin.sha256,originalWeiyangRoomsPin.bytes)):undefined;
 const nativeD07Resources=nativeD07Candidate?await readVerifiedD07Candidate(async name=>Uint8Array.from(await readFile(resolve(projectRoot,name.startsWith('/models/')?'public'+name:name))).buffer):undefined;
 const nativeD07ServiceResources=nativeD07ServiceCandidate?await readVerifiedD07ServiceRoute(async name=>Uint8Array.from(await readFile(resolve(projectRoot,name.startsWith('/models/')?'public'+name:name))).buffer):undefined;
-const nativeD09ExpeditionResources=nativeD09ExpeditionCandidate?await readVerifiedD09Expedition(async name=>Uint8Array.from(await readFile(resolve(projectRoot,name.startsWith('/models/')?'public'+name:name))).buffer):undefined;
+let activeFleetSource:D09ExpeditionVerified|undefined;
+const nativeD09ExpeditionResources=nativeD09ExpeditionCandidate&&!nativeD09FleetCandidate?await readVerifiedD09Expedition(async name=>Uint8Array.from(await readFile(resolve(projectRoot,name.startsWith('/models/')?'public'+name:name))).buffer):undefined;
 const expeditionVisualPins=nativeD09ExpeditionResources?.resources.flatMap(p=>p.uri?[{uri:p.uri,bytes:p.bytes,sha256:p.sha256}]:[])??[];
 const serviceVisualPins=nativeD07ServiceResources?.resources.flatMap(p=>p.uri?[{uri:p.uri,bytes:p.bytes,sha256:p.sha256}]:[])??[];
 const nativeD07VisualPins=nativeD07Resources?[d07NativeLowerPin,...Object.values(d07JointPins),
@@ -218,7 +221,8 @@ const server = await startPresence((req, res) => {
     if(!nativeD07Candidate){res.writeHead(404).end();return;}
     const sourcePath=pathname.slice('/__uw4/native-d07-source/'.length);
     const servicePins=nativeD07ServiceResources?[d07ServiceRoutePin,...nativeD07ServiceResources.collisionPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
-    const expeditionPins=nativeD09ExpeditionResources?[d09ExpeditionPin,d09Pins.variant,d09Pins.registry,d09Pins.receipt,...[d09Pins.leaf,d09Pins.mount].map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256})),...nativeD09ExpeditionResources.meshPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
+    const selectedD09=activeFleetSource??nativeD09ExpeditionResources;
+    const expeditionPins=selectedD09?[nativeD09FleetCandidate?d09ShipPins[selectedD09.ship]:d09ExpeditionPin,d09Pins.variant,d09Pins.registry,d09Pins.receipt,...[d09Pins.leaf,d09Pins.mount].map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256})),...selectedD09.meshPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
     const pins=[...servicePins,...expeditionPins,d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
     const pin=pins.find(p=>p.path===sourcePath);if(!pin){res.writeHead(404).end();return;}
     void readFile(resolve(projectRoot,pin.path)).then(bytes=>{
@@ -282,7 +286,7 @@ const server = await startPresence((req, res) => {
   // Serve only the declared exact Cosmos assets; mine assets use the shared west pin reader above.
   // A static pin grants neither movement nor entry.
   if(tourRoute&&pathname===originalTourRoutePin.uri){res.writeHead(200,{'content-type':'application/json','content-length':tourRoute.length,'cache-control':'no-cache'}).end(req.method==='HEAD'?undefined:tourRoute);return;}
-  const exactPackagePin=!preparationOnly&&mountPins.find(asset=>asset.uri===pathname);
+  const exactPackagePin=!preparationOnly&&(mountPins.find(asset=>asset.uri===pathname)??activeFleetSource?.resources.find(asset=>asset.uri===pathname));
   if(exactPackagePin&&modelsRoot){
     // The runtime image keeps reviewed models separate from bundled web JS.
     void realpath(resolve(modelsRoot,pathname.slice('/models/'.length))).then(async file=>{
@@ -329,7 +333,7 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate,nativeD09FleetCandidate,nativeD09FleetSource:source=>{activeFleetSource=source;}});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }

@@ -111,6 +111,15 @@ export function d07ServiceLeafTransform(v:D07ServiceVerified,id:string,step:numb
  const l=v?.leaves.get(id);if(!v?.[brand]||!l)return;
  const p=leafPose(l.pose,step);return {position:p.position,rotation:l.pose.rotation};
 }
-export function d07ServiceRegion(p:{east:number;north:number;height:number}){
- return [p.east,p.north,p.height].every(finite)&&Math.abs(p.height+6)<=.045&&Math.abs(p.east-256)<=4.3&&p.north>=319&&p.north<=425;
+/** This is a selection envelope, not a floor grant. The original port
+ * spine polygon is E184..328/N419..425; only the surveyed berth-center
+ * corridor E201.55..310.45/N421.7..422.5 is added for fleet opt-in. Every
+ * foot still passes the original full-capsule source polygon and blockers. */
+export function d07FleetSpineRegion(p:{east:number;north:number;height:number}){
+ return [p.east,p.north,p.height].every(finite)&&Math.abs(p.height+6)<=.045&&
+  p.east>=201.55&&p.east<=310.45&&p.north>=421.7&&p.north<=422.5;
+}
+export function d07ServiceRegion(p:{east:number;north:number;height:number},fullPortSpine=false){
+ return [p.east,p.north,p.height].every(finite)&&Math.abs(p.height+6)<=.045&&
+  (Math.abs(p.east-256)<=4.3&&p.north>=319&&p.north<=(fullPortSpine?422.5:425)||fullPortSpine&&d07FleetSpineRegion(p));
 }

@@ -12,9 +12,9 @@ type Foot={east:number;north:number;height:number};
 type Geometry=Pick<ReturnType<typeof createD07SourceHost>,'stand'|'step'>;
 type Receipt={principal:string;domainRevision:number;sealedRevision:number};
 const good=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
-export function composeD09ShipGeometry(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,service:Geometry,readStep:()=>number):Geometry{
+export function composeD09ShipGeometry(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,service:Geometry,readStep:()=>number,branchOnly=false):Geometry{
  // Keep the current service floor and outer pressure leaf as owner up to E260.3.
- const region=(p:Foot)=>(v.centerE>256?p.east>260.3:p.east<251.7)&&d09ExpeditionRegion(v,p);
+ const region=(p:Foot)=>(branchOnly?p.north>422.5&&Math.abs(p.east-v.centerE)<=1.5:v.centerE>256?p.east>260.3:p.east<251.7)&&d09ExpeditionRegion(v,p);
  function stand(p:Foot){
   if(!good(p))return null;if(!region(p))return service.stand(p);
   const f=d09ExpeditionFloor(v,s,p.east,p.north,p.height,.22,.28);
@@ -34,14 +34,14 @@ export function composeD09ShipGeometry(v:D09ExpeditionVerified,h:D09Verified,s:D
  }
  return {stand,step};
 }
-type Host=Readonly<{mounted:(ship:D09Ship)=>boolean;released?:ReadonlySet<D09Ship>;context:(id:string)=>D07Contact|undefined;now:()=>number;bodies:()=>readonly D07Body[];
+type Host=Readonly<{mounted:(ship:D09Ship)=>boolean;branchOnly?:boolean;released?:ReadonlySet<D09Ship>;context:(id:string)=>D07Contact|undefined;now:()=>number;bodies:()=>readonly D07Body[];
  sealedCanonical:(id:string,revision:number)=>Receipt|undefined;sealedService:(c:D07Contact)=>Receipt|undefined;
  originalDockAllowed:(c:D07Contact,ship:D09Ship)=>boolean;durableReturnFoot?:(id:string)=>Readonly<{domain:string;revision:number;foot?:Foot}>|undefined;yaw:(id:string)=>number|undefined}>;
 export function createMountedD09ShipCandidate(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,service:Geometry,host:Host){
  const selected=v.ship;
  const released=()=>host.released?.has(selected)===true&&host.mounted(selected);
  let r:ReturnType<typeof createD09HatchCandidate>;
- const staged=composeD09ShipGeometry(v,h,s,service,()=>r?.snapshot(selected)?.step??0);
+ const staged=composeD09ShipGeometry(v,h,s,service,()=>r?.snapshot(selected)?.step??0,host.branchOnly===true);
  const geometry:Geometry={stand:p=>released()?staged.stand(p):service.stand(p),step:(a,b,o)=>released()?staged.step(a,b,o):service.step(a,b,o)};
  const plane=d09HatchPose(selected,0).leaf.position[1];
  const atHatch=(c:D07Contact)=>{
@@ -78,7 +78,7 @@ export function createMountedD09ShipCandidate(v:D09ExpeditionVerified,h:D09Verif
   // Unless the future port has a separately owned spine, retain V/S
   // while ANY visitor still stands in this source-owned branch.
   return r.snapshot(selected)?.phase==='closed'&&host.bodies().every(b=>
-    !(d09ExpeditionRegion(v,b)&&(v.centerE>256?b.east+b.radius>260.3:b.east-b.radius<251.7)));
+    !(d09ExpeditionRegion(v,b)&&(host.branchOnly===true?b.north+b.radius>422.5&&Math.abs(b.east-v.centerE)<=1.5+b.radius:v.centerE>256?b.east+b.radius>260.3:b.east-b.radius<251.7)));
  }
  return {selected,geometry,packet,action:(id:string,rev:number,intent:unknown)=>r.action(id,rev,intent),tick:()=>r.tick(selected),disconnect:r.disconnect,permitsStep,snapshot:()=>r.snapshot(selected),canRetire};
 }
