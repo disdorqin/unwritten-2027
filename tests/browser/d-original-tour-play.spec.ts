@@ -112,9 +112,9 @@ test('natural original train timetable accepts protected board, ride and exit',a
     console.log('ORIGINAL_RAIL_RETURN_STAGE '+JSON.stringify({stage,actions:evidence.actions,errors:evidence.errors.length,http:evidence.http.length}));
    };
    await checkpoint('authentic memorial foot, awaiting natural train');
-   await expect.poll(async()=>{const p=await read();return p?.offer==='board'&&p.stoppedAt==='memorial';},
+   await expect.poll(async()=>{const p=await read();return p?.offer==='board'&&source.clockAt(p.clock).currentStop?.id==='memorial';},
     {timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(true);
-   await expect(button).toContainText('纪念馆站');
+   await expect(button).toContainText('E · 乘巡游列车');
    await page.keyboard.press('e');
    await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.rideId&&p.locked);},{timeout:8000}).toBe(true);
    evidence.board=await read();
