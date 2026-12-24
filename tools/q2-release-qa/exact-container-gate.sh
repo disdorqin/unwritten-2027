@@ -28,6 +28,7 @@ for mode in off on; do
  [[ $(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$cid") == "$sha" ]]
  docker exec "$cid" node -e 'if(process.versions.node!=="22.22.0"||process.getuid()===0) process.exit(1);console.log(process.version,process.getuid())'
  docker exec "$cid" node tools/verify-v4-package.mjs --image
+ if [[ $mode == off ]]; then docker exec "$cid" node --import tsx tools/verify-native-space-candidates.mjs; fi
  printf 'PASS mode=%s SHA=%s image=%s\n' "$mode" "$sha" "$iid"
  clean; cid=
 done

@@ -1,0 +1,10 @@
+// Byte/selection check only. Does not mount a candidate or grant travel.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {readVerifiedD07Candidate} from '../src/shared/world-v4/space/d07-verified-candidate.ts';
+import {readVerifiedD09Candidate,d09Ships} from '../src/shared/world-v4/space/d09-hatch-geometry.ts';
+const read=async p=>Uint8Array.from(await readFile(p.startsWith('/models/')?'public'+p:p)).buffer;
+const d07=await readVerifiedD07Candidate(read),d09=await readVerifiedD09Candidate(read);
+assert.equal(d07.service.length,2);assert.equal(d09Ships.length,4);
+assert(d07.parts.left.length&&d07.parts.right.length&&d09.leaf.length&&d09.mount.length);
+console.log(JSON.stringify({d07:{parts:Object.keys(d07.parts).length,service:d07.service.length},d09:{ships:d09Ships.length},scope:'exact candidate-only V/S package, no mounted gameplay or production grant'}));

@@ -27,6 +27,11 @@ COPY assets-source/world-v4/sky/functional-islands-v1/ ./assets-source/world-v4/
 COPY assets-source/world-v4/sky/ecology-v1/body-support.json assets-source/world-v4/sky/ecology-v1/glass-support.json ./assets-source/world-v4/sky/ecology-v1/
 COPY src/client/engine/world/original-sky-academy-intake.ts src/client/engine/world/original-upper-dock-visual-pins.json ./src/client/engine/world/
 COPY assets-source/world-v4/space/d19-landing-kit/variant.json ./assets-source/world-v4/space/d19-landing-kit/
+# Candidate D07/D09 exact source resources; packaging does not enable mount.
+COPY assets-source/world-v4/space/d07-joint-leaves/ ./assets-source/world-v4/space/d07-joint-leaves/
+COPY assets-source/world-v4/space/d09-hatch-mount/ ./assets-source/world-v4/space/d09-hatch-mount/
+COPY assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json assets-source/world-v4/review-d6-pre/d09-four-ship-receipt.json assets-source/world-v4/review-d6-pre/registry-candidate.json ./assets-source/world-v4/review-d6-pre/
+COPY assets-source/world-v4/space/weiyang-expedition-r3/r4-joint-frames.json assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json ./assets-source/world-v4/space/weiyang-expedition-r3/
 COPY public/models/ ./public/models/
 COPY public/images/goal-world/ ./public/images/goal-world/
 COPY public/licenses/ ./public/licenses/
@@ -39,7 +44,7 @@ COPY src/client/ ./src/client/
 RUN node --input-type=module -e 'import {build} from "vite"; await build({publicDir:false,build:{rollupOptions:{input:"v4-slice.html"}}})'
 
 FROM authority
-COPY tools/verify-v4-package.mjs ./tools/
+COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs ./tools/
 COPY src/client/engine/world/original-upper-cabin-visual-pins.json ./src/client/engine/world/
 COPY src/client/engine/world/cosmos-runtime-artifacts.generated.json ./src/client/engine/world/
 COPY src/client/engine/world/original-town-birth-forest-cells-pin.json ./src/client/engine/world/

@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {SupportIndex} from '../../../src/client/engine/physics/support';
+import {loadOriginalWeiyangRooms} from '../../../src/client/engine/world/original-weiyang-rooms';
+import {readVerifiedD07Candidate,d07NativeApproachCandidate,d07NativeLowerPin,createD07CandidatePresentation} from '../../../src/client/engine/world/d07-native-approach-candidate';
+const read=async(name:string)=>Uint8Array.from(await readFile(name.startsWith('/models/')?'public'+name.split('?')[0]:name)).buffer;
+test('verified native D07 candidate atomically selects exact lower V and shared S, never mutates ordinary default ring',async()=>{
+ const base=await loadOriginalWeiyangRooms({fetchBytes:read}),v=await readVerifiedD07Candidate(read);
+ const roots=new Map<string,{setLocalPosition(...x:number[]):void;setLocalRotation(...x:number[]):void}>();
+ const transforms:any={};
+ for(const name of ['df2-joint-left','df2-joint-right'])roots.set(name,{setLocalPosition:(...x)=>{transforms[name]={...transforms[name],position:x};},setLocalRotation:(...x)=>{transforms[name]={...transforms[name],rotation:x};}});
+ const motion=createD07CandidatePresentation(name=>roots.get(name),7);
+ const selected=d07NativeApproachCandidate(base,v,motion.pair);
+ const id='original-weiyang-ring-lower';
+ const old=base.registry.chunks.find(c=>c.chunkId===id)!,next=selected.registry.chunks.find(c=>c.chunkId===id)!;
+ assert.notEqual(old.assets![0].visual.lods[0].uri,d07NativeLowerPin.uri);
+ assert.equal(next.assets![0].visual.lods[0].sha256,d07NativeLowerPin.sha256);
+ assert.equal(next.instances.length,old.instances.length+6);
+ assert(next.instances.some(x=>x.instanceId==='df2-joint-left'&&x.chunkId===id));
+ assert(!next.instances.some(x=>x.instanceId==='r4-canonical-cap'));
+ assert.deepEqual(base.registry.chunks.filter(c=>c.chunkId!==id),selected.registry.chunks.filter(c=>c.chunkId!==id));
+ const s=selected.sourceGridSurfaces.get(id)!;
+ const q={east:256,north:296.42,standH:-6,radius:.28,bodyHeight:1.8};
+ assert(s.blocksBody!(q),'closed source presentation is collision closed');
+ assert(motion.apply({domain:'weiyang-hub',domainRevision:7,revision:1,left:20,right:20}));
+ assert(!s.blocksBody!(q),'committed authority V/S pair opens');
+ for(const k of ['df2-joint-left','df2-joint-right']){const a=transforms[k].rotation;assert(Math.abs(a[1]-Math.SQRT1_2)<1e-9&&Math.abs(a[0])<1e-9&&Math.abs(a[2])<1e-9,'world height-axis yaw must appear as render Y, not a tilted door');}
+ assert(Math.abs(s.walkSupport!({...q,maxStep:.03})!-(-6.015+.015*(296.42-295.88)/.94))<1e-9);
+ assert.equal(s.walkSupport!({...q,north:319.5,maxStep:.03}),-6);
+ const index=new SupportIndex(),release=index.registerSurface(s);try{const h=index.queryAuthoredWalk({...q,north:296.0,maxStep:.03,domainId:'weiyang-hub'});assert(typeof h==='number'&&Math.abs(h+6)<.016,'actual index bounds must admit the threshold ramp');}finally{release();}
+ assert(!motion.apply({domain:'weiyang-hub',domainRevision:7,revision:1,left:0,right:0}));
+ assert(!motion.apply({domain:'weiyang-hub',domainRevision:8,revision:2,left:0,right:0}));
+ assert(!motion.apply({domain:'weiyang-hub',domainRevision:7,revision:2,left:99,right:0}));
+ roots.delete('df2-joint-right');
+ assert(!motion.apply({domain:'weiyang-hub',domainRevision:7,revision:2,left:20,right:19}));
+ assert.deepEqual(motion.pair(),{left:20,right:20});
+ assert.equal(motion.revision(),1);
+ await assert.rejects(readVerifiedD07Candidate(async path=>path.endsWith('left-collision.json')?new Uint8Array(1214).buffer:read(path)),/exact resource mismatch/);
+});

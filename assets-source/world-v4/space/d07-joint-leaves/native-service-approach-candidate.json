@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "source": {
+    "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3--1-0--6.chunk.json",
+    "bytes": 5202,
+    "sha256": "7f4ac94d0c05953943ac99806a50f5a91cd204406a2e512b784bfd3e5872746b"
+  },
+  "excluded": {
+    "instanceId": "r4-canonical-cap",
+    "assetId": "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap"
+  },
+  "assets": [
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-lower-approach",
+      "visual": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb",
+          "byteLength": 24636,
+          "sha256": "a85d02639951e7f468892a55915b8e6ac1243b154167b3c6f5b669d9b855f6ae"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb",
+          "byteLength": 5048,
+          "sha256": "aa8a4c02a40c72679bfbd3daddd1b0ab37988bed3edb6d00862c1d912155cf97"
+        }
+      ],
+      "textures": [],
+      "sidecar": {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+        "bytes": 14273,
+        "sha256": "5cae9506a4bcc7fc0835b5ddd672daa035a5d3029c3efe37aa5d596a82684f7d"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+      "visual": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+          "byteLength": 16868,
+          "sha256": "97bb78af1ab347b78e66521cdcff98bfa9a384d4074b5b5a22e81fc5c6d3b559"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
+          "byteLength": 5492,
+          "sha256": "15289fc23035fb370249074c49e37f992a3fa747b503197d2570534c32660bf5"
+        }
+      ],
+      "textures": [
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "bytes": 11537,
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524"
+        }
+      ],
+      "sidecar": {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json",
+        "bytes": 1430,
+        "sha256": "ecbcfb187b251189d54515dac13d1627e55549119261f24d44b0678e152025e8"
+      }
+    }
+  ],
+  "selection": {
+    "schemaVersion": 1,
+    "chunkId": "weiyang-expedition-r3--1-0--6",
+    "domainId": "candidate-weiyang-service",
+    "bounds": {
+      "min": [
+        -47.35,
+        -4.15,
+        -6.3
+      ],
+      "max": [
+        -24,
+        4.15,
+        -2.4
+      ]
+    },
+    "assets": [
+      {
+        "schemaVersion": 1,
+        "assetId": "uw.space.weiyang-expedition-r3.r4-lower-approach",
+        "owner": "D",
+        "revision": "81a1c592fd50bc43",
+        "kind": "repeated-static",
+        "source": {
+          "path": "D authored",
+          "licenseId": "Project-authored",
+          "sourceRevision": "weiyang-expedition-r3"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb"
+            },
+            {
+              "level": 1,
+              "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              0,
+              -2.2,
+              -0.3
+            ],
+            "max": [
+              20.2,
+              2.2,
+              3.6
+            ]
+          },
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      {
+        "schemaVersion": 1,
+        "assetId": "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+        "owner": "D",
+        "revision": "14a3edd2c073f78e",
+        "kind": "repeated-static",
+        "source": {
+          "path": "D authored",
+          "licenseId": "Project-authored",
+          "sourceRevision": "weiyang-expedition-r3"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb"
+            },
+            {
+              "level": 1,
+              "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              0,
+              -4.15,
+              -0.3
+            ],
+            "max": [
+              3.11,
+              4.15,
+              3.6
+            ]
+          },
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      }
+    ],
+    "instances": [
+      {
+        "instanceId": "r4-west-vestibule--6",
+        "assetId": "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+        "domainId": "candidate-weiyang-service",
+        "chunkId": "weiyang-expedition-r3--1-0--6",
+        "transform": {
+          "position": [
+            -24,
+            0,
+            -6
+          ],
+          "rotation": [
+            0,
+            1,
+            0,
+            6.123233995736766e-17
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceId": "r4-lower-approach",
+        "assetId": "uw.space.weiyang-expedition-r3.r4-lower-approach",
+        "domainId": "candidate-weiyang-service",
+        "chunkId": "weiyang-expedition-r3--1-0--6",
+        "transform": {
+          "position": [
+            -27,
+            0,
+            -6
+          ],
+          "rotation": [
+            0,
+            1,
+            0,
+            6.123233995736766e-17
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "scope": "exact service lower approach V/S subset; no Tremor selection changes or mounted domain/portal grant"
+}

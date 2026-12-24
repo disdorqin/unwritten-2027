@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "source": {
+    "uri": "/models/world-v4/weiyang/original-ring-v1/lower.glb",
+    "bytes": 254164,
+    "sha256": "2e24951f097bec7f1bcefad3752bf1e5b0a1ee024325006be21292d47d80ea59"
+  },
+  "review": {
+    "path": "assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json",
+    "sha256": "2e52036e3633544bf00d04033a41b2944cf339d58cd8171db853438c8f77e8b5"
+  },
+  "derived": {
+    "uri": "/models/world-v4/weiyang/original-ring-d07-candidate-r1/lower.glb",
+    "bytes": 254156,
+    "sha256": "68646733445f984ea2f1b6221cdec5fc4aee84ca55415f87356da458106244e2"
+  },
+  "excludedNodeRefs": [
+    10,
+    81
+  ],
+  "excludedName": "weiyang-lower-sealed-outer-bulkhead",
+  "unchangedBinSha256": "af96a7189d27a870b9dca8120afa295936d336beee6321bc1740013d29c9fee8",
+  "sourceReachableNodes": 154,
+  "derivedReachableNodes": 152,
+  "scope": "canonical lower ring V only; original stiles and all other reachable geometry retained; no service cap removal, support, pressure, occupancy, mount or travel permission"
+}
