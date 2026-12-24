@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   base64ToArrayBuffer, base64ToBytes, buildPollBody, bytesToBase64, encodePollEvent,
-  parsePollMessages, pollSampleIntervalSeconds, pushPollEvent, requeuePollEvents,
+  parsePollMessages, pollSampleIntervalSeconds, fastInteriorPollMotion, pushPollEvent, requeuePollEvents,
 } from '../tools/voxel-tavern/town-blockout/town-presence-poll.ts';
 
 test('poll fallback reports state at 2 Hz (0.5 s sample interval)', () => {
@@ -70,4 +70,14 @@ test('requeuePollEvents restores failed events at the head in order', () => {
   requeuePollEvents(big, ['failed-1', 'failed-2', 'failed-3']);
   assert.equal(big.length, 128);
   assert.deepEqual(big.slice(0, 3), ['failed-1', 'failed-2', 'failed-3']);
+});
+
+test('only persistent client-led underground fallback uses short moving samples',()=>{
+  assert.equal(fastInteriorPollMotion('underground/mine',true,true),true);
+  assert.equal(fastInteriorPollMotion('underground/mine-2',true,true),true);
+  assert.equal(fastInteriorPollMotion('town',true,true),false);
+  assert.equal(fastInteriorPollMotion('summit',true,true),false);
+  assert.equal(fastInteriorPollMotion('underground/mine',false,true),false);
+  assert.equal(fastInteriorPollMotion('underground/mine',true,false),false);
+  assert.equal(pollSampleIntervalSeconds,0.5);
 });

@@ -37,7 +37,7 @@ import {readOriginalCreatures,readMineSnowState,type MineSnowState,type Original
 import { createPersistentGuestHandshake } from '../../../../tools/voxel-tavern/town-blockout/persistent-guest-handshake';
 import {
   POLL_JOIN_URL, POLL_LEAVE_URL, POLL_URL, base64ToArrayBuffer, buildPollBody, parsePollMessages,
-  pollIntervalMs, pollSampleIntervalSeconds, pushPollEvent, requeuePollEvents, retryablePollEvents,
+  pollIntervalMs, pollSampleIntervalSeconds, fastInteriorPollMotion, pushPollEvent, requeuePollEvents, retryablePollEvents,
 } from '../../../../tools/voxel-tavern/town-blockout/town-presence-poll';
 import {
   presenceRecordBytes, presenceMaxVisible, pushPresenceSample, samplePresencePose,
@@ -298,7 +298,7 @@ export class FormalPresenceClient {
 
   private poll: {
     session: string; timer: ReturnType<typeof setInterval> | undefined; inFlight: boolean;
-    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer;
+    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer; lastFlushAt?:number;
   } | undefined;
   private pollRetryTimer: ReturnType<typeof setTimeout> | undefined;
   private receivingFrom: 'ws' | 'poll' = 'ws';
@@ -1088,7 +1088,8 @@ export class FormalPresenceClient {
     const active = this.socket;
     if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
-    const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
+    const fastPoll=this.poll&&fastInteriorPollMotion(this.domain,this.clientLed,this.guestHandshake.mode()==='persistent');
+    const interval = this.poll&&!fastPoll ? pollSampleIntervalSeconds : sampleInterval;
     if (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes) return false;
     // An empty idle tick reserved no wire bandwidth. Rephase the existing
     // WS slot on the first changed local sample, never <100ms after an
@@ -1135,6 +1136,13 @@ export class FormalPresenceClient {
     this.lastPosition = position;
     this.lastHeightYaw = heightYaw;
     this.lastPoseSentAt = this.now();
+    // Only changed, ordinary protected-interior footsteps trigger a bounded
+    // immediate HTTP exchange. A forced positional action still uses the
+    // ordered state-before-event queue, and a slow/stalled poll never bursts.
+    const channel=this.poll;
+    if(fastPoll&&channel&&!force&&changed&&!channel.inFlight&&channel.session&&
+       (channel.lastFlushAt===undefined||this.lastPoseSentAt-channel.lastFlushAt>=sampleInterval*1000-1))
+      void this.flushPoll(channel);
     return true;
   }
 
@@ -1296,7 +1304,7 @@ export class FormalPresenceClient {
 
   private async flushPoll(channel: NonNullable<FormalPresenceClient['poll']>): Promise<void> {
     if (channel.inFlight || this.poll !== channel || !channel.session) return;
-    channel.inFlight = true;
+    channel.inFlight = true;channel.lastFlushAt=this.now();
     const state = channel.pendingState;
     channel.pendingState = undefined;
     const events = channel.outEvents;

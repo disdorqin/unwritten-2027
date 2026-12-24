@@ -17,6 +17,12 @@ export const POLL_LEAVE_URL = '/presence/poll/leave';
 export const pollIntervalMs = POLL_INTERVAL_MS;
 /** 轮询下状态上报间隔（秒）：WS 为 0.1 s（10 Hz），备用通道降为 0.5 s（2 Hz）。 */
 export const pollSampleIntervalSeconds = POLL_INTERVAL_MS / 1000;
+/** Interior client-led footsteps need the original short ordered WS sampling
+ * cadence even on the HTTP fallback. Outdoor, legacy, and idle polling retain
+ * the original 2 Hz path. This never grants a server foot or changes collision. */
+export const fastInteriorPollMotion=(domain:string,clientLed:boolean,persistent:boolean)=>
+  clientLed&&persistent&&domain.startsWith('underground/');
+
 /** 待发事件队列上限（与 WS 侧雪球队列同量级）；超限丢最旧。 */
 export const pollEventQueueLimit = 128;
 
