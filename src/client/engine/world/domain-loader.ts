@@ -1285,6 +1285,13 @@ export class DomainLoader {
     if(!reservation)throw Error('scoped companion workset budget denied');
     return reservation;
   }
+  /** Exact scoped S-only lease; its native V is already part of the
+   * selected atomic workset. Never load the overlapping companion V. */
+  reserveScopedSupport(chunkId:string,pin:{uri:string;sha256:string;bytes:number}):WorksetReservation {
+    if(!this.slots.has(chunkId)||!this.worksetBudget||!/^\/models\/[a-zA-Z0-9_./-]+$/.test(pin.uri)||!/^[a-f0-9]{64}$/.test(pin.sha256)||!Number.isSafeInteger(pin.bytes)||pin.bytes<=0)throw Error('invalid scoped S-only pin');
+    const r=this.worksetBudget.reserve(chunkId,[{kind:'S',key:JSON.stringify(['encoded-scoped-support',pin.uri,pin.sha256]),bytes:pin.bytes}]);
+    if(!r)throw Error('scoped S-only budget denied');return r;
+  }
   /** A pinned visual-only companion shares the owner's normal V budget.
    * Its collision remains the already mounted source; no second S lease. */
   reserveScopedVisual(chunkId:string,pin:VerifiedVisualPin):WorksetReservation {
