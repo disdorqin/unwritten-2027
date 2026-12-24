@@ -16,7 +16,7 @@ type Bounds={west:number;east:number;south:number;north:number};
 const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
 const reverse=<T>(a:readonly T[])=>[...a].reverse();
 const button=(page:Page)=>page.locator('#scene-interact');
-async function press(page:Page,label:string|RegExp){await expect(button(page)).toContainText(label,{timeout:10000});await page.keyboard.press('e');}
+async function press(page:Page,label:string|RegExp){await expect(button(page)).toContainText(label,{timeout:10000});if(typeof label==='string'&&(label.startsWith('前往 ')||label==='进入晶洞'||label==='返回矿道'))await button(page).click();else await page.keyboard.press('e');}
 async function scope(page:Page,peer:number|null,domain?:string){
  const x=await readOriginalZodiac(page);expect(x.peer,'same ordinary peer').toBe(peer);if(domain)expect(x.domain).toBe(domain);return x;
 }
@@ -219,12 +219,12 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
   const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.presence;return {offers:p.undergroundDepartureOffers,trip:p.undergroundProtectedTrip,arrival:p.protectedArrival,locked:p.legacyTransportLocked};});
   const offer=async()=>(await read()).offers.find((o:any)=>o.kind===kind&&o.targetDomain===target)?.mode;
   await expect.poll(offer,{timeout:25000}).toMatch(/^(call|board)$/);
-  if(await offer()==='call')await press(page,'呼叫升降笼');
-  await expect.poll(offer,{timeout:60000}).toBe('board');await press(page,'乘坐升降笼');
+  if(await offer()==='call'){await expect(button(page)).toContainText('呼叫升降笼');await button(page).click();}
+  await expect.poll(offer,{timeout:60000}).toBe('board');await expect(button(page)).toContainText('乘坐升降笼');await button(page).click();
   const now=Date.now();
   await expect.poll(async()=>(await read()).trip?.kind,{timeout:20000}).toBe(kind);
   await expect.poll(async()=>{const r=await read();return r.locked&&r.arrival?.targetDomain===target&&r.arrival?.receipt?.kind===kind;},{timeout:60000}).toBe(true);
-  expect(Date.now()-now).toBeGreaterThanOrEqual(24500);await press(page,'确认受理抵达');
+  expect(Date.now()-now).toBeGreaterThanOrEqual(24500);await expect(button(page)).toContainText('确认受理抵达');await button(page).click();
   const landed=await waitDomain(page,peer,target,start.revision);expect(Math.abs(landed.pose.height-height)).toBeLessThan(.12);
  }
  async function crystalStone(peer:number|null,clearCrystalSnakes?:()=>Promise<void>){
