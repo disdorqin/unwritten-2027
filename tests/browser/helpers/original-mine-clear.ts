@@ -1,16 +1,45 @@
 /** Ordinary-input QA continuation, never a gameplay or inventory authority. */
 import type {Page} from '@playwright/test';
 import {expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {planOriginalPumpWalk} from './original-pump-walk';
 type P={east:number;north:number;height:number};
 type Actor=P&{id:string;hits:number;phase:string};
 type Group={id:string;closest:P;actorIds:string[]};
-type Plan={scope:string;groups:Group[];order:string[];actors:{id:string;species:string}[];routes:Record<string,{chain:P[];metres:number}>};
-type Options={page:Page;plan:Plan;walk:(p:P,tolerance:number)=>Promise<unknown>;start:'secondShaft'|'camp';mark?:(kind:string,data:unknown)=>Promise<unknown>|unknown;health?:()=>number|undefined;faceInput?:(yaw:number,pitch:number)=>Promise<void>};
+export type OriginalMineCombatPlan={scope:string;groups:Group[];order:string[];actors:{id:string;species:string}[];routes:Record<string,{chain:P[];metres:number}>};
+type Options={page:Page;plan?:OriginalMineCombatPlan;walk:(p:P,tolerance:number)=>Promise<unknown>;start:'secondShaft'|'camp';mark?:(kind:string,data:unknown)=>Promise<unknown>|unknown;health?:()=>number|undefined;faceInput?:(yaw:number,pitch:number)=>Promise<void>};
 const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
 const buttonId='#scene-interact';
+/** CPU-only original closed-gate S survey. Frozen bytes (no guest state):
+ * source a72e006fe008741a1a6da9beba3e84036234e7c8; surveyOriginalMineRoutes
+ * + compactSurveyChain, then exact shortest 16-group tour on its BFS tree.
+ * It is not a gameplay proof or a globally shortest physical route. */
+export const originalMineCombatPlanPin=Object.freeze({
+ sourceSha:'a72e006fe008741a1a6da9beba3e84036234e7c8',
+ sha256:'7dcb7de6d4ad9eccec9e93418a0d133708ba5c0e73acf4dc537065b2427493f6',
+ bytes:1662631,actors:28,groups:16,routes:342,reachable:117773
+});
+const sha=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex');
+function validatePlan(plan:OriginalMineCombatPlan){
+ if(sha(JSON.stringify(plan))!==originalMineCombatPlanPin.sha256||
+    plan.scope!=='original native closed-gate S only; never gameplay or grants'||
+    plan.actors.length!==originalMineCombatPlanPin.actors||plan.groups.length!==originalMineCombatPlanPin.groups||
+    Object.keys(plan.routes).length!==originalMineCombatPlanPin.routes||
+    new Set(plan.actors.map(a=>a.id)).size!==28||new Set(plan.groups.map(g=>g.id)).size!==16||
+    plan.order.length!==18||plan.order[0]!=='secondShaft'||plan.order.at(-1)!=='crystalWinch')
+  throw Error('original closed-gate mine QA source plan pin mismatch');
+ return plan;
+}
+/** Repository pin is the default. An explicit old isolated TEMP path is
+ * compatible only if its exact bytes match; no new routes are calculated. */
+export function readOriginalMineCombatPlan(path?:string):OriginalMineCombatPlan{
+ const bytes=readFileSync(path??new URL('./original-mine-combat-plan.json',import.meta.url));
+ if(bytes.byteLength!==originalMineCombatPlanPin.bytes||sha(bytes)!==originalMineCombatPlanPin.sha256)throw Error('original mine plan byte pin mismatch');
+ return validatePlan(JSON.parse(bytes.toString('utf8')));
+}
 export async function clearOriginalMineForWinch(o:Options){
- const {page,plan,walk}=o,button=page.locator(buttonId);
+ const {page,walk}=o,plan=o.plan?validatePlan(o.plan):readOriginalMineCombatPlan(),button=page.locator(buttonId);
  if(plan.scope!=='original native closed-gate S only; never gameplay or grants'||plan.actors.length!==28||plan.groups.length!==16)throw Error('exact source survey required');
  const mark=(kind:string,data:unknown)=>o.mark?.(kind,data);
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice,p=s.presence;
