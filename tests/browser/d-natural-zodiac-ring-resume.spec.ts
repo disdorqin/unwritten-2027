@@ -42,22 +42,35 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  const durableRing=async()=>{const s=JSON.parse(await readFile(join(ledger,'zodiac-star-stones-v1.json'),'utf8'));return {installed:s.stones.filter((a:any)=>a.phase==='in-ring').map((a:any)=>String(a.id)).sort(),held:s.stones.filter((a:any)=>a.phase==='carried').map((a:any)=>String(a.id)),goatRevealed:s.goatRevealed};};
  const original=await inventory(),ringBefore=await durableRing();expect(original.navigationReceipt).toBeTruthy();expect(original.cores?.stardust).toBeGreaterThanOrEqual(4);expect(Number(original.fragments?.['ice-crystal-shard']??0)+Number(original.storedIce??0)).toBeGreaterThanOrEqual(2);expect(ringBefore.installed).toContain('dog');expect(ringBefore.held).toEqual([]);
  await context.addCookies([{name:cookie.name,value:cookie.value,domain:'127.0.0.1',path:'/',secure:true,httpOnly:true,sameSite:'Strict'}]);
- let sequence=0,activeWs=0,heldWs=0,carrying=false,lost=false,peer:number|null=null,heldId:string|undefined,heldRing=-1,heldTransport:'ws'|'poll'|undefined;
+ let sequence=0,activeWs=0,heldWs=0,carrying=false,lost=false,peer:number|null=null,heldId:string|undefined,heldRing=-1,heldTransport:'ws'|'poll'|undefined,pollSession='',heldPollSession='',pollObserved=0,heldPollStart=0,observedRing=-1;
  const out:any={scope:'same actual isolated ordinary guest; no fake pose, state, authority or time',requested,ringBefore,steps:[],pending:[],errors:[],http:[],legs:[],transport:[]};
  const save=()=>writeFile(join(dir,'natural-zodiac-ring-resume.json'),JSON.stringify(out,null,2));
  function observeCarrier(value:unknown,transport:'ws'|'poll',socket=0){
   let m:any;try{m=typeof value==='string'?JSON.parse(value):value;}catch{return;}
   if(m?.kind!=='zodiac-star-runtime'||!Array.isArray(m.state?.carried))return;
-  const v=m.state,id=v.carried[0]?.id;
+  const v=m.state,id=v.carried[0]?.id;if(!Number.isSafeInteger(v.ringCount)||v.ringCount<observedRing)return;observedRing=Math.max(observedRing,v.ringCount);
   if(id&&typeof id==='string'){
-   if(!carrying){carrying=true;heldId=id;heldRing=v.ringCount;heldTransport=transport;heldWs=socket;}
-   else if(id!==heldId||transport!==heldTransport||transport==='ws'&&socket!==heldWs)lost=true;
+   if(!carrying){carrying=true;heldId=id;heldRing=v.ringCount;heldTransport=transport;heldWs=socket;heldPollSession=transport==='poll'?pollSession:'';heldPollStart=pollObserved;if(transport==='poll'&&!heldPollSession)lost=true;}
+   else if(id!==heldId||transport!==heldTransport||transport==='ws'&&socket!==heldWs||transport==='poll'&&pollSession!==heldPollSession)lost=true;
   }else if(carrying){
-   if(v.ringCount===heldRing+1&&v.stones?.some((s:any)=>s.id===heldId&&s.phase==='ring')){carrying=false;heldId=undefined;heldTransport=undefined;heldWs=0;}
+   if(v.ringCount===heldRing+1&&v.stones?.some((s:any)=>s.id===heldId&&s.phase==='ring')){
+    out.transport.push({kind:'real-carrier-continuity',id:heldId,peer,transport:heldTransport,socket:heldTransport==='ws'?heldWs:undefined,pollRequests:heldTransport==='poll'?pollObserved-heldPollStart:undefined,closedOrReplaced:lost,ringCount:v.ringCount});
+    carrying=false;heldId=undefined;heldTransport=undefined;heldWs=0;heldPollSession='';
+   }
    else if(v.stones?.some((s:any)=>s.id===heldId&&s.phase==='dropped'))lost=true;
   }
  }
  page.on('websocket',ws=>{if(!new URL(ws.url()).pathname.startsWith('/presence'))return;const n=++sequence;if(carrying&&heldWs!==0&&heldWs!==n)lost=true;activeWs=n;ws.on('close',()=>{if(carrying&&heldWs===n)lost=true;});ws.on('framereceived',({payload})=>{if(typeof payload==='string')observeCarrier(payload,'ws',n);});});
+ // Like the accepted dog carrier witness: the same authenticated poll
+ // session, not just its potentially reused numeric peer ID. Hash in memory
+ // only; neither raw session nor its digest is ever written to evidence.
+ page.on('request',r=>{
+  const path=new URL(r.url()).pathname;
+  if(path==='/presence/poll/join'||path==='/presence/poll/leave'){if(carrying&&heldTransport==='poll')lost=true;return;}
+  if(path!=='/presence/poll')return;const session=r.headers()['x-presence-session'];if(!session)return;
+  const h=createHash('sha256').update(session).digest('hex');if(carrying&&heldTransport==='poll'&&h!==heldPollSession)lost=true;
+  pollSession=h;pollObserved++;
+ });
  page.on('pageerror',e=>out.errors.push(String(e)));
  page.on('response',async r=>{
   if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push({status:r.status(),path:new URL(r.url()).pathname});
@@ -104,7 +117,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  async function toFirstMine(){await westFromOffice();await routes.rideMine('return-shaft',mine,anchors['underground/mine'].height);await settled(mine);for(const p of [...way].reverse().slice(1))await walk(p,.14);await firstMinePath((await check()).pose,originalMineCamp);}
  async function fromFirstMine(){await firstMinePath((await check()).pose,way[0]!);for(const p of way.slice(1))await walk(p,.14);await routes.rideMine('return-shaft','west',anchors.west.height);await settled('west');await westToOffice();}
  async function railRide(from:string,to:string){const source=rail.stops.find(s=>s.id===from)!,cycle=rail.clockAt(Date.now()).cycleSeconds;await expect.poll(async()=>{const p=await check();return p.tour==='board'&&rail.clockAt(p.clock).currentStop?.id===source.id;},{timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(true);await expect(button).toContainText('乘巡游列车');await page.keyboard.press('e');await expect.poll(async()=>!!(await check()).rideId,{timeout:10000}).toBe(true);await expect.poll(async()=>(await check()).stop,{timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(to);await expect(button).toContainText('到站下火车');await page.keyboard.press('e');await expect.poll(async()=>{const p=await check();return p.ready&&p.pose.grounded&&!p.rideId;},{timeout:45000}).toBe(true);await activate();}
- async function returnIce(){const ice=rail.stops.find(s=>s.id==='ice-castle')!;await walk(land(478.05,72,12.12));await walk(land(461,72,12.12));for(const [e,n]of [...iceTrail].reverse())await walk(land(e,n),.14);await routes.short(land(ice.east,ice.north,ice.ground),.25);await railRide(ice.id,'plaza');}
+ async function returnIce(){const ice=rail.stops.find(s=>s.id==='ice-castle')!;await walk(land(478.05,72,12.12));await walk(land(461,72,12.12));for(const [e,n]of [...iceTrail].reverse())await walk(land(e,n),.14);await routes.short(land(ice.east,ice.north,ice.ground),.25);await railRide(ice.id,'plaza');for(const p of [...guide.plazaSpawnToStation].reverse())await walk(p,p.east>259&&p.east<272&&p.north<177?.105:.22);}
  async function portal(target:string){const x=await check();await expect(button).toContainText('前往 '+target,{timeout:25000});await button.click();await settled(target,x.rev+1);}
  async function returnCity(){const x=(await check()).pose;const local=await import('../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract');const a=local.r30LayerLocal(r30DeepFrames.minus165,x);
   await routes.short(at('minus165',a.east,0,0),.10);
@@ -165,9 +178,9 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  try{
   await page.setViewportSize({width:1280,height:800});await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});
   // Same real reconnect-fire is allowed only while empty-handed.
-  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&p.status==='connected'&&p.gate==='released');},{timeout:90000}).toBe(true);
-  let start=(await read())!;peer=start.id;expect(peer).not.toBeNull();await activate();
-  if(start.arrival==='reconnect-fire'){await expect(button).toContainText('恢复 · 返回篝火');await button.click();await settled(start.arrivalTarget??start.domain,start.rev+1);}
+  await expect.poll(async()=>{const p=await read();return !!(p?.pose.grounded&&p.status==='connected'&&p.gate==='released'&&(p.ready||p.arrival==='reconnect-fire'));},{timeout:90000}).toBe(true);
+  let start=(await read())!;peer=start.id;expect(peer).not.toBeNull();
+  if(start.arrival==='reconnect-fire'){await expect(button).toContainText('恢复 · 返回篝火');await button.click();await settled(start.arrivalTarget??start.domain,start.rev+1);}else await activate();
   const current=await check();expect(current.zodiac?.carried??[]).toEqual([]);
   if(current.domain===city){await returnCity();}
   else if(current.domain===mine){await fromFirstMine();}
