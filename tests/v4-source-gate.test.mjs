@@ -16,6 +16,7 @@ test('P0 source gate refuses a stale ref, wrong repository, dirty checkout and m
   git('add','src');git('commit','-m','base');const base=git('rev-parse','HEAD');
   writeFileSync(join(root,'src/example.ts'),'export const example=2;');git('add','src');git('commit','-m','candidate');const sha=git('rev-parse','HEAD');
   assert.equal(invoke('refs/heads/review',sha,base,true).status,0);
+  git('branch','other',sha);git('switch','other');assert.notEqual(invoke('refs/heads/review',sha,base,true).status,0,'wrong branch even at identical SHA');git('switch','review');
   assert.notEqual(invoke('refs/heads/review',base,base).status,0,'stale ref');
   writeFileSync(join(root,'src/example.ts'),'export const example=3;');
   assert.notEqual(invoke('refs/heads/review',sha,base).status,0,'exported mismatch');

@@ -22,6 +22,7 @@ git(repo,['merge-base','--is-ancestor',base,sha]); // fail closed on missing anc
 if(checkout){
  assert.equal(resolve(git(source,['rev-parse','--show-toplevel'])),resolve(source),'wrong build root');
  assert.equal(git(source,['rev-parse','HEAD']),sha,'wrong checkout');
+ if(ref.startsWith('refs/heads/'))assert.equal(git(source,['symbolic-ref','HEAD']),ref,'wrong checked-out branch');
  assert.equal(git(source,['status','--porcelain','--untracked-files=all']),'','dirty build checkout');
 }
 const paths=['src','tools/voxel-tavern/town-blockout','tools/asset-pipeline','tools/start-j-a02-v4-slice.ts','tools/voxel-tavern/build-grand-clocktower.mjs','tools/voxel-tavern/tower-chime.ts','tools/voxel-tavern/package.json','tools/voxel-tavern/package-lock.json','tools/Dockerfile.v4-candidate','tools/verify-v4-source.mjs','tools/fixtures/main-summit-snow-belt-survey.json','docs/p0-layout-draft.json','package.json','package-lock.json','vite.config.ts','v4-slice.html','tsconfig.json','tsconfig.server.json'];
