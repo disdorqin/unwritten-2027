@@ -4,7 +4,8 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-test('native ice palace ordinary keyboard original west column harvest',{timeout:180000},async({page,context})=>{
+test('native ice palace ordinary keyboard original west column harvest',async({page,context})=>{
+ test.setTimeout(180000);
  const token=process.env.UW4_ICE_RITE_FIXTURE_TOKEN,dir=process.env.JA02_EVIDENCE_DIR;
  test.skip(!token||!dir,'explicit isolated ice rite fixture only');
  await mkdir(dir!,{recursive:true});await context.addCookies([{name:'unwritten_v4_preview_guest_v1',value:token!,domain:'127.0.0.1',path:'/',secure:true,httpOnly:true,sameSite:'Strict'}]);
