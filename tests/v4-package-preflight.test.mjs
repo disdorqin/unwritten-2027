@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
 import {mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -32,18 +33,22 @@ test('package gate rejects wrong release, stale JS, missing pin and poisoned cac
   [sky+'annex-link-exact-r1/receiving-terrain.json',skyFiles+'uw.sky.annex.terrain-0-0.json'],
   ['/models/world-v4/legacy/original-tour-r1/route.json',legacy+'q1/railway/q1-tour-rail.json'],
  ]);
- const mime={'.json':'application/json','.gltf':'model/gltf+json','.glb':'model/gltf-binary','.js':'text/javascript','.wasm':'application/wasm'};
+ const mime={'.json':'application/json','.gltf':'model/gltf+json','.glb':'model/gltf-binary','.js':'text/javascript','.wasm':'application/wasm','.png':'image/png','.bin':'application/octet-stream'};
  const rows=new Map();
  function row(path){
   if(bad.has(path))return bad.get(path);
   if(special.has(path))return special.get(path);
+  const version=path.match(/^(.*)\?v=([a-f0-9]{64})$/);
+  if(version)path=version[1];
   if(!/^\/(?:vertical-slice|models)\/[A-Za-z0-9._/-]+$/.test(path)||path.includes('..'))return;
   if(!rows.has(path)){
    const file=aliases.get(path)??(path.startsWith('/models/')?'public'+path:legacy+path.slice('/vertical-slice/'.length));
    try{rows.set(path,[mime[extname(path)],source(file),'no-cache']);}
    catch(e){if(e.status!==128)throw e;return;}
   }
-  return rows.get(path);
+  const entry=rows.get(path);
+  if(version&&entry&&createHash('sha256').update(entry[1]).digest('hex')!==version[2])return;
+  return entry;
  }
  let cachedMissing=false,staleValidator=false;
  const server=createServer((req,res)=>{
