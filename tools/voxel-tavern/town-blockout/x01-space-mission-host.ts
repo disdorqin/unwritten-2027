@@ -13,6 +13,7 @@ import {x01CockpitFoot,type X01SeatFoot,type X01SeatContext,type X01SeatStatus} 
 export {x01CockpitFoot,type X01SeatContext,type X01SeatStatus};
 import {createHash,randomBytes} from 'node:crypto';
 import {join} from 'node:path';
+import {originalX01Prelaunch,X01_BERTH_HANDOFF_TICK,type X01DynamicBerthReservation,type X01DynamicBerthPort} from './x01-prelaunch.ts';
 import {loadX01StaticHull} from '../../asset-pipeline/import-source/sky-space-core/x01-static-hull.ts';
 import {createDurableMountedSpaceMission,type AcceptedDeparture,type DurableSpaceOwner} from '../../asset-pipeline/import-source/sky-space-core/durable-mounted-space-mission.ts';
 import {requestOriginalX01Departure,type X01DeparturePorts as OriginalDeparturePorts} from '../../asset-pipeline/import-source/sky-space-core/x01-mounted-departure-read.ts';
@@ -33,6 +34,7 @@ const sha=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('he
 
 export type X01DepartureRecord=Readonly<{
  version:1;
+ physicalBerth?:true;
  principal:string;
  /** Server-canonical domain the pilot left from and its accepted revision. */
  domainId:string;
@@ -68,7 +70,8 @@ export type X01SpaceMissionHost=Readonly<{
  /** Write the durable departure for an already-authorized pilot. */
  authorizeDeparture(principal:string,request:X01DepartureRequest,now:number,guard?:()=>boolean):X01DepartureRecord|undefined;
  /** Bind the accepted mission. Only this host may call it. */
- admit(principal:string,guard:()=>boolean):boolean;
+ canStartBerth(principal:string,revision:number,epoch:number,lease:X01MountedThresholdLease):boolean;
+ admit(principal:string,guard:()=>boolean,lease?:X01MountedThresholdLease):boolean;
  disconnect(principal:string):void;
  dispose():void;
 }>;
@@ -76,7 +79,7 @@ export type X01SpaceMissionHost=Readonly<{
 function validRecord(raw:unknown):raw is X01DepartureRecord{
  if(!raw||typeof raw!=='object')return false;
  const r=raw as X01DepartureRecord;
- return r.version===1&&typeof r.principal==='string'&&principalPattern.test(r.principal)&&
+ return r.version===1&&(r.physicalBerth===undefined||r.physicalBerth===true)&&typeof r.principal==='string'&&principalPattern.test(r.principal)&&
   typeof r.domainId==='string'&&idPattern.test(r.domainId)&&Number.isSafeInteger(r.domainRevision)&&r.domainRevision>=0&&
   typeof r.selectionDigest==='string'&&hex.test(r.selectionDigest)&&
   typeof r.shipId==='string'&&idPattern.test(r.shipId)&&typeof r.missionId==='string'&&idPattern.test(r.missionId)&&
@@ -85,10 +88,11 @@ function validRecord(raw:unknown):raw is X01DepartureRecord{
   typeof r.witness==='string'&&hex.test(r.witness);
 }
 
-export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string)=>Uint8Array}):X01SpaceMissionHost{
+export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string)=>Uint8Array;requireDynamicBerth?:boolean;dynamicBerth?:X01DynamicBerthPort}):X01SpaceMissionHost{
  const read=options.read??(file=>readFileSync(file));
  // Pinned source closure. A drifted or edited asset throws here, never opens.
  const hull=loadX01StaticHull(read);
+ const original=options.requireDynamicBerth?originalX01Prelaunch(hull,read):undefined;
  // The reducer binds the accepted selection digest; it is the same pinned
  // candidate registry the voyage proofs use, never a per-run value.
  const selectedDigest=createHash('sha256').update(read(REGISTRY_CANDIDATE)).digest('hex');
@@ -96,7 +100,7 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
  let disposed=false;
  const pathFor=(principal:string)=>join(options.dir,principal+'.x01-departure.json');
  const witnessFor=(r:Omit<X01DepartureRecord,'witness'>)=>sha(['uw.x01.departure.v1',THRESHOLD_GRAPH,THRESHOLD_PROOF,r.principal,r.domainId,
-   r.domainRevision,r.selectionDigest,r.shipId,r.missionId,r.seed,r.departureEventId,r.generation]);
+   r.domainRevision,r.selectionDigest,r.shipId,r.missionId,r.seed,r.departureEventId,r.generation,...(r.physicalBerth?['physical-berth-v1']:[])]);
 
  function readRecord(principal:string):X01DepartureRecord|undefined{
   if(disposed||!principalPattern.test(principal))return;
@@ -108,18 +112,47 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
   return raw;
  }
  function readQuiet(principal:string){try{return readRecord(principal);}catch{return;}}
+ type Motion=Readonly<{reservation:X01DynamicBerthReservation;tick:number;witness:string}>;
+ const motionPath=(principal:string)=>join(options.dir,principal+'.x01-berth-motion.json');
+ const motionWitness=(record:X01DepartureRecord,reservation:X01DynamicBerthReservation,tick:number)=>sha(['uw.x01.berth-motion.v1',record.witness,reservation,tick]);
+ function readMotion(record:X01DepartureRecord):Motion|undefined{
+  const file=motionPath(record.principal);if(!existsSync(file))return;
+  const m=JSON.parse(readFileSync(file,'utf8')) as Motion,r=m.reservation;
+  if(!r||r.principal!==record.principal||r.epoch!==record.generation||r.domainRevision!==record.domainRevision||r.selectionDigest!==record.selectionDigest||
+   typeof r.id!=='string'||typeof r.visualLease!=='string'||typeof r.supportLease!=='string'||!idPattern.test(r.id)||!idPattern.test(r.visualLease)||!idPattern.test(r.supportLease)||r.visualLease===r.supportLease||
+   !Number.isSafeInteger(m.tick)||m.tick<0||m.tick>X01_BERTH_HANDOFF_TICK||m.witness!==motionWitness(record,r,m.tick))throw Error('X01 physical berth journal identity');
+  return m;
+ }
+ function writeMotion(record:X01DepartureRecord,reservation:X01DynamicBerthReservation,tick:number,prior:Motion|undefined){
+  const current=readMotion(record);
+  if(current?.witness!==prior?.witness||tick!==(prior?prior.tick+1:0))return false;
+  const next:Motion={reservation,tick,witness:motionWitness(record,reservation,tick)},path=motionPath(record.principal),tmp=path+'.'+randomBytes(7).toString('hex')+'.tmp';
+  let fd:number|undefined;
+  try{fd=openSync(tmp,'wx',0o600);writeFileSync(fd,JSON.stringify(next));fsyncSync(fd);closeSync(fd);fd=undefined;renameSync(tmp,path);return true;}
+  catch{if(fd!==undefined)try{closeSync(fd);}catch{};try{unlinkSync(tmp);}catch{};return false;}
+ }
+
 
  /** The accepted reducer handoff for this exact durable record. */
  function departureFor(record:X01DepartureRecord):AcceptedDeparture|undefined{
-  const flight=newFlight('expedition',0);
-  const body=reframe(hull.graph,{...flight.body,frame:DOCK,position:vec3(0,50000,0),velocity:Vec.ZERO},SYSTEM,flight.tick*DT);
+  if(options.requireDynamicBerth&&!record.physicalBerth)return;
+  let flight;
+  if(record.physicalBerth){
+   const m=readMotion(record);if(!original||m?.tick!==X01_BERTH_HANDOFF_TICK)return;
+   flight=original.complete(m.tick);
+  }else{
+   // Historical isolated reducer fixture only. Mounted production always
+   // requires the physical berth and refuses this legacy 50 km handoff.
+   const initial=newFlight('expedition',0),body=reframe(hull.graph,{...initial.body,frame:DOCK,position:vec3(0,50000,0),velocity:Vec.ZERO},SYSTEM,initial.tick*DT);
+   flight={...initial,phase:'flight' as const,body};
+  }
   return {
    identity:{revision:THRESHOLD_MISSION_REV,graphRevision:THRESHOLD_GRAPH,sourceProofDigest:THRESHOLD_PROOF,
     selectionDigest:record.selectionDigest,departureEventId:record.departureEventId,generation:record.generation,
     departureRevision:record.domainRevision,
     header:{revision:MISSION_REV,missionId:record.missionId,owner:record.principal,shipId:record.shipId,role:'expedition',
      mode:'defense',seed:record.seed,departureFlightTick:flight.tick}},
-   flight:{...flight,phase:'flight',body},
+   flight,
    domainId:record.domainId,
    domainRevision:record.domainRevision,
   };
@@ -138,16 +171,44 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
   verifyHistoricalHull:(_state,motion:HullMotion,witness:string)=>hull.staticClear(motion)&&witness===sha(['uw.x01.hull.v1',THRESHOLD_GRAPH,THRESHOLD_ASSET_DIGEST,motion]),
  };
 
- const durable=options.dir?createDurableMountedSpaceMission(options.dir,owner):undefined;
- if(!durable)throw Error('X01 host requires a durable guest directory');
+ if(!options.dir)throw Error('X01 host requires a durable guest directory');
+ const durable=createDurableMountedSpaceMission(options.dir,owner);
 
+ function pending(c:import('../../../src/presence/mounted-space-mission.js').SpaceMissionContact){
+  if(!options.requireDynamicBerth||!c.connected)return;
+  const record=readRecord(c.principalId);
+  if(!record?.physicalBerth||record.domainId!==c.domainId||record.domainRevision!==c.domainRevision||durable.read(c.principalId))return;
+  const motion=readMotion(record);if(!motion)return;
+  return {record,motion};
+ }
+ const physicalRuntime:MountedSpaceMissionRuntime={
+  blocksMotion(c){return !!pending(c)||durable.runtime.blocksMotion(c);},
+  action(c,raw,time){return !pending(c)&&durable.runtime.action(c,raw,time);},
+  tick(c,time){
+   const p=pending(c);if(!p)return durable.runtime.tick(c,time);
+   if(!original||!options.dynamicBerth||!c.fresh)return false;
+   const {record,motion}=p,reservation=motion.reservation;
+   if(motion.tick===X01_BERTH_HANDOFF_TICK){
+    return options.dynamicBerth.finish(reservation,original.pose(motion.tick),()=>durable.admit(c.principalId,()=>{
+     const accepted=readMotion(record);return accepted?.witness===motion.witness;
+    }));
+   }
+   return options.dynamicBerth.advance(reservation,original.pose(motion.tick),original.pose(motion.tick+1),()=>writeMotion(record,reservation,motion.tick+1,motion));
+  },
+  snapshot(c){
+   const p=pending(c);if(!p||!original)return durable.runtime.snapshot(c);
+   const {record,motion}=p,pose=original.pose(motion.tick);
+   return {phase:'berth-prelaunch',domainId:record.domainId,domainRevision:record.domainRevision,missionId:record.missionId,shipId:record.shipId,generation:record.generation,departureEventId:record.departureEventId,tick:motion.tick,heightDelta:pose.heightDelta,foldFraction:pose.foldFraction};
+  },
+  disconnect:principal=>durable.runtime.disconnect(principal),
+ };
  const host:X01SpaceMissionHost={
-  mountedSpaceMission:{...durable.runtime,disconnect(principal:string){durable.runtime.disconnect(principal);}},
+  mountedSpaceMission:options.requireDynamicBerth?physicalRuntime:durable.runtime,
   read:principal=>disposed?undefined:durable.read(principal),
   hasDeparture:principal=>!!readQuiet(principal),
   sourceSelectionDigest:selectionDigest,
   authorizeDeparture(principal,request,now,guard=()=>true){
-   if(disposed||!principalPattern.test(principal)||!guard())return;
+   if(disposed||!principalPattern.test(principal)||!guard()||options.requireDynamicBerth&&!options.dynamicBerth)return;
    if(!request||typeof request.domainId!=='string'||!idPattern.test(request.domainId))return;
    if(!Number.isSafeInteger(request.domainRevision)||request.domainRevision<0)return;
    if(typeof request.shipId!=='string'||!idPattern.test(request.shipId))return;
@@ -157,7 +218,7 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
    // One departure per principal; a restart resumes the same ship, never a second one.
    const existing=readQuiet(principal);
    if(existing)return existing;
-   const base={version:1 as const,principal,domainId:request.domainId,domainRevision:request.domainRevision,
+   const base={version:1 as const,...(options.requireDynamicBerth?{physicalBerth:true as const}:{}),principal,domainId:request.domainId,domainRevision:request.domainRevision,
     selectionDigest:selectionDigest(),shipId:request.shipId,missionId:request.missionId,seed:request.seed,
     departureEventId:'x01-departure-'+principal.slice(0,12)+'-'+randomBytes(6).toString('hex'),generation:request.generation??1,authorizedAt:now};
    const record:X01DepartureRecord=Object.freeze({...base,witness:witnessFor(base)});
@@ -174,7 +235,24 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
    }
    return record;
   },
-  admit:(principal,guard)=>disposed?false:durable.admit(principal,guard),
+  canStartBerth(principal,revision,epoch,lease){return !disposed&&(!options.requireDynamicBerth||options.dynamicBerth?.ready(principal,revision,epoch,lease)===true);},
+  admit(principal,guard,lease){
+   if(disposed)return false;
+   if(!options.requireDynamicBerth)return durable.admit(principal,guard);
+   if(!lease||!options.dynamicBerth||!original||!guard())return false;
+   const record=readRecord(principal);if(!record?.physicalBerth||record.generation!==lease.generation||record.selectionDigest!==lease.selectionDigest)return false;
+   const prior=readMotion(record);if(prior)return false;
+   const reserved=options.dynamicBerth.reserve(record,lease,guard,reservation=>{
+    if(!guard()||reservation.principal!==record.principal||reservation.epoch!==record.generation||reservation.domainRevision!==record.domainRevision||
+      reservation.selectionDigest!==record.selectionDigest||reservation.visualLease!==lease.visualLease||reservation.supportLease!==lease.supportLease||!idPattern.test(reservation.id))return false;
+    return writeMotion(record,reservation,0,undefined);
+   });
+   // An uncommitted reservation is not an accepted departure. Do not leave
+   // a dead lease epoch consuming the one actual physical departure forever.
+   if(!reserved&&!readMotion(record)&&readRecord(principal)?.witness===record.witness)
+    try{unlinkSync(pathFor(principal));}catch{/* fail closed on disk fault */}
+   return reserved;
+  },
   disconnect:principal=>{if(!disposed)durable.runtime.disconnect(principal);},
   dispose(){disposed=true;},
  };
@@ -248,13 +326,13 @@ export function createX01DepartureAuthority(ports:X01DeparturePorts){
      generation:n.epoch,selectionDigest:digest,atOriginalBerth:true,pilotSeated:true,pc:true,live:true};
    },
    lease:readLease,
-   departOnce(o,a,_b,guard){
-    if(o!==owner||!guard())return;
+   departOnce(o,a,b,guard){
+    if(o!==owner||!guard()||!ports.host.canStartBerth(principal,c.domainRevision,a.generation,b))return;
     ready=true;if(!commit)return; // inspect the original interlock without manufacturing a receipt
     const record=ports.host.authorizeDeparture(principal,{domainId:'weiyang-hub',domainRevision:c.domainRevision,
      shipId:x01ExpeditionShip,generation:a.generation,missionId:'x01-defense-'+principal.slice(0,8),seed:'uw-x01-campaign-'+principal.slice(0,8)},(ports.now??Date.now)(),guard);
     if(!record||record.domainId!==c.domainId||record.domainRevision!==c.domainRevision||record.shipId!==a.ship||record.generation!==a.generation||record.selectionDigest!==a.selectionDigest||!guard())return;
-    if(!ports.host.read(principal)&&!ports.host.admit(principal,guard))return;
+    if(!ports.host.read(principal)&&!ports.host.admit(principal,guard,b))return;
     return {principal,domainRevision:c.domainRevision,ship:a.ship,berth:a.berth,generation:a.generation,
      selectionDigest:a.selectionDigest,eventId:record.departureEventId,departureRevision:record.domainRevision};
    },

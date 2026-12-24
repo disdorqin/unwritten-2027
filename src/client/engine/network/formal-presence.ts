@@ -498,6 +498,7 @@ export class FormalPresenceClient {
   get spaceMissionPresentation(){return this.spaceMission.read();}
   /** Immutable live view for the trusted render/input host only. */
   get spaceMissionView(){return this.spaceMission.view();}
+  get spaceMissionPrelaunchView(){return this.spaceMission.prelaunchView();}
   get spaceMissionLocked(){return this.spaceMission.locked();}
   /** A short-lived authority presentation, never itself a departure credential. */
   get x01SeatStatus(){const v=this.x01SeatView;return this.haveId&&this.domain==='weiyang-hub'&&this.guestHandshake.mode()==='persistent'&&v?.frame.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=1500?v.frame:undefined;}

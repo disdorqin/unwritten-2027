@@ -17,6 +17,7 @@ import {createMountedPresenceCablePolicy} from './mounted-presence-cable-policy'
 import {createGoalBExpeditionService} from './goal-b-expedition-service';
 import {createGoalBTransportFactory} from './goal-b-transport-installation';
 import {goalBExpeditionManifests} from './goal-b-expedition-manifest';
+import type {X01DynamicBerthPort} from './x01-prelaunch';
 import {createX01DepartureAuthority,createX01SpaceMissionHost,type X01SpaceMissionHost,type X01CockpitRead,type X01MountedThresholdLease,x01CockpitFoot} from './x01-space-mission-host';
 import {createOriginalExpeditionReleaseRead} from '../../../src/presence/original-expedition-release';
 type Context=Parameters<typeof createMountedPresenceCablePolicy>[0]&{guestDirectory?:string};
@@ -139,7 +140,15 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  try{
   const dir=join(context.guestDirectory,'x01-space-missions');
   mkdirSync(dir,{recursive:true});
-  x01=createX01SpaceMissionHost({dir});
+  // A static threshold lease is not proof of a moving cabin/provider.
+  // Remain closed until the actual exclusive dynamic berth owner is mounted.
+  const dynamic=()=> (nativeFleet as (typeof nativeFleet&{x01DynamicBerth?:X01DynamicBerthPort})|undefined)?.x01DynamicBerth;
+  x01=createX01SpaceMissionHost({dir,requireDynamicBerth:true,dynamicBerth:{
+   ready:(...args)=>dynamic()?.ready(...args)===true,
+   reserve:(...args)=>dynamic()?.reserve(...args)===true,
+   advance:(...args)=>dynamic()?.advance(...args)===true,
+   finish:(...args)=>dynamic()?.finish(...args)===true,
+  }});
   x01Read=principal=>{const s=x01!.read(principal);return s?{outcome:String(s.arena.mission.battle.outcome)}:undefined;};
  }catch{/* a drifted or unreadable pin leaves the launch closed, never open */}
  const spaceMissionDepart=x01?createX01DepartureAuthority({

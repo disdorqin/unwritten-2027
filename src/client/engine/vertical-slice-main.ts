@@ -103,6 +103,7 @@ import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-d
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud, createSpaceMissionInput, spaceMissionSceneReady } from './player/space-mission-input';
 import { createSpaceMissionTouchControls } from './player/space-mission-touch-controls';
+import { X01_COCKPIT_VIEW,X01_BERTH_HANDOFF_TICK } from '../../shared/world-v4/space/x01-prelaunch-wire';
 import { x01CockpitFoot } from '../../shared/world-v4/space/x01-seat-wire';
 import { createX01MissionScene } from './space/x01-mission-scene';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
@@ -1853,6 +1854,19 @@ async function main(): Promise<void> {
       const frame=readWeiyangElevator();
       return weiyangElevatorOffers(frame,sim.pose,worldGroundReady&&sim.pose.grounded&&certifiedPortalFoot('weiyang-hub',sim.pose)!==undefined);
     };
+    // The mounted native cockpit is the actual source visual root. Never
+    // pretend a static berth root moved merely because a packet has a tick.
+    const x01PilotView=()=>{
+      const p=presence.d09Fleet,near=fleetNear,launch=presence.spaceMissionPrelaunchView;
+      if(!pcSpaceResources||!p?.ready||!near||near.ship!=='expedition'||near.epoch!==p.epoch||near.domainRevision!==p.domainRevision||
+        !presence.spaceMissionSeated&&!launch)return false;
+      const root=fleetRoot('expedition',X01_COCKPIT_VIEW.root);if(!root)return false;
+      const origin=root.getPosition(),height=X01_COCKPIT_VIEW.height+(launch?.heightDelta??0);
+      if(Math.hypot(origin.x-X01_COCKPIT_VIEW.east,origin.z+X01_COCKPIT_VIEW.north)>.02||Math.abs(origin.y-height)>.05)return false;
+      const eye=X01_COCKPIT_VIEW.eyeOffset;
+      camera.setPosition(origin.x+eye.x,origin.y+eye.y,origin.z+eye.z);
+      camera.setEulerAngles(-5,0,0);return true;
+    };
     const eligibleSpaceMissionDeparture=(): 'seat'|'depart'|undefined=>{
       const near=fleetNear,p=presence.d09Fleet;
       if(!pcSpaceResources||presence.currentDomain!=='weiyang-hub'||!near||near.ship!=='expedition'||!p?.ready||p.ship!==near.ship||p.epoch!==near.epoch||p.domainRevision!==near.domainRevision||!fleetRoot(near.ship,d09NativeShipLeaf(near.ship))||
@@ -2605,8 +2619,11 @@ async function main(): Promise<void> {
       // The actual mission scene owner must supply a matching live lease first.
       if(missionPanel&&frame%6===0){
         const label=document.hidden||params.has('prepare')?undefined:pcSpaceResources
-          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionView,
-            !!missionScene.lease(presence.spaceMissionView),missionInput.armed())
+          ?(presence.spaceMissionPrelaunchView
+            ?'原远征舰 · '+(presence.spaceMissionPrelaunchView.tick<1740?'泊位约束升空':'清空后展开坡板')+' · '+presence.spaceMissionPrelaunchView.tick+'/'+X01_BERTH_HANDOFF_TICK+' · 驾驶控制锁定'
+            :presence.spaceMissionSeated&&!presence.spaceMissionDepartable?'驾驶位已确认 · 等待实际原船体 V/S 和独占出舱许可'
+            :spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionView,
+            !!missionScene.lease(presence.spaceMissionView),missionInput.armed()))
           :presence.spaceMissionLocked?'宇宙远征仅限电脑。请用同一存档在电脑继续。':undefined;
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
@@ -3007,7 +3024,7 @@ async function main(): Promise<void> {
       }else if(missionScene.update(projection,dt)&&presence.spaceMissionLocked){
         missionScene.applyCamera(camera);
         if(missionInput.armed())missionInput.update();
-      }else missionInput.sync();
+      }else {missionInput.sync();x01PilotView();}
       const shaftLampOn=!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!!(secondLiftEye||worldGroundReady&&!transportLocked&&pose.grounded&&nearOriginalSecondShaft(presence.currentDomain,pose));
       if(shaftLampOn){const eye=camera.getPosition();secondShaftLamp.setPosition(eye.x,eye.y+.45,eye.z);}
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;

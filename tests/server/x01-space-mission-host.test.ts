@@ -202,3 +202,53 @@ test('X01 reducer victory persists per guest and is the only expedition unlock',
   host.dispose();
  }finally{rmSync(d,{recursive:true,force:true});}
 });
+
+test('X01 new mounted physical berth journal never admits legacy 50km or skips live swept tick transactions',{timeout:120000},async()=>{
+ const {createX01SpaceMissionHost,x01ExpeditionShip,x01OriginalBerth}=await import('../../tools/voxel-tavern/town-blockout/x01-space-mission-host');
+ const {THRESHOLD_GRAPH,THRESHOLD_PROOF,THRESHOLD_ASSET}=await import('../../tools/asset-pipeline/import-source/sky-space-core/expedition-threshold-interlocks');
+ const {X01_BERTH_HANDOFF_TICK}=await import('../../src/shared/world-v4/space/x01-prelaunch-wire');
+ type Port=import('../../tools/voxel-tavern/town-blockout/x01-prelaunch').X01DynamicBerthPort;
+ const d=mkdtempSync(join(tmpdir(),'uw-x01-physical-'));
+ let host:ReturnType<typeof createX01SpaceMissionHost>|undefined;
+ try{
+  const request={domainId:'weiyang-hub',domainRevision:7,shipId:x01ExpeditionShip,missionId:'physical-fixture',seed:'fixture-only',generation:3};
+  host=createX01SpaceMissionHost({dir:d,requireDynamicBerth:true});
+  const lease={ship:x01ExpeditionShip,berth:x01OriginalBerth,generation:3,selectionDigest:host.sourceSelectionDigest(),scope:'mounted-game',mountAllowed:true,candidateOnly:false,graph:THRESHOLD_GRAPH,proof:THRESHOLD_PROOF,visualPin:THRESHOLD_ASSET.visualSha256,supportPin:THRESHOLD_ASSET.supportSha256,visualLease:'isolated-fixture-v',supportLease:'isolated-fixture-s'};
+  assert.equal(host.canStartBerth(id,7,3,lease),false);
+  assert.equal(host.authorizeDeparture(id,request,0),undefined);
+  host.dispose();
+  let allow=false,step=0,finishes=0;
+  // Isolated contract-only moving owner test. Not ordinary gameplay nor
+  // a mounted visual/support receipt: production has no such fake port.
+  const port:Port={
+   ready:()=>true,
+   reserve:(record,l,guard,commit)=>guard()&&commit({id:'isolated-reservation',principal:record.principal,epoch:record.generation,domainRevision:record.domainRevision,selectionDigest:l.selectionDigest,visualLease:l.visualLease,supportLease:l.supportLease}),
+   advance(_r,prior,next,commit){
+    if(!allow)return false;
+    assert.equal(prior.tick,step);assert.equal(next.tick,step+1);
+    assert.equal(next.body.position.x,18);assert.equal(next.body.position.z,-188);
+    if(next.tick<1740)assert.equal(next.foldFraction,1);
+    if(next.tick===1740)assert.equal(next.body.position.y,428);
+    if(next.tick===1800){assert.equal(next.body.position.y,428);assert.equal(next.foldFraction,0);}
+    if(!commit())return false;step++;return true;
+   },
+   finish(_r,pose,commit){assert.equal(pose.tick,1800);assert.equal(pose.foldFraction,0);if(!allow)return false;finishes++;return commit();},
+  };
+  host=createX01SpaceMissionHost({dir:d,requireDynamicBerth:true,dynamicBerth:port});
+  assert.ok(host.authorizeDeparture(id,request,0));
+  assert.equal(host.admit(id,()=>true,lease),true);
+  const c={principalId:id,domainId:'weiyang-hub',domainRevision:7,connected:true,fresh:true};
+  assert.equal(host.mountedSpaceMission.blocksMotion(c),true);assert.equal(host.read(id),undefined);
+  assert.equal((host.mountedSpaceMission.snapshot(c) as {tick:number}).tick,0);
+  assert.equal(host.mountedSpaceMission.tick(c,50),false);
+  assert.equal(host.mountedSpaceMission.action(c,{action:'release',missionId:'physical-fixture',sequence:1},50),false);
+  allow=true;assert.equal(host.mountedSpaceMission.tick(c,50),true);
+  host.dispose();host=createX01SpaceMissionHost({dir:d,requireDynamicBerth:true,dynamicBerth:port});
+  assert.equal((host.mountedSpaceMission.snapshot(c) as {tick:number}).tick,1,'physical motion survives restart');
+  for(let i=1;i<X01_BERTH_HANDOFF_TICK;i++){assert.equal(host.mountedSpaceMission.tick(c,i*50),true);}
+  assert.equal(host.read(id),undefined,'source terminal pose still requires actual reservation finish');
+  allow=false;assert.equal(host.mountedSpaceMission.tick(c,90000),false);assert.equal(host.read(id),undefined);
+  allow=true;assert.equal(host.mountedSpaceMission.tick(c,90050),true);
+  assert.equal(finishes,1);assert.equal(host.read(id)?.arena.flight.tick,1800);assert.equal(host.read(id)?.identity.header.departureFlightTick,1800);
+ }finally{host?.dispose();rmSync(d,{recursive:true,force:true});}
+});

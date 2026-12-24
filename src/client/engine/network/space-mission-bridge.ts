@@ -1,6 +1,7 @@
 /** Presentation and input only: no client-side mission simulation, rewards,
  * departure, landing or movement authority. A stale snapshot does not unlock
  * the last known spacecraft; only a fresh authoritative join can do that. */
+import {readX01PrelaunchFrame,X01_BERTH_HANDOFF_TICK,type X01PrelaunchFrame} from '../../../shared/world-v4/space/x01-prelaunch-wire';
 import {parseSpaceMissionIntent,type SpaceMissionPilot,type SpaceMissionIntent,type SpaceMissionVector} from '../../../presence/mounted-space-mission';
 type Quaternion=Readonly<{x:number;y:number;z:number;w:number}>;
 type Actor=Readonly<{id:string;role:string;team:'allied'|'hostile';position:SpaceMissionVector;orientation:Quaternion;shield:number;hull:number}>;
@@ -46,16 +47,22 @@ function freezeProjection(s:SpaceMissionPresentation):SpaceMissionPresentation{
  return Object.freeze(s);
 }
 export function createSpaceMissionBridge(now:()=>number){
- let supported=false,connected=false,owned=false,domain='',revision=-1,version=0,sequence=0,receivedAt=-Infinity,lastControl=-Infinity,state:SpaceMissionPresentation|undefined,terminalOutcome:'victory'|'defeat'|undefined;
- function join(d:string,r:number,enabled:boolean,active:boolean){domain=d;revision=r;supported=enabled;owned=enabled&&active;connected=true;version=0;sequence=0;state=undefined;terminalOutcome=undefined;receivedAt=lastControl=-Infinity;}
- function disconnect(){connected=false;state=undefined;receivedAt=lastControl=-Infinity;}
+ let supported=false,connected=false,owned=false,domain='',revision=-1,version=0,sequence=0,receivedAt=-Infinity,lastControl=-Infinity,state:SpaceMissionPresentation|undefined,prelaunch:X01PrelaunchFrame|undefined,terminalOutcome:'victory'|'defeat'|undefined;
+ function join(d:string,r:number,enabled:boolean,active:boolean){domain=d;revision=r;supported=enabled;owned=enabled&&active;connected=true;version=0;sequence=0;state=undefined;prelaunch=undefined;terminalOutcome=undefined;receivedAt=lastControl=-Infinity;}
+ function disconnect(){connected=false;state=undefined;prelaunch=undefined;receivedAt=lastControl=-Infinity;}
  function receive(raw:unknown){
   if(!supported||!connected||!object(raw)||!nat(raw.version)||raw.version<=version)return false;
+  const prior=readX01PrelaunchFrame(raw.state,domain,revision);
+  if(prior){
+   if(state||prelaunch&&(prior.missionId!==prelaunch.missionId||prior.shipId!==prelaunch.shipId||prior.generation!==prelaunch.generation||prior.departureEventId!==prelaunch.departureEventId||prior.tick<prelaunch.tick))return false;
+   version=raw.version;prelaunch=prior;owned=true;receivedAt=now();return true;
+  }
   const s=parseState(raw.state,domain,revision);if(!s)return false;
+  if(prelaunch&&(s.missionId!==prelaunch.missionId||s.shipId!==prelaunch.shipId||s.generation!==prelaunch.generation||s.departureEventId!==prelaunch.departureEventId||s.hostTick-s.missionTick!==X01_BERTH_HANDOFF_TICK))return false;
   if(state&&(s.missionId!==state.missionId||s.shipId!==state.shipId||s.generation!==state.generation||s.departureEventId!==state.departureEventId||
     s.hostTick<state.hostTick||s.missionTick<state.missionTick||s.hostTick-s.missionTick!==state.hostTick-state.missionTick||s.inputSequence<state.inputSequence||
     state.outcome!=='active'&&s.outcome!==state.outcome))return false;
-  version=raw.version;state=freezeProjection(s);if(s.outcome!=='active')terminalOutcome=s.outcome;sequence=Math.max(sequence,s.inputSequence);receivedAt=now();owned=true;return true;
+  version=raw.version;prelaunch=undefined;state=freezeProjection(s);if(s.outcome!=='active')terminalOutcome=s.outcome;sequence=Math.max(sequence,s.inputSequence);receivedAt=now();owned=true;return true;
  }
  function current(){const age=now()-receivedAt;return connected&&owned&&state&&Number.isFinite(age)&&age>=0&&age<=1500?state:undefined;}
  function read(){const s=current();return s&&structuredClone(s);}
@@ -66,6 +73,7 @@ export function createSpaceMissionBridge(now:()=>number){
   if(!sendWire(JSON.stringify({type:'event',kind:'space-mission-action',domainRevision:revision,intent:verified})))return false;
   sequence++;lastControl=t;return true;
  }
- return {join,disconnect,receive,read,view:current,terminal:()=>terminalOutcome,locked:()=>owned&&terminalOutcome===undefined,enabled:()=>supported,send};
+ const prelaunchView=()=>{const age=now()-receivedAt;return connected&&owned&&prelaunch&&age>=0&&age<=1500?prelaunch:undefined;};
+ return {join,disconnect,receive,read,view:current,prelaunchView,terminal:()=>terminalOutcome,locked:()=>owned&&terminalOutcome===undefined,enabled:()=>supported,send};
 }
 export function isSpaceMissionAction(value:string|Uint8Array){if(typeof value!=='string')return false;try{const m=JSON.parse(value);return m?.type==='event'&&m.kind==='space-mission-action';}catch{return false;}}
