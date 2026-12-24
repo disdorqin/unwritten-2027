@@ -96,7 +96,7 @@ import {firstWinchChunk} from './world/original-first-winch-intake';
 import {loadOriginalFirstBed,originalFirstBedChunk} from './world/original-first-bed-intake';
 import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput,firstFallGalleryHeading} from './world/first-fall-landing';
 import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
-import { LocalWalkSim, advanceWalkFrame, applyWalkCamera, walkInputFrom } from './player/walk-sim';
+import { LocalWalkSim, createAuthoredRidgeStepper, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
@@ -2206,6 +2206,7 @@ async function main(): Promise<void> {
     let previousTransportLocked = false;
     let streamBusy = false;
     const KEY = KeyboardMouseSource.keyCode;
+    const ridgeStepper=createAuthoredRidgeStepper();
     const skyFrost=document.getElementById('sky-frost');
     const onUpdate = (dt: number) => {
       if (visibilityResumed) {
@@ -2480,7 +2481,15 @@ async function main(): Promise<void> {
       if(cold&&coldFoot.grounded)walk.speedScale=skyColdWalkScale(cold.weather,coldFoot.yaw,walk.forward,walk.right);
       if(skyFrost){const level=cold?String(cold.frost):'0';if(skyFrost.style.opacity!==level)skyFrost.style.opacity=level;}
       const iceSlideInput=iceSlide.active()?iceSlide.drive(sim.pose,dt,walkReady&&iceSlideLive()):undefined;
-      const pose=walkReady?advanceWalkFrame(sim,dt,iceSlideInput??walk,()=>!!seamAttempt):sim.pose;
+      const inputForStep=iceSlideInput??walk,stepFoot=sim.pose;
+      // Only the exact mounted original analytic front ridge owns this
+      // cadence, not town floors, station decks, jump, sky/space or mine.
+      const groundOwner=legacyFinal&&walkReady&&!iceSlideInput&&stepFoot.grounded&&
+        (viewDomain==='town'||viewDomain==='mountain')&&Math.hypot(inputForStep.forward,inputForStep.right)>1e-4
+        ?support.query({east:stepFoot.east,north:stepFoot.north,heightH:stepFoot.height+.04,maxDrop:.08,domainId:viewDomain}):undefined;
+      const ridgeActive=!!groundOwner?.surfaceId?.startsWith('ridge-s:front-r2/')&&Math.abs(groundOwner.topH-stepFoot.height)<=.04;
+      if(!walkReady)ridgeStepper.reset();
+      const pose=walkReady?ridgeStepper.update(sim,dt,inputForStep,ridgeActive,()=>!!seamAttempt):sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
       if(seam&&pose.grounded&&!sim.needsEscape&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked&&!(seamRetry&&seamRetry.domain===presence.currentDomain&&seamRetry.revision===presence.domainRevisionValue&&seamRetry.target===seam.target&&Math.hypot(seamRetry.east-pose.east,seamRetry.north-pose.north)<1&&performance.now()<seamRetry.until)){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.

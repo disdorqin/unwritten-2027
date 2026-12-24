@@ -145,11 +145,15 @@ export class LocalWalkSim {
     return best;
   }
 
-  update(dt: number, input: WalkInput): WalkPose {
-    // Look: same sign/clamp as the formal desktop look (yaw -= dx, pitch += dy).
-    this.yaw -= input.lookDx * LOOK_SENSITIVITY;
-    this.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, this.pitch + input.lookDy * LOOK_SENSITIVITY));
+  /** Render-cadence mouse/touch look, independent of the ground step clock. */
+  applyLook(dx:number,dy:number):void{
+    this.yaw -= dx * LOOK_SENSITIVITY;
+    this.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, this.pitch + dy * LOOK_SENSITIVITY));
     this.yaw = ((this.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  }
+
+  update(dt: number, input: WalkInput): WalkPose {
+    this.applyLook(input.lookDx,input.lookDy);
 
     // Movement intent in the ENH plane; facing = (sin yaw, cos yaw).
     const magnitude = Math.min(1, Math.hypot(input.forward, input.right));
@@ -278,6 +282,37 @@ export function advanceWalkFrame(sim:LocalWalkSim,dt:number,input:WalkInput,stop
   if(stop())break;
  }
  return pose;
+}
+
+/** The source-authored front ridge was surveyed with 0.125m (60Hz at
+ * ordinary walk speed) segments. Variable 240Hz substeps can be rejected
+ * at a tiny triangle boundary that the unchanged 60Hz certified segment
+ * traverses, e.g. E478.65,N744.5. Accumulate only ordinary grounded ridge
+ * horizontal input to the same 60Hz simulation clock. Never weaken its
+ * 0.85 uphill predicate, body radius, support, transfer or server authority.
+ * Camera look remains immediate at every render frame. */
+export function createAuthoredRidgeStepper(){
+ const fixed=1/60;
+ let remaining=0;
+ function reset(){remaining=0;}
+ function update(sim:LocalWalkSim,dt:number,input:WalkInput,active:boolean,stop:()=>boolean=()=>false):WalkPose{
+  if(!active||!sim.pose.grounded||input.jumpPressed||sim.needsEscape||Math.hypot(input.forward,input.right)<=1e-4){
+   reset();return advanceWalkFrame(sim,dt,input,stop);
+  }
+  sim.applyLook(input.lookDx,input.lookDy);
+  remaining+=Number.isFinite(dt)?Math.min(.1,Math.max(0,dt)):0;
+  const gazeConsumed={...input,lookDx:0,lookDy:0};
+  let pose=sim.pose;
+  while(remaining+1e-9>=fixed){
+   remaining=Math.max(0,remaining-fixed);
+   pose=sim.update(fixed,gazeConsumed);
+   // A crossing or natural airborne step hands control back immediately;
+   // no deferred local distance survives a new domain, landing or lock.
+   if(stop()||!pose.grounded||sim.needsEscape){reset();break;}
+  }
+  return pose;
+ }
+ return {update,reset};
 }
 
 /** Camera placement for the PlayCanvas host: ENH foot -> render XYZ. */
