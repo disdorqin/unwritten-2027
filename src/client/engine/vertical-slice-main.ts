@@ -161,6 +161,8 @@ import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
 import {createOriginalClocktowerLanterns} from './world/original-clocktower-lanterns';
 import {createOriginalFrontRopes} from './world/original-front-ropes';
 import {createOriginalTownStreetscape} from './world/original-town-streetscape';
+import {createOriginalTownHousing} from './world/original-town-housing';
+import {createOriginalTownObstacleLeases,loadOriginalTownObstacles} from './world/original-town-obstacles';
 import {createPinnedHorizonVisual} from './world/pinned-horizon-visual';
 import originalTavernStreetBanner from '../../shared/original-tavern-street-banner-pin.json';
 import {createOriginalTourPassengerLook} from './player/original-tour-passenger-look';
@@ -574,7 +576,7 @@ async function main(): Promise<void> {
     // Hydrate it from bounded IndexedDB before the first town chunk can mount;
     // cache failure falls back to the builder's original sampler.
     const terrainSourceRevision = legacyTownTerrainSourceRevision(registry);
-    const preparedTownTerrain = await prepareLegacyTownTerrainSamples({ sourceRevision: terrainSourceRevision });
+    const [preparedTownTerrain,originalTownObstacleData]=await Promise.all([prepareLegacyTownTerrainSamples({sourceRevision:terrainSourceRevision}),legacyFinal?loadOriginalTownObstacles(startupBytes,AbortSignal.timeout(15_000)):undefined]);
     console.info(`[terrain-cache] ${preparedTownTerrain.cacheHit ? 'hit' : terrainSourceRevision ? 'source' : 'source-unversioned'} samples=${preparedTownTerrain.samples.elevation.length}`);
 
     // S is sourced from the original 1 m Float32 town height triangles, not
@@ -625,6 +627,10 @@ async function main(): Promise<void> {
     host.deferCleanup(farCableTowers.dispose);
     const birthForest=createOriginalTownBirthForestCells(host.app.root,containers,e=>say(state,'原镇林地未就绪：'+String(e)));
     host.deferCleanup(birthForest.dispose);
+    const townHousing=createOriginalTownHousing(host.app.root,containers,e=>say(state,'原镇住宅未就绪：'+String(e)));
+    host.deferCleanup(townHousing.dispose);
+    const townObstacleLeases=originalTownObstacleData&&createOriginalTownObstacleLeases(support,originalTownObstacleData,trailGrid.heightAt);
+    if(townObstacleLeases)host.deferCleanup(townObstacleLeases.dispose);
     const townStreetscape=createOriginalTownStreetscape(host.app.root,containers,e=>say(state,'原镇沿街景物未就绪：'+String(e)));
     host.deferCleanup(townStreetscape.dispose);
     const banner=originalTavernStreetBanner;
@@ -2238,6 +2244,8 @@ async function main(): Promise<void> {
         const env=presence.townEnvironment;townLightTrail.update(env?.epochMs??NaN,env?.dawnEpoch);
       }
       const streetLampNextActive=presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority;
+      townHousing.update(legacyFinal&&streetLampNextActive&&!params.has('prepare'),!document.hidden);
+      townObstacleLeases?.sync(streetLampNextActive&&townHousing.isReady(),streetLampNextActive&&townStreetscape.isReady());
       if(streetLampNextActive!==streetLampTownActive||frame%6===0){streetLampTownActive=streetLampNextActive;
         originalStreetLamps.syncMounted(streetLampReady,retainedSceneryReady);originalPlazaScenery.syncMounted(streetLampReady,retainedSceneryReady);}
       // Roles are drawn only in the town domain; visibility, never a walk-in claim.

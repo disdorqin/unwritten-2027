@@ -131,7 +131,8 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false, 
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
   const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));
   const streetscape=JSON.parse(source('src/shared/original-town-streetscape-pin.json'));
-  const forestPins=[...townForest.cells.flatMap(c=>[c.far,c.near]),streetscape];
+  const housing=JSON.parse(source('src/shared/original-town-housing-pin.json'));
+  const forestPins=[...townForest.cells.flatMap(c=>[c.far,c.near]),streetscape,housing];
   for(const pin of forestPins){
     const bytes=source('public'+pin.uri);
     assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
@@ -278,6 +279,10 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false, 
     const mime=pin.uri.endsWith('.glb')?/^model\/gltf-binary\b/i:pin.uri.endsWith('.bin')?/^application\/octet-stream\b/i:/^application\/json\b/i;
     await exact(pin.uri,mime,bytes,/^no-cache$/);expeditionChecks++;
   }
+  const obstacle=JSON.parse(source('src/shared/original-town-obstacles-pin.json'));
+  const obstacleBytes=source('public'+obstacle.uri);
+  assert.equal(obstacleBytes.length,obstacle.bytes);assert.equal(sha256(obstacleBytes),obstacle.sha256);
+  await exact(obstacle.uri,/^application\/json\b/i,obstacleBytes,/^no-cache$/);registrationChecks++;
   const missing=await fetch(new URL('/__uw4_preflight_missing__/'+sha,url),{redirect:'error',signal:AbortSignal.timeout(10000)});
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');

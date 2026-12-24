@@ -1,0 +1,9 @@
+{
+  "uri": "/models/world-v4/legacy/original-town-obstacles-r1.json",
+  "sha256": "46183e61b54a413b9b553d4ff5bff50baf6d3c1841d3a5a9302346cce869614a",
+  "bytes": 34059,
+  "houses": 52,
+  "walls": 305,
+  "street": 180,
+  "ownedEast": 2
+}
