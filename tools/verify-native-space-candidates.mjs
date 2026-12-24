@@ -1,5 +1,6 @@
 // Byte/selection check only. Does not mount a candidate or grant travel.
 import assert from 'node:assert/strict';
+import {verifyClosedD09Sources} from './verify-closed-d09-sources.mjs';
 import {readFile} from 'node:fs/promises';
 import {readVerifiedD07Candidate} from '../src/shared/world-v4/space/d07-verified-candidate.ts';
 import {readVerifiedD07ServiceRoute} from '../src/shared/world-v4/space/d07-service-route-support.ts';
@@ -10,4 +11,5 @@ const d07=await readVerifiedD07Candidate(read),d09=await readVerifiedD09Candidat
 const expedition=await readVerifiedD09Expedition(read);assert.equal(expedition.placements.length,22);assert.equal(expedition.meshPins.length,20);
 assert.equal(d07.service.length,2);assert.equal(service.placements,32);assert.equal(d09Ships.length,4);
 assert(d07.parts.left.length&&d07.parts.right.length&&d09.leaf.length&&d09.mount.length);
-console.log(JSON.stringify({d07:{parts:Object.keys(d07.parts).length,service:d07.service.length},d09:{ships:d09Ships.length,expeditionPlacements:expedition.placements.length,exactMeshPins:expedition.meshPins.length},service:{placements:service.placements,visual:service.visual,sidecars:service.sidecars},scope:'exact candidate-only V/S package, no mounted gameplay or production grant'}));
+const closedShips=await verifyClosedD09Sources();
+console.log(JSON.stringify({d07:{parts:Object.keys(d07.parts).length,service:d07.service.length},d09:{ships:d09Ships.length,expeditionPlacements:expedition.placements.length,exactMeshPins:expedition.meshPins.length,closedShips},service:{placements:service.placements,visual:service.visual,sidecars:service.sidecars},scope:'exact candidate-only V/S package, no mounted gameplay or production grant'}));

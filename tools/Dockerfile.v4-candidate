@@ -39,8 +39,8 @@ COPY assets-source/world-v4/alien/shared-r2/crate_a.support.json assets-source/w
 COPY assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json ./assets-source/world-v4/space/fleet-r3/
 COPY assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json ./assets-source/world-v4/space/weiyang-expedition-r3/
 COPY assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json ./assets-source/world-v4/space/weiyang-service-r2/
-COPY assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json assets-source/world-v4/review-d6-pre/d09-four-ship-receipt.json assets-source/world-v4/review-d6-pre/registry-candidate.json ./assets-source/world-v4/review-d6-pre/
-COPY assets-source/world-v4/space/weiyang-expedition-r3/r4-joint-frames.json assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json ./assets-source/world-v4/space/weiyang-expedition-r3/
+COPY assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json assets-source/world-v4/review-d6-pre/d09-four-ship-receipt.json assets-source/world-v4/review-d6-pre/registry-candidate.json assets-source/world-v4/review-d6-pre/d-firstpiece-entry-contract.json assets-source/world-v4/review-d6-pre/room-streaming-candidate.json ./assets-source/world-v4/review-d6-pre/
+COPY assets-source/world-v4/space/weiyang-expedition-r3/r4-joint-frames.json assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json assets-source/world-v4/space/weiyang-expedition-r3/index.json ./assets-source/world-v4/space/weiyang-expedition-r3/
 COPY public/models/ ./public/models/
 COPY public/images/goal-world/ ./public/images/goal-world/
 COPY public/licenses/ ./public/licenses/
@@ -53,7 +53,7 @@ COPY src/client/ ./src/client/
 RUN node --input-type=module -e 'import {build} from "vite"; await build({publicDir:false,build:{rollupOptions:{input:"v4-slice.html"}}})'
 
 FROM authority
-COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs ./tools/
+COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs tools/verify-closed-d09-sources.mjs ./tools/
 COPY src/client/engine/world/original-upper-cabin-visual-pins.json ./src/client/engine/world/
 COPY src/client/engine/world/cosmos-runtime-artifacts.generated.json ./src/client/engine/world/
 COPY src/client/engine/world/original-town-birth-forest-cells-pin.json ./src/client/engine/world/

@@ -126,3 +126,5 @@ assets-source/world-v4/space/d09-native-expedition/*.json text eol=lf
 assets-source/world-v4/space/d09-native-interceptor/*.json text eol=lf
 assets-source/world-v4/space/d09-native-escort/*.json text eol=lf
 assets-source/world-v4/space/d09-native-transport-engineering/*.json text eol=lf
+
+/assets-source/world-v4/space/weiyang-expedition-r3/index.json text eol=lf
