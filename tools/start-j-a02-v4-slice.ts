@@ -94,8 +94,9 @@ const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 const nativeIcePuzzleCandidate=process.env.UW4_NATIVE_ICE_PUZZLE_CANDIDATE==='on';
 const nativeCGroup=process.env.UW4_NATIVE_C_APERTURE_CANDIDATE??'off';
 const nativeCVisitor=process.env.UW4_NATIVE_C_APERTURE_VISITOR??'';
-const nativeCDrain=process.env.UW4_NATIVE_C_APERTURE_DRAIN==='on';
-if(!['off','river','city'].includes(nativeCGroup)||nativeCGroup!=='off'&&(preparationOnly||process.env.UW4_MOUNTED_RELEASE!=='on'||!isolatedPreviewGuestCookie||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'||!/^[a-f0-9]{32}$/.test(nativeCVisitor))||nativeCGroup==='off'&&nativeCDrain)throw Error('Native C aperture requires exact isolated mounted preview visitor');
+const nativeCDrainMode=process.env.UW4_NATIVE_C_APERTURE_DRAIN??'off';
+const nativeCDrain=nativeCDrainMode==='on';
+if(!['off','river','city'].includes(nativeCGroup)||!['off','on'].includes(nativeCDrainMode)||nativeCGroup!=='off'&&(preparationOnly||process.env.UW4_MOUNTED_RELEASE!=='on'||!isolatedPreviewGuestCookie||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'||!/^[a-f0-9]{32}$/.test(nativeCVisitor))||nativeCGroup==='off'&&(nativeCDrain||!!nativeCVisitor))throw Error('Native C aperture requires exact isolated mounted preview visitor');
 
 if(nativeIcePuzzleCandidate&&(preparationOnly||process.env.UW4_MOUNTED_RELEASE!=='on'||!isolatedPreviewGuestCookie||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'))throw Error('Native ice puzzle requires isolated mounted preview');
 const nativeD07Candidate=process.env.UW4_NATIVE_D07_CANDIDATE==='on';

@@ -9,7 +9,7 @@ RUN cd tools/voxel-tavern && npm ci --ignore-scripts --no-audit --no-fund
 COPY src/presence/ ./src/presence/
 COPY src/shared/ ./src/shared/
 COPY src/server/ ./src/server/
-COPY src/client/engine/physics/original-sky-core.ts src/client/engine/physics/original-sky-east-support.ts src/client/engine/physics/support.ts src/client/engine/physics/collision-sidecar.ts ./src/client/engine/physics/
+COPY src/client/engine/physics/original-sky-core.ts src/client/engine/physics/original-sky-east-support.ts src/client/engine/physics/support.ts src/client/engine/physics/collision-sidecar.ts src/client/engine/physics/original-deep-aperture-owner.ts ./src/client/engine/physics/
 COPY tools/start-j-a02-v4-slice.ts ./tools/
 COPY tools/asset-pipeline/ ./tools/asset-pipeline/
 COPY tools/voxel-tavern/town-blockout/ ./tools/voxel-tavern/town-blockout/
@@ -57,7 +57,7 @@ COPY src/client/ ./src/client/
 RUN node --input-type=module -e 'import {build} from "vite"; await build({publicDir:false,build:{rollupOptions:{input:"v4-slice.html"}}})'
 
 FROM authority
-COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs tools/verify-ice-palace-package-mode.mjs tools/verify-closed-d09-sources.mjs tools/verify-native-underground-candidates.mjs ./tools/
+COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs tools/verify-ice-palace-package-mode.mjs tools/verify-closed-d09-sources.mjs tools/verify-native-underground-candidates.mjs tools/verify-c-scoped-native-package-mode.mjs ./tools/
 COPY src/client/engine/world/original-upper-cabin-visual-pins.json ./src/client/engine/world/
 COPY src/client/engine/world/cosmos-runtime-artifacts.generated.json ./src/client/engine/world/
 COPY src/client/engine/world/original-town-birth-forest-cells-pin.json ./src/client/engine/world/

@@ -2401,6 +2401,10 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   const scopedSetup=options.mountedScopedNativeAperture;
+  // A preview rollback cannot strand a disconnected/expired guest on the
+  // removed owner. Restart in the same generation with drain, then disable.
+  if(options.anonymousGuest?.durableScopedEntries().some(r=>!scopedSetup||r.group!==scopedSetup.source.group||r.generation!==scopedSetup.generation||!scopedSetup.originalVisitorAllowed(r.principalId)))throw Error('Outstanding isolated C owner occupancy; restore exact generation and drain before rollback');
+
   const scopedPeer=(id:string)=>[...peers.values()].find(p=>p.guestPrincipal===id);
   function scopedContact(id:string):CScopedContact|undefined{
     const p=scopedPeer(id),ledger=options.anonymousGuest;

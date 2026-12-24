@@ -14,7 +14,7 @@ const fixture=()=>({
         PRESENCE_SECURE_GUEST_COOKIE:'on',PRESENCE_PERSISTENT_GUESTS:'on',PRESENCE_UNIFIED_DOMAINS:'on',PRESENCE_GUEST_LEDGER_DIR:guest,
         TOWN_NIGHT_BEACON_RECEIPT:guest+'/night-beacon.json',TOWN_WEATHER_WARNING_RECEIPT:guest+'/weather-warning.json',
         TEST_FIREWORKS:'off',PRESENCE_TIERS:'approved-test-tiers',UW4_ORIGINAL_TOUR:'off',UW4_ORIGINAL_SKY_NEIGHBOURHOOD:'off',
-        UW4_NATIVE_D07_CANDIDATE:'off',UW4_NATIVE_D07_SERVICE_CANDIDATE:'off',UW4_NATIVE_D09_EXPEDITION_CANDIDATE:'off',UW4_NATIVE_D09_FLEET_CANDIDATE:'off',UW4_NATIVE_D19_THRESHOLD_CANDIDATE:'off',UW4_NATIVE_D19_DYNAMIC_CANDIDATE:'off',UW4_NATIVE_ICE_PUZZLE_CANDIDATE:'off'},
+        UW4_NATIVE_D07_CANDIDATE:'off',UW4_NATIVE_D07_SERVICE_CANDIDATE:'off',UW4_NATIVE_D09_EXPEDITION_CANDIDATE:'off',UW4_NATIVE_D09_FLEET_CANDIDATE:'off',UW4_NATIVE_D19_THRESHOLD_CANDIDATE:'off',UW4_NATIVE_D19_DYNAMIC_CANDIDATE:'off',UW4_NATIVE_ICE_PUZZLE_CANDIDATE:'off',UW4_NATIVE_C_APERTURE_CANDIDATE:'off',UW4_NATIVE_C_APERTURE_VISITOR:'',UW4_NATIVE_C_APERTURE_DRAIN:'off'},
       volumes:[{type:'volume',source:'guest_ledger',target:guest}]}
   },
   networks:{default:{name:project+'_default'}},
@@ -42,10 +42,18 @@ test('rejects mutable image, public/production port, common ledger, unsafe bind 
     x=>{delete x.services.presence.environment.UW4_NATIVE_ICE_PUZZLE_CANDIDATE},
     x=>{x.services.presence.environment.UW4_NATIVE_D19_THRESHOLD_CANDIDATE='on'},
     x=>{x.services.presence.environment.UW4_NATIVE_D19_DYNAMIC_CANDIDATE='on'},
+    x=>{x.services.presence.environment.UW4_NATIVE_C_APERTURE_CANDIDATE='river'},
+    x=>{x.services.presence.environment.UW4_NATIVE_C_APERTURE_VISITOR='a'.repeat(32)},
+    x=>{x.services.presence.environment.UW4_NATIVE_C_APERTURE_DRAIN='on'},
     x=>{x.services.presence.environment.UW4_NATIVE_D07_SERVICE_CANDIDATE='on'},
     x=>{x.services.presence.environment.TOWN_RELEASE='d'.repeat(40)},
     x=>{x.services.proxy.volumes[0].read_only=false},
     x=>{x.services.presence.build={context:'.'}},
   ];
   for(const change of changes){const x=fixture();change(x);assert.throws(()=>verifyStagedPreviewConfig(x,sha,candidate,caddy));}
+});
+
+test('explicit isolated owner group requires exact mock visitor and allows drain',()=>{
+ const x=fixture();Object.assign(x.services.presence.environment,{UW4_NATIVE_C_APERTURE_CANDIDATE:'river',UW4_NATIVE_C_APERTURE_VISITOR:'a'.repeat(32),UW4_NATIVE_C_APERTURE_DRAIN:'on'});
+ assert.equal(verifyStagedPreviewConfig(x,sha,candidate,caddy).stagingPort,18443);
 });

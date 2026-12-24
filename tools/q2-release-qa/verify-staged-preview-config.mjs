@@ -32,6 +32,10 @@ export function verifyStagedPreviewConfig(config,approved, candidateImage, caddy
   for(const k of ['UW4_ORIGINAL_TOUR','UW4_ORIGINAL_SKY_NEIGHBOURHOOD','UW4_NATIVE_D07_CANDIDATE','UW4_NATIVE_D07_SERVICE_CANDIDATE','UW4_NATIVE_D09_EXPEDITION_CANDIDATE','UW4_NATIVE_D09_FLEET_CANDIDATE','UW4_NATIVE_D19_THRESHOLD_CANDIDATE','UW4_NATIVE_D19_DYNAMIC_CANDIDATE','UW4_NATIVE_ICE_PUZZLE_CANDIDATE'])assert(onOff.includes(e[k]),k+' must be explicit on/off');
   assert(e.UW4_NATIVE_D19_DYNAMIC_CANDIDATE!=='on'||e.UW4_NATIVE_D19_THRESHOLD_CANDIDATE==='on','D19 dynamic requires threshold');
   assert(e.UW4_NATIVE_D19_THRESHOLD_CANDIDATE!=='on'||e.UW4_NATIVE_D09_FLEET_CANDIDATE==='on','D19 threshold requires fleet');
+  const c=e.UW4_NATIVE_C_APERTURE_CANDIDATE,visitor=e.UW4_NATIVE_C_APERTURE_VISITOR,drain=e.UW4_NATIVE_C_APERTURE_DRAIN;
+  assert(['off','river','city'].includes(c)&&['on','off'].includes(drain)&&typeof visitor==='string','explicit C isolated owner mode');
+  assert(c==='off'?visitor===''&&drain==='off':/^[a-f0-9]{32}$/.test(visitor),'C owner requires exact isolated visitor (no principal when off)');
+
   assert(e.UW4_NATIVE_D09_FLEET_CANDIDATE!=='on'||e.UW4_NATIVE_D09_EXPEDITION_CANDIDATE==='on','D09 fleet requires expedition');
   assert(e.UW4_NATIVE_D09_EXPEDITION_CANDIDATE!=='on'||e.UW4_NATIVE_D07_SERVICE_CANDIDATE==='on','D09 requires D07 service');
   assert(e.UW4_NATIVE_D07_SERVICE_CANDIDATE!=='on'||e.UW4_NATIVE_D07_CANDIDATE==='on','D07 service requires canonical D07');
