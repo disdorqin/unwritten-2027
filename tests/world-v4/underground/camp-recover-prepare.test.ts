@@ -1,3 +1,4 @@
+import {originalPalaceRecoveryFoot} from '../../../src/client/engine/world/original-underground-recovery-domain';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareOriginalMineRecovery,originalMineRecoveryCommitMatches} from '../../../src/client/engine/world/prepare-original-mine-recovery';
@@ -28,4 +29,19 @@ test('same-domain camp landing commits only the exact protected next-revision re
  assert(!originalMineRecoveryCommitMatches(a,domain,6,{...r,landing:{...foot,east:-81}}));
  assert(!originalMineRecoveryCommitMatches({...a,sourceDomain:'underground/crystal'},domain,6,r));
  assert(!originalMineRecoveryCommitMatches({...a,receipt:{kind:'ferry',tripId:8}},domain,6,r));
+});
+
+test('palace recovery needs true same-domain original fire, prepared support and exact next-revision server commit',async()=>{
+ const domain='underground/palace',foot={...originalPalaceRecoveryFoot,yaw:0};
+ const a={sourceDomain:domain,targetDomain:domain,sourceRevision:28,foot,receipt:{kind:'reconnect-fire' as const,tripId:16}};
+ let current:typeof a|undefined=a,ready=true,requests=0,released=0;
+ const accepted={kind:'accepted' as const,requestId:'test',domain,revision:29,landing:{...foot,yaw:2}};
+ const ops={readCurrent:()=>current,prepare:async()=>ready,release:()=>{released++},request:async()=>{requests++;return accepted}};
+ assert.equal((await prepareOriginalMineRecovery(a,ops)).kind,'accepted');assert.equal(requests,1);
+ assert(originalMineRecoveryCommitMatches(a,domain,28,accepted));
+ assert(!originalMineRecoveryCommitMatches(a,domain,28,{...accepted,revision:30}));
+ assert(!originalMineRecoveryCommitMatches(a,domain,28,{...accepted,landing:{...accepted.landing,east:foot.east+1}}));
+ ready=false;assert.equal((await prepareOriginalMineRecovery(a,ops)).kind,'rejected');assert.equal(requests,1);assert.equal(released,1);
+ ready=true;current={...a,foot:{...foot,east:foot.east+.2}};assert.equal((await prepareOriginalMineRecovery(current,ops)).kind,'rejected');assert.equal(requests,1);
+ current={...a,sourceDomain:'underground/warrior-city'};assert.equal((await prepareOriginalMineRecovery(current,ops)).kind,'rejected');assert.equal(requests,1);
 });

@@ -3,7 +3,7 @@ import {readOriginalPump,originalPumpIntent,type PumpView} from './original-pump
 import {readOriginalFerry,originalFerryIntent,ferryDomain,type FerryView} from './original-ferry-wire';
 import {secondMineRegisteredFeet} from '../../../shared/underground-second-mine-presence-domain';
 import {readDeepGameplay,deepGameplayIntent,type DeepGameplayView} from './underground-deep-gameplay';
-import {originalUndergroundRecoverySource} from '../world/original-underground-recovery-domain';
+import {originalUndergroundRecoverySource,originalUndergroundReconnectTarget} from '../world/original-underground-recovery-domain';
 import {parseMineGameplayIntent} from '../../../shared/underground-gameplay-protocol';
 import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
@@ -75,11 +75,11 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
    const spawn=raw.survival.spawn;
    const kind=object(spawn)?spawn.kind:undefined;
    if((kind==='reconnect-fire'||kind==='wake')&&object(spawn)&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)){
-    const targetDomain=kind==='wake'?'town':'underground/mine';
+    const targetDomain=kind==='wake'?'town':spawn.point.layer==='underground/palace'?'underground/palace':'underground/mine';
     const {east,north,height,layer}=spawn.point;
     if(layer===targetDomain&&Number.isFinite(east)&&Number.isFinite(north)&&Number.isFinite(height)){
      const foot={east:Number(east),north:Number(north),height:Number(height),yaw:0};
-     if(validFoot(targetDomain,foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain,
+     if((kind==='wake'||originalUndergroundReconnectTarget(domain,targetDomain,foot))&&validFoot(targetDomain,foot))next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain,
       foot:Object.freeze(foot),receipt:Object.freeze({kind,tripId:Number(spawn.ticket)})});
     }
    }

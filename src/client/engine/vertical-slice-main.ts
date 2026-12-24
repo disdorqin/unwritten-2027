@@ -61,6 +61,7 @@ import {originalCloudRunwayStart} from '../../shared/original-cloud-runway';
 import {createFittedStarportAssemblySite,type StarportAssemblyPart} from '../../shared/starport-assembly';
 import {readSummitPassportReply,type SummitPassportProgress} from '../../shared/summit-passport';
 import {campRecoveryChunk} from './world/original-mine-camp-recovery';
+import {originalPalaceRecoveryFootMatches} from './world/original-underground-recovery-domain';
 import {prepareOriginalMineRecovery,originalMineRecoveryCommitMatches} from './world/prepare-original-mine-recovery';
 import {originalReturnPassengerCameraFoot} from './world/original-return-shaft';
 import {createReturnCageDraw,returnShaftInstance,originalReturnWestChunk} from './world/original-upper-tile';
@@ -2233,7 +2234,7 @@ async function main(): Promise<void> {
     const poolBedReady=(lease?:PreparedWorkset)=>certifyFirstFallBed(firstFallOwner,support,f=>certifiedPortalFoot(f.domainId,f)!==undefined,lease);
     const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
       if(kind==='lift'&&domain===secondShaftDomain&&!secondShaftArrivalMounted(lease.chunkIds,loader.getSlot(secondShaftChunk)?.mounted?.roots))return false;
-      if(kind==='reconnect-fire'&&(domain!=='underground/mine'||!lease.chunkIds.includes(campRecoveryChunk)))return false;
+      if(kind==='reconnect-fire'&&!(domain==='underground/mine'&&lease.chunkIds.includes(campRecoveryChunk)||domain===originalPalaceDomain&&originalPalaceRecoveryFootMatches(foot)&&lease.chunkIds.includes(originalPalaceChunk)))return false;
       if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&(!normalMountain||lease.chunkIds.includes(lowerReturnChunks[0]))&&poolBedReady(lease);
       return foot.height!==undefined&&lease.query({domainId:domain,...foot,height:foot.height})&&certifiedPortalFoot(domain,foot)!==undefined;
     };
@@ -3190,10 +3191,10 @@ async function main(): Promise<void> {
         // confirmation UI only after the real source is visible and the
         // authoritative camp or town target has indexed original geometry.
         const recoveryOffer=eligibleProtectedArrival();
-        const recoveryPrompt=recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryOffer.targetDomain==='underground/mine'||
+        const recoveryPrompt=recoveryOffer?.receipt?.kind==='reconnect-fire'&&(recoveryOffer.targetDomain==='underground/mine'||recoveryOffer.sourceDomain===originalPalaceDomain&&recoveryOffer.targetDomain===originalPalaceDomain&&originalPalaceRecoveryFootMatches(recoveryOffer.foot))||
           recoveryOffer?.receipt?.kind==='wake'&&recoveryOffer.targetDomain==='town';
         const protectedCampPrompt=!!(recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryPrompt&&
-          presence.legacyTransportLocked&&loader.getSlot(campRecoveryChunk)?.state==='mounted');
+          presence.legacyTransportLocked&&loader.getSlot(recoveryOffer.targetDomain===originalPalaceDomain?originalPalaceChunk:campRecoveryChunk)?.state==='mounted');
         if(!mayRevealStartupFrame(protectedRider,protectedCampPrompt,!!(passiveDisplay||startupRecovery),
           presence.legacyTransportLocked&&!recoveryPrompt,worldGroundReady&&sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
         const missingArchitecture=protectedRider||protectedCampPrompt?[]:missingPlazaStartup();

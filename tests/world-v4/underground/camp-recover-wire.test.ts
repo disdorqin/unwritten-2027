@@ -1,3 +1,4 @@
+import {originalPalaceRecoveryFoot} from '../../../src/client/engine/world/original-underground-recovery-domain';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createUndergroundMotionBridge} from '../../../src/client/engine/network/underground-motion-bridge';
@@ -68,4 +69,17 @@ test('camp tool projects the active original unclaimed offer on the shared seque
  b.receive({...state,version:3,protectedMotion:{locked:true,arrival:null}});
  assert.equal(b.claimPickaxe(send),false);
  b.disconnect();assert.equal(b.claimPickaxe(send),false);
+});
+
+test('actual same-domain palace fire projects its own protected receipt, never another deep target',()=>{
+ const palace='underground/palace',point={layer:palace,...originalPalaceRecoveryFoot};
+ const row={...original,domainId:palace,survival:{spawn:{kind:'reconnect-fire',ticket:13,point}}};
+ for(const source of [palace,'underground/warrior-city','underground/mine']){
+  const b=createUndergroundMotionBridge(()=>true,()=>100);b.join(source,2,true);
+  assert.equal(b.receive({...row,domainId:source}).accepted,true);
+  assert.equal(b.arrival()?.targetDomain,source===palace?palace:undefined);assert.equal(b.locked(),true);
+ }
+ const b=createUndergroundMotionBridge(()=>true,()=>100);b.join(palace,2,true);
+ b.receive({...row,survival:{spawn:{...row.survival.spawn,point:{...point,east:point.east+.2}}}});
+ assert.equal(b.arrival(),undefined);
 });
