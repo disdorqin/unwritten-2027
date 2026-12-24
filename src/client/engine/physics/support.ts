@@ -8,7 +8,7 @@
  * We deliberately do NOT enable Ammo to move the player — no two physics
  * systems may drive one player.
  */
-import { CollisionSpatialIndex, type Footprint } from '../../../shared/world-v4/collision-index';
+import { CollisionSpatialIndex, type Footprint } from '../../../shared/world-v4/collision-index.js';
 
 export interface SurfaceBounds {
   west: number; east: number; south: number; north: number;

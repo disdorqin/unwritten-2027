@@ -1,9 +1,9 @@
 /** Exact near-only expedition source, extracted conservatively around the
  * reviewed original route, never a dock grant. */
-import {createTriangleSurfaceProvider,createTriangleObstacleProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support';
-import {d07ServiceRawFloor,type D07ServiceVerified} from './d07-service-route-support';
-import {d09HatchBlocks,type D09Verified} from './d09-hatch-geometry';
-import type {D07Body} from './d07-joint-geometry';
+import {createTriangleSurfaceProvider,createTriangleObstacleProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
+import {d07ServiceRawFloor,type D07ServiceVerified} from './d07-service-route-support.js';
+import {d09HatchBlocks,type D09Verified} from './d09-hatch-geometry.js';
+import type {D07Body} from './d07-joint-geometry.js';
 type Vec=readonly [number,number,number];
 type Pin=Readonly<{uri?:string;path?:string;bytes:number;sha256:string}>;
 type MeshPin=Pin&Readonly<{vertices:number;triangles:number;sourceTriangles:number;sourceSha256:string}>;
