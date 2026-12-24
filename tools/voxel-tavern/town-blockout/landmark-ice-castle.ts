@@ -208,7 +208,10 @@ function castleModel() {
   return { block, crystal, solid, floor, flush, finish, add, bounds, colliders };
 }
 
-export function buildIceCastle() {
+/** The original forecourt and slide have their own exact 4.0 capture. The
+ * core-only export may omit those two owners without changing the legacy
+ * default builder or its source geometry. */
+export function buildIceCastle(options: {includeForecourt?:boolean;includeSlide?:boolean} = {}) {
   const parts = castleModel();
   const { block, crystal, solid, floor, flush, finish, add, bounds, colliders } = parts;
 
@@ -580,10 +583,10 @@ export function buildIceCastle() {
   group.userData.palaceDoorPanels = addIcePalaceDoorPanels(group);
   group.userData.palaceBanquetSeats = icePalaceBanquetSeats;
   group.userData.palaceBanquetDrinkStand = icePalaceBanquetDrinkStand;
-  group.userData.palaceForecourt = mountIcePalaceForecourt(group);
+  if(options.includeForecourt!==false)group.userData.palaceForecourt = mountIcePalaceForecourt(group);
   group.userData.palaceRiteVisuals = mountIcePalaceRites(group, colliders);
   group.userData.palaceFragment = mountIcePalaceWreckage(group, colliders);
-  mountCastleIceSlide(group);
+  if(options.includeSlide!==false)mountCastleIceSlide(group);
   const plaqueStyle = { background: '#18394b', color: '#d7f3ff', accent: '#79b9cc' };
   addLandmarkNameplate(group, '冰雪城堡', -22.42, 5.91, 0, 3.06, .72, -Math.PI / 2, plaqueStyle);
   if (typeof document !== 'undefined') {

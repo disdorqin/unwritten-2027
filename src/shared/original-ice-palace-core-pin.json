@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.town.original-ice-palace-core-r1.asset",
+  "chunkId": "original-ice-palace-core-r1",
+  "instanceId": "original-ice-palace-core-r1.instance",
+  "origin": [
+    484,
+    72,
+    12
+  ],
+  "bounds": {
+    "min": [
+      460,
+      54.01609992980957,
+      11.899999998509884
+    ],
+    "max": [
+      508.0300006866455,
+      89.98390007019043,
+      38.010000228881836
+    ]
+  },
+  "visual": {
+    "uri": "/models/world-v4/legacy/original-ice-palace-core-r1/core.glb",
+    "bytes": 3731760,
+    "sha256": "8181c717c6fa770c873f5395e9465eef7ee236cfb36e573687145aee262f62c5"
+  },
+  "support": {
+    "uri": "/models/world-v4/legacy/original-ice-palace-core-r1/core-collision.json",
+    "bytes": 64582,
+    "sha256": "1fdd772447578f83bbbdfc5379316735f1218ef62292e426b2f8977145f43c95"
+  },
+  "floors": 129,
+  "blockers": 267,
+  "staticBlockers": 263,
+  "ramps": 0,
+  "doors": {
+    "throne": {
+      "min": [
+        504.29,
+        77.95,
+        12.12
+      ],
+      "max": [
+        505.27,
+        79.45,
+        14.65
+      ]
+    },
+    "gallery": {
+      "min": [
+        486.2,
+        85.43,
+        12.12
+      ],
+      "max": [
+        487.8,
+        85.77,
+        14.629999999999999
+      ]
+    },
+    "stair": {
+      "min": [
+        491.34,
+        81.92,
+        12.12
+      ],
+      "max": [
+        491.64,
+        83.38,
+        14.629999999999999
+      ]
+    },
+    "vault": {
+      "min": [
+        496.04,
+        78.3,
+        12.15
+      ],
+      "max": [
+        496.34,
+        79.7,
+        14.65
+      ]
+    }
+  },
+  "namedMeshes": [
+    "西门与双塔",
+    "庭院、围墙与双翼",
+    "庭院、围墙与双翼",
+    "大殿、东塔与八角主塔",
+    "大殿、东塔与八角主塔",
+    "大殿内装与观景层",
+    "大殿内装与观景层",
+    "庭院与王座晶簇内芯",
+    "Ice palace throne door",
+    "Ice palace gallery door",
+    "Ice palace stair door",
+    "Ice palace vault door",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed",
+    "unnamed"
+  ],
+  "scope": "original 3.6 core only; existing forecourt and slide remain separate; custom render shaders are not baked; puzzle authority remains separate"
+}

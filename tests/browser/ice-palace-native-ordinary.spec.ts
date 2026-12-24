@@ -12,7 +12,7 @@ test('native ice palace ordinary keyboard original west column harvest',async({p
  const out:any={scope:'isolated test guest at actual west entrance; ordinary keyboard, actual server/render. Not natural fresh spawn traversal.',errors:[],http:[],consoleErrors:[]};
  page.on('pageerror',e=>out.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')out.consoleErrors.push(m.text().slice(0,400));});
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push({status:r.status(),path:new URL(r.url()).pathname});});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const c=s.loader.getSlot('ice-palace');return {slot:c?{state:c.state,error:c.error,roots:c.mounted?.roots.length}:null,pose:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.worldGroundReady,gate:s.startupViewGate,log:s.log.slice(-8),groundTrace:s.groundTrace?.slice(-3),active:s.input.state.active,blocked:s.sim.blockedCount,rite:s.presence.icePalaceRiteView};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const c=s.loader.getSlot('ice-palace'),core=s.loader.getSlot('original-ice-palace-core-r1');return {core:core?{state:core.state,error:core.error,roots:core.mounted?.roots.length}:null,slot:c?{state:c.state,error:c.error,roots:c.mounted?.roots.length}:null,pose:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.worldGroundReady,gate:s.startupViewGate,log:s.log.slice(-8),groundTrace:s.groundTrace?.slice(-3),active:s.input.state.active,blocked:s.sim.blockedCount,rite:s.presence.icePalaceRiteView};});
  const btn=page.locator('#scene-interact');
  const activate=async()=>{if(!(await read())?.active){await page.locator('#app-canvas').click({position:{x:640,y:400}});await expect.poll(async()=>(await read())?.active,{timeout:8000}).toBe(true);}};
  const face=async(yaw:number)=>{await activate();for(let i=0;i<12;i++){const p=(await read())!.pose,e=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw));if(Math.abs(e)<.025)return;await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-e/.002))),400,{steps:4});await page.mouse.up();}throw Error('view did not settle');};
@@ -29,7 +29,7 @@ test('native ice palace ordinary keyboard original west column harvest',async({p
  };
  try{
   await page.goto('/?backend=webgl2&prewarm=off&diag=1',{waitUntil:'domcontentloaded'});
-  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.gate==='released'&&p.pose.grounded&&p.domain==='town'&&p.slot?.state==='mounted');},{timeout:75000}).toBe(true);
+  await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.gate==='released'&&p.pose.grounded&&p.domain==='town'&&p.slot?.state==='mounted'&&p.core?.state==='mounted');},{timeout:75000}).toBe(true);
   out.start=await read();expect(out.start.rev).toBe(7);await activate();
   await walk(478.05,72);await walk(478.05,77.43);await face(0);
   await expect(btn).toContainText('采收冰晶碎片',{timeout:15000});

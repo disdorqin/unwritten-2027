@@ -30,6 +30,7 @@ import {nearMineWinch} from '../../shared/original-crystal-winch';
 import {originalDeepInteraction} from './world/original-deep-interaction';
 import {originalOrbitalDoor} from './world/original-orbital-door';
 import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
+import {appendOriginalIcePalaceCore,originalIcePalaceCoreChunk} from './world/original-ice-palace-core';
 import {atIcePalaceRite,type IcePalaceRite} from '../../shared/ice-palace-rites';
 import {readVerifiedD09Expedition,type D09ExpeditionVerified} from '../../shared/world-v4/space/d09-expedition-support';
 import {readVerifiedD09Candidate} from '../../shared/world-v4/space/d09-hatch-geometry';
@@ -524,7 +525,7 @@ async function main(): Promise<void> {
       assetBaseUrl: sliceBase,
       // Spawn certification depends only on the birth/walk placement's true V/S.
       // Distant terrain and the 16 MB tavern are independent transactions.
-      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk,'original-weiyang-ring-lower','original-weiyang-ring-middle','original-weiyang-ring-upper',d09NativeExpeditionChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
+      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk,'original-weiyang-ring-lower','original-weiyang-ring-middle','original-weiyang-ring-upper',d09NativeExpeditionChunk,originalIcePalaceCoreChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -541,7 +542,7 @@ async function main(): Promise<void> {
     // new PC-only space chunks or their V/S resource dependencies.
     if(!pcSpaceResources)registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(normalMountain)registry=rebindOriginalMiddleStation(retireOriginalCloudTerracePreview(registry));
-    if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
+    if(legacyFinal){const mirror=selectOriginalMirrorTown(registry),core=appendOriginalIcePalaceCore(mirror.registry);registry=core.registry;for(const [uri,pins] of [...mirror.visualDependencies,...core.visualDependencies])activeVisualDependencies.set(uri,pins);}
     if(legacyFinal)registry=includeMirrorIceEdge(registry);
     // Operator-selected formal candidate, not a query-parameter travel bypass.
     const originalTourSelection=legacyFinal?await (async()=>{
@@ -1758,7 +1759,7 @@ async function main(): Promise<void> {
     const certifyIceSlideFoot=(foot:{east:number;north:number;height:number})=>certifiedPortalFoot('town',foot)!==undefined;
     const iceRiteOffer=()=>{
       const p=presence.icePalaceRiteView;
-      if(!p||p.busy||!iceSlideLive()||!sim.pose.grounded||!certifiedPortalFoot('town',sim.pose))return;
+      if(!p||p.busy||!iceSlideLive()||loader.getSlot(originalIcePalaceCoreChunk)?.state!=='mounted'||!sim.pose.grounded||!certifiedPortalFoot('town',sim.pose))return;
       const labels:Record<IcePalaceRite,string>={lever:p.state.frozen?'E · 关闭镜湖冰窗':'E · 开启镜湖冰窗',harvest:'E · 采收冰晶碎片',solstice:'E · 完成冬至仪式'};
       const rites:IcePalaceRite[]=['lever','harvest','solstice'];
       const rite=rites.find(r=>atIcePalaceRite(r,sim.pose)&&(r==='lever'?p.state.leverAvailable:r==='harvest'?p.state.harvestAvailable:p.state.solsticeRite==='ready'));

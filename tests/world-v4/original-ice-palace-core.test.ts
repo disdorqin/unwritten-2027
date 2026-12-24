@@ -1,0 +1,49 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {appendOriginalIcePalaceCore} from '../../src/client/engine/world/original-ice-palace-core';
+import type {CompiledRegistry} from '../../src/client/engine/world/domain-loader';
+import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
+import {SupportIndex} from '../../src/client/engine/physics/support';
+import {icePalaceRiteWorldFoot} from '../../src/shared/ice-palace-rites';
+import pin from '../../src/shared/original-ice-palace-core-pin.json';
+import {buildIceCastle} from '../../tools/voxel-tavern/town-blockout/landmark-ice-castle';
+import {readWalkGeometry} from '../../tools/voxel-tavern/town-blockout/landmark-kit';
+const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+test('source core exact V/S: original west hall and crystal floor restore actual H12.12; unchanged forecourt/slide ownership',()=>{
+ const raw=JSON.parse(readFileSync('assets-source/world-v4/legacy/legacy-world.registry.json','utf8')) as CompiledRegistry;
+ const selection=appendOriginalIcePalaceCore(raw),chunk=selection.registry.chunks.at(-1)!;
+ assert.equal(selection.registry.chunks.length,raw.chunks.length+1);
+ assert.equal(selection.registry.chunks.find(c=>c.chunkId==='ice-palace'),raw.chunks.find(c=>c.chunkId==='ice-palace'));
+ assert.equal(chunk.chunkId,pin.chunkId);assert.equal(chunk.instances.length,1);
+ assert.throws(()=>appendOriginalIcePalaceCore(selection.registry),/duplicate/);
+ const v=readFileSync('public'+pin.visual.uri),s=readFileSync('public'+pin.support.uri);
+ assert.equal(v.length,pin.visual.bytes);assert.equal(sha(v),pin.visual.sha256);assert.equal(s.length,pin.support.bytes);assert.equal(sha(s),pin.support.sha256);
+ const group=buildIceCastle({includeForecourt:false,includeSlide:false}),source=readWalkGeometry(group),full=buildIceCastle();
+ try{
+  const world=(b:{min:number[];max:number[]})=>({min:[b.min[0]!+484,72-b.max[2]!,b.min[1]!+12],max:[b.max[0]!+484,72-b.min[2]!,b.max[1]!+12]});
+  const sidecar=parseCollisionSidecar(JSON.parse(s.toString()),pin.assetId);
+  assert.deepEqual(sidecar.floors,source.floors.map(world));
+  assert.deepEqual(sidecar.colliders,[...source.colliders.map(world),...Object.values(pin.doors)]);
+  assert(readWalkGeometry(full).floors.length>source.floors.length);
+  const support=toSupportColliders(sidecar,pin.instanceId,chunk.instances[0]!.transform,{domainId:'town'}),index=new SupportIndex();
+  assert.equal(support.floors.length,pin.floors);assert.equal(support.blockers.length,pin.blockers);assert(!support.truncated);
+  for(const c of [...support.floors,...support.blockers])index.insert(c);
+  let samples=0;
+  function check(east:number,north:number,height=12.12){
+   const top=index.query({east,north,heightH:height+.015,maxDrop:.2,domainId:'town'});
+   assert(top&&Math.abs(top.topH-height)<.0001,'wrong floor '+JSON.stringify({east,north,height,top}));
+   assert(!index.bodyBlocked({east,north,standH:height,radius:.27,domainId:'town'}),'body blocked '+JSON.stringify({east,north,height}));samples++;
+  }
+  for(let e=461;e<478.05;e+=.1)check(e,72);
+  for(let n=72;n<=77.43;n+=.1)check(478.05,n);
+  const harvest=icePalaceRiteWorldFoot('harvest');check(harvest.east,harvest.north,harvest.height);
+  const lever=icePalaceRiteWorldFoot('lever');check(lever.east,lever.north,lever.height);
+  // Native and actual server default closed doors remain conservative until
+  // a same-player source progression has been bound to their real geometry.
+  const door=pin.doors.throne,center={east:(door.min[0]!+door.max[0]!)/2,north:(door.min[1]!+door.max[1]!)/2,standH:12.15,radius:.27,domainId:'town'};
+  assert(index.bodyBlocked(center));
+  console.log('ICE_CORE_SOURCE '+JSON.stringify({samples,floors:support.floors.length,blockers:support.blockers.length,harvestFloor:harvest.height,scope:'exact source V/S; no browser or puzzle grant'}));
+ }finally{for(const g of [group,full])g.traverse(n=>{if('geometry' in n)(n as any).geometry?.dispose();if('material' in n)for(const m of Array.isArray((n as any).material)?(n as any).material:[(n as any).material])m?.dispose();});}
+});

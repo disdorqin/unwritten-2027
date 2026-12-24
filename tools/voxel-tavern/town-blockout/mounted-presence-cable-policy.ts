@@ -1,4 +1,6 @@
 import {Group,type Object3D,type Mesh,type Material} from 'three';
+import {icePalaceDoorBounds} from './ice-palace-expansion';
+import {offsetBox} from './landmark-kit';
 import {buildTownOfficeLandmark} from './landmark-town-office';
 import {mountOriginalTownWalk} from './mounted-original-town-walk';
 import {createMirrorLakeSculptureIsland,mirrorTigerCircle,mirrorTigerStand} from './mirror-lake-sculpture-island';
@@ -169,6 +171,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const palace=buildIceCastle(),[iceE,iceN,iceY]=icePalaceBuildingOrigin;
   palace.position.set(iceE,iceY,-iceN);root.add(palace);
   const palaceWalk=readWalkGeometry(palace);
+  const palaceClosedDoors=Object.values(icePalaceDoorBounds).map(b=>offsetBox(b,palace.position));
   const slideSupport=originalIceSlideWalkSurface(palaceWalk.ramps,icePalaceBuildingOrigin);
   const palacePlot=extensionPlots.find(p=>p.id==='ice-castle');
   const officePlot=layout.plots.find(p=>p.id==='town-office')!;
@@ -191,7 +194,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    const over=(b:{min:number[];max:number[]})=>p.east>=b.min[0]!-1e-7&&p.east<=b.max[0]!+1e-7&&-p.north>=b.min[2]!-1e-7&&-p.north<=b.max[2]!+1e-7;
    const floor=palaceWalk.floors.some(b=>over(b)&&Math.abs(p.height-b.max[1]!)<=tolerance)||slideSupport(p,tolerance);
    if(!floor)return false;
-   return !palaceWalk.colliders.some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
+   return !palaceWalk.colliders.concat(palaceClosedDoors).some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
   }
   function supportsIceRite(rite:IcePalaceRite,p:Foot){
    const [e,y,z]=icePalaceRiteSites[rite].stand;
