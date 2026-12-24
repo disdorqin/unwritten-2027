@@ -69,7 +69,7 @@ import {upperSite,repairStep,upperRepairAnchors} from './world/upper-cable-affor
  * This is a candidate, not the live entry. It does not claim full-map FPS,
  * mobile parity or G2 completeness. Those gates need the real world + devices.
  */
-import {activeGameplayLink,confirmedCabinView,firstWorldFrame,mayRevealStartupFrame,originalPlazaStartupChunks,missingOriginalPlazaStartupChunks,originalOutdoorFarClip,originalPlazaStartupActive,originalPlazaFrontChunks,holdPassivePlazaDraws,originalWorldWaitNotice,clearRecoveredWorldWait} from './rendering/first-world-frame';
+import {activeGameplayLink,confirmedCabinView,confirmedRailView,firstWorldFrame,mayRevealStartupFrame,originalPlazaStartupChunks,missingOriginalPlazaStartupChunks,originalOutdoorFarClip,originalPlazaStartupActive,originalPlazaFrontChunks,holdPassivePlazaDraws,originalWorldWaitNotice,clearRecoveredWorldWait} from './rendering/first-world-frame';
 import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Ray, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
@@ -2863,8 +2863,12 @@ async function main(): Promise<void> {
            !activeGameplayLink(presence.currentStatus)||pendingTransferDomain||state.domainWorksets.pending){state.startupViewGate=document.hidden?'hidden':disposed?'disposed':deviceWasLost?'device-lost':recoveringAuthority?'authority-recovery':coveredWarmAbort?'warmup':pendingTransferDomain||state.domainWorksets.pending?'transition':'connection';return;}
         const car=presence.occupiedCableCabin,domain=presence.currentDomain;
         const rider=car&&confirmedCabinView(presence.cableRideState,car,domain,presence.domainRevisionValue);
+        const railPassenger=presence.originalTourPassengerView,railArt=originalTourArtFor(host.app.root);
+        const railRider=confirmedRailView(domain,presence.legacyTransportLocked,railPassenger,
+          !!railArt?.eye(),!!tourRoot&&loader.getSlot(originalTourTrackChunk)?.state==='mounted');
+        const protectedRider=!!rider||railRider;
         // Other accepted transport retains its own UI, not a walking/cable-ready proof.
-        if(passiveDisplay&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
+        if(passiveDisplay&&!railPassenger&&!presence.cableRideState.locked&&presence.legacyTransportLocked&&
            (presence.legacyTransportPresentation||presence.undergroundProtectedTrip||presence.spaceMissionView||presence.undergroundFerry?.owned&&ferryArt()?.enabled))return release();
         // A locked survival reconnect is not a walking grant. Reveal its
         // confirmation UI only after the real source is visible and the
@@ -2874,10 +2878,10 @@ async function main(): Promise<void> {
           recoveryOffer?.receipt?.kind==='wake'&&recoveryOffer.targetDomain==='town';
         const protectedCampPrompt=!!(recoveryOffer?.receipt?.kind==='reconnect-fire'&&recoveryPrompt&&
           presence.legacyTransportLocked&&loader.getSlot(campRecoveryChunk)?.state==='mounted');
-        if(!mayRevealStartupFrame(!!rider,protectedCampPrompt,!!(passiveDisplay||startupRecovery),
+        if(!mayRevealStartupFrame(protectedRider,protectedCampPrompt,!!(passiveDisplay||startupRecovery),
           presence.legacyTransportLocked&&!recoveryPrompt,worldGroundReady&&sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
-        const missingArchitecture=rider||protectedCampPrompt?[]:missingPlazaStartup();
-        if(missingArchitecture.length||(!rider&&!protectedCampPrompt&&plazaFrontMetadataPending())){
+        const missingArchitecture=protectedRider||protectedCampPrompt?[]:missingPlazaStartup();
+        if(missingArchitecture.length||(!protectedRider&&!protectedCampPrompt&&plazaFrontMetadataPending())){
           state.startupViewGate='plaza-architecture-loading';
           const label='正在恢复原小镇建筑与前山 · 剩余 '+missingArchitecture.length+' 项';
           if(loadingCoverStatus&&loadingCoverStatus.textContent!==label)loadingCoverStatus.textContent=label;
@@ -2889,8 +2893,9 @@ async function main(): Promise<void> {
         const frame=sampler.latestFrame;
         if(!frame?.rendered||!frame.draws||!camera.camera){state.startupViewGate='no-rendered-frame';return;}
         const roots=(state.report?.chunks??[]).filter(c=>c.domainId===domain&&c.state==='mounted'&&c.runtime.sceneEntities>0).flatMap(c=>loader.getSlot(c.chunkId)?.mounted?.roots??[]);
-        if(!rider&&domain==='town'&&townGround.coversAt(sim.pose.east,sim.pose.north)){if(!townGround.readyAt(sim.pose.east,sim.pose.north)){state.startupViewGate='town-ground-visual';return;}roots.push(townGround.root);}
+        if(!protectedRider&&domain==='town'&&townGround.coversAt(sim.pose.east,sim.pose.north)){if(!townGround.readyAt(sim.pose.east,sim.pose.north)){state.startupViewGate='town-ground-visual';return;}roots.push(townGround.root);}
         const carRoot=rider&&occupiedCabin.drawRoot(car);if(carRoot)roots.push(carRoot);
+        if(railRider&&tourRoot)roots.push(tourRoot);
         if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots)){state.startupViewGate='no-visible-world-root';return;}
         if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');
           state.log=clearRecoveredWorldWait(state.log);refreshAnnouncement(state);}

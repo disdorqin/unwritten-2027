@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Entity} from 'playcanvas';
-import {activeGameplayLink,confirmedCabinView,firstWorldFrame,mayRevealStartupFrame} from '../../src/client/engine/rendering/first-world-frame';
+import {activeGameplayLink,confirmedCabinView,confirmedRailView,firstWorldFrame,mayRevealStartupFrame} from '../../src/client/engine/rendering/first-world-frame';
 test('a no-render tick, other domain, HUD, or indexed yet invisible world cannot end the loading screen',()=>{
  const world=new Entity('mounted-town'),child=new Entity('world-mesh'),hud=new Entity('avatar');world.addChild(child);
  const drawn={rendered:true,draws:4},buckets={opaque:[{node:hud}],transparent:[{node:child}]};
@@ -89,4 +89,12 @@ test('hide only wasted passive-plaza renders and clear the recovered timeout not
  assert(!holdPassivePlazaDraws(false,true,false,true));
  assert(!holdPassivePlazaDraws(true,true,false,false));
  assert.deepEqual(clearRecoveredWorldWait(['联机','原建筑加载错误',originalWorldWaitNotice,'天气变化']),['联机','原建筑加载错误','天气变化']);
+});
+
+test('a restored railway ticket releases only after the authoritative seat and leased original art',()=>{
+ const ticket={rideId:'12877707dd3c5afe458a4bddd8bd6227'};
+ assert.equal(confirmedRailView('town',true,ticket,true,true),true);
+ for(const args of [['mountain',true,ticket,true,true],['town',false,ticket,true,true],['town',true,undefined,true,true],['town',true,ticket,false,true],['town',true,ticket,true,false],['town',true,{rideId:'fake'},true,true]] as const)
+  assert.equal(confirmedRailView(args[0],args[1],args[2],args[3],args[4]),false);
+ assert.equal(mayRevealStartupFrame(true,false,true,true,false),true);
 });

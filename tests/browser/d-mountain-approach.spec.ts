@@ -240,12 +240,14 @@ test('ordinary visitor walks from spawn to the original front mountain station',
   const source=await readFile('src/client/engine/world/mounted-mountain-route.ts','utf8');
   const anchors=source.split('export const originalFrontRepairAnchors=Object.freeze({')[1]?.split('});')[0]??'';
   const anchor=(id:'weightTower'|'weightFrame')=>{
-    const line=anchors.split('\n').find(row=>row.trimStart().startsWith(id+':'))??'';
+    const line=anchors.split(id+':')[1]??'';
     const parts=line.match(/east:\s*([\d.]+),\s*north:\s*([\d.]+)/);
     if(!parts)throw Error('installed anchor unavailable: '+id);
     return {east:Number(parts[1]),north:Number(parts[2])};
   };
-  const weightTower=anchor('weightTower'),weightFrame=anchor('weightFrame');
+  // Interact from the walkable side, not inside the authored fixture body.
+  const tower=anchor('weightTower'),frame=anchor('weightFrame');
+  const weightTower={east:tower.east+.35,north:tower.north-1.4},weightFrame={east:frame.east-.59,north:frame.north+1.11};
   const button=page.locator('#scene-interact');
   evidence.weightApproach.tower=await go(weightTower);
   await expect(button).toContainText('取下配重');

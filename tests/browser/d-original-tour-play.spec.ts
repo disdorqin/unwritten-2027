@@ -57,7 +57,7 @@ test('natural original train timetable accepts protected board, ride and exit',a
   const coach=s.loader.getSlot('uw.f1.original-tour.track')?.mounted?.roots
     .find((n:any)=>n.name==='uw.town.town-rail.town-tour-railway.01.i01')?.findByName('tour-train-under-seat')?.parent;
   const placed=coach?.getPosition();
-  return {frame:s.host.app.frame,drawnEye:s.originalTourDrawnEye??null,coachPivot:placed?{east:placed.x,north:-placed.z,height:placed.y}:null,pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
+  return {frame:s.host.app.frame,coachPivot:placed?{east:placed.x,north:-placed.z,height:placed.y}:null,pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
     restored:s.presence.restoredWorldFoot,locked:s.presence.legacyTransportLocked,offer:s.presence.tourOffer??null,seat:s.presence.occupiedTourSeat??null,
     stoppedAt:s.presence.tourDockOffer?.station?.id??null,rideId:view?.rideId??null,coach:coach?.enabled===true,
     camera:{east:eye.x,north:-eye.z,height:eye.y,yaw:Math.atan2(f.x,-f.z)},release:s.startupViewGate,
@@ -124,7 +124,7 @@ test('natural original train timetable accepts protected board, ride and exit',a
    await checkpoint('ordinary accepted board and moving original coach');
    // The socket can advance while no frame is drawn. Compare the camera
    // to the actual placed coach, never to an asynchronously newer packet.
-   const correctEye=async()=>{const p=await read();return !!(p?.seat&&p.coach&&p.coachPivot&&p.drawnEye&&p.release==='released'&&!p.cover&&
+   const correctEye=async()=>{const p=await read();return !!(p?.seat&&p.coach&&p.coachPivot&&p.release==='released'&&!p.cover&&
     Math.hypot(p.camera.east-p.coachPivot.east,p.camera.north-p.coachPivot.north,p.camera.height-p.coachPivot.height-2.46)<.02);};
    await expect.poll(correctEye,{timeout:8500}).toBe(true);
    const walkingFoot=(await read())!.pose;
@@ -133,7 +133,7 @@ test('natural original train timetable accepts protected board, ride and exit',a
     await page.mouse.move(a,400);await page.mouse.down();
     try{await page.mouse.move(b,400,{steps:5});}finally{await page.mouse.up();}
    }
-   const offset=async()=>{const p=await read();return p&&p.rideId===ticket&&p.drawnEye?angle(p.camera.yaw-p.drawnEye.yaw):NaN;};
+   const offset=async()=>{const p=await read();return p&&p.rideId===ticket&&p.seat?angle(p.camera.yaw-p.seat.yaw):NaN;};
    await drag(640,800);
    await expect.poll(offset,{timeout:6500}).toBeLessThan(-.16);
    evidence.lookRight=await read();

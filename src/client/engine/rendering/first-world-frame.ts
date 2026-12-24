@@ -24,6 +24,12 @@ export function confirmedCabinView(
  return !!r&&!state.pending&&!state.recovery&&!!car&&r.rideId===car.rideId&&r.line===car.line&&r.cabin===car.cabin&&r.domain===domain&&r.domainRevision===revision;
 }
 
+/** The current-domain authoritative rail passenger and exact leased/rendered
+ * train art are both required; a pending command or an absent train never
+ * dismisses the protective loading cover. Walking remains locked. */
+export const confirmedRailView=(domain:string,locked:boolean,passenger:{rideId:string}|undefined,artReady:boolean,rootMounted:boolean)=>
+ domain==='town'&&locked&&!!passenger&&/^[0-9a-f]{32}$/.test(passenger.rideId)&&artReady&&rootMounted;
+
 /** An accepted POLL fallback is a live gameplay link, just like joined WS. */
 export const activeGameplayLink=(status:string)=>status==='connected'||status==='polling';
 
