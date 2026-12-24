@@ -1,8 +1,9 @@
+import {Ray,Vec3,BoundingBox} from 'playcanvas';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns,originalMeleeIds,meleeSpecies,readOriginalCreatures,readMineSnowState,offeredSnowSite} from '../../src/client/engine/world/original-r30-snake';
+import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns,originalMeleeIds,meleeSpecies,readOriginalCreatures,readMineSnowState,offeredSnowSite,originalSnowGatherRay} from '../../src/client/engine/world/original-r30-snake';
 import * as pins from '../../src/shared/original-workface-pins';
 import {minerArt,minerSpawns,snowGroupSpawns,snowSites,snowArt,snowSiteVisual} from '../../src/shared/original-mine-encounter-pins';
 const living={id:'mine1/90-D-01/1',species:'rock-snake',at:{east:12.78739738161984,north:166.9615814682855},phase:'rest',remainingHits:1};
@@ -68,4 +69,19 @@ test('snow sources need authentic offered ID and reachable facing; no local ammu
  assert.equal(offeredSnowSite(state,{east,north:north-1,height,yaw:0}),id);
  for(const foot of [{east,north:north-2,height,yaw:0},{east,north:north-1,height:height+1,yaw:0},{east,north:north-1,height,yaw:Math.PI}])assert.equal(offeredSnowSite(state,foot),undefined);
  for(const invalid of [{ammo:-1,gatherSiteIds:[id]},{ammo:1,gatherSiteIds:[id,id]},{ammo:51,gatherSiteIds:[]},{ammo:0,gatherSiteIds:['__proto__']}])assert.equal(readMineSnowState({snowCombat:invalid}),undefined);
+});
+
+test('snow sight follows real finite eye to source even with the feet nearly over it',()=>{
+ const id='mine1/snow/90-A-01',foot={east:-75.63,north:144.43,height:-91},ray=new Ray();
+ const reach=originalSnowGatherRay(id,foot,ray);assert.ok(reach&&reach<2.44);
+ const [east,north,height]=snowSites[id];
+ assert.ok(ray.origin.clone().add(ray.direction.clone().mulScalar(reach!)).distance(new Vec3(east,height,-north))<1e-8);
+ // Diagnostic case: the three real clumps had rebuilt at the old scoop
+ // footprint; the source line can no longer promise an unobstructed offer.
+ const blocker=new BoundingBox(new Vec3(-75.69,-90.7,-144.28),new Vec3(.32,.30,.32)),hit=new Vec3();
+ assert.ok(blocker.intersectsRay(ray,hit));assert.ok(hit.distance(ray.origin)<reach!);
+ const behind=new BoundingBox(new Vec3(east,height-1,-north),new Vec3(.2,.2,.2));
+ assert.ok(behind.intersectsRay(ray,hit));assert.ok(hit.distance(ray.origin)>reach!);
+ assert.equal(originalSnowGatherRay('not-a-source',foot,ray),undefined);
+ assert.equal(originalSnowGatherRay(id,{...foot,east:foot.east+4},ray),undefined);
 });

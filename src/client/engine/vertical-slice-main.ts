@@ -49,7 +49,7 @@ import {createWeiyangElevatorHud} from './interaction/weiyang-elevator-hud';
 import {weiyangElevatorOffers,sameElevatorIntent} from '../../shared/weiyang-elevator-presentation';
 import type {ElevatorPacket} from '../../shared/goal-b-elevator-wire';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
-import {createOriginalSnakeArt,createOriginalMineCreatureScope,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
+import {createOriginalSnakeArt,createOriginalMineCreatureScope,originalCreatureIds,meleeSpecies,offeredSnowSite,originalSnowGatherRay,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
 import {starportDepartureOffer,skyWingDepartureOffer} from './player/starport-departure-offer';
@@ -1740,7 +1740,7 @@ async function main(): Promise<void> {
       const row=actorFloor.rows[z]?.find(([l,r])=>x>=l&&x<=r);
       return row?{a,h:row[2]/100}:{};
     };
-    const snowActionRay=new Ray();
+    const snowActionRay=new Ray(),snowGatherRay=new Ray();
     const snakeOffer=(aimedSnowOnly=false)=>{
       if(presence.currentDomain!=='underground/mine'||!presence.originalSnakeViews.length)return;
       const p=sim.pose;
@@ -1774,7 +1774,9 @@ async function main(): Promise<void> {
     const snowSiteOffer=()=>{
       if(!sim.pose.grounded||presence.currentDomain!=='underground/mine'||!certifiedPortalFoot('underground/mine',sim.pose))return;
       if(!loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name==='original-mine-snow-sources.scene'))return;
-      return offeredSnowSite(presence.originalSnow,sim.pose);
+      const site=offeredSnowSite(presence.originalSnow,sim.pose);if(!site)return;
+      const reach=originalSnowGatherRay(site,sim.pose,snowGatherRay);
+      return reach!==undefined&&![...snakeArt.values()].some(art=>art.aimed(snowGatherRay,reach))?site:undefined;
     };
     // Do not let a snow source override the aimed live creature when the
     // player already has ammunition. Ground aim still offers gathering.

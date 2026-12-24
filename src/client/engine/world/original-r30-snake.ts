@@ -1,4 +1,4 @@
-import type {Entity,Ray,RenderComponent} from 'playcanvas';
+import {Ray,Vec3,type Entity,type RenderComponent} from 'playcanvas';
 import type {ContainerRegistry} from '../assets/registry';
 import {originalSnakePose,originalSnakeVisual} from '../../../shared/original-workface-pins';
 import {snowResourceLimit} from '../../../shared/snow-stock';
@@ -81,8 +81,9 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
  }
  // Presentation only. The server still resolves the first actual ray hit.
  const visible=()=>!!entity?.enabled&&phase!=='';
- const aimed=(ray:Ray)=>visible()&&renders.some(r=>r.enabled&&r.entity.enabled&&
-   r.meshInstances.some(m=>m.visible&&m.aabb.intersectsRay(ray)));
+ const hitPoint=new Vec3();
+ const aimed=(ray:Ray,maxDistance=Infinity)=>visible()&&renders.some(r=>r.enabled&&r.entity.enabled&&
+   r.meshInstances.some(m=>m.visible&&m.aabb.intersectsRay(ray,hitPoint)&&hitPoint.distance(ray.origin)<=maxDistance));
  return {show,visible,aimed,dispose(){
   show(undefined);release?.();release=undefined;entity=undefined;poses=undefined;renders=[];
   phase='';previousHeight=undefined;nextTry=0;
@@ -119,4 +120,15 @@ export function offeredSnowSite(state:MineSnowState|undefined,p:{east:number;nor
   const [e,n,h]=snowSites[id as keyof typeof snowSites],de=e-p.east,dn=n-p.north,d=Math.hypot(de,dn);
   if(d<=1.8&&Math.abs(h-p.height)<.15&&(d<=.2||(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.35)))return id;
  }
+}
+
+/** Same eye-to-source finite sight line as the original host. A mounted live
+ * creature in front of that source suppresses only the misleading UI offer;
+ * the server still owns the actual first triangle intersection and grant. */
+export function originalSnowGatherRay(id:string,p:{east:number;north:number;height:number},ray:Ray){
+ if(!Object.hasOwn(snowSites,id))return;const source=snowSites[id as keyof typeof snowSites];
+ const [e,n,h]=source,origin=new Vec3(p.east,p.height+1.65,-p.north);
+ const direction=new Vec3(e-origin.x,h-origin.y,-n-origin.z),length=direction.length();
+ if(!Number.isFinite(length)||length<=0||length>2.44)return;
+ ray.set(origin,direction.mulScalar(1/length));return length;
 }
