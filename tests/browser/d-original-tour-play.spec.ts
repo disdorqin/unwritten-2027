@@ -153,9 +153,9 @@ test('natural original train timetable accepts protected board, ride and exit',a
    await page.screenshot({path:resolve(out,'original-rail-return-aboard-restored.png')});
    await checkpoint('same accepted ticket after covered reload');
    await page.locator('#app-canvas').click({position:{x:640,y:400}});
-   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.rideId===ticket&&p.offer==='exit'&&p.stoppedAt==='plaza'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},
+   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.rideId===ticket&&p.offer==='exit'&&source.clockAt(p.clock).currentStop?.id==='plaza'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},
     {timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(true);
-   await expect(button).toContainText('广场站');
+   await expect(button).toContainText('E · 到站下火车');
    await page.keyboard.press('e');
    await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&p.ready&&!p.locked&&p.pose.grounded&&
     Math.hypot(p.pose.east-271.5,p.pose.north-180)<4&&Math.abs(p.pose.height-15.91)<.06);},{timeout:18000}).toBe(true);
