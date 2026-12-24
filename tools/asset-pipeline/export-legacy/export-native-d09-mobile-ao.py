@@ -1,5 +1,5 @@
 """Deterministic mobile-only visual derivative of original, pinned TLS AO.
-Never replace the original or change a GLB, collision source or material UV.
+Reference generation: Pillow 12.1.1. Never replace the original or change a GLB, collision source or material UV.
 Usage: python tools/asset-pipeline/export-legacy/export-native-d09-mobile-ao.py [--check]
 """
 from pathlib import Path
