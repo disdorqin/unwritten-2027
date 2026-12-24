@@ -6,7 +6,7 @@ type P={east:number;north:number;height:number};
 type Actor=P&{id:string;hits:number;phase:string};
 type Group={id:string;closest:P;actorIds:string[]};
 type Plan={scope:string;groups:Group[];order:string[];actors:{id:string;species:string}[];routes:Record<string,{chain:P[];metres:number}>};
-type Options={page:Page;plan:Plan;walk:(p:P,tolerance?:number)=>Promise<unknown>;start:'secondShaft'|'camp';mark?:(kind:string,data:unknown)=>Promise<unknown>|unknown;health?:()=>number|undefined};
+type Options={page:Page;plan:Plan;walk:(p:P,tolerance:number)=>Promise<unknown>;start:'secondShaft'|'camp';mark?:(kind:string,data:unknown)=>Promise<unknown>|unknown;health?:()=>number|undefined};
 const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
 const buttonId='#scene-interact';
 export async function clearOriginalMineForWinch(o:Options){
