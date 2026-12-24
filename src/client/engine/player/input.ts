@@ -10,11 +10,12 @@ import {PointerLockWarpGuard} from './pointer-lock-warp';
  *
  * The host admits fresh physical keyboard events. Do not replay PlayCanvas
  * key deltas across focus/transport transitions; its window listener also
- * sees keys typed into UI. PlayCanvas remains the mouse/touch source.
+ * sees keys typed into UI. PlayCanvas remains the desktop mouse source; touch owns one finger per side.
  * Touch: left joystick moves, right drag turns the camera;
  * a DOM jump button feeds `touchJump` (host wires pointer events).
  */
-import { KeyboardMouseSource, DualGestureSource } from 'playcanvas';
+import { KeyboardMouseSource } from 'playcanvas';
+import {OwnedTouchGestures} from './owned-touch-gestures';
 
 const KEY = KeyboardMouseSource.keyCode;
 export const KEY_COUNT = 43;
@@ -101,7 +102,7 @@ export class InputBridge {
   private desktop: KeyboardMouseSource;
   private readonly heldKeys = new Set<string>();
   private readonly mousePointers = new Set<number>();
-  private readonly touch: DualGestureSource;
+  private readonly touch: OwnedTouchGestures;
   private readonly canvas: HTMLCanvasElement;
   private readonly panels: HTMLElement[];
   private readonly stickFeedback: HTMLElement | null;
@@ -133,9 +134,7 @@ export class InputBridge {
     this.stickFeedback = options.stickFeedback ?? null;
     // SAFETY: never request pointer lock automatically (drag-look on desktop).
     this.desktop = new KeyboardMouseSource({ pointerLock: false });
-    this.touch = new DualGestureSource();
-    // PlayCanvas defaults to joystick-touch (left stick, right pixel drag).
-    this.touch.on('joystick:position:left', this.showLeftStick);
+    this.touch = new OwnedTouchGestures(this.showLeftStick);
     this.desktop.attach(this.canvas);
     this.touch.attach(this.canvas);
     this.installSafetyHandlers();
@@ -228,8 +227,8 @@ export class InputBridge {
     }
     this.mousePointers.clear();
     if (this.stickFeedback) this.stickFeedback.hidden = true;
-    this.touch.leftJoystick.up();
-    // Dropping the axes alone leaves both live pointer IDs in DualGestureSource.
+    // Release both live pointer owners and their pending look; a fresh
+    // gesture must claim its own side after hidden/blur/transport.
     this.touch.detach();
     this.state.mouse = [0, 0];
     this.state.leftStick = [0, 0];
@@ -302,7 +301,6 @@ export class InputBridge {
     if (this.disposed) return;
     this.release('destroy');
     this.desktop.detach();
-    this.touch.off('joystick:position:left', this.showLeftStick);
     this.touch.detach();
     for (const fn of this.cleanups) fn();
     this.cleanups.length = 0;

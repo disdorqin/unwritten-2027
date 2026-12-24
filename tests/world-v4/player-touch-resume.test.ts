@@ -4,7 +4,7 @@ import {createFirstShaftWinchInput} from '../../src/client/engine/player/first-s
 import { InputBridge, releaseOnTouchRotation, reloadCachedTouchHost } from '../../src/client/engine/player/input';
 import { KeyboardMouseSource } from 'playcanvas';
 
-// Real PlayCanvas 2.24.3 input sources; no renderer or simulated character pose.
+// Real InputBridge and PlayCanvas desktop input; no renderer or simulated character pose.
 test('a hidden page discards both live touch identities, pending drag and jump; only fresh gestures survive', () => {
   const win = Object.assign(new EventTarget(), { innerWidth: 390 });
   const doc = Object.assign(new EventTarget(), { hidden: false });
@@ -126,4 +126,24 @@ test('desktop entry still focuses and resumes drag and physical keys without Poi
     Reflect.deleteProperty(globalThis,'window');
     Reflect.deleteProperty(globalThis,'document');
   }
+});
+
+test('first finger owns each side; rejected same-side touches and lost captures cannot steal the other side',()=>{
+ const win=Object.assign(new EventTarget(),{innerWidth:400});
+ const doc=Object.assign(new EventTarget(),{hidden:false});
+ const captures=new Set<number>();
+ const canvas=Object.assign(new EventTarget(),{setPointerCapture:(id:number)=>captures.add(id),hasPointerCapture:(id:number)=>captures.has(id),releasePointerCapture:(id:number)=>captures.delete(id)});
+ Object.assign(globalThis,{window:win,document:doc});
+ const input=new InputBridge({canvas:canvas as unknown as HTMLCanvasElement});
+ const touch=(type:string,id:number,x:number,y:number)=>canvas.dispatchEvent(Object.assign(new Event(type),{pointerType:'touch',pointerId:id,clientX:x,clientY:y,screenX:x,screenY:y}));
+ try{
+  touch('pointerdown',1,80,300);touch('pointermove',1,80,230);input.update();assert.equal(input.state.leftStick[1],1);
+  touch('pointerdown',2,130,280);touch('pointermove',2,130,400);touch('pointerup',2,130,400);input.update();assert.equal(input.state.leftStick[1],1);assert(!captures.has(2));
+  touch('pointerdown',3,280,220);touch('pointermove',3,310,220);input.update();assert.equal(input.state.leftStick[1],1);assert.equal(input.state.mouse[0],-180);
+  touch('pointerdown',4,350,220);touch('pointermove',4,370,220);touch('pointerup',4,370,220);input.update();assert.deepEqual(input.state.mouse,[0,0]);
+  captures.delete(1);touch('lostpointercapture',1,80,230);touch('pointermove',3,320,220);input.update();assert.equal(Math.hypot(...input.state.leftStick),0);assert.equal(input.state.mouse[0],-60);assert(captures.has(3));
+  touch('pointermove',1,80,200);touch('pointermove',2,130,200);input.update();assert.equal(Math.hypot(...input.state.leftStick),0);
+  touch('pointerdown',5,80,300);touch('pointermove',5,80,265);input.update();assert.equal(input.state.leftStick[1],.5);
+  touch('pointermove',3,340,220);captures.delete(3);touch('lostpointercapture',3,340,220);input.update();assert.deepEqual(input.state.mouse,[0,0]);assert.equal(input.state.leftStick[1],.5);
+ }finally{input.destroy();Reflect.deleteProperty(globalThis,'window');Reflect.deleteProperty(globalThis,'document');}
 });
