@@ -33,7 +33,7 @@ for mode in off on; do
  docker exec "$cid" node tools/verify-v4-package.mjs --image
  docker exec "$cid" node tools/verify-ice-palace-package-mode.mjs --disabled
  docker exec "$cid" node --import tsx tools/verify-c-scoped-native-package-mode.mjs --disabled
- if [[ $mode == off ]]; then docker exec "$cid" node --import tsx tools/verify-native-space-candidates.mjs; docker exec "$cid" node tools/verify-native-underground-candidates.mjs; fi
+ if [[ $mode == off ]]; then docker exec "$cid" node --import tsx tools/verify-native-space-candidates.mjs; docker exec "$cid" node tools/verify-native-underground-candidates.mjs; docker exec "$cid" node --import tsx tools/verify-x01-d19-runtime-closure.mjs; fi
  printf 'PASS mode=%s SHA=%s image=%s\n' "$mode" "$sha" "$iid"
  clean; cid=
 done
