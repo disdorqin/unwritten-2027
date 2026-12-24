@@ -1,4 +1,4 @@
-import {createOriginalGardenIsleQuery,type OriginalGardenIsleProfile} from './original-garden-isle-query';
+import {createOriginalGardenIsleQuery,type OriginalGardenIsleProfile} from './original-garden-isle-query.js';
 type Bounds=Readonly<{minE:number;maxE:number;minN:number;maxN:number;minY:number;maxY:number}>;
 type Props=Readonly<{east:number;north:number;halfEast:number;halfNorth:number;minY:number;maxY:number}>;
 type Gate=Readonly<{north:number;height:number;posts:readonly Readonly<{east:number;north:number}>[]}>;
