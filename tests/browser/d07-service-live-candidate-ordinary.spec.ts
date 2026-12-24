@@ -5,14 +5,14 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 test('native D07 service isolated fixture: actual keyboard from canonical gate through west service gate',async({page,context})=>{
- test.setTimeout(240000);
+ test.setTimeout(300000);
  const token=process.env.UW4_D07_FIXTURE_TOKEN,dir=process.env.JA02_EVIDENCE_DIR;
  test.skip(!token||!dir,'explicit isolated D07 fixture only');
  expect(token,'isolated test token required').toBeTruthy();expect(dir,'fixture evidence directory').toBeTruthy();
  await mkdir(dir!,{recursive:true});await context.addCookies([{name:'unwritten_v4_preview_guest_v1',value:token!,domain:'127.0.0.1',path:'/',secure:true,httpOnly:true,sameSite:'Strict'}]);
  const out:any={scope:'isolated admitted test checkpoint, ordinary keyboard and actual server/render; NOT natural orbital admission',errors:[],http:[],sourceRequests:[],consoleErrors:[]};
  page.on('pageerror',e=>out.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')out.consoleErrors.push(m.text().slice(0,400));});page.on('request',r=>{const u=new URL(r.url());if(u.pathname.includes('weiyang')||u.pathname.includes('d07')||u.pathname.includes('/space/'))out.sourceRequests.push(u.pathname);});page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push({status:r.status(),path:new URL(r.url()).pathname});});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const c=s.loader.getSlot('original-weiyang-ring-lower');return {slot:c?{state:c.state,error:c.error,roots:c.mounted?.roots.length}:null,report:s.report?.chunks?.filter((x:any)=>x.chunkId?.includes('weiyang')),support:s.support.diagnostics,pose:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.worldGroundReady,gate:s.startupViewGate,log:s.log,groundTrace:s.groundTrace?.slice(-3),active:s.input.state.active,blocked:s.sim.blockedCount,d07:s.presence.d07Joint,enabled:s.presence.nativeD07ServiceCandidateSupported,service:s.presence.d07Service,text:document.getElementById('scene-interact')?.textContent};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const c=s.loader.getSlot('original-weiyang-ring-lower');return {slot:c?{state:c.state,error:c.error,roots:c.mounted?.roots.length}:null,report:s.report?.chunks?.filter((x:any)=>x.chunkId?.includes('weiyang')),support:s.support.diagnostics,pose:s.sim.pose,domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,status:s.presence.currentStatus,ready:s.worldGroundReady,gate:s.startupViewGate,log:s.log,groundTrace:s.groundTrace?.slice(-3),active:s.input.state.active,blocked:s.sim.blockedCount,d07:s.presence.d07Joint,enabled:s.presence.nativeD07ServiceCandidateSupported,service:s.presence.d07Service,d09:s.presence.d09Expedition,d09Enabled:s.presence.nativeD09ExpeditionCandidateSupported,d09Slot:(()=>{const d=s.loader.getSlot('original-weiyang-d09-expedition');return d?{state:d.state,error:d.error,roots:d.mounted?.roots.length,blocked:d.blocked}:null;})(),text:document.getElementById('scene-interact')?.textContent};});
  await page.setViewportSize({width:1280,height:800});const btn=page.locator('#scene-interact');
  const activate=async()=>{if(!(await read())?.active){await page.locator('#app-canvas').click({position:{x:640,y:400}});await expect.poll(async()=>(await read())?.active,{timeout:8000}).toBe(true);}};
  const face=async(yaw:number)=>{await activate();for(let i=0;i<10;i++){const p=(await read())!.pose,e=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw));if(Math.abs(e)<.025)return;await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-e/.002))),400,{steps:4});await page.mouse.up();}throw Error('candidate view did not settle');};
@@ -79,6 +79,19 @@ test('native D07 service isolated fixture: actual keyboard from canonical gate t
     await drive('outer','外气闸',414.29,422.14);
     expect(out.outerClosed.pose.north).toBeGreaterThan(422);
     await page.screenshot({path:join(dir!,'D07-service-port-resealed-fixture.png')});
+    if(process.env.UW4_D09_CLOSED_BERTH_FIXTURE==='on'){
+      // Isolated guest has NO original earned orbital permission. This must
+      // mount the exact berth and allow the ordinary physical approach, but
+      // it must not offer admission to the closed hatch or make up a loadout.
+      await expect.poll(async()=>{const p=await read();return !!(p?.d09Enabled&&p.d09Slot?.state==='mounted');},{timeout:90000}).toBe(true);
+      await walk(260,422);await walk(274,422);await walk(274,430);await walk(274,434.12);await face(0);
+      await expect.poll(async()=>(await read())?.d09?.phase,{timeout:10000}).toBe('closed');
+      out.d09Approach=await read();expect(out.d09Approach.d09.offer).toBeNull();expect(out.d09Approach.d09Slot.roots).toBe(22);
+      await page.screenshot({path:join(dir!,'D09-expedition-closed-berth-fixture.png')});
+      await page.keyboard.press('e');await page.waitForTimeout(500);expect((await read())?.d09?.step).toBe(0);
+      out.d09Closed=await read();
+    }
+
   }
 
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);

@@ -2,6 +2,9 @@ import {mkdirSync} from 'node:fs';
 import {join,resolve,dirname,sep} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {readVerifiedD09Expedition} from '../../../src/shared/world-v4/space/d09-expedition-support';
+import {readVerifiedD09Candidate} from '../../../src/shared/world-v4/space/d09-hatch-geometry';
+import {composeD09ExpeditionGeometry,createMountedD09ExpeditionCandidate} from '../../../src/presence/d09-mounted-expedition-candidate';
 import {readVerifiedD07ServiceRoute} from '../../../src/shared/world-v4/space/d07-service-route-support';
 import {composeD07ServiceGeometry,createMountedD07ServiceCandidate} from '../../../src/presence/d07-service-mounted-candidate';
 import {readVerifiedD07Candidate} from '../../../src/shared/world-v4/space/d07-verified-candidate';
@@ -20,7 +23,7 @@ type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub';
 /** Existing mounted production host wrapper. The only added permission port
  * is read-only and fails closed when absent. No alternate world or ledger. */
-export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean},story?:Story){
+export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean;nativeD09ExpeditionCandidate?:boolean},story?:Story){
  const base=await createMountedPresenceCablePolicy(context);
  if(!context.guestDirectory||!context.undergroundInventory||!base.createSkyWingRuntime)return base;
  let earned:NonNullable<Story>['orbital']|undefined;
@@ -41,13 +44,17 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  };
  const nativeVerified=context.nativeD07Candidate?await readVerifiedD07Candidate(readNative):undefined;
  const serviceVerified=nativeVerified&&context.nativeD07ServiceCandidate?await readVerifiedD07ServiceRoute(readNative):undefined;
+ const expeditionVerified=serviceVerified&&context.nativeD09ExpeditionCandidate?await readVerifiedD09Expedition(readNative):undefined;
+ const hatchVerified=expeditionVerified?await readVerifiedD09Candidate(readNative):undefined;
+ let nativeExpedition:ReturnType<typeof createMountedD09ExpeditionCandidate>|undefined;
  let nativeService:ReturnType<typeof createMountedD07ServiceCandidate>|undefined;
  let nativeD07:ReturnType<typeof createMountedD07Candidate>|undefined;
  const initialNative=nativeVerified?createD07SourceHost(nativeVerified,()=>undefined):undefined;
  const initialService=serviceVerified&&initialNative?composeD07ServiceGeometry(serviceVerified,initialNative,()=>0):undefined;
+ const initialExpedition=expeditionVerified&&hatchVerified&&serviceVerified&&initialService?composeD09ExpeditionGeometry(expeditionVerified,hatchVerified,serviceVerified,initialService,()=>0):undefined;
  const nativeGeometry=initialNative?{
-  stand:(p:Foot)=>(nativeService?.geometry??initialService??nativeD07?.geometry??initialNative).stand(p),
-  step:(from:Foot,to:Foot,original:(a:Foot,b:Foot)=>Foot|undefined)=>(nativeService?.geometry??initialService??nativeD07?.geometry??initialNative).step(from,to,original),
+  stand:(p:Foot)=>(nativeExpedition?.geometry??initialExpedition??nativeService?.geometry??initialService??nativeD07?.geometry??initialNative).stand(p),
+  step:(from:Foot,to:Foot,original:(a:Foot,b:Foot)=>Foot|undefined)=>(nativeExpedition?.geometry??initialExpedition??nativeService?.geometry??initialService??nativeD07?.geometry??initialNative).step(from,to,original),
  }:undefined;
  const service=createGoalBExpeditionService(base,story??(context.useEarnedOrbitalGate?{
   orbital:(id,d)=>earned?.(id,d)===true,expedition:earnedExpedition,
@@ -85,6 +92,19 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
       yaw:id=>ports.context(id)?.foot.yaw,
       bodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,radius:.28,bodyHeight:1.8})),
     });return nativeService;
+  }}:{}),
+  ...(expeditionVerified&&hatchVerified&&serviceVerified?{nativeD09Expedition:(ports,canonical,serviceGate)=>{
+    nativeExpedition=createMountedD09ExpeditionCandidate(expeditionVerified,hatchVerified,serviceVerified,serviceGate.geometry,{
+      mounted:()=>service.expedition.ready(hub),now:ports.now,
+      context(id){const c=ports.context(id);return c&&c.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?
+       {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
+      yaw:id=>ports.context(id)?.foot.yaw,
+      bodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,radius:.28,bodyHeight:1.8})),
+      sealedCanonical:(id,rev)=>canonical.sealedNorthReceipt(id,rev),sealedService:c=>serviceGate.sealedPortReceipt(c),
+      // Independent original earned orbit admission. An isolated seeded
+      // checkpoint cannot grant this permission or manufacture a loadout.
+      originalDockAllowed:c=>ports.orbitalAllowed?.(c.principal,'return')===true&&ports.checkpoint(c.principal)?.domain===hub&&ports.checkpoint(c.principal)?.revision===c.revision,
+    });return nativeExpedition;
   }}:{}),
  });
  const createGoalBTransport:typeof install=async ports=>{

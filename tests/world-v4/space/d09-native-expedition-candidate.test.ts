@@ -21,7 +21,7 @@ test('D09 near native selection stages 22 exact placements separately and does n
  try{
   for(const q of [foot(260.2,422),foot(260.4,422),foot(274,430)]){const h=index.queryAuthoredWalk(q);assert(typeof h==='number'&&Math.abs(h+6)<1e-9);}
   const hatchH=index.queryAuthoredWalk(foot(274,436.63,-5.92));assert(typeof hatchH==='number');const body={...foot(274,436.63,hatchH),bodyHeight:1.8};assert(index.bodyBlocked(body));
-  const wire={domain:'weiyang-hub',domainRevision:7,phase:'open',revision:21,ship:'expedition',step:20};
+  const wire={domain:'weiyang-hub',domainRevision:7,phase:'open',revision:21,ship:'expedition',step:20,offer:null,actuating:false};
   assert(!motion.apply({...wire,ship:'escort'}));assert(motion.apply(wire));assert(!index.bodyBlocked(body));
   root=undefined;assert(index.bodyBlocked(body));
  }finally{r2();r1();}

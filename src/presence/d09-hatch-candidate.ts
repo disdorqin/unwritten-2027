@@ -71,6 +71,12 @@ export function createD09HatchCandidate(v:D09Verified,host:Host){
   const s=rows.get(ship)?.state;
   return !!s&&s.phase==='open'&&s.step===d09HatchSteps&&owns(s,id,revision)&&!!ready(id,revision,ship);
  }
+ function offer(id:string,revision:number,ship:D09Ship){
+  const p=ready(id,revision,ship),s=rows.get(ship)?.state;if(!p||!s||!host.atOriginalHatch(p.c,ship))return;
+  if(s.phase==='closed')return 'open' as const;
+  if(s.phase==='open'&&owns(s,id,revision))return 'close' as const;
+ }
+ function actuating(id:string,revision:number,ship:D09Ship){const s=rows.get(ship)?.state;return !!s&&owns(s,id,revision)&&(s.phase==='opening'||s.phase==='closing');}
  function snapshot(ship:D09Ship){const s=rows.get(ship)?.state;return s&&{phase:s.phase,step:s.step,revision:s.revision};}
- return {action,tick,disconnect,canTraverse,snapshot};
+ return {action,tick,disconnect,canTraverse,snapshot,offer,actuating};
 }

@@ -1,3 +1,4 @@
+import type {createMountedD09ExpeditionCandidate} from './d09-mounted-expedition-candidate.js';
 import type {createMountedD07ServiceCandidate} from './d07-service-mounted-candidate.js';
 import type {createMountedD07Candidate} from './d07-mounted-candidate.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
@@ -17,6 +18,7 @@ export type GoalBTransportPeerPorts=Readonly<{
  commitGuest(id:string,source:GuestCheckpoint,target:GuestCheckpoint):boolean;
 }>;
 export type MountedGoalBTransport=Readonly<{
+ nativeD09Expedition?:ReturnType<typeof createMountedD09ExpeditionCandidate>;
  nativeD07Service?:ReturnType<typeof createMountedD07ServiceCandidate>;
  nativeD07?:ReturnType<typeof createMountedD07Candidate>;
  blocksMotion(id:string):boolean;

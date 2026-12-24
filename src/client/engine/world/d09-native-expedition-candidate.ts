@@ -5,6 +5,7 @@ import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {SupportSurfaceProvider} from '../physics/support';
 import {enToRender,quatToRender} from '../../../shared/world-v4/coordinates';
 import {d09ExpeditionFloor,d09ExpeditionBodyBlocked,type D09ExpeditionVerified} from '../../../shared/world-v4/space/d09-expedition-support';
+import {readD09ExpeditionPacket} from '../../../shared/world-v4/space/d09-expedition-wire';
 import {d09HatchPose,type D09Verified} from '../../../shared/world-v4/space/d09-hatch-geometry';
 import type {D07ServiceVerified} from '../../../shared/world-v4/space/d07-service-route-support';
 export const d09NativeExpeditionChunk='original-weiyang-d09-expedition';
@@ -37,11 +38,8 @@ export function createD09ExpeditionPresentation(find:(id:string)=>Root|undefined
  let step=0,serial=-1,last:Root|undefined;
  return {step:()=>last&&last===find(d09NativeExpeditionLeaf)?step:0,revision:()=>serial,
   apply(raw:unknown){
-   if(!raw||typeof raw!=='object')return false;const p=raw as Record<string,unknown>;
-   if(Object.keys(p).sort().join(',')!=='domain,domainRevision,phase,revision,ship,step'||p.domain!=='weiyang-hub'||p.ship!=='expedition'||p.domainRevision!==revision||
-     !Number.isSafeInteger(p.revision)||Number(p.revision)<serial||!Number.isInteger(p.step)||Number(p.step)<0||Number(p.step)>20)return false;
-   const n=Number(p.step),r=Number(p.revision);
-   if(p.phase==='closed'?n!==0:p.phase==='open'?n!==20:p.phase==='opening'||p.phase==='closing'?false:true)return false;
+   const packet=readD09ExpeditionPacket(raw);if(!packet||packet.domainRevision!==revision||packet.revision<serial)return false;
+   const n=packet.step,r=packet.revision;
    if(r===serial&&n!==step)return false;
    const root=find(d09NativeExpeditionLeaf);if(!root)return false;
    if(root===last&&r===serial)return true;

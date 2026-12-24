@@ -58,5 +58,9 @@ export function createMountedD09ExpeditionCandidate(v:D09ExpeditionVerified,h:D0
   const crossed=from.north<=plane&&to.north>plane||from.north>=plane&&to.north<plane;
   return !crossed||r.canTraverse(id,revision,'expedition');
  }
- return {geometry,action:(id:string,rev:number,intent:unknown)=>r.action(id,rev,intent),tick:()=>r.tick('expedition'),disconnect:r.disconnect,permitsStep,snapshot:()=>r.snapshot('expedition')};
+ function packet(id:string,revision:number){
+  const c=host.context(id),s=r.snapshot('expedition');if(!host.mounted()||!c||c.revision!==revision||!s)return;
+  return {domain:'weiyang-hub' as const,domainRevision:revision,ship:'expedition' as const,...s,offer:r.offer(id,revision,'expedition')??null,actuating:r.actuating(id,revision,'expedition')};
+ }
+ return {geometry,packet,action:(id:string,rev:number,intent:unknown)=>r.action(id,rev,intent),tick:()=>r.tick('expedition'),disconnect:r.disconnect,permitsStep,snapshot:()=>r.snapshot('expedition')};
 }
