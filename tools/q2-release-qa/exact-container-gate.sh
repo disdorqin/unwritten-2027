@@ -2,6 +2,11 @@
 # Run on an approved isolated Docker validation host, never production. No bind mounts or public ports.
 set -euo pipefail
 sha=${1:?pass full immutable candidate SHA}
+ref=${UW4_APPROVED_REF:?pass exact approved refs/heads/... or refs/remotes/...}
+base=${UW4_REQUIRED_BASE:?pass approved full base SHA}
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+node tools/verify-v4-source.mjs "$root" "$root" "$ref" "$sha" "$base" --checkout --context
 expected_context=${UW4_ISOLATED_DOCKER_CONTEXT:?explicitly select a non-production validation context}
 [[ $(docker context show) == "$expected_context" ]]
 [[ $sha =~ ^[0-9a-f]{40}$ && $(git rev-parse --verify "$sha^{commit}") == "$sha" ]]

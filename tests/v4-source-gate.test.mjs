@@ -24,3 +24,26 @@ test('P0 source gate refuses a stale ref, wrong repository, dirty checkout and m
   assert.notEqual(invoke('refs/heads/review',sha,base).status,0,'wrong repo');
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('context gate pins direct COPY resources, stage copy exclusion and release inputs',()=>{
+ const root=mkdtempSync(join(tmpdir(),'uw4-context-gate-'));
+ const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ const put=(p,s)=>{mkdirSync(resolve(root,p,'..'),{recursive:true});writeFileSync(join(root,p),s)};
+ try{
+  git('init','-b','review');git('config','user.name','fixture');git('config','user.email','fixture@local.invalid');
+  git('remote','add','origin','https://github.com/disdorqin/unwritten-2027.git');
+  put('src/example.ts','export const example=1;');
+  put('tools/Dockerfile.v4-candidate','FROM node AS authority\nCOPY src/ ./src/\nCOPY public/models/ ./public/models/\nCOPY assets/uw.*.json ./assets/\nFROM authority\nCOPY --from=build /app/dist ./dist\n');
+  put('tools/Dockerfile.v4-candidate.dockerignore','.git\n');
+  put('tools/verify-v4-package.mjs','// package gate');
+  put('tools/q2-release-qa/exact-container-gate.sh','#!/bin/bash');
+  put('assets/uw.a.json','{}');put('public/models/town.glb','real-original-bytes');
+  git('add','.');git('commit','-m','base');const sha=git('rev-parse','HEAD');
+  const invoke=(...flags)=>spawnSync(process.execPath,[gate,root,root,'refs/heads/review',sha,sha,...flags],{encoding:'utf8'});
+  const verified=invoke('--checkout','--context');assert.equal(verified.status,0,verified.stderr);
+  assert.equal(JSON.parse(verified.stdout).contextChecked,3);
+  put('public/models/town.glb','tampered');assert.notEqual(invoke('--context').status,0,'resource bytes must match');
+  git('restore','public/models/town.glb');rmSync(join(root,'assets/uw.a.json'));assert.notEqual(invoke('--context').status,0,'resource missing');
+  git('restore','assets/uw.a.json');put('tools/Dockerfile.v4-candidate.dockerignore','.git\npublic/models\n');assert.notEqual(invoke('--context').status,0,'dockerignore cannot drift');
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
