@@ -8,7 +8,7 @@ import {planOriginalPumpWalk} from './original-pump-walk';
 import {officeExterior,officeHall,officeGuideApproach,officeStairs,originalFrontTopDock,originalFrontTownToSeam,originalFrontSeamToRearGate,originalRearHikeUp,originalMineCamp,originalCampToSecondLift,originalSecondLiftToCamp,originalCampToCrystalApproach,originalCrystalApproachToCamp,secondMineLocalAims,originalWestTownApproach,originalWestCraterDown,originalWestCraterUp,originalWestTownReturn} from './original-zodiac-route-pins';
 import {originalCrystalMineFoot,originalCrystalCavernFoot} from '../../../src/client/engine/world/original-crystal-portal';
 import {firstMineDownFoot,secondMineToWorld,secondMineRegisteredFeet} from '../../../src/shared/underground-second-mine-presence-domain';
-import {r30DeepWorldFeet,r30DepthLinks,r30LinkPoint,r30LayerWorld,r30DeepFrames} from '../../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
+import {r30DeepWorldFeet,r30DepthLinks,r30LinkPoint,r30LayerWorld,r30LayerLocal,r30DeepFrames} from '../../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import type {ScatteredStarStoneId} from '../../../src/shared/zodiac-star-stones';
 type P={east:number;north:number;height:number};
 type Controls={walk:OriginalStoneWalk;face:OriginalStoneFace;cross?:OriginalStoneWalk};
@@ -298,12 +298,14 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
   toCrystalWinch?:()=>Promise<void>;fromCrystalWinch?:()=>Promise<void>;clearCrystalSnakes?:()=>Promise<void>;
   /** The same original city visit, still empty-handed; e.g. legitimate forge stock. */
   beforeRoosterPickup?:()=>Promise<void>;
- }){
-  const state=await fromRing(id);if(state.skip)return state;const {peer}=state;
-  await leaveOffice();await hooks.toFirstMine();await scope(page,peer,'underground/mine');
+ },options:{resumeRoosterRealm?:boolean}={}){
+  const initial=await readOriginalZodiac(page),resume=id==='rooster'&&options.resumeRoosterRealm===true;
+  if(resume){expect(['underground/mine','underground/mine-2','underground/link/minus140-to-minus165','underground/warrior-city']).toContain(initial.domain);expect(initial.view?.carried??[]).toEqual([]);}
+  const state=resume?{skip:false as const,peer:initial.peer}:await fromRing(id);if(state.skip)return state;const {peer}=state;
+  if(!resume){await leaveOffice();await hooks.toFirstMine();await scope(page,peer,'underground/mine');}
   // The genuine toFirstMine hook lands via first shaft and walks to the
   // accepted original camp, never a reconnect shortcut with a held stone.
-  await short(originalMineCamp,.15);
+  if((await scope(page,peer)).domain==='underground/mine')await short(originalMineCamp,.15);
   if(id==='horse'){await acquireOriginalStone(page,id,short,c.face);await short(originalMineCamp,.15);}
   if(id==='monkey'){
    if(hooks.toCrystalWinch)await hooks.toCrystalWinch();
@@ -313,24 +315,46 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
    else{await short(originalCrystalApproachToCamp[0]!, .13);await walkPath(originalCrystalApproachToCamp.slice(1),.13);}
   }
   if(id==='rooster'){
-   if(hooks.toSecondShaft)await hooks.toSecondShaft();
-   else{await short(originalMineCamp,.12);await walkPath(originalCampToSecondLift,.13);}
-   await short(firstMineDownFoot,.12);await rideMine('lift','underground/mine-2',-140);
-   if(hooks.throughSecondMine)await hooks.throughSecondMine();
-   else await walkPath(secondMineLocalAims.map(secondMineToWorld),.12);
-   await short(secondMineRegisteredFeet.exit,.10);
    const link=r30DepthLinks[0],linkDomain='underground/link/'+link.id;
-   let rev=(await scope(page,peer,'underground/mine-2')).revision;await press(page,'前往 '+linkDomain);await waitDomain(page,peer,linkDomain,rev);
-   for(let d=8;d<link.length;d+=8)await c.walk(r30LinkPoint(link,d,0)!, .14);
-   await c.walk(link.end,.10);rev=(await scope(page,peer,linkDomain)).revision;await press(page,'前往 underground/warrior-city');await waitDomain(page,peer,'underground/warrior-city',rev);
-   for(let e=9;e<=97;e+=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);
+   let current=await scope(page,peer);
+   if(current.domain==='underground/mine'){
+    if(hooks.toSecondShaft)await hooks.toSecondShaft();
+    else{await short(originalMineCamp,.12);await walkPath(originalCampToSecondLift,.13);}
+    await short(firstMineDownFoot,.12);await rideMine('lift','underground/mine-2',-140);
+    current=await scope(page,peer,'underground/mine-2');
+   }
+   if(current.domain==='underground/mine-2'){
+    if(hooks.throughSecondMine)await hooks.throughSecondMine();
+    else await walkPath(secondMineLocalAims.map(secondMineToWorld),.12);
+    await short(secondMineRegisteredFeet.exit,.10);
+    const rev=(await scope(page,peer,'underground/mine-2')).revision;await press(page,'前往 '+linkDomain);await waitDomain(page,peer,linkDomain,rev);
+    current=await scope(page,peer,linkDomain);
+   }
+   if(current.domain===linkDomain){
+    const e=link.end.east-link.start.east,n=link.end.north-link.start.north;
+    const along=((current.pose.east-link.start.east)*e+(current.pose.north-link.start.north)*n)/link.length;
+    expect(along).toBeGreaterThanOrEqual(-.1);expect(along).toBeLessThanOrEqual(link.length+.1);
+    for(let d=Math.max(8,Math.ceil(along/8)*8);d<link.length-.30;d+=8){if(d-along>.15)await c.walk(r30LinkPoint(link,d,0)!, .14);}
+    // The original portal requires fresh source support. Never stop on
+    // the far side of the finite corridor just because target distance
+    // is <.10m. Use its certified interior landing-run 18cm inboard.
+    await c.walk(r30LinkPoint(link,link.length-.18,0)!, .055);
+    const rev=(await scope(page,peer,linkDomain)).revision;await press(page,'前往 underground/warrior-city');await waitDomain(page,peer,'underground/warrior-city',rev);
+    current=await scope(page,peer,'underground/warrior-city');
+   }
+   expect(current.domain).toBe('underground/warrior-city');
+   const atCity=r30LayerLocal(r30DeepFrames.minus165,current.pose);
+   if(atCity.east>2&&Math.abs(atCity.north)>.12)await short(r30LayerWorld(r30DeepFrames.minus165,{east:atCity.east,north:0,height:0}),.14);
+   if(atCity.east<97){for(let e=Math.max(9,Math.ceil(atCity.east/8)*8+1);e<=97;e+=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);}
+   else for(let e=atCity.east-8;e>97;e-=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);
+   await short(r30LayerWorld(r30DeepFrames.minus165,{east:97,north:0,height:0}),.14);
    if(hooks.beforeRoosterPickup){expect((await scope(page,peer,'underground/warrior-city')).view?.carried).toEqual([]);await hooks.beforeRoosterPickup();}
    await acquireOriginalStone(page,id,short,c.face);
    await short(r30LayerWorld(r30DeepFrames.minus165,{east:97,north:0,height:0}),.12);
-   for(let e=89;e>=1;e-=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);
-   await short(link.end,.10);rev=(await scope(page,peer,'underground/warrior-city')).revision;await press(page,'前往 '+linkDomain);await waitDomain(page,peer,linkDomain,rev);
+   for(let e=89;e>=9;e-=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);
+   await short(r30LayerWorld(r30DeepFrames.minus165,{east:1.18,north:0,height:0}),.055);let rev=(await scope(page,peer,'underground/warrior-city')).revision;await press(page,'前往 '+linkDomain);await waitDomain(page,peer,linkDomain,rev);
    for(let d=link.length-8;d>0;d-=8)await c.walk(r30LinkPoint(link,d,0)!, .14);
-   await c.walk(link.start,.10);rev=(await scope(page,peer,linkDomain)).revision;await press(page,'前往 underground/mine-2');await waitDomain(page,peer,'underground/mine-2',rev);
+   await c.walk(r30LinkPoint(link,.18,0)!, .055);rev=(await scope(page,peer,linkDomain)).revision;await press(page,'前往 underground/mine-2');await waitDomain(page,peer,'underground/mine-2',rev);
    if(hooks.backThroughSecondMine)await hooks.backThroughSecondMine();
    else for(const p of reverse(secondMineLocalAims).slice(1).map(secondMineToWorld))await short(p,.14);
    await short(secondMineRegisteredFeet.entry,.15);await rideMine('lift','underground/mine',-91);

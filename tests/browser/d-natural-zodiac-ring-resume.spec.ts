@@ -199,14 +199,16 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
    if(already)await settled(start.arrivalTarget??start.domain,start.rev);else{await button.click();await settled(start.arrivalTarget??start.domain,start.rev+1);}
   }else await activate();
   const current=await check();expect(current.zodiac?.carried??[]).toEqual([]);
-  if(current.domain===city){await returnCity();}
+  const resumeRooster=requested[0]==='rooster'&&[mine,deep,'underground/link/minus140-to-minus165',city].includes(current.domain)&&!(current.zodiac?.carried?.length);
+  if(resumeRooster)console.log('NATURAL_ZODIAC_RESUME_ROOSTER '+JSON.stringify({domain:current.domain,foot:current.pose,ringCount:current.zodiac?.ringCount}));
+  else if(current.domain===city){await returnCity();}
   else if(current.domain===mine){await fromFirstMine();}
   else if(current.domain==='west'){await westToOffice();}
   else if(current.domain==='town'&&(current.rideId||Math.hypot(current.pose.east-478.05,current.pose.north-77.43)<5)){await returnIce();}
   else if(current.domain!=='town')throw Error('Unverified handoff location: '+current.domain);
   const ring=(await readOriginalZodiac(page)).view?.ring;expect(ring).toBeDefined();
   const actual=await check(),resumeTiger=requested[0]==='tiger'&&actual.domain==='town'&&!actual.zodiac?.carried?.length&&routes.canResumeTigerApproach(actual.pose);
-  if(!resumeTiger&&dist(actual.pose,ring!)>1.1)await routes.enterOffice();
+  if(!resumeTiger&&!resumeRooster&&dist(actual.pose,ring!)>1.1)await routes.enterOffice();
   if(resumeTiger)console.log('NATURAL_ZODIAC_RESUME_TIGER '+JSON.stringify({domain:actual.domain,foot:actual.pose,ringCount:actual.zodiac?.ringCount}));
   for(const id of requested){
    const before=await durableRing();
@@ -219,7 +221,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
    out.current=id;console.log('NATURAL_ZODIAC_STAGE '+id);await save();
    if(id==='mouse'||id==='ox'||id==='tiger')await routes.townStone(id,{resumeTigerApproach:id==='tiger'&&resumeTiger});
    else if(id==='snake')await routes.snakeStone({toWestCrater:westFromOffice,fromWestCrater:westToOffice});
-   else if(id==='horse'||id==='rooster'||id==='monkey')await routes.undergroundStone(id,{toFirstMine,fromFirstMine,clearCrystalSnakes,beforeRoosterPickup:storeIceBeforeRooster});
+   else if(id==='horse'||id==='rooster'||id==='monkey')await routes.undergroundStone(id,{toFirstMine,fromFirstMine,clearCrystalSnakes,beforeRoosterPickup:storeIceBeforeRooster},{resumeRoosterRealm:id==='rooster'&&resumeRooster});
    else await routes.mountainStone(id,{toFrontBase,fromFrontBase});
    const after=await durableRing(),at=await check();expect(after.installed).toContain(id);expect(after.installed.length).toBe(before.installed.length+1);expect(after.held).toEqual([]);expect(at.zodiac?.ringCount).toBe(after.installed.length);expect(at.zodiac?.carried).toEqual([]);expect(at.domain).toBe('town');expect(lost).toBe(false);
    carrying=false;heldWs=0;out.steps.push({id,ringCount:after.installed.length,domain:at.domain,revision:at.rev,foot:at.pose,transport:at.transport});out.current=null;console.log('NATURAL_ZODIAC_DEPOSIT '+JSON.stringify({id,ringCount:after.installed.length,domain:at.domain,revision:at.rev,transport:at.transport}));
