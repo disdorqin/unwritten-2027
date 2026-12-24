@@ -121,3 +121,5 @@ assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.
 assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json text eol=lf
 assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json text eol=lf
 assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json text eol=lf
+
+assets-source/world-v4/space/d09-native-expedition/*.json text eol=lf

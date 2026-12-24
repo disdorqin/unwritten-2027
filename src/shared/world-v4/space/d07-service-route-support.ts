@@ -79,10 +79,11 @@ function inside(poly:readonly Vec[],e:number,n:number){
  return !(pos&&neg);
 }
 const rim=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)] as const);
+export function d07ServiceRawFloor(v:Verified,e:number,n:number){return v?.[brand]&&v.floors.some(p=>inside(p,e,n))?-6:d07ApproachRawFloor(e,n);}
 export function d07ServiceRouteFloor(v:Verified,e:number,n:number,standH:number,maxStep:number,radius:number){
  if(!v?.[brand]||![e,n,standH,maxStep,radius].every(finite)||radius<.28||maxStep<0)return null;
  if(n<319||n>425||Math.abs(standH+6)>.045)return undefined;
- const raw=(a:number,b:number)=>v.floors.some(p=>inside(p,a,b))?-6:d07ApproachRawFloor(a,b);
+ const raw=(a:number,b:number)=>d07ServiceRawFloor(v,a,b);
  const h=raw(e,n);if(h===undefined||Math.abs(h-standH)>maxStep)return null;
  for(const [a,b] of rim){const q=raw(e+a*radius,n+b*radius);if(q===undefined||Math.abs(q-standH)>maxStep)return null;}
  return h;
