@@ -44,7 +44,7 @@ test('real mounted native rite: ordinary west approach moves one guest to origin
   const probe=freePort();await new Promise<void>(r=>probe.listen(0,'127.0.0.1',r));const port=(probe.address() as AddressInfo).port;await new Promise<void>(r=>probe.close(()=>r()));
   process.env.PRESENCE_PORT=String(port);service=await startPresence(undefined,0,{createCablePolicy:context=>createGoalBMountedPolicy({...context,candidateOriginalTour:true})});
   const origin='http://127.0.0.1:'+service.address().port,cookie='unwritten_guest_v1='+token;
-  client=new FormalPresenceClient({name:'Ice isolated west approach',origin,knownDomains:new Set(['town']),visibility:()=> 'visible',
+  client=new FormalPresenceClient({name:'IceRite',origin,knownDomains:new Set(['town']),visibility:()=> 'visible',
    fetchImpl:async(input,opts)=>{const headers=new Headers(opts?.headers);headers.set('cookie',cookie);return fetch(typeof input==='string'?new URL(input,origin):input,{...opts,headers});},
    socketFactory:url=>new WebSocket(url,{headers:{cookie}}) as unknown as WebSocketLike,
    onSelfJoin:i=>{info=i;},onEvent:m=>{if(m.type==='world-domain-foot'&&m.domain==='town')motion.push(m.foot as typeof start);},
