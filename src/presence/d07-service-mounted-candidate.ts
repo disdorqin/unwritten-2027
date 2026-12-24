@@ -34,7 +34,7 @@ export function composeD07ServiceGeometry(v:D07ServiceVerified,approach:Geometry
  }
  return {stand,step};
 }
-type Host=Readonly<{mounted:()=>boolean;context:(id:string)=>D07Contact|undefined;now:()=>number;bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined}>;
+type Host=Readonly<{mounted:()=>boolean;durableReturnFoot?:(id:string)=>{domain:string;revision:number;foot?:Foot}|undefined;originalReturnAllowed?:(c:D07Contact)=>boolean;context:(id:string)=>D07Contact|undefined;now:()=>number;bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined}>;
 const equal=(a:D07Contact,b:D07Contact)=>a.principal===b.principal&&a.domain===b.domain&&a.revision===b.revision&&a.grounded===b.grounded&&a.acceptedAt===b.acceptedAt&&a.foot.east===b.foot.east&&a.foot.north===b.foot.north&&a.foot.height===b.foot.height;
 export function createMountedD07ServiceCandidate(v:D07ServiceVerified,canonical:ReturnType<typeof createMountedD07Candidate>,host:Host){
  let r:ReturnType<typeof createD07ServiceAirlock>;
@@ -47,7 +47,17 @@ export function createMountedD07ServiceCandidate(v:D07ServiceVerified,canonical:
  let pressure:{principal:string;domainRevision:number;gate:ServiceGate;at:number}|undefined;
  r=createD07ServiceAirlock(v,{...host,current:c=>{const q=host.context(c.principal);return !!q&&equal(c,q);},
   sealedCanonical:(id,rev)=>canonical.sealedNorthReceipt(id,rev),
-  returnAllowed:c=>!!canonical.sealedNorthReceipt(c.principal,c.revision)&&geometry.stand(c.foot)!=null,
+  returnAllowed:c=>{
+   if(geometry.stand(c.foot)==null)return false;
+   if(canonical.sealedNorthReceipt(c.principal,c.revision))return true;
+   // A restarted naturally admitted visitor may return through the service
+   // side from an actual durable north checkpoint, never gain a new forward
+   // sealed-port receipt or enter any neighboring branch.
+   const cp=host.durableReturnFoot?.(c.principal),p=cp?.foot;
+   return host.originalReturnAllowed?.(c)===true&&cp?.domain==='weiyang-hub'&&cp.revision===c.revision&&!!p&&
+    [p.east,p.north,p.height].every(Number.isFinite)&&p.north>=320.5&&p.north<=449&&p.height>=-6.22&&p.height<=-5.75&&
+    Math.abs(p.east-256)<=20.0&&c.foot.north>=320.5;
+  },
   atGate,balance(c,gate,at){pressure={principal:c.principal,domainRevision:c.revision,gate,at};return {...pressure};},
   pressureValid:(p,c)=>!!pressure&&p.principal===pressure.principal&&p.domainRevision===pressure.domainRevision&&p.gate===pressure.gate&&p.at===pressure.at&&p.principal===c.principal&&p.domainRevision===c.revision,
   acceptedSweep:(a,b)=>!!geometry.step(a.foot,b.foot,()=>undefined),

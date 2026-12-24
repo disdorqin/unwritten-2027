@@ -86,6 +86,7 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
   }}:{}),
   ...(serviceVerified?{nativeD07Service:(ports,canonical)=>{
     nativeService=createMountedD07ServiceCandidate(serviceVerified,canonical,{
+      durableReturnFoot:id=>ports.checkpoint(id),originalReturnAllowed:c=>ports.orbitalAllowed?.(c.principal,'return')===true,
       mounted:()=>service.expedition.ready(hub),now:ports.now,
       context(id){const c=ports.context(id);return c&&c.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?
        {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
@@ -95,6 +96,7 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
   }}:{}),
   ...(expeditionVerified&&hatchVerified&&serviceVerified?{nativeD09Expedition:(ports,canonical,serviceGate)=>{
     nativeExpedition=createMountedD09ExpeditionCandidate(expeditionVerified,hatchVerified,serviceVerified,serviceGate.geometry,{
+      durableReturnFoot:id=>ports.checkpoint(id),
       mounted:()=>service.expedition.ready(hub),now:ports.now,
       context(id){const c=ports.context(id);return c&&c.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?
        {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
