@@ -88,10 +88,47 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  const settled=async(domain?:string,rev?:number)=>{await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&x.gate==='released'&&['connected','polling'].includes(x.status)&&!x.arrival&&(domain===undefined||x.domain===domain)&&(rev===undefined||x.rev===rev));},{timeout:90000}).toBe(true);await activate();return check();};
  async function face(yaw:number,pitch=0){await activate();for(let i=0;i<12;i++){const p=(await check()).pose,d=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),dp=pitch-p.pitch;if(Math.abs(d)<.025&&Math.abs(dp)<.025)return;await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-d/.002))),400+Math.max(-220,Math.min(220,Math.round(dp/.002))),{steps:4});await page.mouse.up();}throw Error('original real input heading did not settle');}
  let walkCount=0;
- async function walk(goal:P,tolerance=.14){const end=Date.now()+65000;for(;;){const x=await check(),p=x.pose,e=goal.east-p.east,n=goal.north-p.north,left=Math.hypot(e,n);if(left<tolerance&&p.grounded){if(Math.abs(p.height-goal.height)>.55)throw Error('actual foot at wrong height '+JSON.stringify({goal,p}));out.legs.push({goal,at:p,domain:x.domain});if(out.legs.length>600)out.legs.shift();if(++walkCount%30===0){console.log('NATURAL_ZODIAC_PROGRESS '+JSON.stringify({stage:out.current??'same-guest-return',domain:x.domain,foot:p,ringCount:x.zodiac?.ringCount,carried:x.zodiac?.carried?.[0]?.id}));await save();}return;}if(Date.now()>end)throw Error('ordinary walk stopped '+JSON.stringify({goal,pose:p,domain:x.domain}));if(!x.ready||!['connected','polling'].includes(x.status)||x.gate!=='released'){await page.waitForTimeout(60);continue;}
-   await face(Math.atan2(e,n));if(tolerance<.12&&left<.4){await page.keyboard.press('w',{delay:12});continue;}
-   await page.keyboard.down('w');try{let best=left;const until=Date.now()+Math.min(900,Math.max(90,left*115));do{await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));const q=(await check()).pose,left=dist(goal,q);if(left<tolerance||left>best+.045)break;best=Math.min(best,left);}while(Date.now()<until);}finally{await page.keyboard.up('w');}
-  }}
+ class OrdinaryRouteBlocked extends Error{}
+ async function directWalk(goal:P,tolerance=.14){
+  const end=Date.now()+65000;let stalled=0;
+  for(;;){
+   const x=await check(),p=x.pose,e=goal.east-p.east,n=goal.north-p.north,left=Math.hypot(e,n);
+   if(left<tolerance&&p.grounded){
+    if(Math.abs(p.height-goal.height)>.55)throw new OrdinaryRouteBlocked('actual foot at wrong height '+JSON.stringify({goal,p}));
+    out.legs.push({goal,at:p,domain:x.domain});if(out.legs.length>600)out.legs.shift();
+    if(++walkCount%30===0){console.log('NATURAL_ZODIAC_PROGRESS '+JSON.stringify({stage:out.current??'same-guest-return',domain:x.domain,foot:p,ringCount:x.zodiac?.ringCount,carried:x.zodiac?.carried?.[0]?.id}));await save();}
+    return;
+   }
+   if(Date.now()>end)throw new OrdinaryRouteBlocked('ordinary walk stopped '+JSON.stringify({goal,pose:p,domain:x.domain}));
+   if(!x.ready||!['connected','polling'].includes(x.status)||x.gate!=='released'){await page.waitForTimeout(60);continue;}
+   await face(Math.atan2(e,n));
+   if(tolerance<.12&&left<.4){await page.keyboard.press('w',{delay:12});}
+   else{
+    await page.keyboard.down('w');
+    try{let best=left;const until=Date.now()+Math.min(900,Math.max(90,left*115));
+     do{await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));const q=(await check()).pose,left=dist(goal,q);if(left<tolerance||left>best+.045)break;best=Math.min(best,left);}while(Date.now()<until);
+    }finally{await page.keyboard.up('w');}
+   }
+   const q=(await check()).pose;
+   stalled=dist(p,q)<.018?stalled+1:0;
+   if(stalled>=8)throw new OrdinaryRouteBlocked('actual short leg stationary '+JSON.stringify({goal,pose:q,domain:x.domain}));
+  }
+ }
+ async function walk(goal:P,tolerance=.14){
+  try{await directWalk(goal,tolerance);return;}catch(error){if(!(error instanceof OrdinaryRouteBlocked))throw error;}
+  // The real page is still alive: bounded two source queries around the
+  // actual accepted obstacle, no disconnect/restart merely for one bend.
+  for(const size of [.25,.18]){
+   const x=await check();if(!x.ready||x.gate!=='released')throw new OrdinaryRouteBlocked('actual source workset not ready for alternate walking');
+   const extent=Math.min(180,Math.ceil(dist(x.pose,goal)/size)+20);
+   const path=await planOriginalPumpWalk(page,goal,Math.min(.16,tolerance),size,extent,32000,size===.25?1.2:.8);
+   out.transport.push({kind:'read-only-actual-local-route',domain:x.domain,at:x.pose,goal,waypoints:path.length});await save();
+   if(!path.length)continue;
+   try{for(const p of path)await directWalk(p,Math.min(tolerance,.10));await directWalk(goal,tolerance);return;}
+   catch(error){if(!(error instanceof OrdinaryRouteBlocked))throw error;}
+  }
+  throw new OrdinaryRouteBlocked('Original current local source has no accepted alternate route '+JSON.stringify({goal,at:(await check()).pose}));
+ }
  async function cross(goal:P,tol=.12){const x=await check();await walk(goal,tol);const q=await settled();if(q.rev!==x.rev+1)throw Error('real same-foot realm crossing missing');}
  const routes=createZodiacStageRoutes(page,{walk,face,cross});
  const sourceGeometry=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',"import {readFileSync} from 'node:fs';import {createOriginalMineReturnLink} from './src/client/engine/physics/original-mine-return-link.ts';import {verifyOriginalReturnRoom} from './src/client/engine/physics/original-return-room.ts';import {buildBR30NativeRoute} from './tools/verify-b-r30-native-route.ts';import {createTerrainGrid} from './tools/voxel-tavern/town-blockout/terrain.ts';const bytes=readFileSync('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');const a=await verifyOriginalReturnRoom(Uint8Array.from(bytes).buffer);const c=buildBR30NativeRoute(),g=createTerrainGrid();const heights=Object.fromEntries("+JSON.stringify([...rimTrail,...iceTrail,[8,159],[-.6,159],[.6,159],[461,72]])+".map(([e,n])=>[e+','+n,g.heightAt(e,n)]));console.log(JSON.stringify({way:createOriginalMineReturnLink(a,'test-only-planning').waypoints,anchors:a.anchors,crater:{floor:c.floor,points:c.points},heights}));"],{encoding:'utf8',timeout:90000,maxBuffer:4*1024*1024})) as {way:P[];anchors:{west:P;'underground/mine':P};crater:{floor:P;points:P[]};heights:Record<string,number>};
@@ -148,7 +185,9 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
   // Original ice-palace return driver's city route, same city journey as
   // rooster; extra corridor visit while hands still empty, no extra cage trip.
   for(const e of [105,113,121,129,137,140])await walk(at('minus165',e,0,0),.14);
-  await walk(at('minus165',142,3.6,0));await routes.short(originalForgeSockets.place.foot,.10);
+  // Source warriorCityShellPlan.forgeApproach is E142/N0 to E142/N4.9.
+  // Align along main corridor first; never cut diagonally through curb.
+  await walk(at('minus165',142,0,0),.10);await routes.short(at('minus165',142,4.9,0),.10);await routes.short(originalForgeSockets.place.foot,.10);
   const p=(await check()).pose,aim=originalForgeSockets.place.aim;
   await face(Math.atan2(aim.east-p.east,aim.north-p.north),Math.atan2(aim.height-p.height-1.65,dist(aim,p)));
   await page.keyboard.up('Shift');await expect(button).toContainText('存入冰晶碎片',{timeout:15000});
@@ -158,7 +197,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
   expect(after.cores?.stardust).toBe(before.cores?.stardust);
   out.transport.push({kind:'actual-city-forge-stock-before-rooster',stored:amount,total:after.storedIce});await save();
   // Back along the known original city corridor to rooster, still empty.
-  await routes.short(at('minus165',142,3.6,0),.12);await walk(at('minus165',140,0,0));
+  await routes.short(at('minus165',142,4.9,0),.10);await routes.short(at('minus165',142,0,0),.10);await walk(at('minus165',140,0,0));
   for(const e of [137,129,121,113,105,97])await walk(at('minus165',e,0,0),.14);
  }
  async function clearCrystalSnakes(){
