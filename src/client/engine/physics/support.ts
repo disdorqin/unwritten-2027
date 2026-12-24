@@ -530,6 +530,8 @@ export class SupportIndex {
 
   /** Trusted existing registration identity, not a collision or walking grant. */
   hasRegisteredSurface(provider:SupportSurfaceProvider):boolean{return this.surfaces.get(provider.id)===provider;}
+  /** Detect legacy-exclusive registration before replacing a source owner. */
+  hasRegisteredSurfaceId(id:string):boolean{return this.surfaces.has(id);}
 
   unregisterSurface(id: string): boolean {
     const old=this.surfaces.get(id);
