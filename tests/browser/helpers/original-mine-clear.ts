@@ -6,7 +6,7 @@ type P={east:number;north:number;height:number};
 type Actor=P&{id:string;hits:number;phase:string};
 type Group={id:string;closest:P;actorIds:string[]};
 type Plan={scope:string;groups:Group[];order:string[];actors:{id:string;species:string}[];routes:Record<string,{chain:P[];metres:number}>};
-type Options={page:Page;plan:Plan;walk:(p:P,tolerance:number)=>Promise<unknown>;start:'secondShaft'|'camp';mark?:(kind:string,data:unknown)=>Promise<unknown>|unknown;health?:()=>number|undefined};
+type Options={page:Page;plan:Plan;walk:(p:P,tolerance:number)=>Promise<unknown>;start:'secondShaft'|'camp';mark?:(kind:string,data:unknown)=>Promise<unknown>|unknown;health?:()=>number|undefined;faceInput?:(yaw:number,pitch:number)=>Promise<void>};
 const dist=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
 const buttonId='#scene-interact';
 export async function clearOriginalMineForWinch(o:Options){
@@ -27,6 +27,7 @@ export async function clearOriginalMineForWinch(o:Options){
  const health=()=>o.health?.()??hp;
  const active=async()=>{if(!(await read()).active){await page.locator('#app-canvas').click({position:{x:640,y:400}});await expect.poll(async()=>(await read()).active,{timeout:8000}).toBe(true);}};
  async function face(target:P,pitch?:number){
+  if(o.faceInput){const p=(await read()).pose;await o.faceInput(Math.atan2(target.east-p.east,target.north-p.north),pitch??Math.atan2(target.height-p.height-1.65,dist(p,target)));return;}
   await active();for(let i=0;i<12;i++){
    const p=(await read()).pose,yaw=Math.atan2(target.east-p.east,target.north-p.north),dyaw=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),dp=(pitch??Math.atan2(target.height-p.height-1.65,dist(p,target)))-p.pitch;
    if(Math.abs(dyaw)<.025&&Math.abs(dp)<.025)return;
@@ -103,7 +104,9 @@ export async function clearOriginalMineForWinch(o:Options){
   }
   throw Error('targeted original combat did not complete '+id+'; preserve real receipt, do not blind click');
  }
- const first=await read();if(first.domain!=='underground/mine'||first.arrival||first.actors.length!==28)throw Error('same ordinary authenticated mine guest and all 28 actor views required');
+ const first=await read();if(first.domain!=='underground/mine'||first.arrival)throw Error('same ordinary authenticated mine guest required');
+ if(first.winch==='open'){const result={actors:first.actors.length,defeated:first.actors.filter((a:Actor)=>a.hits===0).length,gate:'open',alreadyOpen:true};await mark('original-crystal-winch-already-open',result);return result;}
+ if(first.actors.length!==28)throw Error('all 28 original actor views required');
  await expect.poll(()=>health(),{timeout:15000,message:'real private health must be observed on this live guest before clearing'}).toBeGreaterThan(0);
  const initialSnow=first.actors.filter((a:Actor)=>a.hits>0&&species(a.id)==='snow-clump').length;
  if((first.snow??0)<initialSnow)throw Error('not enough genuine snowballs for remaining original snow clumps');
