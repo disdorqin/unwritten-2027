@@ -1,7 +1,7 @@
 /** Original D19 revised dock, gear and ramp preparation. Source bytes remain
  * candidate-only; caller must acquire actual selected V/S runtime ownership.
  * No new walkable support is granted by the stowed/compressed landing kit. */
-import {createGearMotion,gearPose,type GearMotion} from '../../../../tools/asset-pipeline/import-source/sky-space-core/gear-motion.js';
+import {createGearMotion,gearPose,type GearMotion} from './d19-gear-motion.js';
 import {createTriangleObstacleProvider,createTriangleSurfaceProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
 import {parseCollisionSidecar} from '../../../client/engine/physics/collision-sidecar.js';
 type V=readonly [number,number,number];
