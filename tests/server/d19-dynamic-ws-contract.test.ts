@@ -1,0 +1,72 @@
+/** Explicit test-contract-only positive protocol integration. The two
+ * predecessor receipts and original permission are fixture callbacks scoped
+ * to this one isolated principal, NOT persisted earned inventory or natural
+ * gameplay. The browser-ready report is a protocol fixture, not a render
+ * receipt. Actual WS, source V/S, E seat, D19 durable tick CAS and D22 runtime
+ * are real. Formal browser rendering is tested separately. */
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {createHash,randomBytes} from 'node:crypto';import {mkdtemp,mkdir,writeFile,rm,readFile} from 'node:fs/promises';import {readFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {setTimeout as delay} from 'node:timers/promises';import {WebSocket} from 'ws';
+import {createPresenceServer} from '../../src/presence/server';import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';import {defaultPresenceWorldDomains} from '../../src/presence/world-domain-registry';
+import {FormalPresenceClient,type WebSocketLike,type SelfJoinInfo} from '../../src/client/engine/network/formal-presence';
+import {readVerifiedD07Candidate} from '../../src/shared/world-v4/space/d07-verified-candidate';import {readVerifiedD07ServiceRoute} from '../../src/shared/world-v4/space/d07-service-route-support';import {readVerifiedD09Candidate} from '../../src/shared/world-v4/space/d09-hatch-geometry';
+import {readVerifiedD09Expedition,readD19BerthRoute,attachD19BerthSupport,D19_BERTH_ROUTE_PIN,D19_BERTH_MOTION_PINS} from '../../src/shared/world-v4/space/d09-expedition-support';
+import {readVerifiedD19Threshold} from '../../src/shared/world-v4/space/d19-threshold-source';import {readD19LandingSource,D19_LANDING_SOURCE_PINS} from '../../src/shared/world-v4/space/d19-landing-source';
+import {createMountedD07Candidate} from '../../src/presence/d07-mounted-candidate';import {createMountedD07ServiceCandidate} from '../../src/presence/d07-service-mounted-candidate';import {createMountedD09FleetCandidate} from '../../src/presence/d09-mounted-fleet-candidate';import {createD09DynamicResourceOwner} from '../../src/presence/d09-dynamic-resource-owner';
+import {createX01SpaceMissionHost,createX01DepartureAuthority,x01CockpitFoot} from '../../tools/voxel-tavern/town-blockout/x01-space-mission-host';import {originalX01Prelaunch} from '../../tools/voxel-tavern/town-blockout/x01-prelaunch';import {loadX01StaticHull} from '../../tools/asset-pipeline/import-source/sky-space-core/x01-static-hull';
+import {readX01PrelaunchFrame} from '../../src/shared/world-v4/space/x01-prelaunch-wire';
+const text=new Set<string>([...D19_LANDING_SOURCE_PINS.map(x=>x[0]).filter(p=>p.endsWith('.json')),D19_BERTH_ROUTE_PIN.path,...D19_BERTH_MOTION_PINS.map(p=>p.path)]);
+const read=async(n:string)=>{const b=await readFile(n.startsWith('/models/')?'public'+n:n);return Uint8Array.from(text.has(n)?Buffer.from(b.toString('utf8').replaceAll('\r\n','\n')):b).buffer;};
+async function until(f:()=>boolean,ms=15000,label='condition'){const end=Date.now()+ms;while(Date.now()<end){if(f())return;await delay(20);}throw Error('fixture timeout '+label);}
+const round=(x:number)=>Math.round(x*100)/100;
+test('isolated D19 WS protocol contract: real same guest source/seat/launch 1800 durable ticks to D22; explicit predecessor and readiness fixture only',{timeout:180000},async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'uw4-d19-ws-contract-')),token=randomBytes(32).toString('base64url'),principal=randomBytes(16).toString('hex'),row=join(dir,createHash('sha256').update(token).digest('hex')+'.json');
+ let foot={east:274,north:422,height:-6,yaw:0};await writeFile(row,JSON.stringify({version:1,principal,expiresAt:Date.now()+3600000,revoked:false,checkpoint:{domain:'weiyang-hub',revision:7,foot}}));
+ const ledger=createAnonymousGuestLedger(dir,{secureCookie:true,previewCookie:true});let server:Awaited<ReturnType<typeof createPresenceServer>>|undefined,client:FormalPresenceClient|undefined,timer:ReturnType<typeof setInterval>|undefined;
+ let fleet!:ReturnType<typeof createMountedD09FleetCandidate>,info:SelfJoinInfo|undefined;
+ let motionChecks=0,wireSamples=0,ticks=0,lastContext:any;
+ const frames:Record<string,any>[]=[],accepted:{east:number;north:number;height:number}[]=[],prelaunch:number[]=[],denied:string[]=[];
+ const [canonicalSource,serviceSource,base,hatch,threshold,landing,route]=await Promise.all([readVerifiedD07Candidate(read),readVerifiedD07ServiceRoute(read),readVerifiedD09Expedition(read),readVerifiedD09Candidate(read),readVerifiedD19Threshold(read,true),readD19LandingSource(read),readD19BerthRoute(read)]);
+ const original=originalX01Prelaunch(loadX01StaticHull(readFileSync),readFileSync),resource=createD09DynamicResourceOwner({landing,hatch,pose:original.pose,readVisual:read,visualReady:(l,s)=>fleet.selectedSource()===s&&fleet.dynamicPresentationReady(l)});
+ // Only this temporary test host has fixture predecessor proofs. The real
+ // production createGoalBMountedPolicy is untouched and has no such adapter.
+ const earned=(id:string)=>id===principal;
+ await mkdir(join(dir,'mission'));const host=createX01SpaceMissionHost({dir:join(dir,'mission'),requireDynamicBerth:true,dynamicBerth:{ready:(...args)=>fleet?.x01DynamicBerth.ready(...args)===true,reserve:(...args)=>fleet?.x01DynamicBerth.reserve(...args)===true,advance:(...args)=>fleet?.x01DynamicBerth.advance(...args)===true,finish:(...args)=>fleet?.x01DynamicBerth.finish(...args)===true}});
+ const seat=createX01DepartureAuthority({host,earned,cockpitReady:(id,rev)=>fleet?.cockpitReady(id,rev),thresholdLease:(id,rev,epoch)=>fleet?.x01DepartureLease(id,rev,epoch),canStand:(domain,p)=>domain==='weiyang-hub'&&!!fleet?.geometry.stand(p)});
+ try{
+  server=await createPresenceServer({host:'127.0.0.1',port:0,anonymousGuest:ledger,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{domainId:'weiyang-hub',path:'/presence-weiyang-hub'}],candidateMotion:true,clientLedGuestMotion:true,
+   mountedGuestMotion:{initialFoot:foot,supportsStep:(domain,a,b)=>{motionChecks++;const p=domain==='weiyang-hub'&&fleet?.geometry.step(a,b,()=>undefined);return !!p&&Math.abs(p.height-b.height)<=.025;}},
+   mountedSpaceMission:host.mountedSpaceMission,mountedSpaceSeat:seat.seat,mountedSpaceSeatStatus:seat.status,mountedSpaceDepart:seat,mountedSpaceSeatDisconnect:seat.disconnect,spaceMissionConsoleAnchor:()=>x01CockpitFoot,
+   mountedGoalBTransport:async ports=>{
+    const context=(id:string)=>{const c=ports.context(id);return c?.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId==='weiyang-hub'?{principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;};
+    const bodies=()=>ports.contacts().filter(x=>x.domainId==='weiyang-hub').map(x=>({...x.foot,radius:.28,bodyHeight:1.8}));
+    const common={mounted:()=>true,context,bodies,now:ports.now,yaw:(id:string)=>ports.context(id)?.foot.yaw};
+    const canonical=createMountedD07Candidate(canonicalSource,{...common,atValve:()=>false,balance:()=>undefined,pressureStillValid:()=>false,acceptedSweep:()=>false});
+    const service=createMountedD07ServiceCandidate(serviceSource,canonical,{...common,fullPortSpine:true});
+    fleet=createMountedD09FleetCandidate(hatch,serviceSource,service.geometry,{...common,released:new Set(['expedition']),acceptedAnchor:context,durableReturnFoot:ports.checkpoint,dynamicBodies:()=>ports.contacts().filter(x=>x.domainId==='weiyang-hub').map(x=>({...x.foot,principal:x.principalId,radius:.28,bodyHeight:1.8})),
+     sealedCanonical:(id,rev)=>earned(id)?{principal:id,domainRevision:rev,sealedRevision:1}:undefined,sealedService:c=>earned(c.principal)?{principal:c.principal,domainRevision:c.revision,sealedRevision:1}:undefined,originalDockAllowed:c=>earned(c.principal)&&ports.checkpoint(c.principal)?.revision===c.revision,serviceStep:()=>0,loadShip:async()=>base,thresholdSource:threshold,dynamicBerth:resource,prepareD19Selection:v=>resource.prepareSelection(attachD19BerthSupport(v,landing,route.initialFold,route)),retireD19Selection:resource.retireSelection,retireD19StationaryDeck:resource.retireStationaryDeckIfVacant});
+    return {nativeD07:canonical,nativeD07Service:service,nativeD09Fleet:fleet,blocksMotion:()=>false,allowsTransfer:()=>false,action:async()=>({accepted:false}),tick:async ids=>{ticks++;lastContext=ports.context(principal);fleet.tick(ids);},snapshot:(id,revision,version)=>{const c=ports.context(id);return c?{kind:'weiyang-elevator-runtime' as const,state:{domainId:'weiyang-hub' as const,domainRevision:revision,version,frame:{deck:'lower' as const,elapsed:0,occupied:false},complete:true,actionReady:false,acceptedFoot:c.foot}}:undefined;},transfer:{accepts:()=>false,resolve:()=>({kind:'rejected',reason:'fixture-no-transfer'})},disconnect:id=>fleet.disconnect(id)};
+   },connectionLog(){}});
+  const origin='http://127.0.0.1:'+server.address().port,cookie='unwritten_v4_preview_guest_v1='+token,ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0.0.0';
+  client=new FormalPresenceClient({name:'D19 protocol fixture',origin,knownDomains:new Set(['weiyang-hub']),visibility:()=> 'visible',fetchImpl:async(input,opts)=>{const headers=new Headers(opts?.headers);headers.set('cookie',cookie);headers.set('user-agent',ua);return fetch(typeof input==='string'?new URL(input,origin):input,{...opts,headers});},socketFactory:url=>{const w=new WebSocket(url,{headers:{cookie,'user-agent':ua,'sec-ch-ua-mobile':'?0'}});const send=w.send.bind(w);w.send=((...args:any[])=>{if(typeof args[0]!=='string')wireSamples++;return (send as any)(...args);}) as typeof w.send;w.on('message',(data,binary)=>{if(!binary)try{const m=JSON.parse(data.toString());if(m.type==='world-domain-foot')accepted.push(m.foot);if(m.type==='world-domain-motion-status'&&m.certified===false)denied.push(m.reason);if(m.kind==='space-mission-runtime'){frames.push(m.state);const p=readX01PrelaunchFrame(m.state,'weiyang-hub',7);if(p)prelaunch.push(p.tick);}}catch{}});return w as unknown as WebSocketLike;},onSelfJoin:i=>info=i});
+  client.connect();await until(()=>!!info&&!!client!.d09Fleet,15000,'join');assert.equal(client.transportKind,'ws');assert.equal(info?.worldRevision,7);
+  timer=setInterval(()=>{client!.sample(true,foot.east,foot.north,foot.height,foot.yaw);client!.update(.1);},100);
+  await until(()=>client!.d09Fleet?.landing===true,15000,'actual selected D19 sources');
+  // Test the protocol of the real ack call, not actual client-render ownership.
+  // Never connect this fixture or its readiness calls to production.
+  const sendReady=()=>{assert(client!.reportD19ThresholdReady(1));assert(client!.reportD19LandingReady(1));};sendReady();
+  const walk=async(e:number,n:number,yaw=0)=>{const from={...foot},count=Math.max(1,Math.ceil(Math.hypot(e-from.east,n-from.north)/.25));for(let i=1;i<=count;i++){
+    const next={east:round(from.east+(e-from.east)*i/count),north:round(from.north+(n-from.north)*i/count),height:foot.height,yaw};const q=fleet.geometry.stand(next);assert(q,`source step ${JSON.stringify(next)}`);foot={...next,height:round(q.height)};
+    await until(()=>(()=>{const p=accepted.at(-1);return !!p&&Math.abs(p.east-foot.east)<.015&&Math.abs(p.north-foot.north)<.015&&Math.abs(p.height-foot.height)<.015;})(),3000,'actual accepted walk');}
+  };
+  await walk(274,431);await walk(275.02,432.8);await walk(275.02,434.5);await walk(274,435);await walk(274.14,434.49);
+  await until(()=>client!.d09Fleet?.gate?.offer==='open',8000,'real open offer');const intent=()=>{const p=client!.d09Fleet!;return {ship:p.ship!,epoch:p.epoch,action:p.gate!.offer!,expectedRevision:p.gate!.revision};};assert(client.requestD09Fleet(intent()));await until(()=>client!.d09Fleet?.gate?.phase==='open',10000,'real hatch open');
+  await walk(274,435);await walk(274,437.6,Math.PI);await until(()=>client!.d09Fleet?.gate?.offer==='close',8000,'real close offer');assert(client.requestD09Fleet(intent()));await until(()=>client!.d09Fleet?.gate?.phase==='closed',10000,'real hatch closed');
+  await walk(274,448.05);await walk(274.92,448.05);await walk(274.92,448.53);await until(()=>client!.spaceMissionSeatable,5000,'E seat offer');
+  assert(!client.spaceMissionDepartable,'no E seat yet');sendReady();assert(client.requestSpaceSeat());await until(()=>client!.spaceMissionSeated,4000,'explicit seat');sendReady();for(let i=0;i<4&&!client.spaceMissionDepartable;i++){await delay(1100);sendReady();}await until(()=>client!.spaceMissionDepartable,4000,'real departure offer');assert(client.requestSpaceDeparture());
+  await until(()=>prelaunch.length>0,5000,'durable prelaunch');assert(host.hasPhysicalBerthMotion(principal));assert.equal(host.physicalBerthState(),'pending');
+  await until(()=>!!host.read(principal)&&frames.some(f=>f.hostTick-f.missionTick===1800),105000,'real D22 handoff');
+  const terminal=host.read(principal)!;assert.equal(terminal.identity.header.departureFlightTick,1800);assert.equal(host.physicalBerthState(),'departed');assert(prelaunch.some(x=>x>=1740));assert(frames.some(f=>f.hostTick-f.missionTick===1800));assert(!resource.visualState());assert(resource.stationaryDeckState());
+  const persisted=JSON.parse(await readFile(row,'utf8'));assert.equal(persisted.skyDream,undefined);assert.equal(persisted.checkpoint.domain,'weiyang-hub');
+  console.log('D19_WS_CONTRACT '+JSON.stringify({scope:'isolated predecessor and protocol readiness fixture, actual host source/WS/E seat/1800 durable D19 and D22, NOT natural or renderer',walkSamples:accepted.length,prelaunchFrames:prelaunch.length,last:prelaunch.at(-1),departureTick:terminal.identity.header.departureFlightTick,denied}));
+ }catch(e){console.error('D19_WS_CONTRACT_FAILURE',JSON.stringify({info:info&&{worldDomain:info.worldDomain,worldRevision:info.worldRevision,persistentGuest:info.persistentGuest},motionChecks,wireSamples,ticks,lastContext,status:client?.currentStatus,transport:client?.transportKind,fleet:client?.d09Fleet,seat:client?.spaceMissionSeatable,seated:client?.spaceMissionSeated,occupied:host.physicalBerthOccupied(),lease:fleet?.x01DepartureLease(principal,7,client?.d09Fleet?.epoch??0),foot,accepted:accepted.slice(-4),denied:denied.slice(-5),frames:frames.slice(-2)}));throw e;}finally{if(timer)clearInterval(timer);client?.close();await server?.close();host.dispose();ledger.close();await rm(dir,{recursive:true,force:true});}
+});
