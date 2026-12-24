@@ -151,6 +151,59 @@
       #announce { bottom:calc(92px + var(--safe-bottom)); }
     }
     @media(pointer:fine) and (max-width:800px) { :root { --desktop-entry-bottom:110px; } #help { max-width:240px; } }
+    /* Compact game HUD: keep existing input targets and authority unchanged.
+       Gold marks the active action; dark neutral panels leave scenery readable. */
+    :root {
+      --hud-bg:#182827e8; --hud-panel:#192825f7; --hud-border:#b0c3ae55;
+      --hud-text:#f6f1df; --hud-muted:#c9d7c9; --hud-accent:#eac780;
+      --hud-shadow:0 3px 12px #09151155;
+    }
+    #town-brand { gap:7px; top:calc(12px + var(--safe-top)); left:calc(12px + var(--safe-left)); }
+    #town-brand .town-seal { width:38px; height:38px; border-radius:12px; background:var(--hud-bg); color:var(--hud-accent); border:1px solid var(--hud-border); box-shadow:var(--hud-shadow); }
+    #town-brand .town-seal svg { width:25px; height:25px; }
+    .brand-copy { padding:5px 9px; border-radius:9px; background:var(--hud-bg); border:1px solid var(--hud-border); box-shadow:var(--hud-shadow); color:var(--hud-text); }
+    .brand-copy strong { font-size:18px; letter-spacing:.04em; }
+    .brand-copy small { font-size:8px; color:var(--hud-muted); margin-top:2px; letter-spacing:.08em; }
+    #diag:not(.diagnostic) { top:calc(59px + var(--safe-top)); left:calc(12px + var(--safe-left)); padding:5px 9px; background:var(--hud-bg); color:var(--hud-text); border-color:var(--hud-border); box-shadow:none; }
+    #announce:not(:empty), #help, #game-fullscreen-status, #town-chat:not([hidden]), #sky-dream-dialogue:not([hidden]), #underground-trip, #space-mission-status, #crater-workshop-pack:not([hidden]), #legacy-pilot-controls {
+      background:var(--hud-panel); color:var(--hud-text); border-color:var(--hud-border); box-shadow:var(--hud-shadow);
+    }
+    #announce:not(:empty) { padding:7px 10px; border-radius:9px; }
+    #help { border-radius:9px; }
+    #help kbd { color:var(--hud-text); background:#48605a; border-color:var(--hud-border); }
+    #game-fullscreen, #town-chat-toggle { background:var(--hud-bg); color:var(--hud-text); border-color:var(--hud-border); border-radius:12px; box-shadow:var(--hud-shadow); }
+    #town-chat-toggle svg, #touch-jump svg { color:var(--hud-text); }
+    #town-chat :is(button,select,input), #sky-dream-dialogue button, #crater-workshop-pack button, #legacy-pilot-controls button {
+      background:#344944; color:var(--hud-text); border-color:var(--hud-border);
+    }
+    #town-chat-text { color:var(--hud-text); background:#101d1be8!important; }
+    #town-chat-log:empty::before, #town-chat-log bdi { color:var(--hud-muted); }
+    #town-chat-status { color:var(--hud-accent); }
+    #town-chat button[type=submit], #sky-dream-dialogue [data-dream-next], #scene-interact {
+      background:#3c593fef; color:#fff9e4; border-color:#b6ce9899;
+    }
+    #scene-interact { box-shadow:var(--hud-shadow); border-radius:14px; }
+    #desktop-enter:not([hidden]) { background:var(--hud-panel); border:1px solid #eac78099; color:var(--hud-text); box-shadow:var(--hud-shadow); }
+    #touch-jump { border-color:#f6efd492; background:#1b302bb5; color:var(--hud-text); box-shadow:var(--hud-shadow); }
+    #touch-stick-feedback::before { background:#13282455; border-color:#eae5c18c; }
+    #touch-stick-feedback::after { background:#738d7bd9; border-color:#e8e4c8d9; }
+    #touch-reticle { border-color:#fff9e4; }
+    #shaft-winch { color:var(--ink); }
+    @media(pointer:coarse) {
+      #town-brand { top:calc(8px + var(--safe-top)); left:calc(8px + var(--safe-left)); gap:5px; }
+      #town-brand .town-seal { width:34px; height:34px; border-radius:10px; }
+      .brand-copy strong { font-size:16px; } .brand-copy small { font-size:7px; }
+      #diag:not(.diagnostic) { top:calc(49px + var(--safe-top)); left:calc(8px + var(--safe-left)); font-size:10px; }
+      #town-chat-toggle, #game-fullscreen { min-width:48px; min-height:48px; }
+      #touch-jump { width:72px; height:72px; }
+      #shaft-winch { color:#23352f; }
+      #scene-interact { min-inline-size:48px; max-inline-size:min(200px,calc(100vw - 210px - var(--safe-left) - var(--safe-right))); }
+      #help { padding:4px 8px; }
+    }
+    @media(max-width:340px) and (pointer:coarse) {
+      #scene-interact { max-inline-size:calc(100vw - 168px - var(--safe-left) - var(--safe-right)); padding-inline:9px; }
+    }
+
   </style>
 </head>
 <body>
