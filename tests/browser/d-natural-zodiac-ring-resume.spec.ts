@@ -221,7 +221,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
   const gate=await page.evaluate(()=>((window as any).__uw4Slice.presence.originalCrystalGate));
   if(gate==='open'){await routes.walkPath(originalCampToCrystalApproach,.13);return;}
   const plan=JSON.parse(await readFile(process.env.UW4_ORIGINAL_MINE_COMBAT_PLAN??join(tmpdir(),'uw4-original-mine-combat-plan.json'),'utf8'));
-  await clearOriginalMineForWinch({page,plan,walk,start:'camp',health:()=>healthSample,
+  await clearOriginalMineForWinch({page,plan,walk,start:'camp',faceInput:face,health:()=>healthSample,
    mark:async(kind,data)=>{out.transport.push({kind,data});console.log('NATURAL_ZODIAC_MINE '+JSON.stringify({kind,data}));await save();}});
  }
  try{
