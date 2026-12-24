@@ -1,3 +1,6 @@
+import {createRampMotion,expeditionFoldPose,type RampMotion} from './d19-ramp-motion.js';
+import {D19_LANDING_GEAR_PIN,D19_LANDING_SOURCE_PINS,d19LandingProviders,type D19LandingSource} from './d19-landing-source.js';
+import type {D19Transform} from './d09-dynamic-berth-source.js';
 import {D19_THRESHOLD_ASSET,D19_THRESHOLD_DATUM,D19_THRESHOLD_INSTANCE,D19_THRESHOLD_REGISTRY,D19_THRESHOLD_VISUAL,createD19ThresholdSurfaces,type D19ThresholdVerified} from './d19-threshold-source.js';
 /** Exact near-only expedition source, extracted conservatively around the
  * reviewed original route, never a dock grant. */
@@ -21,7 +24,7 @@ export const d09ShipPins:Readonly<Record<D09Ship,Readonly<{path:string;bytes:num
  'transport-engineering':{path:'assets-source/world-v4/space/d09-native-transport-engineering/manifest.json',bytes:37605,sha256:'d1813b8a9ee2b0a9b472005a96bd250edda7e3bc16fa598d68e73fc5b20d9a4b'},
 };
 const brand:unique symbol=Symbol('exact D09 near-ship source');
-export type D09ExpeditionVerified=Readonly<{[brand]:true;ship:D09Ship;centerE:number;registryDigest:string;manifestDigest:string;threshold?:D19ThresholdVerified;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>;sillFaces:readonly SillFace[]}>;
+export type D09ExpeditionVerified=Readonly<{[brand]:true;ship:D09Ship;centerE:number;registryDigest:string;manifestDigest:string;threshold?:D19ThresholdVerified;berth?:D19BerthRouteVerified;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>;sillFaces:readonly SillFace[]}>;
 const vec=(a:unknown):a is Vec=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
 const hash=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export type D09ExpeditionReadOptions=Readonly<{yieldControl?:()=>Promise<void>}>;
@@ -110,6 +113,35 @@ export function attachD19Threshold(v:D09ExpeditionVerified,t:D19ThresholdVerifie
  const placement:Placement={group:'cockpit-expedition',instanceId:D19_THRESHOLD_INSTANCE,assetId:D19_THRESHOLD_ASSET.assetId,transform:{position:[...D19_THRESHOLD_DATUM],rotation:[0,0,0,1],scale:[1,1,1]},visual:D19_THRESHOLD_VISUAL,mesh:null,support:true,dynamic:false};
  const visualDependencies=new Map(v.visualDependencies);visualDependencies.set(D19_THRESHOLD_VISUAL.uri,[D19_THRESHOLD_VISUAL]);
  return {...v,threshold:t,placements:[...v.placements,placement],resources:[...v.resources,D19_THRESHOLD_VISUAL],visualDependencies,surfaces:[...v.surfaces,...surfaces]};
+}
+const berthRouteBrand:unique symbol=Symbol('original D19 revised berth route');
+export type D19BerthRouteVerified=Readonly<{[berthRouteBrand]:true;route:readonly Vec[];initialFold:D19Transform;foldAtTick:(tick:number)=>D19Transform}>;
+export const D19_BERTH_ROUTE_PIN={path:'assets-source/world-v4/review-d6-pre/d19-expedition-berth-route-receipt.json',bytes:1088,sha256:'21702f2bfeecbd635561d42f9ad38bca468b0879e990a1950e59b3c4cb012872'} as const;
+export const D19_BERTH_MOTION_PINS=[{path:'assets-source/world-v4/review-d6-pre/d19-ramp-motion-survey.json',bytes:29074,sha256:'d9ccfc5d6a4c57b5a62b5bee729f56770c4ba703efbdbe53c1f0b8f58fc39eb3'},{path:'assets-source/world-v4/review-d6-pre/d19-expedition-berth-survey.json',bytes:20770,sha256:'06d5c14cd0b88c0618b7f71b2fa81d8e9c3440c5f1d614180e01ff856c1ebbc2'}] as const;
+export async function readD19BerthRoute(read:(path:string)=>Promise<ArrayBuffer>):Promise<D19BerthRouteVerified>{
+ const p=D19_BERTH_ROUTE_PIN,b=await read(p.path);if(b.byteLength!==p.bytes||await hash(b)!==p.sha256)throw Error('D19 berth route exact original pin mismatch');
+ const x=JSON.parse(new TextDecoder().decode(b)),r=x.routeAssemblyENH;
+ if(x.role!=='expedition'||x.actualGLBSha256!=='4f173da512eebc73260664bc7f4c66aa493db3062bd627a930a2a07c1d2094ef'||x.candidateOnly!==true||x.mountAllowed!==false||x.foldedRampBypass!==true||x.foldedRampNotSupport!==true||x.continuousFixedYawSweepClear!==true||!Array.isArray(r)||r.length!==9||!r.every(vec))throw Error('D19 berth route evidence mismatch');
+ const [ramps,survey]=await Promise.all(D19_BERTH_MOTION_PINS.map(async q=>{const z=await read(q.path);if(z.byteLength!==q.bytes||await hash(z)!==q.sha256)throw Error('D19 original motion source mismatch');return JSON.parse(new TextDecoder().decode(z));}));
+ const sweep=survey.variant.foldSweep;if(sweep.certified!==true||sweep.requiresFreeAir!==true||sweep.unexpectedCount!==0||sweep.degrees!==30||sweep.intervals!==30)throw Error('D19 fold certificate mismatch');
+ const ramp=createRampMotion(ramps.rows.find((x:RampMotion)=>x.site==='candidate-x01'&&x.role==='expedition'));
+ const foldAtTick=(tick:number)=>{if(!Number.isSafeInteger(tick)||tick<0||tick>1800)throw Error('D19 invalid fold tick');return expeditionFoldPose(ramp,[64,64,25.82],1-Math.max(0,tick-1740)/60).transform;};
+ return {[berthRouteBrand]:true,route:r,initialFold:foldAtTick(0),foldAtTick};
+}
+/** D19 actual stationary source replacement. Old visual resource remains in
+ * selection manifest only for identifying the replaced root; it must not be
+ * registered by a D19 dynamic presentation. No old deck floor/obstacles
+ * survive in the revised source or its physical route. */
+export function attachD19BerthSupport(v:D09ExpeditionVerified,landing:D19LandingSource,fold:D19Transform,route:D19BerthRouteVerified):D09ExpeditionVerified{
+ if(v?.[brand]!==true||v.ship!=='expedition'||!v.threshold||v.berth||route?.[berthRouteBrand]!==true||!landing||JSON.stringify(fold)!==JSON.stringify(route.initialFold))throw Error('D19 revised berth exact folded source mismatch');
+ const providers=d19LandingProviders(landing,0,fold),old=(s:SupportSurfaceProvider)=>s.id.startsWith('port-dock-expedition:');
+ if(v.surfaces.filter(old).length!==1||v.obstacles.filter(old).length!==1||providers.deck.length!==2||providers.ship.length!==3)throw Error('D19 deck replacement identity mismatch');
+ const [deckURI,deckBytes,deckSHA]=D19_LANDING_SOURCE_PINS[1],deckPin={uri:deckURI,bytes:deckBytes,sha256:deckSHA};
+ const deck=v.placements.find(p=>p.instanceId==='port-dock-expedition');if(!deck)throw Error('D19 deck original root unavailable');
+ const placements=v.placements.map(p=>p!==deck?p:{...p,assetId:'uw.space.d19-expedition-berth.dock-deck',visual:deckPin,mesh:null});
+ const resources=[...v.resources,D19_LANDING_GEAR_PIN,...[D19_LANDING_SOURCE_PINS[1],D19_LANDING_SOURCE_PINS[4],D19_LANDING_SOURCE_PINS[6]].map(([uri,bytes,sha256])=>({uri,bytes,sha256}))];
+ const visualDependencies=new Map(v.visualDependencies);visualDependencies.set(deckURI,[deckPin]);
+ return {...v,berth:route,route:route.route,placements,resources,visualDependencies,surfaces:[...v.surfaces.filter(s=>!old(s)),providers.deck[0]!],obstacles:[...v.obstacles.filter(s=>!old(s)),providers.deck[1]!,...providers.ship]};
 }
 function routeDistance(v:D09ExpeditionVerified,e:number,n:number){
  let d=Infinity;for(let i=1;i<v.route.length;i++){const a=v.route[i-1]!,b=v.route[i]!,dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*dx+(n-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(e-a[0]-t*dx,n-a[1]-t*dy));}return d;

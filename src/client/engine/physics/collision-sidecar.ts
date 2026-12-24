@@ -5,9 +5,9 @@
  * polygon footprint; tilted local boxes fail closed instead of becoming an
  * expanded AABB that could certify false ground or clear a wall.
  */
-import { enBoundsToFootprint, threeBoundsToEn } from '../../../shared/world-v4/coordinates';
-import type { Bounds, Transform } from '../../../shared/world-v4/schema';
-import { beginTriangleSurfaceProvider, beginTriangleObstacleProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support';
+import { enBoundsToFootprint, threeBoundsToEn } from '../../../shared/world-v4/coordinates.js';
+import type { Bounds, Transform } from '../../../shared/world-v4/schema.js';
+import { beginTriangleSurfaceProvider, beginTriangleObstacleProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support.js';
 
 export type CollisionFrame = Readonly<{
   space: 'world' | 'instance-local';
