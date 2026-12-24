@@ -12,6 +12,7 @@ import {d09HatchPose,d09Ships,type D09Ship,type D09Verified} from '../shared/wor
 import {d09ExpeditionRegion,type D09ExpeditionVerified} from '../shared/world-v4/space/d09-expedition-support.js';
 import type {D07ServiceVerified} from '../shared/world-v4/space/d07-service-route-support.js';
 import {selectD09NearShip} from '../shared/world-v4/space/d09-ship-selection.js';
+import {createD09DynamicBerth,type D09DynamicResourcePort,type D09DynamicBody} from './d09-dynamic-berth.js';
 import {readD09FleetIntent,readD09FleetPacket,type D09FleetPacket} from '../shared/world-v4/space/d09-fleet-wire.js';
 type Foot={east:number;north:number;height:number};
 type Geometry=Pick<ReturnType<typeof createD07SourceHost>,'stand'|'step'>;
@@ -22,6 +23,8 @@ type Host=Readonly<{
  /** Last accepted server record even after it ages. Never used for actions,
   * movement or selecting a new ship. No client-supplied presentation foot. */
  acceptedAnchor?:(id:string)=>D07Contact|undefined;
+ /** Actual dynamic D19 provider; absent remains closed. */
+ dynamicBerth?:D09DynamicResourcePort;dynamicBodies?:()=>readonly D09DynamicBody[]|undefined;
  bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined;
  sealedCanonical:(id:string,revision:number)=>Receipt|undefined;sealedService:(c:D07Contact)=>Receipt|undefined;
  originalDockAllowed:(c:D07Contact,ship:D09Ship)=>boolean;durableReturnFoot:(id:string)=>Checkpoint|undefined;
@@ -41,7 +44,11 @@ const nearBranch=(p:Foot,ship:D09Ship)=>branch(p)&&Math.abs(p.east-center(ship))
 const inside=(p:Foot,ship:D09Ship)=>nearBranch(p,ship)&&p.north>=d09HatchPose(ship,0).leaf.position[1]+.28;
 const sameProof=(r:Receipt|undefined,c:D07Contact)=>!!r&&r.principal===c.principal&&r.domainRevision===c.revision&&Number.isSafeInteger(r.sealedRevision)&&r.sealedRevision>=0;
 export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerified,service:Geometry,host:Host){
- let epoch=0,current:Lease|undefined,loading:Promise<void>|undefined,failedUntil=0;
+ let epoch=0,current:Lease|undefined,loading:Promise<void>|undefined,failedUntil=0,expeditionDeparted=false;
+ const dynamic=createD09DynamicBerth({provider:host.dynamicBerth,bodies:host.dynamicBodies,
+  selection:(id,revision,selectedEpoch)=>{const c=cockpitReady(id,revision),l=current;return c?.epoch===selectedEpoch&&l?.source&&!expeditionDeparted?{principal:id,revision,epoch:selectedEpoch,source:l.source}:undefined;},
+  lockedSelection:r=>{const l=current,g=l?.runtime?.snapshot();return host.mounted()&&l?.ship==='expedition'&&l.owner===r.principal&&l.revision===r.domainRevision&&l.epoch===r.epoch&&l.state==='ready'&&g?.phase==='closed'&&g.step===0;},
+  finish:r=>{if(current?.epoch===r.epoch){expeditionDeparted=true;current=undefined;epoch++;host.publishSource?.(undefined);}}});
  const fresh=(id:string)=>{
   const c=host.context(id),now=host.now();
   return host.mounted()&&c&&c.principal===id&&c.domain==='weiyang-hub'&&c.grounded&&valid(c.foot)&&Number.isSafeInteger(c.revision)&&c.revision>=0&&
@@ -83,7 +90,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
  }
  function begin(id:string){
   if(current||loading||host.now()<failedUntil)return;
-  const picked=selected(id);if(!picked)return;
+  const picked=selected(id);if(!picked||picked.ship==='expedition'&&expeditionDeparted)return;
   const {revision,ship,recover,foot,acceptedAt}=picked;
   const lease:Lease={ship,owner:id,revision,epoch:++epoch,recover,anchor:{...foot},anchorAt:acceptedAt,holdUntil:host.now()+resourceHoldMs,state:'pending'};
   current=lease;
@@ -110,9 +117,9 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    if(current===lease){current=undefined;epoch++;failedUntil=host.now()+2000;host.publishSource?.(undefined);}
   }).finally(()=>{loading=undefined;});
  }
- const stand=(p:Foot)=>branch(p)?current?.state==='ready'&&nearBranch(p,current.ship)?current.runtime!.geometry.stand(p)??null:null:service.stand(p);
+ const stand=(p:Foot)=>branch(p)?dynamic.rejoinReservation()?null:current?.state==='ready'&&nearBranch(p,current.ship)?current.runtime!.geometry.stand(p)??null:null:service.stand(p);
  function step(a:Foot,b:Foot,o:(a:Foot,b:Foot)=>Foot|undefined):Foot|null|undefined{
-  if(!valid(a)||!valid(b))return null;
+  if(!valid(a)||!valid(b)||dynamic.rejoinReservation()&&(branch(a)||branch(b)))return null;
   if(!branch(a)&&!branch(b))return service.step(a,b,o);
   if(!current?.runtime||current.state!=='ready'||branch(a)&&!nearBranch(a,current.ship)||branch(b)&&!nearBranch(b,current.ship))return null;
   return current.runtime.geometry.step(a,b,o);
@@ -122,6 +129,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   return l?.state==='ready'&&l.owner===id&&l.revision===revision&&c?.revision===revision&&host.released.has(l.ship)&&host.originalDockAllowed(c,l.ship)?{l,c}:undefined;
  }
  function permitsStep(id:string,revision:number,a:Foot,b:Foot){
+  if(!dynamic.permitsStep(id,a,b))return false;
   if(!branch(a)&&!branch(b))return true;
   const p=eligibleLease(id,revision);
   if(!p){
@@ -162,6 +170,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   return {ship:'expedition' as const,epoch:p.l.epoch,domainRevision:revision,foot:{...f}};
  }
  function action(id:string,revision:number,raw:unknown){
+  if(dynamic.locked())return false;
   const q=readD09FleetIntent(raw),p=eligibleLease(id,revision);
   if(!q||!p||q.ship!==p.l.ship||q.epoch!==p.l.epoch)return false;
   return p.l.runtime!.action(id,revision,{ship:q.ship,action:q.action,expectedRevision:q.expectedRevision});
@@ -192,6 +201,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
  }
  function tick(ids:readonly string[]){
   const l=current;
+  if(dynamic.locked())return;
   if(l?.state==='ready'){
    l.runtime!.tick();
    const cp=host.durableReturnFoot(l.owner),c=fresh(l.owner);
@@ -204,5 +214,5 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   if(!current&&!loading)for(const id of ids){begin(id);if(current)break;}
  }
  function disconnect(id:string){if(current?.owner===id){current.holdUntil=-Infinity;current.thresholdReadyAt=undefined;}current?.runtime?.disconnect(id);}
- return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,tick,disconnect,acknowledgeD19Threshold,x01DepartureLease,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
+ return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,x01DynamicBerth:dynamic,tick,disconnect,acknowledgeD19Threshold,x01DepartureLease,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
 }
