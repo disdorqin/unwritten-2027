@@ -1027,6 +1027,9 @@ async function main(): Promise<void> {
         return p&&d07Presentation?.revision()===p.revision&&d07PresentationRevision===p.domainRevision?d07Presentation.pair():undefined;
       });
       if(!presence.nativeD07ServiceCandidateSupported)return approach;
+      // Only the new D09 mobile route opts into the source-pinned 1K AO,
+      // before its shared D07/TLS texture pool can decode any source.
+      if(!pcSpaceResources&&presence.nativeD09ExpeditionCandidateSupported)containers.enableNativeD09MobileVisual();
       d07ServiceVerified=await readVerifiedD07ServiceRoute(readNative);
       if(!presence.nativeD07ServiceCandidateSupported)throw Error('D07 service capability changed');
       return d07NativeServiceCandidate(approach,d07ServiceVerified,id=>{

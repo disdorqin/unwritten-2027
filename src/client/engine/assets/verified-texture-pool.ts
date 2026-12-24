@@ -1,3 +1,4 @@
+import {d09MobileImagePin} from '../../../shared/world-v4/space/d09-mobile-visual';
 /** Explicit immutable PNG sharing within one ContainerRegistry. Keep PC's
  * decoder and material creation; coalesce actual decoded texture identities
  * only after exact byte verification and sampler-state matching.
@@ -28,7 +29,7 @@ export class VerifiedTexturePool {
  private hits=0;
  private adopted=0;
  private verified=0;
- constructor(pins:readonly VerifiedVisualPin[]){
+ constructor(pins:readonly VerifiedVisualPin[],private readonly nativeD09MobileAO=false){
   for(const p of pins){
    if(p.kind&&p.kind!=='V')continue;
    if(!valid(p))throw Error('invalid verified visual pin');
@@ -88,8 +89,13 @@ export class VerifiedTexturePool {
    // Serial verification bounds temporary image-byte overlap; HTTP immutable
    // cache remains the encoded cache, not another persistent store.
    for(const [path,p] of unique){
-    const bytes=await this.fetchPin(p,signal),url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
-    urls.set(path,url);hashes.set(url,p.sha256);
+    // Only the individually pinned, offline-derived mobile D09 AO may
+    // replace its original visual bytes; the GLB and external source
+    // closure are still checked above. Actual decoded image hash is used
+    // for texture-object ownership, not the original 4K hash.
+    const selected=d09MobileImagePin(p,this.nativeD09MobileAO);
+    const bytes=await this.fetchPin(selected,signal),url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+    urls.set(path,url);hashes.set(url,selected.sha256);
    }
    return {glb,hashes,shareable,imageUrl(uri){
     const u=resolve(key.uri,uri),value=urls.get(u.pathname);

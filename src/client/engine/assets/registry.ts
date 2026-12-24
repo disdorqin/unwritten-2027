@@ -261,6 +261,14 @@ export class ContainerRegistry {
   private maxIdleBytes: number;
   private texturePool?:VerifiedTexturePool;
   private d07ServiceAOTexturePool?:VerifiedTexturePool;
+  private nativeD09MobileVisual=false;
+  /** Set once before the first exact scoped AO decode. Existing textures,
+   * references or other domains are never changed in place. */
+  enableNativeD09MobileVisual():void{
+    if(this.d07ServiceAOTexturePool&&!this.nativeD09MobileVisual)throw Error('D09 mobile AO must be selected before TLS decode');
+    this.nativeD09MobileVisual=true;
+  }
+  get nativeD09MobileVisualEnabled(){return this.nativeD09MobileVisual;}
   get d07ServiceAOTextureDiagnostics(){return this.d07ServiceAOTexturePool?.diagnostics??null;}
   /** Set a reviewed immutable closure before the first asset load. Legacy
    * callers keep the isolated decode policy, no URI-only texture sharing. */
@@ -431,7 +439,7 @@ export class ContainerRegistry {
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
       const scopedAO=(key.assetId.startsWith('d07-service:')||key.assetId.startsWith('d09-expedition:'))&&exactD07ServiceAOClosure(key.verifiedPins)?
-        (this.d07ServiceAOTexturePool??=new VerifiedTexturePool(d07ServiceAOPins)):undefined;
+        (this.d07ServiceAOTexturePool??=new VerifiedTexturePool(d07ServiceAOPins,this.nativeD09MobileVisual)):undefined;
       const verificationPool=scopedAO??(key.verifiedPins&&!this.texturePool?.matchesPins(key.verifiedPins)?new VerifiedTexturePool(key.verifiedPins):this.texturePool);
       let imageIndex=0,verifiedInputs:PreparedImages|undefined,decodeStarted=false;
       const ownedSubassets=new Set<Asset>();let abandoned=false;
