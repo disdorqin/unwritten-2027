@@ -1,6 +1,8 @@
 import {D19_LANDING_SOURCE_PINS} from '../src/shared/world-v4/space/d19-landing-source.js';
 import {D19_BERTH_ROUTE_PIN,D19_BERTH_MOTION_PINS} from '../src/shared/world-v4/space/d09-expedition-support.js';
 import {D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT} from '../src/shared/world-v4/space/d19-threshold-source.js';
+import {readScopedApertureSource} from '../src/server/c-scoped-aperture-readiness.js';
+import {createIsolatedNativeApertureOwner} from '../src/server/c-scoped-native-aperture-owner.js';
 import {d09MobileAOPin} from '../src/shared/world-v4/space/d09-mobile-visual.js';
 import {originalCloudTerrace} from '../src/shared/original-cloud-terrace-pin.js';
 import {originalCloudRegistration,originalSummitRegistration} from '../src/shared/original-summit-registration-pin.js';
@@ -90,6 +92,11 @@ await mkdir(ledger, { recursive: true });
 const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
 const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 const nativeIcePuzzleCandidate=process.env.UW4_NATIVE_ICE_PUZZLE_CANDIDATE==='on';
+const nativeCGroup=process.env.UW4_NATIVE_C_APERTURE_CANDIDATE??'off';
+const nativeCVisitor=process.env.UW4_NATIVE_C_APERTURE_VISITOR??'';
+const nativeCDrain=process.env.UW4_NATIVE_C_APERTURE_DRAIN==='on';
+if(!['off','river','city'].includes(nativeCGroup)||nativeCGroup!=='off'&&(preparationOnly||process.env.UW4_MOUNTED_RELEASE!=='on'||!isolatedPreviewGuestCookie||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'||!/^[a-f0-9]{32}$/.test(nativeCVisitor))||nativeCGroup==='off'&&nativeCDrain)throw Error('Native C aperture requires exact isolated mounted preview visitor');
+
 if(nativeIcePuzzleCandidate&&(preparationOnly||process.env.UW4_MOUNTED_RELEASE!=='on'||!isolatedPreviewGuestCookie||process.env.PRESENCE_SECURE_GUEST_COOKIE!=='on'))throw Error('Native ice puzzle requires isolated mounted preview');
 const nativeD07Candidate=process.env.UW4_NATIVE_D07_CANDIDATE==='on';
 const nativeD07ServiceCandidate=process.env.UW4_NATIVE_D07_SERVICE_CANDIDATE==='on';
@@ -132,6 +139,13 @@ if(legacyFinalEnabled){
 }
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
 const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
+const nativeCSource=nativeCGroup==='river'||nativeCGroup==='city'?readScopedApertureSource(modelsRoot!,nativeCGroup):undefined;
+const nativeCPins=nativeCSource?[...nativeCSource.packagePins,
+ {uri:'/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json',bytes:375079,sha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8'},
+ {uri:'/models/world-v4/underground/runtime/c-full-closed-r2.registry.json',bytes:2549157,sha256:'e10316ca4fea043773ab507e323c551c1fe22bfb9abcc6b78c1084837e731aa6'},
+ {uri:'/models/world-v4/underground/runtime/c-full-closed-r2.visual-dependencies.json',bytes:7187,sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},
+]:[];
+
 const rearArt=!preparationOnly&&modelsRoot?createRearArtStatic(modelsRoot):undefined;
 const skyEast=!preparationOnly?await createOriginalSkyEastStatic(projectRoot,true):undefined;
 const skyNeighborhoodEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_SKY_NEIGHBOURHOOD==='on';
@@ -197,7 +211,7 @@ const expeditionVisualPins=nativeD09ExpeditionResources?.resources.flatMap(p=>p.
 const serviceVisualPins=nativeD07ServiceResources?.resources.flatMap(p=>p.uri?[{uri:p.uri,bytes:p.bytes,sha256:p.sha256}]:[])??[];
 const nativeD07VisualPins=nativeD07Resources?[d07NativeLowerPin,...Object.values(d07JointPins),
  ...nativeD07Resources.service.flatMap(a=>[...a.visual.map(v=>({uri:v.uri,bytes:v.byteLength,sha256:v.sha256})),...a.textures])]:[];
-const mountPins=[...nativeD07VisualPins,...serviceVisualPins,...expeditionVisualPins,...(nativeD09ExpeditionCandidate?[d09MobileAOPin]:[]),townHousing,townObstacles,townStreetscape,originalIcePalaceCore.visual,originalIcePalaceCore.support,...(nativeIcePuzzleCandidate?[originalIcePalaceCore.dynamicSupport,originalIcePalacePuzzle.visual]:[]),originalTavernStreetBanner.visual,...Object.values(originalGardenPins).flatMap(s=>Object.values(s.pins)),cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalHutFurnishings,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...Object.values(originalRedLandingPins),...Object.values(originalGa21ExpeditionPins).flatMap(s=>Object.values(s.pins)),...eastCliff.pins];
+const mountPins=[...nativeCPins,...nativeD07VisualPins,...serviceVisualPins,...expeditionVisualPins,...(nativeD09ExpeditionCandidate?[d09MobileAOPin]:[]),townHousing,townObstacles,townStreetscape,originalIcePalaceCore.visual,originalIcePalaceCore.support,...(nativeIcePuzzleCandidate?[originalIcePalaceCore.dynamicSupport,originalIcePalacePuzzle.visual]:[]),originalTavernStreetBanner.visual,...Object.values(originalGardenPins).flatMap(s=>Object.values(s.pins)),cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalHutFurnishings,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...Object.values(originalRedLandingPins),...Object.values(originalGa21ExpeditionPins).flatMap(s=>Object.values(s.pins)),...eastCliff.pins];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
@@ -253,7 +267,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
-  if(pathname==='/vertical-slice/original-ice-puzzle-mode.json'){const bytes=JSON.stringify({enabled:nativeIcePuzzleCandidate});res.writeHead(200,{'content-type':'application/json','cache-control':'no-store','content-length':Buffer.byteLength(bytes)}).end(req.method==='HEAD'?undefined:bytes);return;}
+  if(pathname==='/vertical-slice/original-ice-puzzle-mode.json'){const bytes=JSON.stringify({enabled:nativeIcePuzzleCandidate,...(nativeCSource?{scopedNativeAperture:nativeCSource.group}:{})});res.writeHead(200,{'content-type':'application/json','cache-control':'no-store','content-length':Buffer.byteLength(bytes)}).end(req.method==='HEAD'?undefined:bytes);return;}
   if(pathname==='/vertical-slice/original-tour-mode.json'){const bytes=JSON.stringify({enabled:tourEnabled});res.writeHead(200,{'content-type':'application/json','cache-control':'no-store','content-length':Buffer.byteLength(bytes)}).end(req.method==='HEAD'?undefined:bytes);return;}
   if(pathname===legacyRegistryUri){res.writeHead(200,{'content-type':'application/json','cache-control':'no-cache','content-length':legacyRegistry.length}).end(req.method==='HEAD'?undefined:legacyRegistry);return;}
   const canonical = (pathname===lowerPolicyUri?lowerPolicy:undefined)??(pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
@@ -347,6 +361,7 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   nativeIcePuzzleCandidate,
+  ...(nativeCSource?{mountedScopedNativeAperture:{modelsRoot:modelsRoot!,source:nativeCSource,owner:createIsolatedNativeApertureOwner(nativeCSource),generation:1,drain:nativeCDrain,originalVisitorAllowed:id=>id===nativeCVisitor}}:{}),
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
     const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate,nativeD09FleetCandidate,nativeD19ThresholdCandidate,nativeD19DynamicCandidate,nativeD09FleetSource:source=>{activeFleetSource=source;}});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){

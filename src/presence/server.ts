@@ -189,7 +189,7 @@ type Options = {
   /** Author-reviewed, isolated mounted source only. Not a public flag,
    * wire assertion, portal, or fallback when the native owner is absent. */
   mountedScopedNativeAperture?:Readonly<{
-    modelsRoot:string;source:ScopedApertureSource;owner:CScopedNativeOwnerPort;generation:number;
+    modelsRoot:string;source:ScopedApertureSource;owner:CScopedNativeOwnerPort;generation:number;drain?:boolean;
     originalVisitorAllowed:(principalId:string)=>boolean;
   }>;
   /** Must return zero outside this visitor's authoritative dream. */
@@ -303,6 +303,7 @@ type Peer = {
   x01Desktop?:boolean;
   guestPrincipal?: string;
   guestCheckpoint?: GuestCheckpoint;
+  scopedNativeReady?:number;
   guestExpiresAt?: number;
   guestMotionAt?:number;
   guestPresentation?:{anchor:PresenceRecord;record:PresenceRecord;at:number;domain:string;revision:number};
@@ -2411,7 +2412,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
   function scopedOriginalContact(c:CScopedContact){
     const p=scopedPeer(c.principalId),r=p?.record;
-    return !!p&&!!r&&!!scopedSetup?.originalVisitorAllowed(c.principalId)&&
+    return !!p&&!!r&&p.scopedNativeReady===scopedSetup?.generation&&!!scopedSetup?.originalVisitorAllowed(c.principalId)&&
       !options.undergroundRuntime?.blocksMotion({principalId:c.principalId,domainId:c.domainId,domainRevision:c.domainRevision,foot:{...c.foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()});
   }
   const scopedNative=scopedSetup&&options.anonymousGuest&&createScopedNativeApertureTransaction(scopedSetup.modelsRoot,scopedSetup.source,scopedSetup.owner,{
@@ -2423,7 +2424,7 @@ export async function createPresenceServer(options: Options = {}) {
     clearEntry:(c,r)=>{const p=scopedPeer(c.principalId);return !!p?.guestCheckpoint&&options.anonymousGuest?.commitScopedEntry(c.principalId,p,p.guestCheckpoint,r,undefined,()=>scopedOriginalContact(c))===true;},
     durableEntries:()=>options.anonymousGuest!.durableScopedEntries(),
   });
-  if(scopedNative&&scopedSetup&&!scopedNative.replace(scopedSetup.generation))throw Error('Exact isolated C native owner transaction unavailable');
+  if(scopedNative&&scopedSetup&&(!scopedNative.replace(scopedSetup.generation)||scopedSetup.drain&&!scopedNative.beginDrain()))throw Error('Exact isolated C native owner transaction unavailable');
   /** undefined = existing original motion path; false = do not accept or
    * publish presentation/air fallback; true = same guest checkpoint CAS
    * already committed, before the shared accepted wire foot is published. */
@@ -2677,9 +2678,16 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','d07-service-action','d09-expedition-action','d09-fleet-action','d19-threshold-ready','d19-landing-ready','space-mission-action','space-mission-depart','space-mission-seat','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','scoped-native-aperture-ready','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','d07-joint-action','d07-service-action','d09-expedition-action','d09-fleet-action','d19-threshold-ready','d19-landing-ready','space-mission-action','space-mission-depart','space-mission-seat','sky-dream-dialogue','crater-workshop-view','crater-workshop-action','crater-workshop-carry'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
+    if(message.type==='event'&&'kind' in message&&message.kind==='scoped-native-aperture-ready'){
+      if(peer.name&&peer.guestPrincipal&&scopedSetup&&scopedNative&&scopedSetup.originalVisitorAllowed(peer.guestPrincipal)&&
+         'generation' in message&&message.generation===scopedSetup.generation&&'group' in message&&message.group===scopedSetup.source.group&&
+         'openVisualSha256' in message&&message.openVisualSha256===scopedSetup.source.nativeOwnerPins?.open.sha256&&
+         options.anonymousGuest?.principal(peer.guestPrincipal,peer)===peer.guestPrincipal)peer.scopedNativeReady=scopedSetup.generation;
+      return;
+    }
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
       if(trainLocked(peer))return;
       if ('seed' in message && isFireworksSeed(message.seed) && 'theme' in message && isFireworksTheme(message.theme)) {
@@ -2982,6 +2990,7 @@ export async function createPresenceServer(options: Options = {}) {
       ...(peer.guestPrincipal&&spaceRuntime?{spaceMissionSupported:true,spaceMissionActive:spaceBlocks(peer)}:{}),
       ...(peer.guestPrincipal&&spaceRuntime?(()=>{try{const a=options.spaceMissionConsoleAnchor?.();return a&&[a.east,a.north,a.height].every(Number.isFinite)?{spaceMissionConsoleAnchor:a}:{};}catch{return {};}})():{}),
       ...(peer.guestPrincipal&&mountedGoalB?.nativeD09Fleet?{nativeD09FleetCandidateSupported:true}:{}),
+      ...(peer.guestPrincipal&&scopedSetup?.originalVisitorAllowed(peer.guestPrincipal)?{scopedNativeAperture:{group:scopedSetup.source.group,principalId:peer.guestPrincipal,generation:scopedSetup.generation,openVisualSha256:scopedSetup.source.nativeOwnerPins!.open.sha256}}:{}),
       ...(peer.guestPrincipal&&mountedGoalB?.nativeD09Expedition?{nativeD09ExpeditionCandidateSupported:true}:{}),
       ...(peer.guestPrincipal&&mountedGoalB?.nativeD07Service?{nativeD07ServiceCandidateSupported:true}:{}),
       ...(peer.guestPrincipal&&mountedGoalB?.nativeD07?{nativeD07CandidateSupported:true}:{}),

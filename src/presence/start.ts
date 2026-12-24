@@ -40,6 +40,7 @@ export type PresenceCableRideResolver = NonNullable<
 import {createIcePalacePuzzleStore} from './ice-palace-puzzle-authority.js';
 export type PresenceStartOptions = Readonly<{
   nativeIcePuzzleCandidate?:boolean;
+  mountedScopedNativeAperture?:NonNullable<NonNullable<Parameters<typeof createPresenceServer>[0]>['mountedScopedNativeAperture']>;
   originalTourRail?:import("./policy/original-tour-mount.js").OriginalTourMount;
   /** Explicit 3.5 operator release exception. Never accepted from clients. */
   wakeFrontOnStart?:boolean;
@@ -145,6 +146,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
   if(options.nativeIcePuzzleCandidate&&(!guestDirectory||!options.createCablePolicy))throw Error('Native ice puzzle requires mounted durable guest host');
+  if(options.mountedScopedNativeAperture&&(!guestDirectory||!options.createCablePolicy||!options.isolatedPreviewGuestCookie||!options.secureGuestCookie))throw Error('Native C aperture requires isolated mounted preview');
   const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:options.secureGuestCookie===true,previewCookie:options.isolatedPreviewGuestCookie===true}):undefined;
   let server:Awaited<ReturnType<typeof createPresenceServer>>;
   let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
@@ -186,6 +188,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
+    ...(options.mountedScopedNativeAperture?{mountedScopedNativeAperture:options.mountedScopedNativeAperture}:{}),
     ...((cablePolicy?.originalTourRail??options.originalTourRail)?{originalTourRail:cablePolicy?.originalTourRail??options.originalTourRail}:{}),
     ...(mountedZodiac?{mountedZodiac}:{}),
     ...(cablePolicy?.skyDreamVisit?{skyDreamVisit:cablePolicy.skyDreamVisit}:{}),

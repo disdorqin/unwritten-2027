@@ -1,6 +1,7 @@
 import {readD19LandingSource,type D19LandingSource} from '../../shared/world-v4/space/d19-landing-source';
 import {readVerifiedD19Threshold} from '../../shared/world-v4/space/d19-threshold-source';
 import {attachD19Threshold,attachD19BerthSupport,readD19BerthRoute} from '../../shared/world-v4/space/d09-expedition-support';
+import {isolatedNativeApertureGrant,selectScopedNativeAperture,mountScopedNativeAperture} from './world/scoped-native-aperture-selection';
 import {shouldPrepareNativeD09,clipD09MobileRetreat} from './network/native-weiyang-motion';
 import { validName } from '../../shared/presence-name';
 import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
@@ -508,13 +509,15 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>mineRockAbort?.abort());
 
     const streamPlanner=new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 });
+    const isolatedMode=legacyFinal?await fetch('/vertical-slice/original-ice-puzzle-mode.json',{signal:AbortSignal.timeout(3000),cache:'no-store'}).then(async r=>r.ok?await r.json():undefined).catch(()=>undefined):undefined;
+    const scopedNativeMode=isolatedMode?.scopedNativeAperture==='river'||isolatedMode?.scopedNativeAperture==='city'?isolatedMode.scopedNativeAperture:undefined;
     const loader = new DomainLoader({
       app: host.app,
       planner: streamPlanner,
       support,
       containers,
       visualDependencies:normalMountain||officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
-      worksetBudget:joinedIntake?.budget,
+      worksetBudget:joinedIntake?.budget??(scopedNativeMode?{visualBytes:256*1024*1024,supportBytes:64*1024*1024,predictedBytes:32*1024*1024,predictedChunks:4}:undefined),
       // C's reviewed exact-tavern pin: preserves S and falls back to original V.
       enablePinnedQ2Clusters: !params.has('prepare') && params.get('q2') !== 'off',
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask({...task,run:()=>{
@@ -550,7 +553,7 @@ async function main(): Promise<void> {
     // new PC-only space chunks or their V/S resource dependencies.
     if(!pcSpaceResources)registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(normalMountain)registry=rebindOriginalMiddleStation(retireOriginalCloudTerracePreview(registry));
-    const originalIcePuzzleEnabled=legacyFinal&&await fetch('/vertical-slice/original-ice-puzzle-mode.json',{signal:AbortSignal.timeout(3000),cache:'no-store'}).then(async r=>r.ok&&(await r.json())?.enabled===true).catch(()=>false);
+    const originalIcePuzzleEnabled=legacyFinal&&isolatedMode?.enabled===true;
     if(legacyFinal){const mirror=selectOriginalMirrorTown(registry,originalIcePuzzleEnabled),core=appendOriginalIcePalaceCore(mirror.registry,originalIcePuzzleEnabled);registry=core.registry;for(const [uri,pins] of [...mirror.visualDependencies,...core.visualDependencies])activeVisualDependencies.set(uri,pins);}
     if(legacyFinal)registry=includeMirrorIceEdge(registry);
     // Operator-selected formal candidate, not a query-parameter travel bypass.
@@ -1003,9 +1006,20 @@ async function main(): Promise<void> {
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);depthIndexed.add(firstDepthLink);depthIndexed.add(secondDepthLink);
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原地下连接廊未就绪：'+String(e));});
-    const tryWarriorCity=mountainIntakeGate(()=>loadOriginalWarriorCity(mountainAbort.signal),selection=>{
+    let activeScopedNative:{group:'river'|'city';generation:number;openVisualSha256:string;mount:Awaited<ReturnType<typeof mountScopedNativeAperture>>;serial:number}|undefined;
+    async function selectIsolatedNative(group:'river'|'city',selection:Awaited<ReturnType<typeof loadOriginalWarriorCity>>){
+      const offer=presence.scopedNativeApertureOffer;
+      if(scopedNativeMode!==group||offer?.group!==group)return {ordinary:selection};
+      const prepared=await selectScopedNativeAperture({grant:isolatedNativeApertureGrant(group,offer.principalId,offer.generation),original:selection,signal:mountainAbort.signal});
+      if(prepared.openV.sha256!==offer.openVisualSha256)throw Error('isolated native host/client source mismatch');
+      const mount=await mountScopedNativeAperture({app:host.app,loader,support,containers,prepared,signal:mountainAbort.signal,retirementAllowed:()=>false});
+      if(!mount.ready())throw Error('isolated native owner readiness missing');
+      activeScopedNative={group,generation:offer.generation,openVisualSha256:offer.openVisualSha256,mount,serial:-1};
+      return {};
+    }
+    const tryWarriorCity=mountainIntakeGate(async()=>selectIsolatedNative('city',await loadOriginalWarriorCity(mountainAbort.signal)),selection=>{
       if(mountainAbort.signal.aborted)return;
-      loader.indexVerifiedSelection(selection);depthIndexed.add(cityDomain);
+      if(selection.ordinary)loader.indexVerifiedSelection(selection.ordinary);depthIndexed.add(cityDomain);
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原武士城未就绪：'+String(e));});
     const tryPalace=mountainIntakeGate(()=>loadOriginalPalace(mountainAbort.signal,()=>presence.currentDomain===originalPalaceDomain?presence.undergroundDeepGameplay:undefined),selection=>{
       if(mountainAbort.signal.aborted)return;
@@ -1221,9 +1235,9 @@ async function main(): Promise<void> {
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);loader.indexVerifiedSelection(originalFerrySelection());installedRiverBanks=selection.sourceGridSurfaces;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原暗河岸未就绪：'+String(e));});
-    const tryRiverCenter=mountainIntakeGate(()=>loadOriginalRiverCenter(mountainAbort.signal,installedRiverBanks!,()=>presence.undergroundRiverWater),selection=>{
+    const tryRiverCenter=mountainIntakeGate(async()=>selectIsolatedNative('river',await loadOriginalRiverCenter(mountainAbort.signal,installedRiverBanks!,()=>presence.undergroundRiverWater)),selection=>{
       if(mountainAbort.signal.aborted)return;
-      loader.indexVerifiedSelection(selection);
+      if(selection.ordinary)loader.indexVerifiedSelection(selection.ordinary);
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原暗河中心未就绪：'+String(e));});
     const tryFirstBed=mountainIntakeGate(()=>loadOriginalFirstBed(mountainAbort.signal),selection=>{
       if(mountainAbort.signal.aborted)return;
@@ -2733,6 +2747,8 @@ async function main(): Promise<void> {
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===secondShaftDomain||depthRouteActive())){
         void tryDepthCorridors(performance.now());void tryWarriorCity(performance.now());
       }
+      if(activeScopedNative&&activeScopedNative.serial!==presence.scopedNativeApertureSerial&&activeScopedNative.mount.ready()&&
+        presence.reportScopedNativeApertureReady(activeScopedNative.group,activeScopedNative.generation,activeScopedNative.openVisualSha256))activeScopedNative.serial=presence.scopedNativeApertureSerial;
       const forgeRoot=loader.getSlot(originalWarriorCityChunk)?.mounted?.roots.find(r=>r.name===originalWarriorForgeRoot);
       syncOriginalWarriorForgeArt(forgeRoot,presence.currentDomain===cityDomain?presence.undergroundDeepGameplay?.forge?.heat:undefined);
       if(normalMountain&&!mountainAbort.signal.aborted&&depthRouteActive())void tryPalace(performance.now());

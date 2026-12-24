@@ -222,6 +222,14 @@ export class FormalPresenceClient {
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
   private readonly nativeWeiyangMotion=createNativeWeiyangMotionEnvelope();
+  private scopedNativeOffer?:Readonly<{group:'river'|'city';principalId:string;generation:number;openVisualSha256:string}>;
+  private scopedNativeSerial=0;
+  get scopedNativeApertureOffer(){return this.haveId&&this.guestHandshake.mode()==='persistent'?this.scopedNativeOffer:undefined;}
+  get scopedNativeApertureSerial(){return this.scopedNativeSerial;}
+  reportScopedNativeApertureReady(group:'river'|'city',generation:number,openVisualSha256:string){
+    const offer=this.scopedNativeApertureOffer;if(!offer||offer.group!==group||offer.generation!==generation||offer.openVisualSha256!==openVisualSha256)return false;
+    const sent=this.sendEvent(JSON.stringify({type:'event',kind:'scoped-native-aperture-ready',group,generation,openVisualSha256}));if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);return sent;
+  }
   private nativeIcePuzzleSupported=false;
   private icePuzzleState?:{state:IcePuzzleState;version:number;receivedAt:number;revision:number};
   get icePuzzleView(){const v=this.icePuzzleState;return this.nativeIcePuzzleSupported&&this.haveId&&this.domain==='town'&&this.guestHandshake.mode()==='persistent'&&v?.revision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=2000?v.state:undefined;}
@@ -793,7 +801,7 @@ export class FormalPresenceClient {
     this.socket = undefined;
     this.socketJoined = false;
     this.haveId = false;
-    this.icePalaceRites.join(false);this.nativeIcePuzzleSupported=false;this.icePuzzleState=undefined;
+    this.scopedNativeOffer=undefined;this.icePalaceRites.join(false);this.nativeIcePuzzleSupported=false;this.icePuzzleState=undefined;
     this.candidateMotion=false;
     this.selfId = null;
     this.joinedName = undefined;
@@ -1160,6 +1168,9 @@ export class FormalPresenceClient {
     this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',message.persistentGuest===true&&this.domain==='town'&&message.originalTourRiding===true);
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
+    const scoped=message.scopedNativeAperture as {group?:unknown;principalId?:unknown;generation?:unknown;openVisualSha256?:unknown}|undefined;
+    this.scopedNativeOffer=message.persistentGuest===true&&scoped&&(scoped.group==='river'||scoped.group==='city')&&typeof scoped.principalId==='string'&&/^[a-f0-9]{32}$/.test(scoped.principalId)&&typeof scoped.generation==='number'&&Number.isSafeInteger(scoped.generation)&&scoped.generation>0&&typeof scoped.openVisualSha256==='string'&&/^[a-f0-9]{64}$/.test(scoped.openVisualSha256)?Object.freeze({group:scoped.group,principalId:scoped.principalId,generation:scoped.generation,openVisualSha256:scoped.openVisualSha256}):undefined;
+    this.scopedNativeSerial++;
     this.icePalaceRites.join(message.persistentGuest===true&&message.icePalaceRites===true);this.nativeIcePuzzleSupported=message.persistentGuest===true&&message.nativeIcePuzzleSupported===true;this.icePuzzleState=undefined;
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
     this.environment.join(message);
