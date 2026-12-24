@@ -1518,7 +1518,7 @@ async function main(): Promise<void> {
       const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
         loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='story'&&id==='goat'&&xiaoweiStory.ready(point)||kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point,kind==='drop'),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
+        (point,id,kind)=>(kind==='story'&&id==='goat'&&xiaoweiStory.ready(point)||kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig'||id==='snake'||id==='horse'||id==='rooster'||id==='dog')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point,kind==='drop'),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
       if(!offer)return;
@@ -2726,7 +2726,11 @@ async function main(): Promise<void> {
       });
       const originalStarSource=streamedDomain==='summit'&&originalSummitLodge.furnishingsMounted()?'pig':
         streamedDomain==='mountain'&&originalCloudTerrace.mounted('mountain')?'dragon':
-        streamedDomain==='town'&&loader.getSlot('north-ridge')?.mounted?.roots.some(r=>r.name==='uw.mountain.north-ridge.middle-station.01.i01')?'rabbit':undefined;
+        streamedDomain==='town'&&loader.getSlot('north-ridge')?.mounted?.roots.some(r=>r.name==='uw.mountain.north-ridge.middle-station.01.i01')?'rabbit':
+        streamedDomain==='west'&&zodiacView?.sites.some(site=>site.id==='snake'&&zodiacDropReady(site.stand))?'snake':
+        streamedDomain==='underground/mine'&&loader.getSlot('original-lower-return-mine-cut')?.mounted?.roots.some(r=>r.name===originalMineCutRoot)?'horse':
+        streamedDomain===cityDomain&&loader.getSlot(originalWarriorCityChunk)?.mounted?.roots.some(r=>r.findByName('town-c2-r30-rooster/cold-granite'))?'rooster':
+        streamedDomain===originalPalaceDomain&&loader.getSlot(originalPalaceChunk)?.mounted?.roots.some(r=>r.findByName('vault-guardian'))?'dog':undefined;
       zodiacDrops.sync(zodiacView,zodiacDropReady,originalStarSource,p=>zodiacDropReady(p,true));
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);

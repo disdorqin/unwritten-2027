@@ -12,7 +12,7 @@ import {createMountedZodiacRuntime} from '../../src/presence/mounted-zodiac-runt
 import type {ZodiacStarStoneSave} from '../../src/shared/zodiac-star-stones';
 import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {createZodiacActivityBridge,findZodiacAction,parseZodiacView} from '../../src/client/engine/network/zodiac-activity-bridge';
-import {originalDragonOrigin,originalDragonStand,originalRabbitStand,originalPigBed,originalPigStand,originalSharedOrigin} from '../../src/client/engine/interaction/zodiac-drop-visual';
+import {originalDragonOrigin,originalDragonStand,originalRabbitStand,originalPigBed,originalPigStand,originalSharedOrigin,originalDeepSharedSites} from '../../src/client/engine/interaction/zodiac-drop-visual';
 const foot={east:223,north:180,height:12,yaw:0},p={...foot,layer:'town'},ring={...p,east:224};
 const raw={domainId:'town',domainRevision:0,ringCount:0,ring,carried:[],sites:[],stones:[{id:'ox',revision:2,phase:'dropped',dropPosition:{area:'town',...foot},pickupLockedUntilMs:100}]};
 test('original zodiac wire: scope, revision, time, unique action, and explicit mounted source gate',()=>{
@@ -126,4 +126,22 @@ test('original Node zodiac runtime: actual persistent WS pickup, drop on disconn
   assert.equal(saved?.stones.find(s=>s.id==='ox')?.phase,'in-ring');
   console.log('D_ZODIAC_REAL '+JSON.stringify({ws:true,poll:true,pickup:true,disconnectDrop:true,lockRejected:true,repickup:true,deposit:true,ringCount:1,fixtureGeometry:true}));
  }finally{for(const c of clients)c.close();for(const s of sockets)s.terminate();await server.close();await rm(dir,{recursive:true,force:true})}
+});
+
+test('four native shared stone bridges retain exact original surveyed sites and require ready V/S',()=>{
+ for(const id of ['snake','horse','rooster','dog'] as const){
+  const pin=originalDeepSharedSites[id],{layer:area,...point}=pin.origin;
+  const site={id,origin:pin.origin,stand:pin.stand,verb:'原有星石互动',available:true,authoredArt:false,reach:pin.reach,steps:pin.steps,prepared:0};
+  const raw={domainId:area,domainRevision:7,ringCount:0,ring,carried:[],sites:[site],stones:[{id,revision:1,phase:'origin',origin:{area,...point}}]};
+  const parse=(v:unknown)=>parseZodiacView(v,area,7);
+  const view=parse(raw)!;
+  assert.deepEqual(originalSharedOrigin(view,id),pin.origin);
+  assert.equal(originalSharedOrigin(parse({...raw,sites:[{...site,stand:{...pin.stand,east:pin.stand.east+.01}}]}),id),undefined);
+  assert.equal(originalSharedOrigin(parse({...raw,sites:[{...site,available:false}]}),id),undefined);
+  assert.equal(originalSharedOrigin(parse({...raw,sites:[{...site,authoredArt:true}]}),id),undefined);
+  assert.equal(findZodiacAction(view,pin.stand,()=>false,0),undefined);
+  assert.deepEqual(findZodiacAction(view,pin.stand,(_,stone,kind)=>stone===id&&kind==='site',0)?.intent,{action:pin.steps?'prepare':'pickup',id,revision:1});
+  const prepared=parse({...raw,sites:[{...site,prepared:pin.steps}]})!;
+  assert.deepEqual(findZodiacAction(prepared,pin.stand,(_,stone,kind)=>stone===id&&kind==='site',0)?.intent,{action:'pickup',id,revision:1});
+ }
 });

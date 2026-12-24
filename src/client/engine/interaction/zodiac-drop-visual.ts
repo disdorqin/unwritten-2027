@@ -7,10 +7,25 @@ export const originalDragonStand={layer:'mountain',east:324,north:655,height:347
 export const originalRabbitStand={layer:'town',east:444.2,north:522.4,height:140} as const;
 export const originalPigStand={layer:'summit',east:357.53,north:1691.55,height:800} as const;
 export const originalPigBed={layer:'summit',east:358.15,north:1685.4,height:800} as const;
+// Exact readback from the original mounted cable/deep policy. These are
+// shared actors placed on the original scene's surveyed sockets, not local
+// inventory, admission or synthesized floor. The plinth/guardian itself
+// need not be a walkable foot point.
+export const originalSnakeStand={layer:'west',east:-121.34461344697452,north:180.34830762643276,height:-24.222694396972656} as const;
+export const originalHorseStand={layer:'underground/mine',east:-77.93500981074567,north:183.82418308317946,height:-91} as const;
+export const originalRoosterStand={layer:'underground/warrior-city',east:422.30745755601964,north:56.475110283999776,height:-165} as const;
+export const originalDogStand={layer:'underground/palace',east:729.7958509961878,north:-1.3283524114504672,height:-190} as const;
+export const originalDeepSharedSites={
+ snake:{stand:originalSnakeStand,origin:{...originalSnakeStand,east:-122.64461344697452},steps:0,reach:1,bed:undefined,standOnly:false},
+ horse:{stand:originalHorseStand,origin:{...originalHorseStand,east:-77.36839059384275,north:184.57347786031082},steps:1,reach:1,bed:undefined,standOnly:true},
+ rooster:{stand:originalRoosterStand,origin:{...originalRoosterStand,east:422.07040975200584,north:55.34980661893322},steps:1,reach:1,bed:undefined,standOnly:true},
+ dog:{stand:originalDogStand,origin:{...originalDogStand,east:730.1009212135274,north:.11986447924388344},steps:1,reach:.55,bed:undefined,standOnly:true},
+} as const;
 const originalSites={
- dragon:{stand:originalDragonStand,origin:{...originalDragonStand,east:originalDragonStand.east+.65},steps:0,reach:1,bed:undefined},
- rabbit:{stand:originalRabbitStand,origin:{...originalRabbitStand,east:originalRabbitStand.east+.65},steps:1,reach:1,bed:undefined},
- pig:{stand:originalPigStand,origin:{...originalPigStand,north:1692.42},steps:1,reach:.65,bed:originalPigBed},
+ ...originalDeepSharedSites,
+ dragon:{stand:originalDragonStand,origin:{...originalDragonStand,east:originalDragonStand.east+.65},steps:0,reach:1,bed:undefined,standOnly:false},
+ rabbit:{stand:originalRabbitStand,origin:{...originalRabbitStand,east:originalRabbitStand.east+.65},steps:1,reach:1,bed:undefined,standOnly:false},
+ pig:{stand:originalPigStand,origin:{...originalPigStand,north:1692.42},steps:1,reach:.65,bed:originalPigBed,standOnly:false},
 } as const;
 type SharedOrigin=keyof typeof originalSites;
 const samePoint=(a:StarStoneLocation,b:StarStoneLocation)=>
@@ -43,7 +58,7 @@ export function createZodiacDropVisual(app:Application){
   const pin=source?originalSites[source]:undefined;
   // The pig stone sits in the stove; only its surveyed bed and pickup
   // stands must support a foot. Never certify the decorated stove itself.
-  const originalMounted=pin&&origin&&ready(pin.stand)&&ready(pin.bed??origin);
+  const originalMounted=pin&&origin&&ready(pin.stand)&&(pin.standOnly||ready(pin.bed??origin));
   if(originMarker&&(!originalMounted||originMarker.id!==source)){originMarker.node.destroy();originMarker=undefined;}
   if(source&&origin&&originalMounted&&!originMarker){
    const node=new Entity('original-zodiac-'+source+'-stone');
