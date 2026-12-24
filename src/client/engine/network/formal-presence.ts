@@ -228,6 +228,8 @@ export class FormalPresenceClient {
   }
   private nativeD07Supported=false;
   private nativeD09FleetSupported=false;
+  private d09FleetJoinSerial=0;
+  get nativeD09FleetJoinSerial(){return this.d09FleetJoinSerial;}
   private d09FleetView?:{packet:D09FleetPacket;version:number;receivedAt:number};
   private nativeD09ExpeditionSupported=false;
   private d09ExpeditionView?:{packet:D09ExpeditionPacket;version:number;receivedAt:number};
@@ -918,7 +920,7 @@ export class FormalPresenceClient {
       const packet=readD09FleetPacket(message.state),version=message.version,prior=this.d09FleetView;
       if(!packet||packet.domainRevision!==this.domainRevision||typeof version!=='number'||!Number.isSafeInteger(version)||version<0)return;
       if(prior?.packet.domainRevision===this.domainRevision&&(version<=prior.version||packet.epoch<prior.packet.epoch||packet.epoch===prior.packet.epoch&&
-        (prior.packet.ship!==packet.ship||prior.packet.gate&&packet.gate&&(packet.gate.revision<prior.packet.gate.revision||packet.gate.revision===prior.packet.gate.revision&&(packet.gate.step!==prior.packet.gate.step||packet.gate.phase!==prior.packet.gate.phase)))))return;
+        (prior.packet.ship!==packet.ship||prior.packet.ready&&!packet.ready||prior.packet.gate&&packet.gate&&(packet.gate.revision<prior.packet.gate.revision||packet.gate.revision===prior.packet.gate.revision&&(packet.gate.step!==prior.packet.gate.step||packet.gate.phase!==prior.packet.gate.phase)))))return;
       this.d09FleetView={packet,version,receivedAt:this.now()};return;
     }
     if(message.type==='event'&&message.kind==='d09-expedition-runtime'){
@@ -1108,7 +1110,7 @@ export class FormalPresenceClient {
       [missionConsole.east,missionConsole.north,missionConsole.height].every(v=>typeof v==='number'&&Number.isFinite(v))
       ?{east:missionConsole.east as number,north:missionConsole.north as number,height:missionConsole.height as number}:undefined;
     if(this.spaceMission.locked())this.publishReady=false;
-    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;this.nativeD07ServiceSupported=message.persistentGuest===true&&message.nativeD07ServiceCandidateSupported===true;this.d07ServiceView=undefined;this.nativeD09ExpeditionSupported=message.persistentGuest===true&&message.nativeD09ExpeditionCandidateSupported===true;this.d09ExpeditionView=undefined;this.nativeD09FleetSupported=message.persistentGuest===true&&message.nativeD09FleetCandidateSupported===true;this.d09FleetView=undefined;
+    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;this.nativeD07ServiceSupported=message.persistentGuest===true&&message.nativeD07ServiceCandidateSupported===true;this.d07ServiceView=undefined;this.nativeD09ExpeditionSupported=message.persistentGuest===true&&message.nativeD09ExpeditionCandidateSupported===true;this.d09ExpeditionView=undefined;this.nativeD09FleetSupported=message.persistentGuest===true&&message.nativeD09FleetCandidateSupported===true;this.d09FleetView=undefined;this.d09FleetJoinSerial++;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;

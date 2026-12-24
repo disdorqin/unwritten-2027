@@ -37,16 +37,21 @@ export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D
 }
 type Root={setLocalPosition(x:number,y:number,z:number):unknown;setLocalRotation(x:number,y:number,z:number,w:number):unknown};
 export function createD09ShipPresentation(ship:D09Ship,find:(id:string)=>Root|undefined,revision:number){
- let step=0,serial=-1,last:Root|undefined;
- return {step:()=>last&&last===find(d09NativeShipLeaf(ship))?step:0,revision:()=>serial,
+ let step=0,serial=-1,last:Root|undefined,suspended=false,suspendedRoot:Root|undefined;
+ const pose=(root:Root,n:number)=>{const t=d09HatchPose(ship,n).leaf;root.setLocalPosition(...enToRender([...t.position]));root.setLocalRotation(...quatToRender([0,0,Math.sin(t.yaw/2),Math.cos(t.yaw/2)]));};
+ return {step:()=>!suspended&&last&&last===find(d09NativeShipLeaf(ship))?step:0,revision:()=>serial,
+  suspend(){
+   const root=find(d09NativeShipLeaf(ship));suspended=true;if(!root||root===suspendedRoot)return;
+   try{pose(root,0);suspendedRoot=root;}catch{/* collision remains closed */}
+  },
   apply(raw:unknown){
    const packet=readD09ShipPacket(raw,ship);if(!packet||packet.domainRevision!==revision||packet.revision<serial)return false;
    const n=packet.step,r=packet.revision;
    if(r===serial&&n!==step)return false;
    const root=find(d09NativeShipLeaf(ship));if(!root)return false;
-   if(root===last&&r===serial)return true;
-   try{const t=d09HatchPose(ship,n).leaf;root.setLocalPosition(...enToRender([...t.position]));root.setLocalRotation(...quatToRender([0,0,Math.sin(t.yaw/2),Math.cos(t.yaw/2)]));}
+   if(root===last&&r===serial&&!suspended)return true;
+   try{pose(root,n);}
    catch{return false;}
-   last=root;step=n;serial=r;return true;
+   last=root;step=n;serial=r;suspended=false;suspendedRoot=undefined;return true;
   }};
 }

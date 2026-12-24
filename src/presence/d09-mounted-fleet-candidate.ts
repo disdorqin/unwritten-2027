@@ -139,6 +139,19 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   if(!branch(a)&&branch(b)&&!forward(p.c,p.l.ship))return false;
   return p.l.runtime!.permitsStep(id,revision,a,b);
  }
+ /** Original D19 cockpit approach is a standing foot, not a seated
+  * state. Only the actual selected forward visitor and closed hatch may
+  * offer X01's separate authoritative seat action. Read-only, no CAS. */
+ function cockpitReady(id:string,revision:number){
+  const p=eligibleLease(id,revision);
+  if(!p||p.l.ship!=='expedition'||p.l.recover||!forward(p.c,'expedition'))return;
+  const cp=host.durableReturnFoot(id),saved=cp?.foot,gate=p.l.runtime!.snapshot(),f=p.c.foot;
+  if(cp?.domain!==p.c.domain||cp.revision!==revision||!saved||!inside(saved,'expedition')||
+     !gate||gate.phase!=='closed'||gate.step!==0||!p.l.runtime!.geometry.stand(saved))return;
+  const seat=p.l.source?.route.at(-1);if(!seat||Math.abs(seat[0]-274.92)>1e-8||Math.abs(seat[1]-448.53)>1e-8)return;
+  const stand=p.l.runtime!.geometry.stand(f);if(!stand||Math.hypot(f.east-seat[0],f.north-seat[1])>.18||Math.abs(stand.height-f.height)>.025)return;
+  return {ship:'expedition' as const,epoch:p.l.epoch,domainRevision:revision,foot:{...f}};
+ }
  function action(id:string,revision:number,raw:unknown){
   const q=readD09FleetIntent(raw),p=eligibleLease(id,revision);
   if(!q||!p||q.ship!==p.l.ship||q.epoch!==p.l.epoch)return false;
@@ -167,5 +180,5 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   if(!current&&!loading)for(const id of ids){begin(id);if(current)break;}
  }
  function disconnect(id:string){if(current?.owner===id)current.holdUntil=-Infinity;current?.runtime?.disconnect(id);}
- return {geometry:{stand,step},packet,action,permitsStep,tick,disconnect,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
+ return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,tick,disconnect,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
 }

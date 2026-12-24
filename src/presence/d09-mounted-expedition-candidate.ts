@@ -67,9 +67,24 @@ export function createMountedD09ExpeditionCandidate(v:D09ExpeditionVerified,h:D0
   const crossed=from.north<=plane&&to.north>plane||from.north>=plane&&to.north<plane;
   return !crossed||r.canTraverse(id,revision,'expedition',to.north>from.north?'in':'out');
  }
+ /** Same read-only standing-foot port as fleet, for isolated single
+  * expedition candidate. X01 owns the separate actual seat action. */
+ function cockpitReady(id:string,revision:number){
+  const c=host.context(id),now=host.now(),gate=r.snapshot('expedition'),cp=host.durableReturnFoot?.(id),saved=cp?.foot;
+  if(!host.mounted()||!c||c.principal!==id||c.domain!=='weiyang-hub'||c.revision!==revision||!c.grounded||
+     !Number.isFinite(c.acceptedAt)||now<c.acceptedAt||now-c.acceptedAt>2000||!host.originalDockAllowed(c)||
+     !gate||gate.phase!=='closed'||gate.step!==0||cp?.domain!==c.domain||cp.revision!==revision||!saved||saved.north<plane+.28||
+     !d09ExpeditionRegion(v,saved)||!geometry.stand(saved))return;
+  for(const proof of [host.sealedCanonical(id,revision),host.sealedService(c)])if(!proof||proof.principal!==id||proof.domainRevision!==revision||
+     !Number.isSafeInteger(proof.sealedRevision)||proof.sealedRevision<0)return;
+  const seat=v.route.at(-1),f=c.foot,stand=geometry.stand(f);
+  if(!seat||Math.abs(seat[0]-274.92)>1e-8||Math.abs(seat[1]-448.53)>1e-8||!stand||
+     Math.hypot(f.east-seat[0],f.north-seat[1])>.18||Math.abs(stand.height-f.height)>.025)return;
+  return {ship:'expedition' as const,epoch:0,domainRevision:revision,foot:{...f}};
+ }
  function packet(id:string,revision:number){
   const c=host.context(id),s=r.snapshot('expedition');if(!host.mounted()||!c||c.revision!==revision||!s)return;
   return {domain:'weiyang-hub' as const,domainRevision:revision,ship:'expedition' as const,...s,offer:r.offer(id,revision,'expedition')??null,actuating:r.actuating(id,revision,'expedition')};
  }
- return {geometry,packet,action:(id:string,rev:number,intent:unknown)=>r.action(id,rev,intent),tick:()=>r.tick('expedition'),disconnect:r.disconnect,permitsStep,snapshot:()=>r.snapshot('expedition')};
+ return {geometry,packet,cockpitReady,action:(id:string,rev:number,intent:unknown)=>r.action(id,rev,intent),tick:()=>r.tick('expedition'),disconnect:r.disconnect,permitsStep,snapshot:()=>r.snapshot('expedition')};
 }

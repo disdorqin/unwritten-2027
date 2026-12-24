@@ -821,4 +821,23 @@ test('D07 stationary heartbeat is one per second only for the private active act
   send({...packet,revision:3,left:3,actuating:true},3);advance(1);assert.equal(count(),initial+2);
   send({...packet,revision:4,left:20,right:20,phase:'open'},4);advance(20);assert.equal(count(),initial+2,'only active owner refreshes');
  }finally{h.client.close();}
+});test('D09 fleet epoch and join serial reject regressions before an authorized press',async()=>{
+ const h=harness({knownDomains:new Set(['weiyang-hub'])});h.client.connect();await new Promise(r=>setTimeout(r,10));
+ const join=()=>selfJoin({worldDomain:'weiyang-hub',worldRevision:7,nativeD07CandidateSupported:true,nativeD07ServiceCandidateSupported:true,nativeD09FleetCandidateSupported:true});
+ const event=(p:unknown,version:number)=>h.socket.deliver(JSON.stringify({type:'event',kind:'d09-fleet-runtime',state:p,version}));
+ const base={domain:'weiyang-hub',domainRevision:7,epoch:5,ship:'expedition',pending:true,ready:false,gate:null};
+ const ready={...base,pending:false,ready:true,gate:{domain:'weiyang-hub',domainRevision:7,ship:'expedition',phase:'closed',step:0,revision:12,offer:'open',actuating:false}};
+ try{
+  h.socket.deliver(join());const serial=h.client.nativeD09FleetJoinSerial;
+  event(base,1);assert(h.client.d09Fleet?.pending);event(ready,2);assert(h.client.d09Fleet?.ready);
+  event(base,3);assert(h.client.d09Fleet?.ready,'same-epoch readiness cannot regress even with larger packet version');
+  event({...ready,epoch:4},4);assert.equal(h.client.d09Fleet?.epoch,5);
+  event({...ready,ship:'escort',gate:{...ready.gate,ship:'escort'}},5);assert.equal(h.client.d09Fleet?.ship,'expedition');
+  event({...ready,gate:{...ready.gate,revision:11}},6);assert.equal(h.client.d09Fleet?.gate?.revision,12);
+  h.client.sample(true,274,434.12,-5.93,0);
+  assert(!h.client.requestD09Fleet({ship:'expedition',epoch:4,action:'open',expectedRevision:12}));
+  assert(h.client.requestD09Fleet({ship:'expedition',epoch:5,action:'open',expectedRevision:12}));
+  h.socket.deliver(join());assert(h.client.nativeD09FleetJoinSerial>serial);const view=()=>h.client.d09Fleet;assert(!view());
+  event({...ready,epoch:1,gate:{...ready.gate,revision:0}},1);assert.equal(view()?.epoch,1);assert.equal(view()?.gate?.revision,0);
+ }finally{h.client.close();}
 });

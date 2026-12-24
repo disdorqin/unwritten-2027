@@ -1086,8 +1086,8 @@ async function main(): Promise<void> {
     e=>{if(!mountainAbort.signal.aborted){if(pcSpaceResources)say(state,'远征舰舱室资源未就绪：'+String(e));else failD09Mobile(d09AttemptRevision,e);}});
     // Fleet mode is optional isolated QA. Server accepted port-foot chooses
     // a single near berth; the client cannot choose a ship via the wire.
-    let fleetNear:{ship:D09Ship;epoch:number;domainRevision:number;presentation:ReturnType<typeof createD09ShipPresentation>}|undefined;
-    let fleetLoad:{ship:D09Ship;epoch:number;controller:AbortController}|undefined,fleetRetryAt=0,fleetFailedEpoch:number|undefined;
+    let fleetNear:{ship:D09Ship;epoch:number;domainRevision:number;joinSerial:number;presentation:ReturnType<typeof createD09ShipPresentation>}|undefined;
+    let fleetLoad:{ship:D09Ship;epoch:number;domainRevision:number;joinSerial:number;controller:AbortController}|undefined,fleetRetryAt=0,fleetFailedEpoch:number|undefined,fleetSeenJoin=-1;
     const fleetRoot=(ship:D09Ship,name:string)=>loader.getSlot(d09NativeShipChunk(ship))?.mounted?.roots.find(r=>r.name===name);
     const retireFleetNear=()=>{
       if(!fleetNear)return true;
@@ -1097,22 +1097,36 @@ async function main(): Promise<void> {
       fleetNear=undefined;return true;
     };
     const syncD09Fleet=()=>{
-      const p=presence.d09Fleet;if(!p||!d07ServiceVerified||mountainAbort.signal.aborted)return;
+      const p=presence.d09Fleet,joinSerial=presence.nativeD09FleetJoinSerial;
+      if(fleetSeenJoin!==joinSerial){
+        fleetSeenJoin=joinSerial;fleetFailedEpoch=undefined;fleetRetryAt=0;
+        fleetLoad?.controller.abort();fleetLoad=undefined;fleetNear?.presentation.suspend();
+      }
+      if(!p||!d07ServiceVerified||mountainAbort.signal.aborted){fleetNear?.presentation.suspend();return;}
       const ship=p.ship;
       if(!ship||fleetFailedEpoch!==p.epoch||Math.abs(sim.pose.east-(d09HatchPose(ship,0).leaf.position[0]+.85))>5||sim.pose.north<419)fleetFailedEpoch=undefined;
-      if(fleetLoad&&(fleetLoad.ship!==ship||fleetLoad.epoch!==p.epoch)){fleetLoad.controller.abort();fleetLoad=undefined;fleetRetryAt=0;}
-      if(fleetNear&&(fleetNear.ship!==ship||fleetNear.epoch!==p.epoch)&&!retireFleetNear())return;
+      if(fleetLoad&&(fleetLoad.ship!==ship||fleetLoad.epoch!==p.epoch||fleetLoad.domainRevision!==p.domainRevision||fleetLoad.joinSerial!==joinSerial)){fleetLoad.controller.abort();fleetLoad=undefined;fleetRetryAt=0;}
+      if(fleetNear&&(fleetNear.ship!==ship||fleetNear.epoch!==p.epoch||fleetNear.domainRevision!==p.domainRevision||fleetNear.joinSerial!==joinSerial)){
+        fleetNear.presentation.suspend();
+        // Exact same immutable ship after genuine rejoin: rebind its
+        // authority/serial while preserving mounted S beneath the occupant.
+        // Do not accept a pending or different lease's gate state.
+        if(fleetNear.ship===ship&&p.ready&&(fleetNear.joinSerial!==joinSerial||fleetNear.domainRevision!==p.domainRevision)){
+          fleetNear.epoch=p.epoch;fleetNear.domainRevision=p.domainRevision;fleetNear.joinSerial=joinSerial;
+          fleetNear.presentation=createD09ShipPresentation(ship,id=>fleetRoot(ship,id),p.domainRevision);
+        }else if(!retireFleetNear())return;
+      }
       if(fleetNear){
         const slot=loader.getSlot(d09NativeShipChunk(fleetNear.ship));
         if(!slot?.mounted&&(slot?.state==='failed'||slot?.state==='blocked')&&retireFleetNear()){
           fleetFailedEpoch=p.epoch;say(state,'舰船源未就绪，可在原港口安全退回。');return;
         }
-        if(p.gate)fleetNear.presentation.apply(p.gate);return;
+        if(p.ready&&p.gate)fleetNear.presentation.apply(p.gate);else fleetNear.presentation.suspend();return;
       }
       if(!ship||!p.ready||fleetLoad||fleetFailedEpoch===p.epoch||performance.now()<fleetRetryAt)return;
       const center=d09HatchPose(ship,0).leaf.position[0]+.85;
       if(Math.abs(sim.pose.east-center)>5||sim.pose.north<419||sim.pose.north>449)return;
-      const controller=new AbortController(),pending={ship,epoch:p.epoch,controller};
+      const controller=new AbortController(),pending={ship,epoch:p.epoch,domainRevision:p.domainRevision,joinSerial,controller};
       fleetLoad=pending;const abort=()=>controller.abort();mountainAbort.signal.addEventListener('abort',abort,{once:true});
       const read=async(path:string)=>{const url=path.startsWith('/models/')?path:'/__uw4/native-d07-source/'+path;const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error('舰船精确资源 HTTP '+r.status);return r.arrayBuffer();};
       const service=d07ServiceVerified;
@@ -1122,12 +1136,12 @@ async function main(): Promise<void> {
         const v=await readVerifiedD09Ship(ship,read,{yieldControl:async()=>{await new Promise<void>(r=>setTimeout(r,0));controller.signal.throwIfAborted();}});return [v,h] as const;
       })();
       void staged.then(([v,h])=>{
-        const q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==p.domainRevision)return;
-        const presentation=createD09ShipPresentation(ship,id=>fleetRoot(ship,id),q.domainRevision);
+        const q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||presence.nativeD09FleetJoinSerial!==pending.joinSerial||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==pending.domainRevision)return;
+        const near={ship,epoch:q.epoch,domainRevision:q.domainRevision,joinSerial:pending.joinSerial,presentation:createD09ShipPresentation(ship,id=>fleetRoot(ship,id),q.domainRevision)};
         const selection=d09NativeShipSelection(v,h,service,()=>{
-          const live=presence.d09Fleet;return live?.ready&&live.ship===ship&&live.epoch===pending.epoch&&live.gate?.revision===presentation.revision()?presentation.step():0;
+          const live=presence.d09Fleet;return live?.ready&&live.ship===ship&&live.epoch===near.epoch&&live.domainRevision===near.domainRevision&&presence.nativeD09FleetJoinSerial===near.joinSerial&&live.gate?.revision===near.presentation.revision()?near.presentation.step():0;
         },true);
-        loader.indexVerifiedSelection(selection);fleetNear={ship,epoch:q.epoch,domainRevision:q.domainRevision,presentation};
+        loader.indexVerifiedSelection(selection);fleetNear=near;
       }).catch(e=>{if(fleetLoad===pending&&!mountainAbort.signal.aborted){fleetRetryAt=performance.now()+5000;fleetFailedEpoch=p.epoch;say(state,'舰船资源未就绪，可在港口安全返回：'+String(e));}})
         .finally(()=>{if(timer!==undefined)clearTimeout(timer);mountainAbort.signal.removeEventListener('abort',abort);if(fleetLoad===pending)fleetLoad=undefined;});
     };
@@ -1848,7 +1862,7 @@ async function main(): Promise<void> {
     };
     const d09FleetOffer=()=>{
       const p=presence.d09Fleet,near=fleetNear;
-      if(!near||!p?.ready||p.ship!==near.ship||p.epoch!==near.epoch||p.domainRevision!==near.domainRevision||!p.gate?.offer||
+      if(!near||!p?.ready||p.ship!==near.ship||p.epoch!==near.epoch||p.domainRevision!==near.domainRevision||presence.nativeD09FleetJoinSerial!==near.joinSerial||!p.gate?.offer||
         p.gate.revision!==near.presentation.revision()||!fleetRoot(near.ship,d09NativeShipLeaf(near.ship))||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||
         presence.legacyTransportLocked||coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
       if(!certifiedPortalFoot('weiyang-hub',sim.pose))return;
