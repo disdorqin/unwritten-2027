@@ -25,7 +25,7 @@ type Host=Readonly<{
   * movement or selecting a new ship. No client-supplied presentation foot. */
  acceptedAnchor?:(id:string)=>D07Contact|undefined;
  /** Actual dynamic D19 provider; absent remains closed. */
- dynamicBerth?:D09DynamicResourcePort;prepareD19Selection?:(source:D09ExpeditionVerified)=>Promise<D09ExpeditionVerified>;retireD19Selection?:(source:D09ExpeditionVerified)=>void;dynamicBodies?:()=>readonly D09DynamicBody[]|undefined;
+ dynamicBerth?:D09DynamicResourcePort;prepareD19Selection?:(source:D09ExpeditionVerified)=>Promise<D09ExpeditionVerified>;retireD19Selection?:(source:D09ExpeditionVerified)=>void;retireD19StationaryDeck?:(readBodies:()=>readonly D09DynamicBody[]|undefined)=>boolean;dynamicBodies?:()=>readonly D09DynamicBody[]|undefined;
  /** Prior durable moving/finished berth, including after process restart. */
  expeditionOccupied?:()=>boolean;
  bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined;
@@ -222,6 +222,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:false,ready:true,gate,...(binding?{threshold:binding,...(l.source?.berth?{landing:true}:{})}:{})});
  }
  function tick(ids:readonly string[]){
+  if(host.retireD19StationaryDeck){try{host.retireD19StationaryDeck(()=>host.dynamicBodies?.());}catch{/* incomplete occupancy retains actual static deck */}}
   const l=current;
   if(dynamic.locked())return;
   if(l?.state==='ready'){

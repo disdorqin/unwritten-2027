@@ -4,6 +4,10 @@ import type {D09ExpeditionVerified} from './d09-expedition-support.js';
 import {D19_THRESHOLD_INSTANCE} from './d19-threshold-source.js';
 import type {SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
 export const D19_BOUNDARY = Object.freeze({west:274-9.199999809265137,east:274+9.199999809265137,south:444-17.328001022338867,north:444+12.80665111541748,bottom:-6-2.192000150680542,top:-6+3.259999990463257+434});
+/** Exact revised deck original local GLB AABB from pinned D19 variant,
+ * translated to its stationary berth datum. Only used as conservative
+ * occupancy exclusion, never as a fabricated floor. */
+export const D19_STATIONARY_DECK_BOUNDS=Object.freeze({west:259,east:289,south:424,north:464,bottom:-6-.4399999976158142,top:-6+1.2000000476837158});
 export const D19_LIFT_HEIGHT=434;
 export const D19_LIFT_TICKS=1740;
 export const D19_END_TICK=1800;

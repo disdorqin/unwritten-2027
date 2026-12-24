@@ -4,7 +4,7 @@
 import {randomBytes} from 'node:crypto';
 import type {D07Body} from '../shared/world-v4/space/d07-joint-geometry.js';
 import type {D09ExpeditionVerified} from '../shared/world-v4/space/d09-expedition-support.js';
-import {D19_BOUNDARY,D19_END_TICK,type D19MotionPose} from '../shared/world-v4/space/d09-dynamic-berth-source.js';
+import {D19_BOUNDARY,D19_STATIONARY_DECK_BOUNDS,D19_END_TICK,type D19MotionPose} from '../shared/world-v4/space/d09-dynamic-berth-source.js';
 export type D09ThresholdLease=Readonly<{ship:string;berth:string;generation:number;selectionDigest:string;scope:string;mountAllowed:boolean;candidateOnly:boolean;graph:string;proof:string;visualPin:string;supportPin:string;visualLease:string;supportLease:string}>;
 export type D09BerthReservation=Readonly<{id:string;principal:string;epoch:number;domainRevision:number;selectionDigest:string;visualLease:string;supportLease:string}>;
 export type D09DepartureRecord=Readonly<{principal:string;domainId:string;domainRevision:number;selectionDigest:string;generation:number;physicalBerth?:true;shipId:string}>;
@@ -14,13 +14,18 @@ const valid=(f:Foot)=>[f.east,f.north,f.height].every(Number.isFinite);
 const equal=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 /** Uses conservative whole original swept hull envelope; no floor is invented
  * in it. Used only to reject occupied or crossing motion during reservation. */
-export function d19SweptColumn(a:Foot,b:Foot,radius=.28,bodyHeight=1.8){
+function d19SweptBox(B:typeof D19_BOUNDARY|typeof D19_STATIONARY_DECK_BOUNDS,a:Foot,b:Foot,radius=.28,bodyHeight=1.8){
  if(!valid(a)||!valid(b)||!Number.isFinite(radius)||radius<0||!Number.isFinite(bodyHeight)||bodyHeight<0)return true;
- const B=D19_BOUNDARY,lo=[B.west-radius,B.south-radius,B.bottom-bodyHeight],hi=[B.east+radius,B.north+radius,B.top],A=[a.east,a.north,a.height],C=[b.east,b.north,b.height];
+ const lo=[B.west-radius,B.south-radius,B.bottom-bodyHeight],hi=[B.east+radius,B.north+radius,B.top],A=[a.east,a.north,a.height],C=[b.east,b.north,b.height];
  let enter=0,leave=1;
  for(let i=0;i<3;i++){const q=A[i]!,d=C[i]!-q;if(Math.abs(d)<1e-12){if(q<lo[i]!||q>hi[i]!)return false;continue;}
  const f=(lo[i]!-q)/d,g=(hi[i]!-q)/d;enter=Math.max(enter,Math.min(f,g));leave=Math.min(leave,Math.max(f,g));if(enter>leave)return false;}
  return true;
+}
+export function d19SweptColumn(a:Foot,b:Foot,radius=.28,bodyHeight=1.8){return d19SweptBox(D19_BOUNDARY,a,b,radius,bodyHeight);}
+export function d19SweptDeck(a:Foot,b:Foot,radius=.28,bodyHeight=1.8){return d19SweptBox(D19_STATIONARY_DECK_BOUNDS,a,b,radius,bodyHeight);}
+export function d19DeckVacant(bodies:readonly D09DynamicBody[]|undefined){
+ return !!bodies&&bodies.every(b=>typeof b.principal==='string'&&!!b.principal&&valid(b)&&Number.isFinite(b.radius)&&b.radius>=.28&&Number.isFinite(b.bodyHeight)&&b.bodyHeight>=1.8&&!d19SweptDeck(b,b,b.radius,b.bodyHeight));
 }
 /** Stage owns the real actual V/S and all original deck/gear/fold dependencies.
  * Before CAS it has applied the next pose with rollback; finalization only
@@ -58,7 +63,7 @@ export function createD09DynamicBerth(host:Host){
  const provider=host.provider;
  const clear=(id:string)=>{const bodies=host.bodies?.();return !!bodies&&bodies.filter(b=>b.principal===id).length===1&&
   bodies.every(b=>typeof b.principal==='string'&&!!b.principal&&valid(b)&&Number.isFinite(b.radius)&&b.radius>=.28&&Number.isFinite(b.bodyHeight)&&b.bodyHeight>=1.8&&
-   (b.principal===id?d19SweptColumn(b,b,b.radius,b.bodyHeight):!d19SweptColumn(b,b,b.radius,b.bodyHeight)));};
+   (b.principal===id?d19SweptColumn(b,b,b.radius,b.bodyHeight):!d19SweptColumn(b,b,b.radius,b.bodyHeight)&&!d19SweptDeck(b,b,b.radius,b.bodyHeight)));};
  const ready=(id:string,rev:number,epoch:number,lease:D09ThresholdLease)=>{try{const s=host.selection(id,rev,epoch,lease);return !failed&&!preparing&&!current&&!!provider&&!!s&&s.source.ship==='expedition'&&lease.generation===epoch&&clear(id)&&provider.ready(s.source,lease);}catch{return false;}};
  const matches=(r:D09BerthReservation,p:D19MotionPose,v:D09DynamicResourceView|undefined)=>!!v&&r.id===v.reservationId&&v.tick===p.tick&&r.visualLease===v.visualLease&&r.supportLease===v.supportLease&&equal(v.pose,p);
  const live=(r:D09BerthReservation)=>!failed&&!!current&&equal(r,current.reservation)&&host.lockedSelection(r)&&clear(r.principal);
@@ -89,6 +94,6 @@ export function createD09DynamicBerth(host:Host){
    return transaction(provider.prepareFinish(r,end),r,end,()=>live(r),commit,()=>{host.finish(r);current=undefined;});}catch{failed=true;return false;}finally{preparing=false;}
  }
  return Object.freeze({ready,reserve,advance,finish,locked:()=>!!current||preparing||failed,
-  permitsStep(id:string,a:Foot,b:Foot){return !current&&!preparing&&!failed||id!==current?.reservation.principal&&!d19SweptColumn(a,b);},
+  permitsStep(id:string,a:Foot,b:Foot){return !current&&!preparing&&!failed||id!==current?.reservation.principal&&!d19SweptColumn(a,b)&&!d19SweptDeck(a,b);},
   rejoinReservation:()=>current?.reservation});
 }

@@ -4,10 +4,10 @@
 import {createHash} from 'node:crypto';
 import {SupportIndex,type SupportSurfaceProvider} from '../client/engine/physics/support.js';
 import {d09HatchBlocks,d09HatchPose,isD09Verified,type D09Verified} from '../shared/world-v4/space/d09-hatch-geometry.js';
-import {D19_DOCK_DECK,D19_GEAR,D19_RAMP,d19MovingProvider,d19MovingTransforms,type D19MotionPose,type D19Transform} from '../shared/world-v4/space/d09-dynamic-berth-source.js';
+import {D19_DOCK_DECK,D19_GEAR,D19_RAMP,D19_STATIONARY_DECK_BOUNDS,d19MovingProvider,d19MovingTransforms,type D19MotionPose,type D19Transform} from '../shared/world-v4/space/d09-dynamic-berth-source.js';
 import {D19_LANDING_GEAR_PIN,D19_LANDING_SOURCE_PINS,d19LandingProviders,type D19LandingSource} from '../shared/world-v4/space/d19-landing-source.js';
 import type {D09ExpeditionVerified} from '../shared/world-v4/space/d09-expedition-support.js';
-import type {D09BerthReservation,D09DynamicResourcePort,D09DynamicResourceStage,D09DynamicResourceView,D09ThresholdLease} from './d09-dynamic-berth.js';
+import {d19DeckVacant,type D09DynamicBody,type D09BerthReservation,type D09DynamicResourcePort,type D09DynamicResourceStage,type D09DynamicResourceView,type D09ThresholdLease} from './d09-dynamic-berth.js';
 type Pin=Readonly<{uri:string;bytes:number;sha256:string}>;
 type Encoded=Readonly<{pin:Pin;bytes:ArrayBuffer}>;
 type VisualRoot=Readonly<{id:string;uri:string;transform:D19Transform}>;
@@ -15,10 +15,21 @@ type Mounted=Readonly<{source:D09ExpeditionVerified;encoded:ReadonlyMap<string,E
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const staticKit=(s:SupportSurfaceProvider)=>s.id.startsWith(D19_DOCK_DECK+':')||s.id.startsWith(D19_GEAR+':')||s.id.startsWith(D19_RAMP+':');
 const sha=(b:ArrayBuffer)=>createHash('sha256').update(new Uint8Array(b)).digest('hex');
+/** Independent exact static deck index. Its lifetime is no longer tied to
+ * the moving ship. Absence or malformed occupancy data retains the lease. */
+export function createD19RetainedDeckOwner(landing:D19LandingSource,fold:D19Transform){
+ const providers=d19LandingProviders(landing,0,fold).deck,index=new SupportIndex(),releases:(()=>void)[]=[],B=D19_STATIONARY_DECK_BOUNDS;
+ if(providers.length!==2||providers.some(p=>!p.id.startsWith(D19_DOCK_DECK+':')||p.bounds.west<B.west-1e-6||p.bounds.east>B.east+1e-6||p.bounds.south<B.south-1e-6||p.bounds.north>B.north+1e-6||p.bounds.bottomH<B.bottom-1e-6||p.bounds.topH>B.top+1e-6))throw Error('D19 independent actual deck bounds mismatch');
+ let retired=false;const release=()=>{if(retired)return;retired=true;for(const r of releases.splice(0).reverse())r();};
+ try{for(const p of providers)releases.push(index.registerSurface(p));}catch(e){release();throw e;}
+ return {release,active:()=>!retired&&providers.every(p=>index.hasRegisteredSurface(p)),count:()=>index.diagnostics.analyticSurfaces,
+  retireIfVacant(bodies:readonly D09DynamicBody[]|undefined){if(retired||!d19DeckVacant(bodies))return false;release();return true;},
+  query:(q:Parameters<SupportIndex['query']>[0])=>index.query(q),blocked:(q:Parameters<SupportIndex['bodyBlocked']>[0])=>index.bodyBlocked(q)};
+}
 export function createD09DynamicResourceOwner(options:Readonly<{landing:D19LandingSource;hatch:D09Verified;pose:(tick:number)=>D19MotionPose;readVisual:(uri:string)=>Promise<ArrayBuffer>;visualReady:(lease:D09ThresholdLease,source:D09ExpeditionVerified)=>boolean}>){
  if(!isD09Verified(options.hatch))throw Error('D19 actual closed hatch source missing');
  const {landing}=options;
- let active:Mounted|undefined,preparing=false,finished=false;
+ let active:Mounted|undefined,retainedDeck:ReturnType<typeof createD19RetainedDeckOwner>|undefined,preparing=false,finished=false;
  function hatchProvider(delta:number):SupportSurfaceProvider{
   const p=d09HatchPose('expedition',0),rows=[...options.hatch.mount.map(b=>({b,p:p.mount.position})),...options.hatch.leaf.map(b=>({b,p:p.leaf.position}))];
   return {id:'d19-expedition-hatch:closed',domainId:'weiyang-hub',obstacleOnly:true,bounds:{
@@ -61,21 +72,23 @@ export function createD09DynamicResourceOwner(options:Readonly<{landing:D19Landi
  function retireSelection(source:D09ExpeditionVerified){if(active?.source===source&&!active.reservation&&!preparing){active.release();active=undefined;}}
  const ready=(source:D09ExpeditionVerified,lease:D09ThresholdLease)=>!finished&&!preparing&&active?.source===source&&!active.reservation&&active.pose.tick===0&&mounted(active)&&options.visualReady(lease,source);
  const view=(m:Mounted|undefined,r:D09BerthReservation):D09DynamicResourceView|undefined=>mounted(m)&&same(m!.reservation,r)?{reservationId:r.id,tick:m!.pose.tick,visualLease:r.visualLease,supportLease:r.supportLease,pose:m!.pose}:undefined;
- function replace(next:Mounted,prior:Mounted,finish=false):D09DynamicResourceStage{
+ function replace(next:Mounted,prior:Mounted,deck?:ReturnType<typeof createD19RetainedDeckOwner>):D09DynamicResourceStage{
   active=next;let pending=true;
   return {view:()=>pending&&active===next?view(next,next.reservation!):undefined,
-   rollback(){if(!pending)return;pending=false;if(next.index!==prior.index)next.release();active=prior;},
-   finalize(){if(!pending)return;pending=false;if(next.index!==prior.index)prior.release();if(finish){next.release();active=undefined;finished=true;}}};
+   rollback(){if(!pending)return;pending=false;if(next.index!==prior.index)next.release();deck?.release();active=prior;},
+   finalize(){if(!pending)return;pending=false;if(next.index!==prior.index)prior.release();if(deck){retainedDeck=deck;next.release();active=undefined;finished=true;}}};
  }
  const port:D09DynamicResourcePort={ready,pose:options.pose,
   prepareStart(r,source,lease,p){if(!ready(source,lease)||!active||!same(p,active.pose))return;const old=active;return replace({...old,reservation:r},old);},
   prepareAdvance(r,prior,next){const old=active;if(!old||!view(old,r)||!same(prior,old.pose)||next.tick!==prior.tick+1)return;return replace(build(old.source,old.encoded,next,r),old);},
-  prepareFinish(r,end){const old=active;if(!old||!view(old,r)||end.tick!==1800||end.foldFraction!==0||!same(end,old.pose))return;return replace(old,old,true);},
+  prepareFinish(r,end){const old=active;if(!old||!view(old,r)||end.tick!==1800||end.foldFraction!==0||!same(end,old.pose))return;const deck=createD19RetainedDeckOwner(landing,old.source.berth!.initialFold);return replace(old,old,deck);},
   current:r=>view(active,r)};
  return Object.freeze({...port,prepareSelection,retireSelection,
+  retireStationaryDeckIfVacant(readBodies:()=>readonly D09DynamicBody[]|undefined){if(retainedDeck?.retireIfVacant(readBodies())){retainedDeck=undefined;return true;}return false;},
+  stationaryDeckState:()=>retainedDeck?.active()?{supportCount:retainedDeck.count()}:undefined,
   visualState:()=>active&&mounted(active)?{tick:active.pose.tick,roots:structuredClone(active.roots),sourceCount:active.encoded.size,supportCount:active.index.diagnostics.analyticSurfaces}:undefined,
   // Internal actual source diagnostics for exact server tests; no player input
   // or network grant. On release all staged index registrations are removed.
-  sample:(q:Parameters<SupportIndex['query']>[0])=>active?.index.query(q),blocked:(q:Parameters<SupportIndex['bodyBlocked']>[0])=>active?.index.bodyBlocked(q),
+  sample:(q:Parameters<SupportIndex['query']>[0])=>active?.index.query(q)??retainedDeck?.query(q),blocked:(q:Parameters<SupportIndex['bodyBlocked']>[0])=>active?.index.bodyBlocked(q)??retainedDeck?.blocked(q),
  });
 }
