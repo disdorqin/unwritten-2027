@@ -53,6 +53,17 @@ function poseTable(species:Species){
   return data.frames as Record<string,PoseRow[]>;
  })().catch(e=>{poseCache.delete(species);throw e;});poseCache.set(species,pending);return pending;
 }
+/** The accepted world actor owns its root placement and heading. Original
+ * pose exports contain a zero/identity root row, which is only visibility
+ * when the GLB's actual root is the native instance entity. Descendant
+ * joints still receive their complete original local pose. */
+export function applyOriginalCreaturePhase(entity:Entity,rows:readonly PoseRow[]){
+ for(const [name,p,q,k,visible] of rows){
+  const o=entity.findByName(name) as Entity|undefined;if(!o)continue;
+  if(o!==entity){o.setLocalPosition(...p);o.setLocalRotation(...q);o.setLocalScale(...k);}
+  o.enabled=visible;
+ }
+}
 export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<ContainerRegistry,'load'|'acquire'|'release'|'disposeInstance'>,warn:(e:unknown)=>void){
  const species=meleeSpecies(id),{visual}=assets(species);
  const key={assetId:'original-mine-shared-'+species,uri:visual.uri,contentHash:visual.sha256,byteLength:visual.bytes,verifiedPins:[visual]};
@@ -76,7 +87,7 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
   entity.enabled=true;entity.setPosition(s.east,h,-s.north);previousHeight=h;
   if(old&&Math.hypot(old.east-s.east,old.north-s.north)>.01)entity.setEulerAngles(0,Math.atan2(old.east-s.east,s.north-old.north)*180/Math.PI,0);
   old=s;if(phase===s.phase)return;
-  for(const [name,p,q,k,visible]of poses[s.phase]!){const o=entity.findByName(name) as Entity|undefined;if(o){o.setLocalPosition(...p);o.setLocalRotation(...q);o.setLocalScale(...k);o.enabled=visible;}}
+  applyOriginalCreaturePhase(entity,poses[s.phase]!);
   phase=s.phase;
  }
  // Presentation only. The server still resolves the first actual ray hit.
