@@ -111,9 +111,19 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
   }else{
    await leaveOffice();
    const site=(await readOriginalZodiac(page)).view?.sites.find(x=>x.id===id);expect(site,'live original town site').toBeDefined();
-   await outdoor(site!.stand,townBounds);
-   // Tiger annular path is the actual input helper; no planning through centre.
-   await acquireOriginalStone(page,id,c.walk,c.face);
+   if(id==='tiger'){
+    // Original mirror-lake-sculpture-island.ts: south stairs [-8.8,-7.8]
+    // H+.4, [-7.8,-6.8] H+.8, [-6.8,-6.1] H+1.2 from N207/H10.
+    // Coarse outdoor A* cannot certify an island deck directly from shore.
+    const lake={east:50,north:197.6,height:10};
+    const stairs=[{east:50,north:198.7,height:10.4},{east:50,north:199.7,height:10.8},{east:50,north:200.55,height:11.2}];
+    await outdoor(lake,townBounds);await walkPath(stairs,.10);await c.walk(site!.stand,.08);
+    await acquireOriginalStone(page,id,c.walk,c.face);
+    await c.walk(site!.stand,.12);await walkPath(reverse(stairs),.12);await c.walk(lake,.15);
+   }else{
+    await outdoor(site!.stand,townBounds);
+    await acquireOriginalStone(page,id,c.walk,c.face);
+   }
    await enterOffice();
   }
   return depositOriginalStone(page,id,c.walk,peer);
