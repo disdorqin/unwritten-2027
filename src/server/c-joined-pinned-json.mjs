@@ -9,6 +9,7 @@ const groups=[
  ['city','ec81d971823e351c85f37d0b9a059a5defb257e5b158c991c99f083e166dd253','original-city-aperture-r2','e62adc45e273d4ebff91da7570dc24467f6ffe2c28c72fcbb82481b470b0b525',35101,'underground/warrior-city'],
  ['palace','02465502af6b03ef7df1f36bae04729e49641341dd7cd37b3093f7d149ce8332','original-palace-aperture-r1','1c1ebbc3862c2ca5817b720316a7e3d6db6fab8f37bc542959573727009d9a2a',83219,'underground/palace']
 ];
+export const cJoinedApertureSpecs=Object.freeze(Object.fromEntries(groups.map(([group,envelopeSha256,folder,supportSha256,supportBytes,domainId])=>[group,Object.freeze({group,envelopeSha256,folder,supportSha256,supportBytes,domainId})])));
 export function createCJoinedPinnedJson(root){
  root=realpathSync(root);
  const files=createCFullPinnedJson(root);
