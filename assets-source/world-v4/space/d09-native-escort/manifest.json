@@ -1,0 +1,1196 @@
+{
+  "schema": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null,
+  "sourcePins": {
+    "registry": {
+      "path": "assets-source/world-v4/review-d6-pre/registry-candidate.json",
+      "bytes": 9271792,
+      "sha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16"
+    },
+    "contract": {
+      "path": "assets-source/world-v4/review-d6-pre/d-firstpiece-entry-contract.json",
+      "bytes": 67835,
+      "sha256": "cf26ba4b73557e9c4c60516a28c76cecf8b60334ac942ba64d00195f414c7fa6"
+    },
+    "streaming": {
+      "path": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json",
+      "bytes": 440941,
+      "sha256": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7"
+    },
+    "variant": {
+      "path": "assets-source/world-v4/space/d09-hatch-mount/variant.json",
+      "bytes": 2545,
+      "sha256": "f0abd341f167f63a1eb7178c1bb7d955352101015d3bf40fc0ebc1d3239aa8ed"
+    },
+    "routes": {
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/index.json",
+      "bytes": 16401,
+      "sha256": "cf717034597d55dfd52fcbf8dbcb0641c73cedefc964bc3f0d70fac6444551ad"
+    }
+  },
+  "groups": [
+    "exterior-escort",
+    "corridor-escort",
+    "habitat-escort",
+    "cockpit-escort"
+  ],
+  "placements": [
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-dock-escort",
+      "assetId": "uw.space.fleet-r3.dock-deck",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+        "bytes": 6912,
+        "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-dock-escort.mesh.json",
+        "bytes": 1118,
+        "sha256": "3d2936b87cb78eb5642e7a79d299b93a2890ea875499402f9c758f06b8f8cfc3",
+        "vertices": 16,
+        "triangles": 12,
+        "sourceTriangles": 264,
+        "sourceSha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-escort-cabin-13",
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+        "bytes": 9812,
+        "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-13.mesh.json",
+        "bytes": 3612,
+        "sha256": "4de5ebd350ce7247c35b41ed9058746a7a827cae752bb96331555dd154afae2b",
+        "vertices": 56,
+        "triangles": 28,
+        "sourceTriangles": 136,
+        "sourceSha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+      },
+      "support": false,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-escort-cabin-15",
+      "assetId": "uw.space.fleet-r3.aft-dock-apron",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+        "bytes": 1788,
+        "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-15.mesh.json",
+        "bytes": 855,
+        "sha256": "bdd0a1980971bb3df8479c68a9f7fd0e0fe7d05ea514e28305f61c54986dcdca",
+        "vertices": 8,
+        "triangles": 8,
+        "sourceTriangles": 36,
+        "sourceSha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-escort-cabin-16",
+      "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+        "bytes": 2064,
+        "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-16.mesh.json",
+        "bytes": 2468,
+        "sha256": "97203672534299b8364b875f46c66433861fde8fefff26531251a1f28f031305",
+        "vertices": 32,
+        "triangles": 38,
+        "sourceTriangles": 48,
+        "sourceSha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-escort-cabin-17",
+      "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "transform": {
+        "position": [
+          237.1499999761581,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+        "bytes": 205460,
+        "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+      },
+      "mesh": null,
+      "support": false,
+      "dynamic": true
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-escort-exterior",
+      "assetId": "uw.space.fleet-r3.escort-hull",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+        "bytes": 281424,
+        "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-exterior.mesh.json",
+        "bytes": 386,
+        "sha256": "36ad0f75f380fc7c3c3ab0bdf7bb6315d55311f70e7fa488ea6c7dcb9daa74ff",
+        "vertices": 0,
+        "triangles": 0,
+        "sourceTriangles": 11098,
+        "sourceSha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3"
+      },
+      "support": false,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "port-escort-r4-engine-bank",
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+        "bytes": 153392,
+        "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-r4-engine-bank.mesh.json",
+        "bytes": 397,
+        "sha256": "14dc2e7e95a3b2f6c39f3afdcc49a346427166808d86c7129b079d83dcb24906",
+        "vertices": 0,
+        "triangles": 0,
+        "sourceTriangles": 1056,
+        "sourceSha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071"
+      },
+      "support": false,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-escort",
+      "instanceId": "port-escort-cabin-0",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          446.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-0.mesh.json",
+        "bytes": 813191,
+        "sha256": "59567a19489b3dd7fe49c0584d3256036bf8b5f16162de39a4e8eeb261eae6fa",
+        "vertices": 10530,
+        "triangles": 11810,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-escort",
+      "instanceId": "port-escort-cabin-1",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          445.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-1.mesh.json",
+        "bytes": 589962,
+        "sha256": "baf915f4e615ac7156b99250d0e3b4ac2d5c15e60cf14efc29eb7e8f2ce92d1d",
+        "vertices": 7670,
+        "triangles": 8588,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-escort",
+      "instanceId": "port-escort-cabin-10",
+      "assetId": "uw.alien.shared-r2.bulkhead",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          447.40000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+        "bytes": 145672,
+        "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-10.mesh.json",
+        "bytes": 148667,
+        "sha256": "647c5abd7a8993ac84cadf3f656e0ca727e3ac5410b317fe093ce88111791e12",
+        "vertices": 1956,
+        "triangles": 2273,
+        "sourceTriangles": 4296,
+        "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-escort",
+      "instanceId": "port-escort-cabin-11",
+      "assetId": "uw.alien.shared-r2.bulkhead",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          443.40000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+        "bytes": 145672,
+        "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-11.mesh.json",
+        "bytes": 52875,
+        "sha256": "8e2e319381ad3a75f5e242d1b5ceaea4132beb2ae7e9536291441ec9339845d6",
+        "vertices": 732,
+        "triangles": 724,
+        "sourceTriangles": 4296,
+        "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-escort",
+      "instanceId": "port-escort-cabin-2",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-2.mesh.json",
+        "bytes": 589962,
+        "sha256": "31b394d5f6f6da2603601611804b54a2041c876ff8e59c44e3817db99def02b3",
+        "vertices": 7670,
+        "triangles": 8588,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-escort",
+      "instanceId": "port-escort-cabin-3",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          443.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-3.mesh.json",
+        "bytes": 589962,
+        "sha256": "56c59771e46b5dd51f33c42d4b19a47bccd66943dff99ffbb14b9ebcfa68cfd2",
+        "vertices": 7670,
+        "triangles": 8588,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-14",
+      "assetId": "uw.space.fleet-r3.cabin-props-refit",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+        "bytes": 2191736,
+        "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-14.mesh.json",
+        "bytes": 948813,
+        "sha256": "c8f972ea19c9c8490ba8c263c9d1a9d64f91f9b0b3e58168f484b9bf9c3b91c9",
+        "vertices": 13319,
+        "triangles": 10056,
+        "sourceTriangles": 40850,
+        "sourceSha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-4",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          442.85,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-4.mesh.json",
+        "bytes": 196270,
+        "sha256": "e181b5463077a259d1cd310183688cafd3d31791451047be193c3a66067cb70d",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-5",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          441.75,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-5.mesh.json",
+        "bytes": 196046,
+        "sha256": "d647db55b5363b660ad2956916a1eee06d4f896d728f642ebeb6cf0cdee48d61",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-6",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          440.65000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-6.mesh.json",
+        "bytes": 196202,
+        "sha256": "3531b495838f33c5296aaabb6ea56e6a961403eaa9f66843fcca145dd0b54920",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-7",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          439.55,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-7.mesh.json",
+        "bytes": 196344,
+        "sha256": "3ee6e0c38843272e4b0c083c36442a401eb821b7c3b7a895083b7bae22fb312c",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-8",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          438.45000000000005,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-8.mesh.json",
+        "bytes": 196190,
+        "sha256": "81babae9c2fcda3053649aa39b2588929b94ef986c9eeb6fe10af8de93bbfc89",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-escort",
+      "instanceId": "port-escort-cabin-9",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          437.35,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-9.mesh.json",
+        "bytes": 196270,
+        "sha256": "1103ab6e8bb9f07e90f1d96ba66cbacb7cda32a3e18d0f416a1e87c58266860c",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "cockpit-escort",
+      "instanceId": "port-escort-cabin-12",
+      "assetId": "uw.alien.shared-r2.cockpit-body",
+      "transform": {
+        "position": [
+          237.99999999999997,
+          444,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+        "bytes": 17197596,
+        "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-12.mesh.json",
+        "bytes": 8523489,
+        "sha256": "4d3b84ab4b3e953d3790d81abca215d6150d739d28bc3d44e0cb4bfc93193f70",
+        "vertices": 105507,
+        "triangles": 119172,
+        "sourceTriangles": 491434,
+        "sourceSha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-escort",
+      "instanceId": "d09-escort-mount",
+      "assetId": "uw.space.d09-hatch.mount",
+      "transform": {
+        "position": [
+          237.1499999761581,
+          436.69000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+        "bytes": 2072,
+        "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb"
+      },
+      "mesh": null,
+      "support": false,
+      "dynamic": false
+    }
+  ],
+  "resources": [
+    {
+      "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+      "bytes": 11537,
+      "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524"
+    },
+    {
+      "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+      "bytes": 2072,
+      "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      "bytes": 6912,
+      "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      "bytes": 281424,
+      "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "bytes": 153392,
+      "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "bytes": 1788,
+      "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "bytes": 2064,
+      "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "bytes": 205460,
+      "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "bytes": 2191736,
+      "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "bytes": 145672,
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "bytes": 17197596,
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "bytes": 9812,
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "bytes": 692512,
+      "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "bytes": 641528,
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "bytes": 719530,
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8"
+    }
+  ],
+  "meshes": [
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-dock-escort.mesh.json",
+      "bytes": 1118,
+      "sha256": "3d2936b87cb78eb5642e7a79d299b93a2890ea875499402f9c758f06b8f8cfc3",
+      "vertices": 16,
+      "triangles": 12,
+      "sourceTriangles": 264,
+      "sourceSha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-0.mesh.json",
+      "bytes": 813191,
+      "sha256": "59567a19489b3dd7fe49c0584d3256036bf8b5f16162de39a4e8eeb261eae6fa",
+      "vertices": 10530,
+      "triangles": 11810,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-1.mesh.json",
+      "bytes": 589962,
+      "sha256": "baf915f4e615ac7156b99250d0e3b4ac2d5c15e60cf14efc29eb7e8f2ce92d1d",
+      "vertices": 7670,
+      "triangles": 8588,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-10.mesh.json",
+      "bytes": 148667,
+      "sha256": "647c5abd7a8993ac84cadf3f656e0ca727e3ac5410b317fe093ce88111791e12",
+      "vertices": 1956,
+      "triangles": 2273,
+      "sourceTriangles": 4296,
+      "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-11.mesh.json",
+      "bytes": 52875,
+      "sha256": "8e2e319381ad3a75f5e242d1b5ceaea4132beb2ae7e9536291441ec9339845d6",
+      "vertices": 732,
+      "triangles": 724,
+      "sourceTriangles": 4296,
+      "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-12.mesh.json",
+      "bytes": 8523489,
+      "sha256": "4d3b84ab4b3e953d3790d81abca215d6150d739d28bc3d44e0cb4bfc93193f70",
+      "vertices": 105507,
+      "triangles": 119172,
+      "sourceTriangles": 491434,
+      "sourceSha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-13.mesh.json",
+      "bytes": 3612,
+      "sha256": "4de5ebd350ce7247c35b41ed9058746a7a827cae752bb96331555dd154afae2b",
+      "vertices": 56,
+      "triangles": 28,
+      "sourceTriangles": 136,
+      "sourceSha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-14.mesh.json",
+      "bytes": 948813,
+      "sha256": "c8f972ea19c9c8490ba8c263c9d1a9d64f91f9b0b3e58168f484b9bf9c3b91c9",
+      "vertices": 13319,
+      "triangles": 10056,
+      "sourceTriangles": 40850,
+      "sourceSha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-15.mesh.json",
+      "bytes": 855,
+      "sha256": "bdd0a1980971bb3df8479c68a9f7fd0e0fe7d05ea514e28305f61c54986dcdca",
+      "vertices": 8,
+      "triangles": 8,
+      "sourceTriangles": 36,
+      "sourceSha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-16.mesh.json",
+      "bytes": 2468,
+      "sha256": "97203672534299b8364b875f46c66433861fde8fefff26531251a1f28f031305",
+      "vertices": 32,
+      "triangles": 38,
+      "sourceTriangles": 48,
+      "sourceSha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-2.mesh.json",
+      "bytes": 589962,
+      "sha256": "31b394d5f6f6da2603601611804b54a2041c876ff8e59c44e3817db99def02b3",
+      "vertices": 7670,
+      "triangles": 8588,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-3.mesh.json",
+      "bytes": 589962,
+      "sha256": "56c59771e46b5dd51f33c42d4b19a47bccd66943dff99ffbb14b9ebcfa68cfd2",
+      "vertices": 7670,
+      "triangles": 8588,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-4.mesh.json",
+      "bytes": 196270,
+      "sha256": "e181b5463077a259d1cd310183688cafd3d31791451047be193c3a66067cb70d",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-5.mesh.json",
+      "bytes": 196046,
+      "sha256": "d647db55b5363b660ad2956916a1eee06d4f896d728f642ebeb6cf0cdee48d61",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-6.mesh.json",
+      "bytes": 196202,
+      "sha256": "3531b495838f33c5296aaabb6ea56e6a961403eaa9f66843fcca145dd0b54920",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-7.mesh.json",
+      "bytes": 196344,
+      "sha256": "3ee6e0c38843272e4b0c083c36442a401eb821b7c3b7a895083b7bae22fb312c",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-8.mesh.json",
+      "bytes": 196190,
+      "sha256": "81babae9c2fcda3053649aa39b2588929b94ef986c9eeb6fe10af8de93bbfc89",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-cabin-9.mesh.json",
+      "bytes": 196270,
+      "sha256": "1103ab6e8bb9f07e90f1d96ba66cbacb7cda32a3e18d0f416a1e87c58266860c",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-exterior.mesh.json",
+      "bytes": 386,
+      "sha256": "36ad0f75f380fc7c3c3ab0bdf7bb6315d55311f70e7fa488ea6c7dcb9daa74ff",
+      "vertices": 0,
+      "triangles": 0,
+      "sourceTriangles": 11098,
+      "sourceSha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-escort/port-escort-r4-engine-bank.mesh.json",
+      "bytes": 397,
+      "sha256": "14dc2e7e95a3b2f6c39f3afdcc49a346427166808d86c7129b079d83dcb24906",
+      "vertices": 0,
+      "triangles": 0,
+      "sourceTriangles": 1056,
+      "sourceSha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071"
+    }
+  ],
+  "routeENH": [
+    [
+      256,
+      422,
+      -6
+    ],
+    [
+      238,
+      422,
+      -6
+    ],
+    [
+      238,
+      434.12,
+      -6
+    ],
+    [
+      238,
+      437.6,
+      -6
+    ],
+    [
+      238,
+      448.05,
+      -6
+    ],
+    [
+      238.92000000000002,
+      448.05,
+      -6
+    ],
+    [
+      238.92000000000002,
+      448.53,
+      -6
+    ]
+  ],
+  "approachENH": [
+    238,
+    434.12,
+    -6
+  ],
+  "insideENH": [
+    238,
+    437.6,
+    -6
+  ],
+  "capsuleTube": {
+    "centerRadius": 0.45,
+    "extractionMargin": 1,
+    "minH": -6.35,
+    "maxH": -3.65
+  },
+  "scope": "single escort near group exact source only, original neighbor group remains blocked; no seat, flight or release grant"
+}

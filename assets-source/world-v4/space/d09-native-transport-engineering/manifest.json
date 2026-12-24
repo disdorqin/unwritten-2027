@@ -1,0 +1,1196 @@
+{
+  "schema": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null,
+  "sourcePins": {
+    "registry": {
+      "path": "assets-source/world-v4/review-d6-pre/registry-candidate.json",
+      "bytes": 9271792,
+      "sha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16"
+    },
+    "contract": {
+      "path": "assets-source/world-v4/review-d6-pre/d-firstpiece-entry-contract.json",
+      "bytes": 67835,
+      "sha256": "cf26ba4b73557e9c4c60516a28c76cecf8b60334ac942ba64d00195f414c7fa6"
+    },
+    "streaming": {
+      "path": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json",
+      "bytes": 440941,
+      "sha256": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7"
+    },
+    "variant": {
+      "path": "assets-source/world-v4/space/d09-hatch-mount/variant.json",
+      "bytes": 2545,
+      "sha256": "f0abd341f167f63a1eb7178c1bb7d955352101015d3bf40fc0ebc1d3239aa8ed"
+    },
+    "routes": {
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/index.json",
+      "bytes": 16401,
+      "sha256": "cf717034597d55dfd52fcbf8dbcb0641c73cedefc964bc3f0d70fac6444551ad"
+    }
+  },
+  "groups": [
+    "exterior-transport-engineering",
+    "corridor-transport-engineering",
+    "habitat-transport-engineering",
+    "cockpit-transport-engineering"
+  ],
+  "placements": [
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-dock-transport-engineering",
+      "assetId": "uw.space.fleet-r3.dock-deck",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+        "bytes": 6912,
+        "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-dock-transport-engineering.mesh.json",
+        "bytes": 1189,
+        "sha256": "0acadaee1acb99c1c75e4bf5dd008197d960f034cbc743e08dbda9635b5cea45",
+        "vertices": 16,
+        "triangles": 12,
+        "sourceTriangles": 264,
+        "sourceSha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-13",
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+        "bytes": 9812,
+        "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-13.mesh.json",
+        "bytes": 3925,
+        "sha256": "1f70fd7023f4614ac786d227947633c1c7c722dbd4de5c74477429a15daca398",
+        "vertices": 56,
+        "triangles": 28,
+        "sourceTriangles": 136,
+        "sourceSha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+      },
+      "support": false,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-15",
+      "assetId": "uw.space.fleet-r3.aft-dock-apron",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+        "bytes": 1788,
+        "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-15.mesh.json",
+        "bytes": 870,
+        "sha256": "9ea506c08b71ca343400956a52c0dc1028e7fe8abc20ed1d43380c3d2e9e4cbc",
+        "vertices": 8,
+        "triangles": 8,
+        "sourceTriangles": 36,
+        "sourceSha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-16",
+      "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+        "bytes": 2064,
+        "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-16.mesh.json",
+        "bytes": 2467,
+        "sha256": "cb731b5215637d5aff4d3221114d1eb4ba0e53af1f1db251d4075d6099011ebd",
+        "vertices": 32,
+        "triangles": 38,
+        "sourceTriangles": 48,
+        "sourceSha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-17",
+      "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "transform": {
+        "position": [
+          309.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+        "bytes": 205460,
+        "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+      },
+      "mesh": null,
+      "support": false,
+      "dynamic": true
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-transport-engineering-exterior",
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+        "bytes": 282512,
+        "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-exterior.mesh.json",
+        "bytes": 416,
+        "sha256": "63d73c4942427c4050a141fc05d4227df309beea8fd06b51fff74f6c29a9d0dd",
+        "vertices": 0,
+        "triangles": 0,
+        "sourceTriangles": 11146,
+        "sourceSha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f"
+      },
+      "support": false,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "port-transport-engineering-r4-engine-bank",
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+        "bytes": 153392,
+        "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-r4-engine-bank.mesh.json",
+        "bytes": 427,
+        "sha256": "40577791842d7ab903498de63bf508aeedc6b825c0d31f3b5336848671f4106a",
+        "vertices": 0,
+        "triangles": 0,
+        "sourceTriangles": 1056,
+        "sourceSha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b"
+      },
+      "support": false,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-0",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          310,
+          446.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-0.mesh.json",
+        "bytes": 809557,
+        "sha256": "cb65f5a5a041c4ae6b5408eb4fce7847d4e7ba357e4cd595819e18ff46ac05a9",
+        "vertices": 10530,
+        "triangles": 11810,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-1",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          310,
+          445.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-1.mesh.json",
+        "bytes": 587198,
+        "sha256": "5bf1bd92d0797d86036dea71dcf1867a3f6167543980c3ce93e6fd998b351159",
+        "vertices": 7670,
+        "triangles": 8588,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-10",
+      "assetId": "uw.alien.shared-r2.bulkhead",
+      "transform": {
+        "position": [
+          310,
+          447.40000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+        "bytes": 145672,
+        "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-10.mesh.json",
+        "bytes": 148202,
+        "sha256": "98b0cbba87b76cb40d707d8b23e8bf2ced75d4d751cadc72b2bb13136f6cfa02",
+        "vertices": 1956,
+        "triangles": 2273,
+        "sourceTriangles": 4296,
+        "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-11",
+      "assetId": "uw.alien.shared-r2.bulkhead",
+      "transform": {
+        "position": [
+          310,
+          443.40000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+        "bytes": 145672,
+        "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-11.mesh.json",
+        "bytes": 52634,
+        "sha256": "173434a633e9c001d5ed3b2d97c979cc1efaad55daa8bd9eef78cdd0d58cf3a0",
+        "vertices": 732,
+        "triangles": 724,
+        "sourceTriangles": 4296,
+        "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-2",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          310,
+          444.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-2.mesh.json",
+        "bytes": 587198,
+        "sha256": "e60c6ee77a298ce1eb3084c82a1840f58807a3cdbfd7598db4e14f8146a0c918",
+        "vertices": 7670,
+        "triangles": 8588,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "corridor-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-3",
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "transform": {
+        "position": [
+          310,
+          443.90000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "bytes": 692512,
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-3.mesh.json",
+        "bytes": 587198,
+        "sha256": "51fc5b8c81c1386c7c280ded8ddb28c194cefd64f8632c6bb8bbd7037e9e2dee",
+        "vertices": 7670,
+        "triangles": 8588,
+        "sourceTriangles": 20080,
+        "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-14",
+      "assetId": "uw.space.fleet-r3.cabin-props-refit",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+        "bytes": 2191736,
+        "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-14.mesh.json",
+        "bytes": 946758,
+        "sha256": "83ffe4c37ff6a8f45ee812b5fc6367c6a49eb2125a4ffc49d851b616564549f1",
+        "vertices": 13319,
+        "triangles": 10056,
+        "sourceTriangles": 40850,
+        "sourceSha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-4",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          310,
+          442.85,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-4.mesh.json",
+        "bytes": 196684,
+        "sha256": "05b7d4dd314610fca0fefd9839d68202f86804375b29b0c8eb6945bb7e30faa9",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-5",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          310,
+          441.75000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-5.mesh.json",
+        "bytes": 196434,
+        "sha256": "c8491023a25cd3919a6d253050ea57abd8e63be07b982dcb7ffcd8466508617e",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-6",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          310,
+          440.65000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-6.mesh.json",
+        "bytes": 196616,
+        "sha256": "02ecd54380f7a085001417ae4882cf13282a9d52db8c7108e179254b9d9aa06a",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-7",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          310,
+          439.55,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-7.mesh.json",
+        "bytes": 196758,
+        "sha256": "7db9e61c6c1f87fba31b91837141b05f4cdd5eec935ec4a9904bc9526819500f",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-8",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          310,
+          438.45000000000005,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-8.mesh.json",
+        "bytes": 196604,
+        "sha256": "7bbe1f9d77594307ac96a15103715f5bcc2eaeaee55224c487b36c3161867f08",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "habitat-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-9",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "transform": {
+        "position": [
+          310,
+          437.35,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "bytes": 641528,
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-9.mesh.json",
+        "bytes": 196684,
+        "sha256": "9d066422bad9f46206ded979ec12fbd44d35b023f023d505da31487ee2ac222f",
+        "vertices": 2610,
+        "triangles": 2818,
+        "sourceTriangles": 18804,
+        "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "cockpit-transport-engineering",
+      "instanceId": "port-transport-engineering-cabin-12",
+      "assetId": "uw.alien.shared-r2.cockpit-body",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+        "bytes": 17197596,
+        "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+      },
+      "mesh": {
+        "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-12.mesh.json",
+        "bytes": 8493102,
+        "sha256": "08cc2bd62f6896cdbe59071b811293604bb635cde65e7e5ccea05dadbd4e1d5e",
+        "vertices": 105507,
+        "triangles": 119172,
+        "sourceTriangles": 491434,
+        "sourceSha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+      },
+      "support": true,
+      "dynamic": false
+    },
+    {
+      "group": "exterior-transport-engineering",
+      "instanceId": "d09-transport-engineering-mount",
+      "assetId": "uw.space.d09-hatch.mount",
+      "transform": {
+        "position": [
+          309.14999997615814,
+          436.69000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual": {
+        "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+        "bytes": 2072,
+        "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb"
+      },
+      "mesh": null,
+      "support": false,
+      "dynamic": false
+    }
+  ],
+  "resources": [
+    {
+      "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+      "bytes": 11537,
+      "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524"
+    },
+    {
+      "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+      "bytes": 2072,
+      "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      "bytes": 6912,
+      "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      "bytes": 282512,
+      "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "bytes": 153392,
+      "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "bytes": 1788,
+      "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "bytes": 2064,
+      "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "bytes": 205460,
+      "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "bytes": 2191736,
+      "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "bytes": 145672,
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "bytes": 17197596,
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "bytes": 9812,
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "bytes": 692512,
+      "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "bytes": 641528,
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "bytes": 719530,
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8"
+    }
+  ],
+  "meshes": [
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-dock-transport-engineering.mesh.json",
+      "bytes": 1189,
+      "sha256": "0acadaee1acb99c1c75e4bf5dd008197d960f034cbc743e08dbda9635b5cea45",
+      "vertices": 16,
+      "triangles": 12,
+      "sourceTriangles": 264,
+      "sourceSha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-0.mesh.json",
+      "bytes": 809557,
+      "sha256": "cb65f5a5a041c4ae6b5408eb4fce7847d4e7ba357e4cd595819e18ff46ac05a9",
+      "vertices": 10530,
+      "triangles": 11810,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-1.mesh.json",
+      "bytes": 587198,
+      "sha256": "5bf1bd92d0797d86036dea71dcf1867a3f6167543980c3ce93e6fd998b351159",
+      "vertices": 7670,
+      "triangles": 8588,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-10.mesh.json",
+      "bytes": 148202,
+      "sha256": "98b0cbba87b76cb40d707d8b23e8bf2ced75d4d751cadc72b2bb13136f6cfa02",
+      "vertices": 1956,
+      "triangles": 2273,
+      "sourceTriangles": 4296,
+      "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-11.mesh.json",
+      "bytes": 52634,
+      "sha256": "173434a633e9c001d5ed3b2d97c979cc1efaad55daa8bd9eef78cdd0d58cf3a0",
+      "vertices": 732,
+      "triangles": 724,
+      "sourceTriangles": 4296,
+      "sourceSha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-12.mesh.json",
+      "bytes": 8493102,
+      "sha256": "08cc2bd62f6896cdbe59071b811293604bb635cde65e7e5ccea05dadbd4e1d5e",
+      "vertices": 105507,
+      "triangles": 119172,
+      "sourceTriangles": 491434,
+      "sourceSha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-13.mesh.json",
+      "bytes": 3925,
+      "sha256": "1f70fd7023f4614ac786d227947633c1c7c722dbd4de5c74477429a15daca398",
+      "vertices": 56,
+      "triangles": 28,
+      "sourceTriangles": 136,
+      "sourceSha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-14.mesh.json",
+      "bytes": 946758,
+      "sha256": "83ffe4c37ff6a8f45ee812b5fc6367c6a49eb2125a4ffc49d851b616564549f1",
+      "vertices": 13319,
+      "triangles": 10056,
+      "sourceTriangles": 40850,
+      "sourceSha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-15.mesh.json",
+      "bytes": 870,
+      "sha256": "9ea506c08b71ca343400956a52c0dc1028e7fe8abc20ed1d43380c3d2e9e4cbc",
+      "vertices": 8,
+      "triangles": 8,
+      "sourceTriangles": 36,
+      "sourceSha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-16.mesh.json",
+      "bytes": 2467,
+      "sha256": "cb731b5215637d5aff4d3221114d1eb4ba0e53af1f1db251d4075d6099011ebd",
+      "vertices": 32,
+      "triangles": 38,
+      "sourceTriangles": 48,
+      "sourceSha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-2.mesh.json",
+      "bytes": 587198,
+      "sha256": "e60c6ee77a298ce1eb3084c82a1840f58807a3cdbfd7598db4e14f8146a0c918",
+      "vertices": 7670,
+      "triangles": 8588,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-3.mesh.json",
+      "bytes": 587198,
+      "sha256": "51fc5b8c81c1386c7c280ded8ddb28c194cefd64f8632c6bb8bbd7037e9e2dee",
+      "vertices": 7670,
+      "triangles": 8588,
+      "sourceTriangles": 20080,
+      "sourceSha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-4.mesh.json",
+      "bytes": 196684,
+      "sha256": "05b7d4dd314610fca0fefd9839d68202f86804375b29b0c8eb6945bb7e30faa9",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-5.mesh.json",
+      "bytes": 196434,
+      "sha256": "c8491023a25cd3919a6d253050ea57abd8e63be07b982dcb7ffcd8466508617e",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-6.mesh.json",
+      "bytes": 196616,
+      "sha256": "02ecd54380f7a085001417ae4882cf13282a9d52db8c7108e179254b9d9aa06a",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-7.mesh.json",
+      "bytes": 196758,
+      "sha256": "7db9e61c6c1f87fba31b91837141b05f4cdd5eec935ec4a9904bc9526819500f",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-8.mesh.json",
+      "bytes": 196604,
+      "sha256": "7bbe1f9d77594307ac96a15103715f5bcc2eaeaee55224c487b36c3161867f08",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-cabin-9.mesh.json",
+      "bytes": 196684,
+      "sha256": "9d066422bad9f46206ded979ec12fbd44d35b023f023d505da31487ee2ac222f",
+      "vertices": 2610,
+      "triangles": 2818,
+      "sourceTriangles": 18804,
+      "sourceSha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-exterior.mesh.json",
+      "bytes": 416,
+      "sha256": "63d73c4942427c4050a141fc05d4227df309beea8fd06b51fff74f6c29a9d0dd",
+      "vertices": 0,
+      "triangles": 0,
+      "sourceTriangles": 11146,
+      "sourceSha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f"
+    },
+    {
+      "path": "assets-source/world-v4/space/d09-native-transport-engineering/port-transport-engineering-r4-engine-bank.mesh.json",
+      "bytes": 427,
+      "sha256": "40577791842d7ab903498de63bf508aeedc6b825c0d31f3b5336848671f4106a",
+      "vertices": 0,
+      "triangles": 0,
+      "sourceTriangles": 1056,
+      "sourceSha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b"
+    }
+  ],
+  "routeENH": [
+    [
+      256,
+      422,
+      -6
+    ],
+    [
+      310,
+      422,
+      -6
+    ],
+    [
+      310,
+      434.12,
+      -6
+    ],
+    [
+      310,
+      437.6,
+      -6
+    ],
+    [
+      310,
+      448.05,
+      -6
+    ],
+    [
+      310.92,
+      448.05,
+      -6
+    ],
+    [
+      310.92,
+      448.53,
+      -6
+    ]
+  ],
+  "approachENH": [
+    310,
+    434.12,
+    -6
+  ],
+  "insideENH": [
+    310,
+    437.6,
+    -6
+  ],
+  "capsuleTube": {
+    "centerRadius": 0.45,
+    "extractionMargin": 1,
+    "minH": -6.35,
+    "maxH": -3.65
+  },
+  "scope": "single transport-engineering near group exact source only, original neighbor group remains blocked; no seat, flight or release grant"
+}

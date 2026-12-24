@@ -123,3 +123,6 @@ assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json
 assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json text eol=lf
 
 assets-source/world-v4/space/d09-native-expedition/*.json text eol=lf
+assets-source/world-v4/space/d09-native-interceptor/*.json text eol=lf
+assets-source/world-v4/space/d09-native-escort/*.json text eol=lf
+assets-source/world-v4/space/d09-native-transport-engineering/*.json text eol=lf
