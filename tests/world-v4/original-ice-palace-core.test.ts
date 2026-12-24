@@ -59,3 +59,21 @@ test('native puzzle explicit selection uses original exact derived V and static-
  const b=readFileSync('public'+side.uri);assert.equal(sha(b),side.sha256);assert.equal(JSON.parse(b.toString()).colliders.length,pin.staticBlockers);
  assert.equal(appendOriginalIcePalaceCore(raw).registry.chunks.at(-1)!.assets![0]!.collision.uri,pin.support.uri);
 });
+
+// Original station trail actual ordinary guest checkpoint: the core floor
+// corner is 0.304m from the 0.27m capsule, not an AABB body collision.
+test('original ice floor corner accurately certifies actual west-trail foot and preserves real rim collision',()=>{
+ for(const uri of [pin.support.uri,pin.dynamicSupport.uri]){
+  const raw=JSON.parse(readFileSync('public'+uri,'utf8')),index=new SupportIndex();
+  const c=toSupportColliders(parseCollisionSidecar(raw,pin.assetId),pin.instanceId,undefined,{domainId:'town'});
+  for(const f of [...c.floors,...c.blockers])index.insert(f);
+  const q={east:460.11,north:61.89,standH:12,supportHeight:12,radius:.27,domainId:'town'};
+  assert(!index.bodyBlocked(q),'actual accepted source corner outside capsule must be clear');
+  const overlap={...q,north:62.00};
+  assert(index.bodyBlocked(overlap),'real raised floor must still block a low overlapping capsule');
+  const rim=index.queryWalkableContact({east:overlap.east,north:overlap.north,heightH:12.35,maxDrop:.43,radius:.27,domainId:'town'});
+  assert(rim&&Math.abs(rim.topH-12.12)<1e-6,'real original floor must supply its true rim height');
+  assert(!index.bodyBlocked({...overlap,standH:12.12,supportHeight:12.12}));
+  assert(c.blockers.every(b=>!b.polygon),'original world-frame wall/door collision shape unchanged');
+ }
+});

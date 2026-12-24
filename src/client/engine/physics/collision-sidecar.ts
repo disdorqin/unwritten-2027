@@ -178,12 +178,19 @@ function prepareSupportColliders(sidecar: CollisionSidecar, instanceId: string, 
   const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
+    // The original ice palace world-frame floors are actual rectangles. Retain
+    // their exact polygon as well as the broad-phase box: a capsule must not
+    // hit a rectangular floor corner outside its radius, and the real raised
+    // rectangle can supply its own rim contact. Do not change any wall/door
+    // blocker, other asset, or the source bounds/heights.
+    const polygon=placed.polygon??(sidecar.assetId==='uw.town.original-ice-palace-core-r1.asset'&&kind==='floor'
+      ?[[footprint.west,footprint.south],[footprint.east,footprint.south],[footprint.east,footprint.north],[footprint.west,footprint.north]] as Point2[]:undefined);
     const placementId = `${instanceId}:${sidecar.assetId}:${kind}:${i}`;
     return {
       id: placementId,
       canonicalId: placementId,
       sourceCanonicalId: `${sidecar.assetId}:${kind}:${i}`,
-      ...(placed.polygon ? { polygon: placed.polygon } : {}),
+      ...(polygon ? { polygon } : {}),
       ...(scope.domainId ? { domainId: scope.domainId } : {}),
       ...(box.roomId ?? scope.roomId ? { roomId: box.roomId ?? scope.roomId } : {}),
       ...(box.layerId ?? scope.layerId ? { layerId: box.layerId ?? scope.layerId } : {}),
