@@ -1,0 +1,89 @@
+/** Genuine same-guest continuation from claimed navigation core to original
+ * ice column and warrior forge. No seeds, no direct gameplay calls or clocks.
+ * Use one isolated existing ledger and its storage, never a QA fixture. */
+import {test,expect} from '@playwright/test';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {resolve,join,basename} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {planOriginalPumpWalk} from './helpers/original-pump-walk';
+import {secondMineRegisteredFeet,secondMineToWorld,firstMineDownFoot} from '../../src/shared/underground-second-mine-presence-domain';
+import {r30DeepFrames,r30LayerWorld,r30LayerLocal,r30DepthLinks,r30LinkPoint} from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
+import {originalForgeSockets} from '../../src/client/engine/world/original-deep-interaction';
+import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
+type P={east:number;north:number;height:number};
+const mine='underground/mine',deep='underground/mine-2',city='underground/warrior-city',palace='underground/palace';
+const at=(layer:'minus165'|'minus190',east:number,north:number,height:number)=>r30LayerWorld(r30DeepFrames[layer],{east,north,height});
+const d=(a:P,b:P)=>Math.hypot(a.east-b.east,a.north-b.north);
+const floor=(n:number)=>-Math.min(16,Math.max(0,Math.floor(n+1e-9)))*.15;
+const palaceTrail=[[0,8.5],[0,17],[0,27],[0,38],[0,50],[12,50],[12,64],[8,64],[8,74],[8,89],[0,93],[0,101.5]] as const;
+const secondTrail=[...[12,22,32,42,52,62,72,82,92,102,112].map(n=>[0,n]),...[10,20,30,40,48,51.5].map(e=>[e,112.8]),...[120,130,140,150,159].map(n=>[51.5,n]),...[40,30,20,10,0].map(e=>[e,159]),...[169,179,189,196].map(n=>[0,n])].map(([east,north])=>secondMineToWorld({east:east!,north:north!,height:0}));
+const rimTrail=[[-9,159],[-40,159],[-42,160.4],[-51,160.4],[-55,162],[-66,162],[-67,159],[-71.5335,159]] as const;
+const iceTrail=[[496,34],[472,39],[472,48],[466,53.3],[461.6,54.2],[460.1,58.8],[460.1,69.8],[460,72]] as const;
+test('same claimed-navigation guest: natural original return, ice shards and forge stock',async({page,context})=>{
+ test.skip(!process.env.UW4_NATURAL_MINE_STORAGE||!process.env.UW4_NATURAL_LEDGER||!process.env.UW4_NATURAL_ICE_STAGE,'explicit same guest handoff required');
+ test.setTimeout(24*60_000);
+ const stage=process.env.UW4_NATURAL_ICE_STAGE!;expect(['return','ice','forge']).toContain(stage);
+ const url=new URL(process.env.JA02_BASE_URL!),dir=resolve(process.env.JA02_EVIDENCE_DIR!),ledger=resolve(process.env.UW4_NATURAL_LEDGER!),storage=resolve(process.env.UW4_NATURAL_MINE_STORAGE!);
+ expect(url.hostname).toBe('127.0.0.1');expect(ledger.startsWith(resolve(tmpdir()))&&basename(ledger)==='isolated-ledger').toBe(true);expect(resolve(join(ledger,'..'))).toBe(resolve(join(storage,'..')));
+ await mkdir(dir,{recursive:true});
+ const stored=JSON.parse(await readFile(storage,'utf8')),cookie=stored.cookies?.find((c:any)=>c.name==='unwritten_v4_preview_guest_v1');
+ if(typeof cookie?.value!=='string'||!cookie.value)throw Error('same isolated ordinary guest identity missing');
+ const hash=createHash('sha256').update(cookie.value).digest('hex'),guestFile=join(ledger,hash+'.json');
+ const guest=JSON.parse(await readFile(guestFile,'utf8'));
+ const identity=guest.principal;expect(identity).toMatch(/^[a-f0-9]{32}$/);
+ const inventory=async()=>{const g=JSON.parse(await readFile(guestFile,'utf8'));expect(g.principal).toBe(identity);return JSON.parse(await readFile(join(ledger,'underground-inventory-v1.json'),'utf8')).players[identity];};
+ const out:any={scope:'same accepted isolated visitor; no pose, inventory, timetable or permission writes; source paths and real input only',stage,legs:[],receipts:[],http:[],errors:[],before:await inventory()};
+ expect(out.before.navigationReceipt,'actual previously claimed navigation core must exist in this same durable guest').toBeTruthy();
+ await context.addCookies([{name:cookie.name,value:cookie.value,domain:'127.0.0.1',path:'/',secure:true,httpOnly:true,sameSite:'Strict'}]);
+ page.on('pageerror',e=>out.errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))out.http.push({status:r.status(),path:new URL(r.url()).pathname});});
+ const rail=originalTourClockSource(await readFile('assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json'));
+ const raw=JSON.parse(await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json','utf8'));
+ const sourceGeometry=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',"import {readFileSync} from 'node:fs';import {createOriginalMineReturnLink} from './src/client/engine/physics/original-mine-return-link.ts';import {buildBR30NativeRoute} from './tools/verify-b-r30-native-route.ts';import {createTerrainGrid} from './tools/voxel-tavern/town-blockout/terrain.ts';const a=JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json','utf8'));const c=buildBR30NativeRoute(),g=createTerrainGrid();const heights=Object.fromEntries("+JSON.stringify([...rimTrail,...iceTrail,[8,159],[-.6,159],[.6,159],[461,72]])+".map(([e,n])=>[e+','+n,g.heightAt(e,n)]));console.log(JSON.stringify({way:createOriginalMineReturnLink(a,'test-only-planning').waypoints,crater:{floor:c.floor,points:c.points},heights}));"],{encoding:'utf8',timeout:90000,maxBuffer:4*1024*1024})) as {way:P[];crater:{floor:P;points:P[]};heights:Record<string,number>};
+ const {way,crater}=sourceGeometry,land=(e:number,n:number,h?:number):P=>({east:e,north:n,height:h??sourceGeometry.heights[e+','+n]??12});
+ const button=page.locator('#scene-interact');
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.presence;return {pose:{...s.sim.pose},domain:p.currentDomain,rev:p.domainRevisionValue,status:p.currentStatus,active:s.input.state.active,ready:s.worldGroundReady,gate:s.startupViewGate,blocked:s.sim.blockedCount,offers:p.undergroundDepartureOffers.map((x:any)=>({kind:x.kind,target:x.targetDomain,mode:x.mode})),arrival:p.protectedArrival?.receipt?.kind,arrivalTarget:p.protectedArrival?.targetDomain,deep:p.undergroundDeepGameplay,rite:p.icePalaceRiteView,tour:p.tourOffer??null,seat:p.occupiedTourSeat??null,rideId:p.originalTourPassengerView?.rideId??null,stop:p.tourDockOffer?.station?.id??null,clock:p.cableServerNow(),label:document.getElementById('scene-interact')?.textContent};});
+ const mark=async(name:string)=>{out[name]=await read();out.latest=name;await writeFile(join(dir,'natural-ice-forge-'+stage+'.json'),JSON.stringify(out,null,2));console.log('NATURAL_ICE_FORGE '+JSON.stringify({name,domain:out[name]?.domain,pose:out[name]?.pose,rev:out[name]?.rev}));};
+ const activate=async()=>{if(!(await read())?.active){await page.locator('#app-canvas').click({position:{x:640,y:400}});await expect.poll(async()=>(await read())?.active,{timeout:8000}).toBe(true);}};
+ async function face(yaw:number,pitch=0){await activate();for(let i=0;i<12;i++){const p=(await read())!.pose,d=Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),dp=pitch-p.pitch;if(Math.abs(d)<.025&&Math.abs(dp)<.025)return;await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+Math.max(-400,Math.min(400,Math.round(-d/.002))),400+Math.max(-220,Math.min(220,Math.round(dp/.002))),{steps:4});await page.mouse.up();}throw Error('ordinary look not settled');}
+ async function walk(goal:P,tolerance=.14){const end=Date.now()+30000;for(;;){const p=(await read())!.pose,e=goal.east-p.east,n=goal.north-p.north,left=Math.hypot(e,n);if(left<tolerance){out.legs.push({goal,at:p});return;}if(Date.now()>end)throw Error('ordinary walk stopped '+JSON.stringify({goal,pose:p}));await face(Math.atan2(e,n));if(tolerance<.12&&left<.4){await page.keyboard.press('w',{delay:12});continue;}await page.keyboard.down('w');try{let best=left;const until=Date.now()+Math.min(600,Math.max(90,left*115));do{await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>r())));const q=(await read())!.pose,left=d(goal,q);if(left<tolerance||left>best+.045)break;best=Math.min(best,left);}while(Date.now()<until);}finally{await page.keyboard.up('w');}}}
+ async function short(goal:P,tol=.12){if(d((await read())!.pose,goal)<tol)return;const route=await planOriginalPumpWalk(page,goal,tol,.26,Math.min(180,Math.ceil(d((await read())!.pose,goal)/.26)+18),32000,4);expect(route.length,'actual loaded capsule source route '+JSON.stringify(goal)).toBeGreaterThan(0);for(const p of route)await walk(p,.12);}
+ const aim=async(goal:P)=>{const p=(await read())!.pose;await face(Math.atan2(goal.east-p.east,goal.north-p.north),Math.atan2(goal.height-p.height-1.65,d(goal,p)));};
+ async function settled(domain:string,rev?:number){await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.gate==='released'&&x.pose.grounded&&x.status==='connected'&&x.domain===domain&&(rev===undefined||x.rev===rev)&&!x.arrival);},{timeout:90000}).toBe(true);await activate();}
+ async function portal(target:string){const p=(await read())!;await expect(button).toContainText('前往 '+target,{timeout:25000});await button.click();await settled(target,p.rev+1);await mark('portal-'+target.replaceAll('/','-'));}
+ async function lift(kind:'lift'|'return-shaft',target:string){const before=(await read())!,offer=async()=>(await read())?.offers.find((x:any)=>x.kind===kind&&x.target===target)?.mode;await expect.poll(offer,{timeout:20000}).toMatch(/^(call|board)$/);if(await offer()==='call'){await expect(button).toContainText('呼叫升降笼');await button.click();}await expect.poll(offer,{timeout:45000}).toBe('board');await expect(button).toContainText('乘坐升降笼');await button.click();await expect.poll(async()=>{const p=await read();return p?.arrival===kind&&p.arrivalTarget===target;},{timeout:50000}).toBe(true);await expect(button).toContainText('确认受理抵达');await button.click();await settled(target,before.rev+1);await mark('lift-'+target.replaceAll('/','-'));}
+ async function link(i:number,reverse:boolean,target:string){const l=r30DepthLinks[i]!,dep=reverse?l.end:l.start,end=reverse?l.start:l.end;await walk(dep,.10);await portal('underground/link/'+l.id);for(let n=8;n<l.length;n+=8)await walk(r30LinkPoint(l,reverse?l.length-n:n,0)!);await walk(end,.10);await portal(target);}
+ async function firstMinePath(from:P,to:P){const script="import {surveyOriginalMineRoutes,compactSurveyChain} from './tests/world-v4/original-mine-route-survey.ts';const s=await surveyOriginalMineRoutes("+JSON.stringify({from,to})+");try{const a=s.rows.find(x=>x.name==='from'),b=s.rows.find(x=>x.name==='to');if(!a||!b||a.closestMetres>.4||b.closestMetres>.4)throw Error('original route unavailable');let k=0;while(k<Math.min(a.chain.length,b.chain.length)&&a.chain[k].east===b.chain[k].east&&a.chain[k].north===b.chain[k].north)k++;const full=[...a.chain.slice(Math.max(0,k-1)).reverse(),...b.chain.slice(k)];let result=[];for(let i=0;i<full.length;){const narrow=p=>p.east>=4.2&&p.east<=7.5&&p.north>=162.4&&p.north<=163.5;let j=i+1;while(j<full.length&&narrow(full[j])===narrow(full[i]))j++;result.push(...(narrow(full[i])?full.slice(i,j):compactSurveyChain(full.slice(i,j))));i=j;}console.log(JSON.stringify(result));}finally{s.release();}";
+ const path=JSON.parse(execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',script],{encoding:'utf8',timeout:90000,maxBuffer:4*1024*1024})) as P[];expect(path.length).toBeGreaterThan(0);for(const p of path){const narrow=p.east>=4.2&&p.east<=7.5&&p.north>=162.4&&p.north<=163.5;await walk(p,narrow?.045:.12);}}
+ async function crossWest(target:'west'|'town'){const before=(await read())!;await walk(land(target==='town'?-.6:.6,159),.10);await face(target==='town'?Math.PI/2:-Math.PI/2);await page.keyboard.down('w');try{await expect.poll(async()=>(await read())?.domain,{timeout:20000}).toBe(target);}finally{await page.keyboard.up('w');}await settled(target,before.rev+1);}
+ async function craterUp(){await short(crater.floor,.14);for(const p of [...crater.points].reverse())await walk(p,.14);for(const [e,n]of [...rimTrail].reverse())await walk(land(e,n),.16);await crossWest('town');await walk(land(8,159));await mark('town-return');}
+ async function craterDown(){await walk(land(8,159));await crossWest('west');for(const [e,n]of rimTrail)await walk(land(e,n),.16);for(const p of [...crater.points.slice(1),crater.floor])await walk(p,.14);await short(raw.anchors.west,.12);await lift('return-shaft',mine);}
+ async function railRide(from:string,to:string){const stops=rail.stops,source=stops.find(s=>s.id===from)!;const cycle=rail.clockAt(Date.now()).cycleSeconds;const stop=async()=>(await read())?.stop;await expect.poll(async()=>{const p=await read();return p?.tour==='board'&&rail.clockAt(p.clock).currentStop?.id===source.id;},{timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(true);await expect(button).toContainText('乘巡游列车');await page.keyboard.press('e');await expect.poll(async()=>!!(await read())?.rideId,{timeout:8000}).toBe(true);await mark('rail-board-'+from);await expect.poll(stop,{timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(to);await expect(button).toContainText('到站下火车');await page.keyboard.press('e');await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&!p.rideId);},{timeout:45000}).toBe(true);await mark('rail-exit-'+to);}
+ try{
+  await page.setViewportSize({width:1280,height:800});await page.goto('/?backend=webgl2&prewarm=off',{waitUntil:'domcontentloaded'});await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&p.status==='connected'&&p.gate==='released');},{timeout:90000}).toBe(true);await mark('start');await activate();
+  // Genuine accepted reconnect recovery, only when actually offered.
+  if((await read())?.arrival==='reconnect-fire'){const p=(await read())!;await expect(button).toContainText('恢复 · 返回篝火');await button.click();await settled(p.arrivalTarget??p.domain,p.rev+1);await mark('recovered-fire');}
+  if(stage==='return'){
+   const q=(await read())!;
+   if(q.domain===palace){expect(q.deep?.vault?.navigationClaimed).toBe(true);const p=r30LayerLocal(r30DeepFrames.minus190,q.pose);if(p.north>103){await short(at('minus190',0,Math.min(134,p.north),-2.4));for(const n of [126,120,112,101.5].filter(n=>n<p.north))await walk(at('minus190',0,n,-2.4));}else await short(at('minus190',0,101.5,-2.4));for(const [e,n]of [...palaceTrail.slice(0,-1)].reverse())await walk(at('minus190',e,n,floor(n)),.10);await link(1,true,city);}
+   if((await read())?.domain===city){for(let e=169;e>0;e-=8)await walk(at('minus165',e,0,0));await link(0,true,deep);}
+   if((await read())?.domain===deep){for(const p of [...secondTrail].reverse())await walk(p);await walk(secondMineRegisteredFeet.entry,.10);await lift('lift',mine);}
+   if((await read())?.domain===mine){await firstMinePath((await read())!.pose,way[0]!);for(const p of way.slice(1))await walk(p,.14);await lift('return-shaft','west');}
+   if((await read())?.domain==='west')await craterUp();expect((await read())?.domain).toBe('town');
+  }else if(stage==='ice'){
+   expect((await read())?.domain).toBe('town');const mirror=rail.stops.find(s=>s.id==='mirror-lake-station')!,ice=rail.stops.find(s=>s.id==='ice-castle')!;
+   await short(land(mirror.east,mirror.north,mirror.ground),.25);await railRide(mirror.id,ice.id);
+   await short(land(496,34),.15);for(const [e,n]of iceTrail.slice(1))await walk(land(e,n),.14);await walk(land(461,72,12.12));await walk(land(478.05,72,12.12));await walk(land(478.05,77.43,12.12));await face(0);
+   await expect(button).toContainText('采收冰晶碎片',{timeout:15000});await mark('before-harvest');await page.keyboard.press('e');await expect.poll(async()=>(await read())?.rite?.result?.accepted,{timeout:15000}).toBe(true);await expect.poll(async()=>(await inventory()).fragments['ice-crystal-shard'],{timeout:10000}).toBe((out.before.fragments?.['ice-crystal-shard']??0)+2);await mark('harvested');await page.screenshot({path:join(dir,'natural-ice-harvested.png')});
+  }else{
+   expect((await inventory()).fragments?.['ice-crystal-shard']).toBeGreaterThanOrEqual(2);expect((await read())?.domain).toBe('town');const mirror=rail.stops.find(s=>s.id==='mirror-lake-station')!,ice=rail.stops.find(s=>s.id==='ice-castle')!;
+   await walk(land(478.05,72,12.12));await walk(land(461,72,12.12));for(const [e,n]of [...iceTrail].reverse())await walk(land(e,n),.14);await short(land(ice.east,ice.north,ice.ground),.25);await railRide(ice.id,mirror.id);await short(land(8,159),.20);await craterDown();
+   await firstMinePath((await read())!.pose,firstMineDownFoot);await lift('lift',deep);for(const p of secondTrail)await walk(p);await link(0,false,city);
+   for(let e=9;e<140;e+=8)await walk(at('minus165',e,0,0));await walk(at('minus165',142,3.6,0));await short(originalForgeSockets.place.foot,.10);await aim(originalForgeSockets.place.aim);
+   await expect(button).toContainText('存入冰晶碎片',{timeout:15000});const before=(await read())!.deep.forge.stock;await page.keyboard.press('e');await expect.poll(async()=>(await read())?.deep?.forge?.stock?.stored,{timeout:15000}).toBe(before.stored+before.carried);await mark('forge-stored');await page.screenshot({path:join(dir,'natural-forge-stored.png')});
+   const forge=(await read())!.deep.forge;out.forgeGate={core:forge.core,phase:forge.phase,scope:'material deposit only; zodiac core formation is a separate real requirement'};
+  }
+  expect(out.http).toEqual([]);expect(out.errors).toEqual([]);
+ }finally{await mark('final').catch(()=>{});await context.storageState({path:storage});await page.close();out.durable=await inventory();await writeFile(join(dir,'natural-ice-forge-'+stage+'.json'),JSON.stringify(out,null,2));}
+});
