@@ -181,7 +181,7 @@ export async function stageFromGit(repoRoot: string, ref: string, stageRoot: str
   // path: GNU tar treats `C:\...` as a remote host specification.
   const tarName = `.q2-stage-${sha.slice(0, 9)}.tar`;
   const tarFile = join(stageRoot, tarName);
-  const archive = spawnSync("git", ["archive", "--format=tar", "-o", tarFile, sha, "--", ...present], { cwd: repoRoot, encoding: "utf8", shell: false });
+  const archive = spawnSync("git", ["-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", "-o", tarFile, sha, "--", ...present], { cwd: repoRoot, encoding: "utf8", shell: false });
   if (archive.status !== 0) {
     await rm(tarFile, { force: true });
     throw new Error(`git archive failed for ${sha}: ${(archive.stderr ?? "").trim() || "unknown error"}`);

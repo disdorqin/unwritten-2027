@@ -48,3 +48,19 @@ test('context gate pins direct COPY resources, stage copy exclusion and release 
   git('restore','assets/uw.a.json');put('tools/Dockerfile.v4-candidate.dockerignore','.git\npublic/models\n');assert.notEqual(invoke('--context').status,0,'dockerignore cannot drift');
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('release archive preserves tracked LF bytes even with Windows CRLF checkout',()=>{
+ const root=mkdtempSync(join(tmpdir(),'uw4-archive-lf-'));
+ const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:['ignore','pipe','pipe']});
+ try{
+  git('init');git('config','user.name','fixture');git('config','user.email','fixture@local.invalid');
+  git('config','core.autocrlf','true');
+  const payload=Buffer.from('exact-collision-line-one\nexact-collision-line-two\n');
+  writeFileSync(join(root,'collision.json'),payload);git('add','collision.json');git('commit','-m','fixture');
+  assert.deepEqual(git('show','HEAD:collision.json'),payload);
+  const old=git('archive','HEAD','collision.json');
+  assert.ok(old.includes(Buffer.from(payload.toString().replace(/\n/g,'\r\n'))));
+  const exact=git('-c','core.autocrlf=false','-c','core.eol=lf','archive','HEAD','collision.json');
+  assert.ok(exact.includes(payload));assert.ok(!exact.includes(Buffer.from('\r\n')));
+ }finally{rmSync(root,{recursive:true,force:true});}
+});

@@ -12,7 +12,7 @@ expected_context=${UW4_ISOLATED_DOCKER_CONTEXT:?explicitly select a non-producti
 [[ $sha =~ ^[0-9a-f]{40}$ && $(git rev-parse --verify "$sha^{commit}") == "$sha" ]]
 docker info >/dev/null
 tag="unwritten-v4-qa:$sha"
-git archive "$sha" | docker build --build-arg "TOWN_RELEASE=$sha" -f tools/Dockerfile.v4-candidate -t "$tag" -
+git -c core.autocrlf=false -c core.eol=lf archive "$sha" | docker build --build-arg "TOWN_RELEASE=$sha" -f tools/Dockerfile.v4-candidate -t "$tag" -
 iid=$(docker image inspect -f '{{.Id}}' "$tag")
 cid=
 clean(){ [[ -z $cid ]] || docker rm -f "$cid" >/dev/null; }
