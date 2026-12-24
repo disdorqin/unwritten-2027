@@ -1,3 +1,4 @@
+import {readD19LandingReadyIntent,D19_LANDING_READY_PINS} from '../../../shared/world-v4/space/d19-landing-wire';
 import {readD19ThresholdReadyIntent} from '../../../shared/world-v4/space/d19-threshold-wire';
 import {createNativeWeiyangMotionEnvelope} from './native-weiyang-motion';
 import {createCraterDisplayReader} from '../../../shared/crater-workshop-display-wire';
@@ -271,6 +272,19 @@ export class FormalPresenceClient {
     if(key===this.d19ReadyKey&&this.now()-this.d19ReadyAt<1000)return true;
     const sent=this.sendEvent(JSON.stringify({type:'event',kind:'d19-threshold-ready',domainRevision:this.domainRevision,intent:a}));
     if(sent){this.d19ReadyKey=key;this.d19ReadyAt=this.now();if(channel&&!channel.inFlight)void this.flushPoll(channel);}
+    return sent;
+  }
+  private d19LandingReadyKey:string|undefined;
+  private d19LandingReadyAt=-Infinity;
+  reportD19LandingReady(mountedGeneration:number):boolean{
+    const v=this.d09Fleet,channel=this.poll;
+    if(this.options.spaceMissionResourcesAllowed===false||!v?.ready||v.ship!=='expedition'||!v.threshold||v.landing!==true||
+      this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&!channel.session)return false;
+    const a=readD19LandingReadyIntent({ship:'expedition',epoch:v.epoch,mountedGeneration,...v.threshold,...D19_LANDING_READY_PINS});if(!a)return false;
+    const key=[v.domainRevision,a.epoch,a.visualLease,a.supportLease,a.mountedGeneration].join(':');
+    if(key===this.d19LandingReadyKey&&this.now()-this.d19LandingReadyAt<1000)return true;
+    const sent=this.sendEvent(JSON.stringify({type:'event',kind:'d19-landing-ready',domainRevision:this.domainRevision,intent:a}));
+    if(sent){this.d19LandingReadyKey=key;this.d19LandingReadyAt=this.now();if(channel&&!channel.inFlight)void this.flushPoll(channel);}
     return sent;
   }
   get nativeD09ExpeditionCandidateSupported(){return this.nativeD07ServiceCandidateSupported&&this.nativeD09ExpeditionSupported;}

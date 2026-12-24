@@ -1,6 +1,7 @@
 /** Original D19 revised dock, gear and ramp preparation. Source bytes remain
  * candidate-only; caller must acquire actual selected V/S runtime ownership.
  * No new walkable support is granted by the stowed/compressed landing kit. */
+import {createRampMotion,expeditionFoldPose,type RampMotion} from './d19-ramp-motion.js';
 import {createGearMotion,gearPose,type GearMotion} from './d19-gear-motion.js';
 import {createTriangleObstacleProvider,createTriangleSurfaceProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
 import {parseCollisionSidecar} from '../../../client/engine/physics/collision-sidecar.js';
@@ -19,7 +20,8 @@ export const D19_LANDING_SOURCE_PINS=[
  [AR+kit+'expedition.support.json',2814,'6bab1766b63d384463cb58c23890ae190a01c398a47cc4670de6da18b4c3a386'],
  [VR+kit+'ramp.glb',6152,'86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938'],
  [AR+kit+'ramp.support.json',9090,'504b02070e8c0c304c7d2a8a7b13a474c1b76d302faa0ec35e443df2af7af442'],
- ['assets-source/world-v4/review-d6-pre/d19-gear-motion-survey.json',58323,'ac204e072e04132869465ecd7c6d5026d1c13d508789e067a660938faf1f3ea3']
+ ['assets-source/world-v4/review-d6-pre/d19-gear-motion-survey.json',58323,'ac204e072e04132869465ecd7c6d5026d1c13d508789e067a660938faf1f3ea3'],
+ ['assets-source/world-v4/review-d6-pre/d19-ramp-motion-survey.json',29074,'d9ccfc5d6a4c57b5a62b5bee729f56770c4ba703efbdbe53c1f0b8f58fc39eb3']
 ] as const;
 const sha=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 const json=(b:ArrayBuffer)=>JSON.parse(new TextDecoder().decode(b));
@@ -51,11 +53,12 @@ function point(v:V,t:Transform):V{
 }
 export async function readD19LandingSource(read:(path:string)=>Promise<ArrayBuffer>){
  const rows=await Promise.all(D19_LANDING_SOURCE_PINS.map(async([p,n,h])=>{const b=await read(p);if(b.byteLength!==n||await sha(b)!==h)throw Error('D19 landing pin mismatch '+p);return b;}));
- const [dv,deckV,deckS,kv,gearV,gearS,rampV,rampS,survey]=rows;
+ const [dv,deckV,deckS,kv,gearV,gearS,rampV,rampS,survey,rampSurvey]=rows;
  const d=json(dv!),k=json(kv!),g=k.assetDefinitions.find((x:{assetId:string})=>x.assetId==='uw.space.d19-landing-kit.expedition'),r=k.assetDefinitions.find((x:{assetId:string})=>x.assetId==='uw.space.d19-landing-kit.ramp');
  if(d.candidateOnly!==true||d.mountAllowed!==false||d.replaceOnly!=='port-dock-expedition'||d.defaultOriginalUnchanged!==true||k.candidateOnly!==true||k.mountAllowed!==false||!g||!r||g.sha256!==D19_LANDING_SOURCE_PINS[4][2]||r.sha256!==D19_LANDING_SOURCE_PINS[6][2])throw Error('D19 reviewed landing policy drift');
  const ds=parseCollisionSidecar(json(deckS!),d.assetId),gs=parseCollisionSidecar(json(gearS!),g.assetId),rs=parseCollisionSidecar(json(rampS!),r.assetId);
  if([ds,gs,rs].some(s=>s.frame.space!=='instance-local'||s.frame.axes!=='ENH')||ds.floors.length!==4||ds.colliders.length!==16||gs.floors.length!==0||gs.colliders.length!==16||rs.floors.length!==0||rs.colliders.length!==54||rs.surfaces?.length!==1)throw Error('D19 original S mismatch');
+ const rampCatalog=createRampMotion(json(rampSurvey!).rows.find((x:RampMotion)=>x.site==="candidate-x01"&&x.role==="expedition"));
  const motion=createGearMotion(json(survey!).rows.find((x:GearMotion)=>x.role==='expedition'));
  if(motion.sha256!==g.sha256)throw Error('D19 gear survey source drift');
  const components=gearPose(motion,0),mesh=decodeGlb(gearV!),used=new Set<number>();
@@ -78,9 +81,13 @@ export async function readD19LandingSource(read:(path:string)=>Promise<ArrayBuff
  const gearStowedV=new ArrayBuffer(20+jSize+8+mesh.bin.byteLength),out=new DataView(gearStowedV),u8=new Uint8Array(gearStowedV);
  out.setUint32(0,0x46546c67,true);out.setUint32(4,2,true);out.setUint32(8,gearStowedV.byteLength,true);out.setUint32(12,jSize,true);out.setUint32(16,0x4e4f534a,true);u8.fill(32,20,20+jSize);u8.set(enc,20);out.setUint32(20+jSize,mesh.bin.byteLength,true);out.setUint32(24+jSize,0x004e4942,true);u8.set(new Uint8Array(mesh.bin),28+jSize);
  if(await sha(gearStowedV)!==D19_STOWED_GEAR_SHA256)throw Error("D19 derived original stowed V drift");
- return {[brand]:true as const,deckV:deckV!,gearV:gearV!,rampV:rampV!,gearStowedV,gearStowedSha256:await sha(gearStowedV),components,deckFloors:ds.floors,deckObstacles:ds.colliders,gearBoxes:components.map(x=>x.box),rampBoxes:rs.colliders,rampSurface:rs.surfaces[0]!};
+ return {[brand]:true as const,deckV:deckV!,gearV:gearV!,rampV:rampV!,gearStowedV,gearStowedSha256:await sha(gearStowedV),components,rampCatalog,deckFloors:ds.floors,deckObstacles:ds.colliders,gearBoxes:components.map(x=>x.box),rampBoxes:rs.colliders,rampSurface:rs.surfaces[0]!};
 }
 export type D19LandingSource=Awaited<ReturnType<typeof readD19LandingSource>>;
+export const d19FoldTransform=(s:D19LandingSource,fraction:number)=>expeditionFoldPose(s.rampCatalog,[64,64,25.82],fraction).transform;
+export const D19_LANDING_DECK_PIN={uri:D19_LANDING_SOURCE_PINS[1][0],bytes:D19_LANDING_SOURCE_PINS[1][1],sha256:D19_LANDING_SOURCE_PINS[1][2]} as const;
+export const D19_LANDING_RAMP_PIN={uri:D19_LANDING_SOURCE_PINS[6][0],bytes:D19_LANDING_SOURCE_PINS[6][1],sha256:D19_LANDING_SOURCE_PINS[6][2]} as const;
+export const D19_LANDING_GEAR_PIN={uri:"/models/world-v4/space/d19-landing-kit/expedition-stowed-source.glb",bytes:5332,sha256:D19_STOWED_GEAR_SHA256} as const;
 const triangles:readonly Tri[]=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
 const corners=(b:Box):V[]=>[[b.min[0],b.min[1],b.min[2]],[b.max[0],b.min[1],b.min[2]],[b.max[0],b.max[1],b.min[2]],[b.min[0],b.max[1],b.min[2]],[b.min[0],b.min[1],b.max[2]],[b.max[0],b.min[1],b.max[2]],[b.max[0],b.max[1],b.max[2]],[b.min[0],b.max[1],b.max[2]]];
 function boxes(id:string,bs:readonly Box[],t:Transform,top=false):SupportSurfaceProvider{

@@ -1,3 +1,4 @@
+import {readD19LandingReadyIntent} from '../shared/world-v4/space/d19-landing-wire.js';
 import {createD19ThresholdStage} from './d19-threshold-stage.js';
 import {readD19ThresholdReadyIntent} from '../shared/world-v4/space/d19-threshold-wire.js';
 import type {D19ThresholdVerified} from '../shared/world-v4/space/d19-threshold-source.js';
@@ -37,7 +38,7 @@ type Host=Readonly<{
  thresholdSource?:D19ThresholdVerified;
 }>;
 type Near=ReturnType<typeof createMountedD09ShipCandidate>;
-type Lease={ship:D09Ship;owner:string;revision:number;epoch:number;recover:boolean;anchor:Foot;anchorAt:number;holdUntil:number;state:'pending'|'ready';source?:D09ExpeditionVerified;runtime?:Near;threshold?:ReturnType<typeof createD19ThresholdStage>;thresholdReadyAt?:number};
+type Lease={ship:D09Ship;owner:string;revision:number;epoch:number;recover:boolean;anchor:Foot;anchorAt:number;holdUntil:number;state:'pending'|'ready';source?:D09ExpeditionVerified;runtime?:Near;threshold?:ReturnType<typeof createD19ThresholdStage>;thresholdReadyAt?:number;landingReadyAt?:number};
 const resourceHoldMs=60_000;
 const valid=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
 const center=(ship:D09Ship)=>d09HatchPose(ship,0).leaf.position[0]+.85;
@@ -187,6 +188,15 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   if(!a||!p||p.l.ship!=='expedition'||!p.l.threshold?.matches(a))return false;
   p.l.thresholdReadyAt=host.now();return true;
  }
+ function acknowledgeD19Landing(id:string,revision:number,raw:unknown){
+  const a=readD19LandingReadyIntent(raw),p=eligibleLease(id,revision);
+  if(!a||!p||p.l.ship!=='expedition'||!p.l.threshold?.matches(a)||!p.l.source||!('berth' in p.l.source)||!p.l.source.berth)return false;
+  p.l.landingReadyAt=host.now();return true;
+ }
+ function dynamicPresentationReady(lease:Readonly<{generation:number;visualLease:string;supportLease:string}>){
+  const l=current,ack=l?.landingReadyAt,at=host.now(),binding=l?.threshold?.binding;
+  return !!l&&l.state==='ready'&&l.ship==='expedition'&&l.epoch===lease.generation&&!!l.source&&'berth' in l.source&&!!l.source.berth&&!!l.threshold?.active()&&binding?.visualLease===lease.visualLease&&binding?.supportLease===lease.supportLease&&ack!==undefined&&at>=ack&&at-ack<=3000;
+ }
  function x01DepartureLease(id:string,revision:number,epoch:number){
   const p=eligibleLease(id,revision);
   if(!p||p.l.ship!=='expedition'||p.l.epoch!==epoch||p.l.recover||!inside(p.c.foot,p.l.ship)||!forward(p.c,p.l.ship)||!p.l.runtime?.geometry.stand(p.c.foot))return;
@@ -217,6 +227,6 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   }
   if(!current&&!loading)for(const id of ids){begin(id);if(current)break;}
  }
- function disconnect(id:string){if(current?.owner===id){current.holdUntil=-Infinity;current.thresholdReadyAt=undefined;}current?.runtime?.disconnect(id);}
- return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,x01DynamicBerth:dynamic,tick,disconnect,acknowledgeD19Threshold,x01DepartureLease,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
+ function disconnect(id:string){if(current?.owner===id){current.holdUntil=-Infinity;current.thresholdReadyAt=undefined;current.landingReadyAt=undefined;}current?.runtime?.disconnect(id);}
+ return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,x01DynamicBerth:dynamic,tick,disconnect,acknowledgeD19Threshold,acknowledgeD19Landing,dynamicPresentationReady,x01DepartureLease,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
 }
