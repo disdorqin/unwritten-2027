@@ -19,6 +19,7 @@ test('isolated fleet selects one true near berth, lazy pin, distinct epoch, actu
  let now=0;const loads:D09Ship[]=[],published:(D09Ship|null)[]=[];
  const context=(id:string)=>{const f=feet.get(id);return f&&!offline.has(id)&&!stale.has(id)?{principal:id,revision:7,domain:'weiyang-hub',foot:f,grounded:true,acceptedAt:now}:undefined;};
  const host={mounted:()=>true,released:new Set<D09Ship>(['interceptor','escort','expedition','transport-engineering']),now:()=>now,context,
+  acceptedAnchor:(id:string)=>!offline.has(id)&&feet.has(id)?{principal:id,revision:7,domain:'weiyang-hub',foot:feet.get(id)!,grounded:true,acceptedAt:now}:undefined,
   bodies:()=>[...feet].filter(([id])=>!offline.has(id)).map(([,f])=>({...f,radius:.28,bodyHeight:1.8})),yaw:(id:string)=>yaw.get(id)??0,
   sealedCanonical:(id:string,rev:number)=>proof.has(id)?{principal:id,domainRevision:rev,sealedRevision:84}:undefined,
   sealedService:(c:NonNullable<ReturnType<typeof context>>)=>proof.has(c.principal)?{principal:c.principal,domainRevision:c.revision,sealedRevision:252}:undefined,
@@ -49,6 +50,12 @@ test('isolated fleet selects one true near berth, lazy pin, distinct epoch, actu
  const epoch=packet().epoch;
  assert(!readD09FleetPacket({...packet(),pending:true}));assert(!readD09FleetPacket({...packet(),gate:{...packet().gate!,ship:'escort'}}));
  walk('guest',202,434.12);
+ // A long frame after an already accepted branch foot cannot deadlock the
+ // client. Only that identical certified anchor may reaffirm; no move/E.
+ stale.add('guest');const anchor=feet.get('guest')!;
+ assert(runtime.permitsStep('guest',7,anchor,anchor));
+ assert(!runtime.permitsStep('guest',7,anchor,{...anchor,north:anchor.north+.01}));
+ assert(!runtime.action('guest',7,intent('open')));stale.delete('guest');
  assert(!runtime.permitsStep('other',7,{east:202,north:422.4,height:-6},{east:202,north:422.6,height:-6}));
  assert(!runtime.action('guest',7,{...intent('open'),epoch:epoch-1}));assert(!runtime.action('guest',7,{...intent('open'),ship:'escort'}));
  assert(runtime.action('guest',7,intent('open')));
@@ -80,4 +87,39 @@ test('isolated fleet selects one true near berth, lazy pin, distinct epoch, actu
  assert.deepEqual(loads,['interceptor','interceptor','transport-engineering']);assert.deepEqual(published,['interceptor','interceptor',null,'transport-engineering']);
  assert(!runtime.action('guest',7,{ship:'interceptor',epoch,action:'open',expectedRevision:0}));
  console.log('D09_FLEET_SOURCE '+JSON.stringify({loads,published,final:packet(),scope:'isolated source host, no actual original orbital admission'}));
+});
+test('finite accepted-anchor resource lease survives stale pin/mount but grants neither movement nor action, and expires/disconnects/moves',async()=>{
+ const [s,h,a,v]=await Promise.all([readVerifiedD07ServiceRoute(read),readVerifiedD09Candidate(read),readVerifiedD07Candidate(read),readVerifiedD09Ship('interceptor',read)]);
+ const service=composeD07ServiceGeometry(s,createD07SourceHost(a,()=>({left:0,right:0})),()=>0,true);
+ for(const finish of ['expiry','movement','disconnect','pending-away'] as const){
+  let now=0,acceptedAt=0,foot={east:202,north:422,height:-6},connected=true;
+  const observed=()=>connected?{principal:'owner',domain:'weiyang-hub',revision:7,foot,grounded:true,acceptedAt}:undefined;
+  const context=()=>now-acceptedAt<=2000?observed():undefined;
+  let done!:(source:typeof v)=>void; // deferred source verification simulates long resource work
+  const published:(D09Ship|null)[]=[];
+  const load=()=>new Promise<typeof v>(r=>{done=r;});
+  const host={mounted:()=>true,released:new Set<D09Ship>(['interceptor']),now:()=>now,context,acceptedAnchor:observed,
+   bodies:()=>connected?[{...foot,radius:.28,bodyHeight:1.8}]:[],yaw:()=>0,
+   sealedCanonical:(id:string,rev:number)=>({principal:id,domainRevision:rev,sealedRevision:84}),
+   sealedService:(c:NonNullable<ReturnType<typeof context>>)=>({principal:c.principal,domainRevision:c.revision,sealedRevision:252}),
+   durableReturnFoot:()=>({domain:'weiyang-hub',revision:7,foot}),
+   originalDockAllowed:()=>true,serviceStep:()=>0,loadShip:load,
+   publishSource:(x:typeof v|undefined)=>published.push(x?.ship??null)};
+  const runtime=createMountedD09FleetCandidate(h,s,service,host);
+  runtime.tick(['owner']);assert(runtime.packet('owner',7)?.pending);
+  await Promise.resolve();
+  now=2500;assert(!context());
+  if(finish==='pending-away'){foot={east:203,north:422,height:-6};acceptedAt=now;}
+  done(v);await runtime.settled();
+  if(finish==='pending-away'){assert.equal(runtime.packet('owner',7)?.ready,false);assert.deepEqual(published,[null]);continue;}
+  assert(runtime.packet('owner',7)?.ready);
+  runtime.tick(['owner']);assert(runtime.packet('owner',7)?.ready,'unchanged accepted stale anchor holds one bounded resource lease');
+  assert(!runtime.action('owner',7,{ship:'interceptor',epoch:runtime.packet('owner',7)!.epoch,action:'open',expectedRevision:0}));
+  assert(!runtime.permitsStep('owner',7,{...foot,north:422.4},{...foot,north:422.6}),'stale hold is not movement authority');
+  if(finish==='expiry'){now=60001;}
+  if(finish==='movement'){foot={east:203,north:422,height:-6};acceptedAt=now;}
+  if(finish==='disconnect'){runtime.disconnect('owner');connected=false;}
+  runtime.tick(['owner']);assert.equal(runtime.packet('owner',7)?.ship,null,finish+' retires immediately');
+  assert.deepEqual(published,['interceptor',null]);
+ }
 });

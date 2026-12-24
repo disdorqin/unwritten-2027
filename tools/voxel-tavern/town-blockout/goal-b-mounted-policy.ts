@@ -104,6 +104,8 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
        {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
       yaw:id=>ports.context(id)?.foot.yaw,bodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,radius:.28,bodyHeight:1.8})),
       sealedCanonical:(id,rev)=>canonical.sealedNorthReceipt(id,rev),sealedService:c=>serviceGate.sealedPortReceipt(c),
+      acceptedAnchor(id){const c=ports.context(id);return c&&c.connected&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?
+       {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
       durableReturnFoot:id=>ports.checkpoint(id),durableRecovery:id=>ports.fleetDurableRecovery?.(id),serviceStep:id=>serviceGate.sourceStep(id),
       originalDockAllowed:c=>ports.orbitalAllowed?.(c.principal,'return')===true&&ports.checkpoint(c.principal)?.domain===hub&&ports.checkpoint(c.principal)?.revision===c.revision,
       loadShip:ship=>readVerifiedD09Ship(ship,readNative),publishSource:context.nativeD09FleetSource,

@@ -16,6 +16,9 @@ type Receipt={principal:string;domainRevision:number;sealedRevision:number};
 type Checkpoint=Readonly<{domain:string;revision:number;foot?:Foot}>;
 type Host=Readonly<{
  mounted:()=>boolean;released:ReadonlySet<D09Ship>;now:()=>number;context:(id:string)=>D07Contact|undefined;
+ /** Last accepted server record even after it ages. Never used for actions,
+  * movement or selecting a new ship. No client-supplied presentation foot. */
+ acceptedAnchor?:(id:string)=>D07Contact|undefined;
  bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined;
  sealedCanonical:(id:string,revision:number)=>Receipt|undefined;sealedService:(c:D07Contact)=>Receipt|undefined;
  originalDockAllowed:(c:D07Contact,ship:D09Ship)=>boolean;durableReturnFoot:(id:string)=>Checkpoint|undefined;
@@ -25,7 +28,8 @@ type Host=Readonly<{
  loadShip:(ship:D09Ship)=>Promise<D09ExpeditionVerified>;publishSource?:(value:D09ExpeditionVerified|undefined)=>void;
 }>;
 type Near=ReturnType<typeof createMountedD09ShipCandidate>;
-type Lease={ship:D09Ship;owner:string;revision:number;epoch:number;recover:boolean;state:'pending'|'ready';source?:D09ExpeditionVerified;runtime?:Near};
+type Lease={ship:D09Ship;owner:string;revision:number;epoch:number;recover:boolean;anchor:Foot;anchorAt:number;holdUntil:number;state:'pending'|'ready';source?:D09ExpeditionVerified;runtime?:Near};
+const resourceHoldMs=60_000;
 const valid=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
 const center=(ship:D09Ship)=>d09HatchPose(ship,0).leaf.position[0]+.85;
 const branch=(p:Foot)=>valid(p)&&p.height>=-6.22&&p.height<=-5.75&&p.north>422.5&&p.north<=449&&p.east>=200.5&&p.east<=311.5;
@@ -51,9 +55,9 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    // A restart can load only a genuinely durable inside checkpoint;
    // absent the two volatile receipts it is return-only, never a forward grant.
    const recovery=d09Ships.filter(ship=>durableInside(c,ship));
-   if(recovery.length===1)return {revision:c.revision,foot:c.foot,ship:recovery[0]!,recover:true};
+   if(recovery.length===1)return {revision:c.revision,foot:c.foot,acceptedAt:c.acceptedAt,ship:recovery[0]!,recover:true};
    const ship=selectD09NearShip(s,{...host,originalDockAllowed:forward},id);
-   return ship?{revision:c.revision,foot:c.foot,ship,recover:false}:undefined;
+   return ship?{revision:c.revision,foot:c.foot,acceptedAt:c.acceptedAt,ship,recover:false}:undefined;
   }
   // Actual rejoin has no fresh pose until its original restored S is
   // mounted. Use ONLY an explicitly authenticated unchanged durable
@@ -61,27 +65,37 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   const cp=host.mounted()&&host.durableRecovery?.(id),f=cp&&cp.foot;
   if(!cp||cp.domain!=='weiyang-hub'||!Number.isSafeInteger(cp.revision)||cp.revision<0||!f||!valid(f))return;
   const recovery=d09Ships.filter(ship=>host.released.has(ship)&&inside(f,ship));
-  if(recovery.length===1)return {revision:cp.revision,foot:f,ship:recovery[0]!,recover:true};
+  if(recovery.length===1)return {revision:cp.revision,foot:f,acceptedAt:-Infinity,ship:recovery[0]!,recover:true};
  };
+ function resourceHold(l:Lease){
+  const now=host.now(),c=host.acceptedAnchor?.(l.owner);
+  // Fixed deadline from the original FRESH choice, no extension by idle
+  // heartbeats. Connected, grounded actual accepted position and revision
+  // must still be exact; any movement/disconnect ends this exception.
+  return !l.recover&&host.mounted()&&host.released.has(l.ship)&&Number.isFinite(now)&&now<=l.holdUntil&&
+   !!c&&c.principal===l.owner&&c.revision===l.revision&&c.domain==='weiyang-hub'&&c.grounded&&valid(c.foot)&&
+   Number.isFinite(c.acceptedAt)&&c.acceptedAt>=l.anchorAt&&c.acceptedAt<=now&&
+   c.foot.east===l.anchor.east&&c.foot.north===l.anchor.north&&c.foot.height===l.anchor.height;
+ }
  function begin(id:string){
   if(current||loading||host.now()<failedUntil)return;
   const picked=selected(id);if(!picked)return;
-  const {revision,ship,recover}=picked;
-  const lease:Lease={ship,owner:id,revision,epoch:++epoch,recover,state:'pending'};
+  const {revision,ship,recover,foot,acceptedAt}=picked;
+  const lease:Lease={ship,owner:id,revision,epoch:++epoch,recover,anchor:{...foot},anchorAt:acceptedAt,holdUntil:host.now()+resourceHoldMs,state:'pending'};
   current=lease;
   // Kick one read. Never await unbounded source parsing inside the global
   // presence tick and never retain a second source while this lease exists.
   loading=Promise.resolve().then(()=>host.loadShip(ship)).then(source=>{
    if(current!==lease)return;
    const again=selected(id);
-   if(source.ship!==ship||!again||again.revision!==lease.revision||again.ship!==ship||again.recover!==recover)throw Error('D09 selection changed during pin');
+   if(source.ship!==ship||(!(again&&again.revision===lease.revision&&again.ship===ship&&again.recover===recover)&&!resourceHold(lease)))throw Error('D09 selection changed during pin');
    const runtime=createMountedD09ShipCandidate(source,h,s,service,{...host,branchOnly:true,
     mounted:q=>current===lease&&lease.state==='ready'&&q===ship&&host.mounted(),
     originalDockAllowed:(c,q)=>q===ship&&c.principal===lease.owner&&c.revision===lease.revision&&host.originalDockAllowed(c,q)});
    // Set readiness before querying the ready-gated runtime; revoke on any
    // mismatch. A durable recovery must stand on the actual newly pinned S.
    lease.source=source;lease.runtime=runtime;lease.state='ready';
-   if(recover){const cp=host.durableReturnFoot(id);if(!cp?.foot||!runtime.geometry.stand(cp.foot)||!runtime.geometry.stand(again.foot))throw Error('D09 recovered foot lacks real selected S');}
+   if(recover){const cp=host.durableReturnFoot(id);if(!cp?.foot||!runtime.geometry.stand(cp.foot)||(!again||!runtime.geometry.stand(again.foot)))throw Error('D09 recovered foot lacks real selected S');}
    host.publishSource?.(source);
   }).catch(()=>{
    if(current===lease){current=undefined;epoch++;failedUntil=host.now()+2000;host.publishSource?.(undefined);}
@@ -105,10 +119,19 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    // The only stale contact allowed to establish fresh authority is an
    // unchanged stationary reaffirmation of the already authenticated
    // durable inside foot, now on verified S. No velocity or new position.
-   const l=current,cp=host.durableRecovery?.(id),f=cp?.foot;
-   return !!l&&l.state==='ready'&&l.recover&&l.owner===id&&l.revision===revision&&cp?.domain==='weiyang-hub'&&cp.revision===revision&&
-    !!f&&inside(f,l.ship)&&Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<1e-9&&
-    Math.hypot(a.east-f.east,a.north-f.north,a.height-f.height)<=.015&&!!l.runtime!.geometry.stand(a);
+   const l=current;
+   if(!l||l.state!=='ready'||l.owner!==id||l.revision!==revision||
+      Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)>=1e-9||!l.runtime!.geometry.stand(a))return false;
+   const cp=host.durableRecovery?.(id),f=cp?.foot;
+   if(l.recover&&cp?.domain==='weiyang-hub'&&cp.revision===revision&&!!f&&inside(f,l.ship)&&
+      Math.hypot(a.east-f.east,a.north-f.north,a.height-f.height)<=.015)return true;
+   // An already accepted same-lease branch visitor can also reaffirm the
+   // IDENTICAL quantized foot after a long frame. It is not permitted to
+   // move, cross the hatch, initiate a selection or actuate while stale.
+   const anchor=host.acceptedAnchor?.(id);
+   return !!anchor&&anchor.principal===id&&anchor.domain==='weiyang-hub'&&anchor.revision===revision&&anchor.grounded&&
+    Number.isFinite(anchor.acceptedAt)&&anchor.acceptedAt<=host.now()&&nearBranch(anchor.foot,l.ship)&&
+    a.east===anchor.foot.east&&a.north===anchor.foot.north&&a.height===anchor.foot.height;
   }
   if(branch(a)&&!nearBranch(a,p.l.ship)||branch(b)&&!nearBranch(b,p.l.ship))return false;
   // A recovered visitor may walk back inside its selected ship to its
@@ -139,10 +162,10 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    const still=c?.revision===l.revision&&(nearBranch(c.foot,l.ship)||Math.hypot(c.foot.east-center(l.ship),c.foot.north-422)<=.65);
    // Never unload S beneath a connected accepted body or a persisted owner
    // still inside/approaching the original branch after disconnection.
-   if(!durable&&!still&&l.runtime!.canRetire()){current=undefined;epoch++;host.publishSource?.(undefined);}
+   if(!durable&&!still&&!resourceHold(l)&&l.runtime!.canRetire()){current=undefined;epoch++;host.publishSource?.(undefined);}
   }
   if(!current&&!loading)for(const id of ids){begin(id);if(current)break;}
  }
- function disconnect(id:string){current?.runtime?.disconnect(id);}
+ function disconnect(id:string){if(current?.owner===id)current.holdUntil=-Infinity;current?.runtime?.disconnect(id);}
  return {geometry:{stand,step},packet,action,permitsStep,tick,disconnect,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
 }
