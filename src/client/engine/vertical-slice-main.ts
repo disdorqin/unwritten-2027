@@ -41,6 +41,7 @@ import {serviceLeafIds} from '../../shared/world-v4/space/d07-service-wire';
 import {d07NativeServiceCandidate,createD07ServicePresentation} from './world/d07-native-service-candidate';
 import {d07NativeApproachCandidate,readVerifiedD07Candidate,d07NativeLowerPin,createD07CandidatePresentation} from './world/d07-native-approach-candidate';
 import {createSkyDreamHud} from './player/sky-dream-hud';
+import {createOriginalGuardianHud,projectOriginalGuardianHud} from './player/original-guardian-hud';
 import {syncOriginalSkyDreamArt,originalSkyDreamOffer} from './world/original-sky-dream-art';
 import {createOriginalWeiyangElevatorArt} from './world/original-weiyang-elevator-art';
 import {createWeiyangElevatorHud} from './interaction/weiyang-elevator-hud';
@@ -784,6 +785,7 @@ async function main(): Promise<void> {
     desktopEnter.addEventListener('click',enterDesktop);
     host.deferCleanup(()=>desktopEnter.removeEventListener('click',enterDesktop));
     const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
+    const guardianHud=createOriginalGuardianHud(document.body);host.deferCleanup(guardianHud.dispose);
     if(coverActive)input.release();
     const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=!startupRecovery;endCoverLoading();input.release('startup-cover-closed');};
     host.deferCleanup(()=>{if(coverActive){coveredWarmAbort?.abort();closeCover();}});
@@ -2646,7 +2648,10 @@ async function main(): Promise<void> {
       syncOriginalWarriorForgeArt(forgeRoot,presence.currentDomain===cityDomain?presence.undergroundDeepGameplay?.forge?.heat:undefined);
       if(normalMountain&&!mountainAbort.signal.aborted&&depthRouteActive())void tryPalace(performance.now());
       const palaceRoot=loader.getSlot(originalPalaceChunk)?.mounted?.roots.find(r=>r.name===originalPalaceDynamicRoot);
-      syncOriginalPalaceArt(palaceRoot,presence.currentDomain===originalPalaceDomain?presence.undergroundDeepGameplay:undefined);
+      const palaceView=presence.currentDomain===originalPalaceDomain?presence.undergroundDeepGameplay:undefined;
+      syncOriginalPalaceArt(palaceRoot,palaceView);
+      guardianHud.sync(palaceRoot&&worldGroundReady&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&!coverActive&&!startupRecovery
+        ?projectOriginalGuardianHud(presence.currentDomain,sim.pose,palaceView):undefined);
       const lowerStation=loader.getSlot(secondShaftChunk)?.mounted;
       let secondLiftEye:ReturnType<typeof syncSecondShaftTravel>;
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
