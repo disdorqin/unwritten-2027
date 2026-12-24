@@ -48,6 +48,8 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import {createIcePalaceRiteBridge} from './ice-palace-rite-bridge';
+import {atIcePalaceRite,type IcePalaceRite} from '../../../shared/ice-palace-rites';
 import {readD09ExpeditionPacket,readD09ExpeditionIntent,type D09ExpeditionPacket} from '../../../shared/world-v4/space/d09-expedition-wire';
 import {readD07ServicePacket,readD07ServiceIntent,serviceLeafIds,type D07ServicePacket} from '../../../shared/world-v4/space/d07-service-wire';
 import {d07NarrowMotionAt} from '../../../shared/world-v4/space/d07-approach-support';
@@ -214,6 +216,14 @@ export class FormalPresenceClient {
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
   private readonly nativeWeiyangMotion=createNativeWeiyangMotionEnvelope();
+  private readonly icePalaceRites=createIcePalaceRiteBridge(()=>this.now(),()=>crypto.randomUUID());
+  get icePalaceRiteView(){return this.haveId&&this.domain==='town'&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.legacyTransportLocked?this.icePalaceRites.read():undefined;}
+  requestIcePalaceRite(rite:IcePalaceRite){
+    const channel=this.poll;
+    if(!this.icePalaceRiteView||this.visibility()!=='visible'||!this.publishReady||!atIcePalaceRite(rite,this.local)||
+       !this.icePalaceRites.canRequest(rite)||channel&&(channel.inFlight||!channel.session)||!this.sendPose(0,true,true))return false;
+    const sent=this.icePalaceRites.request(rite,m=>this.sendEvent(m));if(sent&&channel&&!channel.inFlight)void this.flushPoll(channel);return sent;
+  }
   private nativeD07Supported=false;
   private nativeD09ExpeditionSupported=false;
   private d09ExpeditionView?:{packet:D09ExpeditionPacket;version:number;receivedAt:number};
@@ -707,6 +717,7 @@ export class FormalPresenceClient {
     this.socket = undefined;
     this.socketJoined = false;
     this.haveId = false;
+    this.icePalaceRites.join(false);
     this.candidateMotion=false;
     this.selfId = null;
     this.joinedName = undefined;
@@ -790,7 +801,7 @@ export class FormalPresenceClient {
         // commit boundary. Never reinterpret a source sample in a target frame.
         if (reply.domain !== this.domain) this.clearRemoteState();
         if (this.poll) this.poll.pendingState = undefined;
-        this.workshop.clear();
+        this.workshop.clear();this.icePalaceRites.changeDomain();
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
         this.nativeWeiyangMotion.reset(this.domain,this.domainRevision,reply.landing);
@@ -815,6 +826,10 @@ export class FormalPresenceClient {
       } else if (result && result.kind === 'rejected') {
         this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
       }
+      return;
+    }
+    if(message.type==='ice-palace-rite'||message.type==='ice-palace-rite-result'){
+      if(this.haveId&&this.domain==='town'&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.icePalaceRites.receive(message);
       return;
     }
     if(message.type==='event'&&(message.kind==='sky-dream-state'||message.kind==='sky-dream-dialogue')){
@@ -1049,6 +1064,7 @@ export class FormalPresenceClient {
     this.tour.join(this.domainRevision,this.tourSupported&&this.domain==='town',message.persistentGuest===true&&this.domain==='town'&&message.originalTourRiding===true);
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
+    this.icePalaceRites.join(message.persistentGuest===true&&message.icePalaceRites===true);
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
     this.environment.join(message);
     this.originalSnowWalls.join(message.freeSnowWalls===true||message.snowfight===true);
@@ -1205,7 +1221,7 @@ export class FormalPresenceClient {
     // Preserve stationary dedupe elsewhere, including ordinary guide/pickup.
     const activePreparationHeartbeat = !force && !changed && !this.moving &&
       this.visibility() === 'visible' && this.now() - this.lastPoseSentAt >= 1000 &&
-      (this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'))||
+      (this.domain==='town'&&this.guestHandshake.mode()==='persistent'&&(['lever','harvest','solstice'] as const).some(r=>atIcePalaceRite(r,this.local,2))||this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'))||
         this.d07Joint?.actuating===true||this.d07Service?.actuating===true||this.d09Expedition?.actuating===true||this.nativeD07ServiceCandidateSupported&&this.domain==='weiyang-hub'&&this.nativeD07NarrowAt(this.local));
     if (!force && !changed && !this.moving && !activePreparationHeartbeat) {
       // A quantization/blocked-foot miss on the expedited probe may not

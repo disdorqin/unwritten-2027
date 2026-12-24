@@ -1,6 +1,7 @@
 import type { PresenceRecord } from './protocol.js';
 
-export const icePalaceBuildingOrigin = [484, 72, 12] as const;
+import {icePalaceOriginENH} from '../shared/ice-palace-rites.js';
+export const icePalaceBuildingOrigin = icePalaceOriginENH;
 /** Local east, eye height and z of the rendered seat. */
 export const icePalaceThroneSeat = [18.96, 2.05, -4.92] as const;
 export const icePalaceThroneSeatTop = 1.07;

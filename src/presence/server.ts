@@ -36,6 +36,7 @@ import {
 import {parseGuardianIntent} from '../shared/vault-guardian-protocol.js';
 import {parseMineCombatIntent} from './mounted-mine-combat-runtime.js';
 import {parseMountedCrystalIntent} from './mounted-crystal-runtime.js';
+import {atIcePalaceRite} from '../shared/ice-palace-rites.js';
 import { createIcePalaceRiteAuthority } from './ice-palace-rite-authority.js';
 import { createIcePalaceFragment } from './ice-palace-fragment.js';
 import type {
@@ -595,7 +596,7 @@ export async function createPresenceServer(options: Options = {}) {
   function icePeer(peerId:number){
     const p=peers.get(peerId);
     if(!p?.name||!p.record||p.worldDomain!=='town'||!p.guestPrincipal||!options.anonymousGuest?.principal(p.guestPrincipal,p)||
-       p.recordAt===undefined||now()<p.recordAt||now()-p.recordAt>cableRidePoseMaxAgeMs||cableRideStore.get(String(p.id)))return;
+       p.recordAt===undefined||now()<p.recordAt||now()-p.recordAt>cableRidePoseMaxAgeMs||cableRideStore.get(String(p.id))||p.guestAir||pendingPresentation(p)||trainLocked(p)||flightBlocks(p)||goalBBlocked(p))return;
     return p;
   }
   function supportsIce(peerId:number,rite:import('../shared/ice-palace-rites.js').IcePalaceRite,principal?:string){
@@ -619,6 +620,21 @@ export async function createPresenceServer(options: Options = {}) {
       }},
     }:{}),
   });
+  // A guest may join outside town, then naturally walk back to the crystal.
+  // The original join-only snapshot is insufficient; near the three real
+  // stands publish only changed old rite frames, never an invented grant.
+  const iceRiteSent=new WeakMap<Peer,string>();let iceRiteViewAt=0;
+  function publishNearbyIceRites(time:number){
+    if(!iceMaterials||time<iceRiteViewAt)return;iceRiteViewAt=time+1000;
+    for(const p of peers.values()){
+      const r=icePeer(p.id)?.record;
+      if(!r){iceRiteSent.delete(p);continue;}
+      const f={east:r.east/100,north:r.north/100,height:r.height/100};
+      if(!(['lever','harvest','solstice'] as const).some(rite=>atIcePalaceRite(rite,f,2))){iceRiteSent.delete(p);continue;}
+      const frame=JSON.stringify({type:'ice-palace-rite',state:icePalaceRites.snapshot(p.id).rites});
+      if(iceRiteSent.get(p)===frame)continue;iceRiteSent.set(p,frame);send(p,frame);
+    }
+  }
   // The palace wreckage fragment is room-local: one per room, consumed by
   // the first admitted pickup, then gone for everyone in the room.
   const icePalaceFragment = createIcePalaceFragment();
@@ -3259,7 +3275,7 @@ export async function createPresenceServer(options: Options = {}) {
     const epoch = wallNow();
     updateTownNight();
     updateUndergroundWater();
-    try{iceMaterials?.inventory.tickIceWindow(epoch);}catch{/* keep last durable state */}
+    try{iceMaterials?.inventory.tickIceWindow(epoch);publishNearbyIceRites(time);}catch{/* keep last durable state */}
     updateTownWeather();
     updateCeremony(epoch);
     updateBell(epoch);
