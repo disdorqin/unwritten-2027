@@ -1,0 +1,236 @@
+{
+  "scope": "Only coordinates extracted from earlier actual native ordinary walk; not an identity, receipt or gameplay state. Rewalk with actual new guest accepted movement.",
+  "proofSha256": {
+    "west": "d311b64f5f6e15f3a17fc0d2c080960e993df4ffb517243477d1661ee9e95063",
+    "plaza": "7f7259895895dc190c519e0d4eadd0031a1db27aace5be4e3a175d3acae3a932"
+  },
+  "westToPlazaSpawn": [
+    {
+      "east": 8,
+      "north": 159,
+      "height": 11.17809009552002
+    },
+    {
+      "east": 24.122443129279862,
+      "north": 159.00307097338435,
+      "height": 10.515881725072289
+    },
+    {
+      "east": 24,
+      "north": 159,
+      "height": 10.561284065246582
+    },
+    {
+      "east": 48.30378462261568,
+      "north": 158.99727743090855,
+      "height": 10
+    },
+    {
+      "east": 48,
+      "north": 159,
+      "height": 10
+    },
+    {
+      "east": 64.05148336764735,
+      "north": 158.97255118304193,
+      "height": 10
+    },
+    {
+      "east": 64,
+      "north": 159,
+      "height": 10
+    },
+    {
+      "east": 70.39318725388623,
+      "north": 156.00236978936238,
+      "height": 10
+    },
+    {
+      "east": 82.39318725388623,
+      "north": 159.00236978936238,
+      "height": 11.722204603099861
+    },
+    {
+      "east": 82,
+      "north": 159,
+      "height": 11.566960334777832
+    },
+    {
+      "east": 101.39064901165537,
+      "north": 159.0018620152452,
+      "height": 13.730470604189675
+    },
+    {
+      "east": 101,
+      "north": 159,
+      "height": 13.748595237731934
+    },
+    {
+      "east": 120.13836083869602,
+      "north": 159.001557623706,
+      "height": 13.604448426965334
+    },
+    {
+      "east": 120,
+      "north": 159,
+      "height": 13.601512908935547
+    },
+    {
+      "east": 145.1050413405548,
+      "north": 159.03874619644185,
+      "height": 11.692529431248252
+    },
+    {
+      "east": 145,
+      "north": 159,
+      "height": 11.704917907714844
+    },
+    {
+      "east": 152.14698694663528,
+      "north": 161.99926069574425,
+      "height": 11.222691669889361
+    },
+    {
+      "east": 164.14698694663528,
+      "north": 158.99926069574425,
+      "height": 12
+    },
+    {
+      "east": 164,
+      "north": 159,
+      "height": 12
+    },
+    {
+      "east": 185.268198293438,
+      "north": 159.10579460464425,
+      "height": 12
+    },
+    {
+      "east": 185,
+      "north": 159,
+      "height": 12
+    },
+    {
+      "east": 199,
+      "north": 165,
+      "height": 12
+    },
+    {
+      "east": 223,
+      "north": 180,
+      "height": 12
+    }
+  ],
+  "plazaSpawnToStation": [
+    {
+      "east": 223,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 227.5,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 232,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 236.5,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 241,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 245.5,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 250,
+      "north": 180,
+      "height": 12
+    },
+    {
+      "east": 254.5,
+      "north": 177,
+      "height": 11.306663513183594
+    },
+    {
+      "east": 259,
+      "north": 173.25,
+      "height": 9.98873519897461
+    },
+    {
+      "east": 263.5,
+      "north": 173.25,
+      "height": 10.95949937749792
+    },
+    {
+      "east": 264.25,
+      "north": 173.25,
+      "height": 11.605216849998191
+    },
+    {
+      "east": 265,
+      "north": 173.25,
+      "height": 12.035695164998373
+    },
+    {
+      "east": 265.75,
+      "north": 173.25,
+      "height": 12.681412637498644
+    },
+    {
+      "east": 266.5,
+      "north": 173.25,
+      "height": 13.327130109998915
+    },
+    {
+      "east": 267.25,
+      "north": 173.25,
+      "height": 13.757608424999095
+    },
+    {
+      "east": 268,
+      "north": 173.25,
+      "height": 14.403325897499368
+    },
+    {
+      "east": 268.75,
+      "north": 173.25,
+      "height": 14.833804212499548
+    },
+    {
+      "east": 269.5,
+      "north": 173.25,
+      "height": 15.479521684999819
+    },
+    {
+      "east": 270.25,
+      "north": 173.25,
+      "height": 15.91
+    },
+    {
+      "east": 271,
+      "north": 174,
+      "height": 15.91
+    },
+    {
+      "east": 271.75,
+      "north": 174.75,
+      "height": 15.91
+    },
+    {
+      "east": 271.5,
+      "north": 180,
+      "height": 15.91
+    }
+  ]
+}
