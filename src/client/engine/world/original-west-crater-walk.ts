@@ -1,3 +1,4 @@
+import {replaceOriginalCraterGroundDetail} from './original-crater-ground-detail';
 import {replaceOriginalCraterWorkshopStatic} from './original-crater-workshop-split';
 import {replaceOriginalUpperTile} from './original-upper-tile';
 /** The original west wire room owns this world-space C terrain. The closed
@@ -39,6 +40,7 @@ export async function loadOriginalWestCraterWalk(options:Parameters<typeof loadC
  const visualDependencies=new Map(c.visualDependencies);visualDependencies.set(m.visual.uri,[m.visual]);
  const returnGeometry=await replaceOriginalUpperTile(registry,visualDependencies,get,options.signal);
  await replaceOriginalCraterWorkshopStatic(registry,visualDependencies,get,options.signal);
+ await replaceOriginalCraterGroundDetail(registry,visualDependencies,get,options.signal);
  return {registry,visualDependencies,returnGeometry};
 }
 

@@ -201,8 +201,12 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false, 
   const splitBase='/models/world-v4/legacy/original-crater-workshop-split-r3/';
   const split=JSON.parse(source('public'+splitBase+'manifest.json'));
   workfaceFiles.push(splitBase+'manifest.json',...split.cells.flatMap(c=>c.pins.map(p=>p.uri)));
+  const detailBase='/models/world-v4/legacy/original-crater-ground-detail-r1/',detail=JSON.parse(source('public'+detailBase+'manifest.json'));
+  assert.equal(detail.cells.length,4);assert.equal(detail.authority,'none');
+  for(const p of [detail.texture,...detail.cells.map(c=>c.visual)]){const b=source('public'+p.uri);assert.equal(b.length,p.bytes);assert.equal(sha256(b),p.sha256);}
+  workfaceFiles.push(detailBase+'manifest.json',detail.texture.uri,...detail.cells.map(c=>c.visual.uri));
   for(const uri of workfaceFiles){
-    await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:uri.endsWith('.gltf')?/^model\/gltf\+json\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
+    await exact(uri,uri.endsWith('.glb')?/^model\/gltf-binary\b/i:uri.endsWith('.gltf')?/^model\/gltf\+json\b/i:uri.endsWith('.png')?/^image\/png\b/i:/^application\/json\b/i,source('public'+uri),/^no-cache$/);
   }
   const tourBase='/models/world-v4/legacy/original-tour-r1/',tourEnvelope=source('public'+tourBase+'envelope.json'),tour=JSON.parse(tourEnvelope);
   await exact(tourBase+'envelope.json',/^application\/json\b/i,tourEnvelope,/^no-cache$/);

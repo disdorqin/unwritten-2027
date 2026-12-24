@@ -1,3 +1,4 @@
+import {craterGroundDetailManifest,craterGroundDetailTexture,craterGroundDetailVisuals} from '../shared/original-crater-ground-detail-pins.js';
 import {readFile,realpath} from 'node:fs/promises';
 import {resolve,sep} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -11,7 +12,7 @@ import {originalMineProductionRockPin,originalMineGalleryFramePin} from '../shar
 type Pin={uri:string;sha256:string;bytes?:number};
 const base='/models/world-v4/legacy/';
 const prefixes=[base+'c/crater-r1/',base+'q1/crater/',base+'original-town-west-seam-r1/',base+'original-first-shaft-r1/',base+'original-return-r1/',base+'original-upper-tile-r1/',base+'original-mine-camp-recovery-r1/'];
-const encounterPins=[originalMineProductionRockPin,originalMineGalleryFramePin,craterWorkshopSplitManifest,...craterWorkshopSplitPins,mineWinchArt,...originalCrystalPins.visual,originalCrystalPins.support,originalCrystalMineGatePin,originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose])];
+const encounterPins=[craterGroundDetailManifest,craterGroundDetailTexture,...craterGroundDetailVisuals,originalMineProductionRockPin,originalMineGalleryFramePin,craterWorkshopSplitManifest,...craterWorkshopSplitPins,mineWinchArt,...originalCrystalPins.visual,originalCrystalPins.support,originalCrystalMineGatePin,originalSnakeVisual,originalSnakePose,snowSiteVisual,snowArt.visual,snowArt.pose,...Object.values(minerArt).flatMap(({visual,pose})=>[visual,pose])];
 export const isWestCraterUri=(uri:string)=>encounterPins.some(p=>p.uri===uri)||uri===waterlineVisual.uri||uri===waterlineSupport.uri||waterlineOrePins.some(p=>p.uri===uri)||uri===workfaceSupport.uri||uri===workfaceVisual.uri||workfaceOrePins.some(p=>p.uri===uri)||prefixes.some(p=>uri.startsWith(p));
 export async function createWestCraterStatic(root:string){
  root=await realpath(root);
@@ -20,10 +21,10 @@ export async function createWestCraterStatic(root:string){
   if(!isWestCraterUri(p.uri)||!/^\/models\/[a-zA-Z0-9./_-]+$/.test(p.uri)||p.uri.split('/').some(x=>x==='.'||x==='..')||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error('west resource identity');
   const file=await realpath(resolve(root,p.uri.slice('/models/'.length)));
   if(!file.startsWith(root+sep))throw Error('west resource path escape');
-  const raw=await readFile(file),binary=p.uri.endsWith('.glb');
+  const raw=await readFile(file),binary=/\.(?:glb|png)$/.test(p.uri);
   const bytes=binary?raw:exactPinnedJson(raw,p.sha256,p.bytes);
   if((p.bytes!==undefined&&bytes.length!==p.bytes)||createHash('sha256').update(bytes).digest('hex')!==p.sha256)throw Error('west resource pin mismatch');
-  return {bytes,mime:binary?'model/gltf-binary':p.uri.endsWith('.gltf')?'model/gltf+json':'application/json',etag:'"'+p.sha256+'"'};
+  return {bytes,mime:p.uri.endsWith('.png')?'image/png':binary?'model/gltf-binary':p.uri.endsWith('.gltf')?'model/gltf+json':'application/json',etag:'"'+p.sha256+'"'};
  }
  const add=(p:Pin)=>{if(pins.has(p.uri))throw Error('duplicate west pin');pins.set(p.uri,p);};
  const envelope={uri:prefixes[0]+'envelope.json',sha256:'cf48fe1d800af69e469c4e4ffa54d955251c2506988eb6065eac0f802507b8f3'};

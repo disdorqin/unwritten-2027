@@ -278,6 +278,17 @@ if (!walkMesh?.isMesh) throw Error('Canonical walk mesh missing');
 walkMesh.updateWorldMatrix(true, false);
 const walkLocal = new Matrix4().multiplyMatrices(invRoot, walkMesh.matrixWorld);
 const walkPos = walkMesh.geometry.getAttribute('position'), walkIndex = walkMesh.geometry.index;
+// Export only the existing authored ground attributes for the independent
+// fragment-colour bake. This branch never writes/re-pins any Q1 donor V or S.
+const detailArg=process.argv.indexOf('--ground-source');
+if(detailArg>=0){
+  const dst=process.argv[detailArg+1];if(!dst)throw Error('ground source output path required');
+  const g=walkMesh.geometry,attrs={};
+  for(const key of ['position','normal','color','aCraterStrata','aCraterGeology','aCraterWorkface','aCraterMoundWear'])attrs[key]=Array.from(g.getAttribute(key).array);
+  const lp=[],w=new Vector3();for(let i=0;i<walkPos.count;i++){w.fromBufferAttribute(walkPos,i).applyMatrix4(walkLocal);lp.push(round(w.x),round(-w.z),round(w.y));}
+  writeFileSync(resolve(dst),JSON.stringify({attrs,local:lp,indices:Array.from(walkIndex.array),matrix:walkLocal.elements,meshName:walkMesh.name}));
+  console.log(JSON.stringify({groundVertices:walkPos.count,groundTriangles:walkIndex.count/3,output:dst}));process.exit(0);
+}
 const surfaceCells = new Map();
 const walkWorldLocal = [];
 for (let i = 0; i < walkPos.count; i++) {
