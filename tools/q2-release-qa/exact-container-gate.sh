@@ -52,8 +52,9 @@ printf 'PASS ice puzzle formal opt-in rejected SHA=%s image=%s\n' "$sha" "$iid"
 clean; cid=
 # Verify only the new isolated-mode route/config pins; do not repeat all 250
 # default-mode HTTP checks or treat this as a gameplay receipt.
-cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE=on -e UW4_PREVIEW_GUEST_COOKIE=on -e UW4_NATIVE_ICE_PUZZLE_CANDIDATE=on "$iid")
+cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE=on -e UW4_PREVIEW_GUEST_COOKIE=on -e UW4_NATIVE_ICE_PUZZLE_CANDIDATE=on -e UW4_NATIVE_D07_CANDIDATE=on -e UW4_NATIVE_D07_SERVICE_CANDIDATE=on -e UW4_NATIVE_D09_EXPEDITION_CANDIDATE=on -e UW4_NATIVE_D09_FLEET_CANDIDATE=on -e UW4_NATIVE_D19_THRESHOLD_CANDIDATE=on "$iid")
 wait_healthy
 docker exec "$cid" node tools/verify-ice-palace-package-mode.mjs --enabled
+docker exec "$cid" node --import tsx --input-type=module -e 'import assert from "node:assert/strict";import {D19_THRESHOLD_VISUAL,D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT} from "./src/shared/world-v4/space/d19-threshold-source.ts";for(const path of [D19_THRESHOLD_VISUAL.uri,...[D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT].map(x=>"/__uw4/native-d07-source/"+x.path)])for(const method of ["HEAD","GET"])assert.equal((await fetch("http://127.0.0.1:8090"+path,{method,signal:AbortSignal.timeout(10000)})).status,404,"unselected D19 source exposed "+path);console.log("PASS D19 selected-only resources closed before selection");'
 printf 'PASS ice puzzle isolated preview SHA=%s image=%s\n' "$sha" "$iid"
 clean; cid=
