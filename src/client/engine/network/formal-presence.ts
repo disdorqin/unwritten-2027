@@ -55,6 +55,7 @@ import {readD07ServicePacket,readD07ServiceIntent,serviceLeafIds,type D07Service
 import {d07NarrowMotionAt} from '../../../shared/world-v4/space/d07-approach-support';
 import {readD07JointIntent,readD07JointPacket,type D07JointPacket} from '../../../shared/world-v4/space/d07-joint-wire';
 import {deferOriginalPumpPress,takeOriginalPumpPress,type DeferredPumpPress} from './original-pump-wire';
+import {deferOriginalDeepPress,takeOriginalDeepPress,type DeferredDeepPress} from './original-deep-press';
 import {candidateMotionCapability,candidateFootPrefix,readCandidateFoot,decodeCandidateNear,candidateNearMask} from '../../../presence/candidate-motion-wire';
 import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStationScene} from '../../../shared/cable-ride';
 import { createCableTransportBridge } from './cable-transport-bridge';
@@ -359,7 +360,7 @@ export class FormalPresenceClient {
 
   private poll: {
     session: string; timer: ReturnType<typeof setInterval> | undefined; inFlight: boolean;
-    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer; lastFlushAt?:number; pendingPump?:DeferredPumpPress;
+    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer; lastFlushAt?:number; pendingPump?:DeferredPumpPress; pendingDeep?:DeferredDeepPress;
   } | undefined;
   private pollRetryTimer: ReturnType<typeof setTimeout> | undefined;
   private receivingFrom: 'ws' | 'poll' = 'ws';
@@ -543,8 +544,19 @@ export class FormalPresenceClient {
   // needs a mounted target, accepted foot and server-authorized operation.
   get undergroundDeepGameplay(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.legacyTransportLocked?this.undergroundMotion.deepView():undefined;}
   requestUndergroundDeepGameplay(intent:unknown):boolean{
-    if(!this.undergroundDeepGameplay||!this.publishReady||!this.sendPose(0,true))return false;
-    return this.undergroundMotion.requestDeepGameplay(intent,message=>this.sendEvent(message));
+    const view=this.undergroundDeepGameplay,channel=this.poll;
+    if(!view||!this.publishReady||channel&&!channel.session)return false;
+    if(channel?.inFlight){
+      if(channel.pendingDeep||this.selfId===null)return false;
+      const pending=deferOriginalDeepPress(intent,view,{domain:this.domain,revision:this.domainRevision,session:channel.session,peerId:this.selfId,now:this.now(),foot:this.local});
+      if(!pending)return false;
+      channel.pendingDeep=pending;return true;
+    }
+    // A POLL action is delivered with its own certified pose, not a stale or
+    // later overwritten state. WS keeps its original bounded dedupe.
+    if(!this.sendPose(0,true,!!channel))return false;
+    const sent=this.undergroundMotion.requestDeepGameplay(intent,message=>this.sendEvent(message));
+    if(sent&&channel)void this.flushPoll(channel);return sent;
   }
   /** Only a fresh authenticated underground snapshot supplies dynamic water. */
   get undergroundFerry(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.tour.locked()&&!this.spaceMission.locked()&&!this.cable.locked()&&!this.legacyTransport.locked()?this.undergroundMotion.ferryView():undefined;}
@@ -1161,6 +1173,10 @@ export class FormalPresenceClient {
 
   /** Host publishes the local foot each frame (client-led motion). */
   sample(active: boolean, east: number, north: number, height: number, yaw: number, ready = true): void {
+    // Retire an unsent deep press on any intervening movement/readiness loss,
+    // even if the player later returns to the same coordinates before POLL.
+    const pending=this.poll?.pendingDeep,q=pending?.context.foot;
+    if(q&&(!active||!ready||this.legacyTransportLocked||east!==q.east||north!==q.north||height!==q.height||yaw!==q.yaw))this.poll!.pendingDeep=undefined;
     this.publishReady = ready && !this.legacyTransportLocked;
     if (active && this.publishReady && this.transfer.pending() === 0) {
       this.local.east = east;
@@ -1459,6 +1475,11 @@ export class FormalPresenceClient {
       if(delivered&&pendingPump&&this.poll===channel&&!deadline.signal.aborted){
         const intent=takeOriginalPumpPress(pendingPump,this.undergroundPump,{domain:this.domain,revision:this.domainRevision,session:channel.session,now:this.now(),foot:this.local});
         if(intent)this.requestUndergroundPump(intent);
+      }
+      const pendingDeep=channel.pendingDeep;channel.pendingDeep=undefined;
+      if(delivered&&pendingDeep&&this.poll===channel&&!channel.inFlight&&!deadline.signal.aborted&&this.selfId!==null){
+        const intent=takeOriginalDeepPress(pendingDeep,this.undergroundDeepGameplay,{domain:this.domain,revision:this.domainRevision,session:channel.session,peerId:this.selfId,now:this.now(),foot:this.local});
+        if(intent)this.requestUndergroundDeepGameplay(intent);
       }
       // Resume from the network task instead of waiting for another renderer-delayed tick.
       if(deadline.signal.aborted&&this.poll===channel&&channel.session){
