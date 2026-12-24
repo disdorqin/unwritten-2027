@@ -5,6 +5,7 @@ import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {loadOriginalFrontRidgeConnector} from './original-front-ridge-connector';
 import {certifyOriginalRidgeGroundStep} from '../physics/legacy-front-ridge';
+import {LEGACY_TOWN_TERRAIN_SOURCES} from '../physics/legacy-town-terrain';
 import {originalFixedTerraceFrame,originalRearGateFrame} from './original-fixed-terrace-frame';
 import {loadOriginalRearGround} from './original-rear-ground';
 import {loadCandidateRegistry} from './candidate-registry';
@@ -87,7 +88,13 @@ export async function loadMountedFrontRidge(options:Parameters<typeof loadOrigin
    if(domain==='town'&&t.scope.south>a31OutdoorMountainNorth||domain==='mountain'&&t.scope.north<a31OutdoorMountainNorth)continue;
    const id='front-r2/'+domain+'/'+t.id,assetId=id+'.terrain',instanceId=id+'.ground';
    const s=front.support.createProvider(id,t.scope);
-   surfaces.set(id,{...s,centreFootOnly:true,id:'ridge-s:'+id,domainId:domain,instanceId,sourceResource:Object.freeze({...front.manifest.support}),allowsGroundStep:(a,b)=>certifyOriginalRidgeGroundStep(front.support.sample,a,b)});
+   surfaces.set(id,{...s,centreFootOnly:true,id:'ridge-s:'+id,domainId:domain,instanceId,sourceResource:Object.freeze({...front.manifest.support}),
+    // The independently captured 4m town terrain proxies (including b3x
+    // floor:4859 at E507/N533) are not authored decks. The exact 1m ridge
+    // claims them only where this mounted provider has a valid source cell.
+    // SupportIndex still keeps every non-walkable collider and unrelated floor.
+    ...(domain==='town'?{replacesSourceCanonicalIds:LEGACY_TOWN_TERRAIN_SOURCES}:{}),
+    allowsGroundStep:(a,b)=>certifyOriginalRidgeGroundStep(front.support.sample,a,b)});
    chunks.push({chunkId:id,domainId:domain,bounds:t.bounds,
     assets:[{assetId,kind:'fixed-static',revision:t.lods[0].sha256,visual:{materialFamily:'original-front-ridge',lods:t.lods.map(l=>({...l,byteLength:l.bytes}))},
       collision:{uri:'source-grid://'+id,supportRequired:true}}],

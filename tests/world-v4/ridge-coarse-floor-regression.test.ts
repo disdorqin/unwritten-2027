@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {prepareLegacyFrontRidgeConnectorSupport,LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE as pin,certifyOriginalRidgeGroundStep} from '../../src/client/engine/physics/legacy-front-ridge';
+import {LEGACY_TOWN_TERRAIN_SOURCES} from '../../src/client/engine/physics/legacy-town-terrain';
+import {SupportIndex} from '../../src/client/engine/physics/support';
+
+test('actual B3x coarse terrain capture cannot block an owned original ridge cell; other decks and blockers remain solid',async()=>{
+ const asset='uw.town.town-core.town-fill-b3x.01';
+ const side=JSON.parse(readFileSync('assets-source/world-v4/legacy/collision/'+asset+'.collision.json','utf8'));
+ assert.equal(side.source,'canonical-3x-terrain-grid');
+ assert.match(side.note,/grid step 4m/);
+ const box=side.floors[4859];assert.deepEqual(box,{min:[504.7,143.071,-536.514],max:[508.7,143.671,-532.514]});
+ const source=await prepareLegacyFrontRidgeConnectorSupport(Uint8Array.from(readFileSync('public'+pin.supportUri)).buffer,pin.reviewSha256);
+ const s=new SupportIndex(),e=507.5,n=532.5,h=source.sample(e,n)!.heightH;
+ assert.ok(Math.abs(h-142.91848754882812)<.001);
+ const floor={id:'coarse',canonicalId:'coarse',sourceCanonicalId:asset+':floor:4859',domainId:'town',walkable:true,footprint:{west:box.min[0],east:box.max[0],south:-box.max[2],north:-box.min[2]},bottomH:box.min[1],topH:box.max[1]};
+ s.insert(floor);
+ const q={east:e,north:n,standH:h,supportHeight:h,radius:.27,domainId:'town'};
+ const provider={...source.createProvider('ridge',{west:448,east:512,south:526,north:590}),id:'ridge-s:actual',domainId:'town',centreFootOnly:true as const,allowsGroundStep:(a:any,b:any)=>certifyOriginalRidgeGroundStep(source.sample,a,b)};
+ const off=s.registerSurface(provider);
+ assert.equal(s.bodyBlocked(q),true);off();
+ const release=s.registerSurface({...provider,replacesSourceCanonicalIds:LEGACY_TOWN_TERRAIN_SOURCES});
+ assert.equal(s.bodyBlocked(q),false);
+ assert.ok(Math.abs(s.query({east:e,north:n,heightH:h+.12,maxDrop:.24,domainId:'town'})!.topH-h)<1e-8);
+ const unrelated={...floor,id:'deck',canonicalId:'deck',sourceCanonicalId:'real-authored-deck:floor:1'};
+ s.insert(unrelated);assert.equal(s.bodyBlocked(q),true);s.remove('deck');
+ s.insert({...floor,id:'wall',canonicalId:'wall',sourceCanonicalId:asset+':collider:99',walkable:false});
+ assert.equal(s.bodyBlocked(q),true);s.remove('wall');
+ release();assert.equal(s.bodyBlocked(q),true);
+});
