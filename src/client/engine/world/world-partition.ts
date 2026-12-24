@@ -36,6 +36,12 @@ export class WorldPartitionIndex {
   if(this.chunks.has(c.chunkId)||!validBounds(c.bounds))throw Error('invalid partition chunk '+c.chunkId);
   this.chunkGrid.insert(c.chunkId,footprint(c.bounds),c);this.chunks.set(c.chunkId,c);
  }
+ /** Only detached, unscoped chunks may be forgotten. The owner must
+  * already have released V/S and any streaming lease. */
+ removeUnscopedChunk(id:string){
+  const c=this.chunks.get(id);if(!c||[...this.rooms.values()].some(r=>r.chunkId===id)||[...this.portals.values()].some(p=>p.a.chunkId===id||p.b.chunkId===id))return false;
+  if(!this.chunkGrid.remove(id))return false;this.chunks.delete(id);return true;
+ }
  chunksAt(domainId:string,east:number,north:number,height?:number){
   if(![east,north].every(Number.isFinite)||height!==undefined&&!Number.isFinite(height))return [];
   return this.chunkGrid.queryRadius(east,north,0).map(r=>this.chunkGrid.value(r.id)!)

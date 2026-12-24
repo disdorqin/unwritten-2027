@@ -16,8 +16,9 @@ const same=(a:VerifiedVisualPin,b:VerifiedVisualPin)=>a.uri===b.uri&&a.sha256===
 export function exactD07ServiceAOClosure(pins:readonly VerifiedVisualPin[]|undefined){
  return !!pins&&pins.length===2&&pins.some(x=>same(x,d07ServiceAOPins.at(-1)!))&&pins.some(x=>d07ServiceAOPins.slice(0,-1).some(y=>same(x,y)));
 }
+export const isD09NativeAsset=(id:string)=>/^d09-(expedition|escort|interceptor|transport-engineering):/.test(id);
 export function d07ServiceAtomicMountLimit(assetId:string,pins:readonly VerifiedVisualPin[]|undefined){
- return (assetId.startsWith('d07-service:')||assetId.startsWith('d09-expedition:'))&&exactD07ServiceAOClosure(pins)?(assetId.startsWith('d09-expedition:')&&pins?.some(p=>p.uri===uri+'cockpit-body.glb')?128:96)*1024*1024:80*1024*1024;
+ return (assetId.startsWith('d07-service:')||isD09NativeAsset(assetId))&&exactD07ServiceAOClosure(pins)?(isD09NativeAsset(assetId)&&pins?.some(p=>p.uri===uri+'cockpit-body.glb')?128:96)*1024*1024:80*1024*1024;
 }
 
 /** On the D09 mobile visual tier, a known oversized decoded clone is not
@@ -25,5 +26,5 @@ export function d07ServiceAtomicMountLimit(assetId:string,pins:readonly Verified
  * and the host may retreat from its still-certified D07 port. */
 export function d09MobileAtomicMountLimit(assetId:string,pins:readonly VerifiedVisualPin[]|undefined,mobile:boolean){
  const original=d07ServiceAtomicMountLimit(assetId,pins);
- return mobile&&assetId.startsWith('d09-expedition:')?Math.min(original,96*1024*1024):original;
+ return mobile&&isD09NativeAsset(assetId)?Math.min(original,96*1024*1024):original;
 }

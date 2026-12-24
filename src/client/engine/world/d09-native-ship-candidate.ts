@@ -10,7 +10,7 @@ import {d09HatchPose,type D09Ship,type D09Verified} from '../../../shared/world-
 import type {D07ServiceVerified} from '../../../shared/world-v4/space/d07-service-route-support';
 export const d09NativeShipChunk=(ship:D09Ship)=>'original-weiyang-d09-'+ship;
 export const d09NativeShipLeaf=(ship:D09Ship)=>'port-'+ship+'-cabin-17';
-export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,readStep:()=>number){
+export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,readStep:()=>number,sharedSpine=false){
  const ship=v.ship,domainId='weiyang-hub',chunkId=d09NativeShipChunk(ship),registry:CompiledRegistry={schemaVersion:1,domainId,chunks:[]};
  const assets:NonNullable<CompiledRegistry['chunks'][number]['assets']>=[],instances:CompiledRegistry['chunks'][number]['instances']=[],visualDependencies=new Map<string,readonly VerifiedVisualPin[]>();
  const owner=v.placements.find(p=>p.instanceId==='port-dock-'+ship);if(!owner?.visual.uri)throw Error('D09 source support owner missing');
@@ -25,7 +25,7 @@ export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D
  const eastbound=v.centerE>256;
  const west=eastbound?260.3:v.centerE-.45,east=eastbound?v.centerE+.92+.58:251.7;
  registry.chunks.push({chunkId,domainId,bounds:{min:[Math.min(west,v.centerE-16),421.7,-9],max:[Math.max(east,v.centerE+16),464,-2]},assets,instances});
- const owns=(e:number,n:number)=>(eastbound?e>west&&e<=east:e>=west&&e<east)&&n>=421.7&&n<=449;
+ const owns=(e:number,n:number)=>(eastbound?e>west&&e<=east:e>=west&&e<east)&&(sharedSpine?n>422.5:n>=421.7)&&n<=449;
  const surface:SupportSurfaceProvider={id:chunkId+'.exact-route',domainId,chunkId,instanceId:owner.instanceId,
   sourceResource:{uri:owner.visual.uri,bytes:owner.visual.bytes,sha256:owner.visual.sha256},
   bounds:{west,east,south:421.7,north:449,bottomH:-6.22,topH:-5.75},

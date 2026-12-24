@@ -5,7 +5,7 @@ import {d07ServiceRegion,d07ServiceRouteFloor,d07ServiceRouteBodyBlocked,d07Serv
 import {readD07ServicePacket,serviceLeafIds,type D07ServicePacket} from '../../../shared/world-v4/space/d07-service-wire';
 import {enToRender,quatToRender} from '../../../shared/world-v4/coordinates';
 type Selection=Awaited<ReturnType<typeof loadOriginalWeiyangRooms>>;
-export function d07NativeServiceCandidate(base:Selection,v:D07ServiceVerified,readStep:(id:string)=>number):Selection{
+export function d07NativeServiceCandidate(base:Selection,v:D07ServiceVerified,readStep:(id:string)=>number,fullPortSpine=false):Selection{
  const registry=structuredClone(base.registry),visualDependencies=new Map(base.visualDependencies),sourceGridSurfaces=new Map(base.sourceGridSurfaces);
  const id=originalWeiyangRingChunk('lower'),chunk=registry.chunks.find(c=>c.chunkId===id),old=sourceGridSurfaces.get(id);
  if(!chunk||!chunk.assets||!old||!chunk.instances.some(i=>i.instanceId==='df2-joint-left'))throw Error('D07 service requires exact canonical selection');
@@ -22,11 +22,11 @@ export function d07NativeServiceCandidate(base:Selection,v:D07ServiceVerified,re
   chunk.instances.push({assetId:key,instanceId:row.instanceId,domainId:chunk.domainId,chunkId:id,transform:{position:[...row.transform.position],rotation:[...row.transform.rotation],scale:[...row.transform.scale]}});
   visualDependencies.set(uri,v.visualDependencies.get(uri)!.map(p=>({uri:p.uri!,bytes:p.bytes,sha256:p.sha256})));
  }
- chunk.bounds.max[1]=425;chunk.bounds.max[0]=Math.max(chunk.bounds.max[0],273);
- sourceGridSurfaces.set(id,{...old,bounds:{...old.bounds,north:425,east:Math.max(old.bounds.east,273)},
-  sample:(e,n)=>{const h=d07ServiceRegion({east:e,north:n,height:-6})?d07ServiceRouteFloor(v,e,n,-6,.04,.28):undefined;return h===undefined?old.sample(e,n):h===null?null:{heightH:h,normal:[0,0,1]};},
-  walkSupport:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH})?d07ServiceRouteFloor(v,q.east,q.north,q.standH,q.maxStep,Math.max(.28,q.radius)):q.north>old.bounds.north?undefined:old.walkSupport?.(q),
-  blocksBody:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH})?d07ServiceRouteBodyBlocked(v,readStep,{east:q.east,north:q.north,height:q.standH,radius:Math.max(.28,q.radius),bodyHeight:Math.max(1.8,q.bodyHeight)}):!!old.blocksBody?.(q),
+ chunk.bounds.max[1]=425;chunk.bounds.max[0]=Math.max(chunk.bounds.max[0],fullPortSpine?311:273);if(fullPortSpine)chunk.bounds.min[0]=Math.min(chunk.bounds.min[0],201);
+ sourceGridSurfaces.set(id,{...old,bounds:{...old.bounds,north:425,east:Math.max(old.bounds.east,fullPortSpine?311:273),west:Math.min(old.bounds.west,fullPortSpine?201:old.bounds.west)},
+  sample:(e,n)=>{const h=d07ServiceRegion({east:e,north:n,height:-6},fullPortSpine)?d07ServiceRouteFloor(v,e,n,-6,.04,.28):undefined;return h===undefined?old.sample(e,n):h===null?null:{heightH:h,normal:[0,0,1]};},
+  walkSupport:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH},fullPortSpine)?d07ServiceRouteFloor(v,q.east,q.north,q.standH,q.maxStep,Math.max(.28,q.radius)):q.north>old.bounds.north?undefined:old.walkSupport?.(q),
+  blocksBody:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH},fullPortSpine)?d07ServiceRouteBodyBlocked(v,readStep,{east:q.east,north:q.north,height:q.standH,radius:Math.max(.28,q.radius),bodyHeight:Math.max(1.8,q.bodyHeight)}):!!old.blocksBody?.(q),
  });
  return {...base,registry,visualDependencies,sourceGridSurfaces};
 }

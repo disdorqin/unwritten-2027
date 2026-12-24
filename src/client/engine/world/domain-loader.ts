@@ -1,5 +1,5 @@
 import {SidecarReadAhead,observedSlowSidecar} from '../assets/sidecar-read-ahead';
-import {d09MobileAtomicMountLimit} from '../assets/d07-service-ao';
+import {d09MobileAtomicMountLimit,isD09NativeAsset} from '../assets/d07-service-ao';
 import {decodedContainerMountWeight} from '../assets/decoded-residency';
 /**
  * A-R01/R02: the ONLY seam B/C/D content uses to enter the 4.0 runtime.
@@ -1039,7 +1039,7 @@ export class DomainLoader {
         }
       };
       const mountBytes=decodedContainerMountWeight(container.decodedFootprint,container.byteLength);
-      const mobileD09=this.deps.containers.nativeD09MobileVisualEnabled&&asset.assetId.startsWith('d09-expedition:');
+      const mobileD09=this.deps.containers.nativeD09MobileVisualEnabled&&isD09NativeAsset(asset.assetId);
       const atomicLimit=d09MobileAtomicMountLimit(asset.assetId,resolvedKey.verifiedPins,mobileD09);
       // A frame job larger than its atomic cap can otherwise never run.
       // Only the isolated mobile D09 stage fails here; normal PC/world
@@ -1464,6 +1464,27 @@ export class DomainLoader {
     slot.dynamicBlockers?.clear();
     slot.state = 'unloaded';
     slot.lastLod = -1;
+    return true;
+  }
+
+  /** Retire a server-selected, unscoped D09 near workset after the actual
+   * coordinator released its berth. The caller must still be on safe spine.
+   * Removes planner and source-grid ownership so a nearby old ship cannot
+   * be automatically remounted or retain its large triangle index. */
+  removeD09NearChunk(chunkId:string):boolean{
+    const slot=this.slots.get(chunkId);if(!slot||slot.chunk.domainId!=='weiyang-hub'||
+      !/^original-weiyang-d09-(interceptor|escort|expedition|transport-engineering)$/.test(chunkId)||
+      slot.chunk.portals?.length||slot.chunk.roomId||slot.chunk.layerId||slot.visualVariants||this.preparingChunks.has(chunkId))return false;
+    if(!this.partition.removeUnscopedChunk(chunkId))return false;
+    const keys=slot.mounted?.loads.map(l=>l.key)??[];
+    this.unmountChunk(chunkId);
+    // Retire idle decoded near-ship data immediately; shared active leases
+    // are refused by ContainerRegistry.unload, so common AO survives.
+    for(const key of keys)this.deps.containers.unload(key);this.deps.planner.remove(slot.chunk.domainId,chunkId);
+    this.slots.delete(chunkId);this.admittedSourceGrids.delete(chunkId);this.mobileCoarseable.delete(slot);
+    const gateId='domain-loader:'+chunkId;this.deps.support.removeTraversalGate(gateId);this.traversalGateIds.delete(gateId);
+    const remaining=new Set([...this.slots.values()].flatMap(s=>s.chunk.assets.flatMap(a=>a.visual.lods.map(l=>l.uri))));
+    for(const a of slot.chunk.assets)for(const l of a.visual.lods)if(!remaining.has(l.uri))this.admittedVisualPins.delete(l.uri);
     return true;
   }
 

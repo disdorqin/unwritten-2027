@@ -32,8 +32,9 @@ import {originalOrbitalDoor} from './world/original-orbital-door';
 import {loadOriginalWeiyangRooms} from './world/original-weiyang-rooms';
 import {appendOriginalIcePalaceCore,originalIcePalaceCoreChunk} from './world/original-ice-palace-core';
 import {atIcePalaceRite,type IcePalaceRite} from '../../shared/ice-palace-rites';
-import {readVerifiedD09Expedition,type D09ExpeditionVerified} from '../../shared/world-v4/space/d09-expedition-support';
-import {readVerifiedD09Candidate} from '../../shared/world-v4/space/d09-hatch-geometry';
+import {readVerifiedD09Ship,readVerifiedD09Expedition,type D09ExpeditionVerified} from '../../shared/world-v4/space/d09-expedition-support';
+import {d09Ships,d09HatchPose,type D09Ship,readVerifiedD09Candidate} from '../../shared/world-v4/space/d09-hatch-geometry';
+import {d09NativeShipSelection,d09NativeShipChunk,d09NativeShipLeaf,createD09ShipPresentation} from './world/d09-native-ship-candidate';
 import {d09NativeExpeditionSelection,d09NativeExpeditionChunk,d09NativeExpeditionLeaf,createD09ExpeditionPresentation} from './world/d09-native-expedition-candidate';
 import {readVerifiedD07ServiceRoute,type D07ServiceVerified} from '../../shared/world-v4/space/d07-service-route-support';
 import {serviceLeafIds} from '../../shared/world-v4/space/d07-service-wire';
@@ -525,7 +526,7 @@ async function main(): Promise<void> {
       assetBaseUrl: sliceBase,
       // Spawn certification depends only on the birth/walk placement's true V/S.
       // Distant terrain and the 16 MB tavern are independent transactions.
-      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk,'original-weiyang-ring-lower','original-weiyang-ring-middle','original-weiyang-ring-upper',d09NativeExpeditionChunk,originalIcePalaceCoreChunk]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
+      requireCompleteChunks: new Set(['town-street',secondShaftChunk,originalWarriorCityChunk,originalPalaceChunk,originalCrystalChunk,'original-weiyang-ring-lower','original-weiyang-ring-middle','original-weiyang-ring-upper',d09NativeExpeditionChunk,originalIcePalaceCoreChunk,...d09Ships.map(d09NativeShipChunk)]),maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,criticalMountTimeoutMs:90_000,
       fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
@@ -1037,7 +1038,7 @@ async function main(): Promise<void> {
       return d07NativeServiceCandidate(approach,d07ServiceVerified,id=>{
         const p=presence.d07Service;
         return p&&d07ServicePresentation?.revision()===p.revision&&d07ServicePresentationRevision===p.domainRevision?d07ServicePresentation.step(id):0;
-      });
+      },presence.nativeD09FleetCandidateSupported);
     },selection=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(selection);weiyangIndexed=true;
@@ -1081,6 +1082,53 @@ async function main(): Promise<void> {
       }finally{if(timer!==undefined)clearTimeout(timer);mountainAbort.signal.removeEventListener('abort',relay);}
     },selection=>{if(mountainAbort.signal.aborted)return;loader.indexVerifiedSelection(selection);d09NativeSelected=true;},
     e=>{if(!mountainAbort.signal.aborted){if(pcSpaceResources)say(state,'远征舰舱室资源未就绪：'+String(e));else failD09Mobile(d09AttemptRevision,e);}});
+    // Fleet mode is optional isolated QA. Server accepted port-foot chooses
+    // a single near berth; the client cannot choose a ship via the wire.
+    let fleetNear:{ship:D09Ship;epoch:number;domainRevision:number;presentation:ReturnType<typeof createD09ShipPresentation>}|undefined;
+    let fleetLoad:{ship:D09Ship;epoch:number;controller:AbortController}|undefined,fleetRetryAt=0,fleetFailedEpoch:number|undefined;
+    const fleetRoot=(ship:D09Ship,name:string)=>loader.getSlot(d09NativeShipChunk(ship))?.mounted?.roots.find(r=>r.name===name);
+    const retireFleetNear=()=>{
+      if(!fleetNear)return true;
+      // Never drop a current mounted support under a local predicted foot.
+      if(presence.currentDomain==='weiyang-hub'&&sim.pose.north>422.5&&Math.abs(sim.pose.east-(d09HatchPose(fleetNear.ship,0).leaf.position[0]+.85))<3)return false;
+      if(!loader.removeD09NearChunk(d09NativeShipChunk(fleetNear.ship)))return false;
+      fleetNear=undefined;return true;
+    };
+    const syncD09Fleet=()=>{
+      const p=presence.d09Fleet;if(!p||!d07ServiceVerified||mountainAbort.signal.aborted)return;
+      const ship=p.ship;
+      if(!ship||fleetFailedEpoch!==p.epoch||Math.abs(sim.pose.east-(d09HatchPose(ship,0).leaf.position[0]+.85))>5||sim.pose.north<419)fleetFailedEpoch=undefined;
+      if(fleetLoad&&(fleetLoad.ship!==ship||fleetLoad.epoch!==p.epoch)){fleetLoad.controller.abort();fleetLoad=undefined;fleetRetryAt=0;}
+      if(fleetNear&&(fleetNear.ship!==ship||fleetNear.epoch!==p.epoch)&&!retireFleetNear())return;
+      if(fleetNear){
+        const slot=loader.getSlot(d09NativeShipChunk(fleetNear.ship));
+        if(!slot?.mounted&&(slot?.state==='failed'||slot?.state==='blocked')&&retireFleetNear()){
+          fleetFailedEpoch=p.epoch;say(state,'舰船源未就绪，可在原港口安全退回。');return;
+        }
+        if(p.gate)fleetNear.presentation.apply(p.gate);return;
+      }
+      if(!ship||!p.ready||fleetLoad||fleetFailedEpoch===p.epoch||performance.now()<fleetRetryAt)return;
+      const center=d09HatchPose(ship,0).leaf.position[0]+.85;
+      if(Math.abs(sim.pose.east-center)>5||sim.pose.north<419||sim.pose.north>449)return;
+      const controller=new AbortController(),pending={ship,epoch:p.epoch,controller};
+      fleetLoad=pending;const abort=()=>controller.abort();mountainAbort.signal.addEventListener('abort',abort,{once:true});
+      const read=async(path:string)=>{const url=path.startsWith('/models/')?path:'/__uw4/native-d07-source/'+path;const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error('舰船精确资源 HTTP '+r.status);return r.arrayBuffer();};
+      const service=d07ServiceVerified;
+      const timer=!pcSpaceResources?setTimeout(()=>controller.abort(new Error('D09 fleet mobile exact source timeout')),45000):undefined;
+      const staged=pcSpaceResources?Promise.all([readVerifiedD09Ship(ship,read),readVerifiedD09Candidate(read)]):(async()=>{
+        const h=await readVerifiedD09Candidate(read);controller.signal.throwIfAborted();
+        const v=await readVerifiedD09Ship(ship,read,{yieldControl:async()=>{await new Promise<void>(r=>setTimeout(r,0));controller.signal.throwIfAborted();}});return [v,h] as const;
+      })();
+      void staged.then(([v,h])=>{
+        const q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==p.domainRevision)return;
+        const presentation=createD09ShipPresentation(ship,id=>fleetRoot(ship,id),q.domainRevision);
+        const selection=d09NativeShipSelection(v,h,service,()=>{
+          const live=presence.d09Fleet;return live?.ready&&live.ship===ship&&live.epoch===pending.epoch&&live.gate?.revision===presentation.revision()?presentation.step():0;
+        },true);
+        loader.indexVerifiedSelection(selection);fleetNear={ship,epoch:q.epoch,domainRevision:q.domainRevision,presentation};
+      }).catch(e=>{if(fleetLoad===pending&&!mountainAbort.signal.aborted){fleetRetryAt=performance.now()+5000;fleetFailedEpoch=p.epoch;say(state,'舰船资源未就绪，可在港口安全返回：'+String(e));}})
+        .finally(()=>{if(timer!==undefined)clearTimeout(timer);mountainAbort.signal.removeEventListener('abort',abort);if(fleetLoad===pending)fleetLoad=undefined;});
+    };
     const skyEastRimSupport=createOriginalSkyEastRimSupport(support,id=>!!loader.getSlot(id)?.mounted);
     const trySkyIntake=mountainIntakeGate(async()=>{
       const m=await loadOriginalSkyCore({signal:mountainAbort.signal,rimSupport:skyEastRimSupport});
@@ -1796,6 +1844,15 @@ async function main(): Promise<void> {
       const rite=rites.find(r=>atIcePalaceRite(r,sim.pose)&&(r==='lever'?p.state.leverAvailable:r==='harvest'?p.state.harvestAvailable:p.state.solsticeRite==='ready'));
       return rite?{rite,label:labels[rite]}:undefined;
     };
+    const d09FleetOffer=()=>{
+      const p=presence.d09Fleet,near=fleetNear;
+      if(!near||!p?.ready||p.ship!==near.ship||p.epoch!==near.epoch||p.domainRevision!==near.domainRevision||!p.gate?.offer||
+        p.gate.revision!==near.presentation.revision()||!fleetRoot(near.ship,d09NativeShipLeaf(near.ship))||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||
+        presence.legacyTransportLocked||coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
+      if(!certifiedPortalFoot('weiyang-hub',sim.pose))return;
+      const name={'interceptor':'截击舰','escort':'护卫舰','expedition':'远征舰','transport-engineering':'工程运输舰'}[near.ship];
+      return {intent:{ship:near.ship,epoch:near.epoch,action:p.gate.offer,expectedRevision:p.gate.revision},label:'E · '+name+(p.gate.offer==='open'?'开启舱门':'关闭舱门')};
+    };
     const d09Offer=()=>{
       const p=presence.d09Expedition;
       if(!d09NativeSelected||!p?.offer||d09Presentation?.revision()!==p.revision||d09PresentationRevision!==p.domainRevision||
@@ -1823,6 +1880,7 @@ async function main(): Promise<void> {
     const triggerInteraction = () => {
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(dreamHud.open())return true;
+      const nativeFleet=d09FleetOffer();if(nativeFleet){input.release();if(!presence.requestD09Fleet(nativeFleet.intent))say(state,'舱门操作未受理，请在原位等待复核。');return true;}
       const nativeExpedition=d09Offer();if(nativeExpedition){input.release();if(!presence.requestD09Expedition(nativeExpedition.intent))say(state,'舱门操作未受理，请在原位等待复核。');return true;}
       const nativeService=d07ServiceOffer();if(nativeService){input.release();if(!presence.requestD07Service(nativeService.intent))say(state,'服务气闸未受理，请在原位等待复核。');return true;}
       const nativeJoint=d07Offer();if(nativeJoint){input.release();if(!presence.requestD07Joint(nativeJoint.intent))say(state,'气闸操作未受理，请在原位等待复核。');return true;}
@@ -2533,6 +2591,7 @@ async function main(): Promise<void> {
       const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
       syncOriginalCrystalArt(crystalRoot,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined,originalCrystalMonkeyAtOrigin(presence.zodiacActivity));
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
+      if(presence.currentDomain!=='weiyang-hub'&&(fleetLoad||fleetNear)){fleetLoad?.controller.abort();fleetLoad=undefined;retireFleetNear();}
       if(normalMountain&&!mountainAbort.signal.aborted&&presence.currentDomain==='weiyang-hub')void tryWeiyangIntake(performance.now());
       if(d07NativeSelected&&presence.currentDomain==='weiyang-hub'&&streamedDomain==='weiyang-hub'&&!deviceWasLost&&!document.hidden){
         const revision=presence.domainRevisionValue;
@@ -2541,7 +2600,8 @@ async function main(): Promise<void> {
         // D09 exact source decoding/22-root staging is substantial. Do it
         // only at the sealed port (or a real cold restore), never midway
         // through the D07 service interlock whose owner needs timely ACKs.
-        if(d07ServiceSelected&&presence.nativeD09ExpeditionCandidateSupported){
+        if(d07ServiceSelected&&presence.nativeD09FleetCandidateSupported)syncD09Fleet();
+        if(d07ServiceSelected&&presence.nativeD09ExpeditionCandidateSupported&&!presence.nativeD09FleetCandidateSupported){
           if(!pcSpaceResources&&d09MobileFailedRevision===revision&&sim.pose.north<419){
             // Actual southbound retreat is complete before an unready
             // optional stage can be armed again. Never retry mid-interlock.
@@ -2625,7 +2685,7 @@ async function main(): Promise<void> {
       if(cold&&coldFoot.grounded)walk.speedScale=skyColdWalkScale(cold.weather,coldFoot.yaw,walk.forward,walk.right);
       if(d07NativeSelected&&presence.currentDomain==='weiyang-hub'&&presence.nativeD07NarrowAt(sim.pose)){
         walk.speedScale=Math.min(walk.speedScale??1,.82);walk.sprintHeld=false;walk.jumpPressed=false;
-        const preparingD09=presence.nativeD09ExpeditionCandidateSupported&&d09IntakeRevision===presence.domainRevisionValue&&
+        const preparingD09=!presence.nativeD09FleetCandidateSupported&&presence.nativeD09ExpeditionCandidateSupported&&d09IntakeRevision===presence.domainRevisionValue&&
           (pcSpaceResources||d09MobileFailedRevision!==presence.domainRevisionValue)&&
           (!d09NativeSelected||loader.getSlot(d09NativeExpeditionChunk)?.state!=='mounted');
         // Hold true local horizontal contact until the exact new support is
@@ -2822,7 +2882,7 @@ async function main(): Promise<void> {
         const missionDeparture=canInteract&&eligibleSpaceMissionDeparture();
         const trailLight=canInteract?originalTrailOffer():undefined;
         const windowLight=canInteract&&!trailLight?windowOffer():undefined;
-        const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer(),nativeJoint=canInteract?(d09Offer()??d07ServiceOffer()??d07Offer()):undefined;
+        const liftOffers=eligibleWeiyangElevator(),ferry=ferryOffer(),nativeJoint=canInteract?(d09FleetOffer()??d09Offer()??d07ServiceOffer()??d07Offer()):undefined;
         const iceRite=canInteract?iceRiteOffer():undefined;
         const label = nativeJoint?nativeJoint.label:liftOffers.length?(liftOffers.length>1?'E · 选择甲板':liftOffers[0]!.action==='exit'?'E · 确认电梯抵达':'E · 呼叫电梯'):tourOffer&&(tourOffer==='exit'||canInteract&&sim.pose.grounded)?(tourOffer==='exit'?'E · 到站下火车':'E · 乘巡游列车'):repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? (arrival.receipt?.kind==='wake'?'E · 回到小镇苏醒':arrival.receipt?.kind==='reconnect-fire'?'E · 恢复 · 返回篝火':'E · 确认受理抵达 '+arrival.targetDomain) :
           ferry?ferry.label:currentPumpOffer?currentPumpOffer.label:

@@ -30,7 +30,7 @@ import {
   type AssetRegistry,
 } from 'playcanvas';
 import {decodedContainerMountWeight,estimateDecodedAdmission,inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
-import {d07ServiceAOPins,exactD07ServiceAOClosure} from './d07-service-ao';
+import {d07ServiceAOPins,exactD07ServiceAOClosure,isD09NativeAsset} from './d07-service-ao';
 import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
 import {createLegacyInstanceColorPort} from './legacy-instance-color';
 import {createSkyTerrainMaterialPort} from './sky-terrain-material';
@@ -438,7 +438,7 @@ export class ContainerRegistry {
       };
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
-      const scopedAO=(key.assetId.startsWith('d07-service:')||key.assetId.startsWith('d09-expedition:'))&&exactD07ServiceAOClosure(key.verifiedPins)?
+      const scopedAO=(key.assetId.startsWith('d07-service:')||isD09NativeAsset(key.assetId))&&exactD07ServiceAOClosure(key.verifiedPins)?
         (this.d07ServiceAOTexturePool??=new VerifiedTexturePool(d07ServiceAOPins,this.nativeD09MobileVisual)):undefined;
       const verificationPool=scopedAO??(key.verifiedPins&&!this.texturePool?.matchesPins(key.verifiedPins)?new VerifiedTexturePool(key.verifiedPins):this.texturePool);
       let imageIndex=0,verifiedInputs:PreparedImages|undefined,decodeStarted=false;
