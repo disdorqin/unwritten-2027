@@ -2,7 +2,7 @@
  * No substitution of geometry, collision, room authority, or dynamic node ownership.
  * A failed optimization is a lossless original-visual fallback. */
 import {applyStaticClusters,harnessStaticRoom} from './q2/pc-static-clusters';
-import type {Application,Entity} from 'playcanvas';
+import type {Application,Entity,MeshInstance,RenderComponent,Vec3} from 'playcanvas';
 import type {LoadKey} from '../assets/registry';
 import type {CompiledAsset,CompiledInstance} from '../world/domain-loader';
 
@@ -32,6 +32,57 @@ export function retirePinnedTavernDetachedDraws(visual:Entity,asset:CompiledAsse
  const taverns=capture.children.filter(child=>child.name==='tavern');
  if(taverns.length!==1)return;
  for(const child of capture.children)if(child!==taverns[0])child.enabled=false;
+ const source=taverns[0] as Entity;
+ const near=source.children.filter(child=>child.name==='未写酒馆 · 近处内饰');
+ const far=source.children.filter(child=>child.name==='未写酒馆 · 远处外壳');
+ if(near.length!==1||far.length!==1)return;
+ tavernDetail.set(source,{near:near[0] as Entity,far:far[0] as Entity,showNear:true,
+  hidden:hideTavernLayer(far[0] as Entity)});
+}
+type HiddenTavernLayer={syncBatches:(app:Application)=>void;restore:(app:Application)=>void};
+type TavernDetail={near:Entity;far:Entity;showNear:boolean;hidden:HiddenTavernLayer};
+const tavernDetail=new WeakMap<Entity,TavernDetail>();
+const tavernBatches=(app:Application)=>app.batcher as unknown as
+ {getBatches?:(group:number)=>readonly {meshInstance?:MeshInstance}[]}|undefined;
+/** Match the original 3.6 mutually exclusive authored visual layers. Do not
+ * toggle entity/component activation or rebuild batch/physics ownership. */
+function hideTavernLayer(layer:Entity,app?:Application):HiddenTavernLayer{
+ const hidden=new Set<MeshInstance>(),groups=new Set<number>();
+ for(const render of layer.findComponents('render') as RenderComponent[]){
+  if(render.batchGroupId>=0)groups.add(render.batchGroupId);
+  else for(const mi of render.meshInstances)if(mi.visible){hidden.add(mi);mi.visible=false;}
+ }
+ const hiddenBatches=new WeakSet<MeshInstance>();
+ const eachBatch=(app:Application,apply:(mi:MeshInstance)=>void)=>{
+  for(const group of groups)
+   for(const batch of tavernBatches(app)?.getBatches?.(group)??[])if(batch.meshInstance)apply(batch.meshInstance);
+ };
+ const syncBatches=(app:Application)=>eachBatch(app,mi=>{if(mi.visible){hiddenBatches.add(mi);mi.visible=false;}});
+ if(app)syncBatches(app);
+ return {syncBatches,restore(app){
+  for(const mi of hidden)mi.visible=true;
+  eachBatch(app,mi=>{if(hiddenBatches.has(mi))mi.visible=true;});
+ }};
+}
+function detailSource(root:Entity|undefined):Entity|undefined{
+ if(!root)return;
+ const source=root.findByName('tavern') as Entity|undefined;
+ return source&&tavernDetail.has(source)?source:undefined;
+}
+/** After dirty static groups rebuild but before either render pass culls. */
+export function syncPinnedTavernBatches(app:Application,root:Entity|undefined):void{
+ const source=detailSource(root);if(source)tavernDetail.get(source)?.hidden.syncBatches(app);
+}
+export function updatePinnedTavernDetail(app:Application,root:Entity|undefined,eye:Vec3):void{
+ const source=detailSource(root);if(!source)return;
+ const detail=tavernDetail.get(source)!;
+ if(![eye.x,eye.y,eye.z].every(Number.isFinite))return;
+ const radius=detail.showNear?52:48;
+ const showNear=source.getPosition().distanceSq(eye)<=radius*radius;
+ if(showNear===detail.showNear)return;
+ detail.hidden.restore(app);
+ detail.hidden=hideTavernLayer(showNear?detail.far:detail.near,app);
+ detail.showNear=showNear;
 }
 export interface PinnedQ2Lease {
  member:string;

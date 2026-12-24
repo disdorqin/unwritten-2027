@@ -152,7 +152,7 @@ import {createTownEnvironmentHost} from './world/town-environment-host';
 import {createOriginalTownSnowfall,originalSnowCapacity} from './world/original-town-falling-snow';
 import {createCeremonyHost} from './world/ceremony/host';
 import {createOriginalLighthouseBeacon} from './rendering/original-lighthouse-beacon';
-import {originalTavernVisualPair} from './rendering/q2-pinned-clusters';
+import {originalTavernVisualPair,syncPinnedTavernBatches,updatePinnedTavernDetail} from './rendering/q2-pinned-clusters';
 import {createOriginalTownClockFace} from './world/original-town-clock-face';
 import {createOriginalClocktowerWings} from './world/original-clocktower-wings';
 import {createOriginalPostPlaques} from './world/original-town-post-plaques';
@@ -555,6 +555,9 @@ async function main(): Promise<void> {
       const owner=placementOwners.get(instanceId);
       return owner?loader.getSlot(owner)?.mounted?.roots.find(r=>r.name===instanceId):undefined;
     };
+    const syncTavernDraws=()=>{if(knownTavernPair)syncPinnedTavernBatches(host.app,mountedPlacement(tavernInteriorPlacement));};
+    host.app.scene.on('precull',syncTavernDraws);
+    host.deferCleanup(()=>{host.app.scene.off('precull',syncTavernDraws);});
     const streetMount=(name:string)=>{
       const rootId=streetSubtrees[name];
       const shard=rootId===undefined?undefined:streetPlacement+'.node-'+rootId;
@@ -2724,9 +2727,10 @@ async function main(): Promise<void> {
       // The two reviewed V versions occupy the same author space. Keep the
       // raw street shard only until exact textured V/S has been committed.
       if(originalTownActive&&knownTavernPair){
+        const textured=mountedPlacement(tavernInteriorPlacement);
+        updatePinnedTavernDetail(host.app,textured,camera.getPosition());
         const fallback=mountedPlacement(tavernFallbackPlacement);
         if(fallback){
-          const textured=mountedPlacement(tavernInteriorPlacement);
           const wantFallback=!textured?.enabled;
           if(fallback.enabled!==wantFallback)fallback.enabled=wantFallback;
         }
