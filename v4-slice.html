@@ -19,6 +19,7 @@
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html, body { margin:0; padding:0; height:100%; background:#e7ecdc; color:var(--ink); font-family:var(--body); overflow:hidden; }
+    #sky-frost { position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0; background:radial-gradient(ellipse at center,transparent 57%,rgba(199,226,245,.08) 72%,rgba(225,245,255,.5) 100%); }
     #app-canvas { display:block; width:100vw; height:100vh; height:100dvh; touch-action:none; outline:none; }
     button, input, select { font-family:var(--body); }
     button { cursor:pointer; font-size:14px; font-weight:600; touch-action:manipulation; user-select:none; color:var(--ink); }
@@ -208,6 +209,7 @@
 </head>
 <body>
   <canvas id="app-canvas" tabindex="0" aria-label="未写镇游戏场景"></canvas>
+  <div id="sky-frost" aria-hidden="true"></div>
   <header id="town-brand" aria-label="未写镇"><span class="town-seal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18 13 7l6 8 4-5 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 22c6-4 15 4 22 0M7 26c7-3 12 3 18 0" stroke="#b88b43" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="6" r="2.5" fill="#d5aa5d"/></svg></span><span class="brand-copy"><strong>未写镇</strong><small>UNWRITTEN 2027</small></span></header>
   <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
   <div id="touch-reticle" hidden aria-hidden="true"></div>

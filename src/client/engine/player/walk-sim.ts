@@ -45,6 +45,8 @@ export interface WalkInput {
   lookDy: number;
   jumpPressed: boolean;
   sprintHeld: boolean;
+  /** Optional presentation-derived slowdown; cannot increase the original speed. */
+  speedScale?:number;
 }
 
 export interface WalkPose {
@@ -153,7 +155,8 @@ export class LocalWalkSim {
     const magnitude = Math.min(1, Math.hypot(input.forward, input.right));
     const low=this.grounded&&this.domainId==='underground/mine'?this.lowCapsule:undefined;
     this.crouched=low?.(this.pose,this.pose)===true;
-    const speed = input.sprintHeld && input.forward > 0.12 ? SPRINT_METRES_PER_SECOND : WALK_METRES_PER_SECOND;
+    const scale=typeof input.speedScale==='number'&&Number.isFinite(input.speedScale)?Math.max(.55,Math.min(1,input.speedScale)):1;
+    const speed = (input.sprintHeld && input.forward > 0.12 ? SPRINT_METRES_PER_SECOND : WALK_METRES_PER_SECOND)*scale;
     if (magnitude > 1e-4) {
       const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
       // Intent axes: forward along facing, right = facing rotated +90° (E,N).

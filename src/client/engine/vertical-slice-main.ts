@@ -148,6 +148,7 @@ import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
 import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
+import {sampleSkyColdWeather,skyColdWalkScale} from './world/sky-cold-weather';
 import {createTownEnvironmentHost} from './world/town-environment-host';
 import {createOriginalTownSnowfall,originalSnowCapacity} from './world/original-town-falling-snow';
 import {createCeremonyHost} from './world/ceremony/host';
@@ -2203,6 +2204,7 @@ async function main(): Promise<void> {
     let previousTransportLocked = false;
     let streamBusy = false;
     const KEY = KeyboardMouseSource.keyCode;
+    const skyFrost=document.getElementById('sky-frost');
     const onUpdate = (dt: number) => {
       if (visibilityResumed) {
         previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
@@ -2465,6 +2467,16 @@ async function main(): Promise<void> {
       seamAttempt=undefined;
       const walkReady=townVisualReady&&!coverActive&&!startupRecovery&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&
         !pendingTransferDomain&&!state.domainWorksets.pending&&!dreamHud.open()&&palaceStateReady();
+      // The same mounted sky contact controls fog, snow and walking. An
+      // indoor roof or unknown S is always sheltered; do not add a new gate.
+      const coldFoot=sim.pose, coldDomain=presence.currentDomain;
+      const coldScope=coldDomain==='sky'&&walkReady?loader.getSpatialScopeAt(coldDomain,coldFoot.east,coldFoot.north,coldFoot.height):undefined;
+      const cold=sampleSkyColdWeather(presence.townEnvironment,coldDomain,coldFoot,
+        legacyFinal&&walkReady&&!!coldScope&&loader.getSlot(originalSkyChunk)?.state==='mounted'&&!document.hidden,coldScope?.roomId,
+        ()=>!support.bodyBlocked({east:coldFoot.east,north:coldFoot.north,radius:.08,standH:coldFoot.height+1.81,
+          bodyHeight:Math.max(.1,900-coldFoot.height-1.81),domainId:'sky'}));
+      if(cold&&coldFoot.grounded)walk.speedScale=skyColdWalkScale(cold.weather,coldFoot.yaw,walk.forward,walk.right);
+      if(skyFrost){const level=cold?String(cold.frost):'0';if(skyFrost.style.opacity!==level)skyFrost.style.opacity=level;}
       const iceSlideInput=iceSlide.active()?iceSlide.drive(sim.pose,dt,walkReady&&iceSlideLive()):undefined;
       const pose=walkReady?advanceWalkFrame(sim,dt,iceSlideInput??walk,()=>!!seamAttempt):sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
@@ -2799,7 +2811,7 @@ async function main(): Promise<void> {
         const ride=cabin&&confirmedCabinView(presence.cableRideState,cabin,domain,presence.domainRevisionValue)?cabin:undefined;
         const scope=ride?undefined:loader.getSpatialScopeAt(domain,pose.east,pose.north,pose.height);
         townEnvironmentHost.apply(townEnvironmentFrame,domain,ride??pose,
-          !params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&(!!ride||worldGroundReady&&!transportLocked&&!!scope),scope?.roomId);
+          !params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&(!!ride||worldGroundReady&&!transportLocked&&!!scope),scope?.roomId,cold);
         state.townEnvironment=townEnvironmentHost.current();
         const summitLanterns=normalMountain&&domain==='summit'&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
         if(summitLanterns&&!summitTrailLights&&!summitTrailLightsFailed){try{summitTrailLights=createOriginalSummitTrailLights(host.app);}catch(e){summitTrailLightsFailed=true;say(state,'原山道夜灯未就绪：'+String(e));}}
@@ -2807,9 +2819,9 @@ async function main(): Promise<void> {
       }
       // WebGL2 has a linked-draw and real screenshot witness. Do not enable
       // a new effect on WebGPU until a hardware run does not fall back.
-      fallingSnow.update(legacyFinal&&host.backend==='webgl2'&&presence.currentDomain==='town'&&pageVisible&&worldGroundReady&&
+      fallingSnow.update(legacyFinal&&host.backend==='webgl2'&&(presence.currentDomain==='town'||presence.currentDomain==='sky')&&pageVisible&&worldGroundReady&&
         !deviceWasLost&&!recoveringAuthority&&!transportLocked&&townEnvironmentFrame?.weather
-        ?state.townEnvironment?.fallingSnow:undefined,dt,performance.now());
+        ?(presence.currentDomain==='sky'?cold?.fallingSnow:state.townEnvironment?.fallingSnow):undefined,dt,performance.now());
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain && palaceStateReady()));
 

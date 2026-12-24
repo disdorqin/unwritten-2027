@@ -5,6 +5,7 @@ import {townWeatherMapWidth,townWeatherMapDepth} from '../../../shared/town-weat
 import {townWeatherAreaAt,townWeatherExposureFor} from '../../../../tools/voxel-tavern/town-blockout/town-weather-exposure';
 import {ceremonyStateAt,dimLevelAt} from '../../../../tools/voxel-tavern/town-blockout/town-ceremony';
 import type {createTownEnvironmentBridge} from '../network/town-environment-bridge';
+import type {sampleSkyColdWeather} from './sky-cold-weather';
 import {townGroundVisualFor} from './legacy-town-ground-visual';
 
 type Environment=ReturnType<ReturnType<typeof createTownEnvironmentBridge>['snapshot']>;
@@ -112,7 +113,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   sun.enabled=false;applied=false;atmosphere=undefined;last=undefined;
   townGroundVisualFor(app)?.setSnowWeather(undefined,false);
  }
- function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string){
+ function apply(env:Environment,domain:string,foot:Foot,ready:boolean,roomId?:string,skyCold?:ReturnType<typeof sampleSkyColdWeather>){
   const next=sampleTownEnvironment(env,domain,foot,ready,roomId);
   const source=next?undefined:exposedTownWeatherSource(env,domain,foot,ready,roomId);
   const ceremonySky=source?clockedLightRig(source.epoch,source.dawn):undefined;
@@ -137,7 +138,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   else if(skyBackdrop){
     // The crater and front ridge share the original main scene, unlike the
     // separate summit and sky city volumes. Copy only its sky and fog.
-    const regional=skyline==='summit'?sampleSummitAtmosphere(env,foot):
+    const regional=skyline==='sky-city'?skyCold:skyline==='summit'?sampleSummitAtmosphere(env,foot):
       skyline==='main-world-outdoor'?sampleTownEnvironment(env,'town',foot,ready):undefined;
     component.clearColor=color(regional?.skyColor??skyBackdrop.skyColor);
     app.scene.fog.type=FOG_LINEAR;app.scene.fog.color.copy(color(regional?.fogColor??skyBackdrop.fogColor));
