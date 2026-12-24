@@ -193,7 +193,8 @@ export async function createMountedPresenceCablePolicy(context:Context){
   function palaceSupport(p:Foot,tolerance=.10){
    if(!finite(p))return false;
    const over=(b:{min:number[];max:number[]})=>p.east>=b.min[0]!-1e-7&&p.east<=b.max[0]!+1e-7&&-p.north>=b.min[2]!-1e-7&&-p.north<=b.max[2]!+1e-7;
-   const floor=palaceWalk.floors.some(b=>over(b)&&Math.abs(p.height-b.max[1]!)<=tolerance)||slideSupport(p,tolerance);
+   const rim=(b:{min:number[];max:number[]})=>Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27;
+   const floor=palaceWalk.floors.some(b=>(over(b)||context.nativeIcePuzzleCandidate&&rim(b))&&Math.abs(p.height-b.max[1]!)<=tolerance)||slideSupport(p,tolerance);
    if(!floor)return false;
    return !palaceWalk.colliders.concat(palaceClosedDoors).some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
   }

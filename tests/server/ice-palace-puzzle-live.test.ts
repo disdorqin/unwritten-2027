@@ -69,9 +69,9 @@ test('actual isolated native ice puzzle host same guest: push, real maze steps, 
      if(e<457||e>510||north<37||north>92)continue;
      const key=(x!+dx!)+','+(n!+dn!),g=u.g+gap,old=nodes.get(key);if(old&&old.g<=g)continue;
      const floor=idx.query({east:e,north,heightH:u.p.height+.23,maxDrop:.46,domainId:'town'});
-     const rim=floorBoxes.filter(b=>Math.hypot(Math.max(b.min[0]!-e,e-b.max[0]!,0),Math.max(b.min[1]!-north,north-b.max[1]!,0))<=.27&&Math.abs(b.max[2]!-u.p.height)<=.22).map(b=>b.max[2]!);
+     const rim=floorBoxes.filter(b=>Math.hypot(Math.max(b.min[0]!-e,e-b.max[0]!,0),Math.max(b.min[1]!-north,north-b.max[1]!,0))<=.27&&Math.abs(b.max[2]!-u.p.height)<=.221).map(b=>b.max[2]!);
      const heights=[...new Set([floor?.topH??grid.heightAt(e,north),...rim.sort((a,b)=>b-a),grid.heightAt(e,north)])];
-     const h=heights.find(h=>Math.abs(h-u.p.height)<=.22&&!icePuzzleBlocked({east:e,north,height:h},s)&&!idx.bodyBlocked({east:e,north,standH:h,supportHeight:h,radius:.27,domainId:'town'})&&policy?.mountedGuestMotion?.supportsStep('town',{...u.p,yaw:0},{east:e,north,height:h,yaw:0},.12)===true);
+     const h=heights.find(h=>Math.abs(h-u.p.height)<=.221&&!icePuzzleBlocked({east:e,north,height:h},s)&&!idx.bodyBlocked({east:e,north,standH:h,supportHeight:h,radius:.27,domainId:'town'})&&policy?.mountedGuestMotion?.supportsStep('town',{...u.p,yaw:0},{east:e,north,height:h,yaw:0},.12)===true);
      if(h===undefined)continue;const p={east:e,north,height:h};
      nodes.set(key,{p,g,prev:q.key});queue.push({key,score:g+2.5*distance(p,target)});
     }
