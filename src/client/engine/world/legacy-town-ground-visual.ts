@@ -129,6 +129,39 @@ const visuals=new WeakMap<Application,{setSnowWeather:(weather:{targetCover:numb
 export function townGroundVisualFor(app:Application){return visuals.get(app)}
 const overlap=(a:Rect,b:Rect)=>a.west<b.east&&a.east>b.west&&a.south<b.north&&a.north>b.south;
 const distance=(a:Rect,e:number,n:number)=>Math.hypot(Math.max(a.west-e,0,e-a.east),Math.max(a.south-n,0,n-a.north));
+/** Immutable 64m source tile footprints. Keep inclusive boundary ownership,
+ * truncated cells and strict-radius behavior of the original linear query. */
+export function createLegacyGroundTileIndex<T extends {rect:Rect}>(tiles:readonly T[]){
+ const rows=new Map<number,Map<number,T>>();
+ let minE=Infinity,maxE=-Infinity,minN=Infinity,maxN=-Infinity;
+ for(const tile of tiles){
+  const e=tile.rect.west/span,n=tile.rect.south/span;
+  if(!Number.isInteger(e)||!Number.isInteger(n)||tile.rect.east>tile.rect.west+span||tile.rect.north>tile.rect.south+span)throw Error('invalid fixed ground cell');
+  let row=rows.get(n);if(!row)rows.set(n,row=new Map());
+  if(row.has(e))throw Error('duplicate fixed ground cell');row.set(e,tile);
+  minE=Math.min(minE,e);maxE=Math.max(maxE,e);minN=Math.min(minN,n);maxN=Math.max(maxN,n);
+ }
+ function at(e:number,n:number):T[]{
+  if(!Number.isFinite(e)||!Number.isFinite(n))return [];
+  const ec=Math.floor(e/span),nc=Math.floor(n/span),out:T[]=[];
+  if(ec<minE||nc<minN||ec>maxE+1||nc>maxN+1)return out;
+  for(let y=nc-(n===nc*span?1:0);y<=nc;y++)for(let x=ec-(e===ec*span?1:0);x<=ec;x++){
+   const t=rows.get(y)?.get(x);if(t&&e>=t.rect.west&&e<=t.rect.east&&n>=t.rect.south&&n<=t.rect.north)out.push(t);
+  }return out;
+ }
+ function within(e:number,n:number,radius:number):T[]{
+  if(!Number.isFinite(e)||!Number.isFinite(n)||!(radius>0))return [];
+  const out:T[]=[];
+  const lower=(value:number)=>{const cell=Math.floor(value/span);return cell-(value===cell*span?1:0);};
+  const left=Math.max(minE,lower(e-radius)),right=Math.min(maxE,Math.floor((e+radius)/span));
+  const bottom=Math.max(minN,lower(n-radius)),top=Math.min(maxN,Math.floor((n+radius)/span));
+  for(let y=bottom;y<=top;y++)for(let x=left;x<=right;x++){
+   const t=rows.get(y)?.get(x);if(t&&distance(t.rect,e,n)<radius)out.push(t);
+  }return out;
+ }
+ return {at,within};
+}
+
 /** One shared material, bounded near precision, incremental far presentation.
  * Ownership follows mounted original town resource leases. A mounted ridge
  * replaces its actual cells, never an entire rectangular footprint. */
@@ -177,9 +210,10 @@ export function createLegacyTownGroundVisual(app:Application,samples:TerrainGrid
   if(disposed||enabled===value)return;settled=undefined;enabled=value;root.enabled=value;
   if(!value)for(const id of [...live.keys()])remove(id);
  }
- const tilesAt=(e:number,n:number)=>tiles.filter(t=>e>=t.rect.west&&e<=t.rect.east&&n>=t.rect.south&&n<=t.rect.north);
+ const tileIndex=createLegacyGroundTileIndex(tiles);
+ const tilesAt=tileIndex.at;
  const coversAt=(e:number,n:number)=>tilesAt(e,n).length>0;
- function readyAt(e:number,n:number,radius=0){if(!enabled)return false;return tilesAt(e,n).some(t=>live.get(t.id)?.detailed===true)&&(!radius||tiles.filter(t=>distance(t.rect,e,n)<radius).every(t=>live.get(t.id)?.detailed===true));}
+ function readyAt(e:number,n:number,radius=0){if(!enabled)return false;return tilesAt(e,n).some(t=>live.get(t.id)?.detailed===true)&&(!radius||tileIndex.within(e,n,radius).every(t=>live.get(t.id)?.detailed===true));}
  function step(e:number,n:number,domain:string){
   if(!enabled||disposed)return;
   const focus=domain==='town';
