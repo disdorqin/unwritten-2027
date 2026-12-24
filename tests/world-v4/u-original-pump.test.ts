@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readOriginalPump,currentPumpRole,type PumpView} from '../../src/client/engine/network/original-pump-wire';
+import {readOriginalPump,currentPumpRole,deferOriginalPumpPress,takeOriginalPumpPress,type PumpView} from '../../src/client/engine/network/original-pump-wire';
 import {createUndergroundMotionBridge} from '../../src/client/engine/network/underground-motion-bridge';
 import {originalPumpSockets,originalPumpOffer,syncOriginalPumpArt} from '../../src/client/engine/world/original-pump-interaction';
 import {createOriginalPumpInput} from '../../src/client/engine/player/original-pump-input';
@@ -49,4 +49,20 @@ test('hold follows accepted revisions, stops on lost target or missed heartbeat,
  v=readOriginalPump(wire(2,1,'running',id),domain);assert(input.update());assert.deepEqual(sent,[0,1]);
  now=1701;assert(!input.update());assert.deepEqual(released,[1]);assert(!input.update());
  assert(input.begin());ready=false;assert(!input.update());ready=true;assert(!input.update());assert.equal(sent.length,3);
+});
+
+test('one deliberate pump press may defer only across the same fresh HTTP exchange context',()=>{
+ const v=readOriginalPump(wire(10,17,'blockage-cleared'),domain)!;
+ const a={action:'pump',role:'reset-lever',hold:false,expectedRevision:17};
+ const c={domain,revision:3,session:'same-poll-session',now:1000,foot:{east:127.62,north:156,height:-140,yaw:4.02}};
+ const pending=deferOriginalPumpPress(a,v,c);assert(pending);
+ assert.deepEqual(takeOriginalPumpPress(pending,v,{...c,now:1200}),a);
+ for(const other of [{...c,now:1501},{...c,now:999},{...c,revision:4},{...c,session:'new-session'},{...c,domain:'underground/mine'},
+   {...c,foot:{...c.foot,east:c.foot.east+.01}},{...c,foot:{...c.foot,yaw:c.foot.yaw+.01}}]){
+  assert.equal(takeOriginalPumpPress(pending,v,other),undefined);
+ }
+ assert.equal(takeOriginalPumpPress(pending,readOriginalPump(wire(11,18,'running'),domain),{...c,now:1100}),undefined);
+ assert.equal(deferOriginalPumpPress({...a,hold:true},v,c),undefined);
+ assert.equal(deferOriginalPumpPress({...a,role:'pump',hold:true},readOriginalPump(wire(12,17),domain),c),undefined);
+ assert.equal(deferOriginalPumpPress({...a,expectedRevision:16},v,c),undefined);
 });

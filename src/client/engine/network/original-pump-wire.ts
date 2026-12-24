@@ -28,3 +28,20 @@ export function originalPumpIntent(raw:unknown,v:PumpView|undefined):PumpIntent|
  const role=raw.role;
  if(role==='pump'&&!raw.hold?v.own:role==='journal'?!raw.hold:role===currentPumpRole(v)&&raw.hold===(role==='pump'))return {action:'pump',role:role as PumpRole,hold:raw.hold,expectedRevision:v.revision};
 }
+
+// A single deliberate non-hold press may briefly wait for an existing HTTP
+// exchange. Never repeat a hold/release or carry intent across motion/session.
+type PumpPressContext=Readonly<{domain:string;revision:number;session:string;now:number;foot:Readonly<{east:number;north:number;height:number;yaw:number}>}>;
+export type DeferredPumpPress=Readonly<{intent:PumpIntent;context:PumpPressContext}>;
+export function deferOriginalPumpPress(raw:unknown,v:PumpView|undefined,c:PumpPressContext):DeferredPumpPress|undefined{
+ const intent=originalPumpIntent(raw,v);
+ if(!intent||intent.hold||intent.role==='pump'||c.domain!=='underground/mine-2'||!c.session||
+    !Number.isFinite(c.now)||![c.foot.east,c.foot.north,c.foot.height,c.foot.yaw].every(Number.isFinite))return;
+ return {intent,context:{...c,foot:{...c.foot}}};
+}
+export function takeOriginalPumpPress(p:DeferredPumpPress,v:PumpView|undefined,c:PumpPressContext):PumpIntent|undefined{
+ const q=p.context,age=c.now-q.now;
+ if(!Number.isFinite(age)||age<0||age>500||c.domain!==q.domain||c.revision!==q.revision||
+    c.session!==q.session||c.foot.east!==q.foot.east||c.foot.north!==q.foot.north||c.foot.height!==q.foot.height||c.foot.yaw!==q.foot.yaw)return;
+ return originalPumpIntent(p.intent,v);
+}

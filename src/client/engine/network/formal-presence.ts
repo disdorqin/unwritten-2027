@@ -47,6 +47,7 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import {deferOriginalPumpPress,takeOriginalPumpPress,type DeferredPumpPress} from './original-pump-wire';
 import {candidateMotionCapability,candidateFootPrefix,readCandidateFoot,decodeCandidateNear,candidateNearMask} from '../../../presence/candidate-motion-wire';
 import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStationScene} from '../../../shared/cable-ride';
 import { createCableTransportBridge } from './cable-transport-bridge';
@@ -298,7 +299,7 @@ export class FormalPresenceClient {
 
   private poll: {
     session: string; timer: ReturnType<typeof setInterval> | undefined; inFlight: boolean;
-    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer; lastFlushAt?:number;
+    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer; lastFlushAt?:number; pendingPump?:DeferredPumpPress;
   } | undefined;
   private pollRetryTimer: ReturnType<typeof setTimeout> | undefined;
   private receivingFrom: 'ws' | 'poll' = 'ws';
@@ -497,7 +498,15 @@ export class FormalPresenceClient {
   get undergroundPump(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()?this.undergroundMotion.pumpView():undefined;}
   requestUndergroundPump(intent:unknown):boolean{
     const channel=this.poll;
-    if(!this.undergroundPump||this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&(channel.inFlight||!channel.session)||!this.sendPose(0,true))return false;
+    const view=this.undergroundPump;
+    if(!view||this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&!channel.session)return false;
+    if(channel?.inFlight){
+      if(channel.pendingPump)return false;
+      const pending=deferOriginalPumpPress(intent,view,{domain:this.domain,revision:this.domainRevision,session:channel.session,now:this.now(),foot:this.local});
+      if(!pending)return false;
+      channel.pendingPump=pending;return true;
+    }
+    if(!this.sendPose(0,true))return false;
     const sent=this.undergroundMotion.requestPump(intent,m=>this.sendEvent(m));if(sent&&channel)void this.flushPoll(channel);return sent;
   }
   releaseUndergroundPump(intent:import('./original-pump-wire').PumpIntent):boolean{
@@ -1311,6 +1320,7 @@ export class FormalPresenceClient {
     channel.outEvents = [];
     const requestStartedAt = this.now();
     const deadline = this.pollDeadline();
+    let delivered=false;
     try {
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_URL, {
         method: 'POST', signal:deadline.signal,
@@ -1340,6 +1350,7 @@ export class FormalPresenceClient {
         if (this.pollRttSamples.length > 120) this.pollRttSamples.shift();
       }
       if (this.poll === channel && !this.feedPollMessages(payload)) throw new Error('invalid poll messages');
+      delivered=this.poll===channel;
     } catch {
       if (this.poll === channel) {
         this.workshop.clear();
@@ -1348,6 +1359,11 @@ export class FormalPresenceClient {
       }
     } finally {
       deadline.dispose(); channel.inFlight = false;
+      const pendingPump=channel.pendingPump;channel.pendingPump=undefined;
+      if(delivered&&pendingPump&&this.poll===channel&&!deadline.signal.aborted){
+        const intent=takeOriginalPumpPress(pendingPump,this.undergroundPump,{domain:this.domain,revision:this.domainRevision,session:channel.session,now:this.now(),foot:this.local});
+        if(intent)this.requestUndergroundPump(intent);
+      }
       // Resume from the network task instead of waiting for another renderer-delayed tick.
       if(deadline.signal.aborted&&this.poll===channel&&channel.session){
         if(channel.timer!==undefined)clearInterval(channel.timer);

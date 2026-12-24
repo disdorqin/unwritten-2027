@@ -745,3 +745,40 @@ test('early idle wake still honors WS backlog and retries unsupported input only
   ready=true;frame(6,41);assert.equal(sends(),2);
  }finally{h.client.close();}
 });
+
+test('one pump reset press during in-flight POLL sends only after the same live response', {timeout:5000}, async()=>{
+ const domain='underground/mine-2',id='a'.repeat(32),foot={east:127.62,north:156,height:-140,yaw:4.02};
+ const messages=[{t:'text',d:selfJoin({worldDomain:domain,worldRevision:4,restoredWorldFoot:foot,undergroundMotionSupported:true})},
+  {t:'text',d:JSON.stringify({type:'event',kind:'underground-runtime',state:{
+   domainId:domain,domainRevision:4,playerId:id,version:1,protectedMotion:{locked:false,arrival:null},
+   riverWater:{nightOrdinal:0,phase:'rise',baseLevel:'high',pumpOffset:-1,level:'mid'},pumpOwnPickaxe:true,undergroundStamina:80,
+   pump:{snapshot:{revision:17,stage:'blockage-cleared',water:.5,pumpedMs:5200,repairHits:3,repairedJams:0},passageOpen:true,ferryRunning:true},
+  }})}];
+ let release:()=>void=()=>{},inFlight=0,maxFlight=0;
+ const sent:Array<{state?:string;events?:Array<{d:string}>}>=[];
+ const client=new FormalPresenceClient({name:'Pump repairer',origin:'http://127.0.0.1:8090',knownDomains:new Set([domain]),visibility:()=> 'visible',
+  socketFactory:url=>{const ws=new FakeSocket(url);queueMicrotask(()=>ws.fail());return ws;},
+  fetchImpl:async(input,opts)=>{
+   const path=new URL(String(input),"http://127.0.0.1:8090").pathname;
+   if(path==='/presence/guest')return new Response(null,{status:204});
+   if(path==='/presence/poll/join')return Response.json({session:'same-pump-session',messages});
+   if(path!=='/presence/poll')return new Response(null,{status:204});
+   inFlight++;maxFlight=Math.max(maxFlight,inFlight);sent.push(JSON.parse(String(opts?.body)));
+   if(sent.length===1)await new Promise<void>(resolve=>{release=resolve;});
+   inFlight--;return Response.json({messages:[]});
+  },
+ });
+ const wait=async(done:()=>boolean)=>{for(let i=0;i<180&&!done();i++)await new Promise(r=>setTimeout(r,10));assert(done());};
+ try{
+  client.connect();await wait(()=>inFlight===1);assert.equal(client.undergroundPump?.stage,'blockage-cleared');
+  client.sample(true,foot.east,foot.north,foot.height,foot.yaw);
+  const click={action:'pump',role:'reset-lever',hold:false,expectedRevision:17};
+  assert.equal(client.requestUndergroundPump(click),true);
+  assert.equal(client.requestUndergroundPump(click),false,'only one queued deliberate press');
+  assert.equal(sent.length,1);release();await wait(()=>sent.length>=2);
+  const packet=sent[1]!;assert.equal(Buffer.from(packet.state??'','base64').byteLength,12);
+  const actions=packet.events?.map(m=>JSON.parse(m.d)).filter(m=>m.intent?.action==='pump')??[];
+  assert.equal(actions.length,1);assert.deepEqual(actions[0],{type:'event',kind:'underground-action',domainRevision:4,sequence:1,intent:click});
+  assert.equal(maxFlight,1);assert.equal(client.undergroundPump?.stage,'blockage-cleared','client press grants no repair');
+ }finally{release();client.close();}
+});
