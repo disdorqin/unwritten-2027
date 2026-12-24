@@ -34,7 +34,10 @@ test('verified native D07 candidate atomically selects exact lower V and shared 
  assert(!motion.apply({domain:'weiyang-hub',domainRevision:7,revision:2,left:99,right:0}));
  roots.delete('df2-joint-right');
  assert(!motion.apply({domain:'weiyang-hub',domainRevision:7,revision:2,left:20,right:19}));
- assert.deepEqual(motion.pair(),{left:20,right:20});
+ assert.deepEqual(motion.pair(),{left:0,right:0},'missing or replaced native roots never leave old open S live');
  assert.equal(motion.revision(),1);
+ roots.set('df2-joint-right',{setLocalPosition(){},setLocalRotation(){}});
+ assert(motion.apply({domain:'weiyang-hub',domainRevision:7,revision:1,left:20,right:20}));
+ assert.deepEqual(motion.pair(),{left:20,right:20},'same accepted packet rebinds a newly mounted root');
  await assert.rejects(readVerifiedD07Candidate(async path=>path.endsWith('left-collision.json')?new Uint8Array(1214).buffer:read(path)),/exact resource mismatch/);
 });

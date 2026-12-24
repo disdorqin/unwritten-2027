@@ -782,3 +782,43 @@ test('one pump reset press during in-flight POLL sends only after the same live 
   assert.equal(maxFlight,1);assert.equal(client.undergroundPump?.stage,'blockage-cleared','client press grants no repair');
  }finally{release();client.close();}
 });
+test('D07 candidate wire requires advertised authenticated domain and monotonic accepted snapshot before one press',async()=>{
+ const h=harness({knownDomains:new Set(['weiyang-hub'])});h.client.connect();await new Promise(r=>setTimeout(r,10));
+ const view=()=>h.client.d07Joint;
+ const packet={domain:'weiyang-hub',domainRevision:7,revision:1,phase:'balanced',left:0,right:0,offer:'open'};
+ const event=(p:unknown,version:number)=>JSON.stringify({type:'event',kind:'d07-joint-runtime',state:p,version});
+ try{
+  h.socket.deliver(selfJoin({worldDomain:'weiyang-hub',worldRevision:7}));
+  h.socket.deliver(event(packet,1));assert(!h.client.nativeD07CandidateSupported);assert(!view());
+  h.socket.deliver(selfJoin({worldDomain:'weiyang-hub',worldRevision:7,nativeD07CandidateSupported:true}));
+  assert(h.client.nativeD07CandidateSupported);
+  h.socket.deliver(event({...packet,domainRevision:6},2));assert(!view());
+  h.socket.deliver(event(packet,3));assert.deepEqual(view(),packet);
+  h.socket.deliver(event({...packet,phase:'open',left:20,right:20,offer:undefined},4));
+  assert.equal(view()?.phase,'balanced','same authority revision cannot invent an open pose');
+  h.socket.deliver(event({...packet,revision:0},2));assert.equal(view()?.revision,1);
+  h.client.sample(true,256.4,295.53,-6,0);
+  assert(!h.client.requestD07Joint({action:'open',expectedRevision:0}));
+  assert(h.client.requestD07Joint({action:'open',expectedRevision:1}));
+  const sent=h.socket.sent.filter(x=>typeof x==='string').map(x=>JSON.parse(x as string)).filter(x=>x.kind==='d07-joint-action');
+  assert.deepEqual(sent,[{type:'event',kind:'d07-joint-action',domainRevision:7,intent:{action:'open',expectedRevision:1}}]);
+  assert.equal(view()?.phase,'balanced','client press cannot publish open state');
+  h.tick(2001);assert(!view());assert(!h.client.requestD07Joint({action:'open',expectedRevision:1}));
+ }finally{h.client.close();}
+});
+test('D07 stationary heartbeat is one per second only for the private active actuator owner',async()=>{
+ const h=harness({knownDomains:new Set(['weiyang-hub'])});h.client.connect();await new Promise(r=>setTimeout(r,10));
+ const count=()=>h.socket.sent.filter(x=>typeof x!=='string').length;
+ const advance=(n:number)=>{for(let i=0;i<n;i++){h.tick(100);h.client.update(.101);}};
+ const packet={domain:'weiyang-hub',domainRevision:7,revision:1,phase:'opening',left:1,right:0};
+ const send=(p:unknown,version:number)=>h.socket.deliver(JSON.stringify({type:'event',kind:'d07-joint-runtime',state:p,version}));
+ try{
+  h.socket.deliver(selfJoin({worldDomain:'weiyang-hub',worldRevision:7,nativeD07CandidateSupported:true}));
+  h.client.sample(true,256.4,295.53,-6,0);advance(1);const initial=count();assert(initial>0);
+  send(packet,1);advance(12);assert.equal(count(),initial,'another guest cannot create stationary traffic');
+  send({...packet,revision:2,left:2,actuating:true},2);advance(1);assert.equal(count(),initial+1);
+  advance(9);assert.equal(count(),initial+1,'no burst while standing');
+  send({...packet,revision:3,left:3,actuating:true},3);advance(1);assert.equal(count(),initial+2);
+  send({...packet,revision:4,left:20,right:20,phase:'open'},4);advance(20);assert.equal(count(),initial+2,'only active owner refreshes');
+ }finally{h.client.close();}
+});

@@ -63,3 +63,9 @@ export function d07ApproachFloor(e:number,n:number,standH:number,maxStep:number,
 export function d07ApproachBodyBlocked(s:D07ApproachSupport,joint:D07Parts,leaves:D07LeafPair,b:D07Body){
  return d07JointBlocks(joint,leaves,b)||s.obstacles.some(x=>d07BodyHitsBox(x,x,b));
 }
+// Candidate-only speed/sample envelope starts slightly before the exact
+// narrow support boundary so an ordinary 10 Hz foot never overshoots .7 m.
+export function d07NarrowMotionAt(p:{east:number;north:number;height:number}){
+ return [p.east,p.north,p.height].every(Number.isFinite)&&Math.abs(p.height+6)<=.05&&
+  Math.abs(p.east-256)<=4.5&&p.north>=293.1&&p.north<=320.3;
+}

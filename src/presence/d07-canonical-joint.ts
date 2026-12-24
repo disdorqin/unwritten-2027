@@ -13,10 +13,11 @@ export const d07CanonicalJoint = Object.freeze({
  stepsPerLeaf:d07LeafSteps, stepMs:100, freshnessMs:2000,
 });
 type Point=Readonly<{east:number;north:number;height:number}>;
-type Contact=Readonly<{principal:string;domain:string;revision:number;foot:Point;grounded:boolean;acceptedAt:number}>;
+export type D07Contact=Readonly<{principal:string;domain:string;revision:number;foot:Point;grounded:boolean;acceptedAt:number}>;
+type Contact=D07Contact;
 type Pair=Readonly<{left:number;right:number}>;
 type Phase='sealed'|'balanced'|'opening'|'open'|'closing';
-type State=Readonly<{phase:Phase;left:number;right:number;revision:number;owner?:string;domainRevision?:number;balancedAt?:number;northReached:boolean}>;
+type State=Readonly<{phase:Phase;left:number;right:number;revision:number;owner?:string;domainRevision?:number;balancedAt?:number;direction?:'northbound'|'southbound';northReached:boolean;southReached:boolean}>;
 type PressureReceipt=Readonly<{principal:string;domainRevision:number;balancedAt:number}>;
 type CrossingReceipt=Readonly<{principal:string;domainRevision:number;sealedRevision:number}>;
 export type D07JointPort=Readonly<{
@@ -37,11 +38,11 @@ export type D07JointPort=Readonly<{
 const finite=(p:Point)=>[p.east,p.north,p.height].every(Number.isFinite);
 const dist=(a:Point,b:Point)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height);
 const validTime=(now:number)=>Number.isFinite(now)&&now>=0;
-const initial=():State=>({phase:'sealed',left:0,right:0,revision:0,northReached:false});
+const initial=():State=>({phase:'sealed',left:0,right:0,revision:0,northReached:false,southReached:false});
 
 export function createD07CanonicalJoint(port:D07JointPort){
  let s=initial(),pressure:PressureReceipt|undefined,receipt:CrossingReceipt|undefined;
- let motionAt=-Infinity,southSeen=false,passed=false;
+ let motionAt=-Infinity,originSeen=false,passed=false;
  const same=(c:Contact)=>s.owner===c.principal&&s.domainRevision===c.revision;
  const current=(c:Contact,now:number)=>port.mounted()&&validTime(now)&&
   c.domain===d07CanonicalJoint.domain&&c.grounded&&finite(c.foot)&&Number.isSafeInteger(c.revision)&&c.revision>=0&&
@@ -49,22 +50,23 @@ export function createD07CanonicalJoint(port:D07JointPort){
  const commit=(next:Partial<State>)=>{s=Object.freeze({...s,...next,revision:s.revision+1});};
  const pair=():Pair=>({left:s.left,right:s.right});
  function balance(c:Contact,now:number){
-  if(!current(c,now)||!['sealed','balanced'].includes(s.phase)||s.left!==0||s.right!==0||!port.atValve(c,'south'))return false;
+  if(!current(c,now)||!['sealed','balanced'].includes(s.phase)||s.left!==0||s.right!==0)return false;
+  const direction=port.atValve(c,'south')?'northbound':port.atValve(c,'north')?'southbound':undefined;if(!direction)return false;
   if(s.phase==='balanced'&&!same(c)&&now-(s.balancedAt??now)<=d07CanonicalJoint.freshnessMs)return false;
   const r=port.balance(c,now);
   if(!r||r.principal!==c.principal||r.domainRevision!==c.revision||!validTime(r.balancedAt)||
      r.balancedAt>now||now-r.balancedAt>d07CanonicalJoint.freshnessMs||!port.pressureStillValid(r,c,now))return false;
-  pressure=Object.freeze({...r});receipt=undefined;southSeen=false;passed=false;
-  commit({phase:'balanced',owner:c.principal,domainRevision:c.revision,balancedAt:r.balancedAt,northReached:false});
+  pressure=Object.freeze({...r});receipt=undefined;originSeen=false;passed=false;
+  commit({phase:'balanced',owner:c.principal,domainRevision:c.revision,balancedAt:r.balancedAt,direction,northReached:false,southReached:false});
   return true;
  }
  function open(c:Contact,now:number){
-  if(!current(c,now)||!same(c)||s.phase!=='balanced'||!port.atValve(c,'south')||!pressure||
+  if(!current(c,now)||!same(c)||s.phase!=='balanced'||!port.atValve(c,s.direction==='southbound'?'north':'south')||!pressure||
      now-pressure.balancedAt>d07CanonicalJoint.freshnessMs||!port.pressureStillValid(pressure,c,now))return false;
   motionAt=now;commit({phase:'opening'});return true;
  }
  function close(c:Contact,now:number){
-  if(!current(c,now)||!same(c)||s.phase!=='open'||!s.northReached||!port.atValve(c,'north'))return false;
+  if(!current(c,now)||!same(c)||s.phase!=='open'||!(s.direction==='southbound'?s.southReached:s.northReached)||!port.atValve(c,s.direction==='southbound'?'south':'north'))return false;
   motionAt=now;commit({phase:'closing'});return true;
  }
  /** One original logical leaf increment, never catch up by a wider sweep. */
@@ -85,7 +87,7 @@ export function createD07CanonicalJoint(port:D07JointPort){
   if(opening){commit({...after,phase:'open'});return true;}
   const owner=s.owner,domainRevision=s.domainRevision;
   pressure=undefined;commit({...after,phase:'sealed',balancedAt:undefined});
-  if(owner!==undefined&&domainRevision!==undefined&&s.northReached&&passed)receipt=Object.freeze({principal:owner,domainRevision,sealedRevision:s.revision});
+  if(owner!==undefined&&domainRevision!==undefined&&s.direction==='northbound'&&s.northReached&&passed)receipt=Object.freeze({principal:owner,domainRevision,sealedRevision:s.revision});
   return true;
  }
  function observeAcceptedSweep(previous:Contact,next:Contact,now:number){
@@ -95,16 +97,21 @@ export function createD07CanonicalJoint(port:D07JointPort){
      dist(previous.foot,next.foot)>.7)return false;
   // The exact original route witnesses at N294/298 bracket the actual
   // canonical N296 joint. No teleport, unsupported foot or copied ledger.
-  if(previous.foot.north<d07CanonicalJoint.north)southSeen=true;
-  if(southSeen&&previous.foot.north<=d07CanonicalJoint.north&&next.foot.north>d07CanonicalJoint.north)passed=true;
-  if(passed&&next.foot.north>=d07CanonicalJoint.northWitnessN&&!s.northReached){commit({northReached:true});return true;}
+  const southbound=s.direction==='southbound';
+  if(southbound?previous.foot.north>d07CanonicalJoint.north:previous.foot.north<d07CanonicalJoint.north)originSeen=true;
+  if(originSeen&&(southbound?
+     previous.foot.north>=d07CanonicalJoint.north&&next.foot.north<d07CanonicalJoint.north:
+     previous.foot.north<=d07CanonicalJoint.north&&next.foot.north>d07CanonicalJoint.north))passed=true;
+  if(passed&&(southbound?next.foot.north<=d07CanonicalJoint.southWitnessN&&!s.southReached:next.foot.north>=d07CanonicalJoint.northWitnessN&&!s.northReached)){
+   commit(southbound?{southReached:true}:{northReached:true});return true;
+  }
   return false;
  }
  /** Actual host disconnection cancels authority; close only by occupied-body sweep. */
  function ownerDisconnected(principal:string,now:number){
   if(s.owner!==principal||!validTime(now))return false;
-  pressure=undefined;receipt=undefined;southSeen=false;passed=false;
-  motionAt=now;commit({phase:s.left||s.right?'closing':'sealed',owner:undefined,domainRevision:undefined,balancedAt:undefined,northReached:false});return true;
+  pressure=undefined;receipt=undefined;originSeen=false;passed=false;
+  motionAt=now;commit({phase:s.left||s.right?'closing':'sealed',owner:undefined,domainRevision:undefined,balancedAt:undefined,direction:undefined,northReached:false,southReached:false});return true;
  }
  /** A downstream dock still needs its own real admission; never transfer here. */
  function sealedNorthReceipt(c:Contact,now:number):CrossingReceipt|undefined{

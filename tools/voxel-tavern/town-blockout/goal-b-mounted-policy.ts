@@ -1,5 +1,11 @@
 import {mkdirSync} from 'node:fs';
-import {join} from 'node:path';
+import {join,resolve,dirname,sep} from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {readVerifiedD07Candidate} from '../../../src/shared/world-v4/space/d07-verified-candidate';
+import {createD07SourceHost} from '../../../src/presence/d07-approach-source-host';
+import {createMountedD07Candidate} from '../../../src/presence/d07-mounted-candidate';
+import type {D07Contact} from '../../../src/presence/d07-canonical-joint';
 import {createMountedPresenceCablePolicy} from './mounted-presence-cable-policy';
 import {createGoalBExpeditionService} from './goal-b-expedition-service';
 import {createGoalBTransportFactory} from './goal-b-transport-installation';
@@ -12,7 +18,7 @@ type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub';
 /** Existing mounted production host wrapper. The only added permission port
  * is read-only and fails closed when absent. No alternate world or ledger. */
-export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>},story?:Story){
+export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean},story?:Story){
  const base=await createMountedPresenceCablePolicy(context);
  if(!context.guestDirectory||!context.undergroundInventory||!base.createSkyWingRuntime)return base;
  let earned:NonNullable<Story>['orbital']|undefined;
@@ -24,12 +30,47 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
   known:goalBExpeditionManifests.map(m=>m.domainId),released:context.releasedExpeditionDomains,
   victory:principal=>x01Read?.(principal)?.outcome==='victory',
  });
+ // Explicit isolated native candidate only. Exact assets and source hashes
+ // are verified before any original lower-ring geometry is replaced.
+ const nativeVerified=context.nativeD07Candidate?await readVerifiedD07Candidate(async name=>{
+  const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..'),p=resolve(root,name.startsWith('/models/')?'public'+name:name);
+  if(!p.startsWith(root+sep))throw Error('native candidate source path escape');
+  return Uint8Array.from(await readFile(p)).buffer;
+ }):undefined;
+ let nativeD07:ReturnType<typeof createMountedD07Candidate>|undefined;
+ const initialNative=nativeVerified?createD07SourceHost(nativeVerified,()=>undefined):undefined;
+ const nativeGeometry=initialNative?{
+  stand:(p:Foot)=>(nativeD07?.geometry??initialNative).stand(p),
+  step:(from:Foot,to:Foot,original:(a:Foot,b:Foot)=>Foot|undefined)=>(nativeD07?.geometry??initialNative).step(from,to,original),
+ }:undefined;
  const service=createGoalBExpeditionService(base,story??(context.useEarnedOrbitalGate?{
   orbital:(id,d)=>earned?.(id,d)===true,expedition:earnedExpedition,
- }:undefined));
+ }:undefined),nativeGeometry);
  const install=createGoalBTransportFactory({
   guestDirectory:context.guestDirectory,service,createWing:base.createSkyWingRuntime,
   canUseSnowWing:id=>context.undergroundInventory!.loadout(id)?.snowWingClaimed===true,
+  ...(nativeVerified?{nativeD07:ports=>{
+    const contact=(id:string):D07Contact|undefined=>{
+      const c=ports.context(id);
+      if(!c||!c.connected||!c.fresh||!c.grounded||c.acceptedAt===undefined||c.domainId!==hub)return;
+      return {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt};
+    };
+    // Same game socket for ordinary movement and action. Candidate sockets
+    // are at the reviewed lower joint approaches, not a free teleport.
+    const atValve=(c:D07Contact,side:'south'|'north')=>{
+      const p=ports.context(c.principal),n=side==='south'?295.53:298.2,yaw=side==='south'?0:Math.PI;
+      return !!p&&Math.abs(c.foot.height+6)<=.035&&Math.hypot(c.foot.east-256.4,c.foot.north-n)<=.65&&Math.cos(p.foot.yaw-yaw)>=Math.cos(.45);
+    };
+    let pressure:{principal:string;domainRevision:number;balancedAt:number}|undefined;
+    nativeD07=createMountedD07Candidate(nativeVerified,{
+      mounted:()=>service.expedition.ready(hub),context:contact,now:ports.now,atValve,
+      balance(c,now){pressure={principal:c.principal,domainRevision:c.revision,balancedAt:now};return {...pressure};},
+      pressureStillValid:(r,c)=>!!pressure&&r.principal===pressure.principal&&r.domainRevision===pressure.domainRevision&&r.balancedAt===pressure.balancedAt&&c.principal===r.principal&&c.revision===r.domainRevision,
+      bodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,radius:.28,bodyHeight:1.8})),
+      acceptedSweep:(a,b)=>!!nativeD07?.geometry.step(a.foot,b.foot,()=>undefined),
+    });
+    return nativeD07;
+  }}:{}),
  });
  const createGoalBTransport:typeof install=async ports=>{
   const transport=await install(ports);

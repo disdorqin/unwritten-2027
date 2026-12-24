@@ -49,7 +49,8 @@ export async function loadGoalBMountedGardenRooms(readBytes:(uri:string)=>Promis
 
 /** One cache of actual scene geometry. Does not own permissions or commit
  * domain transfers. C supplies the original story authorization and CAS. */
-export function createGoalBMountedExpedition(authorized:(principal:string,from:string,to:string)=>boolean){
+type D07SourceGeometry=Pick<ReturnType<typeof import('../../../src/presence/d07-approach-source-host').createD07SourceHost>,'stand'|'step'>;
+export function createGoalBMountedExpedition(authorized:(principal:string,from:string,to:string)=>boolean,d07?:D07SourceGeometry){
  const a=createGoalAExpeditionGeometry();
  const b=createGoalBGardenExpeditionGeometry(loadGoalBMountedGardenRooms);
  let hub:Hub|undefined,hubDispose:(()=>void)|undefined,pending:Promise<boolean>|undefined,disposed=false,failure:string|undefined;
@@ -58,7 +59,7 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
   if(!hub||![p.east,p.north,p.height].every(Number.isFinite))return;
   return (Object.keys(hub.decks) as (keyof Hub['decks'])[]).find(d=>Math.abs(hub!.decks[d].height-p.height)<=.025&&hub!.walkableAt(p.east,p.north,d,.28));
  }
- function canStand(id:string,p:Foot){return id===hubId?!!hubDeck(p):owner(id).canStand(id,p);}
+ function canStand(id:string,p:Foot){if(id!==hubId)return owner(id).canStand(id,p);const selected=hub&&d07?.stand(p);return selected===undefined?!!hubDeck(p):!!selected;}
  function hubGate(id:string){
   const port=hub?.expeditionPort;
   if(!port||!port.directory.some(g=>g.targets.some(t=>t.domainId===id)))return;
@@ -97,6 +98,10 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
   // The six planetary owners use room-local terrain coordinates instead.
   const f=id===hubId?from:wireFrom,t=id===hubId?{east,north,height:from.height}:wireTo;
   if(!canStand(id,f))return;
+  if(id===hubId&&d07){
+   const selected=d07.step(f,t,(from,to)=>{const deck=hubDeck(from);return deck?hub?.step(from,to.east,to.north,deck):undefined;});
+   if(selected!==undefined)return selected&&worldFootToPresenceLocal(d,selected)?selected:undefined;
+  }
   const length=Math.hypot(t.east-f.east,t.north-f.north);
   if(length>4)return;
   let p=f;const count=Math.max(1,Math.ceil(length/.3));

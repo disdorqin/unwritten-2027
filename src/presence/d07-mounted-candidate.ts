@@ -39,11 +39,11 @@ export function createMountedD07Candidate(v:D07VerifiedCandidate,host:Host){
   if(!host.mounted()||!p||p.domain!=='weiyang-hub'||p.revision!==revision)return;
   const r=ready(id,revision),same=s.owner===id&&s.domainRevision===revision;let offer:D07Action|undefined;
   if(r){
-   if((s.phase==='sealed'||s.phase==='balanced'&&(same||r.now-(s.balancedAt??r.now)>2000))&&host.atValve(r.c,'south'))offer='balance';
-   if(s.phase==='balanced'&&same&&r.now-(s.balancedAt??-Infinity)<=2000&&host.atValve(r.c,'south'))offer='open';
-   if(s.phase==='open'&&same&&s.northReached&&host.atValve(r.c,'north'))offer='close';
+   if((s.phase==='sealed'||s.phase==='balanced'&&(same||r.now-(s.balancedAt??r.now)>2000))&&(host.atValve(r.c,'south')||host.atValve(r.c,'north')))offer='balance';
+   if(s.phase==='balanced'&&same&&r.now-(s.balancedAt??-Infinity)<=2000&&host.atValve(r.c,s.direction==='southbound'?'north':'south'))offer='open';
+   if(s.phase==='open'&&same&&(s.direction==='southbound'?s.southReached:s.northReached)&&host.atValve(r.c,s.direction==='southbound'?'south':'north'))offer='close';
   }
-  return readD07JointPacket({domain:'weiyang-hub',domainRevision:revision,revision:s.revision,phase:s.phase,left:s.left,right:s.right,...(offer?{offer}:{})});
+  return readD07JointPacket({domain:'weiyang-hub',domainRevision:revision,revision:s.revision,phase:s.phase,left:s.left,right:s.right,...(offer?{offer}:{}),...(same&&(s.phase==='opening'||s.phase==='closing')?{actuating:true}:{})});
  }
  function tick(){
   const s=runtime.snapshot(),now=host.now(),c=s.owner&&host.context(s.owner);

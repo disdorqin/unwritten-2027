@@ -47,6 +47,8 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import {d07NarrowMotionAt} from '../../../shared/world-v4/space/d07-approach-support';
+import {readD07JointIntent,readD07JointPacket,type D07JointPacket} from '../../../shared/world-v4/space/d07-joint-wire';
 import {deferOriginalPumpPress,takeOriginalPumpPress,type DeferredPumpPress} from './original-pump-wire';
 import {candidateMotionCapability,candidateFootPrefix,readCandidateFoot,decodeCandidateNear,candidateNearMask} from '../../../presence/candidate-motion-wire';
 import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStationScene} from '../../../shared/cable-ride';
@@ -208,6 +210,17 @@ export class FormalPresenceClient {
   private readonly cable: ReturnType<typeof createCableTransportBridge>;
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
+  private nativeD07Supported=false;
+  private d07View?:{packet:D07JointPacket;version:number;receivedAt:number};
+  get nativeD07MotionWaitForPoll(){return this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&d07NarrowMotionAt(this.local)&&!!this.poll?.inFlight;}
+  get nativeD07CandidateSupported(){return this.haveId&&this.nativeD07Supported&&this.guestHandshake.mode()==='persistent';}
+  get d07Joint(){const v=this.d07View;return this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&v?.packet.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=2000?v.packet:undefined;}
+  requestD07Joint(raw:unknown):boolean{
+    const v=this.d07Joint,a=readD07JointIntent(raw),channel=this.poll;
+    if(!v||!a||a.action!==v.offer||a.expectedRevision!==v.revision||this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&!channel.session||!this.sendPose(0,true,channel?.inFlight===true&&!channel.pendingState))return false;
+    const sent=this.sendEvent(JSON.stringify({type:'event',kind:'d07-joint-action',domainRevision:this.domainRevision,intent:a}));
+    if(sent&&channel&&!channel.inFlight)void this.flushPoll(channel);return sent;
+  }
   private readonly undergroundMotion:ReturnType<typeof createUndergroundMotionBridge>;
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
@@ -823,6 +836,14 @@ export class FormalPresenceClient {
       if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
       this.options.onEvent?.(message);return;
     }
+    if(message.type==='event'&&message.kind==='d07-joint-runtime'){
+      if(!this.nativeD07CandidateSupported||this.domain!=='weiyang-hub'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      const packet=readD07JointPacket(message.state),version=message.version,prior=this.d07View;
+      if(!packet||packet.domainRevision!==this.domainRevision||typeof version!=='number'||!Number.isSafeInteger(version)||version<0)return;
+      if(prior?.packet.domainRevision===this.domainRevision&&(version<=prior.version||packet.revision<prior.packet.revision||
+        packet.revision===prior.packet.revision&&(packet.left!==prior.packet.left||packet.right!==prior.packet.right||packet.phase!==prior.packet.phase)))return;
+      this.d07View={packet,version,receivedAt:this.now()};return;
+    }
     if (message.type === 'event' && ['flight-runtime','sky-wing-runtime','weiyang-elevator-runtime'].includes(String(message.kind))) {
       // Only packets from the active authenticated transport, exact domain
       // and revision, and strictly increasing version enter the old clients.
@@ -983,6 +1004,7 @@ export class FormalPresenceClient {
       [missionConsole.east,missionConsole.north,missionConsole.height].every(v=>typeof v==='number'&&Number.isFinite(v))
       ?{east:missionConsole.east as number,north:missionConsole.north as number,height:missionConsole.height as number}:undefined;
     if(this.spaceMission.locked())this.publishReady=false;
+    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
@@ -1097,7 +1119,8 @@ export class FormalPresenceClient {
     const active = this.socket;
     if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
-    const fastPoll=this.poll&&fastInteriorPollMotion(this.domain,this.clientLed,this.guestHandshake.mode()==='persistent');
+    const fastPoll=this.poll&&(fastInteriorPollMotion(this.domain,this.clientLed,this.guestHandshake.mode()==='persistent')||
+       this.clientLed&&this.nativeD07CandidateSupported&&this.domain==='weiyang-hub'&&d07NarrowMotionAt(this.local));
     const interval = this.poll&&!fastPoll ? pollSampleIntervalSeconds : sampleInterval;
     if (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes) return false;
     // An empty idle tick reserved no wire bandwidth. Rephase the existing
@@ -1126,7 +1149,8 @@ export class FormalPresenceClient {
     // Preserve stationary dedupe elsewhere, including ordinary guide/pickup.
     const activePreparationHeartbeat = !force && !changed && !this.moving &&
       this.visibility() === 'visible' && this.now() - this.lastPoseSentAt >= 1000 &&
-      this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'));
+      (this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'))||
+        this.d07Joint?.actuating===true);
     if (!force && !changed && !this.moving && !activePreparationHeartbeat) {
       // A quantization/blocked-foot miss on the expedited probe may not
       // re-arm it every render frame. Wait for the next original tick.

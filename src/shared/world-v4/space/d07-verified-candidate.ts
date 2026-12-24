@@ -8,7 +8,7 @@ type ServicePart=Readonly<{assetId:string;visual:readonly Lod[];textures:readonl
 const brand:unique symbol=Symbol('verified-D07-candidate');
 export type D07VerifiedCandidate=Readonly<{[brand]:true;parts:D07Parts;support:D07ApproachSupport;service:readonly ServicePart[]}>;
 export const d07NativeLowerPin={uri:'/models/world-v4/weiyang/original-ring-d07-candidate-r1/lower.glb',bytes:254156,sha256:'68646733445f984ea2f1b6221cdec5fc4aee84ca55415f87356da458106244e2'} as const;
-const lowerManifest={path:'assets-source/world-v4/space/d07-joint-leaves/native-lower-ring-candidate.json',bytes:1083,sha256:'a090587d641a6eeb8865eb6d10c315b43b4d16e7d6ac67f83ed73a32de2a0d38'} as const;
+export const d07NativeLowerManifestPin={path:'assets-source/world-v4/space/d07-joint-leaves/native-lower-ring-candidate.json',bytes:1083,sha256:'a090587d641a6eeb8865eb6d10c315b43b4d16e7d6ac67f83ed73a32de2a0d38'} as const;
 export const d07OriginalLowerSha='2e24951f097bec7f1bcefad3752bf1e5b0a1ee024325006be21292d47d80ea59';
 const json=(b:ArrayBuffer)=>JSON.parse(new TextDecoder().decode(b));
 /** Read can use an isolated local source host, never an unpinned fallback. */
@@ -19,7 +19,7 @@ export async function readVerifiedD07Candidate(read:(name:string)=>Promise<Array
   return b;
  };
  const [spec,lower,selection,frames,lowerS,vestS]=await Promise.all([
-  pin(d07JointSpecPin),pin(lowerManifest),pin(d07ApproachPins.selection),pin(d07ApproachPins.frames),pin(d07ApproachPins.lower),pin(d07ApproachPins.vestibule)]).then(a=>a.map(json));
+  pin(d07JointSpecPin),pin(d07NativeLowerManifestPin),pin(d07ApproachPins.selection),pin(d07ApproachPins.frames),pin(d07ApproachPins.lower),pin(d07ApproachPins.vestibule)]).then(a=>a.map(json));
  if(spec.candidateOnly!==true||spec.mountAllowed!==false||lower.candidateOnly!==true||lower.mountAllowed!==false||
     lower.source?.sha256!==d07OriginalLowerSha||lower.derived?.sha256!==d07NativeLowerPin.sha256||lower.derived?.uri!==d07NativeLowerPin.uri)throw Error('D07 original candidate policy mismatch');
  const rows=await Promise.all((Object.keys(d07JointPins) as D07Part[]).map(async k=>{

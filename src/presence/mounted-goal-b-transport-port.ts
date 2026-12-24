@@ -1,8 +1,9 @@
+import type {createMountedD07Candidate} from './d07-mounted-candidate.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {ElevatorFoot,ElevatorPacket} from '../shared/goal-b-elevator-wire.js';
 import type {SkyWingPacket,SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
 import type {WorldTransferPolicy,TransferPose} from './world-domain-transfer-router.js';
-export type GoalBContact=Readonly<{principalId:string;domainId:string;domainRevision:number;foot:TransferPose;fresh:boolean;connected:boolean}>;
+export type GoalBContact=Readonly<{principalId:string;domainId:string;domainRevision:number;foot:TransferPose;fresh:boolean;connected:boolean;grounded?:boolean;acceptedAt?:number}>;
 export type GoalBTransportPeerPorts=Readonly<{
  now():number;wallNow():number;
  orbitalAllowed?(id:string,direction:'enter'|'return'):boolean;
@@ -15,6 +16,7 @@ export type GoalBTransportPeerPorts=Readonly<{
  commitGuest(id:string,source:GuestCheckpoint,target:GuestCheckpoint):boolean;
 }>;
 export type MountedGoalBTransport=Readonly<{
+ nativeD07?:ReturnType<typeof createMountedD07Candidate>;
  blocksMotion(id:string):boolean;
  allowsTransfer(id:string,target:string):boolean;
  action(id:string,revision:number,kind:'sky-wing-action'|'weiyang-elevator-action',intent:unknown):Promise<{accepted:boolean;exitFoot?:TransferPose}>;

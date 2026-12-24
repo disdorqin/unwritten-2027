@@ -16,9 +16,9 @@ const rooms=new Set([hub,...goalBExpeditionManifests.map(m=>m.domainId)]);
  * or router. The caller supplies its own canonical story read port; absence
  * or exceptions lock all new entry/return intents. Accepted movement is
  * geometry-only, including restoration after a server restart. */
-export function createGoalBExpeditionService<T extends MountedOutdoor>(base:T,story?:StoryReadPort){
+export function createGoalBExpeditionService<T extends MountedOutdoor>(base:T,story?:StoryReadPort,d07?:Parameters<typeof createGoalBMountedExpedition>[1]){
  const granted=(f:()=>boolean)=>{try{return f()===true;}catch{return false;}};
- const expedition=createGoalBMountedExpedition((id,s,t)=>granted(()=>story?.expedition(id,s,t)===true));
+ const expedition=createGoalBMountedExpedition((id,s,t)=>granted(()=>story?.expedition(id,s,t)===true),d07);
  const orbital=createGoalBMountedOrbitalGate(base.sky,expedition,(id,d)=>granted(()=>story?.orbital(id,d)===true));
  let disposed=false;
  let elevator:ReturnType<typeof expedition.createElevator>;

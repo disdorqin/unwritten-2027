@@ -43,3 +43,13 @@ test('D07 actual owner loss abandons receipt and only re-seals on collision-clea
  assert(r.tick(undefined,402));assert(r.tick(undefined,502));assert.equal(r.snapshot().phase,'sealed');
  assert(!r.sealedNorthReceipt(c(502,298),502));assert.equal(d07CanonicalJoint.stepsPerLeaf,20);
 });
+test('ordinary visitor restored north of a closed joint can reverse the same physical route without a fabricated dock receipt',()=>{
+ const {runtime:r}=fixture();let now=0;
+ assert(r.balance(c(now,298.2),now));assert.equal(r.snapshot().direction,'southbound');assert(r.open(c(++now,298.2),now));
+ for(let i=0;i<40;i++){now+=100;assert(r.tick(c(now,298.2),now));}
+ let n=298.2;for(let i=0;i<17;i++){now+=100;const next=n-.25;r.observeAcceptedSweep(c(now-100,n),c(now,next),now);n=next;}
+ assert(n<294);assert(r.snapshot().southReached);assert(!r.snapshot().northReached);
+ // Actual south valve is in 294..296; return to its ordinary foot.
+ n=294.5;assert(r.close(c(now,n),now));for(let i=0;i<40;i++){now+=100;assert(r.tick(c(now,n),now));}
+ assert.equal(r.snapshot().phase,'sealed');assert(!r.sealedNorthReceipt(c(now,n),now));
+});

@@ -56,18 +56,20 @@ type TransformRoot={setLocalPosition(x:number,y:number,z:number):unknown;setLoca
  * all revisions and pressure. Missing roots, stale packets and invalid steps
  * update neither committed pair nor collision query. */
 export function createD07CandidatePresentation(find:(name:string)=>TransformRoot|undefined,domainRevision:number){
- let pair:D07LeafPair=sealed,revision=-1;
+ let pair:D07LeafPair=sealed,revision=-1,lastRoots:readonly [TransformRoot,TransformRoot]|undefined;
  const apply=(p:D07LeafPair,roots:readonly [TransformRoot,TransformRoot])=>{
   const poses=d07JointPlacements(p);
   for(const [k,root] of [['left',roots[0]],['right',roots[1]]] as const){const t=poses[k];root.setLocalPosition(...enToRender([...t.position]));root.setLocalRotation(...quatToRender(q(t.yaw)));}
  };
- const projection={pair:()=>pair,revision:()=>revision,applyWire(raw:unknown){const p=readD07JointPacket(raw);return !!p&&projection.apply(p);},apply(packet:{domain:string;domainRevision:number;revision:number;left:number;right:number}){
+ const projection={pair:()=>lastRoots&&find(leafNames.left)===lastRoots[0]&&find(leafNames.right)===lastRoots[1]?pair:sealed,revision:()=>revision,applyWire(raw:unknown){const p=readD07JointPacket(raw);return !!p&&projection.apply(p);},apply(packet:{domain:string;domainRevision:number;revision:number;left:number;right:number}){
   if(packet.domain!=='weiyang-hub'||packet.domainRevision!==domainRevision||!Number.isSafeInteger(packet.revision)||packet.revision<0||packet.revision<revision)return false;
-  if(packet.revision===revision)return pair.left===packet.left&&pair.right===packet.right;
   const l=find(leafNames.left),r=find(leafNames.right);if(!l||!r)return false;
+  const sameRoots=lastRoots?.[0]===l&&lastRoots?.[1]===r;
+  if(packet.revision===revision&&(pair.left!==packet.left||pair.right!==packet.right))return false;
+  if(packet.revision===revision&&sameRoots)return true;
   const next={left:packet.left,right:packet.right};
-  try{d07JointPlacements(next);apply(next,[l,r]);}catch{try{apply(pair,[l,r]);}catch{}return false;}
-  pair=Object.freeze(next);revision=packet.revision;return true;
+  try{d07JointPlacements(next);apply(next,[l,r]);}catch{try{apply(sameRoots?pair:sealed,[l,r]);}catch{}return false;}
+  lastRoots=[l,r];pair=Object.freeze(next);revision=packet.revision;return true;
  }};
  return projection;
 }

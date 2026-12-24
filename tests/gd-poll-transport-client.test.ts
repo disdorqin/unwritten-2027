@@ -10,8 +10,9 @@ test('POLL retains only newest controls for each transport and accepted revision
  const control=(kind:string,rev:number,sequence:number)=>JSON.stringify({type:'event',kind,domainRevision:rev,intent:{action:'controls',controls:{sequence}}});
  const a=control('flight-action',1,1),b=control('sky-wing-action',2,1),c=control('sky-wing-action',2,2),d=control('sky-wing-action',3,3);
  const exit=JSON.stringify({type:'event',kind:'weiyang-elevator-action',intent:{action:'exit'}});
- for(const event of [a,b,c,d,exit,'chat'])pushPollEvent(queue,event);
- assert.deepEqual(queue,[a,c,d,exit,'chat']);assert.deepEqual(retryablePollEvents(queue),['chat']);
+ const joint=JSON.stringify({type:'event',kind:'d07-joint-action',domainRevision:1,intent:{action:'open',expectedRevision:2}});
+ for(const event of [a,b,c,d,exit,joint,'chat'])pushPollEvent(queue,event);
+ assert.deepEqual(queue,[a,c,d,exit,joint,'chat']);assert.deepEqual(retryablePollEvents(queue),['chat']);
 });
 test('ambiguous same-session HTTP failure invalidates only freshness, accepts strictly newer snapshot without rejoin',()=>{
  let now=1000;const events:string[]=[];
