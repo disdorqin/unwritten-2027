@@ -22,6 +22,7 @@ export type ScopedApertureSource=Readonly<{
  envelopeSha256:string;registrySha256:string;sourceSupportSha256:string;oldVisualSha256:string;newVisualSha256:string;oldOwnerHash:string;newOwnerHash:string;sourceRevisionSha256:string;
  oldSafeFoot:CScopedFoot;boundary:CScopedFoot;worldRoute:readonly CScopedFoot[];
  resourceCount:number;resourceBytes:number;selectorCount:number;
+ nativeOwnerPins?:Readonly<{manifestSha256:string;original:Pin;open:Pin;removedInstanceRecords:number}>;
  currentWire:{routeFits:boolean;ownerFits:boolean;unencodableRoute:readonly CScopedFoot[]};independentChart:Readonly<{registered:false;authority:'none';domain:PresenceWorldDomain;portalWorldFoot:CScopedFoot;maxWireRoundTripErrorM:number}>;
 }>;
 export function isScopedApertureSource(s:ScopedApertureSource|undefined):s is ScopedApertureSource{return !!s&&s[brand]===true;}
@@ -70,6 +71,18 @@ export function readScopedApertureSource(modelsRoot:string,group:CScopedAperture
   const b=x.uri.endsWith('.json')?exactPinnedJson(raw(x.uri),x.sha256,x.bytes):raw(x.uri);
   check(b.length===x.bytes&&hash(b)===x.sha256,'selected V/S byte identity '+x.uri);resourceBytes+=b.length;
  }
+ // River/city full native owners have exact selector-removal variants. The
+ // earlier local companion V remains a review reference, never a second
+ // overlapping ordinary visual in the replacement transaction.
+ let nativeOwnerPins:ScopedApertureSource['nativeOwnerPins'];
+ if(group==='river'||group==='city'){
+  const manifestBytes=readFileSync(new URL('../shared/original-c-native-aperture-variants.json',import.meta.url)),manifestSha256='019241d8b839166060e5c0c2e3b7922a73307ffd4e238edb2a2a83dd95159b98';
+  check(manifestBytes.length===9940&&hash(manifestBytes)===manifestSha256,'native replacement V manifest mismatch');
+  const manifest=JSON.parse(manifestBytes.toString('utf8')),row=manifest.rows.find((x:{group:string})=>x.group===group);
+  check(manifest.candidateOnly===true&&manifest.mountAllowed===false&&manifest.entryAllowed===false&&manifest.authority==='none'&&row.apertureEnvelopeSha256===p.envelopeSha256&&row.oldSourceSupportSha256===p.supportSha256&&row.removedInstanceRecords===old.selectors.filter((x:{sourceId:string|null})=>x.sourceId!==null).length,'native V exact source mismatch');
+  for(const q of [row.original,row.open] as Pin[]){check(goodPin(q),'native replacement V path');const b=raw(q.uri);check(b.length===q.bytes&&hash(b)===q.sha256,'native replacement V bytes');}
+  nativeOwnerPins=Object.freeze({manifestSha256,original:Object.freeze(row.original),open:Object.freeze(row.open),removedInstanceRecords:row.removedInstanceRecords});
+ }
  const oldSafeFoot=freezePoint(old.oldSafeFoot),boundary=freezePoint(old.boundary),route=Object.freeze((e.worldRoute as V3[]).map(freezePoint));
  const current=domains.get(e.domainId)!;check(current&&worldFootToPresenceLocal(current,oldSafeFoot),'missing original-domain portal foot');
  const unencodableRoute=Object.freeze(route.filter(v=>!worldFootToPresenceLocal(current,v)));
@@ -78,5 +91,5 @@ export function readScopedApertureSource(modelsRoot:string,group:CScopedAperture
   return (old[k].vertices as V3[]).map(freezePoint);
  });
  const ownerFits=[...corners,...vertices].every(q=>!!worldFootToPresenceLocal(current,q));
- return Object.freeze({[brand]:true as const,group,domainId:e.domainId,ownerChunk:e.ownerChunk,candidateOnly:true as const,entryAllowed:false as const,authority:'none' as const,envelopeSha256:p.envelopeSha256,registrySha256:e.registrySha256,sourceSupportSha256:p.supportSha256,oldVisualSha256:old.oldV.sha256,newVisualSha256:old.newV.sha256,oldOwnerHash:e.frozenOwnerOldHash,newOwnerHash:e.frozenOwnerNewHash,sourceRevisionSha256:e.sourceRevisionSha256,oldSafeFoot,boundary,worldRoute:route,resourceCount:resources.length+2,resourceBytes,selectorCount:old.selectors.length,currentWire:Object.freeze({routeFits:unencodableRoute.length===0,ownerFits,unencodableRoute}),independentChart:chartFor(group,[...corners,...vertices,...route,boundary],oldSafeFoot)});
+ return Object.freeze({[brand]:true as const,group,domainId:e.domainId,ownerChunk:e.ownerChunk,candidateOnly:true as const,entryAllowed:false as const,authority:'none' as const,envelopeSha256:p.envelopeSha256,registrySha256:e.registrySha256,sourceSupportSha256:p.supportSha256,oldVisualSha256:old.oldV.sha256,newVisualSha256:old.newV.sha256,oldOwnerHash:e.frozenOwnerOldHash,newOwnerHash:e.frozenOwnerNewHash,sourceRevisionSha256:e.sourceRevisionSha256,oldSafeFoot,boundary,worldRoute:route,resourceCount:resources.length+2,resourceBytes,selectorCount:old.selectors.length,...(nativeOwnerPins?{nativeOwnerPins}:{}),currentWire:Object.freeze({routeFits:unencodableRoute.length===0,ownerFits,unencodableRoute}),independentChart:chartFor(group,[...corners,...vertices,...route,boundary],oldSafeFoot)});
 }

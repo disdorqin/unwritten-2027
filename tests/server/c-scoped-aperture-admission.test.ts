@@ -8,8 +8,8 @@ const groups=['mine','river','city','palace'] as const;
 const sources=Object.fromEntries(groups.map(g=>[g,readScopedApertureSource(resolve('public/models'),g)])) as Record<typeof groups[number],ScopedApertureSource>;
 const owner=(s:ScopedApertureSource):CScopedMountedOwner=>({
  group:s.group,domainId:s.domainId,ownerChunk:s.ownerChunk,envelopeSha256:s.envelopeSha256,registrySha256:s.registrySha256,sourceSupportSha256:s.sourceSupportSha256,
- oldVisualSha256:s.oldVisualSha256,newVisualSha256:s.newVisualSha256,oldOwnerHash:s.oldOwnerHash,newOwnerHash:s.newOwnerHash,sourceRevisionSha256:s.sourceRevisionSha256,generation:7,phase:'on',
- originalOldVRetired:true,originalOldSRetired:true,exactSourceSelectorsApplied:true,candidateVReady:true,candidateSReady:true,scopedCompanionVReady:true,scopedCompanionSReady:true,neighborFrontiersSealed:true,routeOnlyFence:true,
+ oldVisualSha256:s.oldVisualSha256,newVisualSha256:s.newVisualSha256,oldOwnerHash:s.oldOwnerHash,newOwnerHash:s.newOwnerHash,sourceRevisionSha256:s.sourceRevisionSha256,generation:7,phase:'on',nativeOriginalVisualSha256:s.nativeOwnerPins?.original.sha256??'',nativeOpenVisualSha256:s.nativeOwnerPins?.open.sha256??'',
+ originalOldVRetired:true,originalOldSRetired:true,exactSourceSelectorsApplied:true,candidateVReady:true,candidateSReady:true,nativeOpenVisualReady:true,noDuplicateCompanionV:true,scopedCompanionSReady:true,neighborFrontiersSealed:true,routeOnlyFence:true,
 });
 test('four reviewed exact single-owner sources: legacy chart bounds fail closed, independent chart only proposed',()=>{
  const legacy=validatePresenceWorldDomains(defaultPresenceWorldDomains);
@@ -46,6 +46,7 @@ test('same guest route admission requires exact atomic owner, original authority
  };
  const g=createScopedApertureAdmission(s,host);
  assert(!g.admit(id,now));mounted={...owner(s),originalOldVRetired:false};assert(!g.admit(id,now));
+ mounted={...owner(s),noDuplicateCompanionV:false};assert(!g.admit(id,now));
  mounted={...owner(s),routeOnlyFence:false};assert(!g.admit(id,now));
  mounted={...owner(s),newOwnerHash:'0'.repeat(64)};assert(!g.admit(id,now));
  mounted=owner(s);allowed=false;assert(!g.admit(id,now));allowed=true;

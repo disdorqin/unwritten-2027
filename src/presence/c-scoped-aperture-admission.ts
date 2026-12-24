@@ -14,9 +14,9 @@ const idOk=(id:string)=>/^[a-f0-9]{32}$/.test(id);
 export type CScopedMountedOwner=Readonly<{
  group:string;domainId:string;ownerChunk:string;envelopeSha256:string;registrySha256:string;
  sourceSupportSha256:string;oldVisualSha256:string;newVisualSha256:string;oldOwnerHash:string;newOwnerHash:string;sourceRevisionSha256:string;
- generation:number;phase:'on'|'drain'|'off';
+ generation:number;phase:'on'|'drain'|'off';nativeOriginalVisualSha256:string;nativeOpenVisualSha256:string;
  originalOldVRetired:boolean;originalOldSRetired:boolean;exactSourceSelectorsApplied:boolean;
- candidateVReady:boolean;candidateSReady:boolean;scopedCompanionVReady:boolean;scopedCompanionSReady:boolean;
+ candidateVReady:boolean;candidateSReady:boolean;nativeOpenVisualReady:boolean;noDuplicateCompanionV:boolean;scopedCompanionSReady:boolean;
  neighborFrontiersSealed:boolean;routeOnlyFence:boolean;
 }>;
 export type CScopedEntryReceipt=Readonly<{
@@ -30,11 +30,12 @@ export function scopedApertureOwnerReadiness(s:ScopedApertureSource,o:CScopedMou
  // An independent chart is only a proposal; current domain movement may
  // not cross an unencodable route, even if a V/S transaction exists.
  if(!s.currentWire.routeFits)return {ready:false,reason:'current-wire-unencodable'};
+ if(!s.nativeOwnerPins)return {ready:false,reason:'native-open-visual-source-missing'};
  if(!o||o.phase==='off')return {ready:false,reason:'owner-not-mounted'};
- if(!['on','drain'].includes(o.phase)||!Number.isSafeInteger(o.generation)||o.generation<1||
+ if(!['on','drain'].includes(o.phase)||!Number.isSafeInteger(o.generation)||o.generation<1||o.nativeOriginalVisualSha256!==s.nativeOwnerPins.original.sha256||o.nativeOpenVisualSha256!==s.nativeOwnerPins.open.sha256||
     !(['group','domainId','ownerChunk','envelopeSha256','registrySha256','sourceSupportSha256','oldVisualSha256','newVisualSha256','oldOwnerHash','newOwnerHash','sourceRevisionSha256'] as const).every(k=>o[k]===s[k]))
   return {ready:false,reason:'owner-identity-mismatch'};
- if(![o.originalOldVRetired,o.originalOldSRetired,o.exactSourceSelectorsApplied,o.candidateVReady,o.candidateSReady,o.scopedCompanionVReady,o.scopedCompanionSReady,o.neighborFrontiersSealed].every(x=>x===true))
+ if(![o.originalOldVRetired,o.originalOldSRetired,o.exactSourceSelectorsApplied,o.candidateVReady,o.candidateSReady,o.nativeOpenVisualReady,o.noDuplicateCompanionV,o.scopedCompanionSReady,o.neighborFrontiersSealed].every(x=>x===true))
   return {ready:false,reason:'atomic-owner-replacement-incomplete'};
  // The enclosing room exceeds the existing domain even where the reviewed
  // centerline fits. A trusted route-only collision fence is mandatory.
