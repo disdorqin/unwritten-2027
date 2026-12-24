@@ -568,6 +568,7 @@ export function addStreetscape(parent: Group, grid: Ground, keepClear: (x: numbe
     selectedPosts,
     count: footprints.length + (batches.get('floe')?.length ?? 0),
     infillPlaced,
+    bodyBlockingCircles: colliders as readonly Readonly<{x:number;n:number;radius:number}>[],
     occupied: (x: number, n: number, radius: number) => footprints.some((other, index) =>
       index < legacyFootprints && Math.hypot(x - other.x, n - other.n) < other.radius + radius),
     blocked: (x: number, n: number) => colliders.some(other => Math.hypot(x - other.x, n - other.n) < other.radius + .26),

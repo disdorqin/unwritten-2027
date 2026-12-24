@@ -43,6 +43,8 @@ export type PresenceStartOptions = Readonly<{
   wakeFrontOnStart?:boolean;
   /** Explicit HTTPS reverse-proxy entry, still bound to loopback. */
   secureGuestCookie?:boolean;
+  /** Separate browser session namespace for the independent HTTPS preview, never inferred from the port. */
+  isolatedPreviewGuestCookie?:boolean;
   /** Explicit, server-owned F2 policy; absent keeps forging closed. */
   forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;
   /** Original story authority only. Absent is locked, never a default grant. */
@@ -140,7 +142,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     await access(dir,constants.R_OK|constants.W_OK);
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
-  const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:options.secureGuestCookie===true}):undefined;
+  const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:options.secureGuestCookie===true,previewCookie:options.isolatedPreviewGuestCookie===true}):undefined;
   let server:Awaited<ReturnType<typeof createPresenceServer>>;
   let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
   let cablePolicy:MountedCablePolicy|undefined;
@@ -230,7 +232,12 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
       [process.env.PRESENCE_MINE_PORT, 'mine', minePresenceBounds],
       [process.env.PRESENCE_MINE2_PORT, 'underground/mine-2', secondMinePresenceBounds]] as const) {
       if (port) separateRooms.push(await createPresenceServer({
-        host, port: Number(port), ...bounds, worldDomains: defaultPresenceWorldDomains, defaultWorldDomain: domainId,
+        host, port: Number(port), ...bounds,
+        // Separate legacy Three rooms retain their original one-centimetre
+        // sky codec. The unified 4.0 host and FormalPresence share the new one.
+        worldDomains: domainId==='sky' ? defaultPresenceWorldDomains.map(d=>d.id==='sky'
+          ? {...d,...skyCityPresenceBounds,scale:{east:1,north:1,height:1}} : d) : defaultPresenceWorldDomains,
+        defaultWorldDomain: domainId,
         ceremonyStartAt: 0, townNightFeed: server.townNightFeed,
         townOutdoorWeatherFeed: server.townOutdoorWeatherFeed,
         ...(passport&&bounds===mountainPresenceBounds?{summitPassportGuest:{authority:passport,room:'mountain' as const}}:{}),

@@ -39,11 +39,11 @@ export function createOccupiedUpperCabin(world:Entity,pool:Pick<ContainerRegistr
 
 /** Exactly one visual per physical cabin. Rider poses take precedence over
  * station snapshots; neither source is permitted to drive the guest. */
-export function createCableSceneVisual(world:Entity,pool:Pick<ContainerRegistry,'load'|'acquire'|'release'|'disposeInstance'>,error:(e:unknown)=>void){
+export function createCableSceneVisual(world:Entity,pool:Pick<ContainerRegistry,'load'|'acquire'|'release'|'disposeInstance'>,error:(e:unknown)=>void,clock=()=>performance.now()){
  const slots=[createOccupiedUpperCabin(world,pool,error),createOccupiedUpperCabin(world,pool,error)];
  let prior:import('../../../shared/cable-ride').CableStationScene|undefined,receivedAt=0;
  type Track={target:View;from?:View;scratch?:View;start:number;duration:number};
- let tracks:Track[]=[];
+ let tracks:Track[]=[],riderTrack:Track|undefined,riderAt=0;
  const read=(s:Track,now:number)=>{
   if(!s.from||!s.scratch||now-s.start>=s.duration)return s.target;
   const a=Math.max(0,(now-s.start)/s.duration),p=s.scratch,f=s.from,t=s.target;
@@ -51,9 +51,18 @@ export function createCableSceneVisual(world:Entity,pool:Pick<ContainerRegistry,
   p.heading=f.heading+Math.atan2(Math.sin(t.heading-f.heading),Math.cos(t.heading-f.heading))*a;
   return p;
  };
- return {drawRoot:(car:{rideId:string;cabin:0|1})=>slots[car.cabin].drawRoot(car.rideId),clear(){slots.forEach(s=>s.clear());prior=undefined;tracks=[];receivedAt=0;},
+ return {drawRoot:(car:{rideId:string;cabin:0|1})=>slots[car.cabin].drawRoot(car.rideId),clear(){slots.forEach(s=>s.clear());prior=undefined;tracks=[];receivedAt=0;riderTrack=undefined;riderAt=0;},
   update(ride:View|undefined,scene:typeof prior,night:boolean){
-   const now=performance.now();
+   const now=clock();
+   if(ride!==riderTrack?.target){
+    const elapsed=now-riderAt,old=riderTrack&&read(riderTrack,now);
+    // Both original cars and the rider camera use the same two accepted
+    // samples. Never extrapolate; do not smear recovery or a changed ticket.
+    const blend=!!ride&&!!old&&old.rideId===ride.rideId&&old.line===ride.line&&old.cabin===ride.cabin&&
+      elapsed>0&&elapsed<=650&&Math.hypot(old.east-ride.east,old.north-ride.north,old.height-ride.height)<=elapsed*.015+.08;
+    riderTrack=ride?{target:ride,start:now,duration:blend?Math.min(elapsed,140):0,...(blend?{from:{...old},scratch:{...ride}}:{})}:undefined;
+    riderAt=now;
+   }
    if(scene!==prior){
     const since=now-receivedAt;
     tracks=scene?scene.cabins.map((p,i)=>{
@@ -65,6 +74,11 @@ export function createCableSceneVisual(world:Entity,pool:Pick<ContainerRegistry,
      return {target,start:now,duration:0};
     }):[];prior=scene;receivedAt=now;
    }
-   for(const i of [0,1] as const){const track=tracks[i],p=ride?.cabin===i?ride:track&&read(track,now);slots[i].update(p,night,!!p&&p===track?.scratch);}
+   const rider=riderTrack&&read(riderTrack,now);
+   for(const i of [0,1] as const){
+    const track=rider?.cabin===i?riderTrack:tracks[i],p=track&&read(track,now);
+    slots[i].update(p,night,!!p&&p===track?.scratch);
+   }
+   return rider;
   }};
 }

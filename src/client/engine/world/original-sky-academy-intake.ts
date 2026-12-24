@@ -3,6 +3,7 @@
  * switch. Package host must pin and serve its support bytes before use. */
 import pack from '../../../../assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json';
 import neighbours from '../../../../assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json';
+import functionalIslands from '../../../../assets-source/world-v4/sky/functional-islands-v1/mount-pins-r1.json';
 import type {Bounds,Transform,Vec3} from '../../../shared/world-v4/schema';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {CompiledAsset,CompiledRegistry} from './domain-loader';
@@ -99,6 +100,54 @@ export function originalSkyAnnexNeighbourhoodSelection(){
   const selected=row.instances.map(i=>{
    if(i.domainId!==sky||!assets.has(i.assetId)||!row.assetIds.includes(i.assetId)||globalKeys.has(i.instanceId))
     throw Error('original annex instance ownership '+i.instanceId);
+   globalKeys.add(i.instanceId);
+   return {instanceId:i.instanceId,assetId:i.assetId,domainId:sky,chunkId,transform:placement(i.transform)};
+  });
+  chunks.push({chunkId,domainId:sky,bounds:bounds(row.bounds),assetIds:row.assetIds,instances:selected});
+ }
+ // The two modeled annex islands and their residential ports are an atomic
+ // extension of this same closed neighborhood selection. Use the existing
+ // residential S owner for repeated prototypes, while admitting their pinned
+ // alternate V tiers; new island/bridge assets retain their own exact S pins.
+ if(functionalIslands.format!==1||functionalIslands.chunks.length!==10||functionalIslands.chunks.reduce((n,c)=>n+c.instances.length,0)!==159)
+  throw Error('functional sky annex pin manifest identity');
+ const candidateAssets=new Map(functionalIslands.assets.map(row=>[row.assetId,row]));
+ for(const row of functionalIslands.assets){
+  const prior=assets.get(row.assetId);
+  if(prior){
+   const primary=prior.visual.lods.find(l=>l.level===0),candidate=row.visual.lods.find(l=>l.level===0);
+   if(!primary||!candidate||primary.uri!==candidate.uri||primary.sha256!==candidate.sha256||primary.byteLength!==candidate.byteLength||
+    prior.collision.supportRequired!==row.collision.supportRequired)throw Error('conflicting shared functional-island asset '+row.assetId);
+   const lods=[...prior.visual.lods];
+   for(const lod of row.visual.lods){
+    const existing=lods.find(l=>l.level===lod.level);
+    if(existing&&(existing.uri!==lod.uri||existing.sha256!==lod.sha256||existing.byteLength!==lod.byteLength))
+     throw Error('conflicting shared functional-island LOD '+row.assetId);
+    if(!existing)lods.push(lod);
+    visualDependencies.set(lod.uri,[{uri:lod.uri,bytes:lod.byteLength!,sha256:lod.sha256!}]);
+   }
+   assets.set(row.assetId,{...prior,visual:{...prior.visual,lods:lods.sort((a,b)=>a.level-b.level)}});
+  }else{
+   const s=row.collision;
+   if(!s.file.startsWith('assets-source/world-v4/sky/')||s.file.split('/').includes('..')||!digest.test(s.sha256)||!Number.isSafeInteger(s.byteLength)||s.byteLength<=0)
+    throw Error('invalid functional-island support pin '+row.assetId);
+   const lods=row.visual.lods;
+   if(!lods.length||lods.some(l=>!digest.test(l.sha256)||!Number.isSafeInteger(l.byteLength)||l.byteLength!<=0||
+     !l.uri.startsWith('/models/')||l.uri.split('/').includes('..')))throw Error('invalid functional-island visual pin '+row.assetId);
+   for(const lod of lods)visualDependencies.set(lod.uri,[{uri:lod.uri,bytes:lod.byteLength!,sha256:lod.sha256!}]);
+   assets.set(row.assetId,{assetId:row.assetId,kind:row.kind,revision:row.revision,
+    // The authored bounds/S are ENH, but these pinned GLBs are already glTF Y-up.
+    // Do not rotate their visuals a second time.
+    visual:{materialFamily:row.visual.materialFamily,bounds:bounds(row.visual.bounds),lods},
+    collision:{uri:s.uri,sha256:s.sha256,byteLength:s.byteLength,supportRequired:s.supportRequired}});
+  }
+ }
+ for(const row of functionalIslands.chunks){
+  const chunkId=row.chunkId;
+  if(row.domainId!==sky||chunks.some(c=>c.chunkId===chunkId))throw Error('functional-island chunk ownership '+chunkId);
+  const selected=row.instances.map(i=>{
+   if(i.domainId!==sky||i.chunkId!==chunkId||!candidateAssets.has(i.assetId)||!assets.has(i.assetId)||globalKeys.has(i.instanceId))
+    throw Error('functional-island instance ownership '+i.instanceId);
    globalKeys.add(i.instanceId);
    return {instanceId:i.instanceId,assetId:i.assetId,domainId:sky,chunkId,transform:placement(i.transform)};
   });

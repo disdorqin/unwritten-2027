@@ -99,8 +99,20 @@ export async function loadMountedFrontRidge(options:Parameters<typeof loadOrigin
   const hit=front.support.sample(p.east,p.north);
   return !!hit&&Math.abs(hit.heightH-p.height)<=.45;
  };
- const townRidgeOwners=front.manifest.tiles.filter(t=>t.scope.south<=a31OutdoorMountainNorth).map(t=>({id:'front-r2/town/'+t.id,scope:t.scope}));
- return {registry,surfaces,pins:front.visualDependencies,ownsFrontAt,ownsRidgeCell:front.support.ownsCell,townRidgeOwners};
+ const townRidgeOwners=front.manifest.tiles.filter(t=>t.scope.south<=a31OutdoorMountainNorth).map(t=>({id:'front-r2/town/'+t.id,scope:t.scope,maxHeight:t.bounds.max[2]}));
+ // A confirmed rider near the original domain seam may retain a bounded adjacent visual set.
+ // This selects existing V only; the domain loader's normal authority still owns all support.
+ const scenicNeighbors=(domain:string,foot:Foot)=>{
+  const other=domain==='town'?'mountain':domain==='mountain'?'town':undefined;
+  if(!other||![foot.east,foot.north,foot.height].every(Number.isFinite)||Math.abs(foot.north-a31OutdoorMountainNorth)>64)return [];
+  return chunks.filter(c=>c.domainId===other).map(c=>{
+   const e=Math.max(c.bounds.min[0]-foot.east,0,foot.east-c.bounds.max[0]);
+   const n=Math.max(c.bounds.min[1]-foot.north,0,foot.north-c.bounds.max[1]);
+   return {c,d:Math.hypot(e,n)};
+  }).filter(v=>v.d<=96).sort((a,b)=>a.d-b.d||a.c.chunkId.localeCompare(b.c.chunkId)).slice(0,3)
+   .map(({c})=>({domainId:other,chunkId:c.chunkId,foot}));
+ };
+ return {registry,surfaces,pins:front.visualDependencies,ownsFrontAt,ownsRidgeCell:front.support.ownsCell,townRidgeOwners,scenicNeighbors};
 }
 
 // Near-route admission still owns the hall, terrace, rear route and travel.

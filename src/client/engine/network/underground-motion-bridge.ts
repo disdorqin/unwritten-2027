@@ -84,7 +84,12 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
     }
    }
   }
-  let recover=owned&&!motion.locked&&!awaiting&&!recovering;
+  // The original tide aborts an owned ferry before changing the player's
+  // dock checkpoint. A newer stopped/grounded boat paired with the explicit
+  // server unlock is that normal abort, not a lost lift/foot authority.
+  const tideAbort=owned&&ferry?.owned===true&&!!nextFerry&&!nextFerry.owned&&
+    nextFerry.revision>ferry.revision&&(nextFerry.state==='grounded'||nextFerry.state==='stopped')&&raw.protectedTrip==null;
+  let recover=owned&&!motion.locked&&!awaiting&&!recovering&&!tideAbort;
   const ack=raw.departureAck;
   if(pending&&object(ack)&&ack.sequence===pending.sequence&&ack.domainRevision===revision&&typeof ack.accepted==='boolean'){
    // A board must produce ownership, an empty call must not. Any ambiguity

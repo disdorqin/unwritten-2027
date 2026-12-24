@@ -2,6 +2,7 @@ import type {CompiledRegistry} from './domain-loader';
 import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
+import type {ProtectedArrival} from '../network/legacy-transport-bridge';
 import {firstMineDownFoot,secondMineRegisteredFeet,secondMineWorldFrame} from '../../../shared/underground-second-mine-presence-domain';
 import {originalSecondShaftPins as pins} from '../../../shared/original-second-shaft-pins';
 export const secondShaftChunk='original-second-shaft-arrival-r1',secondShaftDomain='underground/mine-2';
@@ -23,6 +24,15 @@ type Foot={east:number;north:number;height:number};
 export function nearOriginalSecondShaft(domain:string,foot:Foot){
  const a=domain==='underground/mine'?firstMineDownFoot:domain===secondShaftDomain?secondMineRegisteredFeet.entry:undefined;
  return !!a&&Math.abs(foot.height-a.height)<.25&&Math.hypot(foot.east-a.east,foot.north-a.north)<=8;
+}
+/** Metadata preflight for a client that started below the first mine.
+ * The regular lift offer/action still waits for the current exact V/S lease
+ * and original receipt. Neither a near berth nor a receipt is a local landing. */
+export function needsOriginalUpperShaftIntake(domain:string,revision:number,foot:Foot,standingReady:boolean,arrival:ProtectedArrival|undefined){
+ if(domain!==secondShaftDomain)return false;
+ return (arrival?.receipt?.kind==='lift'&&arrival.sourceDomain===domain&&
+   arrival.sourceRevision===revision&&arrival.targetDomain==='underground/mine')||
+  standingReady&&nearOriginalSecondShaft(domain,foot);
 }
 export function syncSecondShaftTravel(roots:readonly TravelRoot[],trip:UndergroundTripPresentation|undefined,domain:string,revision:number,foot:Foot,allowed:boolean){
  const upper='underground/mine',lower=secondShaftDomain,down=domain===upper&&trip?.targetDomain===lower,up=domain===lower&&trip?.targetDomain===upper;

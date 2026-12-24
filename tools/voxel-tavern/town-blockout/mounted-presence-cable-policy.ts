@@ -29,7 +29,7 @@ import {createGoalBMountedFlightRuntime} from './goal-b-mounted-flight-runtime';
 import {createGoalBInventoryFlightHost} from './goal-b-flight-inventory-host';
 import type {MountedFlightFactory} from '../../../src/presence/mounted-flight-port';
 import {createA32FrontWalkAuthority} from './town-a32-front-walk-authority';
-import {a31GateFoot} from './town-a31-gate-handoff';
+import {a31GateFoot,ordinaryStepPastA31Gate} from './town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
 import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
 import {mountWestCraterRoad,craterWestSurvey} from './town-za22-crater-road';
@@ -62,6 +62,7 @@ import {mountTownFillB3} from './town-fill-b3';
 import {mountTownFillPinewood} from './town-fill-pinewood';
 import {readWalkGeometry} from './landmark-kit';
 import {buildIceCastle} from './landmark-ice-castle';
+import {originalIceSlideWalkSurface} from './ice-slide-walk-surface';
 import {icePalaceBuildingOrigin} from '../../../src/presence/ice-throne-site';
 import {icePalaceRiteSites,icePalaceRiteReach,type IcePalaceRite} from '../../../src/shared/ice-palace-rites';
 import {mountTownFillB1} from './town-fill-b1';
@@ -168,6 +169,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const palace=buildIceCastle(),[iceE,iceN,iceY]=icePalaceBuildingOrigin;
   palace.position.set(iceE,iceY,-iceN);root.add(palace);
   const palaceWalk=readWalkGeometry(palace);
+  const slideSupport=originalIceSlideWalkSurface(palaceWalk.ramps,icePalaceBuildingOrigin);
   const palacePlot=extensionPlots.find(p=>p.id==='ice-castle');
   const officePlot=layout.plots.find(p=>p.id==='town-office')!;
   const office=buildTownOfficeLandmark(officePlot),[officeE,officeN,officeY]=officePlot.origin;
@@ -184,12 +186,12 @@ export async function createMountedPresenceCablePolicy(context:Context){
    const h=Math.max(grid.heightAt(p.east,p.north),...islandWalk.floors.filter(overlap).map(b=>b.max[1]!));
    return Math.abs(h-p.height)<=tolerance&&!islandWalk.colliders.some(b=>overlap(b)&&h+.025<b.max[1]!&&h+1.775>b.min[1]!);
   }
-  function palaceSupport(p:Foot,tolerance=.10,geometry=palaceWalk){
+  function palaceSupport(p:Foot,tolerance=.10){
    if(!finite(p))return false;
    const over=(b:{min:number[];max:number[]})=>p.east>=b.min[0]!-1e-7&&p.east<=b.max[0]!+1e-7&&-p.north>=b.min[2]!-1e-7&&-p.north<=b.max[2]!+1e-7;
-   const floor=geometry.floors.some(b=>over(b)&&Math.abs(p.height-b.max[1]!)<=tolerance);
+   const floor=palaceWalk.floors.some(b=>over(b)&&Math.abs(p.height-b.max[1]!)<=tolerance)||slideSupport(p,tolerance);
    if(!floor)return false;
-   return !geometry.colliders.some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
+   return !palaceWalk.colliders.some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
   }
   function supportsIceRite(rite:IcePalaceRite,p:Foot){
    const [e,y,z]=icePalaceRiteSites[rite].stand;
@@ -233,7 +235,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);
   }
   function supportsStep(domainId:string,from:Foot,to:Foot,elapsedSeconds?:number,originalLandmarks=true){
-   if(!finite(from)||!finite(to))return false;
+   if(!finite(from)||!finite(to)||ordinaryStepPastA31Gate(domainId,from,to))return false;
    if(domainId==='west')return westWalk.supportsStep(from,to);
    if(domainId.startsWith('underground/'))return underground?.supportsStep(domainId,from,to,elapsedSeconds)===true;
    if(domainId==='sky')return sky.supportsStep(from,to);
@@ -343,7 +345,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  const supportsAirStep=process.env.PRESENCE_TRIAL_CERTIFIED_SLOPE_AIR==='on'?supportsAirStepCandidate:supportsAirStepLegacy;
+  const supportOrdinaryAir=process.env.PRESENCE_TRIAL_CERTIFIED_SLOPE_AIR==='on'?supportsAirStepCandidate:supportsAirStepLegacy;
+  const supportsAirStep=(domainId:string,from:Foot,to:Foot,ground:Foot)=>
+   !ordinaryStepPastA31Gate(domainId,{...from,height:ground.height},{...to,height:ground.height})&&supportOrdinaryAir(domainId,from,to,ground);
   const mountedGuestMotion={initialFoot:spawn,supportsStep,supportsAirStep};
   const supportsZodiac=(p:import('../../../src/shared/zodiac-star-stones').StarStoneLocation)=>supportsStep(p.layer,p,p,0,false);
   const ring={layer:'town',east:officeE+5.9,north:officeN-2,height:officeY+.33};

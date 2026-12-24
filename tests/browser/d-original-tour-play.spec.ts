@@ -29,8 +29,11 @@ test('natural original train timetable accepts protected board, ride and exit',a
  if(returnCookie){
   const url=new URL(process.env.JA02_BASE_URL!);
   expect(url.hostname).toBe('127.0.0.1');expect(returnCookie).toMatch(/^unwritten_guest_v1=/);
-  await context.addCookies([{name:'unwritten_guest_v1',value:returnCookie.split('=')[1]!,url:url.origin,httpOnly:true,sameSite:'Lax'}]);
-  evidence.scope='isolated start from previously accepted mountain-stop dismount; no train or time seeded';
+  await context.addCookies([{name:'unwritten_guest_v1',value:returnCookie.split('=')[1]!,domain:url.hostname,path:'/',httpOnly:true,secure:true,sameSite:'Strict'}]);
+  evidence.scope='single isolated guest from previously accepted Memorial landing; natural wall time, no train/inventory seeded';
+  await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
+  const mode=await page.request.get('/vertical-slice/original-tour-mode.json');
+  expect(mode.ok()).toBe(true);expect(await mode.json()).toEqual({enabled:true});
  }
  const connected=(s:string|undefined)=>s==='connected'||s==='polling';
  page.on('pageerror',e=>evidence.errors.push(String(e)));
@@ -50,8 +53,14 @@ test('natural original train timetable accepts protected board, ride and exit',a
   ws.on('framereceived',f=>{if(typeof f.payload!=='string'){const p=readCandidateFoot(f.payload);if(p)evidence.acceptedFeet.push({revision:p.revision,seq:p.record.seq,east:p.record.east/100,north:p.record.north/100,height:p.record.height/100});return;}try{const m=JSON.parse(f.payload);if(m.type==='tour-rail-runtime')evidence.runtime.push(m);if(['tour-rail-result','tour-rail-dock','world-domain-motion-status','world-domain-foot','world-domain-motion-correction'].includes(m.type))evidence.authority.push(m);}catch{}});
  });
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s?.presence)return null;const p=s.sim.pose,d=s.presence.currentDomain;
-  return {frame:s.host.app.frame,pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
+  const view=s.presence.originalTourPassengerView,eye=s.camera.getPosition(),f=s.camera.forward;
+  const coach=s.loader.getSlot('uw.f1.original-tour.track')?.mounted?.roots
+    .find((n:any)=>n.name==='uw.town.town-rail.town-tour-railway.01.i01')?.findByName('tour-train-under-seat')?.parent;
+  const placed=coach?.getPosition();
+  return {frame:s.host.app.frame,drawnEye:s.originalTourDrawnEye??null,coachPivot:placed?{east:placed.x,north:-placed.z,height:placed.y}:null,pose:p,domain:d,revision:s.presence.domainRevisionValue,status:s.presence.currentStatus,guestMode:s.presence.guestMode,
     restored:s.presence.restoredWorldFoot,locked:s.presence.legacyTransportLocked,offer:s.presence.tourOffer??null,seat:s.presence.occupiedTourSeat??null,
+    stoppedAt:s.presence.tourDockOffer?.station?.id??null,rideId:view?.rideId??null,coach:coach?.enabled===true,
+    camera:{east:eye.x,north:-eye.z,height:eye.y,yaw:Math.atan2(f.x,-f.z)},release:s.startupViewGate,
     clock:s.presence.cableServerNow(),blocked:s.sim.blockedCount,ready:!!s.support.query({east:p.east,north:p.north,heightH:p.height+.12,maxDrop:.24,domainId:d})&&s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,log:s.log};
  });
  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -88,26 +97,81 @@ test('natural original train timetable accepts protected board, ride and exit',a
  }
  try{
   await page.setViewportSize({width:1280,height:800});
-  await page.goto('/?name=F7-Original-Rail-Guest',{waitUntil:'domcontentloaded'});
+  await page.goto(returnCookie?'/?backend=webgl2&prewarm=covered&name=F7-Original-Rail-Guest':'/?name=F7-Original-Rail-Guest',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const p=await read();return !!(p?.ready&&p.pose.grounded&&!p.cover&&p.status==='connected'&&p.guestMode==='persistent');},{timeout:50000}).toBe(true);
   evidence.start=await read();
   if(returnCookie){
    expect(evidence.start.restored).toMatchObject({east:338.25,north:242.5,height:25.76});
+   expect(evidence.start.rideId).toBeNull();expect(evidence.start.locked).toBe(false);
+   const guest=async()=>(await context.cookies()).find(c=>c.name==='unwritten_guest_v1')?.value;
+   const identity=await guest();expect(!!identity).toBe(true);
    await page.locator('#app-canvas').click({position:{x:640,y:400}});
-   const cycle=source.clockAt(Date.now()).cycleSeconds;
-   await expect.poll(async()=>(await read())?.offer,{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe('board');
+   const cycle=source.clockAt(Date.now()).cycleSeconds,button=page.locator('#scene-interact');
+   const checkpoint=async(stage:string)=>{
+    evidence.returnStage=stage;await save();
+    console.log('ORIGINAL_RAIL_RETURN_STAGE '+JSON.stringify({stage,actions:evidence.actions,errors:evidence.errors.length,http:evidence.http.length}));
+   };
+   await checkpoint('authentic memorial foot, awaiting natural train');
+   await expect.poll(async()=>{const p=await read();return p?.offer==='board'&&p.stoppedAt==='memorial';},
+    {timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(true);
+   await expect(button).toContainText('纪念馆站');
    await page.keyboard.press('e');
-   await expect.poll(async()=>!!(await read())?.seat,{timeout:8000}).toBe(true);
-   evidence.board=await read();await save();
-   const first=evidence.board.seat;
-   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&Math.hypot(p.seat.east-first.east,p.seat.north-first.north)>8);},{timeout:35000}).toBe(true);
-   await page.screenshot({path:resolve(out,'original-rail-return-ride.png')});
-   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.offer==='exit'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},{timeout:(cycle+15)*1000,intervals:[150,300]}).toBe(true);
+   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.rideId&&p.locked);},{timeout:8000}).toBe(true);
+   evidence.board=await read();
+   expect(evidence.authority.some((m:any)=>m.type==='tour-rail-result'&&m.action==='board'&&m.accepted===true)).toBe(true);
+   const first=evidence.board.seat,ticket=evidence.board.rideId;
+   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.coach&&Math.hypot(p.seat.east-first.east,p.seat.north-first.north)>8);},{timeout:35000}).toBe(true);
+   await checkpoint('ordinary accepted board and moving original coach');
+   // The socket can advance while no frame is drawn. Compare the camera
+   // to the actual placed coach, never to an asynchronously newer packet.
+   const correctEye=async()=>{const p=await read();return !!(p?.seat&&p.coach&&p.coachPivot&&p.drawnEye&&p.release==='released'&&!p.cover&&
+    Math.hypot(p.camera.east-p.coachPivot.east,p.camera.north-p.coachPivot.north,p.camera.height-p.coachPivot.height-2.46)<.02);};
+   await expect.poll(correctEye,{timeout:8500}).toBe(true);
+   const walkingFoot=(await read())!.pose;
+   await page.screenshot({path:resolve(out,'original-rail-return-interior.png')});
+   async function drag(a:number,b:number){
+    await page.mouse.move(a,400);await page.mouse.down();
+    try{await page.mouse.move(b,400,{steps:5});}finally{await page.mouse.up();}
+   }
+   const offset=async()=>{const p=await read();return p&&p.rideId===ticket&&p.drawnEye?angle(p.camera.yaw-p.drawnEye.yaw):NaN;};
+   await drag(640,800);
+   await expect.poll(offset,{timeout:6500}).toBeLessThan(-.16);
+   evidence.lookRight=await read();
+   await page.screenshot({path:resolve(out,'original-rail-return-look-right.png')});
+   await drag(800,465);
+   await expect.poll(offset,{timeout:6500}).toBeGreaterThan(.16);
+   evidence.lookLeft=await read();
+   await page.screenshot({path:resolve(out,'original-rail-return-look-left.png')});
+   expect(evidence.lookLeft.pose).toMatchObject({east:walkingFoot.east,north:walkingFoot.north,height:walkingFoot.height});
+   expect(evidence.lookLeft.rideId).toBe(ticket);
+   await checkpoint('real left/right drag, car eye and walk foot verified');
+   // Same browser, same cookie and real running ticket. No synthetic scene or clock.
+   await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>await correctEye()&&(await read())?.rideId===ticket,{timeout:65000}).toBe(true);
+   evidence.sameGuestAboard=(await guest())===identity;expect(evidence.sameGuestAboard).toBe(true);
+   evidence.aboardRestored=await read();
+   await page.screenshot({path:resolve(out,'original-rail-return-aboard-restored.png')});
+   await checkpoint('same accepted ticket after covered reload');
+   await page.locator('#app-canvas').click({position:{x:640,y:400}});
+   await expect.poll(async()=>{const p=await read();return !!(p?.seat&&p.rideId===ticket&&p.offer==='exit'&&p.stoppedAt==='plaza'&&Math.hypot(p.seat.east-271.5,p.seat.north-180)<8);},
+    {timeout:(cycle+18)*1000,intervals:[130,220,330]}).toBe(true);
+   await expect(button).toContainText('广场站');
    await page.keyboard.press('e');
-   await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&p.ready&&!p.locked&&p.pose.grounded&&Math.hypot(p.pose.east-271.5,p.pose.north-180)<4);},{timeout:18000}).toBe(true);
+   await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&p.ready&&!p.locked&&p.pose.grounded&&
+    Math.hypot(p.pose.east-271.5,p.pose.north-180)<4&&Math.abs(p.pose.height-15.91)<.06);},{timeout:18000}).toBe(true);
    evidence.returned=await read();
+   expect(evidence.authority.some((m:any)=>m.type==='tour-rail-result'&&m.action==='exit'&&m.accepted===true)).toBe(true);
    expect(evidence.actions.map((a:any)=>a.action)).toEqual(['board','exit']);
+   await page.screenshot({path:resolve(out,'original-rail-plaza-returned.png')});
+   await checkpoint('ordinary server accepted plaza landing');
+   const landed=evidence.returned.pose;
+   await page.reload({waitUntil:'domcontentloaded'});
+   await expect.poll(async()=>{const p=await read();return !!(p?.ready&&!p.cover&&!p.locked&&!p.rideId&&connected(p.status)&&p.pose.grounded&&p.restored&&
+    Math.hypot(p.restored.east-landed.east,p.restored.north-landed.north)<.15&&Math.abs(p.restored.height-15.91)<.06);},{timeout:60000}).toBe(true);
+   evidence.returnedRestored=await read();evidence.sameGuestAfterReturn=(await guest())===identity;expect(evidence.sameGuestAfterReturn).toBe(true);
+   await page.screenshot({path:resolve(out,'original-rail-plaza-same-guest-restored.png')});
    expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+   await checkpoint('same isolated guest accepted plaza restore');
    return;
   }
   expect(evidence.start.restored).toMatchObject({east:223,north:180,height:12});expect(evidence.start.revision).toBe(0);

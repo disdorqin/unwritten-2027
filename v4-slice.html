@@ -81,6 +81,14 @@
     #desktop-enter:not([hidden]) { position:fixed; z-index:21; left:50%; bottom:calc(var(--desktop-entry-bottom,28px) + var(--safe-bottom)); transform:translateX(-50%); padding:14px 25px; min-height:52px; border:1px solid #315a43; border-radius:18px; background:#48745afc; color:#fffdf4; font-size:15px; letter-spacing:.04em; box-shadow:0 4px 0 #31543d,0 7px 18px #263a2940; }
     #desktop-enter::before { content:'▸'; margin-right:8px; color:#f7dd9d; }
     #desktop-enter:disabled { opacity:.65; cursor:wait; }
+    /* Keep ceremony audio discoverable without obscuring the game view. */
+    details[data-luna-audio] summary { list-style:none; display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; border-radius:11px; font-weight:600; cursor:pointer; touch-action:manipulation; user-select:none; }
+    details[data-luna-audio] summary::-webkit-details-marker { display:none; }
+    details[data-luna-audio] summary:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+    details[data-luna-audio][open] summary { justify-content:flex-start; }
+    details[data-luna-audio][open] .town-bgm-controls { padding:0 10px 10px; }
+    details[data-luna-audio] button { min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:0 9px; font-size:12px; }
+    details[data-luna-audio] button[aria-pressed="true"] { background:#dfebd8; border-color:#749776; }
     @media not (pointer:coarse) {
       /* Leave the bottom interaction row and the centre of the view clear. */
       [data-luna-audio] { --luna-audio-bottom:auto; --luna-audio-top:calc(72px + var(--safe-top));

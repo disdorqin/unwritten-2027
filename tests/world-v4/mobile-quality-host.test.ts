@@ -81,3 +81,19 @@ test('public pipeline pacing preserves host update, explicit draws, loading and 
   assert.equal(listeners.get('postrender')?.size,0);assert.equal(listeners.get('frameend')?.size,0);
   assert.ok(install.controller);
 });
+
+test('formal original-quality floor prevents sub-CSS blur and still reduces pacing',()=>{
+  const applied:number[]=[];
+  const q=createMobileQuality(facts,{applyScale:s=>applied.push(s)},1).controller!;
+  assert.equal(q.diagnostics().scale,1);
+  let now=0;
+  for(let i=0;i<960;i++){now+=33.333;q.observe({phase:'active',rendered:q.shouldDraw(now),t:now,frameMs:33.333});}
+  assert.equal(q.diagnostics().scale,1);
+  assert.equal(q.diagnostics().target,30);
+  assert.deepEqual(applied,[1]);
+  const balanced=createMobileQuality(facts,{applyScale:()=>{}},1/1.5).controller!;
+  assert.equal(balanced.diagnostics().scale,.85);
+  now=0;
+  for(let i=0;i<1800;i++){now+=40;balanced.observe({phase:'active',rendered:balanced.shouldDraw(now),t:now,frameMs:40});}
+  assert.ok(balanced.diagnostics().scale>=1/1.5);
+});

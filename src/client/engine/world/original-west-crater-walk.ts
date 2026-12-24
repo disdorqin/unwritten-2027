@@ -41,3 +41,18 @@ export async function loadOriginalWestCraterWalk(options:Parameters<typeof loadC
  await replaceOriginalCraterWorkshopStatic(registry,visualDependencies,get,options.signal);
  return {registry,visualDependencies,returnGeometry};
 }
+
+/** The original outdoor seam is continuous at E=0. Its three actual crater
+ * edge GLBs are clipped there at all LODs (not their conservative bounds).
+ * Keep only a small, explicit adjoining scenic set in normal residency
+ * near the crossing. This does not prepare/accept a realm transition. */
+export function originalWestScenicNeighbors(domain:string,foot:Foot):{domainId:string;chunkId:string;foot:Foot}[]{
+ if(!Number.isFinite(foot.east)||!Number.isFinite(foot.north)||foot.north<124||foot.north>236)return [];
+ if(domain==='town'&&foot.east>=0&&foot.east<=64)return [-1,0,1].map(i=>({domainId:'west',chunkId:'original-west/q1-crater/'+i+':1',foot}));
+ if(domain==='west'&&foot.east<=0&&foot.east>=-64)return [
+  'original-town-west-seam','town-core-town-fill-rime-grove','town-core-town-fill-reed-marsh',
+  'town-street','town-street-props','town-street-mascot-sheep-pen-266','town-street-cabins-204',
+  'town-core-tavern-captured','town-skyline',
+ ].map(chunkId=>({domainId:'town',chunkId,foot}));
+ return [];
+}

@@ -23,6 +23,8 @@ COPY assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.ma
 COPY assets-source/world-v4/sky/academy-full-v1/mount-pins-r1.json ./assets-source/world-v4/sky/academy-full-v1/
 COPY assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/uw.sky.*.json ./assets-source/world-v4/sky/academy-full-v1/compiled-support-r1/
 COPY assets-source/world-v4/sky/annex-neighbourhood-intake-v1/mount-pins-r1.json assets-source/world-v4/sky/annex-neighbourhood-intake-v1/uw.sky.*.json ./assets-source/world-v4/sky/annex-neighbourhood-intake-v1/
+COPY assets-source/world-v4/sky/functional-islands-v1/ ./assets-source/world-v4/sky/functional-islands-v1/
+COPY assets-source/world-v4/sky/ecology-v1/body-support.json assets-source/world-v4/sky/ecology-v1/glass-support.json ./assets-source/world-v4/sky/ecology-v1/
 COPY src/client/engine/world/original-sky-academy-intake.ts src/client/engine/world/original-upper-dock-visual-pins.json ./src/client/engine/world/
 COPY assets-source/world-v4/space/d19-landing-kit/variant.json ./assets-source/world-v4/space/d19-landing-kit/
 COPY public/models/ ./public/models/

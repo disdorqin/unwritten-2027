@@ -23,13 +23,12 @@ test('day/night retains original tint, continuous key and readable ambient inste
 test('original shared domains keep the synchronized key, not town snow or a fabricated clock',()=>{
  const dawn=Date.UTC(2026,5,1),t=dawn+.8*townNightWeatherDayMs;
  const sky=townNightWeatherAt(t,dawn);
- for(const d of ['west','mountain','underground/mine','summit','sky']){
+ for(const d of ['town','west','mountain','underground/mine','summit','sky']){
   const rig=domainLightRig(d,t,dawn)!;
   assert.equal(rig.ambientIntensity,sky.ambientIntensity*sky.exposure);
   assert.deepEqual(rig.sunDirection,sky.sunDirection);
   assert.equal(domainLightRig(d,t,undefined),undefined);
  }
- assert.equal(domainLightRig('town',t,dawn),undefined);
  assert.equal(domainLightRig('other',t,dawn),undefined);
  assert.deepEqual(domainLightRig('weiyang-hub',t,undefined)?.sunDirection,[12,24,8]);
 });
@@ -136,11 +135,24 @@ test('original calendar preserves a single authoritative key through the ceremon
   host.apply(scene,'sky',{...foot,height:750},true);
   host.apply(scene,'underground/mine',foot,true);assert.deepEqual(camera.camera!.clearColor,originalClear);
   assert.equal(app.scene.fog.type,originalFog,'sky fog does not follow into the mine');
-  host.apply(scene,'town',foot,true,'tavern');assert.equal(key.enabled,false,'interior has no outdoor override');
+  for(const phase of [.30,.78]){
+   const epochMs=ridgeDawn+phase*townNightWeatherDayMs,dayNight={...env(epochMs),dawnEpoch:ridgeDawn,weather:townOutdoorWeatherAt(epochMs,ridgeDawn)};
+   host.apply(dayNight,'town',foot,true);
+   const outsideAmbient=app.scene.ambientLight.clone(),outsideIntensity:number=key.light!.intensity,outsideDirection=key.getRotation().clone();
+   host.apply(dayNight,'town',{east:159,north:227,height:16.9},true,'tavern');
+   assert.equal(key.enabled,true,'original indoor global sky key remains active');
+   assert.equal(host.current(),undefined,'do not apply regional snow in the room');
+   assert.equal(app.scene.fog.type,originalFog,'do not carry regional fog range into a room');
+   assert.deepEqual(app.scene.ambientLight,outsideAmbient);
+   assert.equal(key.light!.intensity,outsideIntensity);
+   assert.deepEqual(key.getRotation(),outsideDirection);
+   assert.equal(hex(camera.camera!.clearColor),townNightWeatherAt(epochMs,ridgeDawn).skyColor);
+  }
+  host.apply(scene,'town',foot,true,'tavern');assert.equal(key.enabled,true,'interior retains ceremony dimmed global light');
   host.apply(scene,'town',foot,false);assert.equal(key.enabled,false,'owner not ready');
   host.apply(scene,'town',{...foot,east:NaN},true);assert.equal(key.enabled,false,'invalid position');
-  host.apply({...scene,weather:undefined},'town',foot,true);assert.equal(key.enabled,false,'no current weather');
-  host.apply({...scene,weather:{...scene.weather,nextChangeAt:scene.epochMs}},'town',foot,true);assert.equal(key.enabled,false,'expired regional authority');
+  host.apply({...scene,weather:undefined},'town',foot,true);assert.equal(key.enabled,true,'global clock is independent of a missing regional weather snapshot');assert.equal(host.current(),undefined);
+  host.apply({...scene,weather:{...scene.weather,nextChangeAt:scene.epochMs}},'town',foot,true);assert.equal(key.enabled,true,'global clock is independent of expired regional weather');assert.equal(host.current(),undefined);
   host.apply({...scene,dawnEpoch:NaN},'town',foot,true);assert.equal(key.enabled,false,'invalid clock anchor');
   host.apply(scene,'unknown-domain',foot,true);assert.equal(key.enabled,false,'unreviewed domain');
   assert.equal(domainLightRig('summit',NaN,dawn),undefined);

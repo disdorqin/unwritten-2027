@@ -1,0 +1,22 @@
+{
+  "terrain": {
+    "uri": "/models/world-v4/legacy/original-expedition-r1/red-landing-terrain.glb",
+    "bytes": 4641132,
+    "sha256": "a1b1054a8dcaf2bba1db49edb307e689c13bfff50b8e424e10bbef2bc45931dc"
+  },
+  "art": {
+    "uri": "/models/world-v4/legacy/original-expedition-r1/red-landing-art.glb",
+    "bytes": 1347564,
+    "sha256": "9e310cd84f96bff2fa4cc5009d0092e1241d4534622be7b4691548a3e2c0dc2d"
+  },
+  "heights": {
+    "uri": "/models/world-v4/legacy/original-expedition-r1/red-landing-heights.bin",
+    "bytes": 264196,
+    "sha256": "dd97bbd1c597b992ae5385d5941325769499f5ee2d2b36e8bd0833e31f07e8f0"
+  },
+  "colliders": {
+    "uri": "/models/world-v4/legacy/original-expedition-r1/red-landing-colliders.json",
+    "bytes": 43818,
+    "sha256": "f9b74ca364baf0eb40aa44ad0f06bbe6c048aeab027f1562507ffcb73934c6bd"
+  }
+}

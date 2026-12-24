@@ -11,6 +11,7 @@ import {validSkyWingRecord,type SkyWingRecord} from '../shared/goal-b-sky-wing-w
 import {createCommittedGuestRowCache} from './committed-guest-row-cache.js';
 
 export const guestCookieName='unwritten_guest_v1';
+export const previewGuestCookieName='unwritten_v4_preview_guest_v1';
 const ttl=30*24*60*60*1000;
 const tokenPattern=/^[A-Za-z0-9_-]{43}$/;
 const principalPattern=/^[a-f0-9]{32}$/;
@@ -25,10 +26,13 @@ const validCheckpoint=(c:GuestCheckpoint)=>!!c&&typeof c.domain==='string'&&/^[a
  (!c.foot||[c.foot.east,c.foot.north,c.foot.height,c.foot.yaw].every(Number.isFinite))&&
  (c.tourRail===undefined||c.domain==='town'&&!!c.foot&&!c.ride&&validOriginalTourTicket(c.tourRail)&&c.tourRail.revision===c.revision)&&
  (!c.ride||isCableRideSnapshot(c.ride)&&c.ride.domain===c.domain&&c.ride.domainRevision===c.revision);
-function tokenFrom(req:IncomingMessage){
- const entries=(req.headers.cookie??'').split(';').map(v=>v.trim()).filter(v=>v.startsWith(guestCookieName+'='));
+function cookieEntries(req:IncomingMessage,name:string){
+ return (req.headers.cookie??'').split(';').map(v=>v.trim()).filter(v=>v.startsWith(name+'='));
+}
+function tokenFrom(req:IncomingMessage,name:string){
+ const entries=cookieEntries(req,name);
  if(entries.length!==1)return;
- const token=entries[0]!.slice(guestCookieName.length+1);return tokenPattern.test(token)?token:undefined;
+ const token=entries[0]!.slice(name.length+1);return tokenPattern.test(token)?token:undefined;
 }
 const digest=(t:string)=>createHash('sha256').update(t).digest('hex');
 
@@ -36,7 +40,10 @@ const digest=(t:string)=>createHash('sha256').update(t).digest('hex');
  * ledger; only SHA-256 filename. HttpOnly/SameSite cookie, explicit expiry,
  * revocation, atomic file replace, synchronous CAS before network acceptance.
  * A crash leaving the owner lock requires operator recovery, not unsafe reuse. */
-export function createAnonymousGuestLedger(dir:string,options:{secureCookie:boolean;now?:()=>number}){
+export function createAnonymousGuestLedger(dir:string,options:{secureCookie:boolean;previewCookie?:boolean;now?:()=>number}){
+ const previewCookie=options.previewCookie===true;
+ if(previewCookie&&!options.secureCookie)throw Error('The isolated preview guest cookie requires HTTPS');
+ const cookieName=previewCookie?previewGuestCookieName:guestCookieName;
  const now=options.now??Date.now;
  const lockPath=join(dir,'.guest-writer.lock');
  const lock=openSync(lockPath,'wx',0o600);
@@ -95,12 +102,13 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   principalIndex.set(row.principal,hash);
   if(domainIndex)indexRow(domainIndex,row,hash);
  }
- function verified(req:IncomingMessage){
-  const token=tokenFrom(req);if(!token)return;
+ function verifiedToken(token:string|undefined){
+  if(!token)return;
   const hash=digest(token),row=read(hash);
   if(!row||row.revoked||row.expiresAt<=now())return;
   return {hash,row};
  }
+ function verified(req:IncomingMessage){return verifiedToken(tokenFrom(req,cookieName));}
  function bind(req:IncomingMessage,owner:object):Binding|undefined{
   const auth=verified(req);if(!auth||active.has(auth.row.principal))return;
   active.set(auth.row.principal,{hash:auth.hash,owner});
@@ -173,18 +181,30 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(req.headers['x-unwritten-guest']!=='1'){res.writeHead(403).end();return;}
   try{
    const auth=verified(req);
+   // Only the normal first-party HTTPS POST can migrate an existing Beta
+   // guest. Never fall back from a supplied preview cookie or in bind/WS/POLL.
+   const legacyToken=previewCookie&&origin?.startsWith('https://')&&!auth&&!cookieEntries(req,cookieName).length
+     ?tokenFrom(req,guestCookieName):undefined;
+   const legacy=verifiedToken(legacyToken); // this isolated ledger only
    if(req.url?.split('?')[0]==='/presence/guest/revoke'){
-    if(auth&&active.has(auth.row.principal)){res.writeHead(409).end();return;}
-    if(auth)write(auth.hash,{...auth.row,revoked:true});
+    const target=auth??legacy;
+    if(target&&active.has(target.row.principal)){res.writeHead(409).end();return;}
+    if(target)write(target.hash,{...target.row,revoked:true});
     res.setHeader('Set-Cookie',cookie('',0));res.writeHead(204).end();return;
    }
    if(auth){res.writeHead(204).end();return;}
+   const remaining=legacy?Math.floor((legacy.row.expiresAt-now())/1000):0;
+   if(legacyToken&&remaining>0){
+    // Same opaque credential, same durable row and expiry. Never overwrite,
+    // clear, or rotate the original 3.x cookie.
+    res.setHeader('Set-Cookie',cookie(legacyToken,remaining));res.writeHead(204).end();return;
+   }
    const token=randomBytes(32).toString('base64url'),hash=digest(token);
    write(hash,{version:1,principal:randomBytes(16).toString('hex'),expiresAt:now()+ttl,revoked:false,checkpoint:{domain:'town',revision:0}});
    res.setHeader('Set-Cookie',cookie(token,ttl/1000));res.writeHead(204).end();
   }catch{res.writeHead(503).end();}
  }
- function cookie(value:string,maxAge:number){return guestCookieName+'='+value+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+maxAge+(options.secureCookie?'; Secure':'');}
+ function cookie(value:string,maxAge:number){return cookieName+'='+value+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+maxAge+(options.secureCookie?'; Secure':'');}
  /** Internal recovery only; never expose this lookup on the wire. The
   * ledger writer lock covers the transport store as well. */
  function checkpointForPrincipal(principal:string){
@@ -247,7 +267,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  }
  return {skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,skyDreamActiveFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
-  ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
+  ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req,cookieName),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
   close(){if(closed)return;closed=true;active.clear();committed.clear();domainIndex?.clear();indexedDomain.clear();principalIndex.clear();closeSync(lock);unlinkSync(lockPath);}};
 }

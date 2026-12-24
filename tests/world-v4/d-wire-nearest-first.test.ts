@@ -31,7 +31,7 @@ test('nearest legal original office and sky wire cells require one candidate col
    assert.equal(a.foot.north,Math.round((232.3+offset)*100)/100);
    const b=originalSkyWireFoot({east:-14+offset,north:-37+offset,height:750},sky);
    assert(b.original&&b.foot);assert.equal(b.foot.height,750);
-   assert(Math.abs(b.foot.east-Math.round((-14+offset)*100)/100)<1e-9);
+   assert(Math.abs(b.foot.east-(Math.round((-14+offset+320)/1.25*100)/100*1.25 - 320))<1e-9);
    assert(Math.abs(b.foot.north-Math.round((-37+offset)*100)/100)<1e-9);
   }
   assert.equal(officeChecks,200);assert.equal(skyChecks,100);

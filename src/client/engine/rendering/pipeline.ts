@@ -316,7 +316,7 @@ export class RenderPipeline {
    * Only the normal mobile host opts in. Covers and explicit redraws take
    * precedence; the original simulation/network update always runs. */
   installMobileQuality(sampler:FrameSampler,options:{
-    facts:MobileCapabilityFactsInput;active:()=>boolean;now?:()=>number;
+    facts:MobileCapabilityFactsInput;active:()=>boolean;now?:()=>number;minimumPixelRatio?:number;
     pairedWorkMs?:(frame:FrameSample)=>number|null;
     /**
      * Optional container registry, so the tier's cache budget can actually be applied. The tier is
@@ -336,7 +336,7 @@ export class RenderPipeline {
       const ratio=baseRatio*scale;
       if(device.maxPixelRatio===ratio)return;
       this.invalidatePrewarmCoverage();device.maxPixelRatio=ratio;app.updateCanvasSize();
-    }});
+    }},Math.min(1,Math.max(0,(options.minimumPixelRatio??0)/baseRatio)));
     const controller=result.controller;if(!controller)return result;
     this.mobileQualityBudget=controller.budget;
     // A budget is a ceiling: never turn decorative lights into shadow casters.

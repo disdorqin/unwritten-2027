@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.craft.anvil",
+  "source": "functional-islands-v1 pinned static sidecar conversion",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.3423803746700287,
+        -0.36000001430511475,
+        0
+      ],
+      "max": [
+        0.5699999928474426,
+        0.36000001430511475,
+        1.059999942779541
+      ]
+    }
+  ]
+}

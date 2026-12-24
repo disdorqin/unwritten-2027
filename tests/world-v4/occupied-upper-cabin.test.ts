@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createOccupiedUpperCabin} from '../../src/client/engine/world/occupied-upper-cabin';
+import {createCableSceneVisual,createOccupiedUpperCabin} from '../../src/client/engine/world/occupied-upper-cabin';
 import type {Entity} from 'playcanvas';
 import type {ContainerRegistry,LoadedContainer} from '../../src/client/engine/assets/registry';
 test('station-to-rider handoff reuses the same physical car even while its GLB is loading',async()=>{
@@ -32,4 +32,28 @@ test('normal host requests no car without a confirmed rider, cancels late arriva
  host.update({...v,rideId:'second',cabin:1});assert(loads[0].signal.aborted);assert.equal(loads.length,2);
  host.clear();assert(loads[1].signal.aborted);for(const l of loads)l.finish();
  await new Promise(r=>setTimeout(r,0));assert.equal(acquires,0);assert.equal(errors,0);
+});
+
+test('the riding camera and original cabin use the same bounded visual motion; gaps and new rides do not blend',async()=>{
+ let now=0;const positions:number[][]=[];
+ const root={addChild:()=>{}} as unknown as Entity;
+ const entity={enabled:false,setPosition:(...p:number[])=>positions.push(p)} as unknown as Entity;
+ const entry={instantiate:()=>entity} as unknown as LoadedContainer;
+ const pool={load:async()=>entry,acquire:()=>true,release:()=>{},disposeInstance:()=>{}};
+ const host=createCableSceneVisual(root,pool as unknown as ContainerRegistry,e=>assert.fail(String(e)),()=>now);
+ const base={rideId:'accepted',line:1 as const,cabin:0 as const,east:450,north:520,height:140,heading:0,doorOpen:false};
+ assert.strictEqual(host.update(base,undefined,false),base);
+ await new Promise<void>(r=>setImmediate(r));
+ assert.deepEqual(positions.at(-1),[450,140,-520]);
+ const a={...base,north:520.6,height:140.8};
+ now=100;assert.equal(host.update(a,undefined,false)?.height,140);
+ now=150;const view=host.update(a,undefined,false)!;
+ assert.equal(view.height,140.4);assert.equal(view.north,520.3);
+ assert.deepEqual(positions.at(-1),[450,140.4,-520.3]);
+ assert.equal(a.height,140.8,'presentation must never mutate the accepted snapshot');
+ now=200;assert.strictEqual(host.update(a,undefined,false),a);
+ now=900;assert.equal(host.update({...a,height:144},undefined,false)?.height,144);
+ now=950;assert.equal(host.update({...a,rideId:'new-ride',height:146},undefined,false)?.height,146);
+ assert.equal(host.update(undefined,undefined,false),undefined);
+ assert.equal(host.drawRoot(base),undefined);
 });

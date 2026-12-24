@@ -32,7 +32,11 @@ import {
 import {decodedContainerMountWeight,estimateDecodedAdmission,inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
 import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
 import {createLegacyInstanceColorPort} from './legacy-instance-color';
+import {createSkyTerrainMaterialPort} from './sky-terrain-material';
 import {createLegacyCraterStridePort,isLegacyPackedCrater} from './legacy-crater-attribute-stride';
+import {createOriginalRearTerrainColorPort,isOriginalRearTopTile} from './original-rear-terrain-color';
+import {originalAuthoredPointLightPort} from './original-authored-point-lights';
+import {minifyVerifiedFrontRidgeGrain} from './original-front-ridge-grain';
 
 export interface DecoderConfig {
   draco?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
@@ -384,6 +388,9 @@ export class ContainerRegistry {
     return this.generation;
   }
   get currentGeneration(): number { return this.generation; }
+  private frontRidgeMips=false;
+  /** Separate A/B run, wired only before the immutable town assets are loaded. */
+  enableOriginalFrontRidgeMipmaps():void{this.frontRidgeMips=true;}
 
   /**
    * Load a GLB container. Concurrent identical requests share one Promise.
@@ -425,10 +432,12 @@ export class ContainerRegistry {
       const ownedSubassets=new Set<Asset>();let abandoned=false;
       // The pinned GLB parser consumes image.preprocess; Asset's public
       // declaration narrows its options to crossOrigin despite this hook.
-      const instanceColors=createLegacyInstanceColorPort(this.app.graphicsDevice);
-      const craterStride=isLegacyPackedCrater(key.uri)?createLegacyCraterStridePort():undefined;
-      const parserOptions = { global:{...instanceColors.hooks.global,...craterStride?.global},
-        bufferView:{...instanceColors.hooks.bufferView,...craterStride?.bufferView}, image: {preprocess:(image:{uri?:string})=>{
+      const instanceColors=createLegacyInstanceColorPort(this.app.graphicsDevice),skyTerrain=createSkyTerrainMaterialPort(key);
+      const craterStride=isLegacyPackedCrater(key.uri)?createLegacyCraterStridePort(key.uri):undefined;
+      const rearColor=isOriginalRearTopTile(key.uri)?createOriginalRearTerrainColorPort():undefined;
+      const authoredLights=originalAuthoredPointLightPort(key);
+      const parserOptions = { ...(authoredLights?{light:authoredLights.hook}:{}),global:{...instanceColors.hooks.global,...craterStride?.global,...rearColor?.global},
+        bufferView:{...instanceColors.hooks.bufferView,...craterStride?.bufferView,...rearColor?.bufferView}, image: {preprocess:(image:{uri?:string})=>{
         if(verifiedInputs){if(image.uri&&!image.uri.startsWith('data:'))image.uri=verifiedInputs.imageUrl(image.uri)}
         else if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
       }}};
@@ -463,8 +472,8 @@ export class ContainerRegistry {
         }
         loadStartedAt = undefined;
       };
-      const disposeAsset = () => { instanceColors.destroy();this.app.assets.remove(asset); asset.unload(); };
-      asset.on('unload',()=>instanceColors.destroy());
+      const disposeAsset = () => { instanceColors.destroy();skyTerrain.destroy();this.app.assets.remove(asset); asset.unload(); };
+      asset.on('unload',()=>{instanceColors.destroy();skyTerrain.destroy();});
       const trackSubasset=(sub:Asset)=>{
         if(sub.type!=='texture'||!verifiedInputs?.hashes.has((sub.file as {url?:string}|null)?.url??''))return;
         ownedSubassets.add(sub);
@@ -503,6 +512,7 @@ export class ContainerRegistry {
         if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); finishVerified(false); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         let footprint:DecodedContainerFootprint;
         try{
+          if(this.frontRidgeMips&&verifiedInputs)minifyVerifiedFrontRidgeGrain(resource,key,verifiedInputs.hashes);
           if(verifiedInputs?.shareable&&verificationPool===this.texturePool)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
           if(!this.admitDecoded(footprint,key.byteLength))throw Error('decoded static resource budget denied');
@@ -526,7 +536,7 @@ export class ContainerRegistry {
             if(this.loaded.get(id)!==entry)throw new LoadCancelledError('container retired before instantiate');
             const startedAt = performance.now();
             let entity: Entity;
-            try { entity = resource.instantiateRenderEntity({ name });try{instanceColors.apply(entity);}catch(e){entity.destroy();throw e;} }
+            try { entity = resource.instantiateRenderEntity({ name });try{instanceColors.apply(entity);skyTerrain.apply(entity);authoredLights?.apply(entity);}catch(e){entity.destroy();throw e;} }
             finally { this.recordStage(key.assetId, 'instantiate', startedAt,entry.mountWeightBytes); }
             let set = this.instances.get(id);
             if (!set) { set = new Set(); this.instances.set(id, set); }

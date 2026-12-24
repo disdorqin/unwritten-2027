@@ -2,6 +2,7 @@
  * five source cubes per road lamp, nine per plaza lamp, one radial billboard per lamp, three shared
  * nearby lights. No new terrain, no alternate interaction/authority path.
  */
+import {originalPointIntensity} from '../assets/original-authored-point-lights';
 import {BLEND_ADDITIVEALPHA,ADDRESS_CLAMP_TO_EDGE,Color,Entity,FILTER_LINEAR,LAYERID_WORLD,LIGHTFALLOFF_INVERSESQUARED,Mesh,MeshInstance,PIXELFORMAT_SRGBA8,StandardMaterial,Texture,Vec3,type Application} from 'playcanvas';
 import captured from './original-street-lamp-sites.json';
 import {trailMeshData} from './original-town-light-trail';
@@ -135,7 +136,7 @@ export function createOriginalStreetLamps(app:Application,support:SupportIndex,c
   if(!night||!walking||!active.length){for(const l of lights)l.enabled=false;nextLight=0;return;}
   nextLight-=Math.max(0,dt);if(nextLight>0)return;nextLight=.22;
   const p=camera.getPosition(),nearest=nearestStreetLamps(active,p.x,p.y,p.z);
-  lights.forEach((l,i)=>{const s=nearest[i];l.enabled=!!s;if(s){l.setPosition(s.east,s.glowH,-s.north);l.light!.intensity=62;}});
+  lights.forEach((l,i)=>{const s=nearest[i];l.enabled=!!s;if(s){l.setPosition(s.east,s.glowH,-s.north);l.light!.intensity=originalPointIntensity(62);}});
  }
  return {syncMounted,update,stats:()=>({mounted:active.length,batches:live.size,version,lightPool:lights.filter(l=>l.enabled).length}),destroy(){if(disposed)return;disposed=true;for(const key of [...live.keys()])clearGroup(key);clearGlow();root.destroy();solids.destroy();cores.destroy();glowMaterial.destroy();texture?.destroy();}};
 }

@@ -25,12 +25,17 @@ export interface MobileQualityObservation extends FrameSample {
   /** Whether this tick really rendered. Never treat a skipped tick as 60 FPS. */
   rendered:boolean;
 }
-export function createMobileQuality(facts:MobileCapabilityFactsInput,port:MobileQualityPort){
+export function createMobileQuality(facts:MobileCapabilityFactsInput,port:MobileQualityPort,minimumScale=0){
   const plan=createMobileTierPlan(facts);
   const tier=plan.decision.tier;
   if(!plan.budget||!plan.pacing||!plan.renderScale||!tier||tier==='unsupported')return {decision:plan.decision,controller:undefined};
-  const budget:MobileBudget=plan.budget;
-  let pacing:FramePacingState=plan.pacing,scale:RenderScaleState=plan.renderScale;
+  // The formal host may enforce a CSS-pixel floor while retaining the same
+  // adaptation policy above that floor. Never report an unapplied scale.
+  const minScale=Math.min(1,Math.max(plan.renderScale.policy.minScale,Number.isFinite(minimumScale)?minimumScale:0));
+  const initialScale=Math.max(minScale,plan.renderScale.policy.initialScale);
+  const policy={...plan.renderScale.policy,minScale,initialScale};
+  const budget:MobileBudget={...plan.budget,renderScale:{...plan.budget.renderScale,minScale,initialScale}};
+  let pacing:FramePacingState=plan.pacing,scale:RenderScaleState={...plan.renderScale,policy,scale:initialScale};
   let hiddenSince:number|null=null,nextDrawAt:number|null=null,lastObservation:number|null=null;
   let samples:FrameSample[]=[];
   let disposed=false;

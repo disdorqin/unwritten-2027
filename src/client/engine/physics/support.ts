@@ -48,6 +48,8 @@ export interface SupportSurfaceProvider {
   bounds: SurfaceBounds;
   polygon?: readonly Point2[];
   sample(east: number, north: number): SurfaceSample | null;
+  /** Optional stratified source: return the highest eligible surface at or below a queried height. */
+  sampleAtOrBelow?(east:number,north:number,heightH:number):SurfaceSample|null;
   /** Optional reviewed source-specific grounded step selection. Undefined = outside its ownership; null = owned but no legal step. Used only for scoped grounded locomotion, never to grant a landing or authority. */
   walkSupport?(q: { east: number; north: number; standH: number; radius: number; maxStep: number }): number | null | undefined;
   /** Optional source-specific veto on a grounded step. Never grants S or authority. */
@@ -596,7 +598,7 @@ export class SupportIndex {
       if (!surface || surface.obstacleOnly || (q.rim && surface.centreFootOnly) || (q.domainId && q.domainId !== surface.domainId)
         || (q.roomId && q.roomId !== surface.roomId) || (q.layerId && q.layerId !== surface.layerId)
         || (surface.polygon && !pointInPolygon(q.east, q.north, surface.polygon))) continue;
-      const sample = surface.sample(q.east, q.north);
+      const sample = surface.sampleAtOrBelow ? surface.sampleAtOrBelow(q.east,q.north,q.heightH) : surface.sample(q.east,q.north);
       if (!sample || !Number.isFinite(sample.heightH)
         || !sample.normal.every(Number.isFinite)
         || sample.heightH < surface.bounds.bottomH - 1e-5 || sample.heightH > surface.bounds.topH + 1e-5) continue;

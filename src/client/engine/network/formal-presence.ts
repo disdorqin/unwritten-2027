@@ -52,6 +52,8 @@ import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStati
 import { createCableTransportBridge } from './cable-transport-bridge';
 import {createTownEnvironmentBridge} from './town-environment-bridge';
 import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
+import {createOriginalSnowWallBridge} from './original-snow-wall-bridge';
+import {SNOWBALL_EVENT_PREFIX} from '../../../presence/snowball-events';
 import {createSpaceMissionBridge,isSpaceMissionAction,type SpaceMissionPresentation} from './space-mission-bridge';
 import {createSkyDreamBridge} from './sky-dream-bridge';
 import type {SpaceMissionPilot} from '../../../presence/mounted-space-mission';
@@ -277,6 +279,7 @@ export class FormalPresenceClient {
   private lastHeightYaw = -1;
   private lastPoseSentAt = -Infinity;
   private moving = false;
+  private parkedSample?: PresencePose;
 
   private readonly roster = new Map<number, string>();
   private readonly actorSamples = new Map<number, PresenceSample[]>();
@@ -381,6 +384,7 @@ export class FormalPresenceClient {
   get occupiedCableCabin(){return this.cable.cabinView();}
   get cableRideState(){return this.cable.snapshot();}
   get occupiedTourSeat(){return this.tour.seat();}
+  get originalTourPassengerView(){return this.tour.passengerView();}
   get tourOffer(){const a=this.tour.offer();return a==='board'&&!this.options.originalTourArtReady?.()?undefined:a;}
   requestTourRide(){const a=this.tourOffer;if(!a||!this.haveId||this.domain!=='town'||this.visibility()!=='visible'||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked())return false;
     if(a==='board'&&!this.sendPose(0,true))return false;return this.tour.request(a,msg=>this.sendEvent(msg));}
@@ -630,6 +634,7 @@ export class FormalPresenceClient {
     this.workshop.clear();this.workshopSupported=false;
     if(this.cableLines.delete(2))this.options.onCableLineChanged?.(2);
     this.environment.disconnect();
+    this.originalSnowWalls.disconnect();
     this.zodiac.disconnect();
     this.spaceMission.disconnect();
     this.legacyTransport.disconnect();
@@ -668,8 +673,9 @@ export class FormalPresenceClient {
     }
     if (!(data instanceof ArrayBuffer)) return;
     if (!this.haveId) return;
+    const bytes=new Uint8Array(data);
+    if(bytes[0]===SNOWBALL_EVENT_PREFIX&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&this.originalSnowWalls.receive(data))return;
     if(this.candidateMotion&&this.receivingFrom==='ws'&&this.socketJoined){
-      const bytes=new Uint8Array(data);
       if(bytes[0]===candidateFootPrefix){
         const a=readCandidateFoot(bytes),d=wireDomains.get(this.domain);
         if(a&&d&&a.record.id===this.selfId&&a.revision===this.domainRevision){
@@ -684,6 +690,8 @@ export class FormalPresenceClient {
   }
 
   get townEnvironment(){return this.environment.snapshot();}
+  private readonly originalSnowWalls=createOriginalSnowWallBridge();
+  get originalSnowWallBlocks(){return this.haveId&&this.domain==='town'?this.originalSnowWalls.read():undefined;}
 
   private receiveMessage(message: Record<string, unknown>): void {
     if(this.haveId&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.environment.receive(message);
@@ -739,6 +747,7 @@ export class FormalPresenceClient {
         // The server consumes one sequence for the authoritative landing.
         this.seq = (this.seq + 1) & 65535;
         Object.assign(this.local, reply.landing);
+        this.parkedSample = undefined;
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
         this.moving = false;
@@ -832,6 +841,7 @@ export class FormalPresenceClient {
           domain === this.domain && revision === this.domainRevision && foot && registration &&
           Number.isFinite(foot.yaw) && worldFootToPresenceLocal(registration, foot)) {
         Object.assign(this.local, foot, { yaw: this.local.yaw });
+        this.parkedSample = undefined;
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
         this.options.onMotionCorrection?.({ ...foot });
@@ -955,6 +965,7 @@ export class FormalPresenceClient {
     this.haveId = true;
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
     this.environment.join(message);
+    this.originalSnowWalls.join(message.freeSnowWalls===true||message.snowfight===true);
     this.zodiac.join(this.domain,this.domainRevision);
     this.skyDream.reset(this.domain,this.domainRevision);
     this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
@@ -970,6 +981,7 @@ export class FormalPresenceClient {
     this.selfId = id;
     this.joinedName = message.name as string;
     this.clientLed = message.clientLedGuestMotion === true;
+    this.parkedSample = undefined;
     this.lastPosition = this.lastHeightYaw = -1;
     this.moving = false;
     this.remaining = 0;
@@ -1077,8 +1089,18 @@ export class FormalPresenceClient {
     if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
     const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
-    if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
-    if (!force) this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
+    if (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes) return false;
+    // An empty idle tick reserved no wire bandwidth. Rephase the existing
+    // WS slot on the first changed local sample, never <100ms after an
+    // actual send. The original body, quantization and authority checks
+    // still run below. Legacy, POLL and sustained motion keep their cadence.
+    const p=this.parkedSample,q=this.local;
+    const wakeIdle=!force&&!this.poll&&this.remaining>0&&p&&
+      (q.east!==p.east||q.north!==p.north||q.height!==p.height||q.yaw!==p.yaw)&&
+      this.now()-this.lastPoseSentAt>=sampleInterval*1000;
+    if (!force && this.remaining > 0 && !wakeIdle) return false;
+    if (!force&&!wakeIdle) this.remaining = this.remaining > -interval ? this.remaining+interval : interval;
+    this.parkedSample=undefined;
     const registration = wireDomains.get(this.domain);
     // No collision work for render frames that cannot send. Forced actions
     // always certify again, before the stationary dedupe or event dispatch.
@@ -1095,14 +1117,19 @@ export class FormalPresenceClient {
     const activePreparationHeartbeat = !force && !changed && !this.moving &&
       this.visibility() === 'visible' && this.now() - this.lastPoseSentAt >= 1000 &&
       this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'));
-    if (!force && !changed && !this.moving && !activePreparationHeartbeat) return false;
+    if (!force && !changed && !this.moving && !activePreparationHeartbeat) {
+      // A quantization/blocked-foot miss on the expedited probe may not
+      // re-arm it every render frame. Wait for the next original tick.
+      if(!wakeIdle&&!this.poll&&this.clientLed&&this.candidateMotion)this.parkedSample=p?Object.assign(p,q):{...q};
+      return false;
+    }
     if (this.poll) this.poll.pendingState = this.outgoing.buffer.slice(0);
     else {
       try { active!.send(this.outgoing.buffer.slice(0) as ArrayBuffer); }
       catch { this.connectionLost(); return false; }
     }
     // Only an actual forced publication starts a new sampling interval.
-    if (force) this.remaining = interval;
+    if (force||wakeIdle) this.remaining = interval;
     this.seq = (this.seq + 1) & 65535;
     this.moving = changed && this.lastPosition !== -1;
     this.lastPosition = position;
@@ -1287,7 +1314,7 @@ export class FormalPresenceClient {
         // Session recycled: replay safe events and re-join the room.
         requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
         channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
-        this.workshop.clear();this.spaceMission.disconnect();this.skyDream.reset();this.zodiac.disconnect();
+        this.workshop.clear();this.spaceMission.disconnect();this.skyDream.reset();this.zodiac.disconnect();this.originalSnowWalls.disconnect();
         this.transfer.disconnect();
         channel.session = '';
         this.haveId = false;

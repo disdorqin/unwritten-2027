@@ -1,6 +1,6 @@
 import { validName } from '../../shared/presence-name';
 import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
-import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft} from './world/original-second-shaft';
+import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft,needsOriginalUpperShaftIntake} from './world/original-second-shaft';
 import {loadOriginalR30Corridors} from './world/original-r30-corridors';
 import {loadOriginalWarriorCity,originalWarriorCityChunk,originalWarriorForgeRoot} from './world/original-warrior-city';
 import {originalDepthPortal} from './world/original-depth-portals';
@@ -36,7 +36,7 @@ import {createWeiyangElevatorHud} from './interaction/weiyang-elevator-hud';
 import {weiyangElevatorOffers,sameElevatorIntent} from '../../shared/weiyang-elevator-presentation';
 import type {ElevatorPacket} from '../../shared/goal-b-elevator-wire';
 import actorFloor from './world/original-mine-actor-floor.preview.json';
-import {createOriginalSnakeArt,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
+import {createOriginalSnakeArt,createOriginalMineCreatureScope,originalCreatureIds,meleeSpecies,offeredSnowSite,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
 import {starportDepartureOffer,skyWingDepartureOffer} from './player/starport-departure-offer';
@@ -69,7 +69,7 @@ import {upperSite,repairStep,upperRepairAnchors} from './world/upper-cable-affor
  * This is a candidate, not the live entry. It does not claim full-map FPS,
  * mobile parity or G2 completeness. Those gates need the real world + devices.
  */
-import {activeGameplayLink,confirmedCabinView,firstWorldFrame,mayRevealStartupFrame} from './rendering/first-world-frame';
+import {activeGameplayLink,confirmedCabinView,firstWorldFrame,mayRevealStartupFrame,originalPlazaStartupChunks,missingOriginalPlazaStartupChunks,originalOutdoorFarClip,originalPlazaStartupActive,originalPlazaFrontChunks,holdPassivePlazaDraws,originalWorldWaitNotice,clearRecoveredWorldWait} from './rendering/first-world-frame';
 import { Color, Entity, KeyboardMouseSource, LAYERID_WORLD, Ray, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
@@ -102,7 +102,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-intake';
-import {createOriginalSkyEastRimSupport,originalSkyAnnexLinkSelection,originalSkyEastLinkSelection} from './world/original-sky-east-link';
+import {composeOriginalSkyIntake,createOriginalSkyEastRimSupport} from './world/original-sky-east-link';
 import {originalSkyNeighborhoodStatusUri} from '../../shared/original-sky-annex-link-pins';
 import {originalOfficeContactHeight,originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {originalR30WireFoot} from './network/original-r30-wire-foot';
@@ -114,24 +114,31 @@ import {createOriginalCloudTerraceScene,retireOriginalCloudTerracePreview} from 
 import {createOriginalSummitRegistrationScene} from './world/original-summit-registration-scene';
 import {streetLampNight} from './world/original-street-lamps';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
+import {originalRiderScenicFoot} from './world/original-rider-scenic-focus';
 import {bindUpperRepairParts} from './world/upper-repair-parts';
 import {upperPartsId,loadOriginalUpperWorkshop} from './world/original-upper-workshop-intake';
 import {createRidgeTreeLeases} from './world/original-front-forest-runtime';
 import {loadOriginalRearEastCliff,nearOriginalRearEastCliff} from './world/original-rear-entry';
 import {loadMountedFrontRidge,loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors,originalFrontDockRestoreNeedsOwner,originalFrontDockRestoreOwner,rebindOriginalMiddleStation} from './world/mounted-mountain-route';
 import {bindWestLipFence,westLipFenceOwner} from './world/west-lip-fence';
-import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
+import {loadOriginalWestCraterWalk,westActivation,westCrossing,originalWestScenicNeighbors} from './world/original-west-crater-walk';
 import {loadQ1RearArt} from './world/rear-art-intake';
+import {createOriginalSummitTrailLights} from './world/original-summit-trail-lights';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
 import {loadOriginalTownOffice} from './world/original-town-office';
+import {createOriginalSnowWallArt} from './world/original-snow-wall-art';
+import {createOriginalRearHikingGuides} from './world/original-rear-hiking-guides';
 import {startupBytes} from './world/startup-resource';
 import {includeMirrorIceEdge,mirrorEdgeOwner,originalMirrorIceEdge} from './world/original-mirror-ice-edge';
 import {selectOriginalMirrorTown} from './world/original-mirror-town';
 import {createPlazaFireworks,plazaFireworksOffer} from './interaction/plaza-fireworks';
 import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
+import {ordinaryStepPastA31Gate} from '../../../tools/voxel-tavern/town-blockout/town-a31-gate-handoff';
+import {createOriginalXiaoweiStory} from './world/original-xiaowei-story';
+import {createOriginalIceSlide} from './interaction/original-ice-slide';
 import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
@@ -153,6 +160,10 @@ import {createOriginalStreetLamps} from './world/original-street-lamps';
 import {createOriginalPlazaScenery} from './world/original-plaza-scenery';
 import {createOriginalClocktowerLanterns} from './world/original-clocktower-lanterns';
 import {createOriginalFrontRopes} from './world/original-front-ropes';
+import {createOriginalTownStreetscape} from './world/original-town-streetscape';
+import {createPinnedHorizonVisual} from './world/pinned-horizon-visual';
+import originalTavernStreetBanner from '../../shared/original-tavern-street-banner-pin.json';
+import {createOriginalTourPassengerLook} from './player/original-tour-passenger-look';
 import {createOriginalFarCableTowers} from './world/original-far-cable-towers';
 import {createOriginalTownBirthForestCells} from './world/original-town-birth-forest-cells';
 import {mountOriginalMineProductionRock} from './world/original-mine-production-rock';
@@ -239,10 +250,13 @@ function fmt(r: DomainLoadReport | null): string {
     + `sceneEntities=${ents} colliders=${cols} blockers=${blocks} blocked=${r.blocked.length}`;
 }
 
+function refreshAnnouncement(s:SliceState):void{
+  if(announce){const next=detailedDiagnostics?s.log.join('\n'):s.log.filter(t=>!t.startsWith('event: ')&&!t.startsWith('已入镇 #')).slice(-2).join('\n');if(announce.textContent!==next)announce.textContent=next;}
+}
 function say(s: SliceState, text: string): void {
   s.log.push(text);
   if (s.log.length > 5) s.log.shift();
-  if (announce) {const next=detailedDiagnostics?s.log.join('\n'):s.log.filter(t=>!t.startsWith('event: ')&&!t.startsWith('已入镇 #')).slice(-2).join('\n');if(announce.textContent!==next)announce.textContent=next;}
+  refreshAnnouncement(s);
 }
 
 function renderDiag(s: SliceState): void {
@@ -370,6 +384,11 @@ async function main(): Promise<void> {
     if(loadingCoverStatus)loadingCoverStatus.textContent='正在读取原小镇资源清单…';
     disposeHost = host.destroy;
     const beforeCoverAuto=host.app.autoRender,beforeCoverNext=host.app.renderNextFrame;
+    let passivePlazaDrawHeld=false;
+    const restorePassivePlazaDraw=()=>{
+      if(!passivePlazaDrawHeld)return;passivePlazaDrawHeld=false;
+      host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;
+    };
     // Do not upload the full workset in one ordinary draw before Q2 batches it.
     if(coverActive){host.app.autoRender=false;host.app.renderNextFrame=false;}
     const sliceBase = params.get('assets') ?? '/vertical-slice';
@@ -414,6 +433,7 @@ async function main(): Promise<void> {
     const sharedSelection=fullHlodSelection??fullSelection??textureSelection;
     const containers = new ContainerRegistry(host.app, sharedSelection||joinedIntake?0:12, sharedSelection||joinedIntake?0:64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task), 4, { gpuEstimatedBytes: 384 * 1024 * 1024, retainedBufferBytes: 384 * 1024 * 1024 });
+    if(legacyFinal&&params.get('frontRidgeMips')==='on')containers.enableOriginalFrontRidgeMipmaps();
     if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
     if(joinedIntake)containers.enableVerifiedTextureSharing(joinedIntake.selection.resources);
     let deviceGeneration = 0;
@@ -578,7 +598,17 @@ async function main(): Promise<void> {
     const townGround=createLegacyTownGroundVisual(host.app,preparedTownTerrain.samples,townGroundBounds);
     host.deferCleanup(townGround.destroy);
     const trailGrid=createTerrainGrid({samples:preparedTownTerrain.samples});
+    const originalSnowWalls=createOriginalSnowWallArt(host.app);
+    host.deferCleanup(originalSnowWalls.dispose);
+    const snowWallGround=(east:number,north:number)=>{
+      if(!townGround.readyAt(east,north))return;
+      const h=trailGrid.heightAt(east,north);
+      return loader.hasMountedGroundAt('town',east,north,h+.12)?h:undefined;
+    };
     let trailStorage:Storage|undefined;try{trailStorage=localStorage;}catch{/* original local progress is optional */}
+    const rearHikingGuides=createOriginalRearHikingGuides(host.app,support);
+    host.deferCleanup(rearHikingGuides.dispose);
+    const rearHikingGround=(east:number,north:number,height:number)=>loader.hasMountedGroundAt('summit',east,north,height+.12);
     const townLightTrail=createOriginalTownLightTrail(host.app,support,trailGrid.heightAt,trailStorage);
     host.deferCleanup(townLightTrail.destroy);
     let stampMarkers:ReturnType<typeof createOriginalTownStampMarkers>|undefined,stampMarkersFailed=false;
@@ -595,6 +625,14 @@ async function main(): Promise<void> {
     host.deferCleanup(farCableTowers.dispose);
     const birthForest=createOriginalTownBirthForestCells(host.app.root,containers,e=>say(state,'原镇林地未就绪：'+String(e)));
     host.deferCleanup(birthForest.dispose);
+    const townStreetscape=createOriginalTownStreetscape(host.app.root,containers,e=>say(state,'原镇沿街景物未就绪：'+String(e)));
+    host.deferCleanup(townStreetscape.dispose);
+    const banner=originalTavernStreetBanner;
+    const tavernStreetBanner=createPinnedHorizonVisual(host.app.root,containers,{assetId:'original-tavern-street-banner',
+      uri:banner.visual.uri,contentHash:banner.visual.sha256,byteLength:banner.visual.bytes,
+      verifiedPins:[{...banner.visual,kind:'V'},{...banner.atlas,kind:'V'}]},e=>say(state,'原未写酒馆街旗未就绪：'+String(e)));
+    host.deferCleanup(tavernStreetBanner.dispose);
+    const railPassengerLook=createOriginalTourPassengerLook();
     // Original 64m cell centers; 150m is the authored far threshold.
     const farCableCells=[[352,608],[352,672],[544,352],[480,352],[480,416],[480,480],[416,544]] as const;
     // C-A: original 3.6 tavern roles as one pure-visual V (no S, no actor system).
@@ -605,7 +643,7 @@ async function main(): Promise<void> {
     const streetLampReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasTraversableChunkAt('town',e,n,h+.12);
     // The original poles block their own footprint; mounting must not require that footprint to be walkable.
     const retainedSceneryReady=(e:number,n:number,h:number)=>sceneryTerrainReady(e,n)&&loader.hasMountedGroundAt('town',e,n,h+.12);
-    let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'>|undefined;
+    let ridgeVisualOwnership:Pick<Awaited<ReturnType<typeof loadMountedMountainRoute>>,'ownsRidgeCell'|'townRidgeOwners'|'scenicNeighbors'>|undefined;
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
     const northRidgeScopes = new Map(registry.chunks.flatMap(chunk => {
@@ -774,18 +812,28 @@ async function main(): Promise<void> {
       if(from.grounded&&westWell&&presence.currentDomain==='west'&&westWell.rim(from,to))return from;
       const west=westReady?westCrossing(presence.currentDomain,from,to):undefined;
       if(west){seamAttempt=west;return west.point;}
-      if(!ownsMountainStep)return;
       const d=presence.currentDomain;
+      if(!ownsMountainStep&&d!=='mountain'&&d!=='summit')return;
       // Airborne feet use the original ground underneath for seam identity.
       const ground=from.grounded?from.height:support.query({domainId:d,east:from.east,north:from.north,heightH:from.height+.43,maxDrop:1.8})?.topH;
       if(ground===undefined)return;
-      const cross=mountainCrossing(d,{...from,height:ground},to);
+      const source={...from,height:ground},cross=mountainCrossing(d,source,to);
+      const certified=!!cross&&ownsMountainStep?.(cross.point)===true;
+      if(ordinaryStepPastA31Gate(d,source,{...to,height:ground})&&(!from.grounded||!certified))return from;
       // A domain plane is not a new world-wide wall: the existing original
       // mountain must actually own the cell AND elevation under this step.
-      if(!cross||!ownsMountainStep(cross.point))return;
+      if(!cross||!certified)return;
       seamAttempt=cross;
       return cross?.point;
     });
+    const plazaStartupChunks=legacyFinal&&loadingCover?originalPlazaStartupChunks(registry.chunks):[];
+    const plazaWaiting=()=>plazaStartupChunks.length>0&&originalPlazaStartupActive(presence.currentDomain,sim.pose,state.startupViewGate==='released');
+    const plazaFrontMetadataPending=()=>plazaWaiting()&&!ridgeVisualOwnership;
+    const missingPlazaStartup=()=>!plazaWaiting()?[]:missingOriginalPlazaStartupChunks(
+      [...plazaStartupChunks,...originalPlazaFrontChunks(ridgeVisualOwnership?.townRidgeOwners??[],sim.pose)],
+      presence.currentDomain,sim.pose,false,id=>{
+        const slot=loader.getSlot(id);return slot?.state==='mounted'&&!!slot.mounted?.roots.length;
+      });
     let prepareWell:(Awaited<ReturnType<typeof loadOriginalFirstBed>>['prepareWinch'])|undefined;
     let westWell:ReturnType<NonNullable<typeof prepareWell>>|undefined;
     let wellErrorRoots:readonly Entity[]|undefined;
@@ -954,9 +1002,7 @@ async function main(): Promise<void> {
       return {m,neighborhood};
     },({m,neighborhood})=>{
       if(mountainAbort.signal.aborted)return;
-      loader.indexVerifiedSelection(m);loader.indexVerifiedSelection(originalSkyEastLinkSelection());
-      loader.indexVerifiedSelection(originalSkyAnnexLinkSelection());
-      if(neighborhood)loader.indexVerifiedSelection(neighborhood);
+      loader.indexVerifiedSelection(composeOriginalSkyIntake(m,neighborhood));
       originalSkySelection=m;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
     let crystalIndexed=false;
@@ -1056,10 +1102,12 @@ async function main(): Promise<void> {
       loader.indexVerifiedSelection(selection);
     },e=>{if(!mountainAbort.signal.aborted&&presence.currentDomain==='summit')say(state,'东崖栈道未就绪：'+String(e));});
     let rearArtReady=false,rearArtBusy=false,rearArtRetryAt=0;
+    let summitTrailLights:ReturnType<typeof createOriginalSummitTrailLights>|undefined,summitTrailLightsFailed=false;
+    host.deferCleanup(()=>summitTrailLights?.destroy());
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
       if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
-      else if(normalMountain&&legacyFinal&&domain==='town'&&state.startupViewGate==='released'&&
-        worldGroundReady&&!deviceWasLost&&!document.hidden&&!mountainAbort.signal.aborted)void tryFrontRidge(performance.now());
+      else if(normalMountain&&legacyFinal&&domain==='town'&&
+        (state.startupViewGate==='released'||plazaWaiting())&&worldGroundReady&&!deviceWasLost&&!document.hidden&&!mountainAbort.signal.aborted)void tryFrontRidge(performance.now());
       if(normalMountain&&domain==='summit'&&ownsMountainStep&&!mountainAbort.signal.aborted)void tryWorkshopIntake(performance.now());
       if(normalMountain&&domain==='summit'&&ownsMountainStep&&!mountainAbort.signal.aborted&&nearOriginalRearEastCliff(p))void tryEastCliff(performance.now());
       if(!normalMountain||domain!=='summit'||!ownsMountainStep||rearArtReady||rearArtBusy||mountainAbort.signal.aborted||performance.now()<rearArtRetryAt)return;
@@ -1087,6 +1135,7 @@ async function main(): Promise<void> {
     document.addEventListener('visibilitychange',hideCabin);
     host.deferCleanup(()=>{document.removeEventListener('visibilitychange',hideCabin);occupiedCabin.clear();});
     let winchAnchors=firstShaftWinchAnchors(registry);
+    const iceSlide=createOriginalIceSlide();
     const zodiacDrops=createZodiacDropVisual(host.app);
     host.deferCleanup(zodiacDrops.dispose);
     const zodiacOx=createZodiacOxSite(host.app,support);
@@ -1096,6 +1145,8 @@ async function main(): Promise<void> {
     const plazaShow=createPlazaFireworks(host.app);
     const zodiacTiger=createZodiacTigerSite(host.app);
     host.deferCleanup(zodiacTiger.dispose);
+    const xiaoweiStory=createOriginalXiaoweiStory(host.app);
+    host.deferCleanup(xiaoweiStory.dispose);
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
@@ -1372,6 +1423,7 @@ async function main(): Promise<void> {
     let winchPointer:number|undefined;
     const stopWinch=()=>{winchInput.stop();pumpInput.stop();winchPointer=undefined;};
     const releaseProtectedControls = () => {
+      iceSlide.stop();
       presence.releaseSpaceMission();
       stopWinch();
       const wasArmed=pilotInput.armed();pilotInput.disarm();
@@ -1409,7 +1461,7 @@ async function main(): Promise<void> {
       const monkeyReady=()=>presence.currentDomain===originalCrystalDomain&&presence.originalCrystalGate==='open'&&originalCrystalMonkeyAtOrigin(view)&&
         loader.getSlot(originalCrystalChunk)?.state==='mounted'&&crystalRoot?.findByName('r30-monkey-seat/stone')?.enabled===true;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point,kind==='drop'),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
+        (point,id,kind)=>(kind==='story'&&id==='goat'&&xiaoweiStory.ready(point)||kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||(kind==='site'||kind==='prepare-site')&&(id==='dragon'||id==='rabbit'||id==='pig')&&zodiacDrops.originReady(id,point,kind==='prepare-site')||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point)||kind==='site'&&id==='monkey'&&monkeyReady())&&zodiacDropReady(point,kind==='drop'),presence.townEnvironment?.epochMs,site=>site.id==='monkey'&&monkeyReady());
       // Most frames are nowhere near an activity. Never traverse the full S
       // index for an offer that already failed original distance/source gates.
       if(!offer)return;
@@ -1518,19 +1570,19 @@ async function main(): Promise<void> {
       return offer&&certifiedPortalFoot('underground/mine',p)!==undefined?offer:undefined;
     };
     const snakeArt=new Map(originalCreatureIds.map(id=>[id,createOriginalSnakeArt(id,host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)))]));
-    host.deferCleanup(()=>{for(const v of snakeArt.values())v.dispose();});
-    let mineCreatureArtActive=false;
+    const mineCreatureScope=createOriginalMineCreatureScope(snakeArt);
+    host.deferCleanup(mineCreatureScope.dispose);
     const nearbySnake=(id:OriginalSnakeId)=>{
       const a=presence.originalCreature(id),p=sim.pose;
-      if(!a||presence.currentDomain!=='underground/mine'||Math.hypot(a.east-p.east,a.north-p.north)>14||loader.getSlot('original-lower-return-mine-cut')?.state!=='mounted')return {};
+      if(!a?.hits||presence.currentDomain!=='underground/mine'||Math.hypot(a.east-p.east,a.north-p.north)>14||loader.getSlot('original-lower-return-mine-cut')?.state!=='mounted')return {};
       const terrain=support.query({east:a.east,north:a.north,domainId:'underground/mine',heightH:-90.8,maxDrop:.5})?.topH;
       // Only display approved original creatures on their reviewed original
       // floor. A small snake may move somewhere a standing player cannot.
       // This table never supplies a player support or movement decision.
+      if(terrain!==undefined)return {a,h:terrain};
       const x=Math.round((a.east-actorFloor.x0)/actorFloor.step),z=Math.round((a.north-actorFloor.n0)/actorFloor.step);
       const row=actorFloor.rows[z]?.find(([l,r])=>x>=l&&x<=r);
-      const h=terrain??(row?row[2]/100:undefined);
-      return h===undefined?{}:{a,h};
+      return row?{a,h:row[2]/100}:{};
     };
     const snowActionRay=new Ray();
     const snakeOffer=(aimedSnowOnly=false)=>{
@@ -1545,13 +1597,13 @@ async function main(): Promise<void> {
           (!aimedSnowOnly||snow&&snakeArt.get(id)?.aimed(snowActionRay));
       });
     };
-    const deepOffer=(dispatch=false)=>{
+    const deepOffer=(dispatch=false,donateStored=false)=>{
       if(sim.needsEscape||!worldGroundReady||presence.legacyTransportLocked)return;
       const domain=presence.currentDomain,p=sim.pose,d=camera.forward;
       return originalDeepInteraction({domain,pose:p,view:presence.undergroundDeepGameplay,
         certified:()=>certifiedPortalFoot(domain,p)!==undefined,
         cameraDirection:{east:d.x,north:-d.z,height:d.y},
-        requestId:()=>dispatch?crypto.randomUUID():'display-only',
+        requestId:()=>dispatch?crypto.randomUUID():'display-only',donateStored,
         mounted:(node,at)=>loader.getChunkStatesAt(domain,at.east,at.north,at.height).some(c=>
           c.state==='mounted'&&loader.getSlot(c.chunkId)?.mounted?.roots.some(r=>{
             const e=r.findByName(node);return r.enabled&&!!e&&e.enabled;
@@ -1641,6 +1693,11 @@ async function main(): Promise<void> {
     const dreamOffer=()=>presence.currentDomain==='sky'&&worldGroundReady&&sim.pose.grounded&&
       !presence.legacyTransportLocked&&!dreamHud.open()&&certifiedPortalFoot('sky',sim.pose)!==undefined?
       originalSkyDreamOffer(dreamRoot(),presence.skyDreamState,sim.pose):undefined;
+    const iceSlideLive=()=>legacyFinal&&presence.currentStatus==='connected'&&presence.currentDomain==='town'&&streamedDomain==='town'&&
+      !disposed&&!coverActive&&!startupRecovery&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&!presence.legacyTransportLocked&&
+      !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&!sim.needsEscape&&
+      loader.getSlot('ice-palace')?.state==='mounted';
+    const certifyIceSlideFoot=(foot:{east:number;north:number;height:number})=>certifiedPortalFoot('town',foot)!==undefined;
     const triggerInteraction = () => {
       if (coverActive || startupRecovery || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(dreamHud.open())return true;
@@ -1665,6 +1722,8 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      if(iceSlide.active()){iceSlide.stop();return true;}
+      if(iceSlide.start(sim.pose,iceSlideLive(),certifyIceSlideFoot)){say(state,'坐稳，沿冰滑道滑到底');return true;}
       const pump=pumpOffer();if(pump){if(pump.intent.hold)return false;if(!presence.requestUndergroundPump(pump.intent))say(state,'泵房操作未受理。');return true;}
       if(dreamOffer()){if(!presence.requestSkyDream('begin'))say(state,'居民暂未回应。');return true;}
       const workshop=craterOffer();
@@ -1750,6 +1809,12 @@ async function main(): Promise<void> {
       say(state, queued ? '钟楼铃场请求已发送，等待服务器权限裁定…' : '铃场请求未发送：当前Presence连接不可用。');
       return queued;
     };
+    const donateForgeStock=()=>{
+      if(coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return false;
+      const offer=deepOffer(true,true);if(!offer)return false;
+      if(!presence.requestUndergroundDeepGameplay(offer.intent))say(state,'公账捐赠请求未发送。');
+      return true;
+    };
     const interactDown = (event: KeyboardEvent) => {
       if (!acceptsGameplayKey(event,canvas) || event.repeat || event.code !== 'KeyE' || !state.input.state.active) return;
       if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&pumpOffer()?.intent.hold){if(pumpInput.begin())event.preventDefault();return;}
@@ -1758,11 +1823,16 @@ async function main(): Promise<void> {
       }
       // Launch only from the exhibition console domain; the authority still
       // re-checks the certified foot, the earned orbital read and the console.
-      if (triggerInteraction()) event.preventDefault();
+      if ((event.shiftKey&&donateForgeStock())||triggerInteraction()) event.preventDefault();
     };
     window.addEventListener('keydown', interactDown);
     host.deferCleanup(() => window.removeEventListener('keydown', interactDown));
-    const onSceneInteract=(event:MouseEvent)=>{if(event.isTrusted&&!sceneInteract?.hidden){input.resumeFromUserGesture();triggerInteraction();}};
+    const onSceneInteract=(event:MouseEvent)=>{
+      if(!event.isTrusted||sceneInteract?.hidden)return;
+      input.resumeFromUserGesture();
+      if(event.shiftKey&&!coarsePointer.matches&&donateForgeStock())return;
+      if(!sceneInteract?.textContent?.startsWith('E · 捐入公账 '))triggerInteraction();
+    };
     sceneInteract?.addEventListener('click', onSceneInteract);
     host.deferCleanup(() => sceneInteract?.removeEventListener('click', onSceneInteract));
     const winchDown=(event:PointerEvent)=>{
@@ -1772,6 +1842,11 @@ async function main(): Promise<void> {
         winchPointer=event.pointerId;shaftWinch.setPointerCapture?.(event.pointerId);event.preventDefault();
       }
     };
+    const onForgeDonateClick=(event:MouseEvent)=>{
+      if(event.isTrusted&&coarsePointer.matches&&!shaftWinch?.hidden)donateForgeStock();
+    };
+    shaftWinch?.addEventListener('click',onForgeDonateClick);
+    host.deferCleanup(()=>shaftWinch?.removeEventListener('click',onForgeDonateClick));
     const winchUp=(event:PointerEvent)=>{if(event.pointerId===winchPointer)stopWinch();};
     const winchKeyUp=(event:KeyboardEvent)=>{if(event.code==='KeyE'&&winchPointer===undefined)stopWinch();};
     window.addEventListener('keyup',winchKeyUp);
@@ -2147,7 +2222,14 @@ async function main(): Promise<void> {
       if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
       syncCrystalMouth();
-      if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sim.pose.east,sim.pose.north,presence.currentDomain);
+      const viewDomain=presence.currentDomain;
+      // In 3.6 the original moving car, not its boarding foot, drove visual
+      // terrain detail. Keep the same distinction from walking/authority.
+      const acceptedTourSeat=presence.occupiedTourSeat;
+      const riderScenery=pageVisible&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.legacyTransportLocked?
+        originalRiderScenicFoot(viewDomain,presence.domainRevisionValue,presence.cableRideState,presence.occupiedCableCabin,acceptedTourSeat?{eye:acceptedTourSeat}:undefined):undefined;
+      const sceneFocus=riderScenery??sim.pose;
+      if(pageVisible&&!deviceWasLost&&!document.hidden)townGround.step(sceneFocus.east,sceneFocus.north,viewDomain);
       if(frame%6===0){
         const showTrail=legacyFinal&&presence.currentDomain==='town'&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
         const trailTerrain=(e:number,n:number)=>showTrail&&townGround.readyAt(e,n);
@@ -2302,17 +2384,21 @@ async function main(): Promise<void> {
         warmMountain(wingLanding.targetDomain,wingLanding.foot);
         if(westActivation(wingLanding.targetDomain,wingLanding.foot))void tryWestIntake(performance.now());
       }
-      ridgeTrees?.update(presence.currentDomain,sim.pose);
+      ridgeTrees?.update(viewDomain,sceneFocus);
       // An authenticated saved mine foot can already be beyond the pool.
       // Load its original workset before asking that same workset to ground it.
       // This stages bytes only; landing still needs the exact scoped V/S.
       const restoreOriginalCamp=groundingMode==='authoritative'&&!recoveringAuthority&&!deviceWasLost;
       const recoveryToMine=presence.protectedArrival?.receipt?.kind==='reconnect-fire'&&presence.protectedArrival?.targetDomain===firstFallBed.domainId;
+      // A cold lower-room join has no first-mine metadata yet. Stage it
+      // near the original lift, or its upper destination can never be offered.
+      const preloadUpperShaft=needsOriginalUpperShaftIntake(presence.currentDomain,presence.domainRevisionValue,
+        sim.pose,worldGroundReady&&sim.pose.grounded,presence.protectedArrival);
       // The pool GLB is only the bed and wreck. Index its surrounding mine
       // before stageWorkset captures the first descent, not after settling.
       const approachingPool=presence.protectedArrival?.receipt?.kind==='first-shaft'||
         presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32;
-      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(approachingPool||(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine))&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
+      if(normalMountain&&installedBed&&!lowerReturnReady&&firstFallOwner===originalFirstBedChunk&&!firstFallSettling&&(approachingPool||preloadUpperShaft||(worldGroundReady||restoreOriginalCamp)&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine))&&!mountainAbort.signal.aborted)void tryLowerReturn(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain===originalCrystalDomain||presence.currentDomain===firstFallBed.domainId&&presence.originalCrystalGate==='open'))void tryCrystalIntake(performance.now());
       const crystalRoot=loader.getSlot(originalCrystalChunk)?.mounted?.roots.find(r=>r.name===originalCrystalDynamicRoot);
       syncOriginalCrystalArt(crystalRoot,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.currentDomain===originalCrystalDomain?presence.originalCrystalGate:undefined,originalCrystalMonkeyAtOrigin(presence.zodiacActivity));
@@ -2346,7 +2432,7 @@ async function main(): Promise<void> {
       if(lowerStation){const a=presence.protectedArrival,t=presence.undergroundProtectedTrip;
         syncSecondShaftRoots(lowerStation.roots,t,a?.targetDomain===secondShaftDomain&&a.receipt?.kind==='lift'&&a.receipt.tripId===t?.tripId);
         secondLiftEye=syncSecondShaftTravel(lowerStation.roots,t,presence.currentDomain,presence.domainRevisionValue,sim.pose,!deviceWasLost&&!recoveringAuthority&&!document.hidden&&presence.legacyTransportLocked);}
-      if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
+      if(normalMountain&&!firstFallOwner&&!mountainAbort.signal.aborted&&(presence.currentDomain===firstFallBed.domainId||presence.currentDomain===originalCrystalDomain||recoveryToMine||preloadUpperShaft||presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32))void tryFirstBed(performance.now());
       if(prepareWell&&presence.currentDomain==='west'&&Math.hypot(sim.pose.east+120,sim.pose.north-185)<32){
         const prep=prepareWell;prepareWell=undefined;
         try{const w=prep();loader.indexVerifiedSelection(w);westWell=w;winchAnchors=w.anchors;}catch(e){say(state,'原首井设备未就绪：'+String(e));}
@@ -2366,7 +2452,10 @@ async function main(): Promise<void> {
       }
       if(normalMountain&&!mountainAbort.signal.aborted&&(westActivation(presence.currentDomain,sim.pose)||lowerReturnReady&&presence.currentDomain===firstFallBed.domainId))void tryWestIntake(performance.now());
       seamAttempt=undefined;
-      const pose = townVisualReady && !coverActive && !startupRecovery && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending && !dreamHud.open() && palaceStateReady() ? advanceWalkFrame(sim,dt,walk,()=>!!seamAttempt) : sim.pose;
+      const walkReady=townVisualReady&&!coverActive&&!startupRecovery&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&
+        !pendingTransferDomain&&!state.domainWorksets.pending&&!dreamHud.open()&&palaceStateReady();
+      const iceSlideInput=iceSlide.active()?iceSlide.drive(sim.pose,dt,walkReady&&iceSlideLive()):undefined;
+      const pose=walkReady?advanceWalkFrame(sim,dt,iceSlideInput??walk,()=>!!seamAttempt):sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
       if(seam&&pose.grounded&&!sim.needsEscape&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked&&!(seamRetry&&seamRetry.domain===presence.currentDomain&&seamRetry.revision===presence.domainRevisionValue&&seamRetry.target===seam.target&&Math.hypot(seamRetry.east-pose.east,seamRetry.north-pose.north)<1&&performance.now()<seamRetry.until)){
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
@@ -2408,8 +2497,13 @@ async function main(): Promise<void> {
         const streamUpdate = loader.updateFromFoot(streamFoot, {
           activeDomains: state.domainWorksets.activeDomains(domain),
           domainFeet: state.domainWorksets.domainFeet(domain, streamFoot),
-          firstBackgroundChunkId:legacyFinal&&domain==='town'&&state.startupViewGate==='released'&&worldGroundReady&&
-            !loader.getSlot('town-skyline')?.mounted?'town-skyline':undefined,
+          scenicNeighbors:riderScenery||worldGroundReady&&!presence.legacyTransportLocked?[
+            ...(westReady?originalWestScenicNeighbors(domain,riderScenery??pose):[]),
+            ...(ridgeVisualOwnership?.scenicNeighbors(domain,riderScenery??pose)??[]),
+          ]:undefined,
+          firstBackgroundChunkId:missingPlazaStartup().find(id=>loader.getSlot(id)?.state!=='loading')??
+            (legacyFinal&&domain==='town'&&state.startupViewGate==='released'&&worldGroundReady&&
+            !loader.getSlot('town-skyline')?.mounted?'town-skyline':undefined),
           predictedFeet: [{ domainId: domain, ...predicted },
             ...(followsCabin?[{domainId:domain,...pose}]:transportPrediction?[transportPrediction]:[])],
           // The existing residency index already honours this set when it
@@ -2432,7 +2526,7 @@ async function main(): Promise<void> {
           state.report = report;
           syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
           if(coverActive && !presence.cableRideState.locked && !coveredWarmAbort && !deviceWasLost && !recoveringAuthority && !document.hidden &&
-             worldGroundReady && report.chunks.some(chunk=>chunk.state==='mounted'&&chunk.runtime.sceneEntities>0)){
+             worldGroundReady && !plazaFrontMetadataPending() && missingPlazaStartup().length===0 && report.chunks.some(chunk=>chunk.state==='mounted'&&chunk.runtime.sceneEntities>0)){
             if(presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending){
               state.startupPrewarm={status:'failed',steps:0,error:'protected motion owns input'};closeCover();
             }else{
@@ -2459,7 +2553,8 @@ async function main(): Promise<void> {
               });
             }
           }
-          if (!coverActive && !coveredWarmAbort && !normalWarmup.pending() && !state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
+          if (!coverActive && !coveredWarmAbort && !normalWarmup.pending() && !state.shaderWarmup &&
+              (!passiveDisplay||!plazaWaiting()||!plazaFrontMetadataPending()&&missingPlazaStartup().length===0) && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
             const epoch=deviceGeneration,domain=presence.currentDomain,revision=presence.domainRevisionValue;
             normalWarmup.start(()=>!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&
               epoch===deviceGeneration&&domain===presence.currentDomain&&revision===presence.domainRevisionValue);
@@ -2480,6 +2575,8 @@ async function main(): Promise<void> {
       const enterLabel=!canInteract?'正在准备游戏…':input.supportsPointerLock?'进入小镇 · 自由转向':'进入小镇 · 拖动转向';
       if(desktopEnter.textContent!==enterLabel)desktopEnter.textContent=enterLabel;
       plazaShow.draw(presence.cableServerNow()??Date.now(),!coverActive&&!deviceWasLost&&!document.hidden&&presence.currentDomain==='town');
+      const snowWallVisible=legacyFinal&&worldGroundReady&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&streamedDomain==='town';
+      if(!snowWallVisible||frame%12===0)originalSnowWalls.update(snowWallVisible?presence.originalSnowWallBlocks:undefined,snowWallGround);
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
         const hit=support.query({east:point.east,north:point.north,heightH:point.height+.12,maxDrop:.24,domainId:'town'});
@@ -2496,6 +2593,7 @@ async function main(): Promise<void> {
       zodiacDrops.sync(zodiacView,zodiacDropReady,originalStarSource,p=>zodiacDropReady(p,true));
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
+      xiaoweiStory.sync(!coverActive&&worldGroundReady&&streamedDomain==='town'?zodiacView:undefined,pose,presence.cableServerNow(),zodiacDropReady);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
       const currentPumpOffer=pumpOffer(),pumpHold=currentPumpOffer?.intent.hold===true;
@@ -2513,14 +2611,10 @@ async function main(): Promise<void> {
         const passport = canInteract?passportOffer():undefined;
         oreArt.update(canInteract&&workfaceVisible()?presence.originalOreView:undefined);
         lateOreArt.update(canInteract&&waterlineVisible()?presence.waterlineOreView:undefined);
-        if(canInteract&&presence.currentDomain==='underground/mine'){
-          mineCreatureArtActive=true;
-          for(const [id,v] of snakeArt){const fauna=nearbySnake(id);v.show(fauna.a,fauna.h);}
-        }else if(mineCreatureArtActive){
-          mineCreatureArtActive=false;
-          for(const v of snakeArt.values())v.show(undefined);
-        }
-        const deep=canInteract?deepOffer():undefined;
+        mineCreatureScope.sync(presence.currentDomain==='underground/mine',canInteract,nearbySnake);
+        const stockDonation=canInteract&&presence.currentDomain===cityDomain?deepOffer(false,true):undefined;
+        const deep=canInteract&&stockDonation&&input.state.keys[KEY.SHIFT]>0&&!coarsePointer.matches?stockDonation:
+          canInteract?deepOffer():undefined;
         const lever=canInteract&&crystalWinchOffer(),mineEncounter=canInteract?mineEncounterOffer():undefined;
         const snowSite=mineEncounter?.site,creature=mineEncounter?.creature;
         const mineral = canInteract?mineOreOffer():undefined;
@@ -2544,8 +2638,9 @@ async function main(): Promise<void> {
           starportAction==='launch'?'E · 从云台跑道起飞':
           part?'E · 安装'+rackPartName[part]:
           passport?'E · '+passport[5]:
+          iceSlide.active()?'E · 停止滑行':canInteract&&iceSlide.offer(sim.pose,iceSlideLive(),certifyIceSlideFoot)?'E · 坐上冰滑梯':
           workshop?'E · '+workshop.site.label:canInteract&&atPlazaStand()?'E · 点放广场烟花':portal ? (portal.portalId==='original-crystal/mine-to-crystal'?'E · 进入晶洞':portal.portalId==='original-crystal/crystal-to-mine'?'E · 返回矿道':'E · 前往 ' + portal.toDomain) : missionDeparture?'E · 远征出发':zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : trailLight ? 'E · 点亮'+trailLight.label : windowLight ? 'E · '+windowLight.label : '';
-        paintInteraction(label,pumpHold?3*(presence.undergroundPump?.pumpedMs??0)/5200:winch?.turns,pumpHold?'pump':'winch');
+        paintInteraction(label,pumpHold?3*(presence.undergroundPump?.pumpedMs??0)/5200:winch?.turns,pumpHold?'pump':'winch',stockDonation?.label);
       }
       if(tripHud&&tripLabel&&tripProgress){
         const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;
@@ -2565,7 +2660,7 @@ async function main(): Promise<void> {
         const env=presence.townEnvironment,phase=env&&env.dawnEpoch!==undefined?townNightWeatherAt(env.epochMs,env.dawnEpoch).phaseName:undefined;
         cabinNight=phase==='nightfall'||phase==='deep-night';
       }
-      cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
+      cabinWasVisible=!!(cabin||station);const cabinDraw=occupiedCabin.update(cabin,station,cabinNight);
       if(frame%6===0)originalSummitDocks.update(showCabins&&presence.currentDomain==='summit'&&(worldGroundReady||cabin)?cabin??pose:undefined,streetLampNight(presence.townEnvironment)===true);
       if(frame%6===0){
         const foot=presence.currentDomain==='summit'&&worldGroundReady&&!presence.legacyTransportLocked?pose:undefined;
@@ -2583,7 +2678,13 @@ async function main(): Promise<void> {
       const ferryView=presence.undergroundFerry;
       const ferryFoot=presence.currentDomain===secondShaftDomain?syncOriginalFerryArt(loader.getSlot(originalFerryChunk)?.mounted?.roots,ferryView):undefined;
       const ferryEye=presence.legacyTransportLocked&&ferryView?.owned?ferryFoot:undefined;
-      applyWalkCamera(camera, presence.legacyTransportPresentation ?? (ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:sim.crouching?{...pose,height:pose.height-.6}:pose), 'first');
+      const tourArt=originalTourArtFor(host.app.root);
+      tourArt?.render(performance.now());
+      const railPassenger=presence.originalTourPassengerView;
+      const railLook=railPassengerLook(railPassenger,input.state.active&&!coverActive&&!document.hidden?walk:undefined,tourArt?.eye());
+      const transportView=presence.legacyTransportPresentation;
+      const sameCabinView=cabinDraw&&transportView?{...transportView,east:cabinDraw.east,north:cabinDraw.north,height:cabinDraw.height}:transportView;
+      applyWalkCamera(camera,railLook??sameCabinView??(ferryEye?{...pose,...ferryEye}:secondLiftEye?{...pose,...secondLiftEye}:rideEye?{...pose,...rideEye}:iceSlide.seated(pose)??(sim.crouching?{...pose,height:pose.height-.6}:pose)),'first');
       // Accepted mission state owns the view and the input while it is active.
       const projection=presence.spaceMissionView;
       if(projection&&projection.outcome!=='active'){
@@ -2602,6 +2703,10 @@ async function main(): Promise<void> {
       if(secondShaftLamp.enabled!==shaftLampOn)secondShaftLamp.enabled=shaftLampOn;
       lighthouseBeacon.attach(streetMount('lighthouse'));lighthouseBeacon.update(presence.townEnvironment,presence.currentDomain);
       const originalTownActive=legacyFinal&&!deviceWasLost&&presence.currentDomain==='town';
+      townStreetscape.update(originalTownActive&&state.startupViewGate==='released'&&!contextLost&&!pendingTransferDomain&&!params.has('prepare'),worldGroundReady&&!recoveringAuthority&&!document.hidden);
+      tavernStreetBanner.update(originalTownActive&&townStreetscape.isReady()&&!pendingTransferDomain,worldGroundReady&&!recoveringAuthority&&!document.hidden);
+      const rearGuideActive=legacyFinal&&presence.currentDomain==='summit'&&streamedDomain==='summit'&&worldGroundReady&&!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&!transportLocked;
+      if(!rearGuideActive||frame%12===0)rearHikingGuides.update(pose,rearGuideActive,rearHikingGround);
       if(frame%6===0)frontRepairArt.sync(originalTownActive&&worldGroundReady&&!recoveringAuthority&&!document.hidden,pose);
       const showStampMarkers=originalTownActive&&worldGroundReady&&!recoveringAuthority&&!document.hidden;
       if(showStampMarkers&&!stampMarkers&&!stampMarkersFailed){
@@ -2622,7 +2727,7 @@ async function main(): Promise<void> {
       // entrance or a support lease. Restore the source camera's horizon
       // reach only while this original town view is actually resident.
       const originalHorizon=originalTownActive&&!!loader.getSlot('town-skyline')?.mounted?.roots.length;
-      const farClip=originalHorizon?2400:normalFarClip;
+      const farClip=originalOutdoorFarClip(legacyFinal,presence.currentDomain,normalFarClip);
       if(camera.camera!.farClip!==farClip)camera.camera!.farClip=farClip;
       const showSurveyRopes=originalHorizon&&!!ridgeVisualOwnership&&!document.hidden;
       if(showSurveyRopes&&!frontSurveyRopes&&!frontSurveyRopesFailed){
@@ -2684,6 +2789,9 @@ async function main(): Promise<void> {
         townEnvironmentHost.apply(townEnvironmentFrame,domain,ride??pose,
           !params.has('prepare')&&!deviceWasLost&&!recoveringAuthority&&(!!ride||worldGroundReady&&!transportLocked&&!!scope),scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
+        const summitLanterns=normalMountain&&domain==='summit'&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden;
+        if(summitLanterns&&!summitTrailLights&&!summitTrailLightsFailed){try{summitTrailLights=createOriginalSummitTrailLights(host.app);}catch(e){summitTrailLightsFailed=true;say(state,'原山道夜灯未就绪：'+String(e));}}
+        summitTrailLights?.update(townEnvironmentFrame,summitLanterns);
       }
       // WebGL2 has a linked-draw and real screenshot witness. Do not enable
       // a new effect on WebGPU until a hardware run does not fall back.
@@ -2693,18 +2801,23 @@ async function main(): Promise<void> {
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         (!sim.needsEscape&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !startupRecovery && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain && palaceStateReady()));
 
-      presence.update(dt);originalTourArtFor(host.app.root)?.render(performance.now());
+      presence.update(dt);
       // No per-frame roster copy or entity walk while the published
       // remote actor view is unchanged. Removal/transfer/reconnect changes
       // the revision too; do not leave stale avatars behind.
       if(remoteActorsRevision!==presence.remoteActorsRevision){remotes.sync(presence.remoteActors());remoteActorsRevision=presence.remoteActorsRevision;}
-      sampler.setPhase(deviceWasLost||recoveringAuthority?'recovering':coverActive||startupRecovery||!worldGroundReady||pendingTransferDomain||state.domainWorksets.pending?'loading':'active');
+      const holdPlaza=passiveDisplay&&plazaWaiting()&&holdPassivePlazaDraws(passiveDisplay,true,
+        worldGroundReady&&!plazaFrontMetadataPending()&&missingPlazaStartup().length===0,
+        !deviceWasLost&&!recoveringAuthority&&!document.hidden&&!presence.legacyTransportLocked&&!pendingTransferDomain&&!state.domainWorksets.pending);
+      if(holdPlaza&&!passivePlazaDrawHeld){passivePlazaDrawHeld=true;host.app.autoRender=false;host.app.renderNextFrame=false;}
+      else if(!holdPlaza)restorePassivePlazaDraw();
+      sampler.setPhase(deviceWasLost||recoveringAuthority?'recovering':coverActive||passivePlazaDrawHeld||startupRecovery||!worldGroundReady||pendingTransferDomain||state.domainWorksets.pending?'loading':'active');
       if (++frame % 30 === 0) renderDiag(state);
     };
     if(coverActive||passiveDisplay||!!loadingCover&&!params.has('prepare')){
       let finished=false;
       // Error fallback restores the unmodified mobile UI; no gameplay-ready claim is made.
-      const release=()=>{if(finished)return;finished=true;state.startupViewGate='released';if(passiveDisplay&&loadingCover)loadingCover.hidden=true;host.app.off('frameend',show);clearTimeout(fallback);};
+      const release=()=>{if(finished)return;finished=true;restorePassivePlazaDraw();state.startupViewGate='released';if(passiveDisplay&&loadingCover)loadingCover.hidden=true;host.app.off('frameend',show);clearTimeout(fallback);};
       const show=()=>{
         if(!passiveDisplay&&!coverActive&&!startupRecovery)return worldGroundReady?release():undefined;
         if(document.hidden||disposed||deviceWasLost||recoveringAuthority||coveredWarmAbort||
@@ -2724,6 +2837,14 @@ async function main(): Promise<void> {
           presence.legacyTransportLocked&&loader.getSlot(campRecoveryChunk)?.state==='mounted');
         if(!mayRevealStartupFrame(!!rider,protectedCampPrompt,!!(passiveDisplay||startupRecovery),
           presence.legacyTransportLocked&&!recoveryPrompt,worldGroundReady&&sim.pose.grounded)){state.startupViewGate=presence.legacyTransportLocked?'transport-lock':!worldGroundReady?'ground-not-certified':!sim.pose.grounded?'not-grounded':'covered';return;}
+        const missingArchitecture=rider||protectedCampPrompt?[]:missingPlazaStartup();
+        if(missingArchitecture.length||(!rider&&!protectedCampPrompt&&plazaFrontMetadataPending())){
+          state.startupViewGate='plaza-architecture-loading';
+          const label='正在恢复原小镇建筑与前山 · 剩余 '+missingArchitecture.length+' 项';
+          if(loadingCoverStatus&&loadingCoverStatus.textContent!==label)loadingCoverStatus.textContent=label;
+          return;
+        }
+        if(passivePlazaDrawHeld){restorePassivePlazaDraw();return;}
         // Ground is intentionally NOT a prerequisite for an accepted protected rider.
         if(!passiveDisplay&&!host.app.autoRender){host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=true;}
         const frame=sampler.latestFrame;
@@ -2732,10 +2853,11 @@ async function main(): Promise<void> {
         if(!rider&&domain==='town'&&townGround.coversAt(sim.pose.east,sim.pose.north)){if(!townGround.readyAt(sim.pose.east,sim.pose.north)){state.startupViewGate='town-ground-visual';return;}roots.push(townGround.root);}
         const carRoot=rider&&occupiedCabin.drawRoot(car);if(carRoot)roots.push(carRoot);
         if(!firstWorldFrame(frame,host.app.scene.layers.getLayerById(LAYERID_WORLD)?.getCulledInstances(camera.camera.camera),roots)){state.startupViewGate='no-visible-world-root';return;}
-        if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');}
+        if(startupRecovery){startupRecovery=false;if(loadingCover)loadingCover.hidden=true;document.getElementById('startup-recovery-actions')?.setAttribute('hidden','');
+          state.log=clearRecoveredWorldWait(state.log);refreshAnnouncement(state);}
         if(!passiveDisplay){clearTimeout(coverWait);state.startupPrewarm=undefined;closeCover();}release();
       };
-      const fallback=passiveDisplay?setTimeout(()=>{say(state,'等待真实世界画面超时，继续恢复资源');showStartupRecovery();},30000):undefined;
+      const fallback=passiveDisplay?setTimeout(()=>{say(state,originalWorldWaitNotice);showStartupRecovery();},30000):undefined;
       host.app.on('frameend',show);host.deferCleanup(release);
     }
     host.app.on('update', onUpdate);
@@ -2746,6 +2868,9 @@ async function main(): Promise<void> {
     if(!params.has('prepare')&&!pcSpaceResources){
       state.mobileQuality=render.installMobileQuality(sampler,{
         facts:currentMobileFacts(host.device),
+        // Retain at least original smooth-tier CSS detail; pacing can fall to
+        // 30Hz without first shrinking the game below its original resolution.
+        minimumPixelRatio:1,
         cacheRegistry:containers,
         // Only verified coarsenable middle-tier visuals may downgrade.
         // Keep canonical residency/physics tiers; do not also scale the planner.

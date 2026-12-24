@@ -10,14 +10,16 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-export async function verifyV4Package(base, dist, sha, source, mounted = false) {
+export async function verifyV4Package(base, dist, sha, source, mounted = false, previewCookie) {
+  assert.ok(previewCookie===undefined||mounted&&typeof previewCookie==='boolean','preview cookie verification requires mounted entry');
   assert.match(sha, /^[a-f0-9]{40}$/, 'expected exact source SHA');
   const url = new URL(base);
   assert.ok(url.protocol === 'http:' && ['127.0.0.1','[::1]'].includes(url.hostname)
     && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash, 'isolated loopback origin required');
   const request = async (path, mime, size, cache) => {
     const fetchPath=options=>fetch(new URL(path,url),{...options,redirect:'error',signal:AbortSignal.timeout(10000)});
-    const h=await fetchPath({method:'HEAD'});
+    const checkCookieMode=headers=>{if(path==='/healthz'&&previewCookie!==undefined)assert.equal(headers.get('x-uw4-guest-cookie-mode'),previewCookie?'isolated-preview':null,'actual health response has wrong preview guest cookie mode')};
+    const h=await fetchPath({method:'HEAD'});checkCookieMode(h.headers);
     assert.equal(h.status,200,path+' HEAD');
     assert.match(h.headers.get('content-type')??'',mime,path+' HEAD');
     if(cache)assert.match(h.headers.get('cache-control')??'',cache,path+' HEAD cache policy');
@@ -26,6 +28,7 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     // A nonmatching validator must re-fetch; never accept a stale 304 from
     // another release. This candidate does not promise an ETag implementation.
     const r=await fetchPath({headers:{'If-None-Match':'"uw4-preflight-unmatched-release"','Cache-Control':'no-cache'}});
+    checkCookieMode(r.headers);
     assert.equal(r.status, 200, path); assert.match(r.headers.get('content-type') ?? '', mime, path);
     if(cache)assert.match(r.headers.get('cache-control')??'',cache,path+' cache policy');
     const chunks = []; let n = 0;
@@ -127,7 +130,8 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
   const farCable='/models/world-v4/legacy/original-front-cable-far.glb';
   await exact(farCable,/^model\/gltf-binary\b/i,source('public'+farCable),/^no-cache$/);
   const townForest=JSON.parse(source('src/client/engine/world/original-town-birth-forest-cells-pin.json'));
-  const forestPins=townForest.cells.flatMap(c=>[c.far,c.near]);
+  const streetscape=JSON.parse(source('src/shared/original-town-streetscape-pin.json'));
+  const forestPins=[...townForest.cells.flatMap(c=>[c.far,c.near]),streetscape];
   for(const pin of forestPins){
     const bytes=source('public'+pin.uri);
     assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
@@ -238,17 +242,55 @@ export async function verifyV4Package(base, dist, sha, source, mounted = false) 
     await exact(hull.uri,/^model\/gltf-binary\b/i,bytes,/^no-cache$/);
     x01Checks++;
   }
+  // Downloadable frozen GA21 V/S files do not grant a portal or player authority.
+  const expeditionBase='src/shared/world-v4/space/';
+  const redLanding=JSON.parse(source(expeditionBase+'original-expedition-red-landing-pins.json'));
+  const ga21Sites=JSON.parse(source(expeditionBase+'original-ga21-expedition-pins.json'));
+  assert.deepEqual(Object.keys(ga21Sites).sort(),['alien-red-quarry','alien-signal-observatory','alien-signal-relay']);
+  const expeditionSites=[['red-landing',redLanding],...Object.entries(ga21Sites).map(([domain,site])=>[domain.slice('alien-'.length),site.pins])];
+  const expeditionRows=[
+    ['terrain','terrain.glb',/^model\/gltf-binary\b/i],
+    ['art','art.glb',/^model\/gltf-binary\b/i],
+    ['heights','heights.bin',/^application\/octet-stream\b/i],
+    ['colliders','colliders.json',/^application\/json\b/i],
+  ];
+  let expeditionChecks=0;
+  for(const [site,pins] of expeditionSites){
+    assert.deepEqual(Object.keys(pins).sort(),expeditionRows.map(([name])=>name).sort(),site+' original V/S pins');
+    for(const [name,leaf,mime] of expeditionRows){
+      const pin=pins[name];
+      assert.equal(pin.uri,'/models/world-v4/legacy/original-expedition-r1/'+site+'-'+leaf);
+      const bytes=source('public'+pin.uri);
+      assert.equal(bytes.length,pin.bytes,pin.uri);assert.equal(sha256(bytes),pin.sha256,pin.uri);
+      await exact(pin.uri+'?v='+pin.sha256,mime,bytes,/^no-cache$/);
+      expeditionChecks++;
+    }
+  }
+  const banner=JSON.parse(source('src/shared/original-tavern-street-banner-pin.json'));
+  const flagModel=source('public'+banner.visual.uri),flagAtlas=source('assets-source/world-v4/legacy'+banner.atlas.uri.slice('/vertical-slice'.length));
+  for(const [pin,bytes,mime] of [[banner.visual,flagModel,/^model\/gltf\+json\b/i],[banner.atlas,flagAtlas,/^image\/png\b/i]]){
+    assert.equal(bytes.length,pin.bytes);assert.equal(sha256(bytes),pin.sha256);
+    await exact(pin.uri,mime,bytes,/^no-cache$/);registrationChecks++;
+  }
+  const gardens=JSON.parse(source('src/shared/world-v4/space/original-garden-expedition-pins.json'));
+  for(const site of Object.values(gardens))for(const pin of Object.values(site.pins)){
+    const bytes=source('public'+pin.uri);assert.equal(bytes.length,pin.bytes);assert.equal(sha256(bytes),pin.sha256);
+    const mime=pin.uri.endsWith('.glb')?/^model\/gltf-binary\b/i:pin.uri.endsWith('.bin')?/^application\/octet-stream\b/i:/^application\/json\b/i;
+    await exact(pin.uri,mime,bytes,/^no-cache$/);expeditionChecks++;
+  }
   const missing=await fetch(new URL('/__uw4_preflight_missing__/'+sha,url),{redirect:'error',signal:AbortSignal.timeout(10000)});
   assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
   assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
   await missing.arrayBuffer();
-  return {sha,checks:18+registrationChecks+1+upperDockPins.length+forestPins.length+coreChecks+x01Checks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
+  return {sha,checks:18+registrationChecks+1+upperDockPins.length+forestPins.length+coreChecks+x01Checks+expeditionChecks+eastCliff.pins.length+skyEast.length+tour.resources.length+workfaceFiles.length+cut.dependencies.length+new Set(modules).size+pins.length,coreChecks,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin, return shaft, original workface and Cosmos bytes, and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
   // In the smoke image compare with its packaged closure. Outside it, use the independent Git tree.
-  const image=process.argv.length===3 && process.argv[2]==='--image';
+  const preview=process.argv.includes('--preview');
+  const image=process.argv[2]==='--image'&&(process.argv.length===3||process.argv.length===4&&preview);
+  if(preview){assert.ok(image&&process.env.UW4_MOUNTED_RELEASE==='on','preview requires the mounted isolated image');assert.equal(process.env.UW4_PREVIEW_GUEST_COOKIE,'on');assert.equal(process.env.PRESENCE_SECURE_GUEST_COOKIE,'on');}
   const [base,dist,sha]=image ? ['http://127.0.0.1:'+process.env.PRESENCE_PORT,process.env.PRESENCE_LOCAL_WEB_DIR,process.env.JA02_TAG] : process.argv.slice(2);
-  const result=await verifyV4Package(base,dist,sha,p=>image ? readFileSync(resolve(root,p)) : execFileSync('git',['show',sha+':'+p],{cwd:root,maxBuffer:32*1024*1024}),image&&process.env.UW4_MOUNTED_RELEASE==='on');
+  const result=await verifyV4Package(base,dist,sha,p=>image ? readFileSync(resolve(root,p)) : execFileSync('git',['show',sha+':'+p],{cwd:root,maxBuffer:32*1024*1024}),image&&process.env.UW4_MOUNTED_RELEASE==='on',preview?true:undefined);
   console.log(JSON.stringify(result));
 }

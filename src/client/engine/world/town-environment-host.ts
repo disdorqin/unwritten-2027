@@ -81,9 +81,11 @@ function clockedLightRig(epochMs:number,dawnEpoch:number){
 }
 // Original viewer.ts used the same scene for west, mountain and the mine,
 // separate synchronized skies for summit/sky, and a fixed rig for Weiyang.
+// Town rooms/non-exposed plots also remain in the original global light rig;
+// only regional snow/exposure is gated by the weather-area/room check.
 // Share the lights in every listed world; only main-scene outdoor domains
 // also inherit its sky and regional fog (never its snow controller).
-const synchronized=new Set(['west','mountain','underground/mine','summit','sky']);
+const synchronized=new Set(['town','west','mountain','underground/mine','summit','sky']);
 export function domainLightRig(domain:string,epochMs:number,dawnEpoch:number|undefined){
  if(domain==='weiyang-hub')return {ambientColor:0xa6b6ce,ambientIntensity:1.6,
   sunColor:0xffe6c2,sunIntensity:2.2,sunDirection:[12,24,8] as const};
@@ -100,7 +102,7 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   fogType:app.scene.fog.type,fogColor:app.scene.fog.color.clone(),fogStart:app.scene.fog.start,fogEnd:app.scene.fog.end};
  let last:ReturnType<typeof sampleTownEnvironment>;
  let applied=false;
- let atmosphere:'outdoor-town'|'ceremony-town'|'sky-city'|'summit'|'main-world-outdoor'|undefined;
+ let atmosphere:'outdoor-town'|'ceremony-town'|'town-baseline'|'sky-city'|'summit'|'main-world-outdoor'|undefined;
  function reset(){
   if(applied){
    component.clearColor=original.clear.clone();app.scene.ambientLight=original.ambient.clone();
@@ -119,7 +121,8 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
   if(!rig){reset();return;}
   const skyline=domain==='sky'?'sky-city':roomId?undefined:domain==='summit'?'summit':(domain==='mountain'||domain==='west')?'main-world-outdoor':undefined;
   const skyBackdrop=skyline&&'fogNearScale' in rig?rig:undefined;
-  const mode=next?'outdoor-town':ceremonySky?'ceremony-town':skyBackdrop?skyline:undefined;
+  const townBaseline=domain==='town'&&!next&&!ceremonySky&&'skyColor' in rig?rig:undefined;
+  const mode=next?'outdoor-town':ceremonySky?'ceremony-town':townBaseline?'town-baseline':skyBackdrop?skyline:undefined;
   if(applied&&mode!==atmosphere)reset();
   if(next){
     component.clearColor=color(next.skyColor);
@@ -127,6 +130,10 @@ export function createTownEnvironmentHost(app:Application,camera:Entity){
     app.scene.fog.start=next.fogNear;app.scene.fog.end=next.fogFar;
     townGroundVisualFor(app)?.setSnowWeather({targetCover:next.snowCover,pilingRate:next.snowPilingRate},!next.daylight);
   }else if(ceremonySky)component.clearColor=color(ceremonySky.skyColor);
+  else if(townBaseline){
+    component.clearColor=color(townBaseline.skyColor);
+    app.scene.fog.color.copy(color(townBaseline.fogColor));
+  }
   else if(skyBackdrop){
     // The crater and front ridge share the original main scene, unlike the
     // separate summit and sky city volumes. Copy only its sky and fog.

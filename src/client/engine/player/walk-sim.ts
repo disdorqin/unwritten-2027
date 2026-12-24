@@ -182,7 +182,12 @@ export class LocalWalkSim {
       });
       const slopeDenied=this.grounded&&surface!==undefined&&!this.support.allowsGroundStep(this.domainId,this.pose,{east:candidateE,north:candidateN,height:surface});
       const escape=blockedAtLanding&&this.grounded&&!this.crouched&&surface!==undefined&&this.support.allowsStaticOverlapEgress({east:this.east,north:this.north,standH:this.height},{east:candidateE,north:candidateN,standH:surface},BODY_RADIUS,this.domainId);
-      if (slopeDenied || (!this.grounded && blockedAtCurrentHeight) || blockedAtLanding&&!escape || landing === undefined) {
+      // Airborne movement must not enter a walkable top while the feet are
+      // already below it. Analytic terrain has no solid AABB to stop that
+      // lateral step; once under the top, a later downward sweep cannot hit it.
+      // Wait until the jump actually clears the candidate surface.
+      const entersUnderLanding=!this.grounded&&landing!==undefined&&landing>this.height+1e-6;
+      if (slopeDenied || (!this.grounded && blockedAtCurrentHeight) || entersUnderLanding || blockedAtLanding&&!escape || landing === undefined) {
         this.blockedFrames++;
       } else {
         // The projected clear landing belongs to the exact accepted horizontal step.

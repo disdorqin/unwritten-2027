@@ -166,7 +166,9 @@ function createLabel(app: Application, parent: Entity, spec: CeremonyLabelSpec):
     x - east, y - height, z - north, x + east, y - height, z + north,
   ]));
   mesh.setNormals(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]));
-  mesh.setUvs(0, new Float32Array([0, 1, 1, 1, 0, 0, 1, 0]));
+  // Canvas uploads use top-left row order in both PlayCanvas backends.
+  // Match the existing original post plaques; top vertices read v=0.
+  mesh.setUvs(0, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]));
   mesh.setIndices(new Uint16Array([0, 2, 1, 2, 3, 1])); mesh.update();
   const entity = new Entity(`original-3.6-ceremony:${spec.source}:${spec.plot.id}`);
   entity.addComponent('render', { meshInstances: [new MeshInstance(mesh, material, entity)], castShadows: false, receiveShadows: false });
@@ -202,9 +204,15 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
   countdown.style.cssText = 'position:absolute;left:50%;bottom:calc(14vh + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:clamp(3rem,12vw,8rem);font-weight:800;line-height:1;';
   const banner = document.createElement('div');banner.dataset.lunaCue='new-year';banner.hidden=true;
   banner.style.cssText = 'position:absolute;left:50%;top:calc(18vh + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(92vw,42rem);padding:.7em 1.2em;border:2px solid #cf955b;border-radius:.35em;background:linear-gradient(180deg,#581f2cf2,#351622ee);font-size:clamp(1.25rem,5vw,3rem);font-weight:700;white-space:nowrap;';
-  const audioSettings = document.createElement('div');
+  const audioSettings = document.createElement('details');
   audioSettings.dataset.lunaAudio = 'true';
-  audioSettings.style.cssText = 'position:absolute;right:var(--luna-audio-right,calc(10px + env(safe-area-inset-right)));bottom:var(--luna-audio-bottom,calc(10px + env(safe-area-inset-bottom)));left:var(--luna-audio-left,auto);top:var(--luna-audio-top,auto);pointer-events:auto;padding:.45rem .65rem;border:1px solid #c89563;border-radius:.4rem;background:#251b18dd;color:#ffe8c3;font:12px system-ui;';
+  audioSettings.style.cssText = 'position:absolute;right:var(--luna-audio-right,calc(10px + env(safe-area-inset-right)));bottom:var(--luna-audio-bottom,calc(10px + env(safe-area-inset-bottom)));left:var(--luna-audio-left,auto);top:var(--luna-audio-top,auto);pointer-events:auto;border:1px solid #d8cfb6;border-radius:12px;background:#fff9ebed;color:#35473e;font:12px system-ui;box-shadow:0 2px 8px #263a291a;';
+  const audioToggle = document.createElement('summary');
+  audioToggle.textContent = '♫ 音效';
+  audioToggle.setAttribute('aria-label', '烟花音效设置');
+  audioSettings.append(audioToggle);
+  const closeAudioSettings = () => { audioSettings.open = false; };
+  app.graphicsDevice.canvas.addEventListener('pointerdown', closeAudioSettings);
   overlay.append(countdown, banner, audioSettings);
   app.graphicsDevice.canvas.parentElement?.appendChild(overlay);
   let bannerUntil = -Infinity;
@@ -212,7 +220,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
   let audio: AudioContext | undefined;
   const fireworks = createCeremonyFireworks(app, groundHeightAt, () => audio, mount);
   fireworks.mountSettings(audioSettings);
-  const controls = audioSettings.firstElementChild as HTMLElement | null;
+  const controls = audioSettings.querySelector<HTMLElement>('.town-bgm-controls');
   if (controls) controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;';
   const slider = controls?.querySelector('input[type="range"]') as HTMLInputElement | null;
   if (slider) slider.style.cssText = 'width:min(86px,25vw);accent-color:#e6bf82;min-height:32px;';
@@ -251,6 +259,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     const active = domain === 'town' && worldReady && visible && hasEpoch;
     mount.enabled = active;
     overlay.style.display = active ? 'block' : 'none';
+    if (!active && audioSettings.open) closeAudioSettings();
     if (!hasEpoch) { epochDiscontinuity = true; fireworks.suspendSpatialAudio(); countdown.textContent = ''; return; }
     previousEpoch = authoritativeEpoch;
     authoritativeEpoch = epochMs!;
@@ -284,6 +293,7 @@ export function createCeremonyHost({ app, camera, root, groundHeightAt }: Ceremo
     destroy() {
       if (destroyed) return;
       destroyed = true; fireworks.destroy(); mount.destroy(); overlay.remove();
+      app.graphicsDevice.canvas.removeEventListener('pointerdown', closeAudioSettings);
       window.removeEventListener('pointerdown', enableAudio);
       window.removeEventListener('keydown', enableAudio);
       cueListeners.clear();

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.craft.toolwall",
+  "source": "functional-islands-v1 pinned static sidecar conversion",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.8999999761581421,
+        -0.15000000596046448,
+        1.100000023841858
+      ],
+      "max": [
+        0.8999999761581421,
+        -0.009999999776482582,
+        2.0999999046325684
+      ]
+    }
+  ]
+}

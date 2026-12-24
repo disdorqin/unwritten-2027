@@ -5,13 +5,14 @@ import {createGoalBExpeditionService} from './goal-b-expedition-service';
 import {createGoalBTransportFactory} from './goal-b-transport-installation';
 import {goalBExpeditionManifests} from './goal-b-expedition-manifest';
 import {createX01DepartureAuthority,createX01SpaceMissionHost,type X01SpaceMissionHost} from './x01-space-mission-host';
+import {createOriginalExpeditionReleaseRead} from '../../../src/presence/original-expedition-release';
 type Context=Parameters<typeof createMountedPresenceCablePolicy>[0]&{guestDirectory?:string};
 type Story=Parameters<typeof createGoalBExpeditionService>[1];
 type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub';
 /** Existing mounted production host wrapper. The only added permission port
  * is read-only and fails closed when absent. No alternate world or ledger. */
-export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean},story?:Story){
+export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>},story?:Story){
  const base=await createMountedPresenceCablePolicy(context);
  if(!context.guestDirectory||!context.undergroundInventory||!base.createSkyWingRuntime)return base;
  let earned:NonNullable<Story>['orbital']|undefined;
@@ -19,12 +20,10 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  /** Six fixed landing rooms. Expedition between them and the hub is the
   * design's 'first legal campaign victory permanently unlocks' rule; it reads
   * the durable accepted mission, never a client flag. */
- const planetDomains=new Set(goalBExpeditionManifests.map(m=>m.domainId));
- const earnedExpedition=(principal:string,from:string,to:string)=>{
-  if(!x01Read)return false;
-  if(!planetDomains.has(from)&&!planetDomains.has(to))return false;
-  try{return x01Read(principal)?.outcome==='victory';}catch{return false;}
- };
+ const earnedExpedition=createOriginalExpeditionReleaseRead({hub,
+  known:goalBExpeditionManifests.map(m=>m.domainId),released:context.releasedExpeditionDomains,
+  victory:principal=>x01Read?.(principal)?.outcome==='victory',
+ });
  const service=createGoalBExpeditionService(base,story??(context.useEarnedOrbitalGate?{
   orbital:(id,d)=>earned?.(id,d)===true,expedition:earnedExpedition,
  }:undefined));

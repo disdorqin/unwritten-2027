@@ -31,6 +31,30 @@ function skyLinkSelection(pieces:readonly Art[]){
 export const originalSkyEastLinkSelection=()=>skyLinkSelection(originalSkyEastLinkPieces);
 export const originalSkyAnnexLinkSelection=()=>skyLinkSelection(originalSkyAnnexLinkPieces);
 
+/** Register core, old links and the optional annex as one transaction. The
+ * short bridge and the two long bridges reuse the same original GLB and
+ * geometric S; when ON, use the annex's single canonical LOD/S definition
+ * for all three instances instead of separately indexing conflicting IDs. */
+export function composeOriginalSkyIntake(
+ core:Awaited<ReturnType<typeof import('./original-sky-core-intake').loadOriginalSkyCore>>,
+ neighborhood?:ReturnType<typeof import('./original-sky-academy-intake').originalSkyAnnexNeighbourhoodSelection>,
+){
+ const east=originalSkyEastLinkSelection(),annex=originalSkyAnnexLinkSelection();
+ if(neighborhood){
+  const piece=originalSkyAnnexLinkPieces[1],canonical=neighborhood.registry.sharedAssets?.[piece.id];
+  const v=canonical?.visual.lods.find(l=>l.level===0);
+  if(!canonical||!canonical.collision.supportRequired||v?.uri!==piece.visual.uri||
+   v.sha256!==piece.visual.sha256||v.byteLength!==piece.visual.bytes)throw Error('canonical annex bridge pin mismatch');
+  const owner=annex.registry.chunks.find(c=>c.chunkId===piece.chunkId)!;
+  owner.assets=owner.assets!.map(a=>a.assetId===piece.id?canonical:a);
+ }
+ const selections=[core,east,annex,...(neighborhood?[neighborhood]:[])];
+ return {...core,registry:{...core.registry,sharedAssets:neighborhood?.registry.sharedAssets,
+  chunks:selections.flatMap(s=>s.registry.chunks)},
+  visualDependencies:new Map(selections.flatMap(s=>[...s.visualDependencies]))};
+}
+
+
 /** Grounded motion asks for the authored next tread, while body checks use
  * a much smaller tolerance. Both require the same mounted, exact owner. */
 export function createOriginalSkyEastRimSupport(support:SupportIndex,mounted:(chunkId:string)=>boolean){

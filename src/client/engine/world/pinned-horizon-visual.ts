@@ -3,7 +3,7 @@ import type {ContainerRegistry,LoadKey} from '../assets/registry';
 
 export type PinnedHorizonPool=Pick<ContainerRegistry,'load'|'acquire'|'release'|'disposeInstance'>;
 /** Independent read-only scene visual. Loading can never gate traversal. */
-export function createPinnedHorizonVisual(world:Entity,pool:PinnedHorizonPool,key:LoadKey,error:(e:unknown)=>void,now=()=>performance.now()){
+export function createPinnedHorizonVisual(world:Entity,pool:PinnedHorizonPool,key:LoadKey,error:(e:unknown)=>void,now=()=>performance.now(),prepare?:(entity:Entity)=>void){
   let pending:AbortController|undefined,release:(()=>void)|undefined,retryAt=0,disposed=false,shown=false;
   let mounted:Entity|undefined;
   const clear=()=>{
@@ -30,6 +30,7 @@ export function createPinnedHorizonVisual(world:Entity,pool:PinnedHorizonPool,ke
         entity=entry.instantiate(key.assetId);
         entity.name=key.assetId;
         entity.enabled=shown;
+        prepare?.(entity);
         world.addChild(entity);
         mounted=entity;
       }).catch(e=>{

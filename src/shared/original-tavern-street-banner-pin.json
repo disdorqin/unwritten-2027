@@ -1,0 +1,19 @@
+{
+  "visual": {
+    "uri": "/models/world-v4/legacy/original-tavern-street-banner-r1.gltf",
+    "sha256": "fae1e752657f132660f8aeecf831d598910aef4d51239a2fbce65d2e540f9752",
+    "bytes": 1297
+  },
+  "atlas": {
+    "uri": "/vertical-slice/runtime/textures/4e17cabd4cee0218.png",
+    "sha256": "4e17cabd4cee021888436f9ac2d9ffe84ab507f33101cd066d43a9c42bf77595",
+    "bytes": 299250
+  },
+  "originalSource": "Riverside and roadside scenery/Museum sign atlas",
+  "center": [
+    171.5399932861328,
+    18.189252853393555,
+    222.92999267578125
+  ],
+  "modelVertices": 4
+}

@@ -79,7 +79,7 @@ interface Harness {
   rejections: { kind: string; reason: string }[];
   chats: { id: number; name: string; scope: string; text: string }[];
   events: Record<string, unknown>[];
-  tick(): void;
+  tick(ms?:number): void;
 }
 
 function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>;candidateMotion?:boolean;certifyOutgoingFoot?:FormalPresenceOptions['certifyOutgoingFoot'] } = {}): Harness {
@@ -124,7 +124,7 @@ function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>
     get info() { return info; },
     corrections, rejections, chats, events,
     get sockets() { return sockets; },
-    tick() { time += 100; },
+    tick(ms=100) { time += ms; },
   };
 }
 
@@ -702,4 +702,46 @@ test('an ordinary ferry click during a pending POLL keeps one revision-bound act
   assert.equal(maxFlight,1);
   assert(!client.legacyTransportLocked,'a queued action does not itself give boarding permission');
  }finally{release();client.close();}
+});
+
+test('negotiated WS wakes an unused idle pose slot immediately without raising sustained send rate',async()=>{
+ for(const optimized of [false,true]){
+  const h=harness({candidateMotion:optimized});
+  h.client.connect();await new Promise(r=>setTimeout(r,0));
+  h.socket.deliver(selfJoin(optimized?{candidateMotion:candidateMotionCapability}:{}));
+  try{
+   const sends=()=>h.socket.sent.filter(x=>x instanceof ArrayBuffer).length;
+   const frame=(ms:number,e:number,yaw=0)=>{h.tick(ms);h.client.sample(true,e,40,12,yaw);h.client.update(ms/1000);};
+   frame(0,40);frame(100,40);assert.equal(sends(),1,'idle tick publishes nothing');
+   frame(16,40,.03);
+   assert.equal(sends(),optimized?2:1,'candidate turns on the next display frame, legacy waits');
+   if(optimized){
+    for(let k=0;k<5;k++)frame(16,40.1+k*.1,.03);
+    assert.equal(sends(),2,'no burst after idle wake');
+    frame(21,40.9,.03);assert.equal(sends(),3);
+    frame(100,41.1,.03);assert.equal(sends(),4);
+    frame(100,41.1,.03);assert.equal(sends(),5,'original final stationary edge');
+    frame(100,41.1,.03);assert.equal(sends(),5);
+    frame(16,41.2,.03);assert.equal(sends(),6,'subsequent input can rephase another idle slot');
+   }else{frame(84,40,.03);assert.equal(sends(),2);}
+  }finally{h.client.close();}
+ }
+});
+test('early idle wake still honors WS backlog and retries unsupported input only at the normal tick',async()=>{
+ let certify=0,ready=true;
+ const h=harness({candidateMotion:true,certifyOutgoingFoot:(_domain,foot)=>{certify++;return ready?foot:undefined;}});
+ h.client.connect();await new Promise(r=>setTimeout(r,0));h.socket.deliver(selfJoin({candidateMotion:candidateMotionCapability}));
+ try{
+  const sends=()=>h.socket.sent.filter(x=>x instanceof ArrayBuffer).length;
+  const frame=(ms:number,e:number)=>{h.tick(ms);h.client.sample(true,e,40,12,0);h.client.update(ms/1000);};
+  frame(0,40);frame(100,40);assert.equal(sends(),1);
+  const checked=certify;
+  h.socket.bufferedAmount=1025;frame(16,40.1);
+  assert.equal(certify,checked,'no collision certification behind WS backpressure');
+  h.socket.bufferedAmount=0;ready=false;frame(16,40.2);
+  assert.equal(certify,checked+1);assert.equal(sends(),1);
+  for(let k=0;k<4;k++)frame(16,40.3+k*.1);
+  assert.equal(certify,checked+1,'failure cannot repeat expensive certification every frame');
+  ready=true;frame(6,41);assert.equal(sends(),2);
+ }finally{h.client.close();}
 });

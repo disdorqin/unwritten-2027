@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {originalRiderScenicFoot} from '../../src/client/engine/world/original-rider-scenic-focus';
+import {loadMountedFrontRidge} from '../../src/client/engine/world/mounted-mountain-route';
+test('accepted lower cabin at the original summit selects actual bounded neighbor ridge V, without using the stale base foot',async()=>{
+ const loaded=await loadMountedFrontRidge({fetchBytes:async u=>Uint8Array.from(await readFile('public'+u.split('?')[0]!)).buffer});
+ const base={east:524.45,north:351.9,height:26};
+ const car={rideId:'live-ride',line:1,cabin:0,east:334.45,north:640,height:347};
+ const ride={...car,domain:'town',domainRevision:2},state={ride,recovery:false};
+ assert.deepEqual(loaded.scenicNeighbors('town',base),[]);
+ const focus=originalRiderScenicFoot('town',2,state,car);
+ assert.strictEqual(focus,car);
+ const neighbors=loaded.scenicNeighbors('town',focus!);
+ assert(neighbors.length>0&&neighbors.length<=3);
+ assert(neighbors.every(n=>n.domainId==='mountain'&&n.foot===car&&loaded.registry.chunks.some(c=>c.chunkId===n.chunkId)));
+ for(const bad of [undefined,{...car,rideId:'old'},{...car,cabin:1},{...car,line:2},{...car,height:NaN}])assert.equal(originalRiderScenicFoot('town',2,state,bad),undefined);
+ assert.equal(originalRiderScenicFoot('town',1,state,car),undefined);
+ assert.equal(originalRiderScenicFoot('summit',2,state,car),undefined);
+ assert.equal(originalRiderScenicFoot('town',2,{ride,recovery:true},car),undefined);
+ assert.equal(originalRiderScenicFoot('town',2,{ride:null,recovery:false},car),undefined);
+});
+test('upper and railway scenery consume copied current accepted views, not a cross-domain permission',()=>{
+ const car={rideId:'upper',line:2,cabin:1,east:321,north:1680,height:800};
+ const r={...car,domain:'summit',domainRevision:5},state={ride:r,recovery:false,pending:true};
+ assert.strictEqual(originalRiderScenicFoot('summit',5,state,car),car,'retains an already owned car during an outstanding exit');
+ const tour={eye:{east:335,north:242,height:27.36}};
+ assert.strictEqual(originalRiderScenicFoot('town',2,{ride:null,recovery:false},undefined,tour),tour.eye);
+ assert.equal(originalRiderScenicFoot('summit',2,{ride:null,recovery:false},undefined,tour),undefined);
+});

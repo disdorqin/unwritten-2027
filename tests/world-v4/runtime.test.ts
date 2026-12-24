@@ -2687,3 +2687,46 @@ test('R03 container load key includes revision/level/uri', () => {
   assert.notEqual(a, c);
   assert.equal(a, loadKeyOf({ assetId: 'x', revision: 'r1', level: 0, uri: 'a.glb' }));
 });
+
+test('explicit seam neighbor scenery remains bounded, background-only and not an active traversal gate',async()=>{
+ const uri='collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+ const d=makeDeps({sidecars:new Map([[uri,pinewoodSidecar]]),maxConcurrentChunkMounts:2,requireCompleteChunks:new Set(['neighbor-near'])});
+ const reg=miniRegistry({collisionUri:uri});
+ for(const id of ['neighbor-near','neighbor-unrequested']){
+  const c=structuredClone(reg.chunks[0]!);c.chunkId=id;c.domainId='west';c.instances[0]!.chunkId=id;c.instances[0]!.domainId='west';c.instances[0]!.instanceId=id+'.i01';reg.chunks.push(c);
+ }
+ d.loader.index(reg);
+ const foot={east:240,north:470,height:5.6},activeDomains=new Set(['town']);
+ await d.loader.updateFromFoot(foot,{activeDomains,scenicNeighbors:[{domainId:'west',chunkId:'neighbor-near',foot}]});
+ assert.equal(d.loader.getSlot('town-core')?.state,'mounted');
+ assert.equal(d.loader.getSlot('neighbor-near')?.state,'mounted');
+ assert.equal(d.loader.getSlot('neighbor-unrequested')?.state,'indexed');
+ assert(!d.support.bodyBlockingTraversalGates({...foot,standH:5.6,radius:.27,domainId:'west'}).some(g=>g.id==='domain-loader:neighbor-unrequested'));
+ const before=d.support.diagnostics.colliders;
+ await d.loader.updateFromFoot(foot,{activeDomains});
+ assert.equal(d.loader.getSlot('neighbor-near')?.state,'unloaded');
+ assert(d.support.diagnostics.colliders<before);
+ assert.equal(d.loader.getSlot('town-core')?.state,'mounted');
+});
+test('west seam scenery chooses only explicit neighbors in the outdoor corridor',async()=>{
+ const {originalWestScenicNeighbors}=await import('../../src/client/engine/world/original-west-crater-walk');
+ assert.deepEqual(originalWestScenicNeighbors('town',{east:12,north:180,height:12}).map(x=>x.chunkId),['original-west/q1-crater/-1:1','original-west/q1-crater/0:1','original-west/q1-crater/1:1']);
+ const town=originalWestScenicNeighbors('west',{east:-12,north:180,height:12});
+ assert.equal(town.length,9);assert(town.every(x=>x.domainId==='town'));assert(town.some(x=>x.chunkId==='town-street'));
+ assert.deepEqual(originalWestScenicNeighbors('town',{east:223,north:180,height:12}),[]);
+ assert.deepEqual(originalWestScenicNeighbors('west',{east:-70,north:180,height:12}),[]);
+ assert.deepEqual(originalWestScenicNeighbors('summit',{east:12,north:180,height:12}),[]);
+});
+
+test('near seam scenery is preferred to distant scene detail but never required source support',async()=>{
+ const d=makeDeps({maxConcurrentChunkMounts:2,backgroundNonProtectedMounts:true,requireCompleteChunks:new Set(['town-core','neighbor-near'])});
+ const reg=miniRegistry({collisionUri:'collision/birth.json'});
+ const base=reg.chunks[0]!;
+ for(const [id,domain,bounds] of [['town-distant','town',{min:[800,465,0],max:[840,530,50]}],['neighbor-near','west',{min:[230,465,0],max:[260,490,50]}]] as const){
+  const c=structuredClone(base);c.chunkId=id;c.domainId=domain;c.bounds=structuredClone(bounds) as unknown as typeof c.bounds;c.instances[0]!.chunkId=id;c.instances[0]!.domainId=domain;c.instances[0]!.instanceId=id+'.i01';reg.chunks.push(c);
+ }
+ d.loader.index(reg);const calls:string[]=[];
+ d.loader.mountChunk=async id=>{calls.push(id);return d.loader.report().chunks.find(c=>c.chunkId===id)!;};
+ const foot={east:240,north:470};await d.loader.updateFromFoot(foot,{activeDomains:new Set(['town']),scenicNeighbors:[{domainId:'west',chunkId:'neighbor-near',foot}]});
+ assert.deepEqual(calls,['town-core','neighbor-near']);
+});

@@ -173,6 +173,7 @@ export function buildGoalBFloatingGardenPois(options: GoalBFloatingGardenPoiOpti
       return options.supportAt(east, north);
     },
     blocked: locallyBlocked,
+    sourceReturnGate:()=>structuredClone({north:points.return.north,height:returnY,posts:returnPosts}),
     dispose() {
       if (disposed) return;
       disposed = true;

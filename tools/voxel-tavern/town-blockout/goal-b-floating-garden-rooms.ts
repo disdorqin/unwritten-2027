@@ -104,6 +104,10 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
     return Object.freeze({
       rooms,
       domainIds: Object.freeze([domeManifest.domainId, islesManifest.domainId]),
+      sourceBodies:()=>({
+       'alien-garden-dome':{props:dome.sourceBounds(),grove:domeGrove?.placements.map(p=>p.bounds)??[],wetland:domeWetland?.blockers??[]},
+       'alien-garden-isles':{floating:mountedIsles.islands.sourceGeometry(),returnGate:mountedIsles.pois.sourceReturnGate(),grove:islesGrove?.placements.map(p=>p.bounds)??[],wetland:islesWetland?.blockers??[]},
+      }),
       wireEnabled: false as const,
       authority: false as const,
       getRoom(domainId: string) {

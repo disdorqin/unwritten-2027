@@ -24,3 +24,13 @@ export function a31GateEligible(certified:boolean,from:Foot,to:Foot,front:Suppor
  }
  return Math.hypot(to.east-from.east,to.north-from.north)<=.45;
 }
+
+/** Moving beyond the original N668 plane requires the same-foot transfer.
+ * The exact plane remains walkable by either authority so it can be signed
+ * before transfer. This is only the historic near-gate H347 band. */
+export function ordinaryStepPastA31Gate(domain:string,from:Foot,to:Foot){
+ if(domain==='summit')return to.north<a31GateNorth&&a31GateCrossing(true,from,to);
+ if(domain!=='mountain'||to.north<=a31GateNorth)return false;
+ const source=from.north===a31GateNorth?{...from,north:a31GateNorth-.001}:from;
+ return a31GateCrossing(false,source,to);
+}

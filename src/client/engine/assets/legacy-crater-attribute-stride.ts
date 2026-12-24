@@ -1,3 +1,4 @@
+import {isOriginalWestColorSeam,originalWestSeamColor} from './original-west-seam-color';
 // PC 2.24.3 interleaves attributes a Uint32 at a time. Q1 packed RGB and
 // signed normals in 3 bytes per vertex: fractional word offsets became zeros.
 // Adapt only that known visual encoder on decode, not its verified source, S,
@@ -8,8 +9,9 @@ type Gltf={asset?:{generator?:string};bufferViews?:View[];accessors?:Accessor[];
 export const isLegacyPackedCrater=(uri:string)=>/^\/models\/world-v4\/legacy\/(?:(?:q1\/crater|original-upper-tile-r1)\/q1-crater\.|original-crater-workshop-split-r[123]\/split-)-?\d+\.-?\d+\.lod[0-2]\.glb(?:[?#]|$)/.test(uri);
 type Done=(error:unknown,bytes?:Uint8Array|null)=>void;
 
-export function createLegacyCraterStridePort(){
- const selected=new Map<View,{count:number;alpha:number}>();
+export function createLegacyCraterStridePort(uri=""){
+ const selected=new Map<View,{count:number;alpha:number;position?:View}>();
+ const seam=isOriginalWestColorSeam(uri);
  let ready!:()=>void;
  const planned=new Promise<void>(resolve=>{ready=resolve;});
  return {
@@ -22,7 +24,11 @@ export function createLegacyCraterStridePort(){
       if(!a||!v||a.componentType!==component||a.type!=='VEC3'||!a.normalized||a.sparse||
        a.byteOffset||v.byteStride!==undefined||!Number.isSafeInteger(a.count)||a.count<1||a.count>500_000||
        v.byteLength!==a.count*3||g.accessors!.filter(x=>x.bufferView===i).length!==1)continue;
-      selected.set(v,{count:a.count,alpha});v.byteStride=4;
+      const p=seam&&name==='COLOR_0'?g.accessors?.[attributes.POSITION!]:undefined;
+      const pv=p?.bufferView===undefined?undefined:g.bufferViews?.[p.bufferView];
+      const position=p&&pv&&p.type==='VEC3'&&p.componentType===5126&&!p.byteOffset&&!p.sparse&&
+        p.count===a.count&&pv.byteStride===undefined&&pv.byteLength===a.count*12?pv:undefined;
+      selected.set(v,{count:a.count,alpha,position});v.byteStride=4;
      }
    }finally{ready();}
   }},
@@ -33,9 +39,17 @@ export function createLegacyCraterStridePort(){
     const row=selected.get(v);if(!row)return null;
     const source=await buffers[v.buffer],offset=v.byteOffset??0;
     if(!source||offset<0||offset+v.byteLength>source.byteLength)throw Error('invalid packed crater view bounds');
+    const position=row.position;
+    let positions:DataView|undefined;
+    if(position){
+     const bytes=await buffers[position.buffer],start=position.byteOffset??0;
+     if(!bytes||start<0||start+position.byteLength>bytes.byteLength)throw Error('invalid west seam position view');
+     positions=new DataView(bytes.buffer,bytes.byteOffset+start,position.byteLength);
+    }
     const out=new Uint8Array(row.count*4);
     for(let i=0,j=offset,k=0;i<row.count;i++,j+=3,k+=4){
-     out[k]=source[j]!;out[k+1]=source[j+1]!;out[k+2]=source[j+2]!;out[k+3]=row.alpha;
+     const color=positions&&originalWestSeamColor(positions.getFloat32(i*12,true),positions.getFloat32(i*12+4,true),source[j]!,source[j+1]!,source[j+2]!);
+     out[k]=color?.[0]??source[j]!;out[k+1]=color?.[1]??source[j+1]!;out[k+2]=color?.[2]??source[j+2]!;out[k+3]=row.alpha;
     }
     return Object.assign(out,{byteStride:4});
    }).then(bytes=>done(null,bytes),done);

@@ -540,6 +540,7 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
       crystalRootGarden: Object.freeze({ ...rootGarden, height: gardenY }),
     }),
     route: Object.freeze(routeSamples.map(sample => Object.freeze({ ...sample }))),
+    sourceBounds:()=>structuredClone(propBounds),
     surfaceAt(east: number, north: number, feet: number) {
       if (disposed || ![east, north, feet].every(Number.isFinite)) return undefined;
       const height = options.supportAt(east, north);

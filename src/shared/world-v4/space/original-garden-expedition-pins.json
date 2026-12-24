@@ -1,0 +1,48 @@
+{
+  "alien-garden-dome": {
+    "origin": {
+      "east": 0,
+      "north": 0
+    },
+    "pins": {
+      "visual": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/garden-dome-visual.glb",
+        "bytes": 12125196,
+        "sha256": "0b922fc236879dc34367492d616615fdf3496265d7ba787e392c7f276d2d7679"
+      },
+      "ground": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/garden-dome-ground.bin",
+        "bytes": 264196,
+        "sha256": "8709acef7be68bff7b2ac85f2c5d52ec3c0905c6393c3e9dd485907d614b6975"
+      },
+      "bodies": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/garden-dome-bodies.json",
+        "bytes": 20066,
+        "sha256": "5cfb3a31c4858c68bd709ccc59798488fc5f72ad90a14ad06feb06bba77f8178"
+      }
+    }
+  },
+  "alien-garden-isles": {
+    "origin": {
+      "east": 768,
+      "north": 768
+    },
+    "pins": {
+      "visual": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/garden-isles-visual.glb",
+        "bytes": 10419768,
+        "sha256": "a3a88b9c841d9521b9c58c170256480af5ef73fc60e951a9e2b934ad5792919b"
+      },
+      "ground": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/garden-isles-ground.bin",
+        "bytes": 264196,
+        "sha256": "91091e6539291fa00cc190bd53c5b38505098e4e47443c93afea8f321a5becc7"
+      },
+      "bodies": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/garden-isles-bodies.json",
+        "bytes": 13496,
+        "sha256": "1997f0195aa2613286ad8f9a9f1b72528525efa6e4ee94bcf6071b6131043916"
+      }
+    }
+  }
+}

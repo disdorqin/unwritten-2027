@@ -1,0 +1,86 @@
+{
+  "alien-red-quarry": {
+    "origin": {
+      "east": 1024,
+      "north": 1024
+    },
+    "pins": {
+      "terrain": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/red-quarry-terrain.glb",
+        "bytes": 4641132,
+        "sha256": "648595bbc4b5c07b4514b97fab09eb9f860ac63778d572d0c16cc0bbf7cc852d"
+      },
+      "art": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/red-quarry-art.glb",
+        "bytes": 930524,
+        "sha256": "db3d32c6c40abba7bcb267fd3d175d54224aad602993b2caa3649a9d97bf4747"
+      },
+      "heights": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/red-quarry-heights.bin",
+        "bytes": 264196,
+        "sha256": "62d68650ecfa2ec8efddccd3e8d1259f094a86e2265f062909698458015a0741"
+      },
+      "colliders": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/red-quarry-colliders.json",
+        "bytes": 7486,
+        "sha256": "a9e54bb8d9450674162feda9bb436036215b713c6aa6775800ba7635f20ffe15"
+      }
+    }
+  },
+  "alien-signal-relay": {
+    "origin": {
+      "east": 0,
+      "north": 0
+    },
+    "pins": {
+      "terrain": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-relay-terrain.glb",
+        "bytes": 4641136,
+        "sha256": "45618eb12173cc66cebe57cec660435483223ffcc8eebaf4698d31bbf8b9b8c6"
+      },
+      "art": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-relay-art.glb",
+        "bytes": 888640,
+        "sha256": "d91af052dcdae36d3a280f205dc69a52fae3f5f142f9d5f775c068c33a2e35cf"
+      },
+      "heights": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-relay-heights.bin",
+        "bytes": 264196,
+        "sha256": "a12bfe0f042e0d505447543157b9137b84e982113c6c58d0bece348ad01b9909"
+      },
+      "colliders": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-relay-colliders.json",
+        "bytes": 3380,
+        "sha256": "017fea4088d9f1ec161a0ab6ac7e21a2f810f22962f43c49afd0d0f5e793617c"
+      }
+    }
+  },
+  "alien-signal-observatory": {
+    "origin": {
+      "east": 1024,
+      "north": 512
+    },
+    "pins": {
+      "terrain": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-observatory-terrain.glb",
+        "bytes": 4641144,
+        "sha256": "dd44041553303c8b34704d47aa8622ac3529a9c2cb27c288785da5aafcf666f9"
+      },
+      "art": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-observatory-art.glb",
+        "bytes": 874800,
+        "sha256": "3c0034fc0a0536901583abb9318fe0ea93aff90b1d9bf20929bb01473824d9fe"
+      },
+      "heights": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-observatory-heights.bin",
+        "bytes": 264196,
+        "sha256": "3b9476149531f91157ad904839b205c08a4bc95be047f0d7e910030d9105dfe6"
+      },
+      "colliders": {
+        "uri": "/models/world-v4/legacy/original-expedition-r1/signal-observatory-colliders.json",
+        "bytes": 3783,
+        "sha256": "d6526fe23614e056e0ab268da767354e58a2ed1580023a40a6cff0201f499458"
+      }
+    }
+  }
+}

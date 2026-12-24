@@ -2,6 +2,7 @@
  * currently selected near-field V assets. No duplicate terrain, no S change,
  * no inventory, and no alternate clock. Far-field baked V remains unchanged.
  */
+import {originalPointIntensity} from '../assets/original-authored-point-lights';
 import {Entity,Mesh,MeshInstance,StandardMaterial,Texture,Color,PIXELFORMAT_SRGBA8,FILTER_NEAREST,ADDRESS_CLAMP_TO_EDGE,SEMANTIC_POSITION,TYPE_FLOAT32,PRIMITIVE_TRIANGLES,LAYERID_WORLD,LIGHTFALLOFF_INVERSESQUARED,type Application,type RenderComponent} from 'playcanvas';
 import {decodeBase64Bytes} from '../assets/decode-base64-bytes';
 import type {DomainLoader} from './domain-loader';
@@ -149,7 +150,7 @@ export function createOriginalCraterFloorWorklights(app:Application,loader:Pick<
    if(active&&!e){
     e=new Entity('original-crater-light:'+light.name);
     e.setPosition(light.east,light.height,-light.north);
-    e.addComponent('light',{type:'omni',color:new Color().fromString(light.color),intensity:light.intensity,range:light.distance,falloffMode:LIGHTFALLOFF_INVERSESQUARED,castShadows:false,layers:[LAYERID_WORLD]});
+    e.addComponent('light',{type:'omni',color:new Color().fromString(light.color),intensity:originalPointIntensity(light.intensity),range:light.distance,falloffMode:LIGHTFALLOFF_INVERSESQUARED,castShadows:false,layers:[LAYERID_WORLD]});
     app.root.addChild(e);lights.set(light.name,e);
    }
    if(e&&!active){e.destroy();lights.delete(light.name);}

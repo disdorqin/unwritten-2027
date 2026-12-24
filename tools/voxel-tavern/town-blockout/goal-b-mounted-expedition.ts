@@ -38,15 +38,20 @@ function geometryGLB(bytes:Buffer){
 const encoded=async(url:string)=>geometryGLB(Buffer.from(await readFile(asset(url),'utf8'),'base64')).toString('base64');
 const gltf=new GLTFLoader();
 const loader={loadAsync:async(url:string)=>{const bytes=geometryGLB(await readFile(asset(url)));return gltf.parseAsync(Uint8Array.from(bytes).buffer,'');}} as unknown as GLTFLoader;
+/** Same asset path and geometry-only decode used by the mounted authority.
+ * The optional reader supplies a fixed repository checkout to the offline proof. */
+export async function loadGoalBMountedGardenRooms(readBytes:(uri:string)=>Promise<Buffer>=uri=>readFile(asset(uri))){
+ const roomLoader={loadAsync:async(uri:string)=>gltf.parseAsync(Uint8Array.from(geometryGLB(await readBytes(uri))).buffer,'')} as unknown as GLTFLoader;
+ const kit=await loadGardenArtKit(undefined,async uri=>geometryGLB(Buffer.from((await readBytes(uri)).toString('utf8'),'base64')).toString('base64'));
+ try{const rooms=await buildGoalBFloatingGardenSharedTerrainRooms({loader:roomLoader,environmentArt:true,gardenArtKit:kit});return {...rooms,dispose(){rooms.dispose();kit.dispose();}};}
+ catch(e){kit.dispose();throw e;}
+}
+
 /** One cache of actual scene geometry. Does not own permissions or commit
  * domain transfers. C supplies the original story authorization and CAS. */
 export function createGoalBMountedExpedition(authorized:(principal:string,from:string,to:string)=>boolean){
  const a=createGoalAExpeditionGeometry();
- const b=createGoalBGardenExpeditionGeometry(async()=>{
-  const kit=await loadGardenArtKit(undefined,encoded);
-  try{const rooms=await buildGoalBFloatingGardenSharedTerrainRooms({loader,environmentArt:true,gardenArtKit:kit});return {...rooms,dispose(){rooms.dispose();kit.dispose();}};}
-  catch(e){kit.dispose();throw e;}
- });
+ const b=createGoalBGardenExpeditionGeometry(loadGoalBMountedGardenRooms);
  let hub:Hub|undefined,hubDispose:(()=>void)|undefined,pending:Promise<boolean>|undefined,disposed=false,failure:string|undefined;
  const owner=(id:string)=>getGoalBExpeditionManifest(id)?.owner==='A'?a:b;
  function hubDeck(p:Foot){

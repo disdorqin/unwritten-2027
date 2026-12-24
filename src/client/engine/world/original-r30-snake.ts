@@ -57,7 +57,7 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
  const species=meleeSpecies(id),{visual}=assets(species);
  const key={assetId:'original-mine-shared-'+species,uri:visual.uri,contentHash:visual.sha256,byteLength:visual.bytes,verifiedPins:[visual]};
  let active:AbortController|undefined,release:(()=>void)|undefined,entity:Entity|undefined,poses:Record<string,PoseRow[]>|undefined,want=false,nextTry=0,phase='',old:SnakeView|undefined;
- let renders:readonly RenderComponent[]=[];
+ let renders:readonly RenderComponent[]=[], previousHeight:number|undefined;
  function show(s:SnakeView|undefined,h?:number){
   want=!!s&&s.hits>0&&h!==undefined;
   if(!want){old=undefined;active?.abort();active=undefined;if(entity)entity.enabled=false;return;}
@@ -70,7 +70,10 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
    }).catch(e=>{if(!a.signal.aborted){release?.();release=undefined;entity=undefined;nextTry=performance.now()+5000;warn(e);}}).finally(()=>{if(active===a)active=undefined;});
   }
   if(!entity||!s||h===undefined||!poses?.[s.phase])return;
-  entity.enabled=true;entity.setPosition(s.east,h,-s.north);
+  // Server snapshots are much slower than the render clock: keep the same
+  // staged transforms while neither the terrain height nor actor pose moved.
+  if(entity.enabled&&old?.east===s.east&&old.north===s.north&&previousHeight===h&&phase===s.phase)return;
+  entity.enabled=true;entity.setPosition(s.east,h,-s.north);previousHeight=h;
   if(old&&Math.hypot(old.east-s.east,old.north-s.north)>.01)entity.setEulerAngles(0,Math.atan2(old.east-s.east,s.north-old.north)*180/Math.PI,0);
   old=s;if(phase===s.phase)return;
   for(const [name,p,q,k,visible]of poses[s.phase]!){const o=entity.findByName(name) as Entity|undefined;if(o){o.setLocalPosition(...p);o.setLocalRotation(...q);o.setLocalScale(...k);o.enabled=visible;}}
@@ -80,7 +83,28 @@ export function createOriginalSnakeArt(id:OriginalSnakeId,root:Entity,pool:Pick<
  const visible=()=>!!entity?.enabled&&phase!=='';
  const aimed=(ray:Ray)=>visible()&&renders.some(r=>r.enabled&&r.entity.enabled&&
    r.meshInstances.some(m=>m.visible&&m.aabb.intersectsRay(ray)));
- return {show,visible,aimed,dispose(){show(undefined);release?.();release=undefined;entity=undefined;renders=[];}};
+ return {show,visible,aimed,dispose(){
+  show(undefined);release?.();release=undefined;entity=undefined;poses=undefined;renders=[];
+  phase='';previousHeight=undefined;nextTry=0;
+ }};
+}
+
+type CreatureDraw=ReturnType<typeof createOriginalSnakeArt>;
+/** The accepted mine domain owns the instances. A local modal, camera cull or
+ * in-progress transfer only hides; an actual leave releases all references
+ * so the existing bounded container pool can cache or evict them normally. */
+export function createOriginalMineCreatureScope(actors:ReadonlyMap<OriginalSnakeId,CreatureDraw>){
+ let current:'outside'|'hidden'|'visible'='outside';
+ const dispose=()=>{if(current==='outside')return;current='outside';for(const art of actors.values())art.dispose();};
+ return {dispose,sync(inMine:boolean,playable:boolean,nearby:(id:OriginalSnakeId)=>{a?:SnakeView;h?:number}){
+  if(!inMine){dispose();return;}
+  if(!playable){
+   if(current==='visible'){current='hidden';for(const art of actors.values())art.show(undefined);}
+   return;
+  }
+  current='visible';
+  for(const [id,art] of actors){const {a,h}=nearby(id);art.show(a,h);}
+ }};
 }
 
 export type MineSnowState=Readonly<{ammo:number;gatherSiteIds:ReadonlySet<string>}>;

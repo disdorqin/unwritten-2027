@@ -10,19 +10,21 @@ export function createSceneInteractionHud(
     if (element.hidden === visible) element.hidden = !visible;
     if (label !== undefined && element.textContent !== label) element.textContent = label;
   };
-  let lastPercent: string | undefined;
-  return (label: string, turns: number | undefined, kind:'winch'|'pump'='winch') => {
+  let lastLabel: string | undefined;
+  return (label: string, turns: number | undefined, kind:'winch'|'pump'='winch',touchSecondary?:string) => {
     const mobile = touch(), hasHold = turns !== undefined && Number.isFinite(turns);
     const hasAction = !!label && !(mobile && hasHold);
+    const secondary=mobile&&!hasHold&&touchSecondary?touchSecondary.replace(/^E · /,''):undefined;
     show(action, hasAction, mobile ? label.replace(/^E · /, '') : label);
-    show(reticle, mobile && (hasHold || hasAction));
+    show(reticle, mobile && (hasHold || hasAction || !!secondary));
     const percent = hasHold ? Math.floor(Math.max(0, Math.min(3, turns!)) * 100 / 3) : 0;
     const name=kind==='pump'?'排水机':'绞盘',value=percent+'%';
-    show(hold, hasHold, hasHold ? (mobile ? '按住'+name : '长按 E / 按住'+name+' · '+value) : '');
-    if (hold && kind+value !== lastPercent) {
-      lastPercent = kind+value;
+    show(hold, hasHold || !!secondary, secondary ?? (hasHold ? (mobile ? '按住'+name : '长按 E / 按住'+name+' · '+value) : ''));
+    const accessible=secondary??'长按'+name+' · '+value;
+    if (hold && accessible !== lastLabel) {
+      lastLabel = accessible;
       hold.style.setProperty('--hold-progress', value);
-      hold.setAttribute('aria-label', '长按'+name+' · '+value);
+      hold.setAttribute('aria-label', accessible);
     }
   };
 }

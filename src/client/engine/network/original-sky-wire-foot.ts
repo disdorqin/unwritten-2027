@@ -21,7 +21,7 @@ export function originalSkyWireFoot(p:Foot,support:SupportIndex):{original:boole
  const candidates:Foot[]=[];
  for(const e of cells(local.east))for(const n of cells(local.north)){
   const w=presenceLocalFootToWorld(domain,{east:e/100,north:n/100,height:Math.round(local.height*100)/100});
-  if(!w||Math.abs(w.east-p.east)>.01000001||Math.abs(w.north-p.north)>.01000001||Math.abs(w.height-p.height)>.0051)continue;
+  if(!w||Math.abs(w.east-p.east)>(domain.scale?.east??1)/100+1e-8||Math.abs(w.north-p.north)>.01000001||Math.abs(w.height-p.height)>.0051)continue;
   candidates.push(w);
  }
  candidates.sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north)||a.east-b.east||a.north-b.north);

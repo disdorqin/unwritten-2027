@@ -22,6 +22,8 @@ import {sendStaticGlbOrIdentity} from '../src/server/glb-transfer-encoding.js';
 import cosmosArtifacts from '../src/client/engine/world/cosmos-runtime-artifacts.generated.json';
 import townForestCells from '../src/client/engine/world/original-town-birth-forest-cells-pin.json';
 import clocktowerLanterns from '../src/shared/original-clocktower-east-lanterns-pin.json';
+import townStreetscape from '../src/shared/original-town-streetscape-pin.json';
+import originalTavernStreetBanner from '../src/shared/original-tavern-street-banner-pin.json';
 const originalTownArtPaths=new Set([clocktowerLanterns.uri,...townForestCells.cells.flatMap(c=>[c.far.uri,c.near.uri])]);
 import {createRearArtStatic} from '../src/server/rear-art-static.js';
 import {createOriginalSkyEastStatic} from '../src/server/original-sky-east-static.js';
@@ -44,6 +46,9 @@ import {certifyOriginalTourMount} from '../src/presence/policy/original-tour-mou
 import {tourRailBodyBlocks} from '../src/shared/world-v4/tour-rail-body.js';
 import eastCliff from '../src/shared/world-v4/original-rear-east-cliff-pins.json' with {type:'json'};
 import {x01LandingKitPins} from '../src/shared/world-v4/space/x01-landing-kit-pins.js';
+import originalRedLandingPins from '../src/shared/world-v4/space/original-expedition-red-landing-pins.json';
+import originalGa21ExpeditionPins from '../src/shared/world-v4/space/original-ga21-expedition-pins.json';
+import originalGardenPins from '../src/shared/world-v4/space/original-garden-expedition-pins.json';
 
 /** J-A02 local entry: the ORIGINAL formal Node Presence service (same
  * version, isolated port + isolated durable guest ledger) serving the built
@@ -52,6 +57,8 @@ import {x01LandingKitPins} from '../src/shared/world-v4/space/x01-landing-kit-pi
 if (process.env.PRESENCE_PERSISTENT_GUESTS !== 'on' || process.env.PRESENCE_UNIFIED_DOMAINS !== 'on' || process.env.PRESENCE_HOST !== '127.0.0.1')
   throw Error('Explicit local unified persistent configuration required.');
 const healthMarker = v4HealthMarker(process.env);
+// Enabled only by the separate preview service running its own durable ledger.
+const isolatedPreviewGuestCookie=process.env.UW4_PREVIEW_GUEST_COOKIE==='on';
 const supplied = process.env.PRESENCE_LOCAL_WEB_DIR;
 if (!supplied) throw Error('PRESENCE_LOCAL_WEB_DIR must identify the built dist/client directory.');
 const root = await realpath(supplied);
@@ -148,10 +155,10 @@ const media: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
-  '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
+  '.bin': 'application/octet-stream', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
 const roomManifest=!preparationOnly&&modelsRoot?parseOriginalWeiyangRooms(exactPinnedJson(await readFile(resolve(modelsRoot,originalWeiyangRoomsPin.uri.slice('/models/'.length))),originalWeiyangRoomsPin.sha256,originalWeiyangRoomsPin.bytes)):undefined;
-const mountPins=[cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalHutFurnishings,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...eastCliff.pins];
+const mountPins=[townStreetscape,originalTavernStreetBanner.visual,...Object.values(originalGardenPins).flatMap(s=>Object.values(s.pins)),cosmosArtifacts.worker,cosmosArtifacts.wasm,...upperDockReceipt.docks,originalWingRackPin,originalSummitRegistration,originalHutFurnishings,originalCloudTerrace,originalCloudRegistration,...originalWeiyangRingPins,...(roomManifest?[originalWeiyangRoomsPin,...roomManifest.assets]:[]),...originalTourPackagePins,...Object.values(originalCraterStationPins),...Object.values(originalSecondShaftPins),...Object.values(originalGalleryPins),originalRiverBankPins.near.visual,originalRiverBankPins.near.pump,originalRiverBankPins.near.support,originalRiverBankPins.far.visual,originalRiverBankPins.far.support,...Object.values(originalRiverCenterPins),originalFerryPin,...originalWarriorCityPins.visual,originalWarriorCityPins.support,...originalDepthCorridorPins,...originalPalacePins.visual,originalPalacePins.support,...x01LandingKitPins,...Object.values(originalRedLandingPins),...Object.values(originalGa21ExpeditionPins).flatMap(s=>Object.values(s.pins)),...eastCliff.pins];
 const tourRoute=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,originalTourRoutePin.source)),originalTourRoutePin.sha256,originalTourRoutePin.bytes):undefined;
 // Explicit formal-candidate opt-in. Beta/legacy deployments remain unchanged.
 const tourEnabled=!preparationOnly&&process.env.UW4_ORIGINAL_TOUR==='on';
@@ -176,7 +183,8 @@ const server = await startPresence((req, res) => {
   let pathname: string;
   try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname); } catch { res.writeHead(400).end(); return; }
   if (pathname === '/healthz') {
-    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
+    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store',
+      ...(isolatedPreviewGuestCookie?{'x-uw4-guest-cookie-mode':'isolated-preview'}:{}) });
     res.end(req.method === 'HEAD' ? undefined : healthMarker);
     return;
   }
@@ -275,6 +283,7 @@ const server = await startPresence((req, res) => {
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
   secureGuestCookie: process.env.PRESENCE_SECURE_GUEST_COOKIE === 'on',
+  isolatedPreviewGuestCookie,
   // The original front line ships dormant; the operator release wakes it to
   // one-station so the real repair quest can run. Explicit `off` is a rollback.
   wakeFrontOnStart: process.env.PRESENCE_WAKE_FRONT_ON_START !== 'off',

@@ -19,7 +19,11 @@ export const defaultPresenceWorldDomains: readonly PresenceWorldDomain[] = Objec
   { id: 'west', width: 240, depth: 540, height: 655.35, origin: { east: -240, north: 0, height: -64 } },
   { id: 'summit', width: 550, depth: 459, height: 365,
     origin: { east: -800, north: 630, height: 120 }, scale: { east: 4, north: 4, height: 2 } },
-  { id: 'sky', width: 640, depth: 540, height: 150, origin: { east: -320, north: -270, height: 750 } },
+  // 4.0 extends the original sky to E448/N320. Keep the same world origin
+  // and uint16 frame, with 1.25cm east precision and unchanged north/height.
+  // Bounds are only wire limits; the mounted S policy still certifies feet.
+  { id: 'sky', width: 616, depth: 592, height: 150,
+    origin: { east: -320, north: -270, height: 750 }, scale: { east: 1.25, north: 1, height: 1 } },
   { id: 'mine', width: 210, depth: 210, height: 64, origin: { east: -180, north: 70, height: -128 } },
   { id: 'underground/mine', width: 210, depth: 210, height: 64, origin: { east: -180, north: 70, height: -128 } },
   // Surveyed from the installed R30 crystal frame; only the wire bounds,

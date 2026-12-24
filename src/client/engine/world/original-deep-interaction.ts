@@ -39,14 +39,24 @@ export function originalDeepInteraction(o:{
  certified:()=>boolean;
  cameraDirection:Point;
  requestId:()=>string;
+ /** Deliberate stock-table donation; never fall through to a different action. */
+ donateStored?:boolean;
 }):Offer|undefined{
  const {domain,pose:p,view:v}=o;
- if(!v||!p.grounded||![p.east,p.north,p.height,p.yaw].every(Number.isFinite)||!o.certified())return;
+ if(!v||!p.grounded||![p.east,p.north,p.height,p.yaw].every(Number.isFinite))return;
  const at=(s:Socket,reach=.85)=>distance(p,s.foot)<=reach&&aim(p,s.aim,2.6)&&o.mounted(s.node,s.aim);
+ const stock=domain===city?v.forge?.stock:undefined;
+ if(o.donateStored){
+  if(stock&&stock.stored>0&&at(originalForgeSockets.place)&&o.certified())
+   return {label:'E · 捐入公账 '+stock.stored+' 片',intent:{action:'material-stock',operation:'donate',requestId:o.requestId()}};
+  return;
+ }
+ if(!o.certified())return;
  if(domain===city&&v.forge){
   const f=v.forge;
   // The original material ledger requires carried shards to be stored first.
-  if((f.stock?.carried??0)>0&&at(originalForgeSockets.place))return {label:'E · 存入冰晶碎片',intent:{action:'material-stock',operation:'store',requestId:o.requestId()}};
+  if(stock&&stock.carried>0&&at(originalForgeSockets.place))
+   return {label:'E · 存入冰晶碎片 '+stock.carried+' 片',intent:{action:'material-stock',operation:'store',requestId:o.requestId()}};
   const op=currentForgeOperation(f);
   if(op&&at(originalForgeSockets[op]))return {label:'E · '+label[op],intent:{action:'forge',operation:op,expectedRevision:f.revision,socketId:'warrior-forge/'+op}};
  }

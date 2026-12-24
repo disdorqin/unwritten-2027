@@ -228,9 +228,15 @@ export function createUndergroundVaultGuardian(options: Options) {
     snapshot() {
       advance(time());
       const brokenArmour=stage===2?(['left','right'] as const).filter(p=>(armour.get(p)??0)>=armourBreakHits):[];
+      // Report actionable openings, not just the global clock. A depleted
+      // core still exists in the scene but must stop offering useless hits.
+      const window=pose==='fighting'&&stage===3?options.readCoreWindow():'neither';
+      const stone=(window==='stone'||window==='both')&&(!options.requireDualCore||stoneRemaining>0);
+      const ice=(window==='ice'||window==='both')&&(!options.requireDualCore||iceRemaining>0);
+      const coreWindow:Core=stone?(ice?'both':'stone'):(ice?'ice':'neither');
       return { pose, stage, stageRemaining, stageHealth, handCue: pose === 'rising' && handCue,
         ...(brokenArmour.length?{brokenArmour}:{}),
-        coreWindow: pose === 'fighting' && stage === 3 ? options.readCoreWindow() : 'neither',
+        coreWindow,
         warning,
         vaultDoorOpen: pose === 'yielded', coreChamberDoorOpen: false as const };
     },

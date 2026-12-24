@@ -11,6 +11,7 @@ import {
     type GraphicsDevice,
 } from 'playcanvas';
 import { CleanupScope } from './lifecycle';
+import { qualityPixelRatioCap } from '../../../tools/voxel-tavern/town-blockout/town-quality';
 
 /**
  * E01 bootstrap: single owner of the PlayCanvas Application and graphics device.
@@ -152,9 +153,10 @@ export async function bootstrap(options: BootstrapOptions): Promise<EngineHost> 
         touch: new TouchDevice(inputTarget),
     });
 
-    // Deterministic DPR: default 1; only raise on devices that hold budget.
-    // Readers can raise it explicitly and call app.resizeCanvas().
-    device.maxPixelRatio = 1;
+    // Inherit the original town's resolution policy, including its saved tier.
+    // The old fixed CSS-pixel cap blurred high-DPI screens before adaptation.
+    device.maxPixelRatio = Math.min(window.devicePixelRatio || 1, qualityPixelRatioCap());
+    diagnostics.maxPixelRatio = device.maxPixelRatio;
 
     const onResize = () => app.resizeCanvas();
     window.addEventListener('resize', onResize);

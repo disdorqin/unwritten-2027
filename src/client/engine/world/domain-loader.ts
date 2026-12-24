@@ -166,6 +166,8 @@ export interface DomainStreamRequest {
   domainFeet?: ReadonlyMap<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   protectedChunkIds?: ReadonlySet<string>;
+  /** Explicit adjoining scenery only; lower priority, never an active gameplay domain. */
+  scenicNeighbors?: ReadonlyArray<{chunkId:string;domainId:string;foot:{east:number;north:number;height?:number}}>;
   /** Prefer one already-desired scenic chunk, below all required foot coverage. */
   firstBackgroundChunkId?: string;
 }
@@ -1488,7 +1490,12 @@ export class DomainLoader {
       const {domainId,chunkId}=slot.chunk;
       const controller=slot.inFlight;
       if(!controller||controller.signal.aborted||this.preparingChunks.has(chunkId))continue;
-      if(request.activeDomains&&!request.activeDomains.has(domainId)){controller.abort();continue;}
+      if(request.activeDomains&&!request.activeDomains.has(domainId)){
+        const neighbor=request.scenicNeighbors?.find(n=>n.domainId===domainId&&n.chunkId===chunkId);
+        const p=neighbor&&this.deps.planner.observeChunk(domainId,chunkId,neighbor.foot);
+        if(!p||p.tier==='unloaded')controller.abort();
+        continue;
+      }
       if(request.protectedChunkIds?.has(chunkId))continue;
       const wanted=(at:Parameters<ChunkStreamPlanner['observeChunk']>[2])=>{
         const plan=this.deps.planner.observeChunk(domainId,chunkId,at);
@@ -1526,6 +1533,18 @@ export class DomainLoader {
       }
     }
 
+    // Explicit neighbor scenery is a low-priority speculative residency only.
+    // It uses the same exact V/S slots (no duplicate renders), and the
+    // authority/physics domain set remains unchanged.
+    const scenicIds=new Set<string>();
+    for(const n of request.scenicNeighbors??[]){
+      const slot=this.slots.get(n.chunkId);
+      if(!slot||slot.chunk.domainId!==n.domainId||activeDomains.has(n.domainId)||desired.has(n.chunkId))continue;
+      const p=this.deps.planner.observeChunk(n.domainId,n.chunkId,n.foot);
+      if(!p||p.tier==='unloaded')continue;
+      desired.set(n.chunkId,p);scenicIds.add(n.chunkId);
+    }
+
     // Current and predicted positions are observations of one desired state.
     // Merge first, then update planner hysteresis exactly once per chunk.
     for (const plan of desired.values()) {
@@ -1545,7 +1564,7 @@ export class DomainLoader {
         && (at.height === undefined || (at.height >= slot.chunk.bounds.min[2] && at.height <= slot.chunk.bounds.max[2]))) {
         protectedIds.add(slot.chunk.chunkId);
       }
-      if (!activeDomains.has(slot.chunk.domainId) && !this.preparingChunks.has(slot.chunk.chunkId)) slot.inFlight?.abort();
+      if (!activeDomains.has(slot.chunk.domainId) && !scenicIds.has(slot.chunk.chunkId) && !this.preparingChunks.has(slot.chunk.chunkId)) slot.inFlight?.abort();
     }
 
     const spatialPriority = new Map<string,number>();
@@ -1563,7 +1582,12 @@ export class DomainLoader {
     // Current coverage and local room hints precede predicted work. A small
     // finite number of independent chunk transactions may run together; each
     // still stages V/S off-scene and atomically swaps on its own success.
-    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!this.deps.requireCompleteChunks?.has(a.chunkId))-Number(!this.deps.requireCompleteChunks?.has(b.chunkId)) || Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || Number(!!this.slots.get(a.chunkId)?.visualVariants)-Number(!!this.slots.get(b.chunkId)?.visualVariants) || a.distance-b.distance;
+    // A visible adjoining seam is nearer than distant current scenery,
+    // but never outranks required/grounded current geometry or blocks its
+    // foreground transaction. Its budget still remains speculative.
+    const required=(p:ResidencyPlan)=>!!this.deps.requireCompleteChunks?.has(p.chunkId)&&!scenicIds.has(p.chunkId);
+    const predictionRank=(p:ResidencyPlan)=>Number(predictedOnly(p.chunkId)&&!scenicIds.has(p.chunkId));
+    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!required(a))-Number(!required(b)) || Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || predictionRank(a)-predictionRank(b) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || Number(!!this.slots.get(a.chunkId)?.visualVariants)-Number(!!this.slots.get(b.chunkId)?.visualVariants) || a.distance-b.distance;
     // Mobile moves only the visual middle→far boundary; residency, near detail,
     // collision, actor simulation, and traversal protection remain canonical.
     const visualLod=(p:ResidencyPlan)=>{
@@ -1618,13 +1642,13 @@ export class DomainLoader {
       // Foreground/current-foot coverage remains synchronous for callers that
       // need a certified report. Adjacent/predicted/distant mounts keep their
       // own atomic transaction in flight and cannot extend the birth gate.
-      const foreground=tasks.filter(([mount])=>protectedIds.has(mount.chunkId)||this.deps.requireCompleteChunks?.has(mount.chunkId));
+      const foreground=tasks.filter(([mount])=>!scenicIds.has(mount.chunkId)&&(protectedIds.has(mount.chunkId)||this.deps.requireCompleteChunks?.has(mount.chunkId)));
       const awaited=this.backgroundNonProtectedMounts?foreground:tasks;
       for(const [mount,task] of tasks)if(!awaited.some(([required])=>required.chunkId===mount.chunkId))void task.catch(()=>{});
       await Promise.all(awaited.map(([,task])=>task));
     } else if(!retired) {
       const evict = [...this.slots.values()].find((slot) =>
-        (!activeDomains.has(slot.chunk.domainId) || !desired.has(slot.chunk.chunkId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')
+        (!activeDomains.has(slot.chunk.domainId)&&!scenicIds.has(slot.chunk.chunkId) || !desired.has(slot.chunk.chunkId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')
         && slot.mounted && !protectedIds.has(slot.chunk.chunkId));
       if (evict) this.unmountChunk(evict.chunk.chunkId);
     }

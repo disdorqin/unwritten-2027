@@ -1,9 +1,9 @@
 import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial,DoubleSide} from 'three';
-import type {HikingFoot,HikingSurface} from './town-a32-summit-hiking';
+import type {HikingPoint,HikingSurface} from './town-a32-summit-hiking';
 /** Trail paint is only a wayfinding layer, never a floor/collider. Each
  * small chevron is seated on the same final support the walking probe reads.
  * Skip paint where the footprint is not clear, rather than drawing a bridge. */
-export function mountHikingGuides(host:HikingSurface,path:readonly HikingFoot[]){
+export function mountHikingGuides(host:HikingSurface,path:readonly HikingPoint[]){
  const group=new Group();group.name='a32-certified-hiking-guides';
  const mat=new MeshStandardMaterial({color:'#efbc6a',emissive:'#89521e',emissiveIntensity:.30,roughness:.9,side:DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
  const chunks=new Map<string,number[]>();let markers=0,skipped=0,carry=0,metres=0;

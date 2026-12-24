@@ -63,7 +63,7 @@ test('D-A01 two real clients WS/POLL: v1 world mapping, accepted commit, roster 
   const arrived=await go;assert.equal(arrived.kind,'accepted');assert.equal(a.client.currentDomain,'sky');assert.equal(a.client.domainRevisionValue,1);
   assert.equal(a.client.remoteActors().length,0);
   await until(()=>b.client.remoteActors().length===0?true:undefined);
-  await delay(250);sample(a,sky);const out=a.sent.at(-1)!;assert.equal(out.length,12);assert.equal(out.readUInt16LE(2),Math.round((sky.east+320)*100));assert.equal(out.readUInt16LE(4),Math.round((sky.north+270)*100));assert.equal(out.readUInt16LE(6),Math.round((sky.height-750)*100));
+  await delay(250);sample(a,sky);const out=a.sent.at(-1)!;assert.equal(out.length,12);assert.equal(out.readUInt16LE(2),Math.round((sky.east+320)/1.25*100));assert.equal(out.readUInt16LE(4),Math.round((sky.north+270)*100));assert.equal(out.readUInt16LE(6),Math.round((sky.height-750)*100));
   const n=a.sent.length;sample(a,{...sky,east:-900});assert.equal(a.sent.length,n,'out-of-frame is rejected, not clamped');
   await delay(250);sample(a,sky);sample(b,town);assert.equal((await b.client.requestWorldDomainTransfer('sky')).kind,'accepted');
   sample(b,sky);sample(a,sky);

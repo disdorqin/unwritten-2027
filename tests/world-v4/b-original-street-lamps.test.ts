@@ -76,6 +76,7 @@ test('real PlayCanvas null device: grouped fixtures, three-lamp cap, stable upda
   assert.equal(lamps.stats().version,st.version,'resident lamps must not rebuild at each scenery tick');
   assert.deepEqual(new Set(device.buffers),live);
   lamps.update({epochMs:1,night:{phase:'night-window'}},true,.25);assert.equal(lamps.stats().lightPool,3);
+  for(const l of app.root.findComponents('light'))if(l.entity.name.startsWith('original-street-light-pool:'))assert.equal(l.intensity,62/16,'source inverse-square calibration');
   const glow=app.root.findByName('original-street-glows') as Entity;assert(glow.render);
   const mat=glow.render!.meshInstances[0]!.material as StandardMaterial;assert.equal(mat.opacity,.85);
   lamps.update({epochMs:1,night:{phase:'day'}},true,.25);assert.equal(lamps.stats().lightPool,0);assert.equal(mat.opacity,.18);
