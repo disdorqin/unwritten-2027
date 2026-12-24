@@ -36,10 +36,11 @@ export function composeD09ExpeditionGeometry(v:D09ExpeditionVerified,h:D09Verifi
 }
 type Host=Readonly<{mounted:()=>boolean;context:(id:string)=>D07Contact|undefined;now:()=>number;bodies:()=>readonly D07Body[];
  sealedCanonical:(id:string,revision:number)=>Receipt|undefined;sealedService:(c:D07Contact)=>Receipt|undefined;
- originalDockAllowed:(c:D07Contact)=>boolean;yaw:(id:string)=>number|undefined}>;
+ originalDockAllowed:(c:D07Contact)=>boolean;durableReturnFoot?:(id:string)=>Readonly<{domain:string;revision:number;foot?:Foot}>|undefined;yaw:(id:string)=>number|undefined}>;
 export function createMountedD09ExpeditionCandidate(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,service:Geometry,host:Host){
  let r:ReturnType<typeof createD09HatchCandidate>;
  const geometry=composeD09ExpeditionGeometry(v,h,s,service,()=>r?.snapshot('expedition')?.step??0);
+ const plane=d09HatchPose('expedition',0).leaf.position[1];
  const atHatch=(c:D07Contact)=>{
   const y=host.yaw(c.principal);if(y===undefined||!geometry.stand(c.foot))return false;
   const near=(p:readonly number[],yaw:number)=>Math.hypot(c.foot.east-p[0]!,c.foot.north-p[1]!)<=.45&&Math.cos(y-yaw)>=Math.cos(.45);
@@ -48,15 +49,23 @@ export function createMountedD09ExpeditionCandidate(v:D09ExpeditionVerified,h:D0
  r=createD09HatchCandidate(h,{mounted:ship=>ship==='expedition'&&host.mounted(),
   context:host.context,now:host.now,bodies:host.bodies,sealedD07:host.sealedCanonical,serviceSealed:(id,rev)=>{const c=host.context(id);return c?.revision===rev?host.sealedService(c):undefined;},
   dockAllowed:(c,ship)=>ship==='expedition'&&host.originalDockAllowed(c)&&geometry.stand(c.foot)!=null,
-  atOriginalHatch:(c,ship)=>ship==='expedition'&&atHatch(c)});
- const plane=d09HatchPose('expedition',0).leaf.position[1];
+  atOriginalHatch:(c,ship)=>ship==='expedition'&&atHatch(c),
+  durableReturnAllowed:(c,ship)=>{
+   if(ship!=='expedition'||!host.originalDockAllowed(c)||c.foot.north<plane+.28||
+      Math.hypot(c.foot.east-v.inside[0],c.foot.north-v.inside[1])>.45)return false;
+   const saved=host.durableReturnFoot?.(c.principal);
+   // This is a server-owned, same-principal durable checkpoint. The actual
+   // previously accepted foot must have cleared the hatch on its inside.
+   return !!saved?.foot&&saved.domain===c.domain&&saved.revision===c.revision&&saved.foot.north>=plane+.28&&
+     d09ExpeditionRegion(v,saved.foot)&&!!geometry.stand(saved.foot);
+  }});
  // A physically open public leaf does not authorize another visitor.
  // The current mounted motion host must call this before accepting a foot
  // across the exact leaf plane, in addition to ordinary support.
  function permitsStep(id:string,revision:number,from:Foot,to:Foot){
   if(Math.abs(from.east-274)>.8&&Math.abs(to.east-274)>.8)return true;
   const crossed=from.north<=plane&&to.north>plane||from.north>=plane&&to.north<plane;
-  return !crossed||r.canTraverse(id,revision,'expedition');
+  return !crossed||r.canTraverse(id,revision,'expedition',to.north>from.north?'in':'out');
  }
  function packet(id:string,revision:number){
   const c=host.context(id),s=r.snapshot('expedition');if(!host.mounted()||!c||c.revision!==revision||!s)return;

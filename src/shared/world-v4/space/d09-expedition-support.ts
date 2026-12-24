@@ -5,12 +5,15 @@ import {d07ServiceRawFloor,type D07ServiceVerified} from './d07-service-route-su
 import {d09HatchBlocks,type D09Verified} from './d09-hatch-geometry.js';
 import type {D07Body} from './d07-joint-geometry.js';
 type Vec=readonly [number,number,number];
+type SillFace=readonly [Vec,Vec,Vec];
+// Original cockpit-body source mesh plane; not an added or relocated collider.
+const sillPlane=447.43995904922485;
 type Pin=Readonly<{uri?:string;path?:string;bytes:number;sha256:string}>;
 type MeshPin=Pin&Readonly<{vertices:number;triangles:number;sourceTriangles:number;sourceSha256:string}>;
 type Placement=Readonly<{group:string;instanceId:string;assetId:string;transform:{position:Vec;rotation:readonly [number,number,number,number];scale:Vec};visual:Pin;mesh:MeshPin|null;support:boolean;dynamic:boolean}>;
 export const d09ExpeditionPin={path:'assets-source/world-v4/space/d09-native-expedition/manifest.json',bytes:35748,sha256:'9cb126ff6beca0ae7e38479832a918ebff23b8cc095a4eaed3e50a0b05ac3bc2'} as const;
 const brand:unique symbol=Symbol('exact D09 expedition source');
-export type D09ExpeditionVerified=Readonly<{[brand]:true;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>}>;
+export type D09ExpeditionVerified=Readonly<{[brand]:true;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>;sillFaces:readonly SillFace[]}>;
 const vec=(a:unknown):a is Vec=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
 const hash=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export async function readVerifiedD09Expedition(read:(name:string)=>Promise<ArrayBuffer>):Promise<D09ExpeditionVerified>{
@@ -28,7 +31,7 @@ export async function readVerifiedD09Expedition(read:(name:string)=>Promise<Arra
   for(const x of [...(j.images??[]),...(j.buffers??[])])if(x.uri){const u=new URL(x.uri,'https://source.invalid'+p.uri),r=u.origin==='https://source.invalid'&&!u.search&&!u.hash&&resources.find(x=>x.uri===u.pathname);if(!r)throw Error('D09 unverified GLB dependency');deps.set(r.uri!,r);}
   visualDependencies.set(p.uri,[...deps.values()]);
  }));
- const surfaces:SupportSurfaceProvider[]=[],obstacles:SupportSurfaceProvider[]=[];
+ const surfaces:SupportSurfaceProvider[]=[],obstacles:SupportSurfaceProvider[]=[],sillFaces:SillFace[]=[];
  for(const p of placements){
   if(!p.mesh)continue;
   const r=json(await pin(p.mesh));
@@ -37,6 +40,15 @@ export async function readVerifiedD09Expedition(read:(name:string)=>Promise<Arra
   const vertices=r.vertices as Vec[],triangles=r.triangles as [number,number,number][];
   if(!vertices.every(vec)||triangles.some(t=>t.length!==3||t.some(i=>!Number.isSafeInteger(i)||i<0||i>=vertices.length)))throw Error('D09 mesh indices');
   if(!triangles.length)continue;
+  // The original cockpit has a narrow, zero-thickness low sill. Preserve
+  // EVERY original triangle in the obstacle index. Its actual top edge
+  // can also support a bounded step when the full disk has a genuine floor.
+  if(p.instanceId==='port-expedition-cabin-12'){
+   for(const t of triangles){const face=t.map(i=>vertices[i]!) as unknown as SillFace;
+    if(face.every(x=>Math.abs(x[1]-sillPlane)<1e-8)&&Math.min(...face.map(x=>x[0]))<=274.95&&Math.max(...face.map(x=>x[0]))>=273.05)sillFaces.push(face);
+   }
+   if(sillFaces.length!==74||sillFaces.some(f=>f.some(q=>q[2]<-6.22||q[2]>-5.5)))throw Error('D09 original sill exact source mismatch');
+  }
   const common={domainId:'weiyang-hub',vertices,triangles};
   obstacles.push(createTriangleObstacleProvider({...common,id:p.instanceId+':obstacles'}));
   if(p.support){
@@ -49,7 +61,7 @@ export async function readVerifiedD09Expedition(read:(name:string)=>Promise<Arra
    if(floor.length)surfaces.push(createTriangleSurfaceProvider({...common,triangles:floor,id:p.instanceId+':floor'}));
   }
  }
- return {[brand]:true,placements,resources,meshPins,route:m.routeENH,approach:m.approachENH,inside:m.insideENH,surfaces,obstacles,visualDependencies};
+ return {[brand]:true,placements,resources,meshPins,route:m.routeENH,approach:m.approachENH,inside:m.insideENH,surfaces,obstacles,visualDependencies,sillFaces};
 }
 function routeDistance(v:D09ExpeditionVerified,e:number,n:number){
  let d=Infinity;for(let i=1;i<v.route.length;i++){const a=v.route[i-1]!,b=v.route[i]!,dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*dx+(n-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(e-a[0]-t*dx,n-a[1]-t*dy));}return d;
@@ -58,6 +70,21 @@ export function d09ExpeditionRegion(v:D09ExpeditionVerified,p:{east:number;north
  return !!v?.[brand]&&[p.east,p.north,p.height].every(Number.isFinite)&&p.height>=-6.22&&p.height<=-5.75&&p.north>=421.7&&p.east>=255.7&&p.east<=275.5&&p.north<=449;
 }
 const rim=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)] as const);
+// Exact maximum of a vertical triangle clipped by a disk. On this reviewed
+// plane the disk becomes an E interval; extrema occur at vertices or edge
+// intersections. Thus no ray sparsity, clearance magic or synthetic floor.
+export function d09ExpeditionSillContact(v:D09ExpeditionVerified,e:number,n:number,radius:number){
+ if(!v?.[brand]||![e,n,radius].every(Number.isFinite)||radius<.28||radius>.5)return undefined;
+ const d=Math.abs(n-sillPlane);if(d>radius)return undefined;
+ const reach=Math.sqrt(Math.max(0,radius*radius-d*d)),lo=e-reach,hi=e+reach;
+ let top=-Infinity;
+ for(const f of v.sillFaces)for(let i=0;i<3;i++){
+  const a=f[i]!,b=f[(i+1)%3]!;
+  if(a[0]>=lo&&a[0]<=hi)top=Math.max(top,a[2]);
+  for(const x of [lo,hi])if((a[0]-x)*(b[0]-x)<0)top=Math.max(top,a[2]+(b[2]-a[2])*(x-a[0])/(b[0]-a[0]));
+ }
+ return Number.isFinite(top)?top:undefined;
+}
 export function d09ExpeditionFloor(v:D09ExpeditionVerified,service:D07ServiceVerified,e:number,n:number,standH:number,maxStep:number,radius:number){
  if(!d09ExpeditionRegion(v,{east:e,north:n,height:standH}))return undefined;
  if(radius<.28||radius>.5||routeDistance(v,e,n)>.45)return null;
@@ -73,6 +100,15 @@ export function d09ExpeditionFloor(v:D09ExpeditionVerified,service:D07ServiceVer
  // centre reaches the edge; otherwise the .068m authored riser blocks it.
  // Never use the rim to bridge a missing centre/rim or an unsafe step.
  for(const r of [.25,.5,.75])for(const [x,y] of rim){const p=raw(e+x*radius*r,n+y*radius*r);if(p!==undefined&&Math.abs(p-h)<=.20&&Math.abs(p-standH)<=maxStep+1e-6)top=Math.max(top,p);}
+ // A physical low threshold is a legal step only over its real edge and
+ // within the unchanged step-height cap. A higher part of the same mesh
+ // is still blocked. Full underlying support above was required first;
+ // every obstacle triangle is checked again at the resulting actual height.
+ const sill=d09ExpeditionSillContact(v,e,n,radius);
+ if(sill!==undefined&&sill>top){
+  if(sill-top>Math.min(.22,maxStep)+1e-6||sill-standH>Math.min(.22,maxStep)+1e-6||sill>-5.75)return null;
+  top=sill;
+ }
  return top;
 }
 export function d09ExpeditionBodyBlocked(v:D09ExpeditionVerified,hatch:D09Verified,step:number,b:D07Body){
