@@ -5,7 +5,9 @@ import assert from 'node:assert/strict';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 const scratch=process.env.DEVSPACE_MANAGED_TEMP;
 assert(scratch&&resolve(process.argv[2]!).startsWith(resolve(scratch)+sep),'isolated ledger required');
-const ledger=createAnonymousGuestLedger(resolve(process.argv[2]!),{secureCookie:false});
+// Explicit test-only selection matching the target host's cookie namespace.
+const preview=process.argv.includes('--preview-cookie');
+const ledger=createAnonymousGuestLedger(resolve(process.argv[2]!),{secureCookie:preview,previewCookie:preview});
 const server=createServer((req,res)=>ledger.respond(req,res));
 try{
  await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));

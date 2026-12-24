@@ -1,18 +1,20 @@
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {sampleSkyColdWeather} from '../../src/client/engine/world/sky-cold-weather';
 import {townNightWeatherAt} from '../../src/shared/town-night-weather-cycle';
 test('ordinary Host restores original sky guest and walks actual dorm route in both directions',async({page,context})=>{
  const neighborhood=process.env.UW4_SKY_NEIGHBOURHOOD_FIXTURE==='1';
  test.setTimeout(neighborhood?190000:120000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
- const cookie=process.env.UW4_SKY_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_guest_v1=/);
- await context.addCookies([{name:'unwritten_guest_v1',value:cookie.split('=')[1]!,url:process.env.JA02_BASE_URL!,httpOnly:true,sameSite:'Lax'}]);
+ const cookie=process.env.UW4_SKY_TEST_COOKIE!;expect(cookie).toMatch(/^unwritten_(?:v4_preview_)?guest_v1=/);
+ const [name,value]=cookie.split('=');const url=new URL(process.env.JA02_BASE_URL!);expect(url.hostname).toBe('127.0.0.1');
+ await context.addCookies([{name:name!,value:value!,domain:url.hostname,path:'/',httpOnly:true,secure:name==='unwritten_v4_preview_guest_v1',sameSite:'Strict'}]);
  const eastLink=process.env.UW4_SKY_EAST_FIXTURE==='1',annex=process.env.UW4_SKY_ANNEX_FIXTURE==='1';
  const result:any={legs:[],errors:[],http:[],mode:neighborhood?'closed-neighborhood-from-verified-residential-apron':annex?'annex-connector-from-proven-apron':eastLink?'east-bridge-from-isolated-checkpoint':'original-dorm'};
  page.on('pageerror',e=>result.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))result.http.push(r.status()+' '+r.url())});
- const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, annexPieces:['original-sky-annex-west-link-r1','original-sky-annex-receiving-floor-r1'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0})), eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose;return {pose:{...p},domain:s.presence.currentDomain,rev:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,ready:s.loader.hasTraversableChunkAt('sky',p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,owner:s.loader.getSlot('original-sky-core-r1')?.state,support:s.support.diagnostics,log:s.log,restoredFoot:s.presence.restoredWorldFoot,sky:{coldFrost:Number((document.getElementById('sky-frost') as HTMLElement)?.style.opacity||0),snowEnabled:s.host.app.root.findByName('original-town-falling-snow')?.enabled===true,weather:s.presence.townEnvironment?.weather,clock:s.presence.townEnvironment?.epochMs,dawn:s.presence.townEnvironment?.dawnEpoch,scope:s.loader.getSpatialScopeAt('sky',p.east,p.north,p.height),ready:s.worldGroundReady,roof:s.support.bodyBlocked({east:p.east,north:p.north,radius:.08,standH:p.height+1.81,bodyHeight:Math.max(.1,900-p.height-1.81),domainId:'sky'}),clear:['r','g','b'].map(k=>Math.round(255*s.camera.camera.clearColor[k])),fog:[s.host.app.scene.fog.start,s.host.app.scene.fog.end]}, annexPieces:['original-sky-annex-west-link-r1','original-sky-annex-receiving-floor-r1'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0})), eastPieces:['core-link-r3-0--1-0','main-island-r2-1--1-0'].map(id=>({id,state:s.loader.getSlot(id)?.state,render:s.loader.getSlot(id)?.mounted?.roots.flatMap((r:any)=>r.findComponents('render')).length??0}))};});
  const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
  async function walk(e:number,n:number){
   for(let k=0;k<25;k++){
@@ -98,10 +100,17 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    await expect.poll(async()=>((await read())?.eastPieces??[]).filter((p:any)=>p.state==='mounted'&&p.render>0).length,{timeout:22000}).toBe(2);
    await walk(58,-5);
    result.atmosphere=(await read())!.sky;
-   const [r,g,b]=result.atmosphere.clear;
-   const source=townNightWeatherAt(result.atmosphere.clock,result.atmosphere.dawn);
-   expect(result.atmosphere.fog).toEqual([360,1300]);
-   expect((r<<16)|(g<<8)|b).toBe(source.skyColor);
+   const skyFoot=(await read())!;
+   const a=skyFoot.sky,source=townNightWeatherAt(a.clock,a.dawn);
+   const expected=sampleSkyColdWeather({weather:a.weather,epochMs:a.clock,dawnEpoch:a.dawn},'sky',skyFoot.pose,a.ready&&skyFoot.owner==='mounted'&&!!a.scope,a.scope?.roomId,()=>!a.roof);
+   await expect.poll(async()=>{const v=(await read())!.sky;
+    return Math.abs(v.fog[0]-(expected?.fogNear??360))<2&&Math.abs(v.fog[1]-(expected?.fogFar??1300))<2&&Math.abs(v.coldFrost-(expected?.frost??0))<.001;
+   },{timeout:5000}).toBe(true);
+   result.atmosphere=(await read())!.sky;
+   const [r,g,b]=result.atmosphere.clear,color=expected?.skyColor??source.skyColor;
+   expect(Math.abs(r-(color>>16&255))).toBeLessThanOrEqual(2);
+   expect(Math.abs(g-(color>>8&255))).toBeLessThanOrEqual(2);
+   expect(Math.abs(b-(color&255))).toBeLessThanOrEqual(2);
    await page.screenshot({path:resolve(dir,'sky-east-authored-bridge.png')});
    for(const e of [69,82,94,98])await walk(e,-5);
    result.east=await read();
@@ -124,8 +133,15 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
    expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
    return;
   }
+  // This is an isolated recovered fixture, not a natural arrival. Verify
+  // actual GPU draw enablement and frost on the ordinary outdoor approach.
+  await expect.poll(async()=>{const v=await read();return (v?.sky?.coldFrost??0)>0&&v?.sky?.snowEnabled===true;},{timeout:30000}).toBe(true);
+  result.coldOpen=await read();await page.screenshot({path:resolve(dir,'sky-open-weather-diagnostic.png')});
   const policy=JSON.parse(await readFile('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json','utf8'));
   for(const [e,,z] of [...policy.dormRoute.slice(1),...policy.dormRoute.slice(0,-1).reverse()])await walk(e,-z);
+  const indoors=result.legs.filter((x:any)=>x.pose.east<=-20&&x.pose.east>=-36&&x.pose.north<=-7&&x.pose.north>=-19);
+  expect(indoors.length).toBeGreaterThan(0);expect(indoors.every((x:any)=>x.sky.coldFrost===0&&!x.sky.snowEnabled)).toBe(true);
+  result.indoorSky=indoors.at(-1);
   result.end=await read();expect(result.end.rev).toBe(1);expect(result.end.id).toBe(result.start.id);expect(result.end.blocked).toBe(result.start.blocked);
   expect(Math.hypot(result.end.pose.east+13,result.end.pose.north+12)).toBeLessThan(.15);
   expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
