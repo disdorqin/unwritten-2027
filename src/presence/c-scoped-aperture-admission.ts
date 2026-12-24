@@ -42,7 +42,7 @@ export function scopedApertureOwnerReadiness(s:ScopedApertureSource,o:CScopedMou
  if(o.routeOnlyFence!==true)return {ready:false,reason:'reviewed-route-fence-missing'};
  return {ready:true,owner:o};
 }
-type Host=Readonly<{
+export type CScopedApertureHost=Readonly<{
  // Every port is a server-owned read/CAS over authenticated guest contact,
  // original arrival authority, exact mounted geometry and durable ledger.
  readOwner():CScopedMountedOwner|undefined;
@@ -75,7 +75,7 @@ function reviewedProgress(source:ScopedApertureSource,p:CScopedFoot){
 /** Scope is a temporary physical route, not a portal or inventory grant.
  * No live caller may use a source-only review as mount readiness. Retirement
  * must wait for durable entry receipts, including disconnected visitors. */
-export function createScopedApertureAdmission(source:ScopedApertureSource,host:Host){
+export function createScopedApertureAdmission(source:ScopedApertureSource,host:CScopedApertureHost){
  if(!isScopedApertureSource(source))throw Error('verified C source required');
  function current(id:string,now:number){
   if(!idOk(id)||!Number.isFinite(now))return;
