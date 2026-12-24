@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "entryAllowed": false,
+  "authority": "none",
+  "rows": [
+    {
+      "group": "river",
+      "apertureEnvelopeSha256": "fc13187fdad490dea1ca86260e6d9eed7b44e6287ad7a23035ae2c3898731eca",
+      "oldSourceSupportSha256": "43ed33d498e399db645163392457dae9c17d8e442da57844b23f59f19257d4d7",
+      "original": {
+        "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+        "bytes": 89404,
+        "sha256": "c74da8389c8129fdf9978d824dab11f7ed64c02d30eb2bbed3b2a32a219c4672",
+        "kind": "V"
+      },
+      "open": {
+        "uri": "/models/world-v4/legacy/original-c-native-aperture-r1/river-open.glb",
+        "bytes": 137172,
+        "sha256": "827c9d87e410592f46d59631b776b5251a29c8e91cad03c9c7a5dfd3f173fe07"
+      },
+      "originalBinSha256": "7255deceeeee1e988771b51aef64f93e461ae875ac0cb059ad7310f45c3de802",
+      "removedInstanceRecords": 18,
+      "retainedInstanceRecords": 1441,
+      "removed": [
+        {
+          "sourceId": "bypass-east/wall/6523",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 834,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6524",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 835,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6525",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 836,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6526",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 837,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6530",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 841,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6531",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 842,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6532",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 843,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6533",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 844,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6537",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 848,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6538",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 849,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6539",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 850,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "bypass-east/wall/6540",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 1,
+          "instance": 851,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "second-mine/dry-bypass/east-post/138.5",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 10,
+          "instance": 28,
+          "mesh": 9,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "second-mine/dry-bypass/east-rail/138.5",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 10,
+          "instance": 29,
+          "mesh": 9,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "second-mine/dry-bypass/east-post/140",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 10,
+          "instance": 32,
+          "mesh": 9,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "second-mine/dry-bypass/east-rail/140",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 10,
+          "instance": 33,
+          "mesh": 9,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "second-mine/dry-bypass/east-post/141.5",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 10,
+          "instance": 36,
+          "mesh": 9,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "second-mine/dry-bypass/east-rail/141.5",
+          "uri": "/models/world-v4/legacy/original-river-center-r1/shell.glb",
+          "node": 10,
+          "instance": 37,
+          "mesh": 9,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        }
+      ],
+      "retainedSourceSelectors": []
+    },
+    {
+      "group": "city",
+      "apertureEnvelopeSha256": "ec81d971823e351c85f37d0b9a059a5defb257e5b158c991c99f083e166dd253",
+      "oldSourceSupportSha256": "e62adc45e273d4ebff91da7570dc24467f6ffe2c28c72fcbb82481b470b0b525",
+      "original": {
+        "id": "2",
+        "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+        "bytes": 187832,
+        "sha256": "a6dc759274fde1b7831c78f9b01b6806c14d4244f86fc0ceb723b1964068f96c",
+        "kind": "V"
+      },
+      "open": {
+        "uri": "/models/world-v4/legacy/original-c-native-aperture-r1/city-open.glb",
+        "bytes": 223196,
+        "sha256": "73637db19b392fe33030ea06304eb5b2294a7c78230ebb8bbd9d5a1ac67a58df"
+      },
+      "originalBinSha256": "b64741c83e547cde9489c1d8b04d5abadfd2d2cbf5b98f62c1ad4f8ed81095c8",
+      "removedInstanceRecords": 6,
+      "retainedInstanceRecords": 3366,
+      "removed": [
+        {
+          "sourceId": "cave-wall/1/75/0",
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+          "node": 1,
+          "instance": 456,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "cave-wall/1/79/1",
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+          "node": 1,
+          "instance": 460,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "cave-wall/1/75/1",
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+          "node": 2,
+          "instance": 269,
+          "mesh": 1,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "cave-wall/1/77/0",
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+          "node": 2,
+          "instance": 281,
+          "mesh": 1,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "cave-wall/1/77/1",
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+          "node": 2,
+          "instance": 282,
+          "mesh": 1,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        },
+        {
+          "sourceId": "cave-wall/1/79/0",
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/2.glb",
+          "node": 2,
+          "instance": 293,
+          "mesh": 1,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        }
+      ],
+      "retainedSourceSelectors": [
+        {
+          "sourceId": null,
+          "uri": "/models/world-v4/legacy/original-warrior-city-r1/span.glb",
+          "node": 1,
+          "instance": 0,
+          "mesh": 0,
+          "matrixMaxDelta": 0,
+          "triangles": 12,
+          "triangleHashMatch": true
+        }
+      ]
+    }
+  ],
+  "scope": "Exact original native V selector removals; candidate jamb owns approved fragments. Original S and runtime owner transaction still required."
+}

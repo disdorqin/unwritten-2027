@@ -133,3 +133,5 @@ public/models/world-v4/legacy/original-ice-palace-core-r1/*.json text eol=lf
 src/shared/original-ice-palace-core-pin.json text eol=lf
 public/models/world-v4/legacy/original-tavern-street-banner-r1.gltf text eol=lf
 src/shared/original-ice-palace-puzzle-pin.json text eol=lf
+
+/src/shared/original-c-native-aperture-variants.json text eol=lf
