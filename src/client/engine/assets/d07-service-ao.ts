@@ -19,3 +19,11 @@ export function exactD07ServiceAOClosure(pins:readonly VerifiedVisualPin[]|undef
 export function d07ServiceAtomicMountLimit(assetId:string,pins:readonly VerifiedVisualPin[]|undefined){
  return (assetId.startsWith('d07-service:')||assetId.startsWith('d09-expedition:'))&&exactD07ServiceAOClosure(pins)?(assetId.startsWith('d09-expedition:')&&pins?.some(p=>p.uri===uri+'cockpit-body.glb')?128:96)*1024*1024:80*1024*1024;
 }
+
+/** On the D09 mobile visual tier, a known oversized decoded clone is not
+ * queued forever. The scene still uses the exact original V/S ownership,
+ * and the host may retreat from its still-certified D07 port. */
+export function d09MobileAtomicMountLimit(assetId:string,pins:readonly VerifiedVisualPin[]|undefined,mobile:boolean){
+ const original=d07ServiceAtomicMountLimit(assetId,pins);
+ return mobile&&assetId.startsWith('d09-expedition:')?Math.min(original,96*1024*1024):original;
+}

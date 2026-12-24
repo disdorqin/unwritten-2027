@@ -1,6 +1,6 @@
 /** Exact near-only expedition source, extracted conservatively around the
  * reviewed original route, never a dock grant. */
-import {createTriangleSurfaceProvider,createTriangleObstacleProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
+import {beginTriangleSurfaceProvider,beginTriangleObstacleProvider,createTriangleSurfaceProvider,createTriangleObstacleProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
 import {d07ServiceRawFloor,type D07ServiceVerified} from './d07-service-route-support.js';
 import {d09HatchBlocks,d09HatchPose,d09Ships,type D09Ship,type D09Verified} from './d09-hatch-geometry.js';
 import type {D07Body} from './d07-joint-geometry.js';
@@ -23,10 +23,11 @@ const brand:unique symbol=Symbol('exact D09 near-ship source');
 export type D09ExpeditionVerified=Readonly<{[brand]:true;ship:D09Ship;centerE:number;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>;sillFaces:readonly SillFace[]}>;
 const vec=(a:unknown):a is Vec=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
 const hash=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
-export async function readVerifiedD09Expedition(read:(name:string)=>Promise<ArrayBuffer>):Promise<D09ExpeditionVerified>{
- return readVerifiedD09Ship('expedition',read);
+export type D09ExpeditionReadOptions=Readonly<{yieldControl?:()=>Promise<void>}>;
+export async function readVerifiedD09Expedition(read:(name:string)=>Promise<ArrayBuffer>,options:D09ExpeditionReadOptions={}):Promise<D09ExpeditionVerified>{
+ return readVerifiedD09Ship('expedition',read,options);
 }
-export async function readVerifiedD09Ship(ship:D09Ship,read:(name:string)=>Promise<ArrayBuffer>):Promise<D09ExpeditionVerified>{
+export async function readVerifiedD09Ship(ship:D09Ship,read:(name:string)=>Promise<ArrayBuffer>,options:D09ExpeditionReadOptions={}):Promise<D09ExpeditionVerified>{
  if(!d09Ships.includes(ship))throw Error('unknown D09 ship');
  const pin=async(p:Pin)=>{const b=await read(p.path??p.uri!);if(b.byteLength!==p.bytes||await hash(b)!==p.sha256)throw Error('D09 expedition exact pin mismatch '+(p.path??p.uri));return b;};
  const json=(b:ArrayBuffer)=>JSON.parse(new TextDecoder().decode(b));
@@ -39,13 +40,25 @@ export async function readVerifiedD09Ship(ship:D09Ship,read:(name:string)=>Promi
    m.placements.some((p:Placement)=>!(p.instanceId.startsWith('port-'+ship+'-')||p.instanceId==='port-dock-'+ship||p.instanceId==='d09-'+ship+'-mount')))throw Error('D09 selected original ship identity mismatch '+ship);
  const placements=m.placements as Placement[],resources=m.resources as Pin[],meshPins=m.meshes as MeshPin[];
  const visualDependencies=new Map<string,readonly Pin[]>();
- await Promise.all(resources.map(async p=>{
+ const verifyVisual=async(p:Pin)=>{
   const b=await pin(p);if(!p.uri?.endsWith('.glb'))return;
   const d=new DataView(b);if(d.getUint32(0,true)!==0x46546c67||d.getUint32(4,true)!==2||d.getUint32(8,true)!==b.byteLength||d.getUint32(16,true)!==0x4e4f534a)throw Error('D09 GLB header');
   const j=json(b.slice(20,20+d.getUint32(12,true))),deps=new Map([[p.uri,p]]);
   for(const x of [...(j.images??[]),...(j.buffers??[])])if(x.uri){const u=new URL(x.uri,'https://source.invalid'+p.uri),r=u.origin==='https://source.invalid'&&!u.search&&!u.hash&&resources.find(x=>x.uri===u.pathname);if(!r)throw Error('D09 unverified GLB dependency');deps.set(r.uri!,r);}
   visualDependencies.set(p.uri,[...deps.values()]);
- }));
+ };
+ // Browser mobile path bounds simultaneous raw GLB/PNG buffers and yields
+ // between exact resources. Server/PC keep their original verified path.
+ if(options.yieldControl){for(const p of resources){await verifyVisual(p);await options.yieldControl();}}
+ else await Promise.all(resources.map(verifyVisual));
+ const batch=2048;
+ const yieldControl=options.yieldControl;
+ const build=async(kind:'floor'|'obstacle',def:Parameters<typeof beginTriangleSurfaceProvider>[0])=>{
+  if(!yieldControl)return kind==='floor'?createTriangleSurfaceProvider(def):createTriangleObstacleProvider(def);
+  const builder=kind==='floor'?beginTriangleSurfaceProvider(def):beginTriangleObstacleProvider(def);
+  while(builder.remaining){builder.step(batch);await yieldControl();}
+  return builder.finish();
+ };
  const surfaces:SupportSurfaceProvider[]=[],obstacles:SupportSurfaceProvider[]=[],sillFaces:SillFace[]=[];
  for(const p of placements){
   if(!p.mesh)continue;
@@ -53,27 +66,34 @@ export async function readVerifiedD09Ship(ship:D09Ship,read:(name:string)=>Promi
   if(r.schema!==1||r.source?.sha256!==p.visual.sha256||r.placement?.instanceId!==p.instanceId||JSON.stringify(r.placement.transform)!==JSON.stringify(p.transform)||
      r.vertices.length!==p.mesh.vertices||r.triangles.length!==p.mesh.triangles||r.sourceTriangles!==p.mesh.sourceTriangles)throw Error('D09 derived source mismatch '+p.instanceId);
   const vertices=r.vertices as Vec[],triangles=r.triangles as [number,number,number][];
-  if(!vertices.every(vec)||triangles.some(t=>t.length!==3||t.some(i=>!Number.isSafeInteger(i)||i<0||i>=vertices.length)))throw Error('D09 mesh indices');
+  if(yieldControl){
+   for(let i=0;i<vertices.length;i+=batch){if(!vertices.slice(i,i+batch).every(vec))throw Error('D09 mesh indices');await yieldControl();}
+   for(let i=0;i<triangles.length;i+=batch){if(triangles.slice(i,i+batch).some(t=>t.length!==3||t.some(i=>!Number.isSafeInteger(i)||i<0||i>=vertices.length)))throw Error('D09 mesh indices');await yieldControl();}
+  }else if(!vertices.every(vec)||triangles.some(t=>t.length!==3||t.some(i=>!Number.isSafeInteger(i)||i<0||i>=vertices.length)))throw Error('D09 mesh indices');
   if(!triangles.length)continue;
   // The original cockpit has a narrow, zero-thickness low sill. Preserve
   // EVERY original triangle in the obstacle index. Its actual top edge
   // can also support a bounded step when the full disk has a genuine floor.
   if(p.instanceId==='port-'+ship+'-cabin-12'){
-   for(const t of triangles){const face=t.map(i=>vertices[i]!) as unknown as SillFace;
+   for(let i=0;i<triangles.length;i++){const face=triangles[i]!.map(i=>vertices[i]!) as unknown as SillFace;
     if(face.every(x=>Math.abs(x[1]-sillPlane)<1e-8)&&Math.min(...face.map(x=>x[0]))<=centerE+.95&&Math.max(...face.map(x=>x[0]))>=centerE-.95)sillFaces.push(face);
+    if(yieldControl&&(i+1)%batch===0)await yieldControl();
    }
    if(sillFaces.length!==74||sillFaces.some(f=>f.some(q=>q[2]<-6.22||q[2]>-5.5)))throw Error('D09 original sill exact source mismatch');
   }
   const common={domainId:'weiyang-hub',vertices,triangles};
-  obstacles.push(createTriangleObstacleProvider({...common,id:p.instanceId+':obstacles'}));
+  obstacles.push(await build('obstacle',{...common,id:p.instanceId+':obstacles'}));
   if(p.support){
-   const floor=triangles.filter(t=>{
+   const isFloor=(t:[number,number,number])=>{
     const [a,b,c]=t.map(i=>vertices[i]!);if(![a,b,c].every(v=>v[2]>=-6.22&&v[2]<=-5.75))return false;
     const u=b.map((x,i)=>x-a[i]!),w=c.map((x,i)=>x-a[i]!);
     const n=[u[1]!*w[2]!-u[2]!*w[1]!,u[2]!*w[0]!-u[0]!*w[2]!,u[0]!*w[1]!-u[1]!*w[0]!],l=Math.hypot(...n);
     return l>1e-9&&Math.abs(n[2]!)>=Math.cos(Math.PI/6)*l;
-   });
-   if(floor.length)surfaces.push(createTriangleSurfaceProvider({...common,triangles:floor,id:p.instanceId+':floor'}));
+   };
+   let floor:[number,number,number][];
+   if(yieldControl){floor=[];for(let i=0;i<triangles.length;i+=batch){floor.push(...triangles.slice(i,i+batch).filter(isFloor));await yieldControl();}}
+   else floor=triangles.filter(isFloor);
+   if(floor.length)surfaces.push(await build('floor',{...common,triangles:floor,id:p.instanceId+':floor'}));
   }
  }
  return {[brand]:true,ship,centerE,placements,resources,meshPins,route:m.routeENH,approach:m.approachENH,inside:m.insideENH,surfaces,obstacles,visualDependencies,sillFaces};

@@ -1,4 +1,4 @@
-import {shouldPrepareNativeD09} from './network/native-weiyang-motion';
+import {shouldPrepareNativeD09,clipD09MobileRetreat} from './network/native-weiyang-motion';
 import { validName } from '../../shared/presence-name';
 import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
 import {loadOriginalSecondShaft,secondShaftDomain,secondShaftChunk,syncSecondShaftRoots,syncSecondShaftTravel,secondShaftArrivalMounted,nearOriginalSecondShaft,needsOriginalUpperShaftIntake} from './world/original-second-shaft';
@@ -831,7 +831,9 @@ async function main(): Promise<void> {
     let walkingSeamPending=false;
     let seamHandshakeInput:{domain:string;revision:number}|undefined;
     const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
-      const narrow=presence.clipNativeD07GroundStep(from,to);if(narrow)return narrow;
+      const narrow=presence.clipNativeD07GroundStep(from,to);
+      const retreat=clipD09MobileRetreat(from,narrow??to,!pcSpaceResources&&presence.currentDomain==='weiyang-hub'&&d09MobileFailedRevision===presence.domainRevisionValue);
+      if(retreat)return retreat;if(narrow)return narrow;
       if(from.grounded&&westWell&&presence.currentDomain==='west'&&westWell.rim(from,to))return from;
       const west=westReady?westCrossing(presence.currentDomain,from,to):undefined;
       if(west){seamAttempt=west;return west.point;}
@@ -1042,17 +1044,43 @@ async function main(): Promise<void> {
       d07ServiceSelected=!!d07ServiceVerified&&selection.registry.chunks.some(c=>c.instances.some(i=>i.instanceId==='dock-outer-airlock-left'));
       d07NativeSelected=selection.registry.chunks.some(c=>c.assets?.some(a=>a.visual.lods.some(l=>l.sha256===d07NativeLowerPin.sha256)));
     },e=>{if(!mountainAbort.signal.aborted)say(state,'原未央号舱室未就绪：'+String(e));});
-    let d09IntakeRevision:number|undefined;
+    let d09IntakeRevision:number|undefined,d09MobileFailedRevision:number|undefined,d09AttemptRevision:number|undefined;
+    const failD09Mobile=(revision:number|undefined,e:unknown)=>{
+      if(revision===undefined||pcSpaceResources||presence.currentDomain!=='weiyang-hub'||revision!==presence.domainRevisionValue||d09MobileFailedRevision===revision)return;
+      d09MobileFailedRevision=revision;
+      const message=worldGroundReady&&sim.pose.east<=260.3?'远征舰资源未就绪，可通过已认证外气闸原路退回；再次进入端口可重试。':'远征舰资源未就绪，当前脚点未认证，请重连后重试。';
+      say(state,message+' '+String(e));
+    };
+    const mobileD09Preparing=()=>!pcSpaceResources&&presence.currentDomain==='weiyang-hub'&&d09IntakeRevision===presence.domainRevisionValue&&d09MobileFailedRevision!==presence.domainRevisionValue&&loader.getSlot(d09NativeExpeditionChunk)?.state!=='mounted';
     let d09NativeSelected=false,d09Presentation:ReturnType<typeof createD09ExpeditionPresentation>|undefined,d09PresentationRevision=-1;
     const d09Root=(name:string)=>loader.getSlot(d09NativeExpeditionChunk)?.mounted?.roots.find(r=>r.name===name);
     const tryD09Intake=mountainIntakeGate(async()=>{
+      d09AttemptRevision=presence.domainRevisionValue;
       const service=d07ServiceVerified;if(!service||!presence.nativeD09ExpeditionCandidateSupported)throw Error('D09 isolated service selection not ready');
-      const read=async(path:string)=>{const url=path.startsWith('/models/')?path:'/__uw4/native-d07-source/'+path;const r=await fetch(url,{signal:mountainAbort.signal});if(!r.ok)throw Error('D09 native source HTTP '+r.status);return r.arrayBuffer();};
-      const [v,h]=await Promise.all([readVerifiedD09Expedition(read),readVerifiedD09Candidate(read)]);
-      if(!presence.nativeD09ExpeditionCandidateSupported)throw Error('D09 capability changed');
-      return d09NativeExpeditionSelection(v,h,service,()=>{const p=presence.d09Expedition;return p&&d09Presentation?.revision()===p.revision&&d09PresentationRevision===p.domainRevision?d09Presentation.step():0;});
+      const mobileAbort=!pcSpaceResources?new AbortController():undefined;
+      const relay=()=>mobileAbort?.abort();
+      mountainAbort.signal.addEventListener('abort',relay,{once:true});
+      if(mountainAbort.signal.aborted)relay();
+      const timer=mobileAbort?setTimeout(()=>mobileAbort.abort(new Error('D09 mobile exact source timeout')),45000):undefined;
+      const signal=mobileAbort?.signal??mountainAbort.signal;
+      try{
+        const read=async(path:string)=>{const url=path.startsWith('/models/')?path:'/__uw4/native-d07-source/'+path;const r=await fetch(url,{signal});if(!r.ok)throw Error('D09 native source HTTP '+r.status);return r.arrayBuffer();};
+        const mobileRead=mobileAbort?{yieldControl:async()=>{
+          // A real event-loop turn permits re-paint and heartbeat processing.
+          await new Promise<void>(r=>setTimeout(r,0));signal.throwIfAborted();
+        }}:{};
+        // Release the original registry parse before allocating the larger
+        // near-ship V/S selection on memory-constrained devices.
+        const [v,h]=mobileAbort?await (async()=>{
+          const h=await readVerifiedD09Candidate(read);signal.throwIfAborted();
+          return [await readVerifiedD09Expedition(read,mobileRead),h] as const;
+        })():await Promise.all([readVerifiedD09Expedition(read),readVerifiedD09Candidate(read)]);
+        signal.throwIfAborted();
+        if(!presence.nativeD09ExpeditionCandidateSupported)throw Error('D09 capability changed');
+        return d09NativeExpeditionSelection(v,h,service,()=>{const p=presence.d09Expedition;return p&&d09Presentation?.revision()===p.revision&&d09PresentationRevision===p.domainRevision?d09Presentation.step():0;});
+      }finally{if(timer!==undefined)clearTimeout(timer);mountainAbort.signal.removeEventListener('abort',relay);}
     },selection=>{if(mountainAbort.signal.aborted)return;loader.indexVerifiedSelection(selection);d09NativeSelected=true;},
-    e=>{if(!mountainAbort.signal.aborted)say(state,'远征舰舱室资源未就绪：'+String(e));});
+    e=>{if(!mountainAbort.signal.aborted){if(pcSpaceResources)say(state,'远征舰舱室资源未就绪：'+String(e));else failD09Mobile(d09AttemptRevision,e);}});
     const skyEastRimSupport=createOriginalSkyEastRimSupport(support,id=>!!loader.getSlot(id)?.mounted);
     const trySkyIntake=mountainIntakeGate(async()=>{
       const m=await loadOriginalSkyCore({signal:mountainAbort.signal,rimSupport:skyEastRimSupport});
@@ -1776,6 +1804,7 @@ async function main(): Promise<void> {
       return {intent:{ship:'expedition' as const,action:p.offer,expectedRevision:p.revision},label:'E · 远征舰'+(p.offer==='open'?'开启舱门':'关闭舱门')};
     };
     const d07ServiceOffer=()=>{
+      if(mobileD09Preparing())return;
       const p=presence.d07Service;
       if(!d07ServiceSelected||!p?.offer||d07ServicePresentation?.revision()!==p.revision||d07ServicePresentationRevision!==p.domainRevision||
         !serviceLeafIds.every(d07Root)||!worldGroundReady||!sim.pose.grounded||sim.needsEscape||presence.legacyTransportLocked||coverActive||startupRecovery||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
@@ -2513,8 +2542,18 @@ async function main(): Promise<void> {
         // only at the sealed port (or a real cold restore), never midway
         // through the D07 service interlock whose owner needs timely ACKs.
         if(d07ServiceSelected&&presence.nativeD09ExpeditionCandidateSupported){
-          if(shouldPrepareNativeD09(sim.pose,worldGroundReady,presence.d07Service?.phase))d09IntakeRevision=revision;
-          if(d09IntakeRevision===revision)void tryD09Intake(performance.now());
+          if(!pcSpaceResources&&d09MobileFailedRevision===revision&&sim.pose.north<419){
+            // Actual southbound retreat is complete before an unready
+            // optional stage can be armed again. Never retry mid-interlock.
+            if(!loader.getSlot(d09NativeExpeditionChunk)?.mounted)loader.unmountChunk(d09NativeExpeditionChunk);
+            d09MobileFailedRevision=undefined;d09IntakeRevision=undefined;
+          }
+          if(d09MobileFailedRevision!==revision&&shouldPrepareNativeD09(sim.pose,worldGroundReady,presence.d07Service?.phase))d09IntakeRevision=revision;
+          if(d09IntakeRevision===revision&&d09MobileFailedRevision!==revision){
+            void tryD09Intake(performance.now());
+            const slot=loader.getSlot(d09NativeExpeditionChunk);
+            if(!pcSpaceResources&&!slot?.mounted&&(slot?.state==='failed'||slot?.state==='blocked'))failD09Mobile(revision,slot.error??slot.state);
+          }
         }
         if(d09NativeSelected){
           if(d09PresentationRevision!==revision){d09Presentation=createD09ExpeditionPresentation(d09Root,revision);d09PresentationRevision=revision;}
@@ -2587,6 +2626,7 @@ async function main(): Promise<void> {
       if(d07NativeSelected&&presence.currentDomain==='weiyang-hub'&&presence.nativeD07NarrowAt(sim.pose)){
         walk.speedScale=Math.min(walk.speedScale??1,.82);walk.sprintHeld=false;walk.jumpPressed=false;
         const preparingD09=presence.nativeD09ExpeditionCandidateSupported&&d09IntakeRevision===presence.domainRevisionValue&&
+          (pcSpaceResources||d09MobileFailedRevision!==presence.domainRevisionValue)&&
           (!d09NativeSelected||loader.getSlot(d09NativeExpeditionChunk)?.state!=='mounted');
         // Hold true local horizontal contact until the exact new support is
         // mounted. Do not suppress regular Presence foot sampling/heartbeat.
@@ -2658,6 +2698,9 @@ async function main(): Promise<void> {
           // as durable as the chunk that certifies it, so keep the chunks under
           // the live (and restored) foot out of ordinary eviction. This is the
           // shipped protection mechanism, not a second lease.
+          suspendedUnreadyChunkIds:(!pcSpaceResources&&presence.nativeD09ExpeditionCandidateSupported&&
+            (d09IntakeRevision!==presence.domainRevisionValue||d09MobileFailedRevision===presence.domainRevisionValue))
+            ?new Set([d09NativeExpeditionChunk]):undefined,
           protectedChunkIds: (()=>{
             const ids=new Set<string>();
             for(const foot of [streamFoot, ...(followsCabin?[pose]:[])]){

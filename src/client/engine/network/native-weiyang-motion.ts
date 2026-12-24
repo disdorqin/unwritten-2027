@@ -41,3 +41,12 @@ export function shouldPrepareNativeD09(foot:Foot,groundReady:boolean,servicePhas
  return finite(foot)&&foot.north>=421.7&&foot.north<=449.5&&foot.height>=-6.24&&foot.height<=-5.73&&
   foot.east>=255.5&&foot.east<=276&&(servicePhase==='sealed'||!groundReady);
 }
+
+/** Failure of the unmounted mobile visual stage never authorizes a new
+ * berth. From the certified D07 side, keep a normal physical retreat
+ * possible while clipping any attempted step across the unfinished seam. */
+export function clipD09MobileRetreat(from:Foot,to:Point,failed:boolean):Point|undefined{
+ if(!failed||from.north<419||from.east>260.3||to.east<=260.3)return;
+ const t=Math.max(0,Math.min(1,(260.3-from.east)/(to.east-from.east)));
+ return {east:260.3,north:from.north+(to.north-from.north)*t};
+}

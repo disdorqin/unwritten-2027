@@ -1,5 +1,5 @@
 import {SidecarReadAhead,observedSlowSidecar} from '../assets/sidecar-read-ahead';
-import {d07ServiceAtomicMountLimit} from '../assets/d07-service-ao';
+import {d09MobileAtomicMountLimit} from '../assets/d07-service-ao';
 import {decodedContainerMountWeight} from '../assets/decoded-residency';
 /**
  * A-R01/R02: the ONLY seam B/C/D content uses to enter the 4.0 runtime.
@@ -167,6 +167,8 @@ export interface DomainStreamRequest {
   domainFeet?: ReadonlyMap<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   protectedChunkIds?: ReadonlySet<string>;
+  /** Local, failed unmounted optional scenery may be held back until its host re-arms it. */
+  suspendedUnreadyChunkIds?: ReadonlySet<string>;
   /** Explicit adjoining scenery only; lower priority, never an active gameplay domain. */
   scenicNeighbors?: ReadonlyArray<{chunkId:string;domainId:string;foot:{east:number;north:number;height?:number}}>;
   /** Prefer one already-desired scenic chunk, below all required foot coverage. */
@@ -1037,6 +1039,12 @@ export class DomainLoader {
         }
       };
       const mountBytes=decodedContainerMountWeight(container.decodedFootprint,container.byteLength);
+      const mobileD09=this.deps.containers.nativeD09MobileVisualEnabled&&asset.assetId.startsWith('d09-expedition:');
+      const atomicLimit=d09MobileAtomicMountLimit(asset.assetId,resolvedKey.verifiedPins,mobileD09);
+      // A frame job larger than its atomic cap can otherwise never run.
+      // Only the isolated mobile D09 stage fails here; normal PC/world
+      // budgets and exact original geometry are untouched.
+      if(mobileD09&&mountBytes>atomicLimit)throw Error('D09 mobile decoded mount exceeds bounded budget: '+asset.assetId);
       const visual = this.deps.scheduleVisualInstance
         ? await this.deps.scheduleVisualInstance({
           id: `${chunk.chunkId}:${generation}:${inst.instanceId}:instantiate`,
@@ -1049,7 +1057,7 @@ export class DomainLoader {
           // Decoded admission reserves up to 4x encoded bytes for opaque
           // instancing. Current legacy town assets fit below 80 MiB; larger
           // indivisible work waits for a smaller authored shard.
-          maxAtomicBytes:d07ServiceAtomicMountLimit(asset.assetId,resolvedKey.verifiedPins),
+          maxAtomicBytes:atomicLimit,
           estimatedMs: 0.25,
           signal,
           run: makeVisual,
@@ -1546,6 +1554,12 @@ export class DomainLoader {
       desired.set(n.chunkId,p);scenicIds.add(n.chunkId);
     }
 
+    // A host may suspend only an unmounted optional chunk after a resource
+    // failure. Never remove an active lease or the ground under the player.
+    for(const id of request.suspendedUnreadyChunkIds??[]){
+      const slot=this.slots.get(id);
+      if(slot&&!slot.mounted&&!this.preparingChunks.has(id)){desired.delete(id);slot.inFlight?.abort();}
+    }
     // Current and predicted positions are observations of one desired state.
     // Merge first, then update planner hysteresis exactly once per chunk.
     for (const plan of desired.values()) {
