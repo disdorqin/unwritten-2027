@@ -1,4 +1,5 @@
 import {SidecarReadAhead,observedSlowSidecar} from '../assets/sidecar-read-ahead';
+import {d07ServiceAtomicMountLimit} from '../assets/d07-service-ao';
 import {decodedContainerMountWeight} from '../assets/decoded-residency';
 /**
  * A-R01/R02: the ONLY seam B/C/D content uses to enter the 4.0 runtime.
@@ -1048,7 +1049,7 @@ export class DomainLoader {
           // Decoded admission reserves up to 4x encoded bytes for opaque
           // instancing. Current legacy town assets fit below 80 MiB; larger
           // indivisible work waits for a smaller authored shard.
-          maxAtomicBytes:80*1024*1024,
+          maxAtomicBytes:d07ServiceAtomicMountLimit(asset.assetId,resolvedKey.verifiedPins),
           estimatedMs: 0.25,
           signal,
           run: makeVisual,

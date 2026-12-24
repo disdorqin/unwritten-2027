@@ -24,8 +24,9 @@ async function run(){
  let motion:ReturnType<typeof createD07CandidatePresentation>|undefined;
  const service=await readVerifiedD07ServiceRoute(read);
  const selection=d07NativeServiceCandidate(d07NativeApproachCandidate(base,v,()=>motion?.pair()),service,()=>0);
- containers.enableVerifiedTextureSharing([...selection.visualDependencies.values()].flat());
- const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',requireCompleteChunks:new Set(selection.registry.chunks.map(c=>c.chunkId)),yieldFrame:async()=>{}});
+ // Match the ordinary original host: no global preconfigured texture pool.
+ const mountWeights:{id:string;bytes:number;maxAtomicBytes?:number}[]=[];
+ const loader=new DomainLoader({app,support,containers,scheduleVisualInstance:async task=>{mountWeights.push({id:task.id,bytes:task.bytes,maxAtomicBytes:task.maxAtomicBytes});return task.run();},planner:new ChunkStreamPlanner(),assetBaseUrl:'/',requireCompleteChunks:new Set(selection.registry.chunks.map(c=>c.chunkId)),yieldFrame:async()=>{}});
  loader.indexVerifiedSelection(selection);app.start();
  const draw=()=>new Promise<{draws:number;pixels:Uint8Array}>(resolve=>{app.once('frameend',()=>{const b=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,b);resolve({draws:(device as any)._drawCallsPerFrame,pixels:b});});app.renderNextFrame=true;});
  const id='original-weiyang-ring-lower',initialContent=app.root.children.length;
@@ -66,8 +67,8 @@ async function run(){
    const open=await draw();check(open.draws>0&&open.pixels.some((x,i)=>x!==closed.pixels[i]),'native draw did not change');
    check(!support.bodyBlocked(body),'open leaf collision remained');
    const traveled=walk(318.9);check(traveled.pose.north>318.8&&traveled.pose.grounded&&traveled.blocked===0,'opened candidate ordinary sim route stopped '+JSON.stringify(traveled));
-   return {renderer,closedDraws:closed.draws,openDraws:open.draws,closedBlocked:stopped.blocked,closedNorth:stopped.pose.north,openedNorth:traveled.pose.north,openedBlocked:traveled.blocked,supportOwners:support.diagnostics.analyticSurfaces,steps:40,authority:'isolated fixture only; no real player admission or production mount'};
-  }finally{lease.release();containers.clear();await draw();check(support.diagnostics.analyticSurfaces===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===initialContent,'candidate retirement leaked');}
+   return {renderer,oversize:mountWeights.filter(x=>x.bytes>(x.maxAtomicBytes??Infinity)),largestMount:Math.max(...mountWeights.map(x=>x.bytes)),ao:containers.d07ServiceAOTextureDiagnostics,closedDraws:closed.draws,openDraws:open.draws,closedBlocked:stopped.blocked,closedNorth:stopped.pose.north,openedNorth:traveled.pose.north,openedBlocked:traveled.blocked,supportOwners:support.diagnostics.analyticSurfaces,steps:40,authority:'isolated fixture only; no real player admission or production mount'};
+  }finally{lease.release();containers.clear();await draw();check(support.diagnostics.analyticSurfaces===0&&containers.residencyDiagnostics.liveInstances===0&&containers.d07ServiceAOTextureDiagnostics?.textures===0&&app.root.children.length===initialContent,'candidate retirement leaked');}
  }finally{loader.exitDomain('weiyang-hub');containers.clear();app.destroy();canvas.remove();}
 }
 (window as any).runD07NativeService=run;

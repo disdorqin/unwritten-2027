@@ -1,0 +1,62 @@
+/** Candidate D09 source geometry composition. It is separate from the
+ * game wire/admission until the native streamed berth is verified. */
+import type {D09ExpeditionVerified} from '../shared/world-v4/space/d09-expedition-support.js';
+import {d09ExpeditionRegion,d09ExpeditionFloor,d09ExpeditionBodyBlocked} from '../shared/world-v4/space/d09-expedition-support.js';
+import {d09HatchPose,type D09Verified} from '../shared/world-v4/space/d09-hatch-geometry.js';
+import type {D07ServiceVerified} from '../shared/world-v4/space/d07-service-route-support.js';
+import type {createD07SourceHost} from './d07-approach-source-host.js';
+import {createD09HatchCandidate} from './d09-hatch-candidate.js';
+import type {D07Contact} from './d07-canonical-joint.js';
+import type {D07Body} from '../shared/world-v4/space/d07-joint-geometry.js';
+type Foot={east:number;north:number;height:number};
+type Geometry=Pick<ReturnType<typeof createD07SourceHost>,'stand'|'step'>;
+type Receipt={principal:string;domainRevision:number;sealedRevision:number};
+const good=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
+export function composeD09ExpeditionGeometry(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,service:Geometry,readStep:()=>number):Geometry{
+ // Keep the current service floor and outer pressure leaf as owner up to E260.3.
+ const region=(p:Foot)=>p.east>260.3&&d09ExpeditionRegion(v,p);
+ function stand(p:Foot){
+  if(!good(p))return null;if(!region(p))return service.stand(p);
+  const f=d09ExpeditionFloor(v,s,p.east,p.north,p.height,.22,.28);
+  return typeof f==='number'&&!d09ExpeditionBodyBlocked(v,h,readStep(),{...p,height:f,radius:.28,bodyHeight:1.8})?{...p,height:f}:null;
+ }
+ function step(from:Foot,to:Foot,original:(a:Foot,b:Foot)=>Foot|undefined):Foot|null|undefined{
+  if(!good(from)||!good(to))return null;
+  if(!region(from)&&!region(to))return service.step(from,to,original);
+  const length=Math.hypot(to.east-from.east,to.north-from.north);if(length>.7+1e-9)return null;
+  const begin=stand(from);if(!begin||Math.abs(begin.height-from.height)>.025)return null;
+  let p=begin,n=Math.max(1,Math.ceil(length/.1));
+  for(let i=1;i<=n;i++){const next={east:from.east+(to.east-from.east)*i/n,north:from.north+(to.north-from.north)*i/n,height:p.height};
+   const q=stand(next);if(!q||Math.abs(q.height-p.height)>.22)return null;p=q;}
+  // Existing mounted policy compares this source-derived final height against
+  // the actual transmitted foot; never compare against its planar step input.
+  return p;
+ }
+ return {stand,step};
+}
+type Host=Readonly<{mounted:()=>boolean;context:(id:string)=>D07Contact|undefined;now:()=>number;bodies:()=>readonly D07Body[];
+ sealedCanonical:(id:string,revision:number)=>Receipt|undefined;sealedService:(c:D07Contact)=>Receipt|undefined;
+ originalDockAllowed:(c:D07Contact)=>boolean;yaw:(id:string)=>number|undefined}>;
+export function createMountedD09ExpeditionCandidate(v:D09ExpeditionVerified,h:D09Verified,s:D07ServiceVerified,service:Geometry,host:Host){
+ let r:ReturnType<typeof createD09HatchCandidate>;
+ const geometry=composeD09ExpeditionGeometry(v,h,s,service,()=>r?.snapshot('expedition')?.step??0);
+ const atHatch=(c:D07Contact)=>{
+  const y=host.yaw(c.principal);if(y===undefined||!geometry.stand(c.foot))return false;
+  const near=(p:readonly number[],yaw:number)=>Math.hypot(c.foot.east-p[0]!,c.foot.north-p[1]!)<=.45&&Math.cos(y-yaw)>=Math.cos(.45);
+  return near(v.approach,0)||near(v.inside,Math.PI);
+ };
+ r=createD09HatchCandidate(h,{mounted:ship=>ship==='expedition'&&host.mounted(),
+  context:host.context,now:host.now,bodies:host.bodies,sealedD07:host.sealedCanonical,serviceSealed:(id,rev)=>{const c=host.context(id);return c?.revision===rev?host.sealedService(c):undefined;},
+  dockAllowed:(c,ship)=>ship==='expedition'&&host.originalDockAllowed(c)&&geometry.stand(c.foot)!=null,
+  atOriginalHatch:(c,ship)=>ship==='expedition'&&atHatch(c)});
+ const plane=d09HatchPose('expedition',0).leaf.position[1];
+ // A physically open public leaf does not authorize another visitor.
+ // The current mounted motion host must call this before accepting a foot
+ // across the exact leaf plane, in addition to ordinary support.
+ function permitsStep(id:string,revision:number,from:Foot,to:Foot){
+  if(Math.abs(from.east-274)>.8&&Math.abs(to.east-274)>.8)return true;
+  const crossed=from.north<=plane&&to.north>plane||from.north>=plane&&to.north<plane;
+  return !crossed||r.canTraverse(id,revision,'expedition');
+ }
+ return {geometry,action:(id:string,rev:number,intent:unknown)=>r.action(id,rev,intent),tick:()=>r.tick('expedition'),disconnect:r.disconnect,permitsStep,snapshot:()=>r.snapshot('expedition')};
+}

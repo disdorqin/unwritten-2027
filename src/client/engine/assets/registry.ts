@@ -30,6 +30,7 @@ import {
   type AssetRegistry,
 } from 'playcanvas';
 import {decodedContainerMountWeight,estimateDecodedAdmission,inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
+import {d07ServiceAOPins,exactD07ServiceAOClosure} from './d07-service-ao';
 import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
 import {createLegacyInstanceColorPort} from './legacy-instance-color';
 import {createSkyTerrainMaterialPort} from './sky-terrain-material';
@@ -259,6 +260,8 @@ export class ContainerRegistry {
   private maxIdleContainers: number;
   private maxIdleBytes: number;
   private texturePool?:VerifiedTexturePool;
+  private d07ServiceAOTexturePool?:VerifiedTexturePool;
+  get d07ServiceAOTextureDiagnostics(){return this.d07ServiceAOTexturePool?.diagnostics??null;}
   /** Set a reviewed immutable closure before the first asset load. Legacy
    * callers keep the isolated decode policy, no URI-only texture sharing. */
   enableVerifiedTextureSharing(pins:readonly VerifiedVisualPin[]):void{
@@ -427,7 +430,9 @@ export class ContainerRegistry {
       };
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
-      const verificationPool=key.verifiedPins&&!this.texturePool?.matchesPins(key.verifiedPins)?new VerifiedTexturePool(key.verifiedPins):this.texturePool;
+      const scopedAO=key.assetId.startsWith('d07-service:')&&exactD07ServiceAOClosure(key.verifiedPins)?
+        (this.d07ServiceAOTexturePool??=new VerifiedTexturePool(d07ServiceAOPins)):undefined;
+      const verificationPool=scopedAO??(key.verifiedPins&&!this.texturePool?.matchesPins(key.verifiedPins)?new VerifiedTexturePool(key.verifiedPins):this.texturePool);
       let imageIndex=0,verifiedInputs:PreparedImages|undefined,decodeStarted=false;
       const ownedSubassets=new Set<Asset>();let abandoned=false;
       // The pinned GLB parser consumes image.preprocess; Asset's public
@@ -513,7 +518,7 @@ export class ContainerRegistry {
         let footprint:DecodedContainerFootprint;
         try{
           if(this.frontRidgeMips&&verifiedInputs)minifyVerifiedFrontRidgeGrain(resource,key,verifiedInputs.hashes);
-          if(verifiedInputs?.shareable&&verificationPool===this.texturePool)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
+          if(verifiedInputs?.shareable&&verificationPool&&(verificationPool===this.texturePool||verificationPool===scopedAO))verificationPool.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
           if(!this.admitDecoded(footprint,key.byteLength))throw Error('decoded static resource budget denied');
         }catch(e){

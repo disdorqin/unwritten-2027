@@ -20,6 +20,6 @@ test('D07 service candidate native V/S mount and all forty fixture poses, no rea
  try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--force_high_performance_gpu','--enable-unsafe-swiftshader']});
   const page=await browser.newPage({viewport:{width:960,height:540}});page.on('pageerror',e=>console.error(e));await page.goto('http://127.0.0.1:'+server.address().port+'/');
   const result=await page.evaluate(()=>window.runD07NativeService());console.log('D07_SERVICE_NATIVE_CANDIDATE '+JSON.stringify(result));
-  assert.equal(result.steps,40);assert.equal(result.openedBlocked,0);assert.deepEqual(missing,[]);
+  assert.deepEqual(result.oversize,[]);assert.equal(result.ao.textures,1);assert.equal(result.ao.hits,3);assert.equal(result.steps,40);assert.equal(result.openedBlocked,0);assert.deepEqual(missing,[]);
  }finally{await browser?.close();await new Promise(r=>server.close(r));for(const [k,v] of Object.entries(old))if(v===undefined)delete process.env[k];else process.env[k]=v;await rm(tmp,{recursive:true,force:true});}
 });
