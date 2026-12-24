@@ -25,7 +25,7 @@ type Host=Readonly<{
   * movement or selecting a new ship. No client-supplied presentation foot. */
  acceptedAnchor?:(id:string)=>D07Contact|undefined;
  /** Actual dynamic D19 provider; absent remains closed. */
- dynamicBerth?:D09DynamicResourcePort;dynamicBodies?:()=>readonly D09DynamicBody[]|undefined;
+ dynamicBerth?:D09DynamicResourcePort;prepareD19Selection?:(source:D09ExpeditionVerified)=>Promise<D09ExpeditionVerified>;retireD19Selection?:(source:D09ExpeditionVerified)=>void;dynamicBodies?:()=>readonly D09DynamicBody[]|undefined;
  /** Prior durable moving/finished berth, including after process restart. */
  expeditionOccupied?:()=>boolean;
  bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined;
@@ -101,14 +101,20 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   current=lease;
   // Kick one read. Never await unbounded source parsing inside the global
   // presence tick and never retain a second source while this lease exists.
-  loading=Promise.resolve().then(()=>host.loadShip(ship)).then(source=>{
+  loading=Promise.resolve().then(()=>host.loadShip(ship)).then(async source=>{
    if(current!==lease)return;
    const again=selected(id);
    if(source.ship!==ship||(!(again&&again.revision===lease.revision&&again.ship===ship&&again.recover===recover)&&!resourceHold(lease)))throw Error('D09 selection changed during pin');
    // Only the server-selected original expedition may mount D19. Both
    // resource leases are created before publishing the near selection.
    if(ship==='expedition'&&host.thresholdSource)lease.threshold=createD19ThresholdStage(source,host.thresholdSource,lease.epoch);
-   const selectedSource=lease.threshold?.selected??source;
+   let selectedSource=lease.threshold?.selected??source;
+   if(ship==='expedition'&&lease.threshold&&host.prepareD19Selection){
+    if(!host.dynamicBerth||!host.retireD19Selection)throw Error('D19 dynamic source owner absent');
+    selectedSource=await host.prepareD19Selection(selectedSource);lease.source=selectedSource;
+    const pinned=selected(id);
+    if(current!==lease||!selectedSource.berth||(!(pinned&&pinned.revision===revision&&pinned.ship===ship&&pinned.recover===recover)&&!resourceHold(lease)))throw Error('D19 exact selection changed during dynamic V/S pin');
+   }
    const runtime=createMountedD09ShipCandidate(selectedSource,h,s,service,{...host,branchOnly:true,
     mounted:q=>current===lease&&lease.state==='ready'&&q===ship&&host.mounted(),
     originalDockAllowed:(c,q)=>q===ship&&c.principal===lease.owner&&c.revision===lease.revision&&host.originalDockAllowed(c,q)});
@@ -118,6 +124,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    if(recover){const cp=host.durableReturnFoot(id);if(!cp?.foot||!runtime.geometry.stand(cp.foot)||(!again||!runtime.geometry.stand(again.foot)))throw Error('D09 recovered foot lacks real selected S');}
    host.publishSource?.(selectedSource);
   }).catch(()=>{
+   if(lease.source?.berth)host.retireD19Selection?.(lease.source);
    lease.threshold?.retire();
    if(current===lease){current=undefined;epoch++;failedUntil=host.now()+2000;host.publishSource?.(undefined);}
   }).finally(()=>{loading=undefined;});
@@ -211,7 +218,8 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   const state=l.runtime!.snapshot();if(!state)return;
   const personal=!dynamic.locked()&&id===l.owner&&revision===l.revision?l.runtime!.packet(id,revision):undefined;
   const gate=personal??{domain:'weiyang-hub',domainRevision:revision,ship:l.ship,...state,offer:null,actuating:false};
-  return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:false,ready:true,gate,...(l.threshold?.active()?{threshold:l.threshold.binding}:{})});
+  const reserved=dynamic.rejoinReservation(),binding=l.threshold&&(l.threshold.active()||reserved?.epoch===l.epoch)?l.threshold.binding:undefined;
+  return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:false,ready:true,gate,...(binding?{threshold:binding,...(l.source?.berth?{landing:true}:{})}:{})});
  }
  function tick(ids:readonly string[]){
   const l=current;
@@ -223,7 +231,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    const still=c?.revision===l.revision&&(nearBranch(c.foot,l.ship)||Math.hypot(c.foot.east-center(l.ship),c.foot.north-422)<=.65);
    // Never unload S beneath a connected accepted body or a persisted owner
    // still inside/approaching the original branch after disconnection.
-   if(!durable&&!still&&!resourceHold(l)&&l.runtime!.canRetire()){l.threshold?.retire();current=undefined;epoch++;host.publishSource?.(undefined);}
+   if(!durable&&!still&&!resourceHold(l)&&l.runtime!.canRetire()){if(l.source?.berth)host.retireD19Selection?.(l.source);l.threshold?.retire();current=undefined;epoch++;host.publishSource?.(undefined);}
   }
   if(!current&&!loading)for(const id of ids){begin(id);if(current)break;}
  }

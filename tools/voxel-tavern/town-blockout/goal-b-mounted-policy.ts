@@ -1,9 +1,13 @@
+import {D19_LANDING_SOURCE_PINS,readD19LandingSource} from '../../../src/shared/world-v4/space/d19-landing-source';
+import {createD09DynamicResourceOwner} from '../../../src/presence/d09-dynamic-resource-owner';
+import {originalX01Prelaunch} from './x01-prelaunch';
+import {loadX01StaticHull} from '../../asset-pipeline/import-source/sky-space-core/x01-static-hull';
 import {readVerifiedD19Threshold} from '../../../src/shared/world-v4/space/d19-threshold-source';
-import {mkdirSync,readdirSync,existsSync} from 'node:fs';
+import {mkdirSync,readdirSync,existsSync,readFileSync} from 'node:fs';
 import {join,resolve,dirname,sep} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {readVerifiedD09Expedition,readVerifiedD09Ship,type D09ExpeditionVerified} from '../../../src/shared/world-v4/space/d09-expedition-support';
+import {readVerifiedD09Expedition,readVerifiedD09Ship,attachD19BerthSupport,readD19BerthRoute,D19_BERTH_ROUTE_PIN,D19_BERTH_MOTION_PINS,type D09ExpeditionVerified} from '../../../src/shared/world-v4/space/d09-expedition-support';
 import {readVerifiedD09Candidate,d09Ships} from '../../../src/shared/world-v4/space/d09-hatch-geometry';
 import {createMountedD09FleetCandidate} from '../../../src/presence/d09-mounted-fleet-candidate';
 import {composeD09ExpeditionGeometry,createMountedD09ExpeditionCandidate} from '../../../src/presence/d09-mounted-expedition-candidate';
@@ -26,7 +30,7 @@ type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub';
 /** Existing mounted production host wrapper. The only added permission port
  * is read-only and fails closed when absent. No alternate world or ledger. */
-export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean;nativeD09ExpeditionCandidate?:boolean;nativeD09FleetCandidate?:boolean;nativeD19ThresholdCandidate?:boolean;nativeD09FleetSource?:(v:D09ExpeditionVerified|undefined)=>void},story?:Story){
+export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean;nativeD09ExpeditionCandidate?:boolean;nativeD09FleetCandidate?:boolean;nativeD19ThresholdCandidate?:boolean;nativeD19DynamicCandidate?:boolean;nativeD09FleetSource?:(v:D09ExpeditionVerified|undefined)=>void},story?:Story){
  const base=await createMountedPresenceCablePolicy(context);
  if(!context.guestDirectory||!context.undergroundInventory||!base.createSkyWingRuntime)return base;
  let earned:NonNullable<Story>['orbital']|undefined;
@@ -40,10 +44,14 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  });
  // Explicit isolated native candidate only. Exact assets and source hashes
  // are verified before any original lower-ring geometry is replaced.
+ const d19CanonicalText=new Set<string>([...D19_LANDING_SOURCE_PINS.map(x=>x[0]).filter(p=>p.endsWith('.json')),D19_BERTH_ROUTE_PIN.path,...D19_BERTH_MOTION_PINS.map(x=>x.path)]);
  const readNative=async(name:string)=>{
   const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..'),p=resolve(root,name.startsWith('/models/')?'public'+name:name);
   if(!p.startsWith(root+sep))throw Error('native candidate source path escape');
-  return Uint8Array.from(await readFile(p)).buffer;
+  const raw=await readFile(p);
+  // Git checkout platform newline expansion is NOT a second pin. Only the
+  // reviewed D19 source text is canonicalized to its exact committed LF bytes.
+  return Uint8Array.from(d19CanonicalText.has(name)?Buffer.from(raw.toString('utf8').replaceAll('\r\n','\n')):raw).buffer;
  };
  const nativeVerified=context.nativeD07Candidate?await readVerifiedD07Candidate(readNative):undefined;
  const serviceVerified=nativeVerified&&context.nativeD07ServiceCandidate?await readVerifiedD07ServiceRoute(readNative):undefined;
@@ -51,7 +59,12 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  const expeditionVerified=serviceVerified&&context.nativeD09ExpeditionCandidate&&!fleetEnabled?await readVerifiedD09Expedition(readNative):undefined;
  const hatchVerified=expeditionVerified||fleetEnabled?await readVerifiedD09Candidate(readNative):undefined;
  const thresholdVerified=fleetEnabled&&context.nativeD19ThresholdCandidate===true?await readVerifiedD19Threshold(readNative,true):undefined;
+ if(context.nativeD19DynamicCandidate===true&&(!thresholdVerified||!hatchVerified))throw Error('D19 dynamic candidate requires isolated exact threshold/hatch');
  let nativeFleet:ReturnType<typeof createMountedD09FleetCandidate>|undefined;
+ const dynamicLanding=context.nativeD19DynamicCandidate===true&&thresholdVerified&&hatchVerified?await readD19LandingSource(readNative):undefined;
+ const dynamicRoute=dynamicLanding?await readD19BerthRoute(readNative):undefined;
+ const dynamicOriginal=dynamicLanding?originalX01Prelaunch(loadX01StaticHull(readFileSync),readFileSync):undefined;
+ const dynamicOwner=dynamicLanding&&dynamicRoute&&dynamicOriginal&&hatchVerified?createD09DynamicResourceOwner({landing:dynamicLanding,hatch:hatchVerified,pose:dynamicOriginal.pose,readVisual:readNative,visualReady:(l,source)=>nativeFleet?.selectedSource()===source&&nativeFleet.dynamicPresentationReady(l)}):undefined;
  let nativeExpedition:ReturnType<typeof createMountedD09ExpeditionCandidate>|undefined;
  let nativeService:ReturnType<typeof createMountedD07ServiceCandidate>|undefined;
  let nativeD07:ReturnType<typeof createMountedD07Candidate>|undefined;
@@ -108,6 +121,7 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
        // if there is demonstrably no previously persisted physical journal.
        try{const dir=join(context.guestDirectory!,'x01-space-missions');return existsSync(dir)&&readdirSync(dir).some(n=>n.endsWith('.x01-berth-motion.json'));}catch{return true;}
       },
+      ...(dynamicOwner&&dynamicLanding&&dynamicRoute?{dynamicBerth:dynamicOwner,prepareD19Selection:source=>dynamicOwner.prepareSelection(attachD19BerthSupport(source,dynamicLanding,dynamicRoute.initialFold,dynamicRoute)),retireD19Selection:dynamicOwner.retireSelection}:{}),
       dynamicBodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,principal:x.principalId,radius:.28,bodyHeight:1.8})),
       released:new Set(d09Ships),mounted:()=>service.expedition.ready(hub),now:ports.now,
       context(id){const c=ports.context(id);return c&&c.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?

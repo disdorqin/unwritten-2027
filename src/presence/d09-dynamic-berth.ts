@@ -64,10 +64,10 @@ export function createD09DynamicBerth(host:Host){
  const live=(r:D09BerthReservation)=>!failed&&!!current&&equal(r,current.reservation)&&host.lockedSelection(r)&&clear(r.principal);
  function transaction(stage:D09DynamicResourceStage|undefined,r:D09BerthReservation,p:D19MotionPose,guard:()=>boolean,commit:()=>boolean,onCommitted:()=>void){
   if(!stage)return false;
-  let committed=false;
-  try{if(!matches(r,p,stage.view())||!guard()||!commit())return false;committed=true;onCommitted();stage.finalize();return true;}
-  catch{if(committed)failed=true;return false;}
-  finally{if(!committed)try{stage.rollback();}catch{failed=true;}}
+  let committed=false,commitAttempt=false,uncertain=false;
+  try{if(!matches(r,p,stage.view())||!guard())return false;commitAttempt=true;if(!commit())return false;committed=true;onCommitted();stage.finalize();return true;}
+  catch{failed=true;uncertain=commitAttempt;return false;}
+  finally{if(!committed&&!uncertain)try{stage.rollback();}catch{failed=true;}}
  }
  function reserve(record:D09DepartureRecord,lease:D09ThresholdLease,guard:()=>boolean,commit:(r:D09BerthReservation)=>boolean){
   if(!record.physicalBerth||record.domainId!=='weiyang-hub'||record.shipId!==lease.ship||record.selectionDigest!==lease.selectionDigest||!ready(record.principal,record.domainRevision,record.generation,lease)||!guard())return false;

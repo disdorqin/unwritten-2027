@@ -1,3 +1,5 @@
+import {D19_LANDING_SOURCE_PINS} from '../src/shared/world-v4/space/d19-landing-source.js';
+import {D19_BERTH_ROUTE_PIN,D19_BERTH_MOTION_PINS} from '../src/shared/world-v4/space/d09-expedition-support.js';
 import {D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT} from '../src/shared/world-v4/space/d19-threshold-source.js';
 import {d09MobileAOPin} from '../src/shared/world-v4/space/d09-mobile-visual.js';
 import {originalCloudTerrace} from '../src/shared/original-cloud-terrace-pin.js';
@@ -94,6 +96,8 @@ const nativeD07ServiceCandidate=process.env.UW4_NATIVE_D07_SERVICE_CANDIDATE==='
 const nativeD09ExpeditionCandidate=process.env.UW4_NATIVE_D09_EXPEDITION_CANDIDATE==='on';
 const nativeD09FleetCandidate=process.env.UW4_NATIVE_D09_FLEET_CANDIDATE==='on';
 const nativeD19ThresholdCandidate=process.env.UW4_NATIVE_D19_THRESHOLD_CANDIDATE==='on';
+const nativeD19DynamicCandidate=process.env.UW4_NATIVE_D19_DYNAMIC_CANDIDATE==='on';
+if(nativeD19DynamicCandidate&&!nativeD19ThresholdCandidate)throw Error('D19 moving berth requires isolated original threshold');
 if(nativeD19ThresholdCandidate&&!nativeD09FleetCandidate)throw Error('D19 threshold requires isolated D09 fleet');
 if(nativeD09FleetCandidate&&!nativeD09ExpeditionCandidate)throw Error('Native D09 fleet requires isolated expedition candidate');
 if(nativeD09ExpeditionCandidate&&!nativeD07ServiceCandidate)throw Error('Native D09 expedition requires isolated service candidate');
@@ -230,9 +234,11 @@ const server = await startPresence((req, res) => {
     const selectedD09=activeFleetSource??nativeD09ExpeditionResources;
     const expeditionPins=selectedD09?[nativeD09FleetCandidate?d09ShipPins[selectedD09.ship]:d09ExpeditionPin,d09Pins.variant,d09Pins.registry,d09Pins.receipt,...[d09Pins.leaf,d09Pins.mount].map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256})),...selectedD09.meshPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
     const thresholdPins=nativeD19ThresholdCandidate&&selectedD09?.ship==='expedition'&&selectedD09.threshold?[D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT]:[];
-    const pins=[...servicePins,...expeditionPins,...thresholdPins,d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
+    const landingPins=nativeD19DynamicCandidate&&selectedD09?.ship==='expedition'&&selectedD09.berth?[D19_BERTH_ROUTE_PIN,...D19_BERTH_MOTION_PINS,...D19_LANDING_SOURCE_PINS.filter(([p])=>p.endsWith('.json')).map(([path,bytes,sha256])=>({path,bytes,sha256}))]:[];
+    const pins=[...servicePins,...expeditionPins,...thresholdPins,...landingPins,d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
     const pin=pins.find(p=>p.path===sourcePath);if(!pin){res.writeHead(404).end();return;}
-    void readFile(resolve(projectRoot,pin.path)).then(bytes=>{
+    void readFile(resolve(projectRoot,pin.path)).then(raw=>{
+      const bytes=landingPins.some(p=>p.path===pin.path)?Buffer.from(raw.toString('utf8').replaceAll('\r\n','\n')):raw;
       if(bytes.length!==pin.bytes||createHash('sha256').update(bytes).digest('hex')!==pin.sha256)throw Error('Native D07 source pin mismatch');
       res.writeHead(200,{'content-type':'application/json','cache-control':'no-store','content-length':bytes.length});
       res.end(req.method==='HEAD'?undefined:bytes);
@@ -342,7 +348,7 @@ const server = await startPresence((req, res) => {
   // Normal local candidate always reuses the original mounted policy.
   nativeIcePuzzleCandidate,
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate,nativeD09FleetCandidate,nativeD19ThresholdCandidate,nativeD09FleetSource:source=>{activeFleetSource=source;}});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate,nativeD09FleetCandidate,nativeD19ThresholdCandidate,nativeD19DynamicCandidate,nativeD09FleetSource:source=>{activeFleetSource=source;}});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }
