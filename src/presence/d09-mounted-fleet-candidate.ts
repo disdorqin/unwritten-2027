@@ -1,3 +1,6 @@
+import {createD19ThresholdStage} from './d19-threshold-stage.js';
+import {readD19ThresholdReadyIntent} from '../shared/world-v4/space/d19-threshold-wire.js';
+import type {D19ThresholdVerified} from '../shared/world-v4/space/d19-threshold-source.js';
 /** Server-only single near berth coordinator. Fleet is opt-in at the isolated
  * host; no source load, branch support, or hatch grant exists by default.
  * The public spine is independently owned by the already reviewed D07 V/S. */
@@ -26,9 +29,10 @@ type Host=Readonly<{
  durableRecovery?:(id:string)=>Checkpoint|undefined;
  serviceStep:(id:string)=>number;
  loadShip:(ship:D09Ship)=>Promise<D09ExpeditionVerified>;publishSource?:(value:D09ExpeditionVerified|undefined)=>void;
+ thresholdSource?:D19ThresholdVerified;
 }>;
 type Near=ReturnType<typeof createMountedD09ShipCandidate>;
-type Lease={ship:D09Ship;owner:string;revision:number;epoch:number;recover:boolean;anchor:Foot;anchorAt:number;holdUntil:number;state:'pending'|'ready';source?:D09ExpeditionVerified;runtime?:Near};
+type Lease={ship:D09Ship;owner:string;revision:number;epoch:number;recover:boolean;anchor:Foot;anchorAt:number;holdUntil:number;state:'pending'|'ready';source?:D09ExpeditionVerified;runtime?:Near;threshold?:ReturnType<typeof createD19ThresholdStage>;thresholdReadyAt?:number};
 const resourceHoldMs=60_000;
 const valid=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
 const center=(ship:D09Ship)=>d09HatchPose(ship,0).leaf.position[0]+.85;
@@ -89,15 +93,20 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    if(current!==lease)return;
    const again=selected(id);
    if(source.ship!==ship||(!(again&&again.revision===lease.revision&&again.ship===ship&&again.recover===recover)&&!resourceHold(lease)))throw Error('D09 selection changed during pin');
-   const runtime=createMountedD09ShipCandidate(source,h,s,service,{...host,branchOnly:true,
+   // Only the server-selected original expedition may mount D19. Both
+   // resource leases are created before publishing the near selection.
+   if(ship==='expedition'&&host.thresholdSource)lease.threshold=createD19ThresholdStage(source,host.thresholdSource,lease.epoch);
+   const selectedSource=lease.threshold?.selected??source;
+   const runtime=createMountedD09ShipCandidate(selectedSource,h,s,service,{...host,branchOnly:true,
     mounted:q=>current===lease&&lease.state==='ready'&&q===ship&&host.mounted(),
     originalDockAllowed:(c,q)=>q===ship&&c.principal===lease.owner&&c.revision===lease.revision&&host.originalDockAllowed(c,q)});
    // Set readiness before querying the ready-gated runtime; revoke on any
    // mismatch. A durable recovery must stand on the actual newly pinned S.
-   lease.source=source;lease.runtime=runtime;lease.state='ready';
+   lease.source=selectedSource;lease.runtime=runtime;lease.state='ready';
    if(recover){const cp=host.durableReturnFoot(id);if(!cp?.foot||!runtime.geometry.stand(cp.foot)||(!again||!runtime.geometry.stand(again.foot)))throw Error('D09 recovered foot lacks real selected S');}
-   host.publishSource?.(source);
+   host.publishSource?.(selectedSource);
   }).catch(()=>{
+   lease.threshold?.retire();
    if(current===lease){current=undefined;epoch++;failedUntil=host.now()+2000;host.publishSource?.(undefined);}
   }).finally(()=>{loading=undefined;});
  }
@@ -157,6 +166,21 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   if(!q||!p||q.ship!==p.l.ship||q.epoch!==p.l.epoch)return false;
   return p.l.runtime!.action(id,revision,{ship:q.ship,action:q.action,expectedRevision:q.expectedRevision});
  }
+ /** Presentation readiness only; IDs are issued by this server stage, and
+  * the active same-principal near lease and real accepted foot are rechecked.
+  * A report alone may never create a resource, seat or departure right. */
+ function acknowledgeD19Threshold(id:string,revision:number,raw:unknown){
+  const a=readD19ThresholdReadyIntent(raw),p=eligibleLease(id,revision);
+  if(!a||!p||p.l.ship!=='expedition'||!p.l.threshold?.matches(a))return false;
+  p.l.thresholdReadyAt=host.now();return true;
+ }
+ function x01DepartureLease(id:string,revision:number,epoch:number){
+  const p=eligibleLease(id,revision);
+  if(!p||p.l.ship!=='expedition'||p.l.epoch!==epoch||p.l.recover||!inside(p.c.foot,p.l.ship)||!forward(p.c,p.l.ship)||!p.l.runtime?.geometry.stand(p.c.foot))return;
+  const now=host.now(),ack=p.l.thresholdReadyAt;
+  if(ack===undefined||!Number.isFinite(ack)||now<ack||now-ack>3000)return;
+  return p.l.threshold?.lease();
+ }
  function packet(id:string,revision:number):D09FleetPacket|undefined{
   const l=current;
   if(!l)return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch,ship:null,pending:false,ready:false,gate:null});
@@ -164,7 +188,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   const state=l.runtime!.snapshot();if(!state)return;
   const personal=id===l.owner&&revision===l.revision?l.runtime!.packet(id,revision):undefined;
   const gate=personal??{domain:'weiyang-hub',domainRevision:revision,ship:l.ship,...state,offer:null,actuating:false};
-  return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:false,ready:true,gate});
+  return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:false,ready:true,gate,...(l.threshold?.active()?{threshold:l.threshold.binding}:{})});
  }
  function tick(ids:readonly string[]){
   const l=current;
@@ -175,10 +199,10 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
    const still=c?.revision===l.revision&&(nearBranch(c.foot,l.ship)||Math.hypot(c.foot.east-center(l.ship),c.foot.north-422)<=.65);
    // Never unload S beneath a connected accepted body or a persisted owner
    // still inside/approaching the original branch after disconnection.
-   if(!durable&&!still&&!resourceHold(l)&&l.runtime!.canRetire()){current=undefined;epoch++;host.publishSource?.(undefined);}
+   if(!durable&&!still&&!resourceHold(l)&&l.runtime!.canRetire()){l.threshold?.retire();current=undefined;epoch++;host.publishSource?.(undefined);}
   }
   if(!current&&!loading)for(const id of ids){begin(id);if(current)break;}
  }
- function disconnect(id:string){if(current?.owner===id)current.holdUntil=-Infinity;current?.runtime?.disconnect(id);}
- return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,tick,disconnect,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
+ function disconnect(id:string){if(current?.owner===id){current.holdUntil=-Infinity;current.thresholdReadyAt=undefined;}current?.runtime?.disconnect(id);}
+ return {geometry:{stand,step},packet,action,permitsStep,cockpitReady,tick,disconnect,acknowledgeD19Threshold,x01DepartureLease,settled:()=>loading??Promise.resolve(),selectedSource:()=>current?.state==='ready'?current.source:undefined};
 }

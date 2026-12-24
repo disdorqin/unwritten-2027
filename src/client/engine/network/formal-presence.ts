@@ -1,3 +1,4 @@
+import {readD19ThresholdReadyIntent} from '../../../shared/world-v4/space/d19-threshold-wire';
 import {createNativeWeiyangMotionEnvelope} from './native-weiyang-motion';
 import {createCraterDisplayReader} from '../../../shared/crater-workshop-display-wire';
 import {originalTourTransport} from './original-tour-transport';
@@ -255,6 +256,22 @@ export class FormalPresenceClient {
       this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&!channel.session||!this.sendPose(0,true,channel?.inFlight===true&&!channel.pendingState))return false;
     const sent=this.sendEvent(JSON.stringify({type:'event',kind:'d09-fleet-action',domainRevision:this.domainRevision,intent:a}));
     if(sent&&channel&&!channel.inFlight)void this.flushPoll(channel);return sent;
+  }
+  private d19ReadyKey:string|undefined;
+  private d19ReadyAt=-Infinity;
+  /** Only call after DomainLoader has verified the actual committed V root
+   * and the distinct registered S surfaces. This is presentation readiness;
+   * it never manufactures a source lease or authorizes a pilot. */
+  reportD19ThresholdReady(mountedGeneration:number):boolean{
+    const v=this.d09Fleet,channel=this.poll;
+    if(this.options.spaceMissionResourcesAllowed===false||!v?.ready||v.ship!=='expedition'||!v.threshold||
+      this.visibility()!=='visible'||this.legacyTransportLocked||!this.publishReady||channel&&!channel.session)return false;
+    const a=readD19ThresholdReadyIntent({ship:'expedition',epoch:v.epoch,mountedGeneration,...v.threshold});if(!a)return false;
+    const key=[v.domainRevision,a.epoch,a.visualLease,a.supportLease,a.mountedGeneration].join(':');
+    if(key===this.d19ReadyKey&&this.now()-this.d19ReadyAt<1000)return true;
+    const sent=this.sendEvent(JSON.stringify({type:'event',kind:'d19-threshold-ready',domainRevision:this.domainRevision,intent:a}));
+    if(sent){this.d19ReadyKey=key;this.d19ReadyAt=this.now();if(channel&&!channel.inFlight)void this.flushPoll(channel);}
+    return sent;
   }
   get nativeD09ExpeditionCandidateSupported(){return this.nativeD07ServiceCandidateSupported&&this.nativeD09ExpeditionSupported;}
   get d09Expedition(){const v=this.d09ExpeditionView;return this.nativeD09ExpeditionCandidateSupported&&this.domain==='weiyang-hub'&&v?.packet.domainRevision===this.domainRevision&&this.now()>=v.receivedAt&&this.now()-v.receivedAt<=2000?v.packet:undefined;}
@@ -1140,7 +1157,7 @@ export class FormalPresenceClient {
       [missionConsole.east,missionConsole.north,missionConsole.height].every(v=>typeof v==='number'&&Number.isFinite(v))
       ?{east:missionConsole.east as number,north:missionConsole.north as number,height:missionConsole.height as number}:undefined;
     if(this.spaceMission.locked())this.publishReady=false;
-    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;this.nativeD07ServiceSupported=message.persistentGuest===true&&message.nativeD07ServiceCandidateSupported===true;this.d07ServiceView=undefined;this.nativeD09ExpeditionSupported=message.persistentGuest===true&&message.nativeD09ExpeditionCandidateSupported===true;this.d09ExpeditionView=undefined;this.nativeD09FleetSupported=message.persistentGuest===true&&message.nativeD09FleetCandidateSupported===true;this.d09FleetView=undefined;this.d09FleetJoinSerial++;
+    this.nativeD07Supported=message.persistentGuest===true&&message.nativeD07CandidateSupported===true;this.d07View=undefined;this.nativeD07ServiceSupported=message.persistentGuest===true&&message.nativeD07ServiceCandidateSupported===true;this.d07ServiceView=undefined;this.nativeD09ExpeditionSupported=message.persistentGuest===true&&message.nativeD09ExpeditionCandidateSupported===true;this.d09ExpeditionView=undefined;this.nativeD09FleetSupported=message.persistentGuest===true&&message.nativeD09FleetCandidateSupported===true;this.d09FleetView=undefined;this.d09FleetJoinSerial++;this.d19ReadyKey=undefined;this.d19ReadyAt=-Infinity;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;

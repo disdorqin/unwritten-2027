@@ -1,3 +1,4 @@
+import {readVerifiedD19Threshold,createD19ThresholdSurfaces,D19_THRESHOLD_PROOF} from '../src/shared/world-v4/space/d19-threshold-source.ts';
 // Byte/selection check only. Does not mount a candidate or grant travel.
 import assert from 'node:assert/strict';
 import {isolatedCeremonyQaStart} from '../src/server/v4-isolated-ceremony-qa.ts';
@@ -10,6 +11,8 @@ import {readVerifiedD07ServiceRoute} from '../src/shared/world-v4/space/d07-serv
 import {readVerifiedD09Expedition} from '../src/shared/world-v4/space/d09-expedition-support.ts';
 import {readVerifiedD09Candidate,d09Ships} from '../src/shared/world-v4/space/d09-hatch-geometry.ts';
 const read=async p=>Uint8Array.from(await readFile(p.startsWith('/models/')?'public'+p:p)).buffer;
+const d19Threshold=await readVerifiedD19Threshold(read,true);assert(d19Threshold.proofVerified);assert.equal(createD19ThresholdSurfaces(d19Threshold).length,2);
+console.log(JSON.stringify({d19Threshold:{visual:d19Threshold.visualBytes.byteLength,embedded:d19Threshold.embeddedBytes.byteLength,support:d19Threshold.supportBytes.byteLength,sourceProof:D19_THRESHOLD_PROOF},scope:'source only; actual mounted resource lease separate'}));
 // Newly restored source core is inside public/models, and its pin inside
 // src/shared. Assert the exact image bytes rather than relying on COPY alone.
 const digest=b=>createHash('sha256').update(b).digest('hex');

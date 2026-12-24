@@ -1,3 +1,4 @@
+import {D19_THRESHOLD_ASSET,D19_THRESHOLD_INSTANCE,D19_THRESHOLD_SUPPORT,D19_THRESHOLD_VISUAL} from '../../../shared/world-v4/space/d19-threshold-source';
 import {SidecarReadAhead,observedSlowSidecar} from '../assets/sidecar-read-ahead';
 import {d09MobileAtomicMountLimit,isD09NativeAsset} from '../assets/d07-service-ao';
 import {decodedContainerMountWeight} from '../assets/decoded-residency';
@@ -542,6 +543,22 @@ export class DomainLoader {
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
+  /** Actual committed near scene V and independently registered S, never
+   * inferred from a planned/verified manifest or an unmounted root. */
+  readD19ThresholdMount(chunkId:string):Readonly<{mountedGeneration:number}>|undefined{
+    if(chunkId!=='original-weiyang-d09-expedition')return;
+    const slot=this.slots.get(chunkId),m=slot?.mounted;
+    if(!slot||slot.state!=='mounted'||!m||slot.blocked.length||!Number.isSafeInteger(slot.generation)||slot.generation<1)return;
+    const asset=slot.chunk.assets.find(a=>a.assetId===D19_THRESHOLD_ASSET.assetId);
+    const root=m.roots.find(r=>r.name===D19_THRESHOLD_INSTANCE);
+    const visual=m.loads.find(l=>l.key.assetId===D19_THRESHOLD_ASSET.assetId&&l.key.contentHash===D19_THRESHOLD_VISUAL.sha256&&l.key.byteLength===D19_THRESHOLD_VISUAL.bytes);
+    if(!asset||asset.collision.sha256!==D19_THRESHOLD_SUPPORT.sha256||asset.collision.byteLength!==D19_THRESHOLD_SUPPORT.bytes||
+       !root||root.parent!==this.sceneRoot||!root.enabled||!visual||this.deps.containers.get(visual.key)!==visual.entry)return;
+    const surfaces=m.supportSurfaces.filter(s=>s.instanceId===D19_THRESHOLD_INSTANCE);
+    if(surfaces.length!==2||!surfaces.every(s=>s.chunkId===chunkId&&this.deps.support.hasRegisteredSurface(s)))return;
+    return {mountedGeneration:slot.generation};
+  }
+
   indexPartition(manifest: PartitionManifest): void { this.partition.attach(manifest); }
   get partitionDiagnostics() { return this.partition.counts; }
   getRoomsAt(domainId:string,east:number,north:number,height:number) { return this.partition.roomsAt(domainId,east,north,height); }

@@ -1,3 +1,4 @@
+import {D19_THRESHOLD_ASSET,D19_THRESHOLD_DATUM,D19_THRESHOLD_INSTANCE,D19_THRESHOLD_REGISTRY,D19_THRESHOLD_VISUAL,createD19ThresholdSurfaces,type D19ThresholdVerified} from './d19-threshold-source.js';
 /** Exact near-only expedition source, extracted conservatively around the
  * reviewed original route, never a dock grant. */
 import {beginTriangleSurfaceProvider,beginTriangleObstacleProvider,createTriangleSurfaceProvider,createTriangleObstacleProvider,type SupportSurfaceProvider} from '../../../client/engine/physics/support.js';
@@ -20,7 +21,7 @@ export const d09ShipPins:Readonly<Record<D09Ship,Readonly<{path:string;bytes:num
  'transport-engineering':{path:'assets-source/world-v4/space/d09-native-transport-engineering/manifest.json',bytes:37605,sha256:'d1813b8a9ee2b0a9b472005a96bd250edda7e3bc16fa598d68e73fc5b20d9a4b'},
 };
 const brand:unique symbol=Symbol('exact D09 near-ship source');
-export type D09ExpeditionVerified=Readonly<{[brand]:true;ship:D09Ship;centerE:number;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>;sillFaces:readonly SillFace[]}>;
+export type D09ExpeditionVerified=Readonly<{[brand]:true;ship:D09Ship;centerE:number;registryDigest:string;manifestDigest:string;threshold?:D19ThresholdVerified;placements:readonly Placement[];resources:readonly Pin[];meshPins:readonly MeshPin[];route:readonly Vec[];approach:Vec;inside:Vec;surfaces:readonly SupportSurfaceProvider[];obstacles:readonly SupportSurfaceProvider[];visualDependencies:ReadonlyMap<string,readonly Pin[]>;sillFaces:readonly SillFace[]}>;
 const vec=(a:unknown):a is Vec=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
 const hash=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export type D09ExpeditionReadOptions=Readonly<{yieldControl?:()=>Promise<void>}>;
@@ -35,6 +36,7 @@ export async function readVerifiedD09Ship(ship:D09Ship,read:(name:string)=>Promi
  if(m.schema!==1||m.candidateOnly!==true||m.mountAllowed!==false||m.authority!==null||m.placements.length!==22||m.meshes.length!==20||m.resources.length!==15||
    JSON.stringify(m.capsuleTube)!=='{"centerRadius":0.45,"extractionMargin":1,"minH":-6.35,"maxH":-3.65}'||!m.routeENH.every(vec)||!vec(m.approachENH)||!vec(m.insideENH))throw Error('D09 first-piece exact selection mismatch');
  const centerE=m.approachENH[0],yawlessHatch=d09HatchPose(ship,0).leaf.position;
+ if(ship==='expedition'&&m.sourcePins?.registry?.sha256!==D19_THRESHOLD_REGISTRY)throw Error('D19 original registry identity mismatch');
  if(!Number.isFinite(centerE)||Math.abs(centerE-yawlessHatch[0]-.85)>1e-6||m.insideENH[0]!==centerE||
    JSON.stringify(m.groups)!==JSON.stringify(['exterior-'+ship,'corridor-'+ship,'habitat-'+ship,'cockpit-'+ship])||
    m.placements.some((p:Placement)=>!(p.instanceId.startsWith('port-'+ship+'-')||p.instanceId==='port-dock-'+ship||p.instanceId==='d09-'+ship+'-mount')))throw Error('D09 selected original ship identity mismatch '+ship);
@@ -96,7 +98,18 @@ export async function readVerifiedD09Ship(ship:D09Ship,read:(name:string)=>Promi
    if(floor.length)surfaces.push(await build('floor',{...common,triangles:floor,id:p.instanceId+':floor'}));
   }
  }
- return {[brand]:true,ship,centerE,placements,resources,meshPins,route:m.routeENH,approach:m.approachENH,inside:m.insideENH,surfaces,obstacles,visualDependencies,sillFaces};
+ return {[brand]:true,ship,centerE,registryDigest:m.sourcePins.registry.sha256,manifestDigest:d09ShipPins[ship].sha256,placements,resources,meshPins,route:m.routeENH,approach:m.approachENH,inside:m.insideENH,surfaces,obstacles,visualDependencies,sillFaces};
+}
+/** Bind only the verified threshold supplement to the exact expedition
+ * assembly. The base source is immutable; no other ship, authority,
+ * original obstacle or dynamic leaf is changed. */
+export function attachD19Threshold(v:D09ExpeditionVerified,t:D19ThresholdVerified):D09ExpeditionVerified{
+ const surfaces=createD19ThresholdSurfaces(t);
+ if(v?.[brand]!==true||v.ship!=='expedition'||v.centerE!==D19_THRESHOLD_DATUM[0]||v.manifestDigest!==d09ExpeditionPin.sha256||
+    v.registryDigest!==D19_THRESHOLD_REGISTRY||v.threshold||surfaces.length!==2||surfaces.some((s,i)=>s.id!==D19_THRESHOLD_INSTANCE+':threshold-'+i||s.domainId!=='weiyang-hub'))throw Error('D19 selected assembly/active support mismatch');
+ const placement:Placement={group:'cockpit-expedition',instanceId:D19_THRESHOLD_INSTANCE,assetId:D19_THRESHOLD_ASSET.assetId,transform:{position:[...D19_THRESHOLD_DATUM],rotation:[0,0,0,1],scale:[1,1,1]},visual:D19_THRESHOLD_VISUAL,mesh:null,support:true,dynamic:false};
+ const visualDependencies=new Map(v.visualDependencies);visualDependencies.set(D19_THRESHOLD_VISUAL.uri,[D19_THRESHOLD_VISUAL]);
+ return {...v,threshold:t,placements:[...v.placements,placement],resources:[...v.resources,D19_THRESHOLD_VISUAL],visualDependencies,surfaces:[...v.surfaces,...surfaces]};
 }
 function routeDistance(v:D09ExpeditionVerified,e:number,n:number){
  let d=Infinity;for(let i=1;i<v.route.length;i++){const a=v.route[i-1]!,b=v.route[i]!,dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((e-a[0])*dx+(n-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(e-a[0]-t*dx,n-a[1]-t*dy));}return d;

@@ -528,6 +528,9 @@ export class SupportIndex {
     };
   }
 
+  /** Trusted existing registration identity, not a collision or walking grant. */
+  hasRegisteredSurface(provider:SupportSurfaceProvider):boolean{return this.surfaces.get(provider.id)===provider;}
+
   unregisterSurface(id: string): boolean {
     const old=this.surfaces.get(id);
     const removed = this.surfaces.delete(id);

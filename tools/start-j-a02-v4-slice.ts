@@ -1,3 +1,4 @@
+import {D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT} from '../src/shared/world-v4/space/d19-threshold-source.js';
 import {d09MobileAOPin} from '../src/shared/world-v4/space/d09-mobile-visual.js';
 import {originalCloudTerrace} from '../src/shared/original-cloud-terrace-pin.js';
 import {originalCloudRegistration,originalSummitRegistration} from '../src/shared/original-summit-registration-pin.js';
@@ -92,6 +93,8 @@ const nativeD07Candidate=process.env.UW4_NATIVE_D07_CANDIDATE==='on';
 const nativeD07ServiceCandidate=process.env.UW4_NATIVE_D07_SERVICE_CANDIDATE==='on';
 const nativeD09ExpeditionCandidate=process.env.UW4_NATIVE_D09_EXPEDITION_CANDIDATE==='on';
 const nativeD09FleetCandidate=process.env.UW4_NATIVE_D09_FLEET_CANDIDATE==='on';
+const nativeD19ThresholdCandidate=process.env.UW4_NATIVE_D19_THRESHOLD_CANDIDATE==='on';
+if(nativeD19ThresholdCandidate&&!nativeD09FleetCandidate)throw Error('D19 threshold requires isolated D09 fleet');
 if(nativeD09FleetCandidate&&!nativeD09ExpeditionCandidate)throw Error('Native D09 fleet requires isolated expedition candidate');
 if(nativeD09ExpeditionCandidate&&!nativeD07ServiceCandidate)throw Error('Native D09 expedition requires isolated service candidate');
 if(nativeD07ServiceCandidate&&!nativeD07Candidate)throw Error('Native D07 service requires isolated canonical candidate');
@@ -226,7 +229,8 @@ const server = await startPresence((req, res) => {
     const servicePins=nativeD07ServiceResources?[d07ServiceRoutePin,...nativeD07ServiceResources.collisionPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
     const selectedD09=activeFleetSource??nativeD09ExpeditionResources;
     const expeditionPins=selectedD09?[nativeD09FleetCandidate?d09ShipPins[selectedD09.ship]:d09ExpeditionPin,d09Pins.variant,d09Pins.registry,d09Pins.receipt,...[d09Pins.leaf,d09Pins.mount].map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256})),...selectedD09.meshPins.flatMap(p=>p.path?[{path:p.path,bytes:p.bytes,sha256:p.sha256}]:[])]:[];
-    const pins=[...servicePins,...expeditionPins,d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
+    const thresholdPins=nativeD19ThresholdCandidate&&selectedD09?.ship==='expedition'&&selectedD09.threshold?[D19_THRESHOLD_VARIANT,D19_THRESHOLD_SUPPORT]:[];
+    const pins=[...servicePins,...expeditionPins,...thresholdPins,d07JointSpecPin,d07NativeLowerManifestPin,...Object.values(d07ApproachPins),...Object.values(d07JointPins).map(p=>({path:p.sidecar,bytes:p.sidecarBytes,sha256:p.sidecarSha256}))];
     const pin=pins.find(p=>p.path===sourcePath);if(!pin){res.writeHead(404).end();return;}
     void readFile(resolve(projectRoot,pin.path)).then(bytes=>{
       if(bytes.length!==pin.bytes||createHash('sha256').update(bytes).digest('hex')!==pin.sha256)throw Error('Native D07 source pin mismatch');
@@ -338,7 +342,7 @@ const server = await startPresence((req, res) => {
   // Normal local candidate always reuses the original mounted policy.
   nativeIcePuzzleCandidate,
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate,nativeD09FleetCandidate,nativeD09FleetSource:source=>{activeFleetSource=source;}});
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true,candidateOriginalTour:tourEnabled,skyEastLink:skyEastSupport?.canStep,useEarnedOrbitalGate:true,nativeD07Candidate,nativeD07ServiceCandidate,nativeD09ExpeditionCandidate,nativeD09FleetCandidate,nativeD19ThresholdCandidate,nativeD09FleetSource:source=>{activeFleetSource=source;}});
     if(process.env.UW4_MOUNTED_RELEASE==='on'&&(!mounted.certification.front||!mounted.certification.rear||!mounted.certification.seam)){
       mounted.dispose?.();throw Error('Mounted 4.0 requires certified cable services and common seam');
     }

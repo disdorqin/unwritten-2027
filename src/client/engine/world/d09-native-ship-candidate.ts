@@ -1,3 +1,4 @@
+import {D19_THRESHOLD_ASSET,D19_THRESHOLD_INSTANCE,D19_THRESHOLD_SUPPORT} from '../../../shared/world-v4/space/d19-threshold-source';
 /** Reusable exact single-ship V/S staging. Source-only, not connected to the
  * current main loader. Caller must hold one authorized berth lease. */
 import type {CompiledRegistry} from './domain-loader';
@@ -15,10 +16,10 @@ export function d09NativeShipSelection(v:D09ExpeditionVerified,h:D09Verified,s:D
  const assets:NonNullable<CompiledRegistry['chunks'][number]['assets']>=[],instances:CompiledRegistry['chunks'][number]['instances']=[],visualDependencies=new Map<string,readonly VerifiedVisualPin[]>();
  const owner=v.placements.find(p=>p.instanceId==='port-dock-'+ship);if(!owner?.visual.uri)throw Error('D09 source support owner missing');
  for(const p of v.placements){
-  const pin=p.visual,uri=pin.uri,assetId='d09-'+ship+':'+p.assetId;
+  const pin=p.visual,uri=pin.uri,threshold=p.instanceId===D19_THRESHOLD_INSTANCE,assetId=threshold?D19_THRESHOLD_ASSET.assetId:'d09-'+ship+':'+p.assetId;
   const deps=uri&&v.visualDependencies.get(uri);if(!uri||!deps)throw Error('D09 exact visual closure unavailable');
   if(!assets.some(a=>a.assetId===assetId))assets.push({assetId,kind:p.dynamic?'dynamic-interactive':'fixed-static',revision:pin.sha256,visual:{materialFamily:'original-weiyang-'+ship,lods:[{level:0,uri,sha256:pin.sha256,byteLength:pin.bytes}]},
-   collision:p.instanceId===owner.instanceId?{uri:'source-grid://'+chunkId,supportRequired:true}:{uri:'unresolved://d09-'+ship+'-exact-source-grid',supportRequired:false}});
+   collision:threshold?{uri:'/__uw4/native-d07-source/'+D19_THRESHOLD_SUPPORT.path,sha256:D19_THRESHOLD_SUPPORT.sha256,byteLength:D19_THRESHOLD_SUPPORT.bytes,supportRequired:true}:p.instanceId===owner.instanceId?{uri:'source-grid://'+chunkId,supportRequired:true}:{uri:'unresolved://d09-'+ship+'-exact-source-grid',supportRequired:false}});
   instances.push({instanceId:p.instanceId,assetId,domainId,chunkId,transform:{position:[...p.transform.position],rotation:[...p.transform.rotation],scale:[...p.transform.scale]}});
   visualDependencies.set(uri,deps.map(x=>({uri:x.uri!,sha256:x.sha256,bytes:x.bytes})));
  }

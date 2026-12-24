@@ -1,3 +1,5 @@
+import {readVerifiedD19Threshold} from '../../shared/world-v4/space/d19-threshold-source';
+import {attachD19Threshold} from '../../shared/world-v4/space/d09-expedition-support';
 import {shouldPrepareNativeD09,clipD09MobileRetreat} from './network/native-weiyang-motion';
 import { validName } from '../../shared/presence-name';
 import {originalTourRestoreHeight} from './world/original-tour-restore-foot';
@@ -1123,7 +1125,12 @@ async function main(): Promise<void> {
         if(!slot?.mounted&&(slot?.state==='failed'||slot?.state==='blocked')&&retireFleetNear()){
           fleetFailedEpoch=p.epoch;say(state,'舰船源未就绪，可在原港口安全退回。');return;
         }
-        if(p.ready&&p.gate)fleetNear.presentation.apply(p.gate);else fleetNear.presentation.suspend();return;
+        if(p.ready&&p.gate)fleetNear.presentation.apply(p.gate);else fleetNear.presentation.suspend();
+        if(p.ready&&pcSpaceResources&&p.ship==='expedition'&&p.threshold){
+          const mounted=loader.readD19ThresholdMount(d09NativeShipChunk('expedition'));
+          if(mounted)presence.reportD19ThresholdReady(mounted.mountedGeneration);
+        }
+        return;
       }
       if(!ship||!p.ready||fleetLoad||fleetFailedEpoch===p.epoch||performance.now()<fleetRetryAt)return;
       const center=d09HatchPose(ship,0).leaf.position[0]+.85;
@@ -1137,10 +1144,14 @@ async function main(): Promise<void> {
         const h=await readVerifiedD09Candidate(read);controller.signal.throwIfAborted();
         const v=await readVerifiedD09Ship(ship,read,{yieldControl:async()=>{await new Promise<void>(r=>setTimeout(r,0));controller.signal.throwIfAborted();}});return [v,h] as const;
       })();
-      void staged.then(([v,h])=>{
-        const q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||presence.nativeD09FleetJoinSerial!==pending.joinSerial||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==pending.domainRevision)return;
+      void staged.then(async ([v,h])=>{
+        let q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||presence.nativeD09FleetJoinSerial!==pending.joinSerial||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==pending.domainRevision)return;
+        const threshold=q.threshold;
+        const selected=threshold&&ship==='expedition'?attachD19Threshold(v,await readVerifiedD19Threshold(read)):v;
+        q=presence.d09Fleet;if(controller.signal.aborted||fleetLoad!==pending||presence.nativeD09FleetJoinSerial!==pending.joinSerial||!q?.ready||q.ship!==ship||q.epoch!==pending.epoch||q.domainRevision!==pending.domainRevision||
+          q.threshold?.visualLease!==threshold?.visualLease||q.threshold?.supportLease!==threshold?.supportLease)return;
         const near={ship,epoch:q.epoch,domainRevision:q.domainRevision,joinSerial:pending.joinSerial,presentation:createD09ShipPresentation(ship,id=>fleetRoot(ship,id),q.domainRevision)};
-        const selection=d09NativeShipSelection(v,h,service,()=>{
+        const selection=d09NativeShipSelection(selected,h,service,()=>{
           const live=presence.d09Fleet;return live?.ready&&live.ship===ship&&live.epoch===near.epoch&&live.domainRevision===near.domainRevision&&presence.nativeD09FleetJoinSerial===near.joinSerial&&live.gate?.revision===near.presentation.revision()?near.presentation.step():0;
         },true);
         loader.indexVerifiedSelection(selection);fleetNear=near;

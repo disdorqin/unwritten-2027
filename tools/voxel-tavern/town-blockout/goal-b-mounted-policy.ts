@@ -1,3 +1,4 @@
+import {readVerifiedD19Threshold} from '../../../src/shared/world-v4/space/d19-threshold-source';
 import {mkdirSync} from 'node:fs';
 import {join,resolve,dirname,sep} from 'node:path';
 import {readFile} from 'node:fs/promises';
@@ -24,7 +25,7 @@ type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub';
 /** Existing mounted production host wrapper. The only added permission port
  * is read-only and fails closed when absent. No alternate world or ledger. */
-export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean;nativeD09ExpeditionCandidate?:boolean;nativeD09FleetCandidate?:boolean;nativeD09FleetSource?:(v:D09ExpeditionVerified|undefined)=>void},story?:Story){
+export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbitalGate?:boolean;releasedExpeditionDomains?:ReadonlySet<string>;nativeD07Candidate?:boolean;nativeD07ServiceCandidate?:boolean;nativeD09ExpeditionCandidate?:boolean;nativeD09FleetCandidate?:boolean;nativeD19ThresholdCandidate?:boolean;nativeD09FleetSource?:(v:D09ExpeditionVerified|undefined)=>void},story?:Story){
  const base=await createMountedPresenceCablePolicy(context);
  if(!context.guestDirectory||!context.undergroundInventory||!base.createSkyWingRuntime)return base;
  let earned:NonNullable<Story>['orbital']|undefined;
@@ -48,6 +49,7 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
  const fleetEnabled=serviceVerified&&context.nativeD09ExpeditionCandidate&&context.nativeD09FleetCandidate===true;
  const expeditionVerified=serviceVerified&&context.nativeD09ExpeditionCandidate&&!fleetEnabled?await readVerifiedD09Expedition(readNative):undefined;
  const hatchVerified=expeditionVerified||fleetEnabled?await readVerifiedD09Candidate(readNative):undefined;
+ const thresholdVerified=fleetEnabled&&context.nativeD19ThresholdCandidate===true?await readVerifiedD19Threshold(readNative,true):undefined;
  let nativeFleet:ReturnType<typeof createMountedD09FleetCandidate>|undefined;
  let nativeExpedition:ReturnType<typeof createMountedD09ExpeditionCandidate>|undefined;
  let nativeService:ReturnType<typeof createMountedD07ServiceCandidate>|undefined;
@@ -108,7 +110,7 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
        {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
       durableReturnFoot:id=>ports.checkpoint(id),durableRecovery:id=>ports.fleetDurableRecovery?.(id),serviceStep:id=>serviceGate.sourceStep(id),
       originalDockAllowed:c=>ports.orbitalAllowed?.(c.principal,'return')===true&&ports.checkpoint(c.principal)?.domain===hub&&ports.checkpoint(c.principal)?.revision===c.revision,
-      loadShip:ship=>readVerifiedD09Ship(ship,readNative),publishSource:context.nativeD09FleetSource,
+      loadShip:ship=>readVerifiedD09Ship(ship,readNative),publishSource:context.nativeD09FleetSource,thresholdSource:thresholdVerified,
     });return nativeFleet;
   }}:{}),
   ...(expeditionVerified&&hatchVerified&&serviceVerified?{nativeD09Expedition:(ports,canonical,serviceGate)=>{
