@@ -98,9 +98,9 @@ test('actual fixed rear S and original obstacle owner preserve the authored hiki
     frames++;metres+=Math.hypot(after.east-before.east,after.north-before.north);airFrames+=Number(!after.grounded);
     const height=get(after.east-300,after.north-676);assert(height!==undefined);
     maxCentreDelta=Math.max(maxCentreDelta,Math.abs(after.height-height));
-    // The existing controller intentionally stands on the highest eligible
-    // footprint probe, not necessarily the centre of a sloping tread.
-    const contacts=[[0,0],[BODY_RADIUS,0],[-BODY_RADIUS,0],[0,BODY_RADIUS],[0,-BODY_RADIUS]].map(([e,n])=>index.query({east:after.east+e,north:after.north+n,heightH:before.height+STEP_HEIGHT,maxDrop:STEP_HEIGHT+.46,domainId:'summit'})?.topH).filter((v):v is number=>v!==undefined);
+    // Continuous original rear terrain owns the centre foot. The four rim
+    // probes may select authored solid treads but cannot borrow higher terrain.
+    const contacts=[[0,0],[BODY_RADIUS,0],[-BODY_RADIUS,0],[0,BODY_RADIUS],[0,-BODY_RADIUS]].map(([e,n],i)=>index.query({east:after.east+e,north:after.north+n,heightH:before.height+STEP_HEIGHT,maxDrop:STEP_HEIGHT+.46,domainId:'summit',rim:i!==0})?.topH).filter((v):v is number=>v!==undefined);
     assert(contacts.length>0);
     maxContactError=Math.max(maxContactError,Math.abs(after.height-Math.max(...contacts)));
     maxStepDelta=Math.max(maxStepDelta,after.height-before.height);

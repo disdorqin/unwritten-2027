@@ -308,11 +308,13 @@ test('Q2-wiring rejects an invalid budget instead of applying guessed limits', (
 test('Q2-wiring upload budget really caps covered prewarm and follows the tier', () => {
   const low = createMobileBudget('low');
   assert.deepEqual(mobileCoveredLimits(low, {}), {
+    strictGroupBudget:true,
     budget: {maxGroups: 2, maxBytes: 500_000},
     textureBudget: {maxTextures: 4, maxBytes: 500_000},
   });
   const high = createMobileBudget('high');
   assert.deepEqual(mobileCoveredLimits(high, {}), {
+    strictGroupBudget:true,
     budget: {maxGroups: 2, maxBytes: 2_000_000},
     textureBudget: {maxTextures: 4, maxBytes: 2_000_000},
   });

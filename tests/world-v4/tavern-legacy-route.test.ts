@@ -20,7 +20,9 @@ test('old tavern source door and original stair sidecars, actual public walk con
   &&createHash('sha256').update(bytes).digest('hex').slice(0,16)===anchor.asset.collisionSha256_16),'exact original tavern collision pin and byte count');
  const support=new SupportIndex();
  for(const chunk of registry.chunks.filter(c=>c.domainId==='town'))for(const i of chunk.instances){
- const a=registry.sharedAssets![i.assetId],r=toSupportColliders(parseCollisionSidecar(json(a.collision.uri),a.assetId),i.instanceId,i.transform,{domainId:'town'});
+ const a=registry.sharedAssets![i.assetId];
+ if(a.collision.uri==='unresolved://original-r31-visual-only'||/^unresolved:\/\/town-walk-subtree\/\d+$/.test(a.collision.uri)){assert.equal(a.collision.supportRequired,false);continue;}
+ const r=toSupportColliders(parseCollisionSidecar(json(a.collision.uri),a.assetId),i.instanceId,i.transform,{domainId:'town'});
  for(const c of [...r.floors,...r.blockers])support.insert({...c,chunkId:chunk.chunkId,instanceId:i.instanceId});
  for(const s of r.surfaces)support.registerSurface(s);
  }

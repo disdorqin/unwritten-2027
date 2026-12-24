@@ -50,7 +50,10 @@ test('Solar integration binds one reviewed forest lease to R2, never the terrain
     ? host : readFileSync('tools/c-handoff/friend-c-forest-host.patch','utf8');
   assert.equal(wiring.match(/createRidgeTreeLeases\(host\.app,support,front\.surfaces\)/g)?.length,1);
   assert.match(wiring,/ridgeTrees\?\.sync\(mountedIds\)/);
-  assert.match(wiring,/ridgeTrees\?\.update\(presence\.currentDomain,sim\.pose\)/);
+  // Ordinary walking still uses sim.pose; the authored train rider replaces only the scenery focus.
+  assert.match(wiring,/ridgeTrees\?\.update\(viewDomain,sceneFocus\)/);
+  assert.match(wiring,/const viewDomain=presence\.currentDomain;/);
+  assert.match(wiring,/const sceneFocus=riderScenery\?\?sim\.pose;/);
   assert.match(wiring,/ridgeTrees\?\.destroy\(\)/);
   assert.doesNotMatch(host,/createOriginalFrontForest\(/);
   const chunk = registry.chunks.find((c: any) => c.chunkId === 'front-ridge');

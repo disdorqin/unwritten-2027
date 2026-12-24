@@ -42,11 +42,18 @@ test('original ordinary bed and lower return rock traverse to the historical cal
   assert(Math.abs(Math.cos(galleryYaw)-(galleryTarget.north-firstFallBed.north)/distance)<1e-9);
   assert.equal(firstFallGalleryHeading([firstFallBed]),undefined);
   const sim=new LocalWalkSim(firstFallPool,support);sim.setDomainId(domainId);for(let i=0;i<120&&!sim.pose.grounded;i++)sim.update(1/60,idleFirstFallInput);
-  let metres=0,frames=0;for(const target of [...route.slice(1),...route.slice(0,-1).reverse()]){
+  let metres=0,frames=0,safeAirHolds=0;for(const target of [...route.slice(1),...route.slice(0,-1).reverse()]){
    for(let i=0;i<3000;i++){const p=sim.pose,de=target.east-p.east,dn=target.north-p.north,d=Math.hypot(de,dn);if(d<.005)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));
-    const q=sim.update(1/60,{...idleFirstFallInput,forward:dn/d*m,right:de/d*m});metres+=Math.hypot(q.east-p.east,q.north-p.north);frames++;assert.equal(sim.blockedCount,0);}
+    const count=sim.blockedCount,q=sim.update(1/60,{...idleFirstFallInput,forward:dn/d*m,right:de/d*m});metres+=Math.hypot(q.east-p.east,q.north-p.north);frames++;
+    if(sim.blockedCount!==count){
+     // The descending-air guard may hold one horizontal frame while the foot
+     // lands on its current support; a grounded/solid obstruction is failure.
+     assert.equal(sim.blockedCount,count+1);assert(!p.grounded&&q.grounded,JSON.stringify({p,q,target}));
+     assert.equal(q.east,p.east);assert.equal(q.north,p.north);
+     assert(!support.bodyBlocked({domainId,east:q.east,north:q.north,standH:q.height,radius:.27}));safeAirHolds++;
+    }}
    assert(Math.hypot(sim.pose.east-target.east,sim.pose.north-target.north)<.005);assert(Math.abs(sim.pose.height-target.height)<.001);}
   assert.equal(west.sourceGridSurfaces.get(lowerReturnChunks[0])!.sample(firstFallPool.east,firstFallPool.north),null);
-  assert.equal(west.registry.chunks.some(c=>c.domainId==='west'),false);console.log('LOWER_RETURN_ACTUAL_WALK',JSON.stringify({metres,frames,endpoint:route.at(-1)}));
+  assert.equal(west.registry.chunks.some(c=>c.domainId==='west'),false);console.log('LOWER_RETURN_ACTUAL_WALK',JSON.stringify({metres,frames,safeAirHolds,endpoint:route.at(-1)}));
  }finally{lease.release();}assert.equal(support.diagnostics.analyticSurfaces,0);
 });

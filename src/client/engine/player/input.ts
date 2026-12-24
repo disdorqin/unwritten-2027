@@ -1,3 +1,4 @@
+import {PointerLockWarpGuard} from './pointer-lock-warp';
 /**
  * E05/J-A01 player port: input capture, NOT movement authority.
  *
@@ -110,6 +111,7 @@ export class InputBridge {
   private jumpLatch = 0;
   private keyboardJumpLatch = false;
   private lockedLook = [0,0];
+  private readonly lockWarp=new PointerLockWarpGuard();
   private hadPointerLock = false;
   private lastRelease?:Readonly<{reason:string;at:number;locked:boolean}>;
   /** Bounded last actual release, no key text, identity or pointer data. */
@@ -121,7 +123,8 @@ export class InputBridge {
     if(!event.isTrusted||this.disposed||document.hidden||this.panels.some(p=>!p.hidden&&p.getClientRects().length>0))return;
     this.canvas.focus({preventScroll:true});this.resumeFromUserGesture();
     if(!this.state.active||this.pointerLocked||!this.supportsPointerLock)return;
-    try{const request=this.canvas.requestPointerLock();if(request&&typeof request.catch==='function')void request.catch(()=>{});}catch{/* drag remains available */}
+    if(event instanceof MouseEvent)this.lockWarp.arm(event);else this.lockWarp.cancel();
+    try{const request=this.canvas.requestPointerLock();if(request&&typeof request.catch==='function')void request.catch(()=>this.lockWarp.cancel());}catch{this.lockWarp.cancel();/* drag remains available */}
   }
 
   constructor(options: InputBridgeOptions) {
@@ -151,6 +154,7 @@ export class InputBridge {
     // point the camera in the finger's horizontal direction.
     this.state.mouse = this.pointerLocked?[...this.lockedLook]:[(d.mouse?.[0] ?? 0) - touchX * touchGain, (d.mouse?.[1] ?? 0) + touchY * touchGain];
     this.lockedLook=[0,0];
+    if(this.pointerLocked)this.lockWarp.consumed();
     // CSS pixels point down; world-forward expects positive Y.
     this.state.leftStick = [t.leftInput?.[0] ?? 0, -(t.leftInput?.[1] ?? 0)];
     this.state.keys.fill(0);
@@ -209,6 +213,10 @@ export class InputBridge {
     if(this.state.active||this.pointerLocked)this.lastRelease={reason,at:performance.now(),locked:this.pointerLocked};
     this.state.active = false;
     this.lockedLook=[0,0];
+    // A button can receive focus immediately before its trusted click. Keep
+    // just the preceding unlocked move for that exact click anchor, never a
+    // pending lock/old look. All other release causes clear both.
+    this.lockWarp.cancel(reason==='ui-focus');
     if(this.pointerLocked)document.exitPointerLock();
     this.heldKeys.clear();
     // The engine source retains mouse pointer identity and unread deltas.
@@ -252,7 +260,16 @@ export class InputBridge {
     const onLeave = (event:PointerEvent) => {if(!this.pointerLocked&&event.pointerType!=='touch'&&event.pointerType!=='pen')this.release('pointer-leave');};
     const onLockChange=()=>{const locked=this.pointerLocked;this.lockedLook=[0,0];if(locked&&!this.state.active){document.exitPointerLock();return;}if(this.hadPointerLock&&!locked){this.hadPointerLock=false;this.release('pointer-unlocked');}else this.hadPointerLock=locked;};
     // Chromium can recenter the cursor before notifying the lock change.
-    const onLockedMouse=(event:MouseEvent)=>{if(event.isTrusted&&this.state.active&&this.hadPointerLock&&this.pointerLocked){this.lockedLook[0]+=event.movementX;this.lockedLook[1]+=event.movementY;}};
+    const onLockedMouse=(event:MouseEvent)=>{
+      if(!event.isTrusted)return;
+      if(!this.pointerLocked){this.lockWarp.observeUnlocked(event);return;}
+      if(this.state.active){
+        if(this.lockWarp.discardLocked(event)||!this.hadPointerLock)return;
+        this.lockedLook[0]+=event.movementX;this.lockedLook[1]+=event.movementY;
+      }
+    };
+    const onLockError=()=>this.lockWarp.cancel();
+    document.addEventListener('pointerlockerror',onLockError);
     document.addEventListener('pointerlockchange',onLockChange);
     document.addEventListener('mousemove',onLockedMouse);
     const onKeyUp=(event:KeyboardEvent)=>this.keyboardUp(event.code);
@@ -268,6 +285,7 @@ export class InputBridge {
     this.canvas.addEventListener('pointerleave', onLeave);
     this.cleanups.push(() => {
       document.removeEventListener('pointerlockchange',onLockChange);
+      document.removeEventListener('pointerlockerror',onLockError);
       document.removeEventListener('mousemove',onLockedMouse);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup',onKeyUp);

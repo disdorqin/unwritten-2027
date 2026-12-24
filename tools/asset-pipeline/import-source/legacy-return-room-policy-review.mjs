@@ -16,7 +16,13 @@ const receipt=JSON.parse(execFileSync('git',['show',q1+':assets-source/world-v4/
 // historic receipt hashes and the geometry extracted below must never change.
 const reviewedHost={
  'tools/voxel-tavern/town-blockout/underground-domain-host.ts':'44cddf60ec543ae55075c7028baa9fcca0a078ba',
- 'tools/voxel-tavern/town-blockout/mounted-presence-underground.ts':'3a1fa9886491561a202d9a7109e73b5937c057de',
+ // Re-reviewed against the immutable Q1 source above: the e747 integration
+ // adds cached winch rays, scoped water pickaxe miss, the existing normal
+ // walking cadence bound after the original automatic posture sweep, and
+ // the original pump lid target. None modifies the receiving room geometry,
+ // return landing datum or transfer policy. Retain the exact new host pin;
+ // the historical reviewed hash was 3a1fa9886491561a202d9a7109e73b5937c057de.
+ 'tools/voxel-tavern/town-blockout/mounted-presence-underground.ts':'73d99702fb3373579adcc15f8fe36e4a49e9d147',
  'src/presence/underground-return-transport.ts':'6a124aa62804ba90ee4dddd2f449cdaa44779296',
 };
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();

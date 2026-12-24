@@ -64,7 +64,12 @@ test('X01–X06 candidate placements resolve to pinned orbital, terrain, pad and
     for(const ref of side.sourceReferences)assert.ok(def.visual.lods.some(l=>l.uri===ref),ref);
     // Only the original sidecar is audited. Orbit proxies have no terrain support.
     if(side.category!=='explicit-visual-only')assert.equal(def.collision.uri,side.source.path,id);
-    const source=checked(side.source.path,side.source);
+    // The historical D receipts were emitted from a Windows CRLF checkout. Only
+    // source JSON may reproduce those exact pinned bytes; runtime V stays strict.
+    const raw=readFileSync(side.source.path);
+    const crlf=Buffer.from(raw.toString('utf8').replace(/\r?\n/g,'\r\n'));
+    const source=[raw,crlf].find(b=>b.length===side.source.bytes&&createHash('sha256').update(b).digest('hex')===side.source.sha256);
+    assert.ok(source,side.source.path+' historical source byte pin');
     assets.set(id,source);
     return source;
   }
