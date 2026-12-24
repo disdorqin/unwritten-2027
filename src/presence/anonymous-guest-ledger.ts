@@ -1,3 +1,4 @@
+import type {CScopedEntryReceipt} from './c-scoped-aperture-admission.js';
 import {validSkyDreamMask} from './sky-dream-dialogue.js';
 import {validOriginalTourTicket,type OriginalTourTicket} from '../shared/world-v4/original-tour-ticket.js';
 import {createHash,randomBytes} from 'node:crypto';
@@ -18,7 +19,7 @@ const principalPattern=/^[a-f0-9]{32}$/;
 export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot;tourRail?:OriginalTourTicket}>;
 export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
 type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
- skyWalk?:number;skyDream?:number;skyDreamEnded?:true;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
+ skyWalk?:number;skyDream?:number;skyDreamEnded?:true;flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord;cScopedEntry?:CScopedEntryReceipt}>;
 const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
 const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
 type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
@@ -26,6 +27,14 @@ const validCheckpoint=(c:GuestCheckpoint)=>!!c&&typeof c.domain==='string'&&/^[a
  (!c.foot||[c.foot.east,c.foot.north,c.foot.height,c.foot.yaw].every(Number.isFinite))&&
  (c.tourRail===undefined||c.domain==='town'&&!!c.foot&&!c.ride&&validOriginalTourTicket(c.tourRail)&&c.tourRail.revision===c.revision)&&
  (!c.ride||isCableRideSnapshot(c.ride)&&c.ride.domain===c.domain&&c.ride.domainRevision===c.revision);
+const scopedFootDistance=(a:NonNullable<GuestCheckpoint['foot']>,b:NonNullable<GuestCheckpoint['foot']>)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height);
+function validScopedEntry(r:CScopedEntryReceipt,c:GuestCheckpoint,principal:string){
+ return !!r&&r.schemaVersion===1&&r.principalId===principal&&
+  (r.group==='river'&&r.domainId==='underground/mine-2'||r.group==='city'&&r.domainId==='underground/warrior-city')&&
+  r.domainId===c.domain&&r.domainRevision===c.revision&&!!c.foot&&!c.ride&&!c.tourRail&&
+  Number.isSafeInteger(r.generation)&&r.generation>0&&Number.isSafeInteger(r.enteredAt)&&r.enteredAt>=0&&
+  [r.envelopeSha256,r.registrySha256,r.sourceRevisionSha256,r.newOwnerHash].every(x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x));
+}
 function cookieEntries(req:IncomingMessage,name:string){
  return (req.headers.cookie??'').split(';').map(v=>v.trim()).filter(v=>v.startsWith(name+'='));
 }
@@ -90,7 +99,8 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(r.version!==1||(r.skyWalk!==undefined&&(!Number.isInteger(r.skyWalk)||r.skyWalk<0||r.skyWalk>7))||(r.skyDream!==undefined&&!validSkyDreamMask(r.skyDream))||(r.skyDreamEnded!==undefined&&(r.skyDreamEnded!==true||r.skyDream!==15))||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
    r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
    (r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))||
-   (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision)))throw Error('Invalid guest ledger record');
+   (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision))||
+   (r.cScopedEntry!==undefined&&(!previewCookie||!validScopedEntry(r.cScopedEntry,r.checkpoint,r.principal))))throw Error('Invalid guest ledger record');
   return r;
  }
  function write(hash:string,row:GuestRow){
@@ -122,10 +132,44 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  }
  function commit(principal:string,owner:object,expected:GuestCheckpoint,next:GuestCheckpoint){
   if(expected.tourRail!==undefined||next.tourRail!==undefined)return false;
-  const auth=current(principal,owner);if(!auth||!validCheckpoint(next)||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected))return false;
+  const auth=current(principal,owner);if(!auth||auth.row.cScopedEntry||!validCheckpoint(next)||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected))return false;
   if(next.revision<expected.revision||next.revision>expected.revision+1)return false;
   const endsDream=expected.domain==='sky'&&next.domain!=='sky'&&next.revision===expected.revision+1&&auth.row.skyDream===15;
   write(auth.entry.hash,{...auth.row,checkpoint:structuredClone(next),...(endsDream?{skyDreamEnded:true as const}:{})});return true;
+ }
+ /** The same isolated guest row, same lock, same atomic checkpoint CAS.
+  * Ordinary walking/transfer cannot bypass an outstanding aperture receipt. */
+ function scopedEntryFor(principal:string,owner:object){
+  if(!previewCookie)return;const r=current(principal,owner)?.row.cScopedEntry;
+  return r&&structuredClone(r);
+ }
+ function commitScopedEntry(principal:string,owner:object,expected:GuestCheckpoint,prior:CScopedEntryReceipt|undefined,next:CScopedEntryReceipt|undefined,guard:()=>boolean){
+  if(!previewCookie||Boolean(prior)===Boolean(next))return false;
+  const auth=current(principal,owner);
+  if(!auth||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected)||JSON.stringify(auth.row.cScopedEntry)!==JSON.stringify(prior)||next&&!validScopedEntry(next,expected,principal)||!guard())return false;
+  const live=current(principal,owner);if(!live||JSON.stringify(live.row)!==JSON.stringify(auth.row))return false;
+  const {cScopedEntry:_old,...row}=live.row;
+  write(live.entry.hash,next?{...row,cScopedEntry:structuredClone(next)}:row);return true;
+ }
+ function commitScopedStep(principal:string,owner:object,expected:GuestCheckpoint,next:GuestCheckpoint,receipt:CScopedEntryReceipt,guard:()=>boolean){
+  if(!previewCookie||!expected.foot||!next.foot||!validCheckpoint(next)||!validScopedEntry(receipt,next,principal)||
+    next.domain!==expected.domain||next.revision!==expected.revision||expected.ride||expected.tourRail||scopedFootDistance(expected.foot,next.foot)>.7+1e-9)return false;
+  const auth=current(principal,owner);
+  if(!auth||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected)||JSON.stringify(auth.row.cScopedEntry)!==JSON.stringify(receipt)||!guard())return false;
+  const live=current(principal,owner);if(!live||JSON.stringify(live.row)!==JSON.stringify(auth.row))return false;
+  write(live.entry.hash,{...live.row,checkpoint:structuredClone(next)});return true;
+ }
+ function durableScopedEntries(){
+  if(!previewCookie)return [];
+  if(closed)throw Error('Scoped occupancy writer closed');
+  const entries:CScopedEntryReceipt[]=[];
+  // No expiry/revocation/contact-index filtering. Even disconnected guests
+  // hold the generation until an authenticated safe-source release.
+  for(const file of readdirSync(dir)){
+   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
+   const r=readDisk(file.slice(0,-5));if(r?.cScopedEntry)entries.push(structuredClone(r.cScopedEntry));
+  }
+  return entries;
  }
  /** Same writer and CAS as walking; only authenticated host rail services may call this. */
  function commitTourRail(principal:string,owner:object,expected:GuestCheckpoint,next:GuestCheckpoint,guard:()=>boolean){
@@ -188,7 +232,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
    const legacy=verifiedToken(legacyToken); // this isolated ledger only
    if(req.url?.split('?')[0]==='/presence/guest/revoke'){
     const target=auth??legacy;
-    if(target&&active.has(target.row.principal)){res.writeHead(409).end();return;}
+    if(target&&(active.has(target.row.principal)||target.row.cScopedEntry)){res.writeHead(409).end();return;}
     if(target)write(target.hash,{...target.row,revoked:true});
     res.setHeader('Set-Cookie',cookie('',0));res.writeHead(204).end();return;
    }
@@ -265,7 +309,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   for(const [domain,rows] of ensureDomainIndex())for(const row of rows.values())if(row.expiresAt>time){ids.add(domain);break;}
   return ids;
  }
- return {skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,skyDreamActiveFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
+ return {scopedEntryFor,commitScopedEntry,commitScopedStep,durableScopedEntries,skyWalkFor,commitSkyWalk,bind,commit,skyDreamFor,skyDreamActiveFor,commitSkyDream,commitTourRail,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req,cookieName),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
