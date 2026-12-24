@@ -117,9 +117,16 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
     // Coarse outdoor A* cannot certify an island deck directly from shore.
     const lake={east:50,north:197.6,height:10};
     const stairs=[{east:50,north:198.7,height:10.4},{east:50,north:199.7,height:10.8},{east:50,north:200.55,height:11.2}];
-    await outdoor(lake,townBounds);await walkPath(stairs,.10);await c.walk(site!.stand,.08);
+    // Actual earlier west-to-crater walk reaches the mirror lake S
+    // (last pinned point E48.303785/N158.997277/H10). This also
+    // loads original-town-west-approach; distant office A* cannot see
+    // that owner before the real normal movement streams it in.
+    const iceAccess=originalWestTownApproach.slice(0,11);
+    await outdoor(iceAccess[0]!,townBounds);await walkPath(iceAccess.slice(1),.18);
+    await short(lake,.18);await walkPath(stairs,.10);await c.walk(site!.stand,.08);
     await acquireOriginalStone(page,id,c.walk,c.face);
     await c.walk(site!.stand,.12);await walkPath(reverse(stairs),.12);await c.walk(lake,.15);
+    await short(iceAccess.at(-1)!, .17);await walkPath(reverse(iceAccess).slice(1),.18);
    }else{
     await outdoor(site!.stand,townBounds);
     await acquireOriginalStone(page,id,c.walk,c.face);
