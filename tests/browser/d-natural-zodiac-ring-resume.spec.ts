@@ -128,7 +128,10 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
   await expect(button).toContainText('到站下火车');await page.keyboard.press('e');
   await expect.poll(async()=>{const p=await check();return p.ready&&p.pose.grounded&&!p.rideId;},{timeout:45000}).toBe(true);await activate();
  }
- async function returnIce(){const ice=rail.stops.find(s=>s.id==='ice-castle')!;if(!(await check()).rideId){await walk(land(478.05,72,12.12));await walk(land(461,72,12.12));for(const [e,n]of [...iceTrail].reverse())await walk(land(e,n),.14);await routes.short(land(ice.east,ice.north,ice.ground),.25);}await railRide(ice.id,'plaza');for(const p of [...guide.plazaSpawnToStation].reverse())await walk(p,p.east>259&&p.east<272&&p.north<177?.105:.22);}
+ async function returnIce(){const ice=rail.stops.find(s=>s.id==='ice-castle')!;if(!(await check()).rideId){await walk(land(478.05,72,12.12));await walk(land(461,72,12.12));// Actual same-guest corrected west palace corner receipt, 97ab132c
+   // ice run: ordinary supported floor H12.12 until exiting to H12.
+   for(const p of [land(460.11,69.69,12.12),land(460.11,65.79,12.12),land(460.11,61.89,12)])await walk(p,.12);
+   for(const [e,n]of [...iceTrail.slice(0,6)].reverse())await walk(land(e,n),.14);await routes.short(land(ice.east,ice.north,ice.ground),.25);}await railRide(ice.id,'plaza');for(const p of [...guide.plazaSpawnToStation].reverse())await walk(p,p.east>259&&p.east<272&&p.north<177?.105:.22);}
  async function portal(target:string){const x=await check();await expect(button).toContainText('前往 '+target,{timeout:25000});await button.click();await settled(target,x.rev+1);}
  async function returnCity(){const x=(await check()).pose;const local=await import('../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract');const a=local.r30LayerLocal(r30DeepFrames.minus165,x);
   await routes.short(at('minus165',a.east,0,0),.10);
