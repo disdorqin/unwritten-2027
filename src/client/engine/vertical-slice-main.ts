@@ -1170,7 +1170,7 @@ async function main(): Promise<void> {
         const wantsLanding=q.landing===true;
         let landing:D19LandingSource|undefined;
         if(wantsLanding){
-          if(!pcSpaceResources||ship!=='expedition'||!threshold)throw Error('D19 dynamic landing resource not available on this device');
+          if(ship!=='expedition'||!threshold)throw Error('D19 dynamic landing source not selected');
           const [source,route]=await Promise.all([readD19LandingSource(read),readD19BerthRoute(read)]);
           selected=attachD19BerthSupport(selected,source,route.initialFold,route);landing=source;
         }
