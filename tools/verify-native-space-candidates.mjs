@@ -1,6 +1,5 @@
 // Byte/selection check only. Does not mount a candidate or grant travel.
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
 import {isolatedCeremonyQaStart} from '../src/server/v4-isolated-ceremony-qa.ts';
 import {verifyClosedD09Sources} from './verify-closed-d09-sources.mjs';
 import {readFile} from 'node:fs/promises';

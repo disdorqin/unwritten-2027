@@ -53,7 +53,7 @@ COPY src/client/ ./src/client/
 RUN node --input-type=module -e 'import {build} from "vite"; await build({publicDir:false,build:{rollupOptions:{input:"v4-slice.html"}}})'
 
 FROM authority
-COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs tools/verify-closed-d09-sources.mjs ./tools/
+COPY tools/verify-v4-package.mjs tools/verify-native-space-candidates.mjs tools/verify-closed-d09-sources.mjs tools/verify-native-underground-candidates.mjs ./tools/
 COPY src/client/engine/world/original-upper-cabin-visual-pins.json ./src/client/engine/world/
 COPY src/client/engine/world/cosmos-runtime-artifacts.generated.json ./src/client/engine/world/
 COPY src/client/engine/world/original-town-birth-forest-cells-pin.json ./src/client/engine/world/
