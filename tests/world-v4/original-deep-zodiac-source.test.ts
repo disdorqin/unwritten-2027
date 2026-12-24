@@ -26,7 +26,7 @@ test('all four native deep shared stone marker pins match actual original mounte
   });
   const geometry=policy.zodiacGeometry;assert.ok(geometry);
   for(const id of ['snake','horse','rooster','dog'] as const){
-   const site=geometry.sites.find(s=>s.id===id),pin=originalDeepSharedSites[id];assert.ok(site,id);
+   const site:typeof geometry.sites[number]|undefined=geometry.sites.find(s=>s.id===id);const pin=originalDeepSharedSites[id];assert.ok(site,id);
    assert.deepEqual(shape(site.stand),shape(pin.stand));
    assert.deepEqual(shape(site.origin),shape(pin.origin));
    assert.equal(site.reach??1,pin.reach);
