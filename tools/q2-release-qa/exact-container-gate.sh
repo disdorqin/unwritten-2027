@@ -17,8 +17,7 @@ iid=$(docker image inspect -f '{{.Id}}' "$tag")
 cid=
 clean(){ [[ -z $cid ]] || docker rm -f "$cid" >/dev/null; }
 trap clean EXIT
-for mode in off on; do
- cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE="$mode" "$iid")
+wait_healthy(){
  for i in {1..120}; do
    read -r active state < <(docker inspect -f '{{.State.Running}} {{.State.Health.Status}}' "$cid")
    [[ $state != healthy ]] || break
@@ -26,9 +25,35 @@ for mode in off on; do
    sleep 2
  done
  [[ $(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$cid") == "$sha" ]]
+}
+for mode in off on; do
+ cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE="$mode" "$iid")
+ wait_healthy
  docker exec "$cid" node -e 'if(process.versions.node!=="22.22.0"||process.getuid()===0) process.exit(1);console.log(process.version,process.getuid())'
  docker exec "$cid" node tools/verify-v4-package.mjs --image
+ docker exec "$cid" node tools/verify-ice-palace-package-mode.mjs --disabled
  if [[ $mode == off ]]; then docker exec "$cid" node --import tsx tools/verify-native-space-candidates.mjs; docker exec "$cid" node tools/verify-native-underground-candidates.mjs; fi
  printf 'PASS mode=%s SHA=%s image=%s\n' "$mode" "$sha" "$iid"
  clean; cid=
 done
+
+# Native puzzle is an explicit isolated-preview opt-in, never an ordinary
+# release flag. A misconfigured public/formal image must fail before serving.
+cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE=on -e UW4_NATIVE_ICE_PUZZLE_CANDIDATE=on "$iid")
+for i in {1..30}; do
+ [[ $(docker inspect -f '{{.State.Running}}' "$cid") == true ]] || break
+ sleep 1
+done
+[[ $(docker inspect -f '{{.State.Running}}' "$cid") == false ]]
+[[ $(docker inspect -f '{{.State.ExitCode}}' "$cid") != 0 ]]
+denial=$(docker logs "$cid" 2>&1)
+[[ "$denial" == *'Native ice puzzle requires isolated mounted preview'* ]]
+printf 'PASS ice puzzle formal opt-in rejected SHA=%s image=%s\n' "$sha" "$iid"
+clean; cid=
+# Verify only the new isolated-mode route/config pins; do not repeat all 250
+# default-mode HTTP checks or treat this as a gameplay receipt.
+cid=$(docker run -d --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=256m -e UW4_MOUNTED_RELEASE=on -e UW4_PREVIEW_GUEST_COOKIE=on -e UW4_NATIVE_ICE_PUZZLE_CANDIDATE=on "$iid")
+wait_healthy
+docker exec "$cid" node tools/verify-ice-palace-package-mode.mjs --enabled
+printf 'PASS ice puzzle isolated preview SHA=%s image=%s\n' "$sha" "$iid"
+clean; cid=
