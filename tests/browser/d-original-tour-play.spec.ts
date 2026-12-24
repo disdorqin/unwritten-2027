@@ -28,8 +28,8 @@ test('natural original train timetable accepts protected board, ride and exit',a
  const returnCookie=process.env.UW4_RAIL_RETURN_COOKIE;
  if(returnCookie){
   const url=new URL(process.env.JA02_BASE_URL!);
-  expect(url.hostname).toBe('127.0.0.1');expect(returnCookie).toMatch(/^unwritten_guest_v1=/);
-  await context.addCookies([{name:'unwritten_guest_v1',value:returnCookie.split('=')[1]!,domain:url.hostname,path:'/',httpOnly:true,secure:true,sameSite:'Strict'}]);
+  expect(url.hostname).toBe('127.0.0.1');expect(returnCookie).toMatch(/^unwritten_(?:v4_preview_)?guest_v1=/);
+  const [name,value]=returnCookie.split('=');await context.addCookies([{name:name!,value:value!,domain:url.hostname,path:'/',httpOnly:true,secure:true,sameSite:'Strict'}]);
   evidence.scope='single isolated guest from previously accepted Memorial landing; natural wall time, no train/inventory seeded';
   await page.addInitScript(()=>Object.defineProperty(HTMLCanvasElement.prototype,'requestPointerLock',{value:undefined,configurable:true}));
   const mode=await page.request.get('/vertical-slice/original-tour-mode.json');
@@ -103,7 +103,7 @@ test('natural original train timetable accepts protected board, ride and exit',a
   if(returnCookie){
    expect(evidence.start.restored).toMatchObject({east:338.25,north:242.5,height:25.76});
    expect(evidence.start.rideId).toBeNull();expect(evidence.start.locked).toBe(false);
-   const guest=async()=>(await context.cookies()).find(c=>c.name==='unwritten_guest_v1')?.value;
+   const guest=async()=>(await context.cookies()).find(c=>c.name===(process.env.UW4_PREVIEW_GUEST_COOKIE==='on'?'unwritten_v4_preview_guest_v1':'unwritten_guest_v1'))?.value;
    const identity=await guest();expect(!!identity).toBe(true);
    await page.locator('#app-canvas').click({position:{x:640,y:400}});
    const cycle=source.clockAt(Date.now()).cycleSeconds,button=page.locator('#scene-interact');
@@ -253,7 +253,7 @@ test('natural original train timetable accepts protected board, ride and exit',a
   await page.keyboard.press('e');
   await expect.poll(async()=>{const p=await read();return !!(p&&connected(p.status)&&!p.locked&&p.ready&&p.pose.grounded&&Math.hypot(p.pose.east-336,p.pose.north-242.5)<3&&Math.abs(p.pose.height-25.76)<.06);},{timeout:15000}).toBe(true);
   evidence.landed=await read();expect(evidence.actions.map((x:any)=>x.action)).toEqual(['board','exit']);
-  const guest=async()=>(await context.cookies()).find(c=>c.name==='unwritten_guest_v1')?.value;
+  const guest=async()=>(await context.cookies()).find(c=>c.name===(process.env.UW4_PREVIEW_GUEST_COOKIE==='on'?'unwritten_v4_preview_guest_v1':'unwritten_guest_v1'))?.value;
   const landed=evidence.landed,identity=await guest();expect(!!identity).toBe(true);
   await page.screenshot({path:resolve(out,'original-rail-mountain-arrival.png')});
   await page.reload({waitUntil:'domcontentloaded'});

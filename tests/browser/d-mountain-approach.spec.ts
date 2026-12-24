@@ -179,7 +179,12 @@ test('ordinary visitor walks from spawn to the original front mountain station',
      i++;
     }
    const p=route.waypoints[i]!;
-   await walk(p.east,p.north);
+   // Live 8584 proof: the north-west ridge bend has centimetre-sensitive
+   // slope ownership. Choose a local route from the same real mounted S
+   // instead of combining the four survey steps into a drifting straight leg.
+   if(p.east>=265.5&&p.east<=270.5&&Math.abs(p.north-512.5)<.01)
+      await plan(p,true,{west:258,east:286,south:499,north:529});
+   else await walk(p.east,p.north,Math.abs(p.height-previous.height)>.55*Math.hypot(p.east-previous.east,p.north-previous.north)?.085:.22);
    if(expected&&((expected.target==='mountain'&&p.north>expected.foot.north+.24)||(expected.target==='town'&&p.north<expected.foot.north-.24))){
     evidence.weightApproach.pendingBorder={index:i,foot:p,expected};
     await expect.poll(()=>transfers[before+border]?.domain,{timeout:15000,message:'Presence must accept ordinary '+expected.target+' crossing'}).toBe(expected.target);
@@ -370,7 +375,7 @@ test('ordinary visitor walks from spawn to the original front mountain station',
     [512.5,352.3],[516.5,352.8],[520.5,354.8],[522.5,355.5]
   ];
   evidence.authoritySurvey=originalApproach;
-  for(const [east,north] of originalApproach)await walk(east,north);
+  for(const [east,north] of originalApproach)await walk(east,north,east>=499&&north>=345?.085:.22);
   evidence.station=await read();expect(Math.hypot(evidence.station.pose.east-522.5,evidence.station.pose.north-355.5)).toBeLessThan(.3);
   if(!staged)expect(evidence.station.blocked).toBe(0);
   expect(evidence.station.domain).toBe('town');expect(Math.abs(evidence.station.pose.height-26)).toBeLessThan(.08);

@@ -106,7 +106,7 @@ const mountainCookie=townOverhang||dockRestore?execFileSync(process.execPath,['-
 const betaCookie=betaRestore?execFileSync(process.execPath,['--import','tsx','tests/browser/d-beta-restored-seed.ts',ledger],{encoding:'utf8'}).trim():undefined;
 const floorDown=process.argv.includes('--west-crater-floor-down');
 const floorRoute=(floorDown||process.argv.includes('--west-crater-floor'))?execFileSync(process.execPath,['--import','tsx','--input-type=module','-e',"import {buildBR30NativeRoute} from './tools/verify-b-r30-native-route.ts';const {points,floor}=buildBR30NativeRoute();console.log(JSON.stringify({points,floor}));"],{encoding:'utf8'}).trim():undefined;
-const skyCookie=skyRestored?execFileSync(process.execPath,['--import','tsx','tests/browser/d-sky-restored-seed.ts',ledger,...(skyNeighborhood?['--annex-neighborhood']:skyAnnex?['--annex-link']:skyEast?['--east-link']:[])],{encoding:'utf8'}).trim():undefined;
+const skyCookie=skyRestored?execFileSync(process.execPath,['--import','tsx','tests/browser/d-sky-restored-seed.ts',ledger,...(skyNeighborhood?['--annex-neighborhood']:skyAnnex?['--annex-link']:skyEast?['--east-link']:[]),...(process.env.UW4_PREVIEW_GUEST_COOKIE==='on'?['--preview-cookie']:[])],{encoding:'utf8'}).trim():undefined;
 await build({configFile: false, publicDir: false,
   resolve: {alias: {playcanvas: join(pc, 'build/playcanvas/src/index.js')}},
   build: {target: 'es2022', outDir, rollupOptions: {input: x01Scene
