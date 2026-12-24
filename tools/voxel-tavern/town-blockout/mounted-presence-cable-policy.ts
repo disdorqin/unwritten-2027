@@ -202,7 +202,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   // sealed that authored path. Admit only source-trail terrain feet, still
   // checking actual original wall/door geometry (no general plot opening).
   function palaceTrailSupport(p:Foot,tolerance:number){
-   if(!context.nativeIcePuzzleCandidate||!finite(p)||Math.abs(grid.heightAt(p.east,p.north)-p.height)>tolerance)return false;
+   if(!context.nativeIcePuzzleCandidate||!finite(p)||isWater(p.east,p.north)||railWalk?.blocked(p.east,p.north,p.height))return false;
    const near=(path:readonly (readonly number[])[],radius:number)=>path.slice(1).some((b,i)=>{
     const a=path[i]!,dx=b[0]!-a[0]!,dn=b[1]!-a[1]!,length=dx*dx+dn*dn;
     const t=length?Math.max(0,Math.min(1,((p.east-a[0]!)*dx+(p.north-a[1]!)*dn)/length)):0;
@@ -210,6 +210,8 @@ export async function createMountedPresenceCablePolicy(context:Context){
    });
    if(!near(icePalaceForecourt.stationTrail,icePalaceForecourt.stationTrailWidth/2-.27)&&!near(icePalaceForecourt.southGateTrail,.75))return false;
    const overlap=(b:{min:number[];max:number[]})=>Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27;
+   const ground=grid.heightAt(p.east,p.north),rimFloor=palaceWalk.floors.some(b=>overlap(b)&&Math.abs(b.max[1]!-p.height)<=tolerance&&Math.abs(b.max[1]!-ground)<=.22);
+   if(Math.abs(ground-p.height)>tolerance&&!rimFloor)return false;
    if(palaceWalk.floors.some(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!&&b.max[1]!>p.height+.10&&b.min[1]!<p.height+.025))return false;
    return !palaceWalk.colliders.concat(palaceClosedDoors).some(b=>overlap(b)&&p.height+.025<b.max[1]!&&p.height+1.775>b.min[1]!);
   }
@@ -230,10 +232,10 @@ export async function createMountedPresenceCablePolicy(context:Context){
   function outdoorSupport(p:Foot,tolerance=.10,originalLandmarks=true){
    if(pineChopSolid&&Math.abs(p.height-pineChopSolid.height)<.9&&Math.hypot(p.east-pineChopSolid.east,p.north-pineChopSolid.north)<forestChopPropRadius)return false;
    if(island&&isMirrorLakeIce(p.east,p.north)&&Math.hypot(p.east-50,p.north-207)<10)return islandSupport(p,tolerance);
-   if(palaceSupport(p,tolerance)||officeSupport(p,tolerance))return true;
+   if(palaceSupport(p,tolerance)||officeSupport(p,tolerance)||palaceTrailSupport(p,tolerance))return true;
    if(Math.abs(p.east-officeE)<officePlot.footprint[0]/2+.27&&Math.abs(p.north-officeN)<officePlot.footprint[1]/2+.27)return false;
    // Never allow the fallback terrain to bypass the castle's actual walls.
-   if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return palaceTrailSupport(p,tolerance);
+   if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return false;
    const deck=finite(p)?bridgeFloors.find(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!):undefined;
    const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
    // The 4.0 front-ridge extends east of the legacy 448 m town layout. A foot

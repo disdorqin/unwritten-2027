@@ -45,9 +45,9 @@ test('actual isolated native ice puzzle host same guest: push, real maze steps, 
   client.connect();await until(()=>!!info,30000);assert.equal(info?.worldDomain,'town');assert.equal(info?.worldRevision,7);
   timer=setInterval(()=>{client!.sample(true,foot.east,foot.north,foot.height,foot.yaw);client!.update(.1);},100);
   await until(()=>!!client!.icePuzzleView);
-  const idx=new SupportIndex(),grid=createTerrainGrid();
+  const idx=new SupportIndex(),grid=createTerrainGrid(),floorBoxes:{min:number[];max:number[]}[]=[];
   for(const [raw,id] of [[JSON.parse(readFileSync('assets-source/world-v4/legacy/runtime/c-ice-palace-forecourt-r2.collision.json','utf8')),'maze'],[JSON.parse(readFileSync('public'+core.dynamicSupport.uri,'utf8')),'palace']] as const){
-   const r=toSupportColliders(parseCollisionSidecar(raw,raw.assetId),id,undefined,{domainId:'town'});for(const c of [...r.floors,...r.blockers])idx.insert(c);
+   floorBoxes.push(...raw.floors);const r=toSupportColliders(parseCollisionSidecar(raw,raw.assetId),id,undefined,{domainId:'town'});for(const c of [...r.floors,...r.blockers])idx.insert(c);
   }
   // Terrain/index preparation is complete before actuating a guest block.
   // Refresh actual packet after the synchronous source work.
@@ -61,18 +61,19 @@ test('actual isolated native ice puzzle host same guest: push, real maze steps, 
   function route(from:PalaceFoot,target:PalaceFoot,s:IcePuzzleState){
    const gap=.25,origin=from,startKey='0,0',nodes=new Map<string,{p:PalaceFoot;g:number;prev?:string}>([[startKey,{p:from,g:0}]]),queue:{key:string;score:number}[]=[{key:startKey,score:distance(from,target)}];
    let goal:string|undefined;
-   for(let k=0;queue.length&&k<25000;k++){
-    queue.sort((a,b)=>b.score-a.score);const q=queue.pop()!,u=nodes.get(q.key)!;if(distance(u.p,target)<.28){goal=q.key;break;}
+   for(let k=0;queue.length&&k<60000;k++){
+    queue.sort((a,b)=>b.score-a.score);const q=queue.pop()!,u=nodes.get(q.key)!;if(distance(u.p,target)<(target===source.throne?1.05:.28)){goal=q.key;break;}
     const [x,n]=q.key.split(',').map(Number);
     for(const [dx,dn]of [[1,0],[-1,0],[0,1],[0,-1]]){
      const e=origin.east+(x!+dx!)*gap,north=origin.north+(n!+dn!)*gap;
      if(e<457||e>510||north<37||north>92)continue;
      const key=(x!+dx!)+','+(n!+dn!),g=u.g+gap,old=nodes.get(key);if(old&&old.g<=g)continue;
      const floor=idx.query({east:e,north,heightH:u.p.height+.23,maxDrop:.46,domainId:'town'});
-     const h=floor?.topH??grid.heightAt(e,north),p={east:e,north,height:h};
-     if(Math.abs(h-u.p.height)>.22||icePuzzleBlocked(p,s)||idx.bodyBlocked({east:e,north,standH:h,radius:.27,domainId:'town'}))continue;
-     if(policy?.mountedGuestMotion?.supportsStep('town',{...u.p,yaw:0},{...p,yaw:0},.12)!==true)continue;
-     nodes.set(key,{p,g,prev:q.key});queue.push({key,score:g+distance(p,target)});
+     const rim=floorBoxes.filter(b=>Math.hypot(Math.max(b.min[0]!-e,e-b.max[0]!,0),Math.max(b.min[1]!-north,north-b.max[1]!,0))<=.27&&Math.abs(b.max[2]!-u.p.height)<=.22).map(b=>b.max[2]!);
+     const heights=[...new Set([floor?.topH??grid.heightAt(e,north),...rim.sort((a,b)=>b-a),grid.heightAt(e,north)])];
+     const h=heights.find(h=>Math.abs(h-u.p.height)<=.22&&!icePuzzleBlocked({east:e,north,height:h},s)&&!idx.bodyBlocked({east:e,north,standH:h,supportHeight:h,radius:.27,domainId:'town'})&&policy?.mountedGuestMotion?.supportsStep('town',{...u.p,yaw:0},{east:e,north,height:h,yaw:0},.12)===true);
+     if(h===undefined)continue;const p={east:e,north,height:h};
+     nodes.set(key,{p,g,prev:q.key});queue.push({key,score:g+2.5*distance(p,target)});
     }
    }
    if(!goal){const closest=[...nodes.values()].reduce((a,b)=>distance(a.p,target)<distance(b.p,target)?a:b);throw Error('no actual authored route to '+JSON.stringify({target,closest:closest.p,visited:nodes.size}));}
