@@ -38,6 +38,10 @@ test('native ice palace ordinary keyboard original west column harvest',async({p
   await expect.poll(async()=>{const p=await read();return p?.rite?.result?.rite==='harvest'&&p.rite.result.accepted===true&&p.rite.state.harvestAvailable===false;},{timeout:15000}).toBe(true);
   out.after=await read();await page.screenshot({path:join(dir!,'ice-column-harvested.png')});
   const hash=createHash('sha256').update(token!).digest('hex'),ledger=join(dir!,'isolated-ledger');
+  // Movement checkpoints are periodic and the ordinary leave flushes the
+  // final accepted foot. Read the durable checkpoint after that actual leave.
+  out.final=out.after;await page.close();
+  await expect.poll(async()=>{const g=JSON.parse(await readFile(join(ledger,hash+'.json'),'utf8'));return Math.hypot(g.checkpoint.foot.east-478.05,g.checkpoint.foot.north-77.43);},{timeout:10000}).toBeLessThan(.25);
   const guest=JSON.parse(await readFile(join(ledger,hash+'.json'),'utf8'));
   const inventory=JSON.parse(await readFile(join(ledger,'underground-inventory-v1.json'),'utf8'));
   const fragments=inventory.players[guest.principal].fragments;
@@ -46,5 +50,5 @@ test('native ice palace ordinary keyboard original west column harvest',async({p
   expect(Math.hypot(guest.checkpoint.foot.east-478.05,guest.checkpoint.foot.north-77.43)).toBeLessThan(.25);
   out.durable={foot:guest.checkpoint.foot,shards:fragments['ice-crystal-shard']};
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
- }finally{out.final=await read().catch(()=>null);await writeFile(join(dir!,'ice-palace-native-fixture.json'),JSON.stringify(out,null,2));}
+ }finally{out.final=out.final??await read().catch(()=>null);await writeFile(join(dir!,'ice-palace-native-fixture.json'),JSON.stringify(out,null,2));}
 });
