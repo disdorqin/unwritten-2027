@@ -80,7 +80,8 @@ export async function clearOriginalMineForWinch(o:Options){
    if(d>(snow?8.4:1.78)||snow&&d<2.5||attempt>0&&attempt%3===0){
     const base=Math.atan2(p.east-now.east,p.north-now.north),radius=snow?4:1.35;
     let found=false;
-    for(const turn of [0,.70,-.70,1.4,-1.4,Math.PI]){
+    const turns=[0,.70,-.70,1.4,-1.4,Math.PI];const shift=attempt?1+(attempt-1)%5:0;
+    for(const turn of [...turns.slice(shift),...turns.slice(0,shift)]){
      const angle=base+turn,target={east:now.east+radius*Math.sin(angle),north:now.north+radius*Math.cos(angle),height:p.height};
      if(await near(target,.18)){found=true;break;}
     }
@@ -103,6 +104,7 @@ export async function clearOriginalMineForWinch(o:Options){
   throw Error('targeted original combat did not complete '+id+'; preserve real receipt, do not blind click');
  }
  const first=await read();if(first.domain!=='underground/mine'||first.arrival||first.actors.length!==28)throw Error('same ordinary authenticated mine guest and all 28 actor views required');
+ await expect.poll(()=>health(),{timeout:15000,message:'real private health must be observed on this live guest before clearing'}).toBeGreaterThan(0);
  const initialSnow=first.actors.filter((a:Actor)=>a.hits>0&&species(a.id)==='snow-clump').length;
  if((first.snow??0)<initialSnow)throw Error('not enough genuine snowballs for remaining original snow clumps');
  for(const id of plan.order.filter(id=>groupById.has(id))){
