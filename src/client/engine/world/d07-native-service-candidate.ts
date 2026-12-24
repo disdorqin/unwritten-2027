@@ -25,7 +25,7 @@ export function d07NativeServiceCandidate(base:Selection,v:D07ServiceVerified,re
  chunk.bounds.max[1]=425;chunk.bounds.max[0]=Math.max(chunk.bounds.max[0],273);
  sourceGridSurfaces.set(id,{...old,bounds:{...old.bounds,north:425,east:Math.max(old.bounds.east,273)},
   sample:(e,n)=>{const h=d07ServiceRegion({east:e,north:n,height:-6})?d07ServiceRouteFloor(v,e,n,-6,.04,.28):undefined;return h===undefined?old.sample(e,n):h===null?null:{heightH:h,normal:[0,0,1]};},
-  walkSupport:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH})?d07ServiceRouteFloor(v,q.east,q.north,q.standH,q.maxStep,Math.max(.28,q.radius)):old.walkSupport?.(q),
+  walkSupport:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH})?d07ServiceRouteFloor(v,q.east,q.north,q.standH,q.maxStep,Math.max(.28,q.radius)):q.north>old.bounds.north?undefined:old.walkSupport?.(q),
   blocksBody:q=>d07ServiceRegion({east:q.east,north:q.north,height:q.standH})?d07ServiceRouteBodyBlocked(v,readStep,{east:q.east,north:q.north,height:q.standH,radius:Math.max(.28,q.radius),bodyHeight:Math.max(1.8,q.bodyHeight)}):!!old.blocksBody?.(q),
  });
  return {...base,registry,visualDependencies,sourceGridSurfaces};

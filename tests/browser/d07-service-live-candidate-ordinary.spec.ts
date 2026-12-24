@@ -5,7 +5,7 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 test('native D07 service isolated fixture: actual keyboard from canonical gate through west service gate',async({page,context})=>{
- test.setTimeout(180000);
+ test.setTimeout(240000);
  const token=process.env.UW4_D07_FIXTURE_TOKEN,dir=process.env.JA02_EVIDENCE_DIR;
  test.skip(!token||!dir,'explicit isolated D07 fixture only');
  expect(token,'isolated test token required').toBeTruthy();expect(dir,'fixture evidence directory').toBeTruthy();
@@ -60,6 +60,27 @@ test('native D07 service isolated fixture: actual keyboard from canonical gate t
   out.westNorth=await read();await page.screenshot({path:join(dir!,'D07-service-west-cross-fixture.png')});await page.keyboard.press('e');
   await expect.poll(async()=>(await read())?.service?.phase,{timeout:18000}).toBe('sealed');
   out.westClosed=await read();expect(Object.values(out.westClosed.service.steps).every(x=>x===0)).toBe(true);expect(out.westClosed.pose.north).toBeGreaterThan(320.8);
+  if(process.env.UW4_D07_FULL_SERVICE_FIXTURE==='on'){
+    const drive=async(gate:string,label:string,south:number,north:number)=>{
+      await walk(256,south);await face(0);
+      await expect.poll(async()=>(await read())?.service?.offer?.gate,{timeout:12000}).toBe(gate);
+      await expect(btn).toContainText(label+'平衡压力');await page.keyboard.press('e');
+      await expect.poll(async()=>(await read())?.service?.offer?.action,{timeout:10000}).toBe('open');
+      await activate();await expect(btn).toContainText(label+'复核气压后开启');await page.keyboard.press('e');
+      await expect.poll(async()=>(await read())?.service?.phase,{timeout:18000}).toBe('open');
+      await page.screenshot({path:join(dir!,'D07-service-'+gate+'-open-fixture.png')});
+      await walk(256,north);await face(Math.PI);await expect.poll(async()=>(await read())?.service?.offer?.action,{timeout:12000}).toBe('close');
+      await expect(btn).toContainText(label+'关闭');await page.keyboard.press('e');
+      await expect.poll(async()=>(await read())?.service?.phase,{timeout:18000}).toBe('sealed');
+      out[gate+'Closed']=await read();expect(Object.values(out[gate+'Closed'].service.steps).every(x=>x===0)).toBe(true);
+    };
+    await walk(256,350);await walk(256,380);await walk(256,405);
+    await drive('inner','内气闸',408.7,414.43);
+    await drive('outer','外气闸',414.29,422.14);
+    expect(out.outerClosed.pose.north).toBeGreaterThan(422);
+    await page.screenshot({path:join(dir!,'D07-service-port-resealed-fixture.png')});
+  }
+
   expect(out.errors).toEqual([]);expect(out.http).toEqual([]);
  }finally{out.final=await read().catch(()=>null);await writeFile(join(dir!,'d07-service-native-fixture.json'),JSON.stringify(out,null,2));}
 });
