@@ -25,6 +25,8 @@ type Host=Readonly<{
  acceptedAnchor?:(id:string)=>D07Contact|undefined;
  /** Actual dynamic D19 provider; absent remains closed. */
  dynamicBerth?:D09DynamicResourcePort;dynamicBodies?:()=>readonly D09DynamicBody[]|undefined;
+ /** Prior durable moving/finished berth, including after process restart. */
+ expeditionOccupied?:()=>boolean;
  bodies:()=>readonly D07Body[];yaw:(id:string)=>number|undefined;
  sealedCanonical:(id:string,revision:number)=>Receipt|undefined;sealedService:(c:D07Contact)=>Receipt|undefined;
  originalDockAllowed:(c:D07Contact,ship:D09Ship)=>boolean;durableReturnFoot:(id:string)=>Checkpoint|undefined;
@@ -46,8 +48,9 @@ const sameProof=(r:Receipt|undefined,c:D07Contact)=>!!r&&r.principal===c.princip
 export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerified,service:Geometry,host:Host){
  let epoch=0,current:Lease|undefined,loading:Promise<void>|undefined,failedUntil=0,expeditionDeparted=false;
  const dynamic=createD09DynamicBerth({provider:host.dynamicBerth,bodies:host.dynamicBodies,
-  selection:(id,revision,selectedEpoch)=>{const c=cockpitReady(id,revision),l=current;return c?.epoch===selectedEpoch&&l?.source&&!expeditionDeparted?{principal:id,revision,epoch:selectedEpoch,source:l.source}:undefined;},
+  selection:(id,revision,selectedEpoch,lease)=>{const c=cockpitReady(id,revision),l=current,actual=x01DepartureLease(id,revision,selectedEpoch);return c?.epoch===selectedEpoch&&l?.source&&!expeditionDeparted&&actual&&JSON.stringify(actual)===JSON.stringify(lease)?{principal:id,revision,epoch:selectedEpoch,source:l.source}:undefined;},
   lockedSelection:r=>{const l=current,g=l?.runtime?.snapshot();return host.mounted()&&l?.ship==='expedition'&&l.owner===r.principal&&l.revision===r.domainRevision&&l.epoch===r.epoch&&l.state==='ready'&&g?.phase==='closed'&&g.step===0;},
+  start:r=>{if(current?.epoch===r.epoch){current.threshold?.retire();current.thresholdReadyAt=undefined;}},
   finish:r=>{if(current?.epoch===r.epoch){expeditionDeparted=true;current=undefined;epoch++;host.publishSource?.(undefined);}}});
  const fresh=(id:string)=>{
   const c=host.context(id),now=host.now();
@@ -90,7 +93,8 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
  }
  function begin(id:string){
   if(current||loading||host.now()<failedUntil)return;
-  const picked=selected(id);if(!picked||picked.ship==='expedition'&&expeditionDeparted)return;
+  const picked=selected(id);if(!picked)return;
+  if(picked.ship==='expedition'){try{if(expeditionDeparted||host.expeditionOccupied?.())return;}catch{return;}}
   const {revision,ship,recover,foot,acceptedAt}=picked;
   const lease:Lease={ship,owner:id,revision,epoch:++epoch,recover,anchor:{...foot},anchorAt:acceptedAt,holdUntil:host.now()+resourceHoldMs,state:'pending'};
   current=lease;
@@ -195,7 +199,7 @@ export function createMountedD09FleetCandidate(h:D09Verified,s:D07ServiceVerifie
   if(!l)return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch,ship:null,pending:false,ready:false,gate:null});
   if(l.state==='pending')return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:true,ready:false,gate:null});
   const state=l.runtime!.snapshot();if(!state)return;
-  const personal=id===l.owner&&revision===l.revision?l.runtime!.packet(id,revision):undefined;
+  const personal=!dynamic.locked()&&id===l.owner&&revision===l.revision?l.runtime!.packet(id,revision):undefined;
   const gate=personal??{domain:'weiyang-hub',domainRevision:revision,ship:l.ship,...state,offer:null,actuating:false};
   return readD09FleetPacket({domain:'weiyang-hub',domainRevision:revision,epoch:l.epoch,ship:l.ship,pending:false,ready:true,gate,...(l.threshold?.active()?{threshold:l.threshold.binding}:{})});
  }

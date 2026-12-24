@@ -8,7 +8,7 @@
  * production server after it has checked its own state, and `admit` is called
  * only from that authorized path.
  */
-import {closeSync,existsSync,fsyncSync,openSync,readFileSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
+import {closeSync,existsSync,fsyncSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
 import {x01CockpitFoot,type X01SeatFoot,type X01SeatContext,type X01SeatStatus} from '../../../src/shared/world-v4/space/x01-seat-wire.ts';
 export {x01CockpitFoot,type X01SeatContext,type X01SeatStatus};
 import {createHash,randomBytes} from 'node:crypto';
@@ -65,6 +65,10 @@ export type X01SpaceMissionHost=Readonly<{
  /** Full server-side readback for the departure path (not the client wire). */
  read(principal:string):ReturnType<ReturnType<typeof createDurableMountedSpaceMission>['read']>;
  hasDeparture(principal:string):boolean;
+ /** Existing durable source motion only; corrupt journals throw/lock. */
+ hasPhysicalBerthMotion(principal:string):boolean;
+ physicalBerthState():'pending'|'departed'|undefined;
+ physicalBerthOccupied():boolean;
  /** Immutable generation selection digest; never a client hash. */
  sourceSelectionDigest():string;
  /** Write the durable departure for an already-authorized pilot. */
@@ -97,7 +101,7 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
  // candidate registry the voyage proofs use, never a per-run value.
  const selectedDigest=createHash('sha256').update(read(REGISTRY_CANDIDATE)).digest('hex');
  const selectionDigest=()=>selectedDigest;
- let disposed=false;
+ let disposed=false,physicalJournalPresent:boolean|undefined;
  const pathFor=(principal:string)=>join(options.dir,principal+'.x01-departure.json');
  const witnessFor=(r:Omit<X01DepartureRecord,'witness'>)=>sha(['uw.x01.departure.v1',THRESHOLD_GRAPH,THRESHOLD_PROOF,r.principal,r.domainId,
    r.domainRevision,r.selectionDigest,r.shipId,r.missionId,r.seed,r.departureEventId,r.generation,...(r.physicalBerth?['physical-berth-v1']:[])]);
@@ -128,7 +132,7 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
   if(current?.witness!==prior?.witness||tick!==(prior?prior.tick+1:0))return false;
   const next:Motion={reservation,tick,witness:motionWitness(record,reservation,tick)},path=motionPath(record.principal),tmp=path+'.'+randomBytes(7).toString('hex')+'.tmp';
   let fd:number|undefined;
-  try{fd=openSync(tmp,'wx',0o600);writeFileSync(fd,JSON.stringify(next));fsyncSync(fd);closeSync(fd);fd=undefined;renameSync(tmp,path);return true;}
+  try{fd=openSync(tmp,'wx',0o600);writeFileSync(fd,JSON.stringify(next));fsyncSync(fd);closeSync(fd);fd=undefined;renameSync(tmp,path);physicalJournalPresent=true;return true;}
   catch{if(fd!==undefined)try{closeSync(fd);}catch{};try{unlinkSync(tmp);}catch{};return false;}
  }
 
@@ -173,6 +177,31 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
 
  if(!options.dir)throw Error('X01 host requires a durable guest directory');
  const durable=createDurableMountedSpaceMission(options.dir,owner);
+ function hasPhysicalBerthMotion(principal:string){
+  if(disposed||!principalPattern.test(principal))throw Error('Invalid X01 physical berth owner');
+  const record=readRecord(principal);if(!existsSync(motionPath(principal)))return false;
+  if(!record?.physicalBerth||record.domainId!=='weiyang-hub'||record.shipId!==x01ExpeditionShip||record.selectionDigest!==selectedDigest||!readMotion(record))throw Error('Orphan/mismatched X01 physical berth journal');
+  return true;
+ }
+ function physicalBerthState(){
+  if(disposed)throw Error('X01 host closed');
+  let departure:'pending'|'departed'|undefined;
+  for(const file of readdirSync(options.dir)){
+   if(!file.endsWith('.x01-berth-motion.json'))continue;
+   const id=file.slice(0,-'.x01-berth-motion.json'.length);
+   if(!principalPattern.test(id)||!hasPhysicalBerthMotion(id)||departure)throw Error('Invalid/multiple durable X01 berth owners');
+   const record=readRecord(id)!,motion=readMotion(record)!;
+   departure=motion.tick===X01_BERTH_HANDOFF_TICK&&durable.read(id)?'departed':'pending';
+  }
+  return departure;
+ }
+ function physicalBerthOccupied(){
+  if(disposed)return true;
+  // Existing single writer is authoritative. First selection scans ONLY the
+  // X01 journal directory. Subsequent own motion commits atomically set true.
+  if(physicalJournalPresent!==undefined)return physicalJournalPresent;
+  try{return physicalJournalPresent=physicalBerthState()!==undefined;}catch{return physicalJournalPresent=true;}
+ }
 
  function pending(c:import('../../../src/presence/mounted-space-mission.js').SpaceMissionContact){
   if(!options.requireDynamicBerth||!c.connected)return;
@@ -205,6 +234,7 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
  const host:X01SpaceMissionHost={
   mountedSpaceMission:options.requireDynamicBerth?physicalRuntime:durable.runtime,
   read:principal=>disposed?undefined:durable.read(principal),
+  hasPhysicalBerthMotion,physicalBerthState,physicalBerthOccupied,
   hasDeparture:principal=>!!readQuiet(principal),
   sourceSelectionDigest:selectionDigest,
   authorizeDeparture(principal,request,now,guard=()=>true){
@@ -235,11 +265,11 @@ export function createX01SpaceMissionHost(options:{dir:string;read?:(file:string
    }
    return record;
   },
-  canStartBerth(principal,revision,epoch,lease){return !disposed&&(!options.requireDynamicBerth||options.dynamicBerth?.ready(principal,revision,epoch,lease)===true);},
+  canStartBerth(principal,revision,epoch,lease){return !disposed&&(!options.requireDynamicBerth||!physicalBerthOccupied()&&options.dynamicBerth?.ready(principal,revision,epoch,lease)===true);},
   admit(principal,guard,lease){
    if(disposed)return false;
    if(!options.requireDynamicBerth)return durable.admit(principal,guard);
-   if(!lease||!options.dynamicBerth||!original||!guard())return false;
+   if(!lease||!options.dynamicBerth||!original||physicalBerthOccupied()||!guard())return false;
    const record=readRecord(principal);if(!record?.physicalBerth||record.generation!==lease.generation||record.selectionDigest!==lease.selectionDigest)return false;
    const prior=readMotion(record);if(prior)return false;
    const reserved=options.dynamicBerth.reserve(record,lease,guard,reservation=>{

@@ -45,18 +45,21 @@ export interface D09DynamicResourcePort {
 type Selection=Readonly<{principal:string;revision:number;epoch:number;source:D09ExpeditionVerified}>;
 type Host=Readonly<{
  provider?:D09DynamicResourcePort;
- selection:(principal:string,revision:number,epoch:number)=>Selection|undefined;
+ selection:(principal:string,revision:number,epoch:number,lease:D09ThresholdLease)=>Selection|undefined;
  /** Inventory includes all authenticated accepted bodies and relevant durable
   * checkpoints, even disconnected/aged, not just fresh live contacts. */
  bodies?:()=>readonly D09DynamicBody[]|undefined;
  lockedSelection:(r:D09BerthReservation)=>boolean;
+ start:(r:D09BerthReservation)=>void;
  finish:(r:D09BerthReservation)=>void;
 }>;
 export function createD09DynamicBerth(host:Host){
  let current:Readonly<{reservation:D09BerthReservation;tick:number}>|undefined,preparing=false,failed=false;
  const provider=host.provider;
- const clear=(id:string)=>{const bodies=host.bodies?.();return !!bodies&&bodies.filter(b=>b.principal===id&&valid(b)&&d19SweptColumn(b,b,b.radius,b.bodyHeight)).length===1&&bodies.every(b=>b.principal===id||!d19SweptColumn(b,b,b.radius,b.bodyHeight));};
- const ready=(id:string,rev:number,epoch:number,lease:D09ThresholdLease)=>{try{const s=host.selection(id,rev,epoch);return !failed&&!preparing&&!current&&!!provider&&!!s&&s.source.ship==='expedition'&&lease.generation===epoch&&clear(id)&&provider.ready(s.source,lease);}catch{return false;}};
+ const clear=(id:string)=>{const bodies=host.bodies?.();return !!bodies&&bodies.filter(b=>b.principal===id).length===1&&
+  bodies.every(b=>typeof b.principal==='string'&&!!b.principal&&valid(b)&&Number.isFinite(b.radius)&&b.radius>=.28&&Number.isFinite(b.bodyHeight)&&b.bodyHeight>=1.8&&
+   (b.principal===id?d19SweptColumn(b,b,b.radius,b.bodyHeight):!d19SweptColumn(b,b,b.radius,b.bodyHeight)));};
+ const ready=(id:string,rev:number,epoch:number,lease:D09ThresholdLease)=>{try{const s=host.selection(id,rev,epoch,lease);return !failed&&!preparing&&!current&&!!provider&&!!s&&s.source.ship==='expedition'&&lease.generation===epoch&&clear(id)&&provider.ready(s.source,lease);}catch{return false;}};
  const matches=(r:D09BerthReservation,p:D19MotionPose,v:D09DynamicResourceView|undefined)=>!!v&&r.id===v.reservationId&&v.tick===p.tick&&r.visualLease===v.visualLease&&r.supportLease===v.supportLease&&equal(v.pose,p);
  const live=(r:D09BerthReservation)=>!failed&&!!current&&equal(r,current.reservation)&&host.lockedSelection(r)&&clear(r.principal);
  function transaction(stage:D09DynamicResourceStage|undefined,r:D09BerthReservation,p:D19MotionPose,guard:()=>boolean,commit:()=>boolean,onCommitted:()=>void){
@@ -68,24 +71,24 @@ export function createD09DynamicBerth(host:Host){
  }
  function reserve(record:D09DepartureRecord,lease:D09ThresholdLease,guard:()=>boolean,commit:(r:D09BerthReservation)=>boolean){
   if(!record.physicalBerth||record.domainId!=='weiyang-hub'||record.shipId!==lease.ship||record.selectionDigest!==lease.selectionDigest||!ready(record.principal,record.domainRevision,record.generation,lease)||!guard())return false;
-  const s=host.selection(record.principal,record.domainRevision,record.generation);if(!s||!provider)return false;
+  const s=host.selection(record.principal,record.domainRevision,record.generation,lease);if(!s||!provider)return false;
   const r=Object.freeze({id:randomBytes(18).toString('hex'),principal:record.principal,epoch:s.epoch,domainRevision:s.revision,selectionDigest:record.selectionDigest,visualLease:lease.visualLease,supportLease:lease.supportLease});
   preparing=true;
-  try{const p=provider.pose(0);return transaction(provider.prepareStart(r,s.source,lease,p),r,p,()=>host.lockedSelection(r)&&clear(r.principal)&&guard(),()=>commit(r),()=>{current={reservation:r,tick:0};});}catch{return false;}finally{preparing=false;}
+  try{const p=provider.pose(0);return transaction(provider.prepareStart(r,s.source,lease,p),r,p,()=>host.lockedSelection(r)&&clear(r.principal)&&guard(),()=>commit(r),()=>{current={reservation:r,tick:0};host.start(r);});}catch{failed=true;return false;}finally{preparing=false;}
  }
  function advance(r:D09BerthReservation,prior:D19MotionPose,next:D19MotionPose,commit:()=>boolean){
   if(!provider||preparing||!live(r)||current?.tick!==prior.tick||next.tick!==prior.tick+1||next.tick>D19_END_TICK)return false;
   preparing=true;
   try{if(!equal(prior,provider.pose(prior.tick))||!equal(next,provider.pose(next.tick))||!matches(r,prior,provider.current(r)))return false;
-   return transaction(provider.prepareAdvance(r,prior,next),r,next,()=>live(r),commit,()=>{current={reservation:current!.reservation,tick:next.tick};});}catch{return false;}finally{preparing=false;}
+   return transaction(provider.prepareAdvance(r,prior,next),r,next,()=>live(r),commit,()=>{current={reservation:current!.reservation,tick:next.tick};});}catch{failed=true;return false;}finally{preparing=false;}
  }
  function finish(r:D09BerthReservation,end:D19MotionPose,commit:()=>boolean){
   if(!provider||preparing||!live(r)||current?.tick!==D19_END_TICK||end.tick!==D19_END_TICK||end.foldFraction!==0)return false;
   preparing=true;
   try{if(!equal(end,provider.pose(D19_END_TICK))||!matches(r,end,provider.current(r)))return false;
-   return transaction(provider.prepareFinish(r,end),r,end,()=>live(r),commit,()=>{host.finish(r);current=undefined;});}catch{return false;}finally{preparing=false;}
+   return transaction(provider.prepareFinish(r,end),r,end,()=>live(r),commit,()=>{host.finish(r);current=undefined;});}catch{failed=true;return false;}finally{preparing=false;}
  }
  return Object.freeze({ready,reserve,advance,finish,locked:()=>!!current||preparing||failed,
-  permitsStep(id:string,a:Foot,b:Foot){return !failed&&(!current&&!preparing||id!==current?.reservation.principal&&!d19SweptColumn(a,b));},
+  permitsStep(id:string,a:Foot,b:Foot){return !current&&!preparing&&!failed||id!==current?.reservation.principal&&!d19SweptColumn(a,b);},
   rejoinReservation:()=>current?.reservation});
 }

@@ -1,5 +1,5 @@
 import {readVerifiedD19Threshold} from '../../../src/shared/world-v4/space/d19-threshold-source';
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,readdirSync,existsSync} from 'node:fs';
 import {join,resolve,dirname,sep} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -102,6 +102,13 @@ export async function createGoalBMountedPolicy(context:Context & {useEarnedOrbit
   }}:{}),
   ...(fleetEnabled&&hatchVerified&&serviceVerified?{nativeD09Fleet:(ports,canonical,serviceGate)=>{
     nativeFleet=createMountedD09FleetCandidate(hatchVerified,serviceVerified,serviceGate.geometry,{
+      expeditionOccupied:()=>{
+       if(x01)return x01.physicalBerthOccupied();
+       // No X01 source available: preserve existing D09 static route only
+       // if there is demonstrably no previously persisted physical journal.
+       try{const dir=join(context.guestDirectory!,'x01-space-missions');return existsSync(dir)&&readdirSync(dir).some(n=>n.endsWith('.x01-berth-motion.json'));}catch{return true;}
+      },
+      dynamicBodies:()=>ports.contacts().filter(x=>x.domainId===hub).map(x=>({...x.foot,principal:x.principalId,radius:.28,bodyHeight:1.8})),
       released:new Set(d09Ships),mounted:()=>service.expedition.ready(hub),now:ports.now,
       context(id){const c=ports.context(id);return c&&c.connected&&c.fresh&&c.grounded&&c.acceptedAt!==undefined&&c.domainId===hub?
        {principal:id,domain:c.domainId,revision:c.domainRevision,foot:c.foot,grounded:true,acceptedAt:c.acceptedAt}:undefined;},
