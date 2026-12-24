@@ -255,6 +255,8 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
   toSecondShaft?:()=>Promise<void>;fromSecondShaft?:()=>Promise<void>;
   throughSecondMine?:()=>Promise<void>;backThroughSecondMine?:()=>Promise<void>;
   toCrystalWinch?:()=>Promise<void>;fromCrystalWinch?:()=>Promise<void>;clearCrystalSnakes?:()=>Promise<void>;
+  /** The same original city visit, still empty-handed; e.g. legitimate forge stock. */
+  beforeRoosterPickup?:()=>Promise<void>;
  }){
   const state=await fromRing(id);if(state.skip)return state;const {peer}=state;
   await leaveOffice();await hooks.toFirstMine();await scope(page,peer,'underground/mine');
@@ -281,6 +283,7 @@ export function createZodiacStageRoutes(page:Page,c:Controls){
    for(let d=8;d<link.length;d+=8)await c.walk(r30LinkPoint(link,d,0)!, .14);
    await c.walk(link.end,.10);rev=(await scope(page,peer,linkDomain)).revision;await press(page,'前往 underground/warrior-city');await waitDomain(page,peer,'underground/warrior-city',rev);
    for(let e=9;e<=97;e+=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);
+   if(hooks.beforeRoosterPickup){expect((await scope(page,peer,'underground/warrior-city')).view?.carried).toEqual([]);await hooks.beforeRoosterPickup();}
    await acquireOriginalStone(page,id,short,c.face);
    await short(r30LayerWorld(r30DeepFrames.minus165,{east:97,north:0,height:0}),.12);
    for(let e=89;e>=1;e-=8)await c.walk(r30LayerWorld(r30DeepFrames.minus165,{east:e,north:0,height:0}),.14);

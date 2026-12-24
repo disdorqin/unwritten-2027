@@ -16,6 +16,7 @@ import {snowSites} from '../../src/shared/original-mine-encounter-pins';
 import {meleeSpecies,type OriginalSnakeId} from '../../src/client/engine/world/original-r30-snake';
 import {secondMineRegisteredFeet,secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain';
 import {r30DeepFrames,r30LayerWorld,r30DepthLinks,r30LinkPoint} from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
+import {originalForgeSockets} from '../../src/client/engine/world/original-deep-interaction';
 import {originalTourClockSource} from '../../src/shared/world-v4/original-tour-package';
 import type {ScatteredStarStoneId} from '../../src/shared/zodiac-star-stones';
 type P={east:number;north:number;height:number};
@@ -39,7 +40,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  expect(identity).toMatch(/^[a-f0-9]{32}$/);
  const inventory=async()=>{const g=JSON.parse(await readFile(guestFile,'utf8'));expect(g.principal).toBe(identity);return JSON.parse(await readFile(join(ledger,'underground-inventory-v1.json'),'utf8')).players[identity];};
  const durableRing=async()=>{const s=JSON.parse(await readFile(join(ledger,'zodiac-star-stones-v1.json'),'utf8'));return {installed:s.stones.filter((a:any)=>a.phase==='in-ring').map((a:any)=>String(a.id)).sort(),held:s.stones.filter((a:any)=>a.phase==='carried').map((a:any)=>String(a.id)),goatRevealed:s.goatRevealed};};
- const original=await inventory(),ringBefore=await durableRing();expect(original.navigationReceipt).toBeTruthy();expect(original.cores?.stardust).toBeGreaterThanOrEqual(4);expect(ringBefore.installed).toContain('dog');expect(ringBefore.held).toEqual([]);
+ const original=await inventory(),ringBefore=await durableRing();expect(original.navigationReceipt).toBeTruthy();expect(original.cores?.stardust).toBeGreaterThanOrEqual(4);expect(Number(original.fragments?.['ice-crystal-shard']??0)+Number(original.storedIce??0)).toBeGreaterThanOrEqual(2);expect(ringBefore.installed).toContain('dog');expect(ringBefore.held).toEqual([]);
  await context.addCookies([{name:cookie.name,value:cookie.value,domain:'127.0.0.1',path:'/',secure:true,httpOnly:true,sameSite:'Strict'}]);
  let sequence=0,activeWs=0,heldWs=0,carrying=false,lost=false,peer:number|null=null,heldId:string|undefined,heldRing=-1,heldTransport:'ws'|'poll'|undefined;
  const out:any={scope:'same actual isolated ordinary guest; no fake pose, state, authority or time',requested,ringBefore,steps:[],pending:[],errors:[],http:[],legs:[],transport:[]};
@@ -113,6 +114,26 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
  }
  async function toFrontBase(){await routes.outdoor(front[0]!,townBounds);for(const p of front.slice(1))await walk(p,.14);}
  async function fromFrontBase(){for(const p of [...front].reverse())await routes.short(p,.18);}
+ async function storeIceBeforeRooster(){
+  const before=await inventory();const amount=Number(before.fragments?.['ice-crystal-shard']??0);
+  if(!amount){expect(Number(before.storedIce??0),'previous same-guest material stock or natural ice still required').toBeGreaterThanOrEqual(2);return;}
+  const current=await check();expect(current.domain).toBe(city);expect(current.zodiac?.carried).toEqual([]);
+  // Original ice-palace return driver's city route, same city journey as
+  // rooster; extra corridor visit while hands still empty, no extra cage trip.
+  for(const e of [105,113,121,129,137,140])await walk(at('minus165',e,0,0),.14);
+  await walk(at('minus165',142,3.6,0));await routes.short(originalForgeSockets.place.foot,.10);
+  const p=(await check()).pose,aim=originalForgeSockets.place.aim;
+  await face(Math.atan2(aim.east-p.east,aim.north-p.north),Math.atan2(aim.height-p.height-1.65,dist(aim,p)));
+  await page.keyboard.up('Shift');await expect(button).toContainText('存入冰晶碎片',{timeout:15000});
+  await page.keyboard.press('e');
+  await expect.poll(async()=>Number((await inventory()).storedIce??0),{timeout:15000}).toBe(Number(before.storedIce??0)+amount);
+  const after=await inventory();expect(Number(after.fragments?.['ice-crystal-shard']??0)).toBe(0);
+  expect(after.cores?.stardust).toBe(before.cores?.stardust);
+  out.transport.push({kind:'actual-city-forge-stock-before-rooster',stored:amount,total:after.storedIce});await save();
+  // Back along the known original city corridor to rooster, still empty.
+  await routes.short(at('minus165',142,3.6,0),.12);await walk(at('minus165',140,0,0));
+  for(const e of [137,129,121,113,105,97])await walk(at('minus165',e,0,0),.14);
+ }
  async function clearCrystalSnakes(){
   const actors=()=>page.evaluate(()=>{const c=(window as any).__uw4Slice.presence;return {actors:c.originalSnakeViews as Array<{id:string;east:number;north:number;hits:number;pickaxe:boolean}>,ammo:c.originalSnow?.ammo??0,sites:[...(c.originalSnow?.gatherSiteIds??[])] as string[]};});
   let noProgress=0;const approach=(await check()).pose;
@@ -166,7 +187,7 @@ test('one actual ordinary visitor continues ten original star stones, one deposi
    out.current=id;await save();
    if(id==='mouse'||id==='ox'||id==='tiger')await routes.townStone(id);
    else if(id==='snake')await routes.snakeStone({toWestCrater:westFromOffice,fromWestCrater:westToOffice});
-   else if(id==='horse'||id==='rooster'||id==='monkey')await routes.undergroundStone(id,{toFirstMine,fromFirstMine,clearCrystalSnakes});
+   else if(id==='horse'||id==='rooster'||id==='monkey')await routes.undergroundStone(id,{toFirstMine,fromFirstMine,clearCrystalSnakes,beforeRoosterPickup:storeIceBeforeRooster});
    else await routes.mountainStone(id,{toFrontBase,fromFrontBase});
    const after=await durableRing(),at=await check();expect(after.installed).toContain(id);expect(after.installed.length).toBe(before.installed.length+1);expect(after.held).toEqual([]);expect(at.zodiac?.ringCount).toBe(after.installed.length);expect(at.zodiac?.carried).toEqual([]);expect(at.domain).toBe('town');expect(lost).toBe(false);
    carrying=false;heldWs=0;out.steps.push({id,ringCount:after.installed.length,domain:at.domain,revision:at.rev,foot:at.pose,transport:at.transport});out.current=null;

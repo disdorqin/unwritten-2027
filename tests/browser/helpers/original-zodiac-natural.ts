@@ -97,7 +97,17 @@ export async function acquireOriginalStone(page:Page,id:ScatteredStarStoneId,wal
     if(id==='ox')await page.waitForTimeout(260);
    }
   }
-  await pressE(page,'拾取'+names[id]+'石');
+  if(id==='monkey'){
+   // Original server resonance is open only 4 seconds in each 10. Retry
+   // solely when no actual carried receipt exists; never duplicate a grant.
+   for(let attempt=0;attempt<4;attempt++){
+    const current=await live(page,peer);if(current.view.carried[0]?.id===id)break;
+    expect(current.view.carried).toHaveLength(0);
+    await expect.poll(async()=>stoneSite((await live(page,peer)).view,id)?.available,{timeout:12000,intervals:[100,200]}).toBe(true);
+    await pressE(page,'拾取'+names[id]+'石');
+    try{await expect.poll(async()=>(await live(page,peer)).view.carried[0]?.id,{timeout:1500,intervals:[50,120]}).toBe(id);break;}catch{/* wait the next true resonance window */}
+   }
+  }else await pressE(page,'拾取'+names[id]+'石');
  }
  await expect.poll(async()=>{const x=await live(page,peer);return x.view.carried[0]?.id;},{timeout:7000}).toBe(id);
  const after=await live(page,peer);expect(after.view.carried).toHaveLength(1);
