@@ -23,7 +23,7 @@ import {readOriginalCreatures,readMineSnowState,type MineSnowState,type Original
  *   - snapshots decoded into roster-filtered actors with the original
  *     interpolation/extrapolation and out-of-order sequence rejection,
  *   - world-domain-motion-correction IGNORED under the negotiated
- *     client-led ordinary movement policy (Muse's no-snapback rule),
+ *     client-led ordinary movement policy (except protected mine recovery),
  *   - cross-domain transfers only ever applied from a server 'accepted'
  *     result — the host decides the actual scene switch.
  *
@@ -132,7 +132,7 @@ export interface FormalPresenceOptions {
   certifyOutgoingFoot?(domain:string,foot:Readonly<PresencePose>):PresencePose|undefined;
   onStatus?(status: PresenceStatus, detail?: string): void;
   onSelfJoin?(info: SelfJoinInfo): void;
-  /** Guest-mode server correction (protected actions only). Never fires while clientLed. */
+  /** Guest-mode server correction; client-led accepts only protected mine anchor recovery. */
   onMotionCorrection?(foot: PresencePose): void;
   onAnnounce?(text: string): void;
   onChat?(event: ChatEvent): void;
@@ -1026,9 +1026,15 @@ export class FormalPresenceClient {
       return;
     }
     if (message.type === 'world-domain-motion-correction') {
-      // Client-led ordinary movement disables snapbacks (Muse policy); a
-      // correction queued by the superseded transport is never applied.
-      if (this.clientLed || (this.receivingFrom === 'ws' ? !this.socketJoined : this.socketJoined)) return;
+      // Ordinary client-led movement still disables snapbacks. The sole
+      // exception returns a protected mine's irrecoverable presentation to
+      // its last certified floor; a superseded transport cannot apply it.
+      const mineRecovery=message.reason==='mine-authority-anchor-recovery';
+      if ((this.receivingFrom === 'ws' ? !this.socketJoined : this.socketJoined) ||
+          (mineRecovery ? !this.clientLed ||
+            (this.domain!=='underground/mine'&&this.domain!=='underground/mine-2') ||
+            !this.publishReady || this.transfer.pending() || this.legacyTransportLocked
+            : this.clientLed)) return;
       const foot = (message as { foot?: PresencePose }).foot;
       const domain = (message as { domain?: string }).domain;
       const revision = (message as { revision?: number }).revision;
@@ -1038,6 +1044,7 @@ export class FormalPresenceClient {
           Number.isFinite(foot.yaw) && worldFootToPresenceLocal(registration, foot)) {
         Object.assign(this.local, foot, { yaw: this.local.yaw });
         this.parkedSample = undefined;
+        if(mineRecovery&&this.poll)this.poll.pendingState=undefined;
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
         this.options.onMotionCorrection?.({ ...foot });

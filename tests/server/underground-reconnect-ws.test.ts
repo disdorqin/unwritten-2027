@@ -35,7 +35,7 @@ async function withMine(run:(f:{
  const server=await createPresenceServer({host:'127.0.0.1',port:0,now:clock,wallNow:clock,
   defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mine',domainId:mine}],worldDomains:defaultPresenceWorldDomains,
   anonymousGuest:ledger,clientLedGuestMotion:true,undergroundRuntime:runtime,
-  mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:(d,_a,b)=>d===mine&&Math.abs(b.height-start.height)<.08||wakeFloor&&d==='town'&&b.east===223&&b.north===180&&b.height===12},
+  mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:(d,a,b)=>d===mine&&Math.hypot(b.east-a.east,b.north-a.north,b.height-a.height)<=3&&Math.abs(b.height-start.height)<.08||wakeFloor&&d==='town'&&b.east===223&&b.north===180&&b.height===12},
   resolveWorldDomainTransfer:()=>({kind:'rejected',reason:'fixture-locked'}),
  });
  const frames:Frame[]=[],base='http://127.0.0.1:'+server.address().port;
@@ -74,6 +74,22 @@ test(mine+' WS: presentation-only pose is not a disconnect or an automatic fire 
   await f.pose(start.north+.35,start.height);
   await f.wait(()=>f.frames.some(j=>j.type==='world-domain-foot'&&j.revision===1&&j.foot!.north>start.north+.2));
   await delay(250);assert.equal(f.status().spawn,undefined,'must not issue a recovery ticket into the live room');
+ });
+});
+test(mine+' WS: an irrecoverable presentation-only walk restores the certified anchor without granting actions',{timeout:15000},async()=>{
+ await withMine(async f=>{
+  for(let i=1;i<=4;i++)await f.pose(start.north+i*.6,start.height+.6);
+  assert.equal(f.frames.filter(j=>j.type==='world-domain-motion-correction').length,0,'brief unsupported presentation must never snap back');
+  await f.pose(start.north+3.1,start.height+.6);
+  await f.wait(()=>f.frames.some(j=>j.type==='world-domain-motion-correction'&&j.reason==='mine-authority-anchor-recovery'));
+  const correction=f.frames.find(j=>j.type==='world-domain-motion-correction')!;
+  assert.equal(correction.revision,1);assert.equal(correction.foot?.north,start.north);
+  assert.equal((await f.transfer('mine-motion-still-pending')).reason,'unconfirmed-foot','correction is not an acceptance receipt');
+  const before=f.frames.length;
+  await f.pose(start.north,start.height);
+  await f.wait(()=>f.frames.slice(before).some(j=>j.type==='world-domain-foot'&&j.revision===1&&j.foot?.north===start.north));
+  await f.pose(start.north+.35,start.height);
+  await f.wait(()=>f.frames.slice(before).some(j=>j.type==='world-domain-foot'&&j.revision===1&&j.foot!.north>start.north+.2));
  });
 });
 test(mine+' WS: actual reconnect offers one recovery; repeat requests before observation cannot bump revision',{timeout:15000},async()=>{

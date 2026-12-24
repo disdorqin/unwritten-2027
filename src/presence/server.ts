@@ -3140,6 +3140,23 @@ export async function createPresenceServer(options: Options = {}) {
           if(!pending&&!options.summitRoom)observeIceThrone(peer,time);
         }
         if(!pending||!plausible)send(peer,JSON.stringify({type:'world-domain-motion-status',domain:peer.worldDomain,revision:peer.worldRevision,seq:record.seq,certified:false,reason:plausible?'awaiting-ground-support':'presentation-budget'}));
+        // Both natural mines require a sweep from the last certified foot;
+        // their mounted policy cannot certify a segment longer than 3 m.
+        // Past that bound a presentation-only walk cannot recover by walking
+        // further. Restore presentation to the still-supported safe anchor,
+        // but keep the pending flag and recordAt undefined until a fresh
+        // client pose passes the original motion and interaction gates.
+        if(plausible&&a&&b&&(peer.worldDomain==='underground/mine'||peer.worldDomain==='underground/mine-2')&&
+          Math.hypot(b.east-a.east,b.north-a.north,b.height-a.height)>3&&
+          (peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
+          let safe=false;
+          try{safe=options.mountedGuestMotion.supportsStep(peer.worldDomain,a,a,0)===true;}catch{/* never correct to unsupported ground */}
+          if(safe){
+            peer.guestCorrectionAt=time;
+            peer.guestPresentation={anchor:certified,record:certified,at:time,domain:peer.worldDomain,revision:peer.worldRevision};
+            send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,reason:'mine-authority-anchor-recovery',foot:a}));
+          }
+        }
         return;
       }
       peer.guestPresentation=undefined;

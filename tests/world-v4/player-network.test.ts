@@ -232,6 +232,8 @@ test('J-A01 client-led policy: server correction IGNORED (no snapback), local po
     foot: { east: 0, north: 0, height: 0, yaw: 0 },
   }));
   assert.equal(h.corrections.length, 0);
+  h.socket.deliver(JSON.stringify({type:'world-domain-motion-correction',reason:'mine-authority-anchor-recovery',domain:'town',revision:0,foot:{east:0,north:0,height:0,yaw:0}}));
+  assert.equal(h.corrections.length,0,'special recovery cannot snap an open domain');
   // Local walk keeps publishing from the client-led foot (42, 10).
   h.client.sample(true, 42.5, 10, 5, 0.5);
   h.client.update(0.11);
@@ -242,6 +244,25 @@ test('J-A01 client-led policy: server correction IGNORED (no snapback), local po
   h.client.close();
 });
 
+test('client-led protected mines only apply authenticated, current, registered anchor recovery',async()=>{
+ for(const domain of ['underground/mine','underground/mine-2']){
+  const h=harness({knownDomains:new Set(['town',domain])});
+  h.client.connect();await new Promise(r=>setTimeout(r,0));
+  const foot={east:7.49,north:149.07,height:domain==='underground/mine'?-91:-140,yaw:.3};
+  h.socket.deliver(selfJoin({worldDomain:domain,worldRevision:2,restoredWorldFoot:foot}));
+  assert.equal(h.client.currentDomain,domain);
+  h.client.sample(true,foot.east+.1,foot.north+.5,foot.height,.7);
+  const msg={type:'world-domain-motion-correction',reason:'mine-authority-anchor-recovery',domain,revision:2,foot};
+  for(const changes of [{reason:undefined},{revision:1},{domain:'town'},{foot:{...foot,height:100}}, {foot:{...foot,north:'bad'}}]){
+   h.socket.deliver(JSON.stringify({...msg,...changes}));
+  }
+  assert.deepEqual(h.corrections,[]);
+  h.socket.deliver(JSON.stringify(msg));assert.deepEqual(h.corrections,[foot.east]);
+  const stale=h.socket.onmessage;h.socket.fail();stale?.({data:JSON.stringify(msg)});
+  assert.deepEqual(h.corrections,[foot.east],'old transport frame cannot reposition the local foot');
+  h.client.close();
+ }
+});
 test('J-A01 pose publish: 10 Hz cadence, stationary dedupe, moving edge', async () => {
   const h = await joinedHarness();
   const poses = () => h.socket.sent.filter(d => typeof d !== 'string').length;
